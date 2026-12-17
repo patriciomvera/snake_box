@@ -1,0 +1,26 @@
+def stepMask (a b k : Nat) := (a ^^^ pos k) ||| (b ^^^ neg k)
+theorem stepProof (f : Nat → Bool) (a b k : Nat) (u : Valid f a) (v : Valid f b) :
+    Valid f (stepMask a b k) := resolve f a b k u v
+
+def loadProof (file : String) : CoreM Unit := do
+  let handle ← IO.FS.Handle.mk file .read
+  let mut state : Std.HashMap Nat (Nat × Expr × Expr) := {}
+  repeat
+    let l ← handle.getLine
+    if l.isEmpty then break
+    let line := parseLine l
+    if let [i] := line then
+      let type := (← getConstInfo (key i)).type.bindingBody!.bindingBody!
+      let some m := type.appArg!.rawNatLit? | throwError "missing literal"
+      state := state.insert i (m,mkRawNatLit m, refNode i)
+      continue
+    let [i,a,b,k,persist] := line | throwError "bad record"
+    let (x,am,ap) := state[a]!
+    let (y,bm,bp) := state[b]!
+    let m := stepMask x y k
+    let e := mkApp6 (mkConst ``stepProof) (mkBVar 1) am bm (mkRawNatLit k) ap bp
+    if persist == 1 then
+      saveNode i m e
+      state := state.insert i (m,mkRawNatLit m,refNode i)
+    else
+      state := state.insert i (m,mkApp3 (mkConst ``stepMask) am bm (mkRawNatLit k),e)

@@ -1,0 +1,31 @@
+import Z033355Transfer
+import Z033355Exclusion
+namespace Batch033355.R033355
+theorem donor (B : Nat → Prop) : Excluded [0, 62, 14, 48] B := by
+  intro p a b c d e len ord sh hb hc hd _ eq
+  exact Q7.Orbit033355.ordered_excluded p a b c d e len ord sh hb hc hd eq
+theorem entry0 (B : Nat → Prop) : Excluded [62, 0, 48, 14] B := by
+  let p : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  let q : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  have h : ∀ i, q (p i) = i := by decide +revert
+  have k : ∀ i, p (q i) = i := by decide +revert
+  apply transfer p (fun i j e => by rw [←h i,←h j,e]) (fun i => ⟨q i,k i⟩) 62 false _ (donor B)
+  decide +revert
+#print axioms entry0
+theorem entry1 (B : Nat → Prop) : Excluded [14, 48, 0, 62] B := by
+  let p : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  let q : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  have h : ∀ i, q (p i) = i := by decide +revert
+  have k : ∀ i, p (q i) = i := by decide +revert
+  apply transfer p (fun i j e => by rw [←h i,←h j,e]) (fun i => ⟨q i,k i⟩) 14 false _ (donor B)
+  decide +revert
+#print axioms entry1
+theorem entry2 (B : Nat → Prop) : Excluded [48, 14, 62, 0] B := by
+  let p : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  let q : Fin 6 → Fin 6 := (fun i : Fin 6 => ([0,1,2,3,4,5] : List (Fin 6))[i.val]!)
+  have h : ∀ i, q (p i) = i := by decide +revert
+  have k : ∀ i, p (q i) = i := by decide +revert
+  apply transfer p (fun i j e => by rw [←h i,←h j,e]) (fun i => ⟨q i,k i⟩) 48 false _ (donor B)
+  decide +revert
+#print axioms entry2
+end Batch033355.R033355

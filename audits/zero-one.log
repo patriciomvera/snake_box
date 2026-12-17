@@ -1,0 +1,6 @@
+CertifiedCrossings.zero (w : Fin 52 → SnakeCut.Word 7) (axis : Fin 7)
+  (h : SnakeOneCrossing.Ordered SnakeCut.wordAdj w) : SnakeCrossingCaps.count axis w ≠ 0
+'CertifiedCrossings.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CertifiedCrossings.one (w : Fin 52 → SnakeCut.Word 7) (axis : Fin 7) (h : SnakeOneCrossing.Ordered SnakeCut.wordAdj w) :
+  SnakeCrossingCaps.count axis w ≠ 1
+'CertifiedCrossings.one' depends on axioms: [propext, Classical.choice, Quot.sound]

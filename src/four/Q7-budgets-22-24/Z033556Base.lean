@@ -1,0 +1,3 @@
+import Z033556Checker
+set_option maxHeartbeats 0
+run_cmd Lean.Elab.Command.liftCoreM Cert033556.loadBase
