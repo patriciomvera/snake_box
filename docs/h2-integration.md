@@ -1,5 +1,21 @@
 # Q₇ H₂ integration status
 
+**Roll336.** The exact upstream inequality remains open.
+
+| Component | Checked in this reconstruction | Remaining work |
+| --- | --- | --- |
+| Crossing 2 | The two-axis reduction in Axes and Join336 | Import Q7TwoCrossingsFinal and its dependencies, or exclude PairedTwo |
+| Crossing 3, 26 edges | Q7Extend.total26_blocked via endpoint restoration | None |
+| Crossing 3, 25 edges | SnakeQ7Assembly.crossing3_heavy25_blocked | None |
+| Crossing 3, 24 edges | 336 of 348 indexed packet exclusions | Prove the [12 listed obligations](../src/three/roll336/pending.txt) and assemble the bank |
+| Crossings 0, 1 and 4–7 | Earlier audits are recorded separately | Import all matching modules with the final proof |
+| H₂ | Stage336 checked both conditional routes on the definition slice | Compile the [official assembly](../src/assembly/) against the full pinned dependencies |
+
+## Historical checkpoint
+
+The following earlier inventory describes a separate recovery. Its packet
+counts and module names are retained for provenance.
+
 **2026-12-17 (Chile).** The exact upstream goal `LongestSnakeInTheBox 7 ≤ 50` is not yet assembled. The current blocker is restoring the dependencies of the three-crossing exclusion, not an open search across all crossings.
 
 | Component | Checked result | Remaining work |
