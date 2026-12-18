@@ -1,3 +1,4 @@
+import Components
 import StarRows
 import WindowRows
 import RankedBanks
@@ -17,3 +18,9 @@ import RankedBanks
 #print axioms C3Sat.recorded_excluded
 #print axioms C3Sat.remaining25
 #print axioms C3Sat.lower25
+#print axioms C3Sat.trees_sealed
+#print axioms C3Sat.marked_ends
+#print axioms C3Sat.counts
+#print axioms C3Sat.shard
+#print axioms C3Sat.residual_size
+#print axioms C3Sat.remaining_of_shard

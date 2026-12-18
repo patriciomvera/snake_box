@@ -38,3 +38,9 @@ First check Cross3Near25Complete and its Near25P12Catalogue and Near25LightShare
 Run `python3 src/three/make-stars.py` to reproduce the candidate entries. The input is the twelve values in MaskCheck and six literal candidates from Near25P09Inventory. No completeness assumption is made about either list. The normal check script verifies the stored entries independently.
 
 For the opposite 23 edges at least nine far sites of each color and nineteen in total must remain available. Saturation tests whether deleting a site violates these bounds. Three such forced neighbors forbid a vertex in the union of the two induced runs. StarRows checks twelve certificates. Each excludes six orders by permuting the capacity test alone. The 72 statements include orders that need not satisfy Marked. Rest25 retains every other qualifying row. The full reduction lower25 is conditional.
+
+## Local 25-edge ledger
+
+The fixed scope contains the twelve mask values from MaskCheck and six candidate masks at rank 9. EndpointCover proves that all three marked ports have at most one neighbor in the mask. LocalLedger checks 432 ordered candidates, 330 after the necessary capacity test, and 186 after both certificate sets. Components proves that the second and third ports lie on one component, leaving 62 rows in residual.txt (mask, x, y, z). This is an upper bound on reachable orders within the scope. The mask inventories do not establish global rank coverage.
+
+Use `python3 src/three/make-stars.py --trees` for the second certificate set. A node branches on which vertex of a three-edge star is absent. The checker requires all four children to close, with capacity tested after each sequence of deletions. The clean check compares the emitted residual against the saved list.

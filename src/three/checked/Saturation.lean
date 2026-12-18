@@ -9,7 +9,7 @@ def InRun {k : Nat} (a : Fin (k+1) → Word 6) (u : Nat) := ∃ i, pack (a i) = 
 def claw (u v w t : Nat) : Bool :=
   v != w && w != t && v != t && singleFlip 6 u v && singleFlip 6 u w && singleFlip 6 u t
 
-private theorem noClaw {k r u v w t : Nat}
+theorem noClaw {k r u v w t : Nat}
     {a : Fin (k+1) → Word 6} {b : Fin (r+1) → Word 6}
     (oa : Ordered (@wordAdj 6) a) (sep : ∀ i j, ¬wordAdj (a i) (b j))
     (hu : InRun a u) (hv : InRun a v ∨ InRun b v) (hw : InRun a w ∨ InRun b w)
@@ -87,7 +87,7 @@ theorem light {m x y z : Nat} (stars : List Star) (cert : refutes m x y z stars 
       (must _ hv).symm (must _ hw).symm (must _ ht).symm e
 
 
-private theorem farSwap (m x y z : Nat) (c : Bool) :
+theorem farSwap (m x y z : Nat) (c : Bool) :
     farSites m x y z c = farSites m y x z c ∧ farSites m x y z c = farSites m x z y c := by
   unfold farSites
   constructor <;> congr 1 <;> funext i <;> simp only [Bool.and_assoc,Bool.and_left_comm,Bool.and_comm]
