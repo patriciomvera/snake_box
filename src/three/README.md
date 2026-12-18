@@ -66,3 +66,5 @@ The checked bank has 138 distinct supports. There are 42 earlier proofs, 30 furt
 ## 25-edge ranks
 
 See ranks.tsv for the remaining obligations. Rank12Closed proves Outside25 12, Remaining 25 12 and C3Banks.Ranked 25 12 without a bank premise. RankFront covers the normalized root by 33 depth-seven states. The saved parent uses C3Stem.parent_closed. The other 32 stems have separate kernel checks, including empty branches. No inference about a rank follows from its candidate mask count alone.
+
+Rank09Closed proves coverage of rank 9 by the six previously excluded masks. The proof checks all 33 stems without any new light-side search.
