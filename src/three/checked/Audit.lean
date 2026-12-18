@@ -1,3 +1,4 @@
+import AffineClosed
 import ParentClosed
 import LocalClosed
 import Components
@@ -43,3 +44,9 @@ import RankedBanks
 #print axioms C3Stem.bank_closed
 #print axioms C3Stem.remaining25_of_outside
 #print axioms C3Stem.lower25_of_outside
+#print axioms C3Affine.transfer
+#print axioms C3Affine.additional
+#print axioms C3Affine.transferred
+#print axioms C3Affine.manifest
+#print axioms C3Affine.covered
+#print axioms C3Affine.outside

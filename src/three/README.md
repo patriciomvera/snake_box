@@ -56,3 +56,9 @@ C3Joint.stem12_closed connects the twelve rank-12 mask values to the exact saved
 C3Stem.parent_closed covers the complete 13+12 branch after the long prefix 0,1,3,7,15,14,12,28. The exact state and available mask are in Siblings.lean. Its successors end at 29 (the saved stem), 24 and 60 (empty), and 20 (23 checked supports). Child numbers are vertex IDs. C3Stem.bank_closed covers all 42 distinct masks in the expanded 25-edge bank, including the independently reconstructed first historical light mask. The remaining premise is Outside25 at ranks 0 through 12. No other rank inventory is assumed complete.
 
 For 24 edges C3Extra.rank5_mask_closed checks every marked order on mask 9683467679614196289 at rank 5. The other rank-5 masks remain outside this result.
+
+## Affine transfers
+
+coverage.tsv maps each support to its direct donor and audited theorem. The rank column is a diagnostic obtained by following the component from zero. C3Affine.covered works for any rank that satisfies Marked. The proof transports the entire support and both light runs by the same bijective isometry, retaining the three ordered contacts. Only the search for a donor reads a path backwards. The transfer never swaps the three contact roles.
+
+The checked bank has 138 distinct supports. There are 42 earlier proofs, 30 further direct checks, and 66 transfers. The check script also runs verify-affine.sh to reconcile the public manifest with Lean data. Gap s is the remaining predicate after this bank is applied. Coverage of all roots is a separate obligation.
