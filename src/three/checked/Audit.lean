@@ -1,3 +1,4 @@
+import Rank12Closed
 import AffineClosed
 import ParentClosed
 import LocalClosed
@@ -50,3 +51,11 @@ import RankedBanks
 #print axioms C3Affine.manifest
 #print axioms C3Affine.covered
 #print axioms C3Affine.outside
+#print axioms C3Rank12.root_list
+#print axioms C3Rank12.checked
+#check C3Rank12.rank12_outside
+#print axioms C3Rank12.rank12_outside
+#print axioms C3Rank12.rank12_remaining
+#check C3Rank12.rank12_closed
+#print axioms C3Rank12.rank12_closed
+#print axioms C3Rank12.lower25

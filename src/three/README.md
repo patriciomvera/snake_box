@@ -62,3 +62,7 @@ For 24 edges C3Extra.rank5_mask_closed checks every marked order on mask 9683467
 coverage.tsv maps each support to its direct donor and audited theorem. The rank column is a diagnostic obtained by following the component from zero. C3Affine.covered works for any rank that satisfies Marked. The proof transports the entire support and both light runs by the same bijective isometry, retaining the three ordered contacts. Only the search for a donor reads a path backwards. The transfer never swaps the three contact roles.
 
 The checked bank has 138 distinct supports. There are 42 earlier proofs, 30 further direct checks, and 66 transfers. The check script also runs verify-affine.sh to reconcile the public manifest with Lean data. Gap s is the remaining predicate after this bank is applied. Coverage of all roots is a separate obligation.
+
+## 25-edge ranks
+
+See ranks.tsv for the remaining obligations. Rank12Closed proves Outside25 12, Remaining 25 12 and C3Banks.Ranked 25 12 without a bank premise. RankFront covers the normalized root by 33 depth-seven states. The saved parent uses C3Stem.parent_closed. The other 32 stems have separate kernel checks, including empty branches. No inference about a rank follows from its candidate mask count alone.
