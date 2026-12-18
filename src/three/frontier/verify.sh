@@ -62,3 +62,7 @@ else
 fi
 lean -j1 AuditRoll.lean | tee "$work/result"
 diff -u expected.txt "$work/result"
+
+if [[ ${CHECK_AFTER318:-0} == 1 ]]; then
+  source "$here/../after318/check.sh"
+fi
