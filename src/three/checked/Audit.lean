@@ -1,3 +1,4 @@
+import LocalClosed
 import Components
 import StarRows
 import WindowRows
@@ -24,3 +25,11 @@ import RankedBanks
 #print axioms C3Sat.shard
 #print axioms C3Sat.residual_size
 #print axioms C3Sat.remaining_of_shard
+#check C3Joint.stem12_closed
+#print axioms C3Joint.exclude
+#print axioms C3Joint.matches_ledger
+#print axioms C3Joint.tested_ok
+#print axioms C3Joint.local_exclusion
+#print axioms C3Joint.stem12_closed
+#print axioms C3Joint.remaining
+#print axioms C3Joint.lower

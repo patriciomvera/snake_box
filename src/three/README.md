@@ -44,3 +44,9 @@ For the opposite 23 edges at least nine far sites of each color and nineteen in 
 The fixed scope contains the twelve mask values from MaskCheck and six candidate masks at rank 9. EndpointCover proves that all three marked ports have at most one neighbor in the mask. LocalLedger checks 432 ordered candidates, 330 after the necessary capacity test, and 186 after both certificate sets. Components proves that the second and third ports lie on one component, leaving 62 rows in residual.txt (mask, x, y, z). This is an upper bound on reachable orders within the scope. The mask inventories do not establish global rank coverage.
 
 Use `python3 src/three/make-stars.py --trees` for the second certificate set. A node branches on which vertex of a three-edge star is absent. The checker requires all four children to close, with capacity tested after each sequence of deletions. The clean check compares the emitted residual against the saved list.
+
+## Closed local shard
+
+All 62 rows in residual.txt are now checked. The file is kept as the input to JointA through JointE. Joint23 proves that any legal opposite pair is accepted by the recurrence, which carries forward forbidden adjacencies and counts the available sites against the combined remaining length. LocalClosed proves that the list tested is exactly the local residual. C3Joint.local_exclusion excludes every marked row on the 18 masks.
+
+C3Joint.stem12_closed connects the twelve rank-12 mask values to the exact saved depth-eight stem with five edges left on the long run. This theorem is unconditional for that stem. The six rank-9 candidates still lack an exhaustive rank inventory. C3Joint.lower requires Outside for each rank, covering qualifying masks outside the fixed scope.
