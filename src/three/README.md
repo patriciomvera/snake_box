@@ -32,3 +32,9 @@ With the restored historical module directories on LEAN_PATH run the following f
     lean historical/Cross3Complete.lean
 
 First check Cross3Near25Complete and its Near25P12Catalogue and Near25LightSharedSchedule imports. For 24 the last assembly imports Cross3Heavy24Assembly and Rank24ThreeClosed. A proof of a single rank or a recorded prior audit cannot replace these imports.
+
+## Saturated color classes at total 25
+
+Run `python3 src/three/make-stars.py` to reproduce the candidate entries. The input is the twelve values in MaskCheck and six literal candidates from Near25P09Inventory. No completeness assumption is made about either list. The normal check script verifies the stored entries independently.
+
+For the opposite 23 edges at least nine far sites of each color and nineteen in total must remain available. Saturation tests whether deleting a site violates these bounds. Three such forced neighbors forbid a vertex in the union of the two induced runs. StarRows checks twelve certificates. Each excludes six orders by permuting the capacity test alone. The 72 statements include orders that need not satisfy Marked. Rest25 retains every other qualifying row. The full reduction lower25 is conditional.

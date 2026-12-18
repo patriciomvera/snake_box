@@ -1,3 +1,4 @@
+import StarRows
 import WindowRows
 import RankedBanks
 #print axioms C3Banks.reverse_windows
@@ -12,3 +13,7 @@ import RankedBanks
 #print axioms C3Rows.light_of_impossible
 #check C3Rows.lower_of_remaining
 #print axioms C3Rows.lower_of_remaining
+#print axioms C3Sat.sealed
+#print axioms C3Sat.recorded_excluded
+#print axioms C3Sat.remaining25
+#print axioms C3Sat.lower25
