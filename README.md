@@ -13,7 +13,7 @@ of module names. Build from the indicated checkpoint directories.
 | Crossings | Result | Evidence available here |
 |---|---|---|
 | 0, 1 | `CertifiedCrossings.zero`, `CertifiedCrossings.one` | Higher-base sources and a fresh import audit |
-| 2 | `two_crossings_impossible` | Archived audit and reduction only. The nine restore inputs listed in manifests/required-two.sha256 are missing. |
+| 2 | `two_crossings_impossible` | Linux cache restored and audited jointly with crossing 3. See src/assembly/README.md. |
 | 3 | `Q7Extend.three_crossings_impossible` | [348 of 348 total-24 packets and final audit](src/three/complete/), with total 25 and [total 26](src/three/extended/) |
 | 4 | `Census.four_crossings_impossible` | Four-case assembly, donor archives and recorded audit |
 | 5 | `Higher.five_crossings_impossible` | FinalFive, certificate inputs and recorded audit |
@@ -82,4 +82,4 @@ The source tree is a reading copy. Large generated clauses and records may
 live only in the asset sets. Some generator scripts expect the historical build
 tree. Restore scripts and checked inputs are the preferred verification path.
 The snapshot packaging test verified chunk round trips and the base import.
-The full case audits in audits/ come from earlier Lean runs except zero-one.log.
+The Linux crossing-2 audit and joint assembly log are in audits/two-linux.log and audits/after-two-three.log.
