@@ -14,7 +14,7 @@ of module names. Build from the indicated checkpoint directories.
 |---|---|---|
 | 0, 1 | `CertifiedCrossings.zero`, `CertifiedCrossings.one` | Higher-base sources and a fresh import audit |
 | 2 | `two_crossings_impossible` | Archived audit and reduction only. The nine restore inputs listed in manifests/required-two.sha256 are missing. |
-| 3 | Partial replay | [Roll281](src/three/roll281/) checks 281 of 348 total-24 packets. The other 67 and the total-26 imports remain open in this reconstruction. |
+| 3 | Partial replay | [Roll318](src/three/frontier/) checks 318 of 348 total-24 packets. The other 30 and the total-26 imports remain open in this reconstruction. |
 | 4 | `Census.four_crossings_impossible` | Four-case assembly, donor archives and recorded audit |
 | 5 | `Higher.five_crossings_impossible` | FinalFive, certificate inputs and recorded audit |
 | 6 | `Higher.six_crossings_impossible` | FinishSix, donor and group checkpoints, recorded import |
