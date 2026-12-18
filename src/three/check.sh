@@ -18,3 +18,6 @@ lean RowAudit.lean
 lean PrintResidual.lean | diff -u ../residual.txt -
 bash ../verify-affine.sh
 lean Audit25.lean | grep -Fx "'SnakeQ7Assembly.crossing3_heavy25_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+cd ../total24
+lean -j1 -o "$w/Total24.olean" Total24.lean
+lean AuditFront24.lean | diff -u front.audit -

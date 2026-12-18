@@ -86,3 +86,24 @@ low.tsv maps the 33 direct donors and 33 checked affine transfers. The ranks are
 ## Reusing the 19+5 proof
 
 C3Affine.transferAny is independent of the totals. Reuse24 checks both coordinate normalizations of the rank-five donor against all 64 columns. C3Reuse24.rank5_transfer covers 15170978375893569675 and 5839803624233141387 via 9683467679614196289. C3Reuse24.remaining24 still requires all eligible masks outside this bank at rank 5.
+
+## Shared traversal for total 24
+
+For every short rank from 0 through 12, `C24.low_front` routes each mask in
+`C3Rows.masks 24 r` to a depth-nine node with 15 edges left across both runs.
+The traversal tests the joint budget before extending the long run. It can
+also stop at any eligible short rank. Membership in the resulting list alone
+does not certify the rank or exclude the mask. The finite lists and their
+light-side exclusions remain separate obligations.
+
+With the checked dependencies through RankFront on LEAN_PATH, replay only
+this reduction from src/three with the following commands.
+
+```bash
+set -euo pipefail
+cd total24
+out=$(mktemp -d)
+export LEAN_PATH="$out:$LEAN_PATH"
+lean -j1 -o "$out/Total24.olean" Total24.lean
+lean AuditFront24.lean | diff -u front.audit -
+```
