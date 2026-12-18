@@ -1,15 +1,17 @@
 # Q₇ H₂ integration status
 
-**Roll344.** The exact upstream inequality remains open.
+**Roll348.** The exact upstream inequality remains open.
 
 | Component | Checked in this reconstruction | Remaining work |
 | --- | --- | --- |
 | Crossing 2 | The two-axis reduction in Axes and Join336 | Import Q7TwoCrossingsFinal and its dependencies, or exclude PairedTwo |
 | Crossing 3, 26 edges | Q7Extend.total26_blocked via endpoint restoration | None |
 | Crossing 3, 25 edges | SnakeQ7Assembly.crossing3_heavy25_blocked | None |
-| Crossing 3, 24 edges | 344 of 348 indexed packet exclusions | Prove the [4 listed obligations](../src/three/roll344/pending.txt) and assemble the bank |
+| Crossing 3, 24 edges | [348 of 348, no pending packets](../src/three/complete/) and C24Bank.total24_blocked | None |
 | Crossings 0, 1 and 4–7 | Earlier audits are recorded separately | Import all matching modules with the final proof |
-| H₂ | Stage336 checked both conditional routes on the definition slice | Compile the [official assembly](../src/assembly/) against the full pinned dependencies |
+| H₂ | AfterThree checked H2_of_other_cases on the definition slice, with cases 2 and 4–7 as parameters | Compile the [official assembly](../src/assembly/) against the full pinned dependencies |
+
+The assembled unconditional theorem is `Q7Extend.three_crossings_impossible : ¬ SnakeAllCrossings.CaseWitness 3`. It and `C24Bank.total24_blocked` import with only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Historical checkpoint
 

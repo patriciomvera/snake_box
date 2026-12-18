@@ -2,15 +2,15 @@
 
 The checked conditional test uses a definition slice from the two pinned
 sources. It needs absolute LEAN_PATH entries for the Mathlib subset, the
-verified case banks, Total26, Axes, Roll336 and Join336. Run
+verified case banks, ThreeClosed and its dependencies. Run
 
 ```bash
 bash conditional.sh /path/to/reduction.lean /path/to/SnakeInTheBox.lean
 ```
 
-The two stage theorems still require the 12 packet results, cases 4–7,
-and either case 2 or the exclusion of two distinct axes flipping twice.
-They do not establish the upstream goal.
+The theorem H2_of_other_cases uses the unconditional three-crossing proof.
+It takes exclusions for cases 2 and 4–7 as explicit hypotheses.
+This test does not establish the upstream goal.
 
 The separate official assembly is **pending**. It needs the full pinned
 Mathlib checkout and compiled FormalConjectures dependencies. Provide the

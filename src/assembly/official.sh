@@ -12,13 +12,13 @@ test -z "$(git -C "$3" status --porcelain --untracked-files=no)"
 : "${LEAN_PATH:?set the absolute paths of the pinned dependencies and case objects}"
 out=$(mktemp -d "${TMPDIR:-/tmp}/q7-check.XXXXXXXX")
 echo "Audit directory $out"
-cp "$here"/{Assemble,BoardBridge,BoardTarget,Bound,Audit}.lean "$out/"
+cp "$here"/{Assemble,BoardBridge,BoardTarget,AfterThree,Bound,Audit}.lean "$out/"
 cp "$1" "$out/Reduction.lean"
 cd "$out"
 mkdir OMAReductions
 mv Reduction.lean OMAReductions/R_SnakeInBox_snake_small_dimensions_R1.lean
 export LEAN_PATH="$out:$LEAN_PATH"
-for m in OMAReductions/R_SnakeInBox_snake_small_dimensions_R1 Assemble BoardBridge BoardTarget Bound; do
+for m in OMAReductions/R_SnakeInBox_snake_small_dimensions_R1 Assemble BoardBridge BoardTarget AfterThree Bound; do
   lean -s65536 -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
 done
 lean -s65536 -j1 Audit.lean | tee audit.log
