@@ -107,3 +107,15 @@ export LEAN_PATH="$out:$LEAN_PATH"
 lean -j1 -o "$out/Total24.olean" Total24.lean
 lean AuditFront24.lean | diff -u front.audit -
 ```
+
+### Depth-nine coverage checkpoint
+
+The 87 files `Total24Stem00.lean` through `Total24Stem86.lean` contain
+four proposed coverage proofs each, numbered 000 through 347. This is a
+source checkpoint. Inclusion here does not establish that every file passed
+Lean. Each check tests containment of the collected masks in its local list.
+Connecting the lists to the full frontier and excluding their marked witnesses
+are separate obligations.
+
+From `total24` with the dependency path set as above, check one file with
+`lean -j1 Total24Stem00.lean`. Each file prints the axioms of its four proofs.
