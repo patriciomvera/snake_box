@@ -10,7 +10,7 @@ echo "Isolated build directory $w"
 unzip -q "$base" 'objects/*' -d "$w"
 export LEAN_PATH="$w:$w/objects"
 cd checked
-for m in Cross3Lengths Cross3Assembly RankedBanks PortColor Region MaskCheck C3Geometry WindowRows Saturation StarRows StarTree TreeRows EndpointCover LocalLedger Components Joint23 JointA JointB JointC JointD JointE LocalClosed; do
+for m in Cross3Lengths Cross3Assembly RankedBanks PortColor Region MaskCheck C3Geometry WindowRows Saturation StarRows StarTree TreeRows EndpointCover LocalLedger Components Joint23 JointA JointB JointC JointD JointE LocalClosed ExtraMasks Child20 Child24 Child60 Siblings BranchCheck Branch0 Branch1 Branch2 Branch3 Branch4 Branch5 ParentClosed; do
   lean -j1 -M 9000 -o "$w/$m.olean" "$m.lean"
 done
 lean Audit.lean

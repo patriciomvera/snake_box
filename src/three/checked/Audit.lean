@@ -1,3 +1,4 @@
+import ParentClosed
 import LocalClosed
 import Components
 import StarRows
@@ -33,3 +34,12 @@ import RankedBanks
 #print axioms C3Joint.stem12_closed
 #print axioms C3Joint.remaining
 #print axioms C3Joint.lower
+#print axioms C3Extra.rank5_mask_closed
+#print axioms C3Extra.mask000_closed
+#print axioms C3Stem.parent_covered
+#check C3Stem.parent_closed
+#print axioms C3Stem.parent_closed
+#print axioms C3Stem.bank_size
+#print axioms C3Stem.bank_closed
+#print axioms C3Stem.remaining25_of_outside
+#print axioms C3Stem.lower25_of_outside

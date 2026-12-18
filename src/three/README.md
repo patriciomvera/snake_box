@@ -50,3 +50,9 @@ Use `python3 src/three/make-stars.py --trees` for the second certificate set. A 
 All 62 rows in residual.txt are now checked. The file is kept as the input to JointA through JointE. Joint23 proves that any legal opposite pair is accepted by the recurrence, which carries forward forbidden adjacencies and counts the available sites against the combined remaining length. LocalClosed proves that the list tested is exactly the local residual. C3Joint.local_exclusion excludes every marked row on the 18 masks.
 
 C3Joint.stem12_closed connects the twelve rank-12 mask values to the exact saved depth-eight stem with five edges left on the long run. This theorem is unconditional for that stem. The six rank-9 candidates still lack an exhaustive rank inventory. C3Joint.lower requires Outside for each rank, covering qualifying masks outside the fixed scope.
+
+## Depth-seven parent and expanded bank
+
+C3Stem.parent_closed covers the complete 13+12 branch after the long prefix 0,1,3,7,15,14,12,28. The exact state and available mask are in Siblings.lean. Its successors end at 29 (the saved stem), 24 and 60 (empty), and 20 (23 checked supports). Child numbers are vertex IDs. C3Stem.bank_closed covers all 42 distinct masks in the expanded 25-edge bank, including the independently reconstructed first historical light mask. The remaining premise is Outside25 at ranks 0 through 12. No other rank inventory is assumed complete.
+
+For 24 edges C3Extra.rank5_mask_closed checks every marked order on mask 9683467679614196289 at rank 5. The other rank-5 masks remain outside this result.
