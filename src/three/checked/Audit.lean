@@ -1,3 +1,4 @@
+import Rank11Closed
 import Rank10Closed
 import Rank09Closed
 import Rank12Closed
@@ -75,3 +76,10 @@ import RankedBanks
 #print axioms C3Rank10.rank10_remaining
 #check C3Rank10.rank10_closed
 #print axioms C3Rank10.rank10_closed
+#print axioms C3Rank11.root_list
+#print axioms C3Rank11.checked
+#check C3Rank11.rank11_outside
+#print axioms C3Rank11.rank11_outside
+#print axioms C3Rank11.rank11_remaining
+#check C3Rank11.rank11_closed
+#print axioms C3Rank11.rank11_closed
