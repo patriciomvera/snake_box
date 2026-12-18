@@ -2,7 +2,13 @@
 
 This directory contains partial Lean proofs and a separate historical assembly. Neither the complete crossing nor H₂ has a fresh audit here. See [integration status](../../docs/h2-integration.md).
 
-## Reproduce the small proofs
+## Verified 25-edge family
+
+Heavy25Closed proves `SnakeQ7Assembly.crossing3_heavy25_blocked : SnakeCross3Completion.LowerTotalBlocked 25`. The rank manifest in ranks.tsv covers ranks 0 through 12. LowClosed checks all 33 shared stems at ranks 0 through 8. The four higher ranks each have a separate root proof. The two lists coverage.tsv and low.tsv identify direct and transferred exclusions. Membership in either list alone does not imply that a physical witness can reach a row.
+
+The historical Cross3Near25Complete module is unnecessary for this proof. Do not import it alongside Heavy25Closed because they use the same theorem name. The historical probes below describe the old chain only. The remaining local crossing-three assembly requires LowerTotalBlocked 24, Partition26, SingletonBlocked and BalancedBlocked.
+
+## Reproduce the checked modules
 
 Use Linux Lean 4.33.1 and the external Higher-base.zip. Its four raw parts are listed under five/ in manifests/available.sha256. If needed concatenate those parts in order 001 through 004. The script checks the joined archive, compiles in isolation, and imports the compiled modules in fresh processes. It leaves the build directory at the printed location. Allow memory for a kernel check with a 9000 MB limit.
 
@@ -49,7 +55,7 @@ Use `python3 src/three/make-stars.py --trees` for the second certificate set. A 
 
 All 62 rows in residual.txt are now checked. The file is kept as the input to JointA through JointE. Joint23 proves that any legal opposite pair is accepted by the recurrence, which carries forward forbidden adjacencies and counts the available sites against the combined remaining length. LocalClosed proves that the list tested is exactly the local residual. C3Joint.local_exclusion excludes every marked row on the 18 masks.
 
-C3Joint.stem12_closed connects the twelve rank-12 mask values to the exact saved depth-eight stem with five edges left on the long run. This theorem is unconditional for that stem. The six rank-9 candidates still lack an exhaustive rank inventory. C3Joint.lower requires Outside for each rank, covering qualifying masks outside the fixed scope.
+C3Joint.stem12_closed connects the twelve rank-12 mask values to the exact saved depth-eight stem with five edges left on the long run. This theorem is unconditional for that stem. The later Rank09Closed module supplies exhaustive coverage for those six rank-9 candidates. C3Joint.lower requires Outside for each rank, covering qualifying masks outside the fixed scope.
 
 ## Depth-seven parent and expanded bank
 

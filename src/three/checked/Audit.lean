@@ -1,3 +1,4 @@
+import Heavy25Closed
 import Reuse24
 import LowBank
 import SharedLow
@@ -96,3 +97,11 @@ import RankedBanks
 #print axioms C3Reuse24.maps24
 #print axioms C3Reuse24.rank5_transfer
 #print axioms C3Reuse24.remaining24
+#print axioms C3Low.root_list
+#print axioms C3Low.checked
+#print axioms C3Low.low_covered
+#print axioms C3Low.low_outside
+#print axioms SnakeQ7Assembly.all_outside25
+#check SnakeQ7Assembly.crossing3_heavy25_blocked
+#print axioms SnakeQ7Assembly.crossing3_heavy25_blocked
+#print axioms SnakeQ7Assembly.crossing3_of_24_and_26
