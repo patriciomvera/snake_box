@@ -43,10 +43,10 @@ theorem move_ok (b : Nat) (ps : Moves) :
 def Exact (m d : Nat) (g : Word 6 → Word 6) : Prop :=
   ∀ w, d.testBit (pack (g w)) = m.testBit (pack w)
 
-theorem transfer {m d s x y z : Nat} {g : Word 6 → Word 6}
+theorem transferAny {n r t m d s x y z : Nat} {g : Word 6 → Word 6}
     (iso : Isometry g) (onto : Function.Surjective g) (exactMask : Exact m d g)
-    (donor : ∀ x y z, Marked 25 s d x y z → LightExcluded 0 23 d x y z)
-    (mark : Marked 25 s m x y z) : LightExcluded 0 23 m x y z := by
+    (donor : ∀ x y z, Marked n s d x y z → LightExcluded r t d x y z)
+    (mark : Marked n s m x y z) : LightExcluded r t m x y z := by
   obtain ⟨a,c,H,f,sum,rank,mc,fi,supp,hx,hy,hz⟩ := mark
   subst x y z
   have transported : Support H (g ∘ f) d := by
@@ -72,23 +72,34 @@ theorem transfer {m d s x y z : Nat} {g : Word 6 → Word 6}
   · exact fun i j => ⟨fun e => (sep i j).1 (iso.1 e),
       fun h => (sep i j).2 ((iso.2 _ _).mp h)⟩
 
+theorem transfer {m d s x y z : Nat} {g : Word 6 → Word 6}
+    (iso : Isometry g) (onto : Function.Surjective g) (exactMask : Exact m d g)
+    (donor : ∀ x y z, Marked 25 s d x y z → LightExcluded 0 23 d x y z)
+    (mark : Marked 25 s m x y z) : LightExcluded 0 23 m x y z :=
+  transferAny iso onto exactMask donor mark
+
 abbrev Entry := Nat × Nat × Nat × Moves
 
 def valid (donors : List Nat) (e : Entry) :=
   donors.contains e.2.1 && (List.range 64).all fun v =>
     e.2.1.testBit (pack (move e.2.2.1 e.2.2.2 (bits v))) == e.1.testBit v
 
-theorem useValid {m d b : Nat} {ps : Moves} {donors : List Nat} (h : valid donors (m,d,b,ps) = true)
-    {s x y z : Nat} (donor : ∀ n ∈ donors, ∀ u v w, Marked 25 s n u v w → LightExcluded 0 23 n u v w)
-    (mark : Marked 25 s m x y z) : LightExcluded 0 23 m x y z := by
+theorem useAny {N r t m d b : Nat} {ps : Moves} {donors : List Nat} (h : valid donors (m,d,b,ps) = true)
+    {s x y z : Nat} (donor : ∀ n ∈ donors, ∀ u v w, Marked N s n u v w → LightExcluded r t n u v w)
+    (mark : Marked N s m x y z) : LightExcluded r t m x y z := by
   unfold valid at h
   obtain ⟨hd,hh⟩ := Bool.and_eq_true_iff.mp h
   obtain ⟨iso,onto⟩ := move_ok b ps
-  refine transfer iso onto ?_ (donor d (List.contains_iff_mem.mp hd)) mark
+  refine transferAny iso onto ?_ (donor d (List.contains_iff_mem.mp hd)) mark
   intro w
   have eq : bits (pack w) = w := funext (pack_bit w)
   have e : d.testBit (pack (move b ps (bits (pack w)))) = m.testBit (pack w) :=
     eq_of_beq (List.all_eq_true.mp hh (pack w) (List.mem_range.mpr (pack_lt w)))
   rwa [eq] at e
+
+theorem useValid {m d b : Nat} {ps : Moves} {donors : List Nat} (h : valid donors (m,d,b,ps) = true)
+    {s x y z : Nat} (donor : ∀ n ∈ donors, ∀ u v w, Marked 25 s n u v w → LightExcluded 0 23 n u v w)
+    (mark : Marked 25 s m x y z) : LightExcluded 0 23 m x y z :=
+  useAny h donor mark
 
 end C3Affine

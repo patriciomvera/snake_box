@@ -76,3 +76,7 @@ Rank10Closed and Rank11Closed separately check the normalized roots for 15+10 an
 SharedLow collects supports at every eligible stopping point of the longer run. When r edges belong to the short run and n remain on the long one, the common traversal has r+n steps left. It includes the leaf at n=0 and uses the original joint budget test to cover longer extensions. The traversal need not preserve the exact short rank of every returned mask. The exclusions hold for any matching Marked witness.
 
 low.tsv maps the 33 direct donors and 33 checked affine transfers. The ranks are descriptive, as in coverage.tsv. C3Low.covered excludes all marked orders on that bank. C3Low.low_front proves the reduction to the same 33 depth-seven stems for each lower rank.
+
+## Reusing the 19+5 proof
+
+C3Affine.transferAny is independent of the totals. Reuse24 checks both coordinate normalizations of the rank-five donor against all 64 columns. C3Reuse24.rank5_transfer covers 15170978375893569675 and 5839803624233141387 via 9683467679614196289. C3Reuse24.remaining24 still requires all eligible masks outside this bank at rank 5.

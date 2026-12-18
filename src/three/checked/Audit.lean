@@ -1,3 +1,4 @@
+import Reuse24
 import LowBank
 import SharedLow
 import Rank11Closed
@@ -91,3 +92,7 @@ import RankedBanks
 #print axioms C3Low.additional
 #print axioms C3Low.transferred
 #print axioms C3Low.covered
+#print axioms C3Affine.transferAny
+#print axioms C3Reuse24.maps24
+#print axioms C3Reuse24.rank5_transfer
+#print axioms C3Reuse24.remaining24
