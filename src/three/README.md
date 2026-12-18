@@ -8,11 +8,17 @@ Use Linux Lean 4.33.1 and the external Higher-base.zip. Its four raw parts are l
 
     bash src/three/check.sh /path/to/Higher-base.zip
 
-The checked source comes from the recovery supplement with SHA-256 2348db8d876600a63005d94b4b63a42520d91f8700abf20c9bf01b7f1822ccfa. The audit transcript is in audit.txt. No private cache is distributed here.
+The original six checked modules come from the recovery supplement with SHA-256 2348db8d876600a63005d94b4b63a42520d91f8700abf20c9bf01b7f1822ccfa. The audit transcript is in audit.txt. No private cache is distributed here.
 
 * Cross3Lengths reconstructs the original four-run length argument from recorded source. Cross3Assembly retains the classification proof through the historical line 159, exposes windows and omits a separate catalogue classifier. It takes five premises.
 * RankedBanks proves a reversal and two conditional reductions to ranks 0 through 12. PortColor reconstructs the capacity proof and excludes one ordered row at rank 5. The direct predicate is LightExcluded.
 * Region and MaskCheck check two recorded 13+12 branches under the specialization of branch25 at short length 12. One gives an empty list. The other bounds the output by twelve values. These are local checks only.
+
+## Ordered rows for both totals
+
+C3Geometry generalizes the normalization in ForestExtremalGeometry from 26 edges to a variable total. WindowRows transports both opposite runs by the same isometry, preserving their separation and the three ordered contacts. The support equality includes both ends of each heavy run. At total 24 the tie condition bounds the opposite rank. At 25 the opposite rank is unrestricted.
+
+Lean checks C3Rows.lower_of_remaining. For either total, this theorem requires C3Rows.Remaining for each rank through 12. It removes rows with no feasible length split under endpoint parity and joint color capacity, and applies the existing row168 proof at its exact mask and ports. It supplies no exclusions for other surviving rows. The historical assembly still needs its proof banks.
 
 ## Recover the original libraries
 

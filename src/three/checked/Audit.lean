@@ -1,3 +1,4 @@
+import WindowRows
 import RankedBanks
 #print axioms C3Banks.reverse_windows
 #print axioms C3Banks.lower
@@ -6,3 +7,8 @@ import RankedBanks
 #check C3Banks.lower25_of_ranked
 #print axioms C3Banks.lower25_of_ranked
 #print axioms C3Banks.rank5_of_no_pair
+#print axioms C3Geometry.cover_separate
+#print axioms C3Rows.ranked_of_rows
+#print axioms C3Rows.light_of_impossible
+#check C3Rows.lower_of_remaining
+#print axioms C3Rows.lower_of_remaining
