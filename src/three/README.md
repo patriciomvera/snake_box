@@ -1,0 +1,28 @@
+# Crossing 3 recovery
+
+This directory contains partial Lean proofs and a separate historical assembly. Neither the complete crossing nor H₂ has a fresh audit here. See [integration status](../../docs/h2-integration.md).
+
+## Reproduce the small proofs
+
+Use Linux Lean 4.33.1 and the external Higher-base.zip. Its four raw parts are listed under five/ in manifests/available.sha256. If needed concatenate those parts in order 001 through 004. The script checks the joined archive, compiles in isolation, and imports the compiled modules in fresh processes. It leaves the build directory at the printed location. Allow memory for a kernel check with a 9000 MB limit.
+
+    bash src/three/check.sh /path/to/Higher-base.zip
+
+The checked source comes from the recovery supplement with SHA-256 2348db8d876600a63005d94b4b63a42520d91f8700abf20c9bf01b7f1822ccfa. The audit transcript is in audit.txt. No private cache is distributed here.
+
+* Cross3Lengths reconstructs the original four-run length argument from recorded source. Cross3Assembly retains the classification proof through the historical line 159, exposes windows and omits a separate catalogue classifier. It takes five premises.
+* RankedBanks proves a reversal and two conditional reductions to ranks 0 through 12. PortColor reconstructs the capacity proof and excludes one ordered row at rank 5. The direct predicate is LightExcluded.
+* Region and MaskCheck check two recorded 13+12 branches under the specialization of branch25 at short length 12. One gives an empty list. The other bounds the output by twelve values. These are local checks only.
+
+## Recover the original libraries
+
+The historical directory contains only the final source from the recorded edit at f4ae0738d0a376a87ea32489b69d961e440451a8. Its hash matches the assembly source pin recorded in docs/h2-integration.md at 9f43c5a42a958d8190c4602e953621b281b1ada3. It requires Cross3Heavy24Closed and its historical dependencies. Keep the original module tree isolated from the replacement modules in checked/.
+
+Imports.tsv lists direct imports from recovered listings, including sources absent from this checkout. It is a recovery aid and does not certify a complete dependency graph. ARCHIVES.sha256 lists the seven original candidate inputs from the 84fd57bc9 backup manifest. They predate the later ranked closures. Verify the files you have before extraction. The original export assigned the repository build directory to proof-workspace, the separate case-3 scratch bank to earlier-crossings and late changes to final-seals.
+
+With the restored historical module directories on LEAN_PATH run the following from this directory.
+
+    bash probe-banks.sh
+    lean historical/Cross3Complete.lean
+
+First check Cross3Near25Complete and its Near25P12Catalogue and Near25LightSharedSchedule imports. For 24 the last assembly imports Cross3Heavy24Assembly and Rank24ThreeClosed. A proof of a single rank or a recorded prior audit cannot replace these imports.
