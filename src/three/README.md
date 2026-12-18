@@ -68,3 +68,11 @@ The checked bank has 138 distinct supports. There are 42 earlier proofs, 30 furt
 See ranks.tsv for the remaining obligations. Rank12Closed proves Outside25 12, Remaining 25 12 and C3Banks.Ranked 25 12 without a bank premise. RankFront covers the normalized root by 33 depth-seven states. The saved parent uses C3Stem.parent_closed. The other 32 stems have separate kernel checks, including empty branches. No inference about a rank follows from its candidate mask count alone.
 
 Rank09Closed proves coverage of rank 9 by the six previously excluded masks. The proof checks all 33 stems without any new light-side search.
+
+Rank10Closed and Rank11Closed separately check the normalized roots for 15+10 and 14+11. Neither rank requires light-side search.
+
+## Shared coverage for ranks 0 through 8
+
+SharedLow collects supports at every eligible stopping point of the longer run. When r edges belong to the short run and n remain on the long one, the common traversal has r+n steps left. It includes the leaf at n=0 and uses the original joint budget test to cover longer extensions. The traversal need not preserve the exact short rank of every returned mask. The exclusions hold for any matching Marked witness.
+
+low.tsv maps the 33 direct donors and 33 checked affine transfers. The ranks are descriptive, as in coverage.tsv. C3Low.covered excludes all marked orders on that bank. C3Low.low_front proves the reduction to the same 33 depth-seven stems for each lower rank.

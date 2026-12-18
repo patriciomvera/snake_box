@@ -1,3 +1,5 @@
+import LowBank
+import SharedLow
 import Rank11Closed
 import Rank10Closed
 import Rank09Closed
@@ -83,3 +85,9 @@ import RankedBanks
 #print axioms C3Rank11.rank11_remaining
 #check C3Rank11.rank11_closed
 #print axioms C3Rank11.rank11_closed
+#print axioms C3Low.collects
+#print axioms C3Low.low_front
+#print axioms C3Low.manifest
+#print axioms C3Low.additional
+#print axioms C3Low.transferred
+#print axioms C3Low.covered

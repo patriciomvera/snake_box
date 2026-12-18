@@ -8,3 +8,7 @@ lean checked/PrintBank.lean | diff -u bank.txt -
   cat additional.txt
   awk -F '\t' '$4=="C3Affine.transferred"{print $2, $3}' coverage.tsv
 } | diff -u - <(lean checked/PrintAffine.lean)
+{
+  awk -F '\t' '$4=="C3Low.additional"{print $2}' low.tsv
+  awk -F '\t' '$4=="C3Low.transferred"{print $2, $3}' low.tsv
+} | diff -u - <(lean checked/PrintLow.lean)
