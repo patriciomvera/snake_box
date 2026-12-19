@@ -53,3 +53,13 @@ lean -j1 -s65536 -o "$out/AfterTwoThree.olean" AfterTwoThree.lean
 The two caches shared 1,922 byte-identical modules in this check.
 The conclusion excludes an ordered 52-vertex path given the four remaining
 case exclusions. This check does not import Mathlib or prove upstream H₂.
+
+## Counting flips in the ordered words
+
+With the checked AllCrossings bank on LEAN_PATH, run
+`lean -j1 src/assembly/CountTransport.lean` from the repository root.
+The theorem `portable_cases k` identifies `CaseWitness k` with the existence
+of an axis and 52 injectively ordered words whose consecutive pairs differ
+on that axis exactly k times. It uses the original ordered adjacency condition
+in both directions. It imposes no minimum-axis or extra endpoint assumption.
+See audits/portable-count.log for the axiom audit.
