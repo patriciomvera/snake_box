@@ -21,3 +21,4 @@ The module producer calls Lean importModulesCore, finalizeImport, processCommand
 * BatchF2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchF2-audit.log.
 * BatchG checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchG-audit.log.
 * BatchB1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchB1-audit.log.
+* BatchB2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchB2-audit.log.
