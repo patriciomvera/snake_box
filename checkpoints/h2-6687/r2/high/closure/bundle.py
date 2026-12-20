@@ -33,6 +33,7 @@ def bundle(dest):
  for p in P('assembled').glob('*.log'):
   if p.stem.startswith(('Api','Audit','High')):add(p,'evidence/'+p.name)
  for p in P('lower').iterdir():
+  if p.name in ('downstream.sh','stream-lower.py','draft-piece.sh','three-run.log','lower-run.log','shadowed-three.log','ApiLower.log','ApiLower.lean','produce-old.sh'):continue
   if p.is_file() and (not p.name.startswith('Api') or p.suffix=='.lean' or P('lower/'+p.name.split('.')[0]+'.sha256').exists()):add(p)
  hashes={}
  with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED) as z:

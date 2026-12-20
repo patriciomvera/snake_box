@@ -110,6 +110,7 @@ if __name__=='__main__':
     ap.add_argument('--write',action='store_true')
     a=ap.parse_args()
     for m,s in generate(a.lts):
+        if m=="ApiLower": continue  # older combined route, replaced by JoinLower
         f=P(__file__).resolve().parent/(m+'.lean')
         if a.write:
             with f.open('x') as fh:fh.write(s)

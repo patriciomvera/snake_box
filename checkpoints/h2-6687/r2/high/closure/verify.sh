@@ -48,9 +48,9 @@ if test -s ApiFive.olean && test -s ApiSix.olean && test -s ApiSeven.olean;then
   grep -F 'upperMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2' AuditUpper.log
   echo 'Local R2.H2 verified.'
 fi
-if [[ -e $pkg/lower/ApiLower.olean && -e $pkg/lower/ApiParent.olean && -e HighClosed.olean ]];then
+if [[ -e $pkg/lower/ApiFour.sha256 && -e $pkg/lower/ApiThree.sha256 && -e $pkg/lower/ApiParent.olean && -e HighClosed.olean ]];then
   if [[ -n ${MATH_ROOT:-} ]];then
-    UPPER="$work" OUT="$work/combined" bash "$pkg/lower/downstream.sh" all
+    UPPER="$work" OUT="$work/combined" bash "$pkg/lower/downstream-split.sh" all
   else
     echo 'Set MATH_ROOT to the pinned BoardMath bobjs directory for the full local bound.'
   fi

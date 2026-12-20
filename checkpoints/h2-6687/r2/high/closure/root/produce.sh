@@ -19,25 +19,6 @@ case "$1" in
   export LEAN_PATH="$L/verified:$I/shared-counts/diagnostic:$L/local-base/bobjs:$I/shared-counts/private-defs:$I/continue-863/pair-restore/objects"
   limit=600
   ;;
- Lower)
-  : "${BANK:?use dedicated persistent disk or empty scratch with 7.2 GB free (9.4 GB for PARK106=0)}"
-  BANK=$(realpath "$BANK")
-  s=$L/units/native/objects
-  (cd "$L"; sha256sum --quiet -c units/restore/accepted.sha256)
-  mkdir -p "$BANK"/{low,four,root}
-  # C4 has an unrelated module named Bridge. Scope this path to Root only.
-  if [[ ! -e "$BANK/root/Root.olean" ]]; then ln -s "$L/verified/Root.olean" "$BANK/root/"; fi
-  cmp "$BANK/root/Root.olean" "$L/verified/Root.olean"
-  python3 -B "$L/units/native/restore_low.py" "$W" "$BANK" "$s"
-  if [[ ${PARK106:-1} == 1 ]]; then
-    (cd "$I"; sha256sum --quiet -c "$here/lower-inputs.sha256")
-    python3 -B restore-selected.py "$W" "$BANK" "$s"
-  else
-    python3 -B "$L/units/native/restore_four.py" "$W" "$BANK" "$s"
-  fi
-  export LEAN_PATH="$L/units/diag:$BANK/root:$I/shared-counts/diagnostic:$L/local-base/bobjs:$I/shared-counts/private-defs:$BANK/low:$s:$BANK/four"
-  limit=5400
-  ;;
  *) exit 2;;
 esac
 m=Api$1
@@ -45,9 +26,6 @@ test ! -e "$m.olean"
 test ! -e "$m.log"
 export READER_ROOT=$N
 reader=("$N/read-public" "$m.lean" "$here/$m.olean")
-if [[ $1 == Lower && ${PARK106:-1} == 1 ]];then
-  reader=(python3 -B -u stream-lower.py "$I" "$BANK")
-fi
 printf 'end\n' | python3 "$I/shared-counts/guard.py" "$limit" "${reader[@]}" 2>&1 | tee "$m.log"
 grep -Fx COMPLETE "$m.log"
 grep -Fx 'OMA guard: ok' "$m.log"

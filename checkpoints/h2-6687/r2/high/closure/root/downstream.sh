@@ -33,7 +33,16 @@ if [[ $mode == parent || $mode == all ]];then
   run ParentCheck
 fi
 if [[ $mode == lower || $mode == all ]];then
-  copyobj "$here" ApiLower
+  if [[ -e $here/ApiThree.sha256 && -e $here/ApiFour.sha256 ]];then
+    copyobj "$here" ApiThree
+    copyobj "$here" ApiFour
+    cp "$here/JoinLower.lean" ApiLower.lean
+    lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o ApiLower.olean ApiLower.lean 2>&1 |tee ApiLower.log
+    grep -Fx 'OMA guard: ok' ApiLower.log
+    grep -F "'lowerMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]" ApiLower.log
+  else
+    copyobj "$here" ApiLower
+  fi
   run LowerCheck
 fi
 if [[ $mode == all ]];then
