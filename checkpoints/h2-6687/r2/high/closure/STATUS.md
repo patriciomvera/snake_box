@@ -7,3 +7,4 @@ The reductions in the parent directory have a source-only replay. This extension
 * Crossing seven awaits a verified producer and downstream application.
 
 The module producer calls Lean importModulesCore, finalizeImport, processCommands and writeModule. The reader is needed for private imports of older non-module objects. Its storage backend compresses only local read-only mappings of verified scratch copies and checks restored blocks. No reader is loaded into stock downstream Lean. Public interfaces depend on private proofs. They do not replace the producer for independent verification. The complete source package and the audit package are separate from the private dependencies.
+* Combined seven producer timed out at 1900 seconds before elaboration. No result credited. Use Y1, Y2, Y3 and Y4 followed by YJoin.
