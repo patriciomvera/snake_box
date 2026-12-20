@@ -8,8 +8,8 @@ The pinned Lean version is 4.33.1 on Linux. The R2 declaration matches Git blob 
 | Five | 16/16 exact port group inputs. Both required leaves and full minimum checked. | See Batch audit logs and the corresponding Api and Audit reports. |
 | Seven | 12/12 exact port group inputs. Both required leaves and full minimum checked. | See Batch audit logs and the corresponding Api and Audit reports. |
 | Six | Triangle and fork leaves, full minimum and stock consumer passed | Six-producer.txt and Six-import.log |
-| High R2.H2 | Checked via highWithForks and also directly via the minima. | HighClosed.log and AuditUpper.log when sealed |
-| R1.H2 | Unconditional local bound checked on the definition slice. | ParentCheck.log and the final Bound and AuditBound logs when sealed |
+| High R2.H2 | Checked via highWithForks and also directly via the minima. | HighClosed.log and AuditUpper.log |
+| R1.H2 | Unconditional local bound checked on the definition slice. | checked-ParentCheck.log, checked-Bound.log and checked-AuditBound.log |
 | Official | Six reductions and four source proofs passed staged lint. No official verdict on H₂. | The local proof uses private compiled imports. No public submission was made. |
 
 ## Replay
@@ -21,3 +21,14 @@ The historical exclusions were checked individually. The new proof uses typed ap
 The checker entry point is tools/check.sh in open-math-agents. It has not accepted the private proof banks. The pinned R2 proposal was unmerged at the last inspection.
 
 The earlier aggregate object and the C3 bank both use the name LowClosed. The final application imports the C3 bank through an isolated path and combines throughThreeApplication with noFour. Only this split route is used by the replay.
+
+## Fresh Linux verification
+
+The full archive assembled from f701a4a04d7af39809513eeff21b4849b71f4edf passed in 49.605 seconds with Lean 4.33.1. This time covers the clean consumer and extraction of the selected external Mathlib objects. The original producer imports are separate. See evidence/clean-H2.log. The checksums in evidence/Q7-H2-SHA256SUMS cover the original downloads, including the unabridged log. The local goals are
+
+    upperMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2
+    verifiedH2 : OMA.R_SnakeInBox_snake_small_dimensions_R1.H2
+    checkedBound : SnakeInBox.LongestSnakeInTheBox 7 ≤ 50
+    'checkedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+For official checking, the first import must be the target module. Only Mathlib imports may follow it under the pinned tools/lint.py. The private Lean modules in the consumer cannot serve as submission imports. The six staged reductions and four source proofs have lint results in ../evidence/preflight.txt. The remaining bank-backed leaves and the lower branch need checker-compatible public source dependencies. A separate attempted check of the parent reduction reported an infrastructure fault cloning Mathlib before it could check that reduction. No official H₂ verdict or submission is recorded here.
