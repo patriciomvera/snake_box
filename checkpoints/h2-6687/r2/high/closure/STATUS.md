@@ -10,3 +10,4 @@ The module producer calls Lean importModulesCore, finalizeImport, processCommand
 * Combined seven producer timed out at 1900 seconds before elaboration. No result credited. Use Y1, Y2, Y3 and Y4 followed by YJoin.
 * The pinned R1.H2 implication from the low and high minima and the pairing proof passed its exact guard and stock import. Both inputs are explicit here.
 * BatchY4 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY4-audit.log.
+* BatchA checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchA-audit.log.
