@@ -11,3 +11,4 @@ The module producer calls Lean importModulesCore, finalizeImport, processCommand
 * The pinned R1.H2 implication from the low and high minima and the pairing proof passed its exact guard and stock import. Both inputs are explicit here.
 * BatchY4 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY4-audit.log.
 * BatchA checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchA-audit.log.
+* BatchY1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY1-audit.log.
