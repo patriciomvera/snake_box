@@ -1,14 +1,27 @@
 # Snake-in-the-Box in Q₇
 
-This snapshot records the crossing exclusions used toward the bound
-`LongestSnakeInTheBox 7 ≤ 50`. Some historical results still need their original proof banks for replay.
-**The exact upstream H₂ statement has not been assembled and audited.**
-There is no claim here of a completed upstream proof or a submission.
+**Lean 4.33.1 verified the unconditional bound locally. Official Left to Solve acceptance remains open.**
 
-The recovered workspace lacks some earlier proof banks. This repository
-therefore cannot independently replay every case. The source directories
-are organized by checkpoint, with separate namespaces on disk for reuse
-of module names. Build from the indicated checkpoint directories.
+The checked application has no crossing, minimum-axis or other hypotheses. It uses the four definitions and the exact H₂ declaration from the pinned upstream sources in a local module. See [the application](checkpoints/h2-6687/r2/high/closure/root/Bound.lean), [the downstream theorem](checkpoints/h2-6687/r2/high/closure/root/AuditBound.lean) and [the recorded axiom audit](checkpoints/h2-6687/r2/high/closure/evidence/checked-AuditBound.log).
+
+```text
+checkedBound : SnakeInBox.LongestSnakeInTheBox 7 ≤ 50
+'checkedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The proof combines the lower minimum classes with two checked derivations of the higher minimum result. One applies six geometric lemmas, the other uses the three minima directly. The [integration record](checkpoints/h2-6687/r2/high/closure/STATUS.md) tracks each input. The [fresh Linux replay](checkpoints/h2-6687/r2/high/closure/evidence/clean-H2.log) used compiled interfaces from previously checked proof banks.
+
+## Verification options
+
+* Check Git files and recorded evidence with `python3 -B checkpoints/h2-local/verify.py`. This runs no Lean jobs.
+* Check the source-only minimum split and geometric reductions with `bash checkpoints/h2-6687/r2/high/check.sh` on the pinned Linux toolchain. This checks only the reduction layer.
+* Recheck the full local theorem with the [private input inventory](checkpoints/h2-local/) and [replay commands](checkpoints/h2-6687/r2/high/closure/README.md). A clone alone lacks the compiled interfaces, Mathlib bundle and original proof banks.
+
+The public checker requires the full pinned project and accepted source dependencies. Its import rules exclude the private interfaces used for local integration. The recorded local result is independent of a future official verdict. No submission is part of this checkpoint.
+
+## Historical crossing proofs
+
+The following table describes the individual proofs and their earlier checkpoints. The integration record above supersedes older progress notes. Source directories use separate paths where the historical proofs reused module names.
 
 | Crossings | Result | Evidence available here |
 |---|---|---|
@@ -37,7 +50,7 @@ The project sources are from Patricio's Q7 checkpoints. Preserve embedded
 attributions and upstream terms. No new license is granted in this snapshot.
 The toolchain and upstream repositories are separate dependencies.
 
-## Restore
+## Restore historical crossing inputs
 
 No public release is attached yet. Large inputs are kept outside Git.
 The manifests identify the exact local candidates. The four copies of the

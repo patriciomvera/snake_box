@@ -1,0 +1,988 @@
+Aesop	Init Aesop.Main Aesop.Frontend Aesop.BuiltinRules
+Aesop.BaseM	Init Aesop.Stats.Basic Aesop.RulePattern.Cache
+Aesop.Builder.Apply	Init Aesop.Builder.Basic Batteries.Lean.Expr
+Aesop.Builder.Basic	Init Aesop.RuleSet.Member Aesop.RuleTac.ElabRuleTerm
+Aesop.Builder.Cases	Init Aesop.Builder.Basic Aesop.RuleTac.Cases Batteries.Lean.Expr
+Aesop.Builder.Constructors	Init Aesop.Builder.Basic
+Aesop.Builder.Default	Init Aesop.Builder.Constructors Aesop.Builder.NormSimp Aesop.Builder.Tactic Aesop.Builder.Apply
+Aesop.Builder.Forward	Init Aesop.Builder.Basic
+Aesop.Builder.NormSimp	Init Aesop.Builder.Basic
+Aesop.Builder.Tactic	Init Aesop.Builder.Basic
+Aesop.Builder.Unfold	Init Aesop.Builder.Basic Aesop.Util.Unfold
+Aesop.BuiltinRules	Init Aesop.BuiltinRules.Assumption Aesop.BuiltinRules.ApplyHyps Aesop.BuiltinRules.DestructProducts Aesop.BuiltinRules.Ext Aesop.BuiltinRules.Intros Aesop.BuiltinRules.Rfl Aesop.BuiltinRules.Split Aesop.BuiltinRules.Subst
+Aesop.BuiltinRules.ApplyHyps	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Assumption	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.DestructProducts	Init Lean.Meta.Tactic.Apply Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Ext	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Intros	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Rfl	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Split	Init Aesop.Frontend.Attribute
+Aesop.BuiltinRules.Subst	Init Aesop.Frontend.Attribute Aesop.RuleTac.Forward.Basic
+Aesop.Check	Init Lean.Data.Options
+Aesop.Constants	Init Aesop.Percent
+Aesop.EMap	Init Aesop.Util.Basic
+Aesop.ElabM	Init Lean.Elab.Term.TermElabM
+Aesop.Exception	Init Lean.Exception
+Aesop.Forward.LevelIndex	Init
+Aesop.Forward.Match	Init Lean.Meta.Tactic.Apply Aesop.Forward.Match.Types Aesop.Rule Aesop.RuleTac.ElabRuleTerm Aesop.Script.SpecificTactics Aesop.RuleTac.Forward.Basic Batteries.Lean.Meta.UnusedNames
+Aesop.Forward.Match.Types	Init Aesop.Rule.Forward
+Aesop.Forward.PremiseIndex	Init
+Aesop.Forward.RuleInfo	Init Aesop.Forward.SlotIndex Aesop.RulePattern Aesop.Util.UnionFind Batteries.Data.Array.Basic
+Aesop.Forward.SlotIndex	Init
+Aesop.Forward.State	Init Aesop.Forward.Match Aesop.EMap
+Aesop.Forward.State.ApplyGoalDiff	Init Aesop.Forward.State Aesop.RuleSet
+Aesop.Forward.State.Initial	Init Aesop.Forward.State Aesop.RuleSet
+Aesop.Forward.State.UpdateGoal	Init Aesop.Tree.TreeM Aesop.Tree.RunMetaM
+Aesop.Forward.Substitution	Init Aesop.Forward.LevelIndex Aesop.Forward.PremiseIndex Aesop.Util.Basic
+Aesop.Frontend	Init Aesop.Frontend.Attribute Aesop.Frontend.Command Aesop.Frontend.RuleExpr Aesop.Frontend.Saturate Aesop.Frontend.Tactic
+Aesop.Frontend.Attribute	Init Aesop.Frontend.Extension Aesop.Frontend.RuleExpr
+Aesop.Frontend.Basic	Init Lean.Elab.Exception
+Aesop.Frontend.Command	Init Aesop.Frontend.Basic Aesop.Stats.Report Aesop.Frontend.Extension Aesop.Frontend.RuleExpr Lean.Elab.Command Batteries.Linter.UnreachableTactic
+Aesop.Frontend.Extension	Init Aesop.Frontend.Extension.Init Lean.Meta.Tactic.Simp.Simproc Lean.Meta.Tactic.Simp.Attr
+Aesop.Frontend.Extension.Init	Init Aesop.RuleSet
+Aesop.Frontend.RuleExpr	Init Aesop.Builder.Cases Aesop.Builder.Default Aesop.Builder.Forward Aesop.Builder.Unfold Aesop.RuleSet.Filter
+Aesop.Frontend.Saturate	Init Aesop.Saturate Aesop.Frontend.Extension Aesop.Builder.Forward Aesop.Stats.File
+Aesop.Frontend.Tactic	Init Aesop.Frontend.RuleExpr Aesop.RuleSet Aesop.Frontend.Extension Batteries.Linter.UnreachableTactic Lean.Elab.SyntheticMVars Lean.Meta.Eval
+Aesop.Index	Init Aesop.Index.Basic Aesop.Index.DiscrTreeConfig Aesop.Index.RulePattern Aesop.Rule.Basic Batteries.Lean.Meta.InstantiateMVars Batteries.Lean.Meta.DiscrTree Batteries.Lean.PersistentHashSet
+Aesop.Index.Basic	Init Aesop.Forward.Substitution
+Aesop.Index.DiscrTreeConfig	Init Lean.Meta.Basic Lean.Meta.DiscrTree.Types Lean.Meta.DiscrTree.Main
+Aesop.Index.Forward	Init Aesop.Forward.Match.Types Batteries.Lean.Meta.DiscrTree
+Aesop.Index.RulePattern	Init Aesop.Util.OrderedHashSet Batteries.Lean.Meta.DiscrTree Aesop.RulePattern
+Aesop.Main	Init Aesop.Search.Main Aesop.Frontend.Tactic Aesop.Stats.Extension Aesop.Stats.File
+Aesop.Nanos	Init Lean.Data.Json.FromToJson.Basic
+Aesop.Options.Internal	Init Aesop.Check Aesop.Options.Public
+Aesop.Options.Public	Init Lean.Data.Options
+Aesop.Percent	Init
+Aesop.Rule	Init Aesop.Rule.Basic
+Aesop.Rule.Basic	Init Aesop.RuleTac.Descr
+Aesop.Rule.Forward	Init Aesop.Forward.RuleInfo Aesop.Percent Aesop.RuleTac.RuleTerm
+Aesop.Rule.Name	Init Lean.Meta.Basic
+Aesop.RulePattern	Init Aesop.BaseM
+Aesop.RulePattern.Cache	Init Aesop.Forward.Substitution Aesop.Rule.Name
+Aesop.RuleSet	Init Aesop.Index Aesop.Index.Forward Aesop.RuleSet.Filter Aesop.RuleSet.Member Aesop.Tree.Data.ForwardRuleMatches Batteries.Lean.PersistentHashMap Batteries.Lean.PersistentHashSet Lean.Meta.Tactic.Simp.Types Lean.Meta.Tactic.Simp.Attr
+Aesop.RuleSet.Filter	Init Aesop.RuleSet.Name Aesop.Rule.Name
+Aesop.RuleSet.Member	Init Aesop.Rule
+Aesop.RuleSet.Name	Init
+Aesop.RuleTac	Init Aesop.RuleTac.Apply Aesop.RuleTac.Basic Aesop.RuleTac.Cases Aesop.RuleTac.Forward Aesop.RuleTac.Preprocess Aesop.RuleTac.Tactic Aesop.RuleTac.Descr
+Aesop.RuleTac.Apply	Init Aesop.RuleTac.Basic Aesop.RuleTac.RuleTerm Aesop.RuleTac.ElabRuleTerm Aesop.Script.SpecificTactics
+Aesop.RuleTac.Basic	Init Aesop.Index.Basic Aesop.Percent Aesop.RuleTac.GoalDiff Aesop.Script.Step Aesop.Options.Internal
+Aesop.RuleTac.Cases	Init Aesop.RuleTac.Basic Aesop.Script.SpecificTactics
+Aesop.RuleTac.Descr	Init Aesop.RuleTac.Basic Aesop.Forward.Match.Types Aesop.Script.CtorNames
+Aesop.RuleTac.ElabRuleTerm	Init Lean.Elab.Tactic.Basic Lean.Meta.Tactic.Simp.Simproc Aesop.ElabM Lean.Elab.Tactic.Simp
+Aesop.RuleTac.Forward	Init Aesop.Forward.Match Aesop.RuleTac.Forward.Basic Batteries.Lean.Meta.UnusedNames Lean.Meta.CollectFVars Lean.Meta.Tactic.Apply
+Aesop.RuleTac.Forward.Basic	Init Aesop.Util.Basic Lean.Meta.Tactic.Clear
+Aesop.RuleTac.GoalDiff	Init Aesop.BaseM
+Aesop.RuleTac.Preprocess	Init Aesop.RuleTac.Basic Aesop.Script.SpecificTactics
+Aesop.RuleTac.RuleTerm	Init Aesop.Rule.Name
+Aesop.RuleTac.Tactic	Init Aesop.RuleTac.Basic
+Aesop.Saturate	Init Aesop.RuleSet Aesop.Script.ScriptM Aesop.Forward.State.Initial Aesop.RuleTac Aesop.Search.Expansion.Basic Aesop.Script.Check Batteries.Data.BinomialHeap.Basic
+Aesop.Script.Check	Init Aesop.Script.UScript Aesop.Check
+Aesop.Script.CtorNames	Init Lean.Meta.Tactic.Induction Aesop.Util.Basic
+Aesop.Script.GoalWithMVars	Init Lean.Meta.Basic Lean.Meta.CollectMVars
+Aesop.Script.Main	Init Aesop.Script.Check Aesop.Stats.Basic Aesop.Options.Internal Batteries.Lean.Meta.SavedState Aesop.Script.OptimizeSyntax Aesop.Script.StructureDynamic Aesop.Script.StructureStatic
+Aesop.Script.OptimizeSyntax	Init Std.Data.HashSet.Basic Lean.Parser.Term.Basic
+Aesop.Script.SScript	Init Aesop.Script.Step Batteries.Tactic.PermuteGoals
+Aesop.Script.ScriptM	Init Aesop.BaseM Aesop.Script.Step
+Aesop.Script.SpecificTactics	Init Lean.Meta.Tactic.Cases Lean.Meta.Tactic.Simp.Types Aesop.Util.Tactic.Ext Aesop.Script.CtorNames Aesop.Script.ScriptM Batteries.Lean.Meta.Inaccessible Aesop.Util.Tactic Aesop.Util.Tactic.Unfold Aesop.Util.Unfold Batteries.Lean.Meta.Basic Lean.Elab.Tactic.RCases Lean.Elab.Tactic.Simp Lean.Meta.Tactic.Split
+Aesop.Script.Step	Init Aesop.Script.Tactic Aesop.Script.TacticState Aesop.Tracing Batteries.Tactic.PermuteGoals Batteries.Lean.Meta.SavedState Aesop.Script.Util Aesop.Util.EqualUpToIds
+Aesop.Script.StructureDynamic	Init Aesop.Script.UScript Aesop.Script.SScript Batteries.Lean.Meta.SavedState Aesop.Script.UScriptToSScript Aesop.Script.Util
+Aesop.Script.StructureStatic	Init Aesop.Script.SScript Aesop.Script.UScript Aesop.Script.UScriptToSScript Aesop.Script.Util
+Aesop.Script.Tactic	Init Lean.Meta.Basic
+Aesop.Script.TacticState	Init Batteries.Lean.Meta.Basic Aesop.Script.GoalWithMVars Lean.Meta.CollectMVars
+Aesop.Script.UScript	Init Aesop.Script.Step Batteries.Lean.Meta.SavedState
+Aesop.Script.UScriptToSScript	Init Aesop.Script.UScript Aesop.Script.SScript
+Aesop.Script.Util	Init Aesop.Util.Basic Batteries.Lean.Meta.SavedState Aesop.Util.EqualUpToIds
+Aesop.Search.ExpandSafePrefix	Init Aesop.Search.Expansion Aesop.Exception
+Aesop.Search.Expansion	Init Aesop.Search.Expansion.Norm Aesop.Tree.AddRapp Aesop.Forward.State.UpdateGoal Aesop.RuleTac Aesop.Search.RuleSelection Batteries.Data.Array.Basic Aesop.Search.Expansion.Basic
+Aesop.Search.Expansion.Basic	Init Aesop.RuleTac.Basic
+Aesop.Search.Expansion.Norm	Init Aesop.Search.SearchM Aesop.Tree.RunMetaM Aesop.Tree.State Batteries.Lean.HashSet Batteries.Lean.Meta.SavedState Aesop.Forward.State.ApplyGoalDiff Aesop.RuleTac Aesop.Search.Expansion.Basic Aesop.Search.Expansion.Simp Aesop.Search.RuleSelection
+Aesop.Search.Expansion.Simp	Init Lean.Meta.Tactic.Simp.SimpAll
+Aesop.Search.Main	Init Aesop.Script.Main Aesop.Search.ExpandSafePrefix Aesop.Tree.Check Aesop.Tree.ExtractProof Aesop.Tree.ExtractScript Aesop.Tree.Tracing Aesop.Frontend.Extension Aesop.Search.Queue Aesop.Tree.Free Aesop.Tree.Stats
+Aesop.Search.Queue	Init Aesop.Search.Queue.Class Batteries.Data.BinomialHeap.Basic
+Aesop.Search.Queue.Class	Init Aesop.Tree.Data
+Aesop.Search.RuleSelection	Init Aesop.Tree.RunMetaM Aesop.Search.SearchM
+Aesop.Search.SearchM	Init Aesop.Search.Queue.Class Aesop.Tree.TreeM
+Aesop.Stats.Basic	Init Aesop.Rule.Name Aesop.Tracing Aesop.Options.Public
+Aesop.Stats.Extension	Init Aesop.Stats.Basic
+Aesop.Stats.File	Init Aesop.Stats.Basic
+Aesop.Stats.Report	Init Aesop.Percent Aesop.Stats.Extension
+Aesop.Tracing	Init Aesop.Util.Basic
+Aesop.Tree.AddRapp	Init Aesop.Tree.TreeM Batteries.Lean.Meta.SavedState Aesop.Forward.State.ApplyGoalDiff Aesop.Tree.Traversal Aesop.Util.UnionFind
+Aesop.Tree.Check	Init Aesop.Tree.TreeM Batteries.Lean.HashSet Batteries.Lean.Meta.SavedState Aesop.Tree.RunMetaM Aesop.Tree.State Batteries.Data.Array.Basic
+Aesop.Tree.Data	Init Aesop.Tree.Data.ForwardRuleMatches Aesop.Tree.UnsafeQueue Aesop.Forward.State Aesop.Constants Batteries.Data.Array.Basic
+Aesop.Tree.Data.ForwardRuleMatches	Init Aesop.Rule Aesop.Forward.Match
+Aesop.Tree.ExtractProof	Init Aesop.Tree.TreeM Batteries.Lean.Meta.SavedState
+Aesop.Tree.ExtractScript	Init Aesop.Script.UScript Aesop.Tree.TreeM
+Aesop.Tree.Free	Init Aesop.Tree.TreeM
+Aesop.Tree.RunMetaM	Init Aesop.Tree.Data
+Aesop.Tree.State	Init Aesop.Tree.Traversal
+Aesop.Tree.Stats	Init Aesop.Tree.TreeM Aesop.Tree.Traversal
+Aesop.Tree.Tracing	Init Aesop.Tree.RunMetaM Batteries.Lean.Meta.SavedState Batteries.Data.Array.Basic
+Aesop.Tree.Traversal	Init Aesop.Tree.Data
+Aesop.Tree.TreeM	Init Aesop.RuleSet Aesop.Tree.Data Aesop.Forward.State.Initial
+Aesop.Tree.UnsafeQueue	Init Aesop.Rule Aesop.Constants
+Aesop.Util.Basic	Init Aesop.Nanos Aesop.Util.UnorderedArraySet Lean.Meta.DiscrTree.Util Lean.Meta.Tactic.Simp.SimpTheorems Lean.Util.ForEachExpr Lean.Elab.Tactic.Basic Aesop.Index.DiscrTreeConfig Lean.Meta.Tactic.TryThis
+Aesop.Util.EqualUpToIds	Init Batteries.Lean.Meta.Basic
+Aesop.Util.OrderedHashSet	Init Std.Data.HashSet.Basic
+Aesop.Util.Tactic	Init Lean.Meta.Basic Lean.Meta.Tactic.Assert
+Aesop.Util.Tactic.Ext	Init Aesop.Tracing Lean.Elab.Tactic.Ext Lean.Meta.Tactic.Intro
+Aesop.Util.Tactic.Unfold	Init Aesop.Util.Unfold Lean.Elab.Tactic.Basic Lean.Message
+Aesop.Util.Unfold	Init Lean.Meta.Tactic.Simp.Main Lean.Meta.Tactic.Delta Lean.Meta.WHNF
+Aesop.Util.UnionFind	Init Std.Data.HashMap.Basic
+Aesop.Util.UnorderedArraySet	Init Batteries.Data.Array.Merge Lean.Message
+AllCrossings	Init CrossingCaps
+Batteries.Classes.Order	Init Batteries.Tactic.Basic Batteries.Tactic.SeqFocus
+Batteries.CodeAction	Init Batteries.CodeAction.Attr Batteries.CodeAction.Basic Batteries.CodeAction.Misc Batteries.CodeAction.Match
+Batteries.CodeAction.Attr	Init Lean.Server.CodeActions.Basic Lean.Compiler.IR.CompilerM
+Batteries.CodeAction.Basic	Init Lean.Elab.BuiltinTerm Lean.Elab.BuiltinNotation Lean.Server.InfoUtils Lean.Server.CodeActions.Provider Batteries.CodeAction.Attr
+Batteries.CodeAction.Deprecated	Init Lean.Server.CodeActions.Provider
+Batteries.CodeAction.Match	Init Batteries.CodeAction.Misc Batteries.Data.List.Basic
+Batteries.CodeAction.Misc	Init Lean.Elab.Tactic.Induction Batteries.Lean.Position Batteries.CodeAction.Attr Lean.Server.CodeActions.Provider
+Batteries.Control.AlternativeMonad	Init Batteries.Control.Lemmas Batteries.Control.OptionT Init.Control.Option Init.Control.State Init.Control.Reader Init.Control.StateRef Lean.Meta.Basic
+Batteries.Control.ForInStep.Basic	Init
+Batteries.Control.ForInStep.Lemmas	Init Batteries.Control.ForInStep.Basic
+Batteries.Control.LawfulMonadState	Init Init.Control.StateRef
+Batteries.Control.Lemmas	Init Init.Control.Reader Init.Control.State
+Batteries.Control.Nondet.Basic	Init Batteries.Tactic.Lint.Misc Batteries.Data.MLList.Basic Lean.Util.MonadBacktrack
+Batteries.Control.OptionT	Init Batteries.Control.LawfulMonadState Init.Control.Option
+Batteries.Data.Array.Basic	Init Batteries.Tactic.Alias Batteries.Data.UInt
+Batteries.Data.Array.Merge	Init
+Batteries.Data.BinomialHeap.Basic	Init Batteries.Classes.Order Batteries.Control.ForInStep.Basic
+Batteries.Data.Fin.Basic	Init Batteries.Data.Nat.Lemmas
+Batteries.Data.Fin.Lemmas	Init Batteries.Data.Fin.Basic Batteries.Data.Nat.Lemmas Batteries.Data.List.Basic Batteries.Util.ProofWanted Batteries.Tactic.Alias
+Batteries.Data.List.Basic	Init Batteries.Tactic.Alias
+Batteries.Data.List.Count	Init Batteries.Data.List.Lemmas
+Batteries.Data.List.Lemmas	Init Batteries.Control.ForInStep.Lemmas Batteries.Data.List.Basic
+Batteries.Data.List.Pairwise	Init Batteries.Data.List.Basic
+Batteries.Data.List.Perm	Init Batteries.Tactic.Alias Batteries.Data.List.Count Batteries.Util.ProofWanted
+Batteries.Data.MLList.Basic	Init Batteries.Control.AlternativeMonad
+Batteries.Data.Nat.Basic	Init
+Batteries.Data.Nat.Lemmas	Init Batteries.Tactic.Alias Batteries.Data.Nat.Basic
+Batteries.Data.UInt	Init Batteries.Classes.Order
+Batteries.Lean.AttributeExtra	Init Batteries.Lean.TagAttribute Std.Data.HashMap.Basic
+Batteries.Lean.Except	Init Lean.Util.Trace
+Batteries.Lean.Expr	Init Lean.Elab.Term Lean.Elab.Binders
+Batteries.Lean.HashSet	Init Std.Data.HashSet.Basic
+Batteries.Lean.Meta.Basic	Init Lean.Meta.Tactic.Intro Lean.Meta.SynthInstance
+Batteries.Lean.Meta.DiscrTree	Init Lean.Meta.DiscrTree Batteries.Data.Array.Merge Batteries.Lean.Meta.Expr Batteries.Lean.PersistentHashMap
+Batteries.Lean.Meta.Expr	Init Lean.Expr
+Batteries.Lean.Meta.Inaccessible	Init Lean.Meta.Basic
+Batteries.Lean.Meta.InstantiateMVars	Init Batteries.Lean.Meta.Basic
+Batteries.Lean.Meta.SavedState	Init Batteries.Lean.Meta.Basic Batteries.Lean.MonadBacktrack
+Batteries.Lean.Meta.UnusedNames	Init Lean.LocalContext
+Batteries.Lean.MonadBacktrack	Init Lean.Util.MonadBacktrack
+Batteries.Lean.NameMapAttribute	Init Lean.Attributes
+Batteries.Lean.PersistentHashMap	Init Lean.Data.PersistentHashMap
+Batteries.Lean.PersistentHashSet	Init Lean.Data.PersistentHashSet
+Batteries.Lean.Position	Init Lean.Syntax Lean.Data.Lsp.Utf16
+Batteries.Lean.Syntax	Init Lean.Syntax
+Batteries.Lean.TagAttribute	Init Lean.Attributes
+Batteries.Linter	Init Batteries.Linter.UnreachableTactic Batteries.Linter.UnnecessarySeqFocus
+Batteries.Linter.UnnecessarySeqFocus	Init Lean.Elab.Command Batteries.Lean.AttributeExtra Lean.Linter.Basic
+Batteries.Linter.UnreachableTactic	Init Lean.Elab.Command Lean.Parser.Syntax Init.Try Batteries.Tactic.Unreachable Lean.Linter.Basic
+Batteries.Logic	Init Batteries.Tactic.Alias
+Batteries.Tactic.Alias	Init Lean.Elab.Command Lean.Elab.DeclarationRange Lean.Compiler.NoncomputableAttr Lean.DocString Batteries.CodeAction.Deprecated
+Batteries.Tactic.Basic	Init Lean.Elab.Tactic.ElabTerm Batteries.Linter Batteries.Tactic.Init Batteries.Tactic.SeqFocus Batteries.Util.ProofWanted
+Batteries.Tactic.Case	Init Lean.Elab.Tactic.BuiltinTactic Lean.Elab.Tactic.RenameInaccessibles
+Batteries.Tactic.Congr	Init Lean.Meta.Tactic.Congr Lean.Elab.Tactic.Config Lean.Elab.Tactic.Ext Lean.Elab.Tactic.RCases Lean.Elab.ConfigEval
+Batteries.Tactic.Exact	Init Batteries.Tactic.Alias
+Batteries.Tactic.GeneralizeProofs	Init Lean.Elab.Tactic.Location Lean.Elab.Tactic.Config Lean.Elab.ConfigEval Batteries.Lean.Expr
+Batteries.Tactic.HelpCmd	Init Lean.Elab.Syntax Lean.DocString Batteries.Util.LibraryNote
+Batteries.Tactic.Init	Init Lean.Elab.Tactic.ElabTerm Lean.Meta.MatchUtil
+Batteries.Tactic.Lint	Init Batteries.Tactic.Lint.Basic Batteries.Tactic.Lint.Misc Batteries.Tactic.Lint.Simp Batteries.Tactic.Lint.TypeClass Batteries.Tactic.Lint.Frontend
+Batteries.Tactic.Lint.Basic	Init Lean.Structure Lean.Elab.InfoTree.Main Lean.Elab.Exception Lean.ExtraModUses
+Batteries.Tactic.Lint.Frontend	Init Lean.Elab.Command Batteries.Tactic.Lint.Basic
+Batteries.Tactic.Lint.Misc	Init Lean.Util.CollectFVars Lean.Util.CollectLevelParams Lean.Util.ForEachExpr Lean.Meta.Check Lean.Meta.Instances Lean.Util.Recognizers Lean.Linter.Deprecated Lean.DocString Batteries.Tactic.Lint.Basic
+Batteries.Tactic.Lint.Simp	Init Lean.Meta.Tactic.Simp.Main Batteries.Tactic.Lint.Basic Batteries.Tactic.OpenPrivate Batteries.Util.LibraryNote Lean.Meta.Tactic.Simp.SimpTheorems
+Batteries.Tactic.Lint.TypeClass	Init Lean.Meta.Instances Batteries.Tactic.Lint.Basic
+Batteries.Tactic.OpenPrivate	Init Lean.Elab.Command Lean.Util.FoldConsts Lean.Parser.Module
+Batteries.Tactic.PermuteGoals	Init Lean.Elab.Tactic.Basic
+Batteries.Tactic.SeqFocus	Init Lean.Elab.Tactic.Basic
+Batteries.Tactic.Trans	Init Lean.Elab.Tactic.ElabTerm
+Batteries.Tactic.Unreachable	Init Lean.Elab.Tactic.Basic
+Batteries.Util.Cache	Init Lean.Meta.DiscrTree
+Batteries.Util.ExtendedBinder	Init
+Batteries.Util.LibraryNote	Init Lean.Elab.Command
+Batteries.Util.ProofWanted	Init Batteries.Tactic.Lint.Misc Lean.Elab.Command Lean.Elab.Term Lean.Meta.Tactic.TryThis Batteries.Lean.Syntax
+CheckedJoins	Init Join56
+Children	Init Root
+CountTransport	Init AllCrossings
+CrossingCaps	Init OneCrossing
+Distinct	Init Families
+Families	Init Children
+Glue	Init Lean
+ImportGraph.Graph.TransitiveClosure	Init Lean.Data.NameMap.Basic
+ImportGraph.Imports.ImportGraph	Init Lean.Environment Lean.Data.NameMap.Basic
+ImportGraph.Imports.Redundant	Init Lean.Environment Lean.Data.NameMap.Basic Lean.CoreM ImportGraph.Imports.ImportGraph
+ImportGraph.Imports.RequiredModules	Init Lean.CoreM Lean.Data.NameMap.Basic Lean.Environment ImportGraph.Lean.Environment
+ImportGraph.Lean.Environment	Init Lean.Environment
+ImportGraph.Tools	Init ImportGraph.Tools.FindHome ImportGraph.Tools.ImportDiff ImportGraph.Tools.MinImports ImportGraph.Tools.RedundantImports
+ImportGraph.Tools.FindHome	Init Lean.Elab.Command Lean.Widget.UserWidget ImportGraph.Imports.RequiredModules ImportGraph.Imports.ImportGraph ImportGraph.Graph.TransitiveClosure
+ImportGraph.Tools.ImportDiff	Init Lean.Elab.Command Lean.Widget.UserWidget ImportGraph.Imports.ImportGraph
+ImportGraph.Tools.MinImports	Init Lean.Elab.Command Lean.Widget.UserWidget ImportGraph.Imports.RequiredModules ImportGraph.Imports.Redundant
+ImportGraph.Tools.RedundantImports	Init Lean.Elab.Command Lean.Widget.UserWidget ImportGraph.Imports.Redundant
+Join56	Init Families CountTransport Residual
+LeanSearchClient	Init LeanSearchClient.Basic LeanSearchClient.Syntax LeanSearchClient.LoogleSyntax
+LeanSearchClient.Basic	Init Lean.Data.Options
+LeanSearchClient.LoogleSyntax	Init Lean.Elab.Tactic.Meta Lean.Parser.Basic Lean.Meta.Tactic.TryThis LeanSearchClient.Basic LeanSearchClient.Syntax
+LeanSearchClient.Syntax	Init Lean.Elab.Tactic.Meta Lean.Meta.Tactic.TryThis LeanSearchClient.Basic Lean.Server.Utils Lean.Elab.Command
+Mathlib.Algebra.BigOperators.Group.Finset.Basic	Init Mathlib.Algebra.BigOperators.Group.Finset.Defs Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Sum
+Mathlib.Algebra.BigOperators.Group.Finset.Defs	Init Mathlib.Algebra.Group.Equiv.Opposite Mathlib.Algebra.Group.TypeTags.Basic Mathlib.Algebra.BigOperators.Group.Multiset.Defs Mathlib.Data.Fintype.Sets Mathlib.Data.Multiset.Bind Mathlib.Tactic.ToDual
+Mathlib.Algebra.BigOperators.Group.Finset.Piecewise	Init Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Finset.Piecewise
+Mathlib.Algebra.BigOperators.Group.Finset.Sigma	Init Mathlib.Data.Finset.Sigma Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.BigOperators.Group.List.Basic	Init Mathlib.Algebra.Divisibility.Basic Mathlib.Algebra.Group.Hom.Defs Mathlib.Algebra.BigOperators.Group.List.Defs Mathlib.Data.List.TakeDrop Mathlib.Data.List.Forall2 Mathlib.Data.List.Perm.Basic Mathlib.Algebra.Group.Basic Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.Group.Int.Defs Mathlib.Order.Basic
+Mathlib.Algebra.BigOperators.Group.List.Defs	Init Mathlib.Algebra.Group.Defs Batteries.Data.List.Lemmas
+Mathlib.Algebra.BigOperators.Group.List.Lemmas	Init Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Algebra.Divisibility.Basic Mathlib.Algebra.Group.Int.Units Mathlib.Data.List.Dedup Mathlib.Data.List.Flatten Mathlib.Data.List.Pairwise Mathlib.Data.List.Perm.Basic Mathlib.Data.List.Range Mathlib.Data.List.Rotate Mathlib.Data.List.ProdSigma Mathlib.Algebra.Group.Opposite
+Mathlib.Algebra.BigOperators.Group.Multiset.Basic	Init Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Algebra.BigOperators.Group.Multiset.Defs Mathlib.Algebra.Group.Prod Mathlib.Algebra.Order.Group.Multiset Mathlib.Algebra.Order.Sub.Unbundled.Basic
+Mathlib.Algebra.BigOperators.Group.Multiset.Defs	Init Mathlib.Algebra.BigOperators.Group.List.Defs Mathlib.Algebra.Group.Basic Mathlib.Data.Multiset.Basic Mathlib.Data.Multiset.Filter
+Mathlib.Algebra.BigOperators.Option	Init Mathlib.Data.Finset.Option Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.CharZero.Defs	Init Mathlib.Data.Int.Cast.Defs Mathlib.Logic.Basic
+Mathlib.Algebra.Divisibility.Basic	Init Mathlib.Algebra.Group.Opposite Mathlib.Tactic.Common Batteries.Tactic.SeqFocus
+Mathlib.Algebra.Divisibility.Hom	Init Mathlib.Algebra.Divisibility.Basic Mathlib.Algebra.Group.Hom.Defs
+Mathlib.Algebra.Divisibility.Units	Init Mathlib.Algebra.Divisibility.Basic Mathlib.Algebra.Group.Units.Basic
+Mathlib.Algebra.Group.Action.Defs	Init Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Opposites Mathlib.Tactic.Spread Mathlib.Logic.Function.Iterate
+Mathlib.Algebra.Group.Action.Faithful	Init Mathlib.Algebra.Group.Action.Defs
+Mathlib.Algebra.Group.Action.Pi	Init Mathlib.Algebra.Group.Action.Faithful Mathlib.Algebra.Group.Pi.Basic Mathlib.Data.Set.Piecewise
+Mathlib.Algebra.Group.Basic	Init Aesop Mathlib.Algebra.Group.Defs Mathlib.Data.Int.Init Mathlib.Logic.Function.Iterate Mathlib.Tactic.SimpRw Mathlib.Tactic.SplitIfs
+Mathlib.Algebra.Group.Commute.Defs	Init Mathlib.Algebra.Group.Semiconj.Defs
+Mathlib.Algebra.Group.Commute.Units	Init Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.Semiconj.Units
+Mathlib.Algebra.Group.Defs	Init Batteries.Logic Batteries.Util.LibraryNote Mathlib.Algebra.Notation.Defs Mathlib.Algebra.Regular.Defs Mathlib.Data.Int.Notation Mathlib.Data.Nat.BinaryRec Mathlib.Tactic.MkIffOfInductiveProp Mathlib.Tactic.OfNat Mathlib.Data.Nat.Notation Mathlib.Tactic.Simps.Basic Mathlib.Tactic.AdaptationNote Mathlib.Tactic.CrossRefAttribute
+Mathlib.Algebra.Group.Embedding	Init Mathlib.Logic.Embedding.Basic Mathlib.Algebra.Group.Defs
+Mathlib.Algebra.Group.End	Init Mathlib.Algebra.Group.Equiv.TypeTags Mathlib.Algebra.Group.Pi.Basic Mathlib.Algebra.Group.Prod Mathlib.Algebra.Group.Units.Equiv Mathlib.Data.Set.Basic Mathlib.Tactic.Common Mathlib.Tactic.Attr.Register
+Mathlib.Algebra.Group.Equiv.Basic	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Group.Hom.Basic Mathlib.Logic.Equiv.Basic Mathlib.Tactic.Spread
+Mathlib.Algebra.Group.Equiv.Defs	Init Mathlib.Algebra.Group.Hom.Defs Mathlib.Logic.Equiv.Defs
+Mathlib.Algebra.Group.Equiv.Opposite	Init Mathlib.Algebra.Group.Equiv.Basic Mathlib.Algebra.Group.Opposite
+Mathlib.Algebra.Group.Equiv.TypeTags	Init Mathlib.Algebra.Group.TypeTags.Hom Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Notation.Prod Mathlib.Tactic.Spread
+Mathlib.Algebra.Group.Even	Init Mathlib.Algebra.Group.Equiv.Basic Mathlib.Algebra.Group.Equiv.Opposite Mathlib.Algebra.Group.TypeTags.Basic Mathlib.Data.Set.Operations
+Mathlib.Algebra.Group.Fin.Basic	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.NeZero Mathlib.Data.Nat.Cast.Defs Mathlib.Data.Fin.Rev
+Mathlib.Algebra.Group.Hom.Basic	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.Group.Hom.Defs
+Mathlib.Algebra.Group.Hom.Defs	Init Mathlib.Algebra.Group.Defs Mathlib.Algebra.Notation.Pi.Defs Mathlib.Data.FunLike.Basic Mathlib.Logic.Function.Iterate
+Mathlib.Algebra.Group.Hom.Instances	Init Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.Group.InjSurj Mathlib.Algebra.Group.Pi.Basic Mathlib.Tactic.FastInstance
+Mathlib.Algebra.Group.InjSurj	Init Mathlib.Algebra.Group.Defs Mathlib.Logic.Function.Basic Mathlib.Tactic.Spread
+Mathlib.Algebra.Group.Int.Defs	Init Mathlib.Algebra.Group.Defs
+Mathlib.Algebra.Group.Int.Even	Init Mathlib.Algebra.Group.Int.Defs Mathlib.Algebra.Group.Nat.Even Mathlib.Data.Int.Sqrt
+Mathlib.Algebra.Group.Int.Units	Init Mathlib.Tactic.Tauto Mathlib.Algebra.Group.Int.Defs Mathlib.Algebra.Group.Basic Mathlib.Algebra.Group.Nat.Units
+Mathlib.Algebra.Group.ModEq	Init Mathlib.Algebra.Group.Hom.Defs Mathlib.Algebra.Group.Torsion Mathlib.Tactic.TermCongr Mathlib.Tactic.Use
+Mathlib.Algebra.Group.Nat.Defs	Init Mathlib.Algebra.Group.Defs
+Mathlib.Algebra.Group.Nat.Even	Init Mathlib.Algebra.Group.Even Mathlib.Algebra.Group.Nat.Defs Mathlib.Data.Nat.Sqrt Mathlib.Tactic.Attr.Register
+Mathlib.Algebra.Group.Nat.Hom	Init Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.Group.TypeTags.Hom Mathlib.Tactic.Spread
+Mathlib.Algebra.Group.Nat.Units	Init Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.Group.Units.Defs Mathlib.Logic.Unique
+Mathlib.Algebra.Group.Opposite	Init Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.InjSurj Mathlib.Algebra.Group.Torsion Mathlib.Algebra.Opposites Mathlib.Tactic.Conv
+Mathlib.Algebra.Group.Pi.Basic	Init Mathlib.Algebra.Group.Defs Mathlib.Algebra.Notation.Pi.Basic Mathlib.Data.Sum.Basic Mathlib.Logic.Unique Mathlib.Tactic.Spread
+Mathlib.Algebra.Group.Prod	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.Group.Opposite Mathlib.Algebra.Group.Torsion Mathlib.Algebra.Group.Units.Hom Mathlib.Algebra.Notation.Pi.Defs Mathlib.Algebra.Notation.Prod Mathlib.Logic.Equiv.Prod Mathlib.Tactic.TermCongr
+Mathlib.Algebra.Group.Semiconj.Defs	Init Mathlib.Algebra.Group.Defs Mathlib.Order.Defs.Unbundled
+Mathlib.Algebra.Group.Semiconj.Units	Init Mathlib.Algebra.Group.Semiconj.Defs Mathlib.Algebra.Group.Units.Basic
+Mathlib.Algebra.Group.Torsion	Init Mathlib.Algebra.Group.Basic Mathlib.Tactic.MkIffOfInductiveProp
+Mathlib.Algebra.Group.TypeTags.Basic	Init Mathlib.Algebra.Group.Torsion Mathlib.Algebra.Notation.Pi.Basic Mathlib.Data.FunLike.Basic Mathlib.Logic.Function.Iterate Mathlib.Logic.Equiv.Defs
+Mathlib.Algebra.Group.TypeTags.Hom	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.Group.TypeTags.Basic
+Mathlib.Algebra.Group.Units.Basic	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.Units.Defs Mathlib.Logic.Unique Mathlib.Tactic.Lift Mathlib.Tactic.Subsingleton Mathlib.Tactic.Attr.Core Mathlib.Tactic.Attr.Register
+Mathlib.Algebra.Group.Units.Defs	Init Mathlib.Algebra.Group.Commute.Defs
+Mathlib.Algebra.Group.Units.Equiv	Init Mathlib.Algebra.Group.Equiv.Basic Mathlib.Algebra.Group.Units.Hom
+Mathlib.Algebra.Group.Units.Hom	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.Group.Units.Basic
+Mathlib.Algebra.Group.WithOne.Defs	Init Mathlib.Algebra.Group.Defs Mathlib.Data.Option.Basic Mathlib.Logic.Nontrivial.Basic Mathlib.Tactic.Common
+Mathlib.Algebra.Group.WithOne.Map	Init Mathlib.Algebra.Group.WithOne.Defs Mathlib.Data.Option.NAry
+Mathlib.Algebra.GroupWithZero.Basic	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.GroupWithZero.NeZero Mathlib.Logic.Unique Mathlib.Tactic.Conv Batteries.Tactic.SeqFocus
+Mathlib.Algebra.GroupWithZero.Commute	Init Mathlib.Algebra.GroupWithZero.Semiconj Mathlib.Algebra.Group.Commute.Units Mathlib.Tactic.Nontriviality
+Mathlib.Algebra.GroupWithZero.Defs	Init Mathlib.Algebra.Group.Defs Mathlib.Logic.Nontrivial.Defs Mathlib.Logic.Basic Batteries.Tactic.SeqFocus
+Mathlib.Algebra.GroupWithZero.Divisibility	Init Mathlib.Algebra.GroupWithZero.Units.Basic Mathlib.Algebra.Divisibility.Units Mathlib.Data.Nat.Basic
+Mathlib.Algebra.GroupWithZero.Equiv	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.GroupWithZero.Hom
+Mathlib.Algebra.GroupWithZero.Hom	Init Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.GroupWithZero.Basic
+Mathlib.Algebra.GroupWithZero.InjSurj	Init Mathlib.Algebra.Group.InjSurj Mathlib.Algebra.GroupWithZero.NeZero
+Mathlib.Algebra.GroupWithZero.Nat	Init Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.GroupWithZero.Defs Mathlib.Tactic.Spread
+Mathlib.Algebra.GroupWithZero.NeZero	Init Mathlib.Algebra.GroupWithZero.Defs Mathlib.Algebra.NeZero
+Mathlib.Algebra.GroupWithZero.Regular	Init Mathlib.Algebra.GroupWithZero.Defs Mathlib.Tactic.Push
+Mathlib.Algebra.GroupWithZero.Semiconj	Init Mathlib.Algebra.GroupWithZero.Units.Basic Mathlib.Algebra.Group.Semiconj.Units
+Mathlib.Algebra.GroupWithZero.Units.Basic	Init Mathlib.Algebra.Group.Units.Basic Mathlib.Algebra.GroupWithZero.Basic Mathlib.Data.Nat.Basic Mathlib.Lean.Meta.CongrTheorems Mathlib.Tactic.Contrapose Mathlib.Tactic.Spread Mathlib.Tactic.Convert Mathlib.Tactic.Nontriviality
+Mathlib.Algebra.GroupWithZero.WithZero	Init Mathlib.Algebra.Group.TypeTags.Basic Mathlib.Algebra.Group.WithOne.Defs Mathlib.Algebra.GroupWithZero.Equiv Mathlib.Algebra.GroupWithZero.Units.Basic Mathlib.Data.Nat.Cast.Defs Mathlib.Data.Option.NAry
+Mathlib.Algebra.NeZero	Init Mathlib.Logic.Basic Mathlib.Order.Defs.PartialOrder
+Mathlib.Algebra.Notation.Defs	Init Mathlib.Tactic.Simps.NotationClass Mathlib.Tactic.ToAdditive
+Mathlib.Algebra.Notation.Pi.Basic	Init Mathlib.Algebra.Notation.Pi.Defs Mathlib.Logic.Function.Basic
+Mathlib.Algebra.Notation.Pi.Defs	Init Mathlib.Algebra.Notation.Defs Mathlib.Tactic.Push.Attr Mathlib.Logic.Function.Defs Batteries.Tactic.Alias
+Mathlib.Algebra.Notation.Prod	Init Mathlib.Algebra.Notation.Defs Mathlib.Data.Prod.Basic
+Mathlib.Algebra.Opposites	Init Mathlib.Algebra.Group.Defs Mathlib.Logic.Equiv.Defs Batteries.Tactic.Lint.Simp
+Mathlib.Algebra.Order.AddGroupWithTop	Init Mathlib.Algebra.CharZero.Defs Mathlib.Algebra.Group.Hom.Defs Mathlib.Algebra.Order.Monoid.Canonical.Defs Mathlib.Algebra.Order.Monoid.WithTop Mathlib.Algebra.Regular.Basic
+Mathlib.Algebra.Order.Group.Defs	Init Mathlib.Algebra.Order.Group.Unbundled.Basic Mathlib.Algebra.Order.Monoid.Defs Mathlib.Algebra.Order.Sub.Defs
+Mathlib.Algebra.Order.Group.Int	Init Mathlib.Algebra.Group.Int.Defs Mathlib.Algebra.Order.Monoid.Defs
+Mathlib.Algebra.Order.Group.Lattice	Init Mathlib.Algebra.Order.Group.OrderIso
+Mathlib.Algebra.Order.Group.Multiset	Init Mathlib.Algebra.Group.Hom.Defs Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.Order.Sub.Defs Mathlib.Data.Multiset.Fold
+Mathlib.Algebra.Order.Group.Nat	Init Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.Order.Monoid.Canonical.Defs Mathlib.Algebra.Order.Sub.Defs
+Mathlib.Algebra.Order.Group.OrderIso	Init Mathlib.Algebra.Group.Units.Equiv Mathlib.Algebra.Order.Group.Unbundled.Basic Mathlib.Order.Hom.Basic
+Mathlib.Algebra.Order.Group.Synonym	Init Mathlib.Algebra.Group.Defs Mathlib.Order.OrderDual Mathlib.Order.Lex
+Mathlib.Algebra.Order.Group.Unbundled.Abs	Init Mathlib.Algebra.Group.Even Mathlib.Algebra.Group.Pi.Basic Mathlib.Algebra.Order.Group.Lattice Mathlib.Tactic.ToDual
+Mathlib.Algebra.Order.Group.Unbundled.Basic	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Algebra.Order.Sub.Defs
+Mathlib.Algebra.Order.Group.Unbundled.Int	Init Mathlib.Algebra.Order.Group.Unbundled.Abs Mathlib.Algebra.Group.Int.Defs Mathlib.Data.Int.Basic
+Mathlib.Algebra.Order.Group.Units	Init Mathlib.Algebra.Order.Monoid.Defs Mathlib.Algebra.Order.Monoid.Units
+Mathlib.Algebra.Order.GroupWithZero.Basic	Init Mathlib.Algebra.GroupWithZero.Units.Basic Mathlib.Algebra.Notation.Pi.Defs Mathlib.Algebra.Order.GroupWithZero.Defs Mathlib.Algebra.Order.ZeroLEOne Mathlib.Tactic.Bound.Attribute Mathlib.Tactic.Monotonicity.Attr Mathlib.Data.Set.Function Mathlib.Data.Int.Order.Basic Mathlib.Util.CompileInductive
+Mathlib.Algebra.Order.GroupWithZero.Canonical	Init Mathlib.Algebra.Group.WithOne.Map Mathlib.Algebra.GroupWithZero.InjSurj Mathlib.Algebra.GroupWithZero.Regular Mathlib.Algebra.GroupWithZero.WithZero Mathlib.Algebra.Order.AddGroupWithTop Mathlib.Algebra.Order.Group.Defs Mathlib.Algebra.Order.Group.Int Mathlib.Algebra.Order.Group.Units Mathlib.Algebra.Order.GroupWithZero.Basic Mathlib.Algebra.Order.Monoid.OrderDual Mathlib.Algebra.Order.Monoid.TypeTags Mathlib.Data.Int.Basic Mathlib.Data.Set.Function
+Mathlib.Algebra.Order.GroupWithZero.Defs	Init Mathlib.Algebra.Order.Monoid.Unbundled.Defs Mathlib.Tactic.MkIffOfInductiveProp Mathlib.Util.Notation3
+Mathlib.Algebra.Order.GroupWithZero.Synonym	Init Mathlib.Algebra.GroupWithZero.Defs Mathlib.Algebra.Order.Group.Synonym
+Mathlib.Algebra.Order.Hom.Monoid	Init Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Group.Hom.Basic Mathlib.Algebra.Order.Group.Unbundled.Basic Mathlib.Algebra.Order.Monoid.OrderDual Mathlib.Order.Hom.Basic
+Mathlib.Algebra.Order.Hom.MonoidWithZero	Init Mathlib.Algebra.Order.GroupWithZero.Canonical Mathlib.Algebra.Order.Hom.Monoid
+Mathlib.Algebra.Order.Hom.Ring	Init Mathlib.Algebra.Order.Hom.MonoidWithZero Mathlib.Algebra.Ring.Equiv
+Mathlib.Algebra.Order.IsBotOne	Init Mathlib.Algebra.Order.ZeroLEOne Mathlib.Order.BoundedOrder.Lattice
+Mathlib.Algebra.Order.Monoid.Canonical.Defs	Init Mathlib.Algebra.Group.Units.Basic Mathlib.Algebra.Order.Monoid.Defs Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.NeZero Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Interval.Set.Defs
+Mathlib.Algebra.Order.Monoid.Defs	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+Mathlib.Algebra.Order.Monoid.NatCast	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Algebra.Order.ZeroLEOne Mathlib.Data.Nat.Cast.Defs
+Mathlib.Algebra.Order.Monoid.OrderDual	Init Mathlib.Algebra.Order.Group.Synonym Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual Mathlib.Algebra.Order.Monoid.Defs
+Mathlib.Algebra.Order.Monoid.TypeTags	Init Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags Mathlib.Algebra.Order.Monoid.Canonical.Defs
+Mathlib.Algebra.Order.Monoid.Unbundled.Basic	Init Mathlib.Algebra.Order.Monoid.Unbundled.Defs Mathlib.Algebra.Order.IsBotOne Mathlib.Data.Ordering.Basic Mathlib.Order.MinMax Mathlib.Tactic.Contrapose Mathlib.Tactic.Use Mathlib.Tactic.GRewrite
+Mathlib.Algebra.Order.Monoid.Unbundled.Defs	Init Mathlib.Algebra.Group.Basic Mathlib.Order.Basic Mathlib.Order.Monotone.Defs
+Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Order.MinMax
+Mathlib.Algebra.Order.Monoid.Unbundled.MinMax	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual	Init Mathlib.Algebra.Order.Group.Synonym Mathlib.Algebra.Order.Monoid.Unbundled.Defs
+Mathlib.Algebra.Order.Monoid.Unbundled.Pow	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual Mathlib.Tactic.Lift Mathlib.Tactic.Monotonicity.Attr
+Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags	Init Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.Group.TypeTags.Basic Mathlib.Order.BoundedOrder.Basic
+Mathlib.Algebra.Order.Monoid.Unbundled.WithTop	Init Mathlib.Algebra.CharZero.Defs Mathlib.Algebra.Group.Hom.Defs Mathlib.Algebra.Group.Equiv.Defs Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.Order.ZeroLEOne Mathlib.Order.WithBot
+Mathlib.Algebra.Order.Monoid.Units	Init Mathlib.Order.Hom.Basic Mathlib.Algebra.Group.Units.Defs
+Mathlib.Algebra.Order.Monoid.WithTop	Init Mathlib.Algebra.Order.Monoid.Unbundled.WithTop Mathlib.Algebra.Order.Monoid.Canonical.Defs
+Mathlib.Algebra.Order.Ring.Canonical	Init Mathlib.Algebra.Order.Monoid.Canonical.Defs Mathlib.Algebra.Order.Ring.Defs Mathlib.Algebra.Order.Sub.Basic Mathlib.Algebra.Ring.Parity
+Mathlib.Algebra.Order.Ring.Defs	Init Mathlib.Algebra.Order.Ring.Unbundled.Basic Mathlib.Algebra.CharZero.Defs Mathlib.Algebra.Order.Group.Defs Mathlib.Algebra.Order.GroupWithZero.Basic Mathlib.Algebra.Order.Monoid.NatCast Mathlib.Algebra.Order.Monoid.Unbundled.MinMax Mathlib.Algebra.Ring.Defs Mathlib.Algebra.Ring.GrindInstances Mathlib.Tactic.Tauto Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+Mathlib.Algebra.Order.Ring.Nat	Init Mathlib.Algebra.Order.Group.Nat Mathlib.Algebra.Order.GroupWithZero.Canonical Mathlib.Algebra.Order.Ring.Defs Mathlib.Algebra.Ring.Parity Mathlib.Order.BooleanAlgebra.Set
+Mathlib.Algebra.Order.Ring.Unbundled.Basic	Init Mathlib.Algebra.Group.Units.Basic Mathlib.Algebra.GroupWithZero.NeZero Mathlib.Algebra.Order.Group.Unbundled.Basic Mathlib.Algebra.Order.GroupWithZero.Basic Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.Order.Monoid.NatCast Mathlib.Algebra.Order.Monoid.Unbundled.MinMax Mathlib.Algebra.Ring.Defs Mathlib.Tactic.Tauto
+Mathlib.Algebra.Order.Ring.WithTop	Init Mathlib.Algebra.Order.GroupWithZero.Synonym Mathlib.Algebra.Order.Ring.Canonical Mathlib.Algebra.Ring.Hom.Defs Mathlib.Algebra.Order.Monoid.WithTop
+Mathlib.Algebra.Order.Sub.Basic	Init Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE Mathlib.Algebra.Order.Monoid.Canonical.Defs Mathlib.Algebra.Order.Sub.Unbundled.Basic Mathlib.Algebra.Group.Equiv.Basic Mathlib.Algebra.Group.Even
+Mathlib.Algebra.Order.Sub.Defs	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Order.Lattice
+Mathlib.Algebra.Order.Sub.Unbundled.Basic	Init Mathlib.Algebra.Order.Sub.Defs Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+Mathlib.Algebra.Order.Sub.WithTop	Init Mathlib.Algebra.Order.Sub.Defs Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
+Mathlib.Algebra.Order.SuccPred	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.Order.Monoid.Canonical.Defs Mathlib.Algebra.Order.ZeroLEOne Mathlib.Data.Int.Cast.Defs Mathlib.Order.SuccPred.Limit Mathlib.Order.SuccPred.WithBot
+Mathlib.Algebra.Order.ZeroLEOne	Init Mathlib.Algebra.Notation.Pi.Defs Mathlib.Algebra.Notation.Prod Mathlib.Order.Basic
+Mathlib.Algebra.Regular.Basic	Init Mathlib.Algebra.Group.Basic Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.Units.Defs Mathlib.Algebra.Regular.Defs
+Mathlib.Algebra.Regular.Defs	Init Mathlib.Algebra.Notation.Defs
+Mathlib.Algebra.Ring.Basic	Init Mathlib.Algebra.Group.Commute.Defs Mathlib.Algebra.Group.Hom.Instances Mathlib.Algebra.GroupWithZero.NeZero Mathlib.Algebra.Opposites Mathlib.Algebra.Ring.Defs Mathlib.Tactic.TFAE
+Mathlib.Algebra.Ring.Commute	Init Mathlib.Algebra.Ring.Semiconj Mathlib.Algebra.Ring.Units Mathlib.Algebra.Group.Commute.Defs Mathlib.Data.Bracket
+Mathlib.Algebra.Ring.Defs	Init Mathlib.Algebra.GroupWithZero.Defs Mathlib.Data.Int.Cast.Defs Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.Spread
+Mathlib.Algebra.Ring.Equiv	Init Mathlib.Algebra.Group.Equiv.Opposite Mathlib.Algebra.GroupWithZero.Equiv Mathlib.Algebra.GroupWithZero.InjSurj Mathlib.Algebra.Notation.Prod Mathlib.Algebra.Ring.Hom.Defs Mathlib.Logic.Equiv.Set Mathlib.Util.Delaborators Mathlib.Tactic.DSimpPercent
+Mathlib.Algebra.Ring.GrindInstances	Init Mathlib.Algebra.Ring.Defs Mathlib.Data.Int.Cast.Basic
+Mathlib.Algebra.Ring.Hom.Defs	Init Mathlib.Algebra.GroupWithZero.Hom Mathlib.Algebra.Ring.Defs Mathlib.Algebra.Ring.Basic
+Mathlib.Algebra.Ring.InjSurj	Init Mathlib.Algebra.Ring.Defs Mathlib.Algebra.Opposites Mathlib.Algebra.GroupWithZero.InjSurj Mathlib.Data.Int.Cast.Basic
+Mathlib.Algebra.Ring.Int.Defs	Init Mathlib.Algebra.CharZero.Defs Mathlib.Algebra.Ring.Defs Mathlib.Algebra.Group.Int.Defs Mathlib.Data.Int.Basic Mathlib.Data.Int.Cast.Basic
+Mathlib.Algebra.Ring.Nat	Init Mathlib.Algebra.CharZero.Defs Mathlib.Algebra.GroupWithZero.Nat Mathlib.Algebra.Ring.Defs Mathlib.Data.Nat.Basic
+Mathlib.Algebra.Ring.Parity	Init Mathlib.Algebra.Group.Int.Even Mathlib.Data.Nat.Cast.Basic Mathlib.Data.Nat.Cast.Commute Mathlib.Data.Set.Operations Mathlib.Logic.Function.Iterate
+Mathlib.Algebra.Ring.Semiconj	Init Mathlib.Algebra.Group.Semiconj.Defs Mathlib.Algebra.Ring.Defs
+Mathlib.Algebra.Ring.Units	Init Mathlib.Algebra.Ring.InjSurj Mathlib.Algebra.Group.Units.Hom Mathlib.Algebra.Ring.Hom.Defs
+Mathlib.Combinatorics.SimpleGraph.Basic	Init Mathlib.Combinatorics.SimpleGraph.Init Mathlib.Data.Finite.Prod Mathlib.Data.Rel Mathlib.Data.Set.Finite.Basic Mathlib.Data.Sym.Sym2 Mathlib.Order.CompleteBooleanAlgebra Mathlib.Tactic.CrossRefAttribute Mathlib.Data.Set.Lattice
+Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected	Init Mathlib.Combinatorics.SimpleGraph.Paths Mathlib.Combinatorics.SimpleGraph.Subgraph Mathlib.Combinatorics.SimpleGraph.Operations
+Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph	Init Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected Mathlib.Combinatorics.SimpleGraph.Walk.Chord Mathlib.Data.Set.Card
+Mathlib.Combinatorics.SimpleGraph.Dart	Init Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Data.Fintype.Sigma
+Mathlib.Combinatorics.SimpleGraph.DeleteEdges	Init Mathlib.Algebra.Ring.Defs Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.Maps Mathlib.Data.Int.Cast.Basic
+Mathlib.Combinatorics.SimpleGraph.Finite	Init Mathlib.Combinatorics.SimpleGraph.Maps Mathlib.Data.Finset.Max Mathlib.Data.Sym.Card Mathlib.Tactic.CrossRefAttribute
+Mathlib.Combinatorics.SimpleGraph.Init	Init Mathlib.Init Aesop
+Mathlib.Combinatorics.SimpleGraph.Maps	Init Mathlib.Combinatorics.SimpleGraph.Dart Mathlib.Data.FunLike.Fintype Mathlib.Logic.Embedding.Set
+Mathlib.Combinatorics.SimpleGraph.Operations	Init Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.Maps Mathlib.Combinatorics.SimpleGraph.Subgraph
+Mathlib.Combinatorics.SimpleGraph.Paths	Init Mathlib.Combinatorics.SimpleGraph.Walk.Decomp Mathlib.Combinatorics.SimpleGraph.Walk.Maps Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks Mathlib.Order.Preorder.Finite
+Mathlib.Combinatorics.SimpleGraph.Subgraph	Init Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Fintype.Powerset
+Mathlib.Combinatorics.SimpleGraph.Walk.Basic	Init Mathlib.Combinatorics.SimpleGraph.Dart
+Mathlib.Combinatorics.SimpleGraph.Walk.Chord	Init Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+Mathlib.Combinatorics.SimpleGraph.Walk.Decomp	Init Mathlib.Combinatorics.SimpleGraph.Walk.Operations Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks
+Mathlib.Combinatorics.SimpleGraph.Walk.Maps	Init Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Combinatorics.SimpleGraph.Walk.Operations
+Mathlib.Combinatorics.SimpleGraph.Walk.Operations	Init Mathlib.Combinatorics.SimpleGraph.Walk.Traversal Mathlib.Data.List.Zip
+Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks	Init Mathlib.Combinatorics.SimpleGraph.Walk.Maps Mathlib.Combinatorics.SimpleGraph.Walk.Operations Mathlib.Combinatorics.SimpleGraph.Maps
+Mathlib.Combinatorics.SimpleGraph.Walk.Traversal	Init Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+Mathlib.Control.Applicative	Init Mathlib.Algebra.Group.Defs Mathlib.Control.Functor Mathlib.Control.Basic Mathlib.Tactic.Attr.Register
+Mathlib.Control.Basic	Init Mathlib.Control.Combinators Mathlib.Tactic.CasesM Mathlib.Tactic.Attr.Core Mathlib.Tactic.Attr.Register
+Mathlib.Control.Combinators	Init Mathlib.Init
+Mathlib.Control.EquivFunctor	Init Mathlib.Logic.Equiv.Defs Mathlib.Tactic.Convert
+Mathlib.Control.Functor	Init Mathlib.Data.Set.Defs Mathlib.Tactic.Attr.Register
+Mathlib.Control.Monad.Basic	Init Mathlib.Logic.Equiv.Defs Batteries.Lean.Except Mathlib.Tactic.Attr.Register
+Mathlib.Control.Traversable.Basic	Init Mathlib.Data.Option.Defs Mathlib.Control.Functor Batteries.Data.List.Basic Mathlib.Control.Basic Mathlib.Tactic.Attr.Register
+Mathlib.Control.ULift	Init Mathlib.Init
+Mathlib.Data.Bool.Basic	Init Mathlib.Logic.Basic Mathlib.Order.Defs.LinearOrder
+Mathlib.Data.Bool.Set	Init Mathlib.Data.Set.Insert
+Mathlib.Data.Bracket	Init Mathlib.Init
+Mathlib.Data.Countable.Basic	Init Mathlib.Data.Countable.Defs Mathlib.Data.Fin.Tuple.Basic Mathlib.Data.ENat.Defs Mathlib.Logic.Equiv.Nat
+Mathlib.Data.Countable.Defs	Init Mathlib.Data.Finite.Defs Mathlib.Data.Bool.Basic Mathlib.Data.Subtype Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.MkIffOfInductiveProp
+Mathlib.Data.Countable.Small	Init Mathlib.Logic.Small.Basic Mathlib.Data.Countable.Defs
+Mathlib.Data.ENat.Basic	Init Mathlib.Algebra.Group.Nat.Units Mathlib.Algebra.Order.AddGroupWithTop Mathlib.Algebra.Order.Ring.Nat Mathlib.Algebra.Order.Ring.WithTop Mathlib.Algebra.Order.Sub.WithTop Mathlib.Data.ENat.Defs Mathlib.Data.Nat.Cast.Order.Basic Mathlib.Data.Nat.SuccPred
+Mathlib.Data.ENat.Defs	Init Batteries.Tactic.Alias Mathlib.Data.Nat.Notation Mathlib.Order.TypeTags
+Mathlib.Data.ENat.Pow	Init Mathlib.Algebra.Order.Monoid.Unbundled.Pow Mathlib.Data.ENat.Basic
+Mathlib.Data.Fin.Basic	Init Mathlib.Data.Int.DivMod Mathlib.Order.Lattice Mathlib.Tactic.Common Batteries.Data.Fin.Basic
+Mathlib.Data.Fin.Embedding	Init Mathlib.Data.Fin.SuccPred Mathlib.Logic.Embedding.Basic
+Mathlib.Data.Fin.Rev	Init Mathlib.Data.Fin.SuccPred
+Mathlib.Data.Fin.SuccPred	Init Mathlib.Data.Fin.Basic Mathlib.Logic.Equiv.Set
+Mathlib.Data.Fin.Tuple.Basic	Init Mathlib.Data.Fin.Rev Mathlib.Data.Nat.Find Mathlib.Order.Fin.Basic Batteries.Data.Fin.Lemmas
+Mathlib.Data.Finite.Defs	Init Mathlib.Data.Set.CoeSort Mathlib.Logic.Equiv.Defs Mathlib.Data.Nat.Notation
+Mathlib.Data.Finite.Prod	Init Mathlib.Data.Set.Finite.Basic Mathlib.Data.Fintype.Prod Mathlib.Data.Fintype.Pi Mathlib.Algebra.Order.Group.Multiset Mathlib.Data.ULift Mathlib.Data.Set.NAry
+Mathlib.Data.Finset.Attach	Init Mathlib.Data.Finset.Defs Mathlib.Data.Multiset.MapFold
+Mathlib.Data.Finset.Attr	Init Mathlib.Init Aesop.Frontend
+Mathlib.Data.Finset.Basic	Init Mathlib.Data.Finset.Attach Mathlib.Data.Finset.Disjoint Mathlib.Data.Finset.Erase Mathlib.Data.Finset.Filter Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.Multiset.Basic Mathlib.Logic.Equiv.Set Mathlib.Order.Directed Mathlib.Order.Interval.Set.Defs Mathlib.Data.Set.SymmDiff
+Mathlib.Data.Finset.BooleanAlgebra	Init Mathlib.Data.Finset.Basic Mathlib.Data.Finset.Image Mathlib.Data.Fintype.Defs
+Mathlib.Data.Finset.Card	Init Mathlib.Data.Finset.Basic Mathlib.Data.Finset.Image Mathlib.Data.Finset.Lattice.Lemmas
+Mathlib.Data.Finset.Dedup	Init Mathlib.Data.Finset.Defs Mathlib.Data.Multiset.Dedup Mathlib.Data.Multiset.Basic
+Mathlib.Data.Finset.Defs	Init Mathlib.Data.Multiset.Defs Mathlib.Data.Set.Pairwise.Basic Mathlib.Data.SetLike.Basic Mathlib.Order.Hom.Basic
+Mathlib.Data.Finset.Disjoint	Init Mathlib.Data.Finset.Insert
+Mathlib.Data.Finset.Empty	Init Mathlib.Data.Finset.Defs Mathlib.Data.Multiset.ZeroCons Aesop
+Mathlib.Data.Finset.Erase	Init Mathlib.Data.Finset.Defs Mathlib.Data.Multiset.Filter
+Mathlib.Data.Finset.Filter	Init Mathlib.Data.Finset.Empty Mathlib.Data.Multiset.Filter
+Mathlib.Data.Finset.Fold	Init Mathlib.Data.Finset.Basic Mathlib.Data.Finset.Image Mathlib.Data.Multiset.Fold Mathlib.Data.Finset.Lattice.Lemmas
+Mathlib.Data.Finset.Image	Init Mathlib.Algebra.NeZero Mathlib.Data.Finset.Attach Mathlib.Data.Finset.Disjoint Mathlib.Data.Finset.Erase Mathlib.Data.Finset.Filter Mathlib.Data.Finset.Range Mathlib.Data.Finset.Lattice.Lemmas Mathlib.Data.Finset.SDiff Mathlib.Data.Fintype.Defs
+Mathlib.Data.Finset.Insert	Init Mathlib.Data.Finset.Attr Mathlib.Data.Finset.Dedup Mathlib.Data.Finset.Empty Mathlib.Data.Multiset.FinsetOps Mathlib.Util.Delaborators
+Mathlib.Data.Finset.Lattice.Basic	Init Mathlib.Data.Finset.Defs Mathlib.Data.Multiset.FinsetOps
+Mathlib.Data.Finset.Lattice.Fold	Init Mathlib.Data.Finset.Fold Mathlib.Data.Finset.Sum Mathlib.Data.Multiset.Lattice Mathlib.Data.Set.BooleanAlgebra Mathlib.Order.Hom.BoundedLattice Mathlib.Order.Nat
+Mathlib.Data.Finset.Lattice.Lemmas	Init Mathlib.Data.Finset.Insert Mathlib.Data.Finset.Lattice.Basic
+Mathlib.Data.Finset.Lattice.Union	Init Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Union
+Mathlib.Data.Finset.Max	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Lattice.Fold
+Mathlib.Data.Finset.Option	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union
+Mathlib.Data.Finset.Pi	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union Mathlib.Data.Multiset.Pi Mathlib.Logic.Function.DependsOn
+Mathlib.Data.Finset.Piecewise	Init Mathlib.Data.Finset.BooleanAlgebra Mathlib.Data.Set.Piecewise Mathlib.Order.Interval.Set.Basic
+Mathlib.Data.Finset.Powerset	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Lattice.Union Mathlib.Data.Multiset.Powerset Mathlib.Data.Set.Pairwise.Lattice
+Mathlib.Data.Finset.Preimage	Init Mathlib.Data.Finset.Pi Mathlib.Data.Finset.Sigma Mathlib.Data.Set.Finite.Basic
+Mathlib.Data.Finset.Prod	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union Mathlib.Data.List.OffDiag Mathlib.Data.Nat.Choose.Basic
+Mathlib.Data.Finset.Range	Init Mathlib.Data.Finset.Insert Mathlib.Data.Multiset.Range Mathlib.Order.Interval.Set.Defs
+Mathlib.Data.Finset.SDiff	Init Mathlib.Data.Finset.Insert Mathlib.Data.Finset.Lattice.Basic
+Mathlib.Data.Finset.Sigma	Init Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Set.Sigma Mathlib.Order.CompleteLattice.Finset
+Mathlib.Data.Finset.Sum	Init Mathlib.Data.Finset.Card Mathlib.Data.Finset.Fold Mathlib.Data.Multiset.Sum
+Mathlib.Data.Finset.Sym	Init Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Fintype.Vector Mathlib.Data.Multiset.Sym Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Data.Finset.SymmDiff	Init Mathlib.Data.Finset.Image Mathlib.Data.Set.SymmDiff
+Mathlib.Data.Finset.Union	Init Mathlib.Data.Finset.Fold Mathlib.Data.Multiset.Bind Mathlib.Order.SetNotation
+Mathlib.Data.Fintype.Basic	Init Mathlib.Data.Finite.Defs Mathlib.Data.Finset.BooleanAlgebra Mathlib.Data.Finset.Image Mathlib.Data.Fintype.Defs Mathlib.Data.Fintype.OfMap Mathlib.Data.Fintype.Sets Mathlib.Data.List.FinRange
+Mathlib.Data.Fintype.BigOperators	Init Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Option Mathlib.Data.Fintype.Option Mathlib.Data.Fintype.Prod Mathlib.Data.Fintype.Sigma Mathlib.Data.Fintype.Sum Mathlib.Data.Fintype.Vector
+Mathlib.Data.Fintype.Card	Init Mathlib.Data.Finset.Card Mathlib.Data.Fintype.Basic
+Mathlib.Data.Fintype.Defs	Init Mathlib.Data.Finset.Filter Mathlib.Data.Finite.Defs Mathlib.Order.Lex
+Mathlib.Data.Fintype.EquivFin	Init Mathlib.Data.Fintype.Card Mathlib.Data.List.NodupEquivFin
+Mathlib.Data.Fintype.OfMap	Init Mathlib.Data.Fintype.Defs Mathlib.Data.Finset.Image
+Mathlib.Data.Fintype.Option	Init Mathlib.Data.Fintype.EquivFin Mathlib.Data.Finset.Option
+Mathlib.Data.Fintype.Pi	Init Mathlib.Data.Finset.Pi Mathlib.Data.Fintype.Basic Mathlib.Data.Set.Finite.Basic
+Mathlib.Data.Fintype.Powerset	Init Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.EquivFin
+Mathlib.Data.Fintype.Prod	Init Mathlib.Data.Finset.Prod Mathlib.Data.Fintype.EquivFin
+Mathlib.Data.Fintype.Sets	Init Mathlib.Data.Finset.BooleanAlgebra Mathlib.Data.Finset.SymmDiff Mathlib.Data.Fintype.OfMap
+Mathlib.Data.Fintype.Sigma	Init Mathlib.Data.Finset.Sigma Mathlib.Data.Fintype.OfMap
+Mathlib.Data.Fintype.Sum	Init Mathlib.Data.Finset.Sum Mathlib.Data.Fintype.EquivFin Mathlib.Logic.Embedding.Set
+Mathlib.Data.Fintype.Vector	Init Mathlib.Data.Finite.Prod Mathlib.Data.Fintype.Pi Mathlib.Data.Sym.Basic
+Mathlib.Data.FunLike.Basic	Init Lean.Meta.CoeAttr Mathlib.Logic.Function.Basic Mathlib.Logic.Unique Mathlib.Util.CompileInductive Mathlib.Tactic.Simps.NotationClass Mathlib.Tactic.SplitIfs
+Mathlib.Data.FunLike.Embedding	Init Mathlib.Data.FunLike.Basic
+Mathlib.Data.FunLike.Equiv	Init Mathlib.Data.FunLike.Embedding
+Mathlib.Data.FunLike.Fintype	Init Mathlib.Data.Fintype.Basic Mathlib.Data.FunLike.Basic Mathlib.Data.Finite.Prod
+Mathlib.Data.Int.Basic	Init Mathlib.Data.Int.Init Mathlib.Data.Nat.Basic Mathlib.Logic.Function.Basic Mathlib.Tactic.Conv Mathlib.Tactic.Convert Mathlib.Tactic.Lift Mathlib.Tactic.OfNat
+Mathlib.Data.Int.Cast.Basic	Init Mathlib.Data.Int.Cast.Defs Mathlib.Algebra.Group.Basic Mathlib.Data.Nat.Basic
+Mathlib.Data.Int.Cast.Defs	Init Mathlib.Data.Nat.Cast.Defs
+Mathlib.Data.Int.DivMod	Init Batteries.Tactic.Alias Mathlib.Init
+Mathlib.Data.Int.GCD	Init Mathlib.Algebra.Divisibility.Basic Mathlib.Algebra.Group.Commute.Units Mathlib.Algebra.Group.Int.Defs Mathlib.Algebra.Group.Nat.Defs Mathlib.Algebra.GroupWithZero.Semiconj Mathlib.Data.Set.Operations Mathlib.Order.Basic Mathlib.Order.Bounds.Defs
+Mathlib.Data.Int.Init	Init Batteries.Logic Mathlib.Data.Int.Notation Mathlib.Data.Nat.Notation Mathlib.Tactic.DepRewrite
+Mathlib.Data.Int.Notation	Init Mathlib.Init
+Mathlib.Data.Int.Order.Basic	Init Mathlib.Data.Int.Notation Mathlib.Data.Nat.Notation Mathlib.Order.Defs.LinearOrder Mathlib.Tactic.ByCases
+Mathlib.Data.Int.Sqrt	Init Mathlib.Data.Nat.Sqrt Mathlib.Tactic.Common
+Mathlib.Data.List.Basic	Init Mathlib.Data.List.Defs Mathlib.Data.List.Monad Mathlib.Logic.OpClass Mathlib.Logic.Unique Mathlib.Tactic.Common Batteries.Data.List.Lemmas Batteries.Tactic.Lint.Simp Batteries.Tactic.SeqFocus Mathlib.Data.Subtype Mathlib.Tactic.Attr.Core
+Mathlib.Data.List.Chain	Init Mathlib.Data.List.Forall2 Mathlib.Data.List.Induction Mathlib.Data.List.Lex Mathlib.Data.List.Pairwise Mathlib.Logic.Function.Iterate
+Mathlib.Data.List.Count	Init Batteries.Data.List.Perm Mathlib.Tactic.Common Batteries.Data.List.Lemmas
+Mathlib.Data.List.Dedup	Init Mathlib.Data.List.Nodup Mathlib.Data.List.Lattice Batteries.Data.List.Pairwise
+Mathlib.Data.List.Defs	Init Mathlib.Data.Nat.Notation Mathlib.Control.Functor Mathlib.Data.SProd Mathlib.Util.CompileInductive Batteries.Tactic.Lint.Basic Batteries.Data.List.Basic Batteries.Logic
+Mathlib.Data.List.Duplicate	Init Mathlib.Data.List.Nodup
+Mathlib.Data.List.Enum	Init Mathlib.Data.List.Basic
+Mathlib.Data.List.FinRange	Init Mathlib.Data.List.OfFn Batteries.Data.List.Perm Mathlib.Data.List.Nodup
+Mathlib.Data.List.Flatten	Init Mathlib.Tactic.GCongr.Core
+Mathlib.Data.List.Forall2	Init Mathlib.Data.List.Basic Mathlib.Logic.Relator
+Mathlib.Data.List.Induction	Init Mathlib.Tactic.Attr.Core Mathlib.Tactic.Common Mathlib.Util.CompileInductive
+Mathlib.Data.List.Infix	Init Mathlib.Data.List.TakeDrop Mathlib.Data.List.Induction Mathlib.Data.Nat.Basic Mathlib.Order.Basic Mathlib.Data.List.Basic
+Mathlib.Data.List.InsertIdx	Init Mathlib.Tactic.Attr.Core Mathlib.Tactic.Common Mathlib.Util.CompileInductive
+Mathlib.Data.List.Lattice	Init Mathlib.Data.List.Basic
+Mathlib.Data.List.Lex	Init Mathlib.Data.List.Basic Mathlib.Data.Nat.Basic Mathlib.Order.RelClasses
+Mathlib.Data.List.MinMax	Init Mathlib.Data.List.Basic Mathlib.Order.BoundedOrder.Lattice Mathlib.Data.List.Induction Mathlib.Order.MinMax Mathlib.Order.WithBot
+Mathlib.Data.List.Monad	Init Mathlib.Init Batteries.Control.AlternativeMonad
+Mathlib.Data.List.Nodup	Init Mathlib.Data.List.Forall2
+Mathlib.Data.List.NodupEquivFin	Init Mathlib.Data.List.Duplicate Mathlib.Data.List.Sort
+Mathlib.Data.List.OfFn	Init Mathlib.Data.Fin.Tuple.Basic
+Mathlib.Data.List.OffDiag	Init Mathlib.Data.List.Count Mathlib.Data.List.Enum Mathlib.Data.List.Nodup Mathlib.Data.List.Perm.Basic Mathlib.Data.Nat.Notation
+Mathlib.Data.List.Pairwise	Init Batteries.Data.List.Pairwise Mathlib.Logic.Pairwise Mathlib.Logic.Relation Batteries.Data.List.Lemmas
+Mathlib.Data.List.Perm.Basic	Init Batteries.Data.List.Perm Mathlib.Logic.Relation Mathlib.Data.List.Forall2 Mathlib.Data.List.InsertIdx
+Mathlib.Data.List.Perm.Lattice	Init Mathlib.Data.List.Forall2 Mathlib.Data.List.TakeDrop Mathlib.Data.List.Lattice Mathlib.Data.List.Nodup
+Mathlib.Data.List.Perm.Subperm	Init Batteries.Data.List.Perm Mathlib.Data.List.Basic Batteries.Tactic.Trans Mathlib.Data.List.Perm.Basic
+Mathlib.Data.List.ProdSigma	Init Mathlib.Data.List.Defs Mathlib.Tactic.Attr.Core Mathlib.Tactic.Common
+Mathlib.Data.List.Range	Init Mathlib.Data.List.Chain
+Mathlib.Data.List.Rotate	Init Mathlib.Data.List.Nodup Mathlib.Data.List.Infix Mathlib.Data.Quot
+Mathlib.Data.List.Sort	Init Batteries.Data.List.Pairwise Batteries.Data.List.Perm Mathlib.Data.List.OfFn Mathlib.Data.List.Nodup Mathlib.Order.Fin.Basic
+Mathlib.Data.List.Sublists	Init Mathlib.Data.Nat.Choose.Basic Mathlib.Data.List.Perm.Basic Mathlib.Data.List.Perm.Subperm Mathlib.Data.List.Lex Mathlib.Data.List.Induction Mathlib.Data.List.Nodup Mathlib.Data.Prod.Basic Mathlib.Tactic.Finiteness.Attr
+Mathlib.Data.List.Sym	Init Mathlib.Data.Nat.Choose.Basic Mathlib.Data.Sym.Sym2
+Mathlib.Data.List.TFAE	Init Batteries.Tactic.Alias Batteries.Data.List.Basic Mathlib.Init
+Mathlib.Data.List.TakeDrop	Init Mathlib.Data.List.Defs Mathlib.Tactic.Common Mathlib.Logic.Function.Iterate
+Mathlib.Data.List.Zip	Init Mathlib.Data.List.Forall2 Mathlib.Data.Nat.Basic
+Mathlib.Data.Multiset.AddSub	Init Mathlib.Data.Multiset.Count Mathlib.Data.List.Count
+Mathlib.Data.Multiset.Basic	Init Mathlib.Data.Multiset.ZeroCons
+Mathlib.Data.Multiset.Bind	Init Mathlib.Algebra.BigOperators.Group.Multiset.Basic
+Mathlib.Data.Multiset.Count	Init Mathlib.Data.List.Nodup Mathlib.Data.Multiset.ZeroCons
+Mathlib.Data.Multiset.Dedup	Init Mathlib.Data.List.Dedup Mathlib.Data.Multiset.UnionInter
+Mathlib.Data.Multiset.Defs	Init Mathlib.Data.List.Perm.Subperm Mathlib.Data.Nat.Basic Mathlib.Data.Quot Mathlib.Order.Monotone.Defs Mathlib.Order.RelClasses Mathlib.Tactic.Monotonicity.Attr
+Mathlib.Data.Multiset.Filter	Init Mathlib.Data.Multiset.MapFold Mathlib.Data.Set.Function Mathlib.Order.Hom.Basic
+Mathlib.Data.Multiset.FinsetOps	Init Mathlib.Data.Multiset.Dedup Mathlib.Data.List.Infix
+Mathlib.Data.Multiset.Fold	Init Mathlib.Data.Multiset.Dedup
+Mathlib.Data.Multiset.Lattice	Init Mathlib.Data.Multiset.FinsetOps Mathlib.Data.Multiset.Fold
+Mathlib.Data.Multiset.MapFold	Init Mathlib.Data.List.Perm.Basic Mathlib.Data.Multiset.Replicate Mathlib.Data.Set.List
+Mathlib.Data.Multiset.Pi	Init Mathlib.Data.Multiset.Bind
+Mathlib.Data.Multiset.Powerset	Init Mathlib.Data.List.Sublists Mathlib.Data.List.Zip Mathlib.Data.Multiset.Bind Mathlib.Data.Multiset.Range
+Mathlib.Data.Multiset.Range	Init Mathlib.Data.Multiset.UnionInter
+Mathlib.Data.Multiset.Replicate	Init Mathlib.Data.Multiset.AddSub
+Mathlib.Data.Multiset.Sum	Init Mathlib.Algebra.Order.Group.Multiset
+Mathlib.Data.Multiset.Sym	Init Mathlib.Data.List.Sym
+Mathlib.Data.Multiset.UnionInter	Init Mathlib.Data.List.Perm.Lattice Mathlib.Data.Multiset.Filter Mathlib.Order.MinMax Mathlib.Logic.Pairwise
+Mathlib.Data.Multiset.ZeroCons	Init Mathlib.Data.Multiset.Defs Mathlib.Order.BoundedOrder.Basic
+Mathlib.Data.Nat.Basic	Init Mathlib.Data.Nat.Init Mathlib.Logic.Basic Mathlib.Logic.Nontrivial.Defs Mathlib.Order.Defs.LinearOrder Mathlib.Tactic.GCongr.Core
+Mathlib.Data.Nat.BinaryRec	Init Mathlib.Init
+Mathlib.Data.Nat.Bits	Init Mathlib.Data.Nat.BinaryRec Mathlib.Data.List.Defs
+Mathlib.Data.Nat.Cast.Basic	Init Mathlib.Algebra.Divisibility.Hom Mathlib.Algebra.Group.Even Mathlib.Algebra.Group.Nat.Hom Mathlib.Algebra.Ring.Hom.Defs Mathlib.Algebra.Ring.Nat
+Mathlib.Data.Nat.Cast.Commute	Init Mathlib.Algebra.GroupWithZero.Commute Mathlib.Algebra.Ring.Commute
+Mathlib.Data.Nat.Cast.Defs	Init Mathlib.Algebra.Group.Defs Mathlib.Data.Nat.Init Mathlib.Tactic.SplitIfs
+Mathlib.Data.Nat.Cast.NeZero	Init Mathlib.Data.Nat.Cast.Defs
+Mathlib.Data.Nat.Cast.Order.Basic	Init Mathlib.Algebra.Order.Monoid.Unbundled.Basic Mathlib.Algebra.Order.ZeroLEOne Mathlib.Data.Nat.Cast.Basic Mathlib.Data.Nat.Cast.NeZero Mathlib.Order.Hom.Basic
+Mathlib.Data.Nat.Choose.Basic	Init Mathlib.Data.Nat.Factorial.Basic Mathlib.Order.Monotone.Defs
+Mathlib.Data.Nat.Factorial.Basic	Init Mathlib.Data.Nat.Basic Mathlib.Tactic.Common Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.Monotonicity.Attr
+Mathlib.Data.Nat.Find	Init Mathlib.Data.Nat.Basic Mathlib.Tactic.Push Batteries.Tactic.Init
+Mathlib.Data.Nat.GCD.Basic	Init Mathlib.Algebra.Group.Nat.Units Mathlib.Algebra.GroupWithZero.Divisibility Mathlib.Algebra.GroupWithZero.Nat
+Mathlib.Data.Nat.Init	Init Batteries.Data.Nat.Lemmas Batteries.Util.LibraryNote Mathlib.Data.Int.Notation Mathlib.Data.Nat.Notation
+Mathlib.Data.Nat.Lattice	Init Mathlib.Order.Lattice.Nat
+Mathlib.Data.Nat.ModEq	Init Mathlib.Algebra.Order.Group.Unbundled.Int Mathlib.Algebra.Group.ModEq Mathlib.Data.Int.GCD Mathlib.Data.Nat.GCD.Basic Mathlib.Data.Nat.Cast.Basic Mathlib.Algebra.CharZero.Defs
+Mathlib.Data.Nat.Notation	Init Mathlib.Init
+Mathlib.Data.Nat.Order.Lemmas	Init Mathlib.Data.Nat.Find Mathlib.Data.Set.Basic Mathlib.Tactic.ByContra
+Mathlib.Data.Nat.Pairing	Init Mathlib.Algebra.Notation.Prod Mathlib.Data.Nat.Sqrt Mathlib.Data.Set.Lattice.Image
+Mathlib.Data.Nat.Set	Init Mathlib.Data.Set.Image
+Mathlib.Data.Nat.Sqrt	Init Mathlib.Data.Nat.Basic
+Mathlib.Data.Nat.SuccPred	Init Mathlib.Algebra.Order.Group.Nat Mathlib.Algebra.Ring.Nat Mathlib.Algebra.Order.Monoid.Unbundled.WithTop Mathlib.Algebra.Order.Sub.Unbundled.Basic Mathlib.Algebra.Order.SuccPred Mathlib.Data.Fin.Basic Mathlib.Order.Nat Mathlib.Order.SuccPred.Archimedean Mathlib.Order.SuccPred.WithBot
+Mathlib.Data.Option.Basic	Init Mathlib.Control.Combinators Mathlib.Data.Option.Defs Mathlib.Logic.IsEmpty.Basic Mathlib.Logic.Relator Mathlib.Util.CompileInductive Aesop Batteries.Tactic.Lint.Simp
+Mathlib.Data.Option.Defs	Init Mathlib.Init
+Mathlib.Data.Option.NAry	Init Mathlib.Init
+Mathlib.Data.Ordering.Basic	Init Mathlib.Init
+Mathlib.Data.PNat.Defs	Init Mathlib.Data.Int.Order.Basic Mathlib.Data.Nat.Basic Mathlib.Data.PNat.Notation Mathlib.Order.Basic Mathlib.Tactic.Coe Mathlib.Tactic.Lift
+Mathlib.Data.PNat.Equiv	Init Mathlib.Data.PNat.Defs Mathlib.Logic.Equiv.Defs
+Mathlib.Data.PNat.Notation	Init Mathlib.Data.Nat.Notation
+Mathlib.Data.Part	Init Mathlib.Algebra.Notation.Defs Mathlib.Data.Set.Subsingleton Mathlib.Logic.Equiv.Defs
+Mathlib.Data.Prod.Basic	Init Lean.PrettyPrinter.Delaborator.Builtins Mathlib.Logic.Function.Defs Mathlib.Logic.Function.Iterate Mathlib.Tactic.Inhabit Batteries.Tactic.Trans Mathlib.Tactic.Attr.Register
+Mathlib.Data.Prod.Lex	Init Mathlib.Data.Prod.Basic Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Lattice Mathlib.Order.Lex Mathlib.Tactic.Tauto Mathlib.Tactic.FastInstance
+Mathlib.Data.Prod.PProd	Init Batteries.Logic Mathlib.Init
+Mathlib.Data.Quot	Init Mathlib.Logic.Relation Mathlib.Logic.Unique Mathlib.Util.Notation3
+Mathlib.Data.Rel	Init Mathlib.Data.Set.Prod Mathlib.Order.RelIso.Basic Mathlib.Order.SetNotation
+Mathlib.Data.SProd	Init Mathlib.Tactic.FBinop
+Mathlib.Data.Set.Basic	Init Mathlib.Order.PropInstances Mathlib.Tactic.Lift Mathlib.Tactic.Attr.Register
+Mathlib.Data.Set.BooleanAlgebra	Init Mathlib.Order.CompleteBooleanAlgebra
+Mathlib.Data.Set.Card	Init Mathlib.SetTheory.Cardinal.Finite Mathlib.Data.Set.Finite.Powerset
+Mathlib.Data.Set.CoeSort	Init Mathlib.Data.Set.Defs
+Mathlib.Data.Set.Countable	Init Mathlib.Data.Countable.Basic Mathlib.Data.Set.Finite.Basic Mathlib.Data.Set.Subsingleton Mathlib.Logic.Equiv.List Mathlib.Order.Preorder.Finite
+Mathlib.Data.Set.Defs	Init Batteries.Tactic.Alias Batteries.Util.ExtendedBinder Mathlib.Tactic.SetNotationForOrder Mathlib.Tactic.ToDual
+Mathlib.Data.Set.Disjoint	Init Mathlib.Data.Set.Basic
+Mathlib.Data.Set.Finite.Basic	Init Mathlib.Data.Fintype.EquivFin Mathlib.Tactic.Nontriviality
+Mathlib.Data.Set.Finite.Lattice	Init Mathlib.Data.Set.Finite.Powerset Mathlib.Data.Set.Finite.Range Mathlib.Data.Set.Lattice.Image Mathlib.Data.Fintype.Option
+Mathlib.Data.Set.Finite.Powerset	Init Mathlib.Data.Finset.Powerset Mathlib.Data.Set.Finite.Basic
+Mathlib.Data.Set.Finite.Range	Init Mathlib.Data.Fintype.EquivFin Mathlib.Data.ULift
+Mathlib.Data.Set.Function	Init Mathlib.Data.Set.Prod Mathlib.Data.Set.Restrict
+Mathlib.Data.Set.Image	Init Batteries.Tactic.Congr Mathlib.Data.Option.Basic Mathlib.Data.Prod.Basic Mathlib.Data.Set.Subsingleton Mathlib.Data.Set.SymmDiff Mathlib.Data.Set.Inclusion
+Mathlib.Data.Set.Inclusion	Init Mathlib.Data.Set.Basic
+Mathlib.Data.Set.Insert	Init Aesop Mathlib.Data.Set.Disjoint Mathlib.Tactic.Simproc.ExistsAndEq
+Mathlib.Data.Set.Lattice	Init Mathlib.Logic.Pairwise Mathlib.Data.Set.BooleanAlgebra
+Mathlib.Data.Set.Lattice.Image	Init Mathlib.Data.Set.Lattice Mathlib.Tactic.Monotonicity.Attr
+Mathlib.Data.Set.List	Init Mathlib.Data.Set.Image Mathlib.Data.List.Defs
+Mathlib.Data.Set.NAry	Init Mathlib.Data.Set.Prod
+Mathlib.Data.Set.Notation	Init Mathlib.Util.Notation3 Mathlib.Lean.Expr.ExtraRecognizers Mathlib.Data.Set.Operations
+Mathlib.Data.Set.Operations	Init Mathlib.Data.Set.CoeSort Mathlib.Data.SProd Mathlib.Data.Subtype Mathlib.Order.Notation Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.Push.Attr Mathlib.Tactic.Attr.Register Aesop.BuiltinRules Aesop.Frontend.Tactic Aesop.Main
+Mathlib.Data.Set.Order	Init Mathlib.Data.Set.Basic
+Mathlib.Data.Set.Pairwise.Basic	Init Mathlib.Data.Set.Function Mathlib.Logic.Pairwise Mathlib.Logic.Relation
+Mathlib.Data.Set.Pairwise.Lattice	Init Mathlib.Data.Set.Lattice Mathlib.Data.Set.Pairwise.Basic
+Mathlib.Data.Set.Piecewise	Init Mathlib.Data.Set.Function
+Mathlib.Data.Set.Prod	Init Mathlib.Data.Set.Image Mathlib.Data.SProd Mathlib.Data.Sum.Basic
+Mathlib.Data.Set.Restrict	Init Mathlib.Data.Set.Image
+Mathlib.Data.Set.Sigma	Init Mathlib.Data.Set.Image Mathlib.Data.Set.BooleanAlgebra
+Mathlib.Data.Set.Subsingleton	Init Mathlib.Data.Set.Insert Mathlib.Tactic.ByContra
+Mathlib.Data.Set.SymmDiff	Init Mathlib.Order.BooleanAlgebra.Set Mathlib.Order.SymmDiff
+Mathlib.Data.SetLike.Basic	Init Mathlib.Tactic.Monotonicity.Attr Mathlib.Tactic.SetLike Mathlib.Data.Set.Basic
+Mathlib.Data.Setoid.Basic	Init Mathlib.Logic.Relation Mathlib.Order.CompleteLattice.Basic Mathlib.Order.GaloisConnection.Defs
+Mathlib.Data.Sigma.Basic	Init Mathlib.Logic.Function.Defs Mathlib.Logic.Function.Basic
+Mathlib.Data.String.Defs	Init Mathlib.Init
+Mathlib.Data.Subtype	Init Mathlib.Logic.Function.Basic Mathlib.Tactic.AdaptationNote Mathlib.Tactic.Simps.Basic
+Mathlib.Data.Sum.Basic	Init Mathlib.Logic.Function.Basic Mathlib.Tactic.MkIffOfInductiveProp
+Mathlib.Data.Sum.Order	Init Mathlib.Order.Heyting.Basic Mathlib.Order.Hom.Basic Mathlib.Order.Lex Mathlib.Order.WithBot
+Mathlib.Data.Sym.Basic	Init Mathlib.Algebra.Order.Group.Multiset Mathlib.Data.Setoid.Basic Mathlib.Data.Vector.Basic Mathlib.Tactic.ApplyFun
+Mathlib.Data.Sym.Card	Init Mathlib.Data.Finset.Sym Mathlib.Data.Fintype.Sum Mathlib.Data.Fintype.Prod Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Data.Sym.Sym2	Init Mathlib.Algebra.Group.Action.Pi Mathlib.Data.Finset.Prod Mathlib.Data.SetLike.Basic Mathlib.Data.Sym.Basic Mathlib.Data.Sym.Sym2.Init
+Mathlib.Data.Sym.Sym2.Init	Init Mathlib.Init Aesop
+Mathlib.Data.ULift	Init Mathlib.Control.ULift Mathlib.Logic.Equiv.Basic
+Mathlib.Data.Vector.Basic	Init Mathlib.Data.Vector.Defs Mathlib.Data.List.Nodup Mathlib.Control.Applicative Mathlib.Control.Traversable.Basic Mathlib.Algebra.BigOperators.Group.List.Basic Batteries.Data.Fin.Lemmas Mathlib.Data.Fin.SuccPred
+Mathlib.Data.Vector.Defs	Init Mathlib.Data.List.Defs Mathlib.Tactic.Common
+Mathlib.Data.ZMod.Defs	Init Mathlib.Algebra.Group.Fin.Basic Mathlib.Algebra.NeZero Mathlib.Algebra.Ring.Int.Defs Mathlib.Algebra.Ring.GrindInstances Mathlib.Data.Nat.ModEq Mathlib.Data.Fintype.EquivFin Mathlib.Algebra.Ring.Nat
+Mathlib.Dynamics.FixedPoints.Basic	Init Mathlib.Algebra.Group.End Mathlib.Data.Set.Function Mathlib.Dynamics.FixedPoints.Defs
+Mathlib.Dynamics.FixedPoints.Defs	Init Mathlib.Data.Set.Operations
+Mathlib.Init	Init Lean.Linter.Sets Lean.LibrarySuggestions.Default Mathlib.Lean.Linter Mathlib.Tactic.AdaptationNote Mathlib.Tactic.Lemma Mathlib.Tactic.Linter.AuxLemma Mathlib.Tactic.Linter.DeprecatedSyntaxLinter Mathlib.Tactic.Linter.DirectoryDependency Mathlib.Tactic.Linter.DocPrime Mathlib.Tactic.Linter.DocString Mathlib.Tactic.Linter.EmptyLine Mathlib.Tactic.Linter.GlobalAttributeIn Mathlib.Tactic.Linter.HashCommandLinter Mathlib.Tactic.Linter.HaveILetI Mathlib.Tactic.Linter.Header Mathlib.Tactic.Linter.FlexibleLinter Mathlib.Tactic.Linter.Multigoal Mathlib.Tactic.Linter.OldObtain Mathlib.Tactic.Linter.OverlappingInstances Mathlib.Tactic.Linter.PrivateModule Mathlib.Tactic.Linter.TacticDocumentation Mathlib.Tactic.Linter.UnusedTacticExtension Mathlib.Tactic.Linter.UnusedTactic Mathlib.Tactic.Linter.UnusedInstancesInType Mathlib.Tactic.Linter.Style Mathlib.Tactic.Linter.Whitespace Mathlib.Tactic.TacticAnalysis.Declarations Mathlib.Tactic.TypeStar Batteries.Tactic.HelpCmd Batteries.Util.ProofWanted ImportGraph.Tools Mathlib.Tactic.Linter.Lint Mathlib.Tactic.MinImports Mathlib.Util.CodeActions
+Mathlib.Lean.ContextInfo	Init Mathlib.Lean.Elab.Tactic.Meta Mathlib.Tactic.Linter.Header
+Mathlib.Lean.Elab.InfoTree	Init Mathlib.Lean.Environment Lean.Server.InfoUtils Lean.Meta.TryThis Batteries.Tactic.Lint.Misc Mathlib.Tactic.Linter.Header Batteries.Tactic.Lint.Basic Lean.Elab.Term.TermElabM
+Mathlib.Lean.Elab.Tactic.Meta	Init Lean.Elab.SyntheticMVars Mathlib.Tactic.Linter.Header
+Mathlib.Lean.Elab.Term	Init Mathlib.Init Lean.Elab.Term
+Mathlib.Lean.Environment	Init Lean.Environment Mathlib.Tactic.Linter.Header
+Mathlib.Lean.Expr.Basic	Init Mathlib.Tactic.Linter.Header Lean.Meta.AppBuilder Lean.Meta.Match.MatcherInfo Lean.Meta.Transform Lean.Structure
+Mathlib.Lean.Expr.ExtraRecognizers	Init Mathlib.Data.Set.CoeSort Lean.Expr
+Mathlib.Lean.FoldEnvironment	Init Lean.Meta.Basic Mathlib.Init
+Mathlib.Lean.GoalsLocation	Init Mathlib.Init Lean.Meta.Tactic.Util Lean.SubExpr
+Mathlib.Lean.Linter	Init Lean.Elab.Command Lean.Linter.Basic Mathlib.Tactic.Linter.Header
+Mathlib.Lean.MessageData.Trace	Init Mathlib.Init Lean.Message
+Mathlib.Lean.Meta	Init Mathlib.Init Lean.Elab.Term Lean.Elab.Tactic.Basic Lean.Meta.Tactic.Assert Lean.Meta.Tactic.Clear
+Mathlib.Lean.Meta.Basic	Init Mathlib.Init Lean.Meta.AppBuilder Lean.Meta.Coe
+Mathlib.Lean.Meta.CongrTheorems	Init Lean.Meta.Tactic.Cleanup Lean.Meta.Tactic.Refl Mathlib.Logic.IsEmpty.Defs
+Mathlib.Lean.Meta.KAbstractPositions	Init Mathlib.Init Lean.HeadIndex Lean.Meta.ExprLens Lean.Meta.Check
+Mathlib.Lean.Meta.RefinedDiscrTree	Init Mathlib.Lean.Meta.RefinedDiscrTree.Lookup Mathlib.Lean.Meta.RefinedDiscrTree.Initialize
+Mathlib.Lean.Meta.RefinedDiscrTree.Basic	Init Mathlib.Init
+Mathlib.Lean.Meta.RefinedDiscrTree.Encode	Init Mathlib.Lean.Meta.RefinedDiscrTree.Basic Lean.Meta.DiscrTree Lean.Meta.LazyDiscrTree
+Mathlib.Lean.Meta.RefinedDiscrTree.Initialize	Init Mathlib.Lean.Meta.RefinedDiscrTree.Basic Lean.Meta.CompletionName
+Mathlib.Lean.Meta.RefinedDiscrTree.Lookup	Init Mathlib.Lean.Meta.RefinedDiscrTree.Encode
+Mathlib.Lean.Meta.Simp	Init Mathlib.Init Lean.Elab.Tactic.Simp Lean.Meta.DiscrTree
+Mathlib.Lean.Name	Init Mathlib.Init Lean.Meta.Match.MatcherInfo
+Mathlib.Lean.PrettyPrinter.Delaborator	Init Mathlib.Init Lean.PrettyPrinter.Delaborator.Basic
+Mathlib.Logic.Basic	Init Mathlib.Lean.Meta.Simp Batteries.Logic Batteries.Util.LibraryNote Mathlib.Tactic.Attr.Register
+Mathlib.Logic.Denumerable	Init Mathlib.Data.Fintype.EquivFin Mathlib.Data.List.MinMax Mathlib.Data.Nat.Order.Lemmas Mathlib.Logic.Encodable.Basic
+Mathlib.Logic.Embedding.Basic	Init Mathlib.Data.Option.Basic Mathlib.Data.Prod.Basic Mathlib.Data.Prod.PProd Mathlib.Data.Sum.Basic Mathlib.Logic.Equiv.Basic
+Mathlib.Logic.Embedding.Set	Init Mathlib.Data.Set.Notation Mathlib.Order.SetNotation Mathlib.Logic.Embedding.Basic Mathlib.Logic.Pairwise Mathlib.Data.Set.Image
+Mathlib.Logic.Encodable.Basic	Init Mathlib.Data.Countable.Defs Mathlib.Data.Fin.Basic Mathlib.Data.Nat.Find Mathlib.Data.PNat.Equiv Mathlib.Logic.Equiv.Nat Mathlib.Order.Directed Mathlib.Order.RelIso.Basic
+Mathlib.Logic.Equiv.Basic	Init Mathlib.Logic.Equiv.Option Mathlib.Logic.Equiv.Sum Mathlib.Logic.Function.Conjugate Mathlib.Tactic.Lift Mathlib.Data.Int.Notation
+Mathlib.Logic.Equiv.Defs	Init Mathlib.Data.FunLike.Equiv Mathlib.Data.Quot Mathlib.Data.Subtype Mathlib.Logic.Unique Mathlib.Tactic.Simps.Basic Mathlib.Tactic.Substs Mathlib.Tactic.Attr.Register
+Mathlib.Logic.Equiv.List	Init Mathlib.Logic.Denumerable
+Mathlib.Logic.Equiv.Nat	Init Mathlib.Data.Nat.Bits Mathlib.Data.Nat.Pairing
+Mathlib.Logic.Equiv.Option	Init Mathlib.Control.EquivFunctor Mathlib.Data.Option.Basic Mathlib.Data.Subtype Mathlib.Logic.Equiv.Defs
+Mathlib.Logic.Equiv.Prod	Init Mathlib.Logic.Equiv.Defs Mathlib.Tactic.Contrapose
+Mathlib.Logic.Equiv.Set	Init Mathlib.Data.Set.Function Mathlib.Logic.Equiv.Defs
+Mathlib.Logic.Equiv.Sum	Init Mathlib.Data.Option.Defs Mathlib.Data.Sigma.Basic Mathlib.Logic.Equiv.Prod Mathlib.Tactic.Coe
+Mathlib.Logic.ExistsUnique	Init Mathlib.Init
+Mathlib.Logic.Function.Basic	Init Mathlib.Data.Set.Defs Mathlib.Logic.Basic Mathlib.Logic.Function.Defs Mathlib.Logic.ExistsUnique Mathlib.Logic.Nonempty Mathlib.Logic.Nontrivial.Defs Batteries.Tactic.Init Mathlib.Order.Defs.Unbundled Mathlib.Tactic.Attr.Register
+Mathlib.Logic.Function.Conjugate	Init Mathlib.Logic.Function.Basic
+Mathlib.Logic.Function.Defs	Init Mathlib.Init Mathlib.Tactic.Attr.Register
+Mathlib.Logic.Function.DependsOn	Init Mathlib.Data.Set.Restrict Mathlib.Util.Delaborators
+Mathlib.Logic.Function.Iterate	Init Mathlib.Logic.Function.Conjugate Mathlib.Data.Nat.Notation
+Mathlib.Logic.Function.ULift	Init Mathlib.Init
+Mathlib.Logic.IsEmpty.Basic	Init Mathlib.Logic.Function.Basic Mathlib.Logic.IsEmpty.Defs Mathlib.Logic.Relator
+Mathlib.Logic.IsEmpty.Defs	Init Mathlib.Init
+Mathlib.Logic.Nonempty	Init Mathlib.Init
+Mathlib.Logic.Nontrivial.Basic	Init Mathlib.Data.Prod.Basic Mathlib.Logic.Function.Basic Mathlib.Logic.Nontrivial.Defs Mathlib.Logic.Unique Mathlib.Order.Defs.LinearOrder Mathlib.Tactic.Attr.Register
+Mathlib.Logic.Nontrivial.Defs	Init Mathlib.Tactic.Push.Attr
+Mathlib.Logic.OpClass	Init Mathlib.Init
+Mathlib.Logic.Pairwise	Init Mathlib.Logic.Function.Basic Mathlib.Data.Set.Defs Mathlib.Data.Nat.Notation
+Mathlib.Logic.Relation	Init Mathlib.Logic.Relator Mathlib.Tactic.Use Mathlib.Tactic.MkIffOfInductiveProp Mathlib.Tactic.SimpRw Mathlib.Order.Defs.Prop Mathlib.Order.Defs.Unbundled Batteries.Logic Batteries.Tactic.Trans
+Mathlib.Logic.Relator	Init Mathlib.Logic.Function.Defs
+Mathlib.Logic.Small.Basic	Init Mathlib.Logic.Small.Defs Mathlib.Logic.Equiv.Set
+Mathlib.Logic.Small.Defs	Init Mathlib.Logic.Equiv.Defs Mathlib.Tactic.MkIffOfInductiveProp Mathlib.Tactic.PPWithUniv
+Mathlib.Logic.Small.Set	Init Mathlib.Data.Set.Lattice Mathlib.Logic.Small.Basic
+Mathlib.Logic.Unique	Init Mathlib.Logic.Function.Basic Mathlib.Logic.IsEmpty.Defs Mathlib.Tactic.Inhabit
+Mathlib.Logic.UnivLE	Init Mathlib.Logic.Small.Defs
+Mathlib.Order.Antichain	Init Mathlib.Order.Bounds.Basic Mathlib.Order.Preorder.Chain
+Mathlib.Order.Antisymmetrization	Init Mathlib.Logic.Relation Mathlib.Order.Hom.Basic Mathlib.Tactic.Tauto
+Mathlib.Order.Basic	Init Mathlib.Data.Subtype Mathlib.Order.Defs.LinearOrder Mathlib.Order.Defs.Prop Mathlib.Order.Notation Mathlib.Tactic.Spread Mathlib.Tactic.Convert Mathlib.Tactic.Inhabit Mathlib.Tactic.SimpRw Mathlib.Tactic.GCongr.Core Mathlib.Tactic.Attr.Register Mathlib.Tactic.FastInstance
+Mathlib.Order.BooleanAlgebra.Basic	Init Mathlib.Order.BooleanAlgebra.Defs Mathlib.Tactic.GRewrite
+Mathlib.Order.BooleanAlgebra.Defs	Init Aesop Mathlib.Order.Heyting.Basic
+Mathlib.Order.BooleanAlgebra.Set	Init Mathlib.Data.Set.Insert Mathlib.Order.BooleanAlgebra.Basic Mathlib.Tactic.Tauto Mathlib.Tactic.FastInstance
+Mathlib.Order.BoundedOrder.Basic	Init Mathlib.Order.Max Mathlib.Order.ULift Mathlib.Tactic.ByCases Mathlib.Tactic.Finiteness.Attr
+Mathlib.Order.BoundedOrder.Lattice	Init Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Lattice
+Mathlib.Order.BoundedOrder.Monotone	Init Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Monotone.Basic
+Mathlib.Order.Bounds.Basic	Init Mathlib.Order.Antisymmetrization Mathlib.Order.Bounds.Defs Mathlib.Order.Directed Mathlib.Order.BoundedOrder.Monotone Mathlib.Order.Interval.Set.Basic
+Mathlib.Order.Bounds.Defs	Init Mathlib.Data.Set.Defs Mathlib.Tactic.ToDual
+Mathlib.Order.Bounds.Image	Init Mathlib.Data.Set.NAry Mathlib.Order.Bounds.Basic
+Mathlib.Order.BourbakiWitt	Init Mathlib.Order.Preorder.Chain Mathlib.Data.Set.Lattice Mathlib.Dynamics.FixedPoints.Basic Mathlib.Order.OmegaCompletePartialOrder
+Mathlib.Order.Compare	Init Mathlib.Data.Ordering.Basic Mathlib.Order.OrderDual
+Mathlib.Order.CompleteBooleanAlgebra	Init Mathlib.Logic.Equiv.Set Mathlib.Logic.Pairwise Mathlib.Order.CompleteLattice.Lemmas Mathlib.Order.Directed Mathlib.Order.GaloisConnection.Basic
+Mathlib.Order.CompleteLattice.Basic	Init Mathlib.Data.Set.NAry Mathlib.Data.ULift Mathlib.Order.Bounds.Image Mathlib.Order.CompleteLattice.Defs Mathlib.Order.Hom.Set
+Mathlib.Order.CompleteLattice.Chain	Init Mathlib.Data.Set.Lattice Mathlib.Order.Preorder.Chain
+Mathlib.Order.CompleteLattice.Defs	Init Mathlib.Order.Bounds.Basic Mathlib.Order.SetNotation
+Mathlib.Order.CompleteLattice.Finset	Init Mathlib.Data.Finset.Option Mathlib.Data.Set.Lattice.Image
+Mathlib.Order.CompleteLattice.Lemmas	Init Mathlib.Data.Bool.Set Mathlib.Data.Nat.Set Mathlib.Order.CompleteLattice.Basic
+Mathlib.Order.ConditionallyCompleteLattice.Basic	Init Mathlib.Data.Set.Lattice Mathlib.Order.ConditionallyCompleteLattice.Defs Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+Mathlib.Order.ConditionallyCompleteLattice.Defs	Init Mathlib.Order.Bounds.Basic Mathlib.Order.SetNotation Mathlib.Order.WellFounded
+Mathlib.Order.ConditionallyCompleteLattice.Finset	Init Mathlib.Data.Finset.Max Mathlib.Data.Set.Finite.Lattice Mathlib.Order.ConditionallyCompleteLattice.Indexed
+Mathlib.Order.ConditionallyCompleteLattice.Indexed	Init Mathlib.Order.ConditionallyCompleteLattice.Basic Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
+Mathlib.Order.ConditionallyCompletePartialOrder.Basic	Init Mathlib.Order.CompleteLattice.Defs Mathlib.Order.ConditionallyCompletePartialOrder.Defs Mathlib.Data.Set.Lattice
+Mathlib.Order.ConditionallyCompletePartialOrder.Defs	Init Mathlib.Order.Bounds.Defs Mathlib.Order.Directed Mathlib.Order.SetNotation
+Mathlib.Order.ConditionallyCompletePartialOrder.Indexed	Init Mathlib.Order.ConditionallyCompletePartialOrder.Basic Mathlib.Order.GaloisConnection.Basic
+Mathlib.Order.Cover	Init Mathlib.Order.Antisymmetrization Mathlib.Order.Hom.WithTopBot Mathlib.Order.Interval.Set.OrdConnected Mathlib.Order.Interval.Set.WithBotTop
+Mathlib.Order.Defs.LinearOrder	Init Batteries.Classes.Order Batteries.Tactic.Trans Mathlib.Data.Ordering.Basic Mathlib.Tactic.ExtendDoc Mathlib.Tactic.Push.Attr Mathlib.Tactic.Simps.Basic Mathlib.Tactic.SplitIfs Mathlib.Order.Defs.PartialOrder
+Mathlib.Order.Defs.PartialOrder	Init Batteries.Tactic.Alias Batteries.Tactic.Trans Mathlib.Tactic.ExtendDoc Mathlib.Tactic.ToDual
+Mathlib.Order.Defs.Prop	Init Mathlib.Tactic.ToDual
+Mathlib.Order.Defs.Unbundled	Init Mathlib.Data.Set.Defs Batteries.Tactic.Alias Mathlib.Tactic.ExtendDoc Mathlib.Tactic.ToDual
+Mathlib.Order.Directed	Init Mathlib.Data.Set.Image Mathlib.Util.Delaborators
+Mathlib.Order.Disjoint	Init Mathlib.Order.BoundedOrder.Lattice
+Mathlib.Order.Fin.Basic	Init Mathlib.Algebra.Order.IsBotOne Mathlib.Data.Fin.Embedding Mathlib.Data.Fin.Rev Mathlib.Order.Hom.Basic
+Mathlib.Order.FixedPoints	Init Mathlib.Dynamics.FixedPoints.Basic Mathlib.Order.Hom.Order Mathlib.Order.BourbakiWitt
+Mathlib.Order.GaloisConnection.Basic	Init Mathlib.Order.Bounds.Image Mathlib.Order.CompleteLattice.Basic Mathlib.Order.WithBot
+Mathlib.Order.GaloisConnection.Defs	Init Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Monotone.Basic
+Mathlib.Order.Heyting.Basic	Init Mathlib.Order.PropInstances Mathlib.Order.GaloisConnection.Defs
+Mathlib.Order.Hom.Basic	Init Mathlib.Order.Disjoint Mathlib.Order.RelIso.Basic Mathlib.Tactic.Monotonicity.Attr Mathlib.Tactic.PPWithUniv
+Mathlib.Order.Hom.Bounded	Init Mathlib.Order.Hom.Basic
+Mathlib.Order.Hom.BoundedLattice	Init Mathlib.Order.Hom.Bounded Mathlib.Order.Hom.Lattice Mathlib.Order.SymmDiff
+Mathlib.Order.Hom.Lattice	Init Mathlib.Order.Hom.Basic
+Mathlib.Order.Hom.Lex	Init Mathlib.Data.Prod.Lex Mathlib.Data.Sum.Order Mathlib.Order.Hom.Set Mathlib.Order.RelIso.Set
+Mathlib.Order.Hom.Order	Init Mathlib.Logic.Function.Iterate Mathlib.Order.GaloisConnection.Basic Mathlib.Order.Hom.Basic
+Mathlib.Order.Hom.Set	Init Mathlib.Logic.Equiv.Set Mathlib.Order.Hom.Basic Mathlib.Order.Interval.Set.Defs Mathlib.Order.WellFounded Mathlib.Tactic.MinImports
+Mathlib.Order.Hom.WithTopBot	Init Mathlib.Order.Hom.BoundedLattice Mathlib.Order.WithBot
+Mathlib.Order.InitialSeg	Init Mathlib.Data.Sum.Order Mathlib.Order.Hom.Lex Mathlib.Order.RelIso.Set Mathlib.Order.UpperLower.Basic Mathlib.Order.WellFounded
+Mathlib.Order.Interval.Finset.Basic	Init Mathlib.Order.Cover Mathlib.Order.Interval.Finset.Defs Mathlib.Order.Preorder.Finite
+Mathlib.Order.Interval.Finset.Defs	Init Mathlib.Data.Finset.Preimage Mathlib.Data.Finset.Prod Mathlib.Order.Hom.WithTopBot Mathlib.Order.Interval.Set.UnorderedInterval
+Mathlib.Order.Interval.Finset.Nat	Init Mathlib.Algebra.Group.Embedding Mathlib.Order.Interval.Multiset
+Mathlib.Order.Interval.Multiset	Init Mathlib.Order.Interval.Finset.Basic
+Mathlib.Order.Interval.Set.Basic	Init Mathlib.Algebra.Order.IsBotOne Mathlib.Data.Set.Subsingleton Mathlib.Order.BooleanAlgebra.Set Mathlib.Order.Interval.Set.Defs
+Mathlib.Order.Interval.Set.Defs	Init Mathlib.Data.Set.Defs Mathlib.Order.Defs.PartialOrder Mathlib.Tactic.Push.Attr
+Mathlib.Order.Interval.Set.Image	Init Mathlib.Order.Interval.Set.Basic Mathlib.Data.Set.Function Mathlib.Order.Directed
+Mathlib.Order.Interval.Set.LinearOrder	Init Mathlib.Order.Interval.Set.Basic
+Mathlib.Order.Interval.Set.OrdConnected	Init Mathlib.Order.Interval.Set.OrderEmbedding Mathlib.Order.Antichain Mathlib.Order.SetNotation
+Mathlib.Order.Interval.Set.OrderEmbedding	Init Mathlib.Order.Interval.Set.UnorderedInterval Mathlib.Order.Hom.Basic
+Mathlib.Order.Interval.Set.UnorderedInterval	Init Mathlib.Data.Set.Order Mathlib.Order.Bounds.Basic Mathlib.Order.Interval.Set.Image Mathlib.Order.Interval.Set.LinearOrder Mathlib.Tactic.Common Mathlib.Order.MinMax
+Mathlib.Order.Interval.Set.WithBotTop	Init Mathlib.Data.Set.Image Mathlib.Order.Interval.Set.Basic Mathlib.Order.WithBot
+Mathlib.Order.Iterate	Init Aesop Mathlib.Logic.Function.Iterate Mathlib.Order.Monotone.Basic
+Mathlib.Order.Lattice	Init Mathlib.Data.Bool.Basic Mathlib.Logic.Pairwise Mathlib.Order.Monotone.Basic Mathlib.Order.ULift
+Mathlib.Order.Lattice.Nat	Init Mathlib.Order.ConditionallyCompleteLattice.Finset Mathlib.Order.Interval.Finset.Nat
+Mathlib.Order.Lex	Init Mathlib.Logic.Equiv.Defs Mathlib.Order.Basic
+Mathlib.Order.Max	Init Mathlib.Order.OrderDual
+Mathlib.Order.MinMax	Init Mathlib.Logic.OpClass Mathlib.Order.Lattice
+Mathlib.Order.Minimal	Init Mathlib.Order.Hom.Basic Mathlib.Order.Interval.Set.Defs Mathlib.Order.WellFounded
+Mathlib.Order.Monotone.Basic	Init Mathlib.Data.Nat.Basic Mathlib.Data.Int.Order.Basic Mathlib.Logic.Function.Iterate Mathlib.Order.Compare Mathlib.Order.Max Mathlib.Order.Monotone.Defs Mathlib.Order.RelClasses Mathlib.Tactic.Choose Mathlib.Tactic.Contrapose
+Mathlib.Order.Monotone.Defs	Init Mathlib.Data.Set.Operations Mathlib.Logic.Function.Iterate Mathlib.Order.Basic Mathlib.Tactic.Coe
+Mathlib.Order.Nat	Init Mathlib.Data.Nat.Find Mathlib.Order.BoundedOrder.Basic Mathlib.Order.Bounds.Defs
+Mathlib.Order.Notation	Init Qq Mathlib.Lean.PrettyPrinter.Delaborator Mathlib.Tactic.Simps.NotationClass Mathlib.Tactic.ToDual Lean.PrettyPrinter.Delaborator.Builtins
+Mathlib.Order.OmegaCompletePartialOrder	Init Mathlib.Control.Monad.Basic Mathlib.Dynamics.FixedPoints.Basic Mathlib.Order.CompleteLattice.Basic Mathlib.Order.Iterate Mathlib.Order.Part Mathlib.Order.Preorder.Chain Mathlib.Order.ScottContinuity
+Mathlib.Order.OrderDual	Init Mathlib.Logic.Equiv.Defs Mathlib.Order.Basic
+Mathlib.Order.Part	Init Mathlib.Data.Part Mathlib.Order.Hom.Basic Mathlib.Tactic.Common
+Mathlib.Order.Preorder.Chain	Init Mathlib.Data.Set.Notation Mathlib.Data.Set.Pairwise.Basic Mathlib.Data.SetLike.Basic Mathlib.Order.Directed Mathlib.Order.Hom.Set
+Mathlib.Order.Preorder.Finite	Init Mathlib.Data.Set.Finite.Basic Mathlib.Order.Hom.Set Mathlib.Order.Minimal
+Mathlib.Order.PropInstances	Init Mathlib.Order.Disjoint
+Mathlib.Order.RelClasses	Init Mathlib.Logic.IsEmpty.Basic Mathlib.Order.OrderDual Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.MkIffOfInductiveProp
+Mathlib.Order.RelIso.Basic	Init Mathlib.Logic.Embedding.Basic Mathlib.Order.RelClasses
+Mathlib.Order.RelIso.Set	Init Mathlib.Order.Directed Mathlib.Order.RelIso.Basic Mathlib.Logic.Embedding.Set Mathlib.Logic.Equiv.Set
+Mathlib.Order.ScottContinuity	Init Mathlib.Tactic.FunProp.Attr Mathlib.Tactic.ToFun Mathlib.Order.Bounds.Image Mathlib.Order.Bounds.Defs Mathlib.Order.Directed
+Mathlib.Order.SetNotation	Init Mathlib.Data.Set.Operations Mathlib.Util.Notation3
+Mathlib.Order.SuccPred.Archimedean	Init Mathlib.Order.SuccPred.Basic
+Mathlib.Order.SuccPred.Basic	Init Mathlib.Order.ConditionallyCompleteLattice.Basic Mathlib.Order.Cover Mathlib.Order.Iterate
+Mathlib.Order.SuccPred.CompleteLinearOrder	Init Mathlib.Order.ConditionallyCompleteLattice.Indexed Mathlib.Order.SuccPred.Limit
+Mathlib.Order.SuccPred.Limit	Init Mathlib.Order.SuccPred.Archimedean Mathlib.Order.BoundedOrder.Lattice
+Mathlib.Order.SuccPred.WithBot	Init Mathlib.Order.SuccPred.Basic
+Mathlib.Order.SymmDiff	Init Mathlib.Order.BooleanAlgebra.Basic Mathlib.Logic.Equiv.Basic
+Mathlib.Order.TypeTags	Init Mathlib.Order.Notation
+Mathlib.Order.ULift	Init Mathlib.Logic.Function.ULift Mathlib.Order.Basic
+Mathlib.Order.UpperLower.Basic	Init Mathlib.Logic.Equiv.Set Mathlib.Order.Interval.Set.OrderEmbedding Mathlib.Order.SetNotation Mathlib.Order.WellFounded
+Mathlib.Order.WellFounded	Init Mathlib.Data.Set.Function Mathlib.Order.Bounds.Defs
+Mathlib.Order.WithBot	Init Mathlib.Logic.Nontrivial.Basic Mathlib.Order.TypeTags Mathlib.Data.Option.NAry Mathlib.Tactic.Contrapose Mathlib.Tactic.Lift Mathlib.Data.Option.Basic Mathlib.Order.Lattice Mathlib.Order.BoundedOrder.Basic
+Mathlib.Order.Zorn	Init Mathlib.Order.CompleteLattice.Chain Mathlib.Order.Minimal
+Mathlib.SetTheory.Cardinal.Basic	Init Mathlib.Data.Countable.Small Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Powerset Mathlib.Data.Nat.Cast.Order.Basic Mathlib.Data.Set.Countable Mathlib.Logic.Small.Set Mathlib.Logic.UnivLE Mathlib.SetTheory.Cardinal.Order
+Mathlib.SetTheory.Cardinal.Defs	Init Mathlib.Data.ULift Mathlib.Tactic.CrossRefAttribute Mathlib.Tactic.PPWithUniv Mathlib.Util.Delaborators
+Mathlib.SetTheory.Cardinal.ENat	Init Mathlib.Algebra.Order.Hom.Ring Mathlib.Data.ENat.Basic Mathlib.SetTheory.Cardinal.Basic
+Mathlib.SetTheory.Cardinal.Finite	Init Mathlib.Data.ENat.Pow Mathlib.Data.ULift Mathlib.Data.ZMod.Defs Mathlib.SetTheory.Cardinal.ToNat Mathlib.SetTheory.Cardinal.ENat
+Mathlib.SetTheory.Cardinal.Order	Init Mathlib.Algebra.Order.Ring.Canonical Mathlib.Data.Fintype.Option Mathlib.Order.InitialSeg Mathlib.Order.Nat Mathlib.Order.SuccPred.CompleteLinearOrder Mathlib.SetTheory.Cardinal.Defs Mathlib.SetTheory.Cardinal.SchroederBernstein
+Mathlib.SetTheory.Cardinal.SchroederBernstein	Init Mathlib.Data.Set.Piecewise Mathlib.Order.FixedPoints Mathlib.Order.Zorn
+Mathlib.SetTheory.Cardinal.ToNat	Init Mathlib.SetTheory.Cardinal.ENat
+Mathlib.Tactic.AdaptationNote	Init Lean.Meta.Tactic.TryThis Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.ApplyAt	Init Lean.Elab.Tactic.ElabTerm Mathlib.Lean.Meta.Basic Mathlib.Init
+Mathlib.Tactic.ApplyCongr	Init Lean.Elab.Tactic.Conv.Basic Mathlib.Init
+Mathlib.Tactic.ApplyFun	Init Mathlib.Lean.Expr.Basic Mathlib.Order.Hom.Basic Mathlib.Tactic.ToDual
+Mathlib.Tactic.ApplyWith	Init Mathlib.Init Lean.Elab.Eval Lean.Elab.Tactic.ElabTerm Lean.Elab.ConfigEval
+Mathlib.Tactic.Attr.Core	Init Mathlib.Tactic.Attr.Register
+Mathlib.Tactic.Attr.Register	Init Mathlib.Init Lean.LabelAttribute Lean.Meta.Tactic.Simp
+Mathlib.Tactic.Basic	Init Lean.Elab.BuiltinCommand Mathlib.Tactic.PPWithUniv Mathlib.Tactic.ExtendDoc Mathlib.Tactic.Linter.OldObtain Batteries.Util.LibraryNote
+Mathlib.Tactic.Bound.Attribute	Init Aesop Mathlib.Tactic.Bound.Init Qq
+Mathlib.Tactic.Bound.Init	Init Mathlib.Init Aesop.Frontend.Command
+Mathlib.Tactic.ByCases	Init Batteries.Tactic.PermuteGoals Mathlib.Tactic.Push
+Mathlib.Tactic.ByContra	Init Batteries.Tactic.Init Mathlib.Tactic.Push
+Mathlib.Tactic.CasesM	Init Mathlib.Init Lean.Elab.Tactic.Conv.Pattern
+Mathlib.Tactic.Check	Init Mathlib.Init Lean.Elab.Tactic.Basic Lean.PrettyPrinter Lean.Elab.SyntheticMVars Lean.PrettyPrinter.Delaborator.Builtins
+Mathlib.Tactic.Choose	Init Mathlib.Logic.Function.Basic
+Mathlib.Tactic.ClearExcept	Init Mathlib.Init Lean.Elab.Tactic.ElabTerm
+Mathlib.Tactic.ClearExclamation	Init Mathlib.Init Lean.Elab.Tactic.ElabTerm
+Mathlib.Tactic.Clear_	Init Mathlib.Init Lean.Meta.Tactic.Clear Lean.Elab.Tactic.Basic
+Mathlib.Tactic.ClickSuggestions	Init Mathlib.Tactic.ClickSuggestions.TryPremises Mathlib.Tactic.ClickSuggestions.Unfold Mathlib.Tactic.Widget.Conv Mathlib.Lean.Meta.KAbstractPositions Lean.Server.FileWorker.RequestHandling
+Mathlib.Tactic.ClickSuggestions.Apply	Init Mathlib.Tactic.ClickSuggestions.SectionState
+Mathlib.Tactic.ClickSuggestions.ApplyAt	Init Mathlib.Tactic.ClickSuggestions.SectionState Mathlib.Tactic.ApplyAt
+Mathlib.Tactic.ClickSuggestions.FindPremises	Init Mathlib.Tactic.ClickSuggestions.Rewrite Mathlib.Tactic.ClickSuggestions.GRewrite Mathlib.Tactic.ClickSuggestions.Apply Mathlib.Tactic.ClickSuggestions.ApplyAt Mathlib.Lean.FoldEnvironment Mathlib.Lean.Meta.RefinedDiscrTree
+Mathlib.Tactic.ClickSuggestions.GRewrite	Init Mathlib.Tactic.ClickSuggestions.SectionState Lean.Meta.ExprLens
+Mathlib.Tactic.ClickSuggestions.Rewrite	Init Mathlib.Tactic.ClickSuggestions.SectionState Mathlib.Control.Basic
+Mathlib.Tactic.ClickSuggestions.SectionState	Init Mathlib.Tactic.ClickSuggestions.Util ProofWidgets.Component.FilterDetails
+Mathlib.Tactic.ClickSuggestions.TryPremises	Init Mathlib.Tactic.ClickSuggestions.FindPremises
+Mathlib.Tactic.ClickSuggestions.Unfold	Init Mathlib.Tactic.Widget.SelectPanelUtils Mathlib.Lean.GoalsLocation Mathlib.Lean.Meta.KAbstractPositions Lean.Server.Rpc.RequestHandling Mathlib.Tactic.NthRewrite ProofWidgets.Component.Basic ProofWidgets.Component.OfRpcMethod Mathlib.Tactic.ClickSuggestions.Util
+Mathlib.Tactic.ClickSuggestions.Util	Init ProofWidgets.Component.MakeEditLink ProofWidgets.Component.RefreshComponent Mathlib.Tactic.GRewrite Mathlib.Tactic.SimpRw Mathlib.Tactic.NthRewrite Mathlib.Tactic.DepRewrite Batteries.Tactic.PermuteGoals Mathlib.Data.String.Defs Lean.PrettyPrinter.Delaborator.Builtins
+Mathlib.Tactic.Coe	Init Mathlib.Init
+Mathlib.Tactic.Common	Init Aesop Qq Plausible Batteries.Tactic.Basic Batteries.Tactic.Case Batteries.Tactic.HelpCmd Batteries.Tactic.Alias Batteries.Tactic.GeneralizeProofs Batteries.CodeAction LeanSearchClient Mathlib.Tactic.Linter.Lint Mathlib.Tactic.ApplyCongr Mathlib.Tactic.ApplyAt Mathlib.Tactic.ApplyWith Mathlib.Tactic.Basic Mathlib.Tactic.ByCases Mathlib.Tactic.ByContra Mathlib.Tactic.CasesM Mathlib.Tactic.Check Mathlib.Tactic.Choose Mathlib.Tactic.ClearExclamation Mathlib.Tactic.ClearExcept Mathlib.Tactic.Clear_ Mathlib.Tactic.ClickSuggestions Mathlib.Tactic.Coe Mathlib.Tactic.CongrExclamation Mathlib.Tactic.CongrM Mathlib.Tactic.Constructor Mathlib.Tactic.Contrapose Mathlib.Tactic.Conv Mathlib.Tactic.Convert Mathlib.Tactic.DefEqAbuse Mathlib.Tactic.DefEqTransformations Mathlib.Tactic.DeprecateTo Mathlib.Tactic.DepRewrite Mathlib.Tactic.DSimpPercent Mathlib.Tactic.ErwQuestion Mathlib.Tactic.Eqns Mathlib.Tactic.ExistsI Mathlib.Tactic.ExtractGoal Mathlib.Tactic.FailIfNoProgress Mathlib.Tactic.Find Mathlib.Tactic.FunProp Mathlib.Tactic.GCongr Mathlib.Tactic.GRewrite Mathlib.Tactic.GrindAttrs Mathlib.Tactic.GuardGoalNums Mathlib.Tactic.GuardHypNums Mathlib.Tactic.HigherOrder Mathlib.Tactic.Hint Mathlib.Tactic.InferParam Mathlib.Tactic.Inhabit Mathlib.Tactic.IrreducibleDef Mathlib.Tactic.Lift Mathlib.Tactic.Linter Mathlib.Tactic.MkIffOfInductiveProp Mathlib.Tactic.NthRewrite Mathlib.Tactic.Observe Mathlib.Tactic.OfNat Mathlib.Tactic.Push Mathlib.Tactic.RSuffices Mathlib.Tactic.Recover Mathlib.Tactic.Relation.Rfl Mathlib.Tactic.Rename Mathlib.Tactic.RenameBVar Mathlib.Tactic.Says Mathlib.Tactic.ScopedNS Mathlib.Tactic.Set Mathlib.Tactic.SimpIntro Mathlib.Tactic.SimpRw Mathlib.Tactic.Simproc.ExistsAndEq Mathlib.Tactic.Simps.Basic Mathlib.Tactic.SplitIfs Mathlib.Tactic.Spread Mathlib.Tactic.Subsingleton Mathlib.Tactic.Substs Mathlib.Tactic.SuccessIfFailWithMsg Mathlib.Tactic.SudoSetOption Mathlib.Tactic.SwapVar Mathlib.Tactic.Tauto Mathlib.Tactic.ToFun Mathlib.Tactic.TermCongr Mathlib.Tactic.ToExpr Mathlib.Tactic.ToLevel Mathlib.Tactic.Trace Mathlib.Tactic.UnsetOption Mathlib.Tactic.Use Mathlib.Tactic.Variable Mathlib.Tactic.Widget.Calc Mathlib.Tactic.Widget.CongrM Mathlib.Tactic.Widget.Conv Mathlib.Tactic.Widget.LibraryRewrite Mathlib.Tactic.WLOG Mathlib.Util.CountHeartbeats Mathlib.Util.PrintSorries Mathlib.Util.TransImports Mathlib.Util.WhatsNew Lean.Elab.Tactic.Try
+Mathlib.Tactic.CongrExclamation	Init Lean.Elab.ConfigEval Lean.Elab.Tactic.RCases Lean.Meta.Tactic.Assumption Lean.Meta.Tactic.Rfl Mathlib.Lean.Meta.CongrTheorems Mathlib.Logic.Basic
+Mathlib.Tactic.CongrM	Init Lean.Meta.Tactic.Rfl Mathlib.Tactic.TermCongr
+Mathlib.Tactic.Constructor	Init Mathlib.Init Lean.Elab.SyntheticMVars Lean.Meta.Tactic.Constructor
+Mathlib.Tactic.Contrapose	Init Mathlib.Tactic.Push
+Mathlib.Tactic.Conv	Init Mathlib.Init Lean.Elab.Tactic.Conv.Basic Lean.Elab.Command
+Mathlib.Tactic.Convert	Init Mathlib.Data.Nat.Notation Mathlib.Tactic.CongrExclamation
+Mathlib.Tactic.Core	Init Lean.Elab.PreDefinition.Basic Lean.Elab.Tactic.ElabTerm Lean.Elab.Tactic.RCases Batteries.Lean.Expr Mathlib.Init
+Mathlib.Tactic.CrossRefAttribute	Init Lean.Elab.Command Mathlib.Init
+Mathlib.Tactic.DSimpPercent	Init Mathlib.Init
+Mathlib.Tactic.DeclarationNames	Init Lean.DeclarationRange Lean.ResolveName Mathlib.Tactic.Linter.Header Lean.Message
+Mathlib.Tactic.DefEqAbuse	Init Mathlib.Init Mathlib.Lean.MessageData.Trace
+Mathlib.Tactic.DefEqTransformations	Init Mathlib.Init Lean.Elab.Tactic.Conv.Basic
+Mathlib.Tactic.DepRewrite	Init Lean.Elab.Tactic.Simp Lean.Elab.Tactic.Conv.Basic Lean.Elab.Tactic.Rewrite Mathlib.Init Lean.Elab.ConfigEval
+Mathlib.Tactic.DeprecateTo	Init Std.Time.Format Batteries.Tactic.Alias Mathlib.Init
+Mathlib.Tactic.Eqns	Init Mathlib.Init Lean.Meta.Eqns Batteries.Lean.NameMapAttribute Lean.Elab.Exception Lean.Elab.InfoTree.Main
+Mathlib.Tactic.ErwQuestion	Init Mathlib.Init Lean.Elab.Tactic.Rewrite
+Mathlib.Tactic.ExistsI	Init Mathlib.Init
+Mathlib.Tactic.ExtendDoc	Init Mathlib.Init Lean.DocString
+Mathlib.Tactic.ExtractGoal	Init Lean.Elab.Term Lean.Elab.Tactic.ElabTerm Lean.Meta.Tactic.Cleanup Lean.PrettyPrinter Batteries.Lean.Meta.Inaccessible Lean.Elab.Command Mathlib.Tactic.MinImports
+Mathlib.Tactic.FBinop	Init Lean.Elab.App Lean.Elab.BuiltinNotation Mathlib.Tactic.ToExpr
+Mathlib.Tactic.FailIfNoProgress	Init Mathlib.Init Lean.Elab.Tactic.Basic Lean.Meta.Tactic.Util
+Mathlib.Tactic.FastInstance	Init Mathlib.Init
+Mathlib.Tactic.Find	Init Mathlib.Init Batteries.Util.Cache Lean.HeadIndex Lean.Elab.Command
+Mathlib.Tactic.Finiteness.Attr	Init Mathlib.Init Aesop.Frontend
+Mathlib.Tactic.FunProp	Init Mathlib.Tactic.FunProp.Decl Mathlib.Tactic.FunProp.FunctionData Mathlib.Tactic.FunProp.Mor Mathlib.Tactic.FunProp.Theorems Mathlib.Tactic.FunProp.ToBatteries Mathlib.Tactic.FunProp.Types Mathlib.Tactic.FunProp.Attr Mathlib.Tactic.FunProp.Core Mathlib.Tactic.FunProp.Elab
+Mathlib.Tactic.FunProp.Attr	Init Mathlib.Tactic.FunProp.Decl Mathlib.Tactic.FunProp.Theorems
+Mathlib.Tactic.FunProp.Core	Init Mathlib.Tactic.FunProp.Theorems Mathlib.Tactic.FunProp.ToBatteries Mathlib.Tactic.FunProp.Types Mathlib.Lean.Expr.Basic Batteries.Tactic.Exact Qq
+Mathlib.Tactic.FunProp.Decl	Init Mathlib.Init
+Mathlib.Tactic.FunProp.Elab	Init Lean.Elab.Tactic.Config Mathlib.Tactic.FunProp.Core Lean.Elab.InfoTree.Main
+Mathlib.Tactic.FunProp.FunctionData	Init Mathlib.Tactic.FunProp.Mor Mathlib.Tactic.FunProp.ToBatteries
+Mathlib.Tactic.FunProp.Mor	Init Mathlib.Init Lean.Meta.CoeAttr
+Mathlib.Tactic.FunProp.Theorems	Init Mathlib.Tactic.FunProp.Decl Mathlib.Tactic.FunProp.Types Mathlib.Tactic.FunProp.FunctionData Mathlib.Lean.Meta.RefinedDiscrTree.Initialize Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
+Mathlib.Tactic.FunProp.ToBatteries	Init Mathlib.Init
+Mathlib.Tactic.FunProp.Types	Init Mathlib.Lean.Meta.RefinedDiscrTree.Basic Mathlib.Tactic.FunProp.FunctionData
+Mathlib.Tactic.GCongr	Init Mathlib.Tactic.GCongr.CoreAttrs Mathlib.Tactic.Hint
+Mathlib.Tactic.GCongr.Core	Init Batteries.Lean.Except Batteries.Tactic.Exact Lean.Meta.Tactic.Rfl Lean.Meta.Tactic.Symm Mathlib.Order.Defs.Unbundled Mathlib.Tactic.Core Mathlib.Tactic.GCongr.ForwardAttr
+Mathlib.Tactic.GCongr.CoreAttrs	Init Mathlib.Tactic.GCongr.Core
+Mathlib.Tactic.GCongr.ForwardAttr	Init Mathlib.Init
+Mathlib.Tactic.GRewrite	Init Mathlib.Tactic.GRewrite.Elab
+Mathlib.Tactic.GRewrite.Core	Init Lean.Meta.Tactic.Rewrite Mathlib.Tactic.GCongr.Core
+Mathlib.Tactic.GRewrite.Elab	Init Lean.Elab.Tactic.Rewrite Lean.Elab.ConfigEval Mathlib.Tactic.GRewrite.Core
+Mathlib.Tactic.GrindAttrs	Init Lean.Meta.Tactic.Grind.RegisterCommand Mathlib.Init
+Mathlib.Tactic.GuardGoalNums	Init Mathlib.Init Lean.Elab.Tactic.Basic
+Mathlib.Tactic.GuardHypNums	Init Mathlib.Init Lean.Elab.Tactic.Basic
+Mathlib.Tactic.HigherOrder	Init Lean.Meta.Tactic.Apply Lean.Meta.Tactic.Assumption Lean.Meta.MatchUtil Lean.Meta.Tactic.Intro Lean.Elab.DeclarationRange Lean.Meta.Tactic.Simp Mathlib.Init
+Mathlib.Tactic.Hint	Init Lean.Meta.Tactic.TryThis Batteries.Control.Nondet.Basic Batteries.Linter.UnreachableTactic Mathlib.Tactic.Basic
+Mathlib.Tactic.InferParam	Init Mathlib.Init Lean.Elab.Tactic.Basic Lean.Meta.Tactic.Replace
+Mathlib.Tactic.Inhabit	Init Lean.Elab.Tactic.ElabTerm Mathlib.Init
+Mathlib.Tactic.IrreducibleDef	Init Mathlib.Tactic.Eqns Mathlib.Util.TermReduce
+Mathlib.Tactic.Lemma	Init Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.Lift	Init Batteries.Lean.Expr Batteries.Lean.Meta.UnusedNames Lean.Elab.Tactic.RCases Mathlib.Tactic.TypeStar
+Mathlib.Tactic.Linter	Init Mathlib.Tactic.Linter.HaveLetLinter Mathlib.Tactic.Linter.MinImports Mathlib.Tactic.Linter.PPRoundtrip Mathlib.Tactic.Linter.PrivateModule Mathlib.Tactic.Linter.UnusedInstancesInType Mathlib.Tactic.Linter.UpstreamableDecl
+Mathlib.Tactic.Linter.AuxLemma	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.Linter.DeprecatedSyntaxLinter	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Parser.Command
+Mathlib.Tactic.Linter.DirectoryDependency	Init Lean.Elab.Command Lean.Elab.ParseImportsFast Lean.Linter.Basic Lean.Elab.AssertExists Lean.Message
+Mathlib.Tactic.Linter.DocPrime	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Parser.Command
+Mathlib.Tactic.Linter.DocString	Init Mathlib.Tactic.Linter.Header Std.Data.Iterators.Combinators.Zip Lean.Parser.Command Std.Data.Iterators.Producers.Range
+Mathlib.Tactic.Linter.EmptyLine	Init Mathlib.Tactic.Linter.Header Lean.Parser.Command
+Mathlib.Tactic.Linter.FlexibleLinter	Init Lean.Elab.Command Lean.Elab.Tactic.Simp Lean.Meta.Tactic.TryThis Lean.Server.InfoUtils Mathlib.Tactic.Linter.Header Lean.Parser.Term
+Mathlib.Tactic.Linter.GlobalAttributeIn	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Message
+Mathlib.Tactic.Linter.HashCommandLinter	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Parser.Command
+Mathlib.Tactic.Linter.HaveILetI	Init Lean.Meta.Hint Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.Linter.HaveLetLinter	Init Mathlib.Init Lean.Elab.Command Lean.Server.InfoUtils
+Mathlib.Tactic.Linter.Header	Init Lean.Elab.Command Lean.Elab.ParseImportsFast Std.Sync.Mutex Lean.Parser.Module Mathlib.Tactic.Linter.DirectoryDependency
+Mathlib.Tactic.Linter.Lint	Init Batteries.Tactic.Lint Lean.Linter.Deprecated Mathlib.Tactic.DeclarationNames
+Mathlib.Tactic.Linter.MinImports	Init ImportGraph.Imports.ImportGraph ImportGraph.Graph.TransitiveClosure Mathlib.Tactic.MinImports
+Mathlib.Tactic.Linter.Multigoal	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Parser.Term
+Mathlib.Tactic.Linter.OldObtain	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header Lean.Message
+Mathlib.Tactic.Linter.OverlappingInstances	Init Lean.Elab.Command Mathlib.Lean.ContextInfo Batteries.Lean.Position Mathlib.Tactic.Linter.UnusedInstancesInType
+Mathlib.Tactic.Linter.PPRoundtrip	Init Lean.Elab.Command Mathlib.Init
+Mathlib.Tactic.Linter.PrivateModule	Init Lean.Elab.Command Lean.Environment Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.Linter.Style	Init Lean.Elab.Command Lean.Server.InfoUtils Mathlib.Tactic.Linter.Header Lean.Parser.Command Mathlib.Tactic.DeclarationNames Batteries.Tactic.Lint.Basic
+Mathlib.Tactic.Linter.TacticDocumentation	Init Lean.Elab.Tactic.Doc Lean.Parser.Tactic.Doc Mathlib.Tactic.Linter.Header Batteries.Tactic.Lint.Basic
+Mathlib.Tactic.Linter.UnusedInstancesInType	Init Mathlib.Lean.Expr.Basic Mathlib.Lean.Environment Mathlib.Lean.Elab.InfoTree Lean.Linter.Basic Mathlib.Tactic.Linter.Header Batteries.Tactic.Lint.Basic Batteries.Tactic.Lint.Misc
+Mathlib.Tactic.Linter.UnusedTactic	Init Lean.Server.InfoUtils Mathlib.Tactic.Linter.Header Batteries.Tactic.Unreachable Lean.Parser.Syntax Mathlib.Tactic.Linter.UnusedTacticExtension
+Mathlib.Tactic.Linter.UnusedTacticExtension	Init Mathlib.Tactic.Linter.Header Lean.Exception
+Mathlib.Tactic.Linter.UpstreamableDecl	Init Mathlib.Init ImportGraph.Tools.FindHome
+Mathlib.Tactic.Linter.Whitespace	Init Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.MinImports	Init Lean.Elab.DefView Lean.Util.CollectAxioms ImportGraph.Imports.Redundant ImportGraph.Imports.RequiredModules Mathlib.Tactic.Linter.Header Lean.Elab.DeclModifiers
+Mathlib.Tactic.MkIffOfInductiveProp	Init Lean.Elab.DeclarationRange Lean.Meta.Tactic.Cases Mathlib.Lean.Meta Mathlib.Lean.Name
+Mathlib.Tactic.Monotonicity.Attr	Init Mathlib.Init Lean.LabelAttribute
+Mathlib.Tactic.Nontriviality	Init Mathlib.Tactic.Nontriviality.Core
+Mathlib.Tactic.Nontriviality.Core	Init Qq.MetaM Mathlib.Logic.Nontrivial.Basic Mathlib.Tactic.Attr.Register Lean.Elab.Tactic.Meta Lean.Elab.Tactic.SolveByElim
+Mathlib.Tactic.NthRewrite	Init Mathlib.Init
+Mathlib.Tactic.Observe	Init Mathlib.Init Lean.Meta.Tactic.TryThis Lean.Elab.Tactic.ElabTerm Lean.Meta.Tactic.LibrarySearch
+Mathlib.Tactic.OfNat	Init Mathlib.Init
+Mathlib.Tactic.PPWithUniv	Init Mathlib.Init Lean.PrettyPrinter.Delaborator.Builtins
+Mathlib.Tactic.Push	Init Lean.Elab.Tactic.Conv.Simp Lean.Elab.ConfigEval Mathlib.Logic.Basic Mathlib.Tactic.Conv Mathlib.Tactic.Push.Attr Mathlib.Util.AtLocation
+Mathlib.Tactic.Push.Attr	Init Mathlib.Init Lean.Meta.Tactic.Simp
+Mathlib.Tactic.RSuffices	Init Mathlib.Init
+Mathlib.Tactic.Recover	Init Mathlib.Init
+Mathlib.Tactic.Relation.Rfl	Init Mathlib.Init Lean.Meta.Tactic.Rfl
+Mathlib.Tactic.Rename	Init Lean.Elab.Tactic.ElabTerm Mathlib.Init
+Mathlib.Tactic.RenameBVar	Init Lean.Elab.Tactic.Location Mathlib.Lean.Expr.Basic Mathlib.Util.Tactic
+Mathlib.Tactic.Says	Init Mathlib.Init Lean.Meta.Tactic.TryThis Qq.Match Mathlib.Lean.Elab.InfoTree Batteries.Linter.UnreachableTactic Mathlib.Tactic.Basic Mathlib.Util.ParseCommand
+Mathlib.Tactic.ScopedNS	Init Mathlib.Util.WithWeakNamespace
+Mathlib.Tactic.Set	Init Mathlib.Init Lean.Elab.Tactic.ElabTerm
+Mathlib.Tactic.SetLike	Init Aesop.Frontend Batteries.Util.LibraryNote Mathlib.Init
+Mathlib.Tactic.SetNotationForOrder	Init Batteries.Lean.NameMapAttribute Lean.Elab.App Mathlib.Lean.PrettyPrinter.Delaborator Mathlib.Tactic.Translate.GuessName Mathlib.Util.AddRelatedDecl
+Mathlib.Tactic.SimpIntro	Init Lean.Elab.Tactic.Simp Mathlib.Init
+Mathlib.Tactic.SimpRw	Init Mathlib.Init
+Mathlib.Tactic.Simproc.ExistsAndEq	Init Mathlib.Init Qq Qq.MatchImpl Qq.Typ
+Mathlib.Tactic.Simps.Basic	Init Lean.Elab.Tactic.Simp Lean.Elab.App Lean.Elab.ConfigEval Mathlib.Lean.Expr.Basic Mathlib.Util.AddRelatedDecl Mathlib.Tactic.Simps.NotationClass Mathlib.Tactic.Translate.Attributes
+Mathlib.Tactic.Simps.NotationClass	Init Mathlib.Init Lean.Elab.Exception Batteries.Lean.NameMapAttribute
+Mathlib.Tactic.SplitIfs	Init Lean.Elab.Tactic.Location Lean.Meta.Tactic.SplitIf Lean.Elab.Tactic.Simp Mathlib.Tactic.Core
+Mathlib.Tactic.Spread	Init Mathlib.Init Lean.Elab.Binders
+Mathlib.Tactic.Subsingleton	Init Lean.Meta.Tactic.Refl Mathlib.Logic.Basic
+Mathlib.Tactic.Substs	Init Mathlib.Init
+Mathlib.Tactic.SuccessIfFailWithMsg	Init Lean.Elab.Eval Lean.Elab.Tactic.BuiltinTactic Mathlib.Init Lean.Meta.Tactic.TryThis
+Mathlib.Tactic.SudoSetOption	Init Mathlib.Init
+Mathlib.Tactic.SwapVar	Init Mathlib.Init
+Mathlib.Tactic.TFAE	Init Qq Mathlib.Util.AtomM Mathlib.Data.List.TFAE Mathlib.Data.Nat.Notation Mathlib.Tactic.ExtendDoc
+Mathlib.Tactic.TacticAnalysis	Init Lean.Util.Heartbeats Lean.Server.InfoUtils Mathlib.Lean.Elab.Tactic.Meta Lean.Compiler.IR.CompilerM Lean.Elab.Command Mathlib.Lean.ContextInfo
+Mathlib.Tactic.TacticAnalysis.Declarations	Init Mathlib.Tactic.TacticAnalysis Lean.Elab.Command Mathlib.Lean.Elab.InfoTree Lean.Meta.Tactic.TryThis Mathlib.Tactic.ExtractGoal Mathlib.Util.ParseCommand
+Mathlib.Tactic.Tauto	Init Lean.Elab.Tactic.Classical Lean.Elab.Tactic.Config Mathlib.Logic.Basic Qq Mathlib.Lean.Meta Mathlib.Tactic.CasesM Mathlib.Tactic.Core
+Mathlib.Tactic.TermCongr	Init Mathlib.Lean.Meta.CongrTheorems
+Mathlib.Tactic.ToAdditive	Init Mathlib.Tactic.Translate.ToAdditive
+Mathlib.Tactic.ToDual	Init Init.Core Mathlib.Tactic.Translate.ToDual
+Mathlib.Tactic.ToExpr	Init Mathlib.Init
+Mathlib.Tactic.ToFun	Init Mathlib.Util.AddRelatedDecl Mathlib.Tactic.Push Mathlib.Tactic.Translate.Attributes
+Mathlib.Tactic.ToLevel	Init Mathlib.Tactic.PPWithUniv
+Mathlib.Tactic.Trace	Init Mathlib.Init Lean.Elab.Tactic.ElabTerm Lean.Meta.Eval
+Mathlib.Tactic.Translate.Attributes	Init Mathlib.Init
+Mathlib.Tactic.Translate.Core	Init Lean.Compiler.NoncomputableAttr Lean.Elab.App Lean.Meta.Tactic.Ext Lean.Meta.Tactic.Rfl Lean.Meta.Tactic.Symm Lean.Meta.CoeAttr Mathlib.Lean.Meta.Simp Batteries.Lean.NameMapAttribute Batteries.Tactic.Alias Batteries.Tactic.Trans Mathlib.Tactic.Eqns Mathlib.Tactic.Translate.Attributes Mathlib.Tactic.Translate.GuessName Mathlib.Tactic.Translate.Reorder Mathlib.Tactic.Translate.UnfoldBoundary
+Mathlib.Tactic.Translate.GuessName	Init Std.Data.TreeMap.Basic Mathlib.Data.String.Defs Mathlib.Init
+Mathlib.Tactic.Translate.Reorder	Init Mathlib.Init
+Mathlib.Tactic.Translate.TagUnfoldBoundary	Init Mathlib.Tactic.Translate.Core
+Mathlib.Tactic.Translate.ToAdditive	Init Mathlib.Tactic.Translate.Core
+Mathlib.Tactic.Translate.ToDual	Init Mathlib.Tactic.Translate.TagUnfoldBoundary
+Mathlib.Tactic.Translate.UnfoldBoundary	Init Lean.Meta.Tactic.Delta Mathlib.Init Lean.Meta.Tactic.Simp
+Mathlib.Tactic.TypeStar	Init Mathlib.Tactic.Linter.Header
+Mathlib.Tactic.UnsetOption	Init Mathlib.Init Lean.Parser.Term Lean.Parser.Do Lean.Elab.Command
+Mathlib.Tactic.Use	Init Lean.Meta.Tactic.Util Lean.Elab.Tactic.Basic Mathlib.Init
+Mathlib.Tactic.Variable	Init Mathlib.Init Lean.Meta.Tactic.TryThis Lean.Linter.UnusedVariables
+Mathlib.Tactic.WLOG	Init Lean.Meta.Tactic.Cases Lean.MetavarContext Mathlib.Tactic.Core Mathlib.Tactic.Push
+Mathlib.Tactic.Widget.Calc	Init Lean.Elab.Tactic.Calc Lean.Meta.Tactic.TryThis Mathlib.Data.String.Defs Mathlib.Tactic.Widget.SelectPanelUtils Batteries.CodeAction.Attr Lean.Server.Rpc.RequestHandling ProofWidgets.Component.Basic ProofWidgets.Component.OfRpcMethod
+Mathlib.Tactic.Widget.CongrM	Init Mathlib.Tactic.Widget.SelectPanelUtils ProofWidgets.Component.Basic ProofWidgets.Component.OfRpcMethod
+Mathlib.Tactic.Widget.Conv	Init Mathlib.Lean.Name Mathlib.Tactic.Widget.SelectPanelUtils ProofWidgets.Component.OfRpcMethod Lean.Server.Rpc.RequestHandling ProofWidgets.Component.Basic Lean.PrettyPrinter.Delaborator.Builtins
+Mathlib.Tactic.Widget.LibraryRewrite	Init Mathlib.Lean.Meta.RefinedDiscrTree Mathlib.Tactic.Widget.SelectPanelUtils Mathlib.Lean.GoalsLocation Mathlib.Lean.Meta.KAbstractPositions Mathlib.Tactic.NthRewrite ProofWidgets.Component.FilterDetails ProofWidgets.Component.OfRpcMethod
+Mathlib.Tactic.Widget.SelectInsertParamsClass	Init Mathlib.Init Lean.Widget.InteractiveGoal Lean.Elab.Deriving.Basic
+Mathlib.Tactic.Widget.SelectPanelUtils	Init Lean.Meta.ExprLens Mathlib.Tactic.Widget.SelectInsertParamsClass ProofWidgets.Component.MakeEditLink ProofWidgets.Data.Html
+Mathlib.Util.AddRelatedDecl	Init Mathlib.Init Lean.Elab.DeclarationRange Lean.Linter.TacticTypeCheck
+Mathlib.Util.AtLocation	Init Mathlib.Init Lean.Elab.Tactic.Location Lean.Meta.Tactic.Simp.Main
+Mathlib.Util.AtomM	Init Mathlib.Init Lean.Meta.Tactic.Simp.Types Qq Qq.Typ
+Mathlib.Util.CodeActions	Init Mathlib.Util.CodeActions.BinderPlicity
+Mathlib.Util.CodeActions.BinderPlicity	Init Mathlib.Tactic.Linter.Header Lean.Server.CodeActions.Basic
+Mathlib.Util.CompileInductive	Init Mathlib.Init Lean.Elab.Command Lean.Compiler.CSimpAttr Lean.Util.FoldConsts Lean.Data.AssocList
+Mathlib.Util.CountHeartbeats	Init Mathlib.Init Lean.Util.Heartbeats Lean.Meta.Tactic.TryThis
+Mathlib.Util.Delaborators	Init Mathlib.Init Lean.PrettyPrinter.Delaborator.Builtins Mathlib.Util.PPOptions
+Mathlib.Util.Notation3	Init Lean.Elab.MacroArgUtil Lean.PrettyPrinter.Delaborator Mathlib.Lean.PrettyPrinter.Delaborator Batteries.Lean.Syntax Lean.PrettyPrinter.Delaborator.Builtins Batteries.Linter.UnreachableTactic Batteries.Util.ExtendedBinder Lean.Elab.AuxDef Mathlib.Lean.Elab.Term Mathlib.Tactic.ScopedNS
+Mathlib.Util.PPOptions	Init Mathlib.Init
+Mathlib.Util.ParseCommand	Init Lean.Elab.Command Mathlib.Tactic.Linter.Header
+Mathlib.Util.PrintSorries	Init Mathlib.Lean.Expr.Basic Lean.Elab.Command Lean.Meta.Sorry
+Mathlib.Util.Tactic	Init Mathlib.Init Lean.MetavarContext
+Mathlib.Util.TermReduce	Init Lean.Meta.Tactic.Delta Mathlib.Init
+Mathlib.Util.TransImports	Init Mathlib.Init
+Mathlib.Util.WhatsNew	Init Mathlib.Init
+Mathlib.Util.WithWeakNamespace	Init Mathlib.Init
+OneCrossing	Init Glue
+Parent	Init PinnedSlice
+PinnedSlice	Init Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph Mathlib.Data.Finset.SymmDiff Mathlib.Order.ConditionallyCompleteLattice.Basic Mathlib.Data.Nat.Lattice Mathlib.Tactic.Tauto
+Plausible	Init Plausible.Random Plausible.Gen Plausible.Sampleable Plausible.Testable Plausible.Functions Plausible.Attr Plausible.Tactic Plausible.Arbitrary Plausible.DeriveArbitrary Plausible.DeriveShrinkable
+Plausible.Arbitrary	Init Plausible.Gen
+Plausible.ArbitraryFueled	Init Plausible.Arbitrary
+Plausible.Attr	Init Lean.Util.Trace
+Plausible.DeriveArbitrary	Init Lean.Elab.Deriving.Basic Lean.Elab.Deriving.Util Plausible.ArbitraryFueled
+Plausible.DeriveShrinkable	Init Lean.Elab.Deriving.Basic Lean.Elab.Deriving.Util Plausible.Shrinkable
+Plausible.Functions	Init Plausible.Sampleable
+Plausible.Gen	Init Plausible.Random
+Plausible.Random	Init
+Plausible.Sampleable	Init Lean.Elab.Command Lean.Meta.Eval Plausible.Arbitrary Plausible.Shrinkable
+Plausible.Shrinkable	Init
+Plausible.Tactic	Init Plausible.Testable
+Plausible.Testable	Init Lean.Elab.Tactic.Config Lean.CoreM Lean.Exception Lean.Log Plausible.Sampleable
+ProofWidgets.Cancellable	Init Lean.Server.Rpc.RequestHandling ProofWidgets.Compat ProofWidgets.Util
+ProofWidgets.Compat	Init Lean.Elab.InfoTree.Main
+ProofWidgets.Component.Basic	Init Lean.Widget.UserWidget ProofWidgets.Compat
+ProofWidgets.Component.FilterDetails	Init ProofWidgets.Data.Html
+ProofWidgets.Component.MakeEditLink	Init ProofWidgets.Component.Basic
+ProofWidgets.Component.OfRpcMethod	Init ProofWidgets.Data.Html ProofWidgets.Cancellable
+ProofWidgets.Component.Panel.Basic	Init ProofWidgets.Component.Basic Lean.Elab.Tactic.BuiltinTactic Lean.Widget.Commands
+ProofWidgets.Component.RefreshComponent	Init ProofWidgets.Component.Panel.Basic ProofWidgets.Data.Html ProofWidgets.Util
+ProofWidgets.Data.Html	Init ProofWidgets.Component.Basic ProofWidgets.Util
+ProofWidgets.Util	Init Lean.PrettyPrinter.Delaborator.Basic
+Qq	Init Qq.Macro Qq.Delab Qq.MetaM Qq.Simp Qq.Match Qq.AssertInstancesCommute Qq.Commands
+Qq.AssertInstancesCommute	Init Qq.MetaM
+Qq.Commands	Init Qq.Macro Lean.Meta.Eval
+Qq.Delab	Init Qq.Macro Qq.Typ
+Qq.ForLean.Do	Init Lean.Elab.Do.Legacy
+Qq.ForLean.ReduceEval	Init Lean.Meta.ReduceEval
+Qq.ForLean.ToExpr	Init Lean.ToExpr
+Qq.Macro	Init Qq.ForLean.ReduceEval Qq.ForLean.ToExpr Qq.Typ Lean.Meta.CollectFVars Lean.Elab.SyntheticMVars
+Qq.Match	Init Qq.ForLean.Do Qq.SortLocalDecls Qq.MatchImpl
+Qq.MatchImpl	Init Qq.MetaM
+Qq.MetaM	Init Qq.Delab Lean.Meta.SynthInstance Lean.Elab.Term.TermElabM
+Qq.Simp	Init Qq.MetaM Lean.Meta.Tactic.Simp.Types
+Qq.SortLocalDecls	Init Lean.Meta.Basic
+Qq.Typ	Init Lean.Meta.Check
+Repeated	Init Families
+Residual	Init Repeated Distinct
+Root	Init Parent Lean
