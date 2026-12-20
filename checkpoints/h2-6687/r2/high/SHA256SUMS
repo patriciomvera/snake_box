@@ -3,7 +3,7 @@ e264f8e237319e6118743578770281925725077aa17a297d6d535c59e8d8b276  ./Assembly.lea
 f765a0237431f018b16872a523533232b54e13283f88a222437ef59f3a901547  ./UPSTREAM.lock
 8dd26830fc6e3a4244d109349990841507150294b67832a1e39d97d31af98be8  ./check.sh
 dff8dd12d6761860861d312ed1e086222cfa79d934656fc7909fbb20c29374fb  ./checker.sha256
-a1437c1defb13ce6c4f6b3d3adc566b481f98adb4d56429d1647087a4f437bd2  ./closure/STATUS.md
+30c6102adc002ab6d01cd54a9921c120ba0975097e431163455f485205a7125f  ./closure/STATUS.md
 9b32ce813ef4d84e0b8594b8b9b9b840df583a40bb028f83b33074d658efef48  ./closure/evidence/ApiSeven.log
 9b32ce813ef4d84e0b8594b8b9b9b840df583a40bb028f83b33074d658efef48  ./closure/evidence/AuditSeven.log
 0f76f9cb6dc56f1f5c4ceb6dbf29b344d674a8ee641a307994aa7c1d561911e3  ./closure/evidence/BatchA-audit.log
@@ -18,6 +18,9 @@ ea5cd73465328241366f9c3d0a894a4ef2639f5057ba9e278999aef79303339f  ./closure/evid
 1a7f5a486588cfa49d0527078632143c707229fd2dced110fcc1dcf0093c4a64  ./closure/evidence/BatchE2-audit.log
 f071a0f81d79b479c63fb4c7e615fe8d25ebd5d5b7a949c5c9dfdbb58785e878  ./closure/evidence/BatchE2-producer.txt
 4a70d5cd0cf4c84e9b369021b42d7b1ad5f73a3983027f1ca44ffee4e3f38d12  ./closure/evidence/BatchE2.sha256
+412ba9bab4b2b2b684f71ee72ff41e5281f338389dd931148ff7189b5bece843  ./closure/evidence/BatchF2-audit.log
+c5085433661f4509a9329e6822c61385f256b8374ddd0c97c369530af154e282  ./closure/evidence/BatchF2-producer.txt
+5947246a74554e69bc0e8ffc41002e9e65a6f669abc10297a2c2a114131d5aba  ./closure/evidence/BatchF2.sha256
 05119d39819b8af193f3d5fb058c5d4d074cea83604856ae9f4397ac37d3e277  ./closure/evidence/BatchY1-audit.log
 62664eafc07920861035e723786b472417e2be98852aebe3d163432dbd874732  ./closure/evidence/BatchY1-producer.txt
 e32c746a81d7e7cfb06dcc314ebc069f956c83cea04577c62938f1df188aee49  ./closure/evidence/BatchY1.sha256
@@ -42,6 +45,7 @@ deb2b704480c4aad4861adc79e1d331884131f090bc52f169b8743ec85ab630a  ./closure/grou
 1c89b85163ff051d299a68691d732dc75a040ee0584d351e8b633954697a951e  ./closure/groups/AuditBatchC.lean
 f7719054795fb95c3c91e40b7129401bb94c61f615eb3312721a27e2f3d3471f  ./closure/groups/AuditBatchD.lean
 eb9a20f246be340f579961f270455b3aeeddb60a378c2ef41eb27f612aba1a1b  ./closure/groups/AuditBatchE2.lean
+fad5356b907cfdcfa2cd670a875833d4ac90d9f4d3317f867e8e6c01789bc05b  ./closure/groups/AuditBatchF2.lean
 8113f2184027514771d6a6b9b73fb56ad07ee0a9e94dcff01f6fa7dfef2b2664  ./closure/groups/AuditBatchY1.lean
 40a686cd816b1ea9e04d7398affeb53d55fdca37df30aefcb2d4b056f44a4edb  ./closure/groups/AuditBatchY2.lean
 20be91ebdf7da26f1046e0af23db2e170aaff7749fe07abfa1d05fd9ef472b5b  ./closure/groups/AuditBatchY3.lean
@@ -55,6 +59,8 @@ cefe179f6a5c0661f64f43d5803e61345a91dc1fd02dbb4eb17b3e624eef33d8  ./closure/grou
 c37b6b2f1f2d5f5b620717bf0706d5f938a078f62035c374469208a96d660e67  ./closure/groups/BatchD.names
 738da8bdc9369ed0dc31c544a0c530032174f11badb36a2198572abef4c59b4f  ./closure/groups/BatchE2.lean
 239aa7a494b0ffe6f488b916cb904a43fb4c0c24341591b1fb8c3db6580d2e8d  ./closure/groups/BatchE2.names
+ba6acd26fb8d0d9e6bff6a14f66c2d1aead62de27502e8704c70087cd6a994f5  ./closure/groups/BatchF2.lean
+66a1c11343fce1117ae20ca6e1863d999137c5bce55c57050edff65c3dffa58a  ./closure/groups/BatchF2.names
 615f2c062f26d75aabb81ef160a8c4defc25dba30232bbc1ab0d10765876a55f  ./closure/groups/BatchY1.lean
 0aafd7ed4b6647a06c07501b0a6fc7a1bffa34c837009105ef0a20c939bba520  ./closure/groups/BatchY1.names
 b5e2bd28e28db55593a7e90ac08ec5c9d92819e2357c93a1c54887bbd5ad9c7d  ./closure/groups/BatchY2.lean
@@ -78,7 +84,7 @@ b172f83a27527a64f347caeb71d3d86be1d70697a84fb464417df51306eb3aa6  ./closure/read
 6c7a2a6cc32b7e3eb325971ad251b908c7193396f026f0151299c720881a2d7d  ./closure/reader/attempt.sh
 9c88a532d1d4b09ba7e4adc213d946ee28f71059b15eaf9ed8f39e611c7c5c58  ./closure/reader/batch-check.sh
 45049414818979d828d671764018408be022265e97393839b57f315021cdab22  ./closure/reader/batch.sh
-cc0abb0c4d277cf7455f6b7f6cdded207fd5bedf4f68e0b311289577e0f509af  ./closure/reader/batches.py
+e2020a73c9dbd7a680a9957404625b804805956afa624fcdd5c5abd2b555ca19  ./closure/reader/batches.py
 f8b7e230bfe99807992e24fd0f0cf27f9a747b3ea45330573801e15800df81f3  ./closure/reader/batchrun.py
 7eb18a12b93309bcd203ed651c8422aa2201c57a4c7172bf1c30859ff674d3d7  ./closure/reader/build-reader.sh
 fcd1ddff14ae2632f65c3ea110c1d40d07c2cd4b0d26c745ccdb04f0129727b9  ./closure/reader/closure.py

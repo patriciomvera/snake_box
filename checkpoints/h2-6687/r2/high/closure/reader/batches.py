@@ -56,7 +56,7 @@ terms=' '.join('h'+x for x in plan)
 data=' '.join('port'+x for x in plan)
 def un(x):return f'((equiv _ _).mp h{x})'
 prod=['1231','1221','127','409',['4033',4],['4025',2],['4035',3],['4011',2],'407']
-a='private theorem joined\n'+defs+'    : ¬ SnakeAllCrossings.CaseWitness 5 :=\n  Higher.fiveOfGroups\n'
+a='set_option maxHeartbeats 5000000\nset_option maxRecDepth 8192\nprivate theorem joined\n'+defs+'    : ¬ SnakeAllCrossings.CaseWitness 5 :=\n  Higher.fiveOfGroups\n'
 for item in prod:
  if isinstance(item,str):a+='    '+un(item)+'\n'
  else:
