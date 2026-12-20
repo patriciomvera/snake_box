@@ -21,3 +21,4 @@ The historical exclusions were checked individually. The new proof uses typed ap
 The checker entry point is tools/check.sh in open-math-agents. It has not accepted the private proof banks. The pinned R2 proposal was unmerged at the last inspection.
 * BatchE1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchE1-audit.log.
 * BatchF1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchF1-audit.log.
+* Five minimum verified with complete subgroup coverage in stock Lean.
