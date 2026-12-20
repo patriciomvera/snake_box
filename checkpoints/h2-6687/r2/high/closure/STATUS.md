@@ -21,3 +21,4 @@ The historical exclusions were checked individually. The new proof uses typed ap
 The checker entry point is tools/check.sh in open-math-agents. It has not accepted the private proof banks. The pinned R2 proposal was unmerged at the last inspection.
 
 Fresh high replay from Q7-high-62251969.zip passed. A separate producer preparation verified the pinned input inventory and recompiled the reader. The legacy diagnostic LowClosed collides with the C3 module of the same name. Use only the split producer instructions in root/replay-root.md.
+The independently imported throughThreeApplication has the exact four-crossing condition as its only input. ThreeCheck.log is the stock Lean application check.
