@@ -19,3 +19,4 @@ The module producer calls Lean importModulesCore, finalizeImport, processCommand
 * BatchD checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchD-audit.log.
 * Seven minimum verified with complete subgroup coverage in stock Lean.
 * BatchF2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchF2-audit.log.
+* BatchG checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchG-audit.log.
