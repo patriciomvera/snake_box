@@ -3,13 +3,16 @@ e264f8e237319e6118743578770281925725077aa17a297d6d535c59e8d8b276  ./Assembly.lea
 f765a0237431f018b16872a523533232b54e13283f88a222437ef59f3a901547  ./UPSTREAM.lock
 8dd26830fc6e3a4244d109349990841507150294b67832a1e39d97d31af98be8  ./check.sh
 dff8dd12d6761860861d312ed1e086222cfa79d934656fc7909fbb20c29374fb  ./checker.sha256
-ae7dfd0c0f955c5835d3c28157a972d9e478df1340263a30dd6c3a04baed0d89  ./closure/STATUS.md
+0462c198a8800cb56de35c1fa3d5338a318312bb152243b26128e4ceded5d23d  ./closure/STATUS.md
 0f76f9cb6dc56f1f5c4ceb6dbf29b344d674a8ee641a307994aa7c1d561911e3  ./closure/evidence/BatchA-audit.log
 e01ebcc720784d5e146d0c3fa94b471c664955dd1bd732a7fc266fb85bdcd04f  ./closure/evidence/BatchA-producer.txt
 819e2e35a7c6a9214c391851b0d2f2575c0de9f26e460e791aa8748217f9d25d  ./closure/evidence/BatchA.sha256
 db874b30c7af5b03ae658b150351ebd63c75803ceb8d8ee823494fa1f1e738d5  ./closure/evidence/BatchC-audit.log
 67df8c956ca94821846342bfa5a68c310f71a8ff85e86ca79fd1f46571006f22  ./closure/evidence/BatchC-producer.txt
 e6691ff4295e433518f4d2bcafac16fd7131a32ad893f2f4868eaffa2b452c1c  ./closure/evidence/BatchC.sha256
+2a5a1e6e184d1ba376c2f01644200d33eee310e97ebf0efe6d0acbf70d1200bd  ./closure/evidence/BatchD-audit.log
+b6cb4f8584e24fa8170a24854fed742a5f1b10ab8414985a10c425bf21b5b873  ./closure/evidence/BatchD-producer.txt
+ea5cd73465328241366f9c3d0a894a4ef2639f5057ba9e278999aef79303339f  ./closure/evidence/BatchD.sha256
 1a7f5a486588cfa49d0527078632143c707229fd2dced110fcc1dcf0093c4a64  ./closure/evidence/BatchE2-audit.log
 f071a0f81d79b479c63fb4c7e615fe8d25ebd5d5b7a949c5c9dfdbb58785e878  ./closure/evidence/BatchE2-producer.txt
 4a70d5cd0cf4c84e9b369021b42d7b1ad5f73a3983027f1ca44ffee4e3f38d12  ./closure/evidence/BatchE2.sha256
@@ -33,6 +36,7 @@ cbb3d4ed49911026b5a4f45bcfcddcf0a43bb2afa707ec617bbe4ed577302803  ./closure/evid
 2cfd20d6d5b4f5666f8e49dec18565b7166dafeb0e1c7a471b65158ceb51d973  ./closure/evidence/Six.sha256
 deb2b704480c4aad4861adc79e1d331884131f090bc52f169b8743ec85ab630a  ./closure/groups/AuditBatchA.lean
 1c89b85163ff051d299a68691d732dc75a040ee0584d351e8b633954697a951e  ./closure/groups/AuditBatchC.lean
+f7719054795fb95c3c91e40b7129401bb94c61f615eb3312721a27e2f3d3471f  ./closure/groups/AuditBatchD.lean
 eb9a20f246be340f579961f270455b3aeeddb60a378c2ef41eb27f612aba1a1b  ./closure/groups/AuditBatchE2.lean
 8113f2184027514771d6a6b9b73fb56ad07ee0a9e94dcff01f6fa7dfef2b2664  ./closure/groups/AuditBatchY1.lean
 40a686cd816b1ea9e04d7398affeb53d55fdca37df30aefcb2d4b056f44a4edb  ./closure/groups/AuditBatchY2.lean
@@ -43,6 +47,8 @@ eb9a20f246be340f579961f270455b3aeeddb60a378c2ef41eb27f612aba1a1b  ./closure/grou
 cefe179f6a5c0661f64f43d5803e61345a91dc1fd02dbb4eb17b3e624eef33d8  ./closure/groups/BatchBase.lean
 9529eb3149fbe752ed8c7734fd55540fb9b8e2f7180d8de9dfebe7cfae1fd05b  ./closure/groups/BatchC.lean
 2e5f161b61a0c7a990f5bdfe32ef043f967d782af4ae037c0fb3d212d327e012  ./closure/groups/BatchC.names
+2875aac2fd36c8f0aa6768890798f6aef06a632aafa1c06d3442101bdd08b18f  ./closure/groups/BatchD.lean
+c37b6b2f1f2d5f5b620717bf0706d5f938a078f62035c374469208a96d660e67  ./closure/groups/BatchD.names
 738da8bdc9369ed0dc31c544a0c530032174f11badb36a2198572abef4c59b4f  ./closure/groups/BatchE2.lean
 239aa7a494b0ffe6f488b916cb904a43fb4c0c24341591b1fb8c3db6580d2e8d  ./closure/groups/BatchE2.names
 615f2c062f26d75aabb81ef160a8c4defc25dba30232bbc1ab0d10765876a55f  ./closure/groups/BatchY1.lean
@@ -88,7 +94,7 @@ c8f6496172e95eee2d17130fed90edaba4d8ce2be9606d9195607d2330478fa6  ./closure/root
 dd80d1047cad030b0ab9babefb2e7be0d15271a4a0ebf2a17f2076afa05a9732  ./closure/root/inputs.sha256
 5e2b0abaa96f2aedaba4a418f6f10b8e08063d42831e618b0c36c988986330d7  ./closure/root/parent-objects.sha256
 66867b8690666bc540d5eca55423416a50f711436014b610375eba971338b794  ./closure/stock.sh
-ef8d9a7f479e6f85b1ec32264e6bbb14d6d02588979cc01ed46c14bd7291c53e  ./closure/verify.sh
+4cfcf652ced4afd94c747922662ec3e0be4723db98a4734dbcf90c1395325735  ./closure/verify.sh
 7748790fb1e16cc41b0ee7ba9800cab187a5ef6996a03815fa48ac853fbb7da8  ./common/PairBound.lean
 ba0f100250246624682154da0f6679107c6a91e16702ee11c702a3246c7be4f0  ./common/Projection.lean
 d9d51a07ea55fc3d63883d68957421bd7c8c15cb6df1e85c0c0ac40b42b0afc0  ./common/Runs.lean

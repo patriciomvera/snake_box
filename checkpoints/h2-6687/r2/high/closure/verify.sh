@@ -14,6 +14,13 @@ cp applications/*.lean "$work/"
 cd "$work"
 unset LEAN_SRC_PATH
 export LEAN_PATH=$PWD LEAN_NUM_THREADS=1
+bodies=()
+for obj in *.olean;do
+  if [[ "$obj" != BatchBase.olean ]];then bodies+=("${obj%.olean}");fi
+done
+lean -j1 --run Inspect.lean "${bodies[@]}" > inspected.txt
+if grep -E 'sorryAx|uses .sorry.|error[:(]' inspected.txt;then exit 1;fi
+echo "Read private proof bodies for ${#bodies[@]} interfaces."
 bash stock.sh Spec Minimum Five Six Seven Repeated Distinct Residual
 audit() {
   local m=$1 count=$2
