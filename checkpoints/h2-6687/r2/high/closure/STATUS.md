@@ -17,3 +17,4 @@ The module producer calls Lean importModulesCore, finalizeImport, processCommand
 * BatchE2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchE2-audit.log.
 * BatchC checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchC-audit.log.
 * BatchD checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchD-audit.log.
+* Seven minimum verified with complete subgroup coverage in stock Lean.
