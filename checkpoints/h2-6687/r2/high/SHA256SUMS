@@ -5,12 +5,13 @@ f765a0237431f018b16872a523533232b54e13283f88a222437ef59f3a901547  ./UPSTREAM.loc
 dff8dd12d6761860861d312ed1e086222cfa79d934656fc7909fbb20c29374fb  ./checker.sha256
 5fb0005ff83659848579cb798c64f0c89a693558f5bc6a75e0fbb5f367e5d1fc  ./closure/Inspect.lean
 2d1971b26a7e306ba1b7b8dde47abca36bda83ea47f723dd3d40ec24ba1580dc  ./closure/README.md
-d22cf6c7274630559edd3900f1c93a6d9ecd2f2641f75f2ff82e45acd51ca31f  ./closure/STATUS.md
+82ed149398c92bbaaf7e234a5a06730d38519c66d481b77e43316ca95a960c3a  ./closure/STATUS.md
 a131d318b873dd57901ac253891d3fe141f0942977b62a8b563cb903031efb50  ./closure/bundle.py
 795a9594406d5e85937d42739f1bb4662195ea6afcb194876827b5614c339754  ./closure/evidence/ApiFive.log
 9b32ce813ef4d84e0b8594b8b9b9b840df583a40bb028f83b33074d658efef48  ./closure/evidence/ApiSeven.log
 795a9594406d5e85937d42739f1bb4662195ea6afcb194876827b5614c339754  ./closure/evidence/AuditFive.log
 9b32ce813ef4d84e0b8594b8b9b9b840df583a40bb028f83b33074d658efef48  ./closure/evidence/AuditSeven.log
+f397d3b23a27ffbe7756f0ec88de9ebebc8c7229572354d473ba279857f399de  ./closure/evidence/AuditUpper.log
 0f76f9cb6dc56f1f5c4ceb6dbf29b344d674a8ee641a307994aa7c1d561911e3  ./closure/evidence/BatchA-audit.log
 e01ebcc720784d5e146d0c3fa94b471c664955dd1bd732a7fc266fb85bdcd04f  ./closure/evidence/BatchA-producer.txt
 819e2e35a7c6a9214c391851b0d2f2575c0de9f26e460e791aa8748217f9d25d  ./closure/evidence/BatchA.sha256
@@ -57,6 +58,7 @@ bab4a6fc5f5da40ef4d64edb422ed4375fe7e77cfb82b84e2e9ee970e81430ca  ./closure/evid
 89b30a48f5cb8acfa0cf2948fa226fb91c5acef870c60f3111896630b8fb3c8d  ./closure/evidence/BatchY4.sha256
 baed5af6d91753fc288031d41494254774dfd4449665838ee3b9ce3732f2de6f  ./closure/evidence/BatchYJoin-audit.log
 986e826fa9531600f0fdd1619e3f9170d2e1c0e32dd75ffe11753274cfba815d  ./closure/evidence/BatchYJoin.sha256
+f70db072c1a8e79813fc126c060512aeac251d313b98803b6136a88b6908f35a  ./closure/evidence/HighClosed.log
 f4bffba1b1a2a69534a3365754ba6e3410c4a42f45dd388a4e765187fe0c4afe  ./closure/evidence/ParentCheck.log
 b6e385bc854fe48a3d72b548df093b10b5029fcaf30b56e542de468395c29205  ./closure/evidence/Seven-timeout.txt
 0c0be3afb7104f0e4841dbe0a039919fd98455e255545b757e44d1b8dcb79202  ./closure/evidence/Six-files.txt
@@ -64,6 +66,9 @@ cbb3d4ed49911026b5a4f45bcfcddcf0a43bb2afa707ec617bbe4ed577302803  ./closure/evid
 443196b38d9a20a87a0f1d1cb29883ac3557ed9476d82f16c41739422a9d867e  ./closure/evidence/Six-producer.txt
 2cfd20d6d5b4f5666f8e49dec18565b7166dafeb0e1c7a471b65158ceb51d973  ./closure/evidence/Six.sha256
 6b532d94bdd22cdb4982ffc9651480e11abfe70e1a12f0e1e09886eb2b5f93f8  ./closure/evidence/checker-preflight.log
+1a2d1d8ade7f568ed0b05a3abcebe46d1bcf5b926d5ede1994289f2636145e0b  ./closure/evidence/producer-restore.log
+9f49de133fee9147e2f8e7177f7e0c8b35fb75e4d56193d70aa8dc16ee521f2d  ./closure/evidence/producers.txt
+a2529419d5f495b4d83db053ff5b93ef9ffc9e0ca5d598c5d3a481493fac9941  ./closure/evidence/upper.ok
 0b7079bf1311365a0b183f6d927a6fc8758380a92298ad3438ab1310dfc9fa3d  ./closure/final-stock.sh
 deb2b704480c4aad4861adc79e1d331884131f090bc52f169b8743ec85ab630a  ./closure/groups/AuditBatchA.lean
 822f566fac116d987d6a432ef340b140e08aaf9bd565c416bc5c9af90eec5f27  ./closure/groups/AuditBatchB1.lean
@@ -119,7 +124,9 @@ a10fab4d5e8b984518e819c3fa57c71f08132f71ebdea47d2200ff06f2cf13c9  ./closure/grou
 645a1d029fdb774161c146469b9e87eebd57e32817408650193dcebf96b65055  ./closure/makeAssembly.py
 6e568bdf42bbd3b0322e0a7b225ef1e0f51d163cda1d5de964ffb4d35439bfa9  ./closure/proof/ApiSix.lean
 54292b221caeb6ca1a412ae2d02c05a701dbaa2bd8a96e0f38736eadda2dc498  ./closure/proof/AuditSix.lean
+621c33239b2591f5f59b98491cd5d4e552ef4238202eee5910b18219f0ec3b62  ./closure/proof/AuditUpper.lean
 1929ec2828130873ac0059a7911528ec6ffbd81d453fd54e9ac13b08f7d8ea6f  ./closure/proof/CheckedJoins.lean
+2a3b09fb154d5a06aafb3f98facbfbf01c932004da623992d7c5c7016757e78e  ./closure/proof/HighClosed.lean
 c1ca34910c296771cf53e725b6ef340cfa3d661757239bbd597fa98b6d68efe6  ./closure/proof/Join56.lean
 85078ad62af67301473e138e347feefbcbc22eae79316de85e2fd18ec0061e8d  ./closure/reader/ApiFive.lean
 bd996f6f9adf014883dc5c1f405bddb0e8321bff5e5db412224f6d785b90a40b  ./closure/reader/ApiSeven.lean
