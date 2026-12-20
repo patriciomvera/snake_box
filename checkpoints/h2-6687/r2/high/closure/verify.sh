@@ -5,6 +5,17 @@ cd "$(dirname "$0")"
 pkg=$PWD
 lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
 sha256sum --quiet -c SHA256SUMS
+mode=${1:-full}
+case "$mode" in
+  full)
+    : "${MATH_ROOT:?Use bash replay.sh /absolute/BoardMath.tar.zst, set MATH_ROOT, or pass --high-only}"
+    [[ $MATH_ROOT == /* ]]
+    (cd "$MATH_ROOT"; sha256sum --quiet -c "$pkg/lower/mathlib.sha256")
+    (cd lower; sha256sum --quiet -c sources.sha256 ApiThree.sha256 ApiFour.sha256 ApiParent.sha256)
+    ;;
+  --high-only) ;;
+  *) echo "usage: bash verify.sh [--high-only]" >&2; exit 2 ;;
+esac
 work=$(mktemp -d)
 echo "Isolated worktree $work"
 python3 -B makeAssembly.py "$work" source
@@ -18,6 +29,9 @@ bodies=()
 for obj in *.olean;do
   if [[ "$obj" != BatchBase.olean ]];then bodies+=("${obj%.olean}");fi
 done
+if [[ $mode == full ]]; then
+  for m in ApiThree ApiFour ApiParent; do bodies+=("$pkg/lower/$m"); done
+fi
 lean -j1 --run Inspect.lean "${bodies[@]}" > inspected.txt
 if grep -E 'sorryAx|uses .sorry.|error[:(]' inspected.txt;then exit 1;fi
 echo "Read private proof bodies for ${#bodies[@]} interfaces."
@@ -40,7 +54,7 @@ for m in Five Six Seven;do
     cp Joined$m.lean Api$m.lean
     audit "Api$m" 3
   fi
-  if test -s "Api$m.olean";then audit "Audit$m" 3; else echo "OPEN $m";fi
+  if test -s "Api$m.olean";then audit "Audit$m" 3; else echo "OPEN $m";exit 1;fi
 done
 if test -s ApiFive.olean && test -s ApiSix.olean && test -s ApiSeven.olean;then
   audit HighClosed 11
@@ -48,10 +62,11 @@ if test -s ApiFive.olean && test -s ApiSix.olean && test -s ApiSeven.olean;then
   grep -F 'upperMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2' AuditUpper.log
   echo 'Local R2.H2 verified.'
 fi
-if [[ -e $pkg/lower/ApiFour.sha256 && -e $pkg/lower/ApiThree.sha256 && -e $pkg/lower/ApiParent.olean && -e HighClosed.olean ]];then
-  if [[ -n ${MATH_ROOT:-} ]];then
-    UPPER="$work" OUT="$work/combined" bash "$pkg/lower/downstream-split.sh" all
-  else
-    echo 'Set MATH_ROOT to the pinned BoardMath bobjs directory for the full local bound.'
-  fi
+test -s HighClosed.olean
+test -s AuditUpper.olean
+if [[ $mode == full ]]; then
+  UPPER="$work" OUT="$work/combined" bash "$pkg/lower/downstream-split.sh" all
+  grep -Fx "'verifiedH2' depends on axioms: [propext, Classical.choice, Quot.sound]" combined/Bound.log
+  grep -Fx "'checkedBound' depends on axioms: [propext, Classical.choice, Quot.sound]" combined/AuditBound.log
+  echo 'Verified the local H2 application on the pinned definition slice.'
 fi

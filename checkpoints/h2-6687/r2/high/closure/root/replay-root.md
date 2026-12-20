@@ -1,6 +1,6 @@
 # End-to-end replay
 
-For a stock Lean consumer, use bash verify.sh from the extracted ZIP root. Set MATH_ROOT to an absolute directory of BoardMath bobjs. The files needed are listed by sha256 in mathlib.sha256 in this folder, relative to that bobjs directory. verify.sh runs the exact high, low and parent applications. To check only the pinned source selection, use python3 -B lower/check-upstream.py "$L". L denotes the private integration-4e7/lts-counts directory with FC-fresh and current.
+For a stock Lean consumer, run bash replay.sh /absolute/BoardMath.tar.zst from the extracted ZIP root. Alternatively set MATH_ROOT to an absolute directory of BoardMath bobjs and run bash verify.sh. The files needed are listed by sha256 in mathlib.sha256 in this folder, relative to that bobjs directory. verify.sh runs the exact high, low and parent applications. To check only the pinned source selection, use python3 -B lower/check-upstream.py "$L". L denotes the private integration-4e7/lts-counts directory with FC-fresh and current.
 
 ## Original producers
 
