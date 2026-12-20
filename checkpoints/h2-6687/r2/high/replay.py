@@ -38,5 +38,16 @@ for i,m in enumerate(['Five','Six','Seven'],1):
     write('Mono'+m,f'import {m}\n'+body+f'\n#oma_guard proof OMA.solution {mod}.H3\n#print axioms OMA.solution\n')
     leaf=m.lower()+'NoFork'
     assembled+=body[len(common):].replace('theorem OMA.solution :',f'theorem {leaf} :')+f'\n#oma_guard proof {leaf} {mod}.H3\n#print axioms {leaf}\n'
+extended=common+''.join('\n'+(root/'common'/(n+'.lean')).read_text() for n in ['PairBound','Swapped','Structural'])
+assembled='import Repeated\nimport Distinct\n'+assembled+'\n'+extended[len(common):]
+for i,m in enumerate(['Repeated','Distinct'],1):
+    suffix=f'.H2.R1.H3.R1.H{i}.R1'
+    branch(m,'Seven',suffix,z+f'_H3_R1.H{i}',2)
+    mod=z+f'_H3_R1_H{i}_R1'
+    body=content(read('proofs',suffix+'.H1'),mod).strip()
+    assert body.startswith(extended)
+    write('Mono'+m,f'import {m}\n'+body+f'\n#oma_guard proof OMA.solution {mod}.H1\n#print axioms OMA.solution\n')
+    leaf=m.lower()+'Missing'
+    assembled+=body[len(extended):].replace('theorem OMA.solution :',f'theorem {leaf} :')+f'\n#oma_guard proof {leaf} {mod}.H1\n#print axioms {leaf}\n'
 assembled+=(root/'Assembly.lean').read_text()
 write('Residual',assembled)

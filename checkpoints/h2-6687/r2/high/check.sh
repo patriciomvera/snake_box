@@ -9,7 +9,7 @@ python3 replay.py "$work"
 cd "$work"
 unset LEAN_SRC_PATH
 export LEAN_PATH="$work" LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2
-for m in Spec Minimum Five Six Seven MonoFive MonoSix Residual; do
+for m in Spec Minimum Five Six Seven Repeated Distinct MonoFive MonoSix MonoRepeated MonoDistinct Residual; do
   echo "Checking $m"
   lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" 2>&1 |tee "$m.log"
   python3 - "$m" <<'PY'
@@ -18,7 +18,7 @@ import re,sys
 n=sys.argv[1]
 s=Path(n+'.log').read_text()
 assert not re.search(r'sorryAx|uses .sorry.|error[:(]',s),n
-expected={'Spec':0,'Residual':3}.get(n,1)
+expected={'Spec':0,'Residual':5}.get(n,1)
 assert s.splitlines().count('OMA guard: ok')==expected,n
 reports=re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]",s,re.M)
 assert len(reports)==expected,n
