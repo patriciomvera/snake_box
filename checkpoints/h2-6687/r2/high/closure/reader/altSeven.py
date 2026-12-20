@@ -32,9 +32,10 @@ for z,v in enumerate(['24','36','20','60'],1):
  sub(m,['Cover']+[key(t)+'Closed' for t in group],''.join(f'public theorem pair{t} : {pred(t)} :=\n  (both _ _).mpr Higher.checked{key(t)}\n#print axioms pair{t}\n' for t in group))
  write('Audit'+m+'.lean','module\npublic import BatchBase\nimport '+m+'\n'+''.join(f'public theorem verified{t} : {pred(t)} := pair{t}\n#print axioms verified{t}\n' for t in group))
 defs=''.join(f'    (h{k} : {pred(k)})\n' for k in pairs)
-a='private theorem solve\n'+defs+'    : ¬ SnakeAllCrossings.CaseWitness 7 :=\n  Higher.Seven.allSeven Higher.banTightTriple Higher.banTightB\n'+''.join(f'    ((both _ _).mp h{k})\n' for k in pairs)
+a='set_option maxHeartbeats 5000000\nset_option maxRecDepth 8192\nprivate theorem solve\n'+defs+'    : ¬ SnakeAllCrossings.CaseWitness 7 :=\n  Higher.Seven.allSeven Higher.banTightTriple Higher.banTightB\n'+''.join(f'    ((both {pairs[k]}).mp h{k})\n' for k in pairs)
 api=P('ApiSeven.lean').read_text()
 app='module\npublic import Residual\nimport BatchYJoin\n'+''.join('import BatchY'+str(k)+'\n' for k in range(1,5))
+app+='set_option maxHeartbeats 5000000\nset_option maxRecDepth 8192\n'
 for i,fn in enumerate(['sevenRepeated','sevenDistinct'],1):
  tp=api.split('public theorem '+fn+' : ',1)[1].split(' := (ofSeven ',1)[0]
  a+=f'\npublic theorem apply_{fn}\n{defs}    : {tp} :=\n  (ofSeven (solve '+ ' '.join('h'+k for k in pairs)+f')).{i}\n#print axioms apply_{fn}\n'

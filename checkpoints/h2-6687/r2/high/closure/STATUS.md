@@ -1,24 +1,22 @@
-# Integration with the archived proofs
+# Q7 minimum-axis proof integration
 
-The reductions in the parent directory have a source-only replay. This extension imports matching legacy compiled proofs privately. The proof sources and checksums in Git are only part of the restore set. A private producer kit and the original pinned objects are needed to reproduce the large imports. The public module checks use a stock Lean 4.33.1 process in a fresh directory. They are local checks, separate from official verification.
+The pinned Lean version is 4.33.1 on Linux. The R2 declaration matches Git blob 62b2449cfdae13a164b4ca4815c8403d1dc67cb0. The archived reduction came from PR 326128 at b09378625f658f3d53d54a525751954c09d788f9. Official acceptance is separate.
 
-* Crossing six passed the private kernel and axiom checks for the triangle, triangle-free fork and exact minimum-six targets. The fresh consumer uses three new typed applications checked against the pinned statement guard. All three passed. The file trace contains 27 local files across nine modules plus toolchain files. The six interface uses 31,912 bytes including both companions. No legacy packet objects were opened by that consumer.
-* Crossing five requires the batches A through G and an application of the existing fiveOfGroups reduction.
-* Crossing seven awaits a verified producer and downstream application.
+| Piece | Local check | Evidence |
+|---|---|---|
+| 2–4 | LowClosed checked in earlier integration | See the pinned accepted.sha256. A new lowerMinimum export is needed for the small assembly. |
+| Five | 13/16 exact port group inputs. Application pending. | See Batch audit logs and the corresponding Api and Audit reports. |
+| Seven | 12/12 exact port group inputs. Both required leaves and full minimum checked. | See Batch audit logs and the corresponding Api and Audit reports. |
+| Six | Triangle and fork leaves, full minimum and stock consumer passed | Six-producer.txt and Six-import.log |
+| High R2.H2 | Pending the six verified inputs and final assembly. | HighClosed.log and AuditUpper.log when sealed |
+| R1.H2 | Parent implication checked, application pending. | ParentCheck.log and the final Bound and AuditBound logs when sealed |
+| Official | Six reductions and four source proofs passed staged lint. No official verdict on H₂. | The local proof uses private compiled imports. No public submission was made. |
 
-The module producer calls Lean importModulesCore, finalizeImport, processCommands and writeModule. The reader is needed for private imports of older non-module objects. Its storage backend compresses only local read-only mappings of verified scratch copies and checks restored blocks. No reader is loaded into stock downstream Lean. Public interfaces depend on private proofs. They do not replace the producer for independent verification. The complete source package and the audit package are separate from the private dependencies.
-* Combined seven producer timed out at 1900 seconds before elaboration. No result credited. Use Y1, Y2, Y3 and Y4 followed by YJoin.
-* The pinned R1.H2 implication from the low and high minima and the pairing proof passed its exact guard and stock import. Both inputs are explicit here.
-* BatchY4 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY4-audit.log.
-* BatchA checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchA-audit.log.
-* BatchY1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY1-audit.log.
-* BatchY2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY2-audit.log.
-* BatchY3 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchY3-audit.log.
-* BatchE2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchE2-audit.log.
-* BatchC checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchC-audit.log.
-* BatchD checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchD-audit.log.
-* Seven minimum verified with complete subgroup coverage in stock Lean.
-* BatchF2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchF2-audit.log.
-* BatchG checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchG-audit.log.
-* BatchB1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchB1-audit.log.
-* BatchB2 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchB2-audit.log.
+## Replay
+
+Run bash verify.sh in the separately supplied consumer ZIP. Reproduction of the private producer checks requires the companion producer kit and pinned original objects. See README.md in each package. Git contains proof sources, evidence and hashes, not the original private bank.
+
+The historical exclusions were checked individually. The new proof uses typed applications of matching objects. The producer uses Lean importModulesCore, finalizeImport at trust level zero, processCommands and writeModule. The optional storage backend operates on temporary verified mappings and checks the restored data. Its program is absent from the stock consumer. The private proof bodies are retained. The fresh six consumer opened 27 local files from nine modules plus toolchain files. The three six-interface facets total 31,912 bytes. The early combined seven import reached its time guard without a proof. All credits for seven come from the split jobs.
+
+The checker entry point is tools/check.sh in open-math-agents. It has not accepted the private proof banks. The pinned R2 proposal was unmerged at the last inspection.
+* BatchE1 checked against the pinned legacy proof and applied by stock Lean in isolation. See evidence/BatchE1-audit.log.
