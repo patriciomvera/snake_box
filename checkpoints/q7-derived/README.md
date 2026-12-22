@@ -63,6 +63,8 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 ## Source results outside the official proof count
 
+The [25-edge middle-run cuts](quota25/README.md) check conditional color and degree bounds. C2.H3.H1 remains pending.
+
 The [C3.H2.H2 source](zero25/README.md) checks the full statement locally assuming the Q5 bound. The single file exceeds 512 KiB. The fixed ledger requires an official acceptance.
 
 The [single middle-run proof](middle26/README.md) checks C2.H3.H2 locally assuming the five-dimensional bound. The standalone candidate supplies hi5 and is above the default size limit.
