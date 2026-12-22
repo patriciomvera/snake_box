@@ -3470,7 +3470,7 @@ private theorem direct (r : N → ℤ) (j k : N) (c e : ℤ) (w : List ℤ)
   contradiction
 
 private def apart3 (i j : N) : Bool :=
-  ![7,11,13,14,19,21,22,25,26,28].contains (i.val ^^^ j.val)
+  Bool.not (([7,11,13,14,19,21,22,25,26,28] : List Nat).contains (i.val ^^^ j.val))
 
 private theorem checkGap (p q : N) (h : Tripart p q) : apart3 p q = false := by
   unfold Tripart at h
@@ -4565,6 +4565,8 @@ private theorem checked155 (s : N → ℤ) (p q : N)
 
 private abbrev rare11 := occupancy 105 16942230
 
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 8192 in
 private theorem ends11 (s : N → ℤ) (p q : N)
     (h : Model4 rare11 s p q) (gap : Tripart p q) :
     (p = 25 ∧ q = 20) ∨ (p = 20 ∧ q = 25) := by
@@ -4576,6 +4578,8 @@ private theorem ends11 (s : N → ℤ) (p q : N)
 
 private abbrev rare70 := occupancy 2105353 537073702
 
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 8192 in
 private theorem ends70 (s : N → ℤ) (p q : N)
     (h : Model4 rare70 s p q) (gap : Tripart p q) :
     (p = 15 ∧ q = 26) ∨ (p = 26 ∧ q = 15) := by
