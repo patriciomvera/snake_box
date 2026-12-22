@@ -52,3 +52,7 @@ Restricting the archived traces to literals 61, 125 and 341 and propagating the 
 ## Triangle branch
 
 Triple.lean imports ForkEvidence. For any fourth port in {3, 15, 27, 39} the three ports 40, 48 and the fourth have the same parity. Their neighborhoods contain 16 distinct columns. At most six can be occupied, but at most nine can be empty. The exact shape and adjacency assumptions for five and six crossings imply the contradiction via wideTriple. This leaves {24, 31} in C5.H1.H2 and {24, 31, 35} in C6.H1.H2. Neither public statement has been discharged. Run bash triple.sh to check the two cuts.
+
+## Seven-flip axes
+
+Axis.lean checks the slice along any coordinate and equates the public profile count to its number of crossing columns. For either endpoint profile, profile7 gives exactly nine even holes and ten odd holes on each seven-flip axis. Every set of m odd ports has at most 2m + 9 distinct neighbors. This applies to both open C7 leaves. A contradiction for all the remaining port configurations is still needed.

@@ -8,8 +8,8 @@ cd "$out"
 export LEAN_PATH="$out:${LEAN_PATH:-}" LEAN_NUM_THREADS=1
 cp "$src"/../halves/Common13.lean .
 cp "$src"/../middle26/{QDefs,QBase,Kernel,Sound,Light}.lean .
-cp "$src"/{Capacity,Quota,Both,Outer,Force}.lean .
-for m in Common13 QDefs QBase Kernel Sound Light Capacity Quota Both Outer Force; do
+cp "$src"/{Capacity,Quota,Both,Outer,Force,Link}.lean .
+for m in Common13 QDefs QBase Kernel Sound Light Capacity Quota Both Outer Force Link; do
   lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { tail -30 "$m.log"; exit 1; }
 done
 grep -F "'Cert26.L.Pair25.pairedQuota' depends on axioms: [propext, Classical.choice, Quot.sound]" Both.log
