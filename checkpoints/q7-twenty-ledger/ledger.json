@@ -1,0 +1,754 @@
+{
+  "base": "30c05d263aeac19423177c0c8b37696f1847a625",
+  "upstream": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "official": {
+    "Pending": 20
+  },
+  "preflight": {
+    "Reduction": 17,
+    "Proof": 3
+  },
+  "leaves": [
+    {
+      "key": "C2.H1",
+      "label": "Induced Q6 path cap",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (n : Nat) (x : Fin (n+1) → Fin 6 → Bool), ord n x → n ≤ 26",
+      "statement_sha256": "fdcdcd8116e45d4e17328f27fc75ee2e9e32ba79e23554d1d9226153f8501998",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean",
+      "line": 10,
+      "parent_sha256": "b287e6f6908bbcfc1326fc3476cad861c7ac07b25565b40ab03bec8dbaa72a19",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1",
+      "candidate": {
+        "key": "c2_cap",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1",
+        "sha256": "c7ed193b64dd290adfc15cbc8cdfb8594cb27ae795a480f17e1f3c48b97ecdb3",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean"
+        ],
+        "subgoals": 4,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c2_cap/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C2.H2",
+      "label": "Middle run 23 or 24",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → 23 ≤ b ∧ b ≤ 24 →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+      "statement_sha256": "d0c8aa6a4f15c1e7aac97b2ecdf703520282d5b52a3e503ce4f969cd114e17cb",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean",
+      "line": 18,
+      "parent_sha256": "b287e6f6908bbcfc1326fc3476cad861c7ac07b25565b40ab03bec8dbaa72a19",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1",
+      "candidate": {
+        "key": "c2_middle23",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2",
+        "sha256": "7016f4945377d5915190da3c42760c931527decb1c9397307008d05ac9d314ab",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean"
+        ],
+        "subgoals": 4,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c2_middle23/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C2.H3",
+      "label": "Middle run 25 or 26",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H3",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → 25 ≤ b ∧ b ≤ 26 →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+      "statement_sha256": "4e79ea5d8959c516f64725edb6ce4910316a83eefe3f3859f8f7cdb7030173b7",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean",
+      "line": 32,
+      "parent_sha256": "b287e6f6908bbcfc1326fc3476cad861c7ac07b25565b40ab03bec8dbaa72a19",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1",
+      "candidate": {
+        "key": "c2_middle25",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3",
+        "sha256": "78b666f54890800367331aa073af493889ef49229bccbbd1393807dbd4ed3756",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H3_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.H3",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c2_middle25/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C3.H1",
+      "label": "Larger total 24",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d : Nat, a+b+c+d = 48 → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    max (a+c) (b+d) = 24 → False",
+      "statement_sha256": "6a6f565e34a8880a85d7bc07e7796607fbce19a6ee51a216612b91f779255d0b",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "line": 10,
+      "parent_sha256": "14b955ff627b2d6afeeef3ed63c020e92c9d60987df919a12fee2bdec19b8478",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1",
+      "candidate": {
+        "key": "c3_max24",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1",
+        "sha256": "de4e3517b62b71352fd963d2e40dc7028b43b81212c6129d947ccaa4524c6aed",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean"
+        ],
+        "subgoals": 4,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c3_max24/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C3.H2",
+      "label": "Larger total 25",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d : Nat, a+b+c+d = 48 → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    max (a+c) (b+d) = 25 → False",
+      "statement_sha256": "b43b65648aefb8fd32c0b27852819c795fd4d7996bad4cc2fa0944cc2f6a9c40",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "line": 21,
+      "parent_sha256": "14b955ff627b2d6afeeef3ed63c020e92c9d60987df919a12fee2bdec19b8478",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1",
+      "candidate": {
+        "key": "c3_max25",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2",
+        "sha256": "9289139f11a786088fb4cc5477ffe35f2e1c88dd0a5350df4006ab0b540176de",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean"
+        ],
+        "subgoals": 4,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c3_max25/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C3.H3",
+      "label": "Larger total 26",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H3",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d : Nat, a+b+c+d = 48 → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    max (a+c) (b+d) = 26 → False",
+      "statement_sha256": "60244ee13798e5d03c9f51082f1655e4c30a1013768ddda8e617bc699775227d",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+      "line": 32,
+      "parent_sha256": "14b955ff627b2d6afeeef3ed63c020e92c9d60987df919a12fee2bdec19b8478",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1",
+      "candidate": {
+        "key": "c3_max26",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3",
+        "sha256": "51a9c0b31875b4ecd592e7edfe58fd5285e2bcd2bb8b73380f73ee69927fa682",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean"
+        ],
+        "subgoals": 3,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H3_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.H3",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c3_max26/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C4.H1",
+      "label": "Three ordered tuples",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e : Nat, (len : a+b+c+d+e = 47) → 2 ≤ b → 2 ≤ c → 2 ≤ d →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++\n      List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false →\n    let col := fun i => (BitVec.ofBoolListLE (List.ofFn (q i))).toNat\n    [col ⟨a,by omega⟩,col ⟨a+1+b+1,by omega⟩,col ⟨a+1+b+1+c,by omega⟩,\n      col ⟨a+1+b+1+c+1+d+1,by omega⟩] ∈ [[0,37,54,56],[0,41,50,60],[0,53,38,56]] → False",
+      "statement_sha256": "f3e413888eac9e3adb8b8a3dae36fdf3863c11931ba758c27724ad932dd05c1f",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+      "line": 10,
+      "parent_sha256": "7ef832941b3358f9872dd715779a282a979226ed29995344916ce47dc7373b5e",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1",
+      "candidate": {
+        "key": "c4_three",
+        "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H1",
+        "sha256": "05b54ce15086fa3f53aa95e01196d8cea83ea29dd49f59c845da03f1c3a8061f",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean"
+        ],
+        "subgoals": 0,
+        "theorem": "OMA.solution",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c4_three/guard.json",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C4.H2",
+      "label": "Complement of the three tuples",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e : Nat, (len : a+b+c+d+e = 47) → 2 ≤ b → 2 ≤ c → 2 ≤ d →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++\n      List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false →\n    let col := fun i => (BitVec.ofBoolListLE (List.ofFn (q i))).toNat\n    [col ⟨a,by omega⟩,col ⟨a+1+b+1,by omega⟩,col ⟨a+1+b+1+c,by omega⟩,\n      col ⟨a+1+b+1+c+1+d+1,by omega⟩] ∉ [[0,37,54,56],[0,41,50,60],[0,53,38,56]] → False",
+      "statement_sha256": "6cc89e207f50cddebe0c2bf3d10bff5fb27f97f19634ab94681da480a112d2f5",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+      "line": 24,
+      "parent_sha256": "7ef832941b3358f9872dd715779a282a979226ed29995344916ce47dc7373b5e",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677447616,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1",
+      "candidate": {
+        "key": "c4_rest",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2",
+        "sha256": "9ce68eac79b41f68e925b5a16b9de8419be401257dcfc18968e2bc937b5d3d35",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c4_rest/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "PAIR.H1",
+      "label": "Longer run 14–17",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 14 ≤ u ∧ u ≤ 17 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+      "statement_sha256": "59a807b265a2d904b183bd1c89aaef009894b474de044a07ecc336e1ae0ec80f",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean",
+      "line": 9,
+      "parent_sha256": "ab7f2a218aef9cfe04921790960a5f4eb9cc3c63398881e8fc2f48eca0769cca",
+      "parent_workflow": 51068900379,
+      "parent_job": 157684069160,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1",
+      "candidate": {
+        "key": "pair1",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1",
+        "sha256": "31713118ea65cc9bde5e71ba462576aaf799b2a018322dd4a59283559b4a2b43",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/pair1/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "PAIR.H2",
+      "label": "Longer run 18–21",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 18 ≤ u ∧ u ≤ 21 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+      "statement_sha256": "3c0e2dfd818e79c1440cf0af3bd533fdfb12abe48b3d8f78e3c54a3f29d50e57",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean",
+      "line": 20,
+      "parent_sha256": "ab7f2a218aef9cfe04921790960a5f4eb9cc3c63398881e8fc2f48eca0769cca",
+      "parent_workflow": 51068900379,
+      "parent_job": 157684069160,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1",
+      "candidate": {
+        "key": "pair2",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2",
+        "sha256": "ed06e080335c2d8e7995ba7d0499f0ab835dbb652621ac940b16d4ba68c2af04",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/pair2/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "PAIR.H3",
+      "label": "Longer run 22–24",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H3",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 22 ≤ u ∧ u ≤ 24 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+      "statement_sha256": "9a6d7c5c58c72ea6d69a70cec9796eb998117160f4171f2fa7070b201ae37cfa",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean",
+      "line": 31,
+      "parent_sha256": "ab7f2a218aef9cfe04921790960a5f4eb9cc3c63398881e8fc2f48eca0769cca",
+      "parent_workflow": 51068900379,
+      "parent_job": 157684069160,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1",
+      "candidate": {
+        "key": "pair3",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3",
+        "sha256": "45c9479ac0a1cf1d17afda1f79c3ee4952a0f252e5447b9defb8e79400757657",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1_H3_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H3",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/pair3/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "PAIR.H4",
+      "label": "Longer run 25–27",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H4",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 25 ≤ u ∧ u ≤ 27 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+      "statement_sha256": "82de63f0ab5f574c6df43e18a453dd03e313b67f4c2635b2e0dd581a130dcdab",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean",
+      "line": 42,
+      "parent_sha256": "ab7f2a218aef9cfe04921790960a5f4eb9cc3c63398881e8fc2f48eca0769cca",
+      "parent_workflow": 51068900379,
+      "parent_job": 157684069160,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1",
+      "candidate": {
+        "key": "pair4",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4",
+        "sha256": "cec1342ce783f22056606d1e3a48dd0ab8f9315f3bdb84ed55cfa78a01bf80da",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1_H4_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.H4",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/pair4/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C5.H1",
+      "label": "Triangle",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  triangle → False",
+      "statement_sha256": "f22a40460b556a146acf86ba816562b706da0cc8d7e90f8b6fdbbf5b165221b5",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+      "line": 10,
+      "parent_sha256": "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1",
+      "candidate": {
+        "key": "c5_triangle",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1",
+        "sha256": "9ce04d68576ee51989e62e25e1fe6a53464829aba2dee762d2f94ff53f66cd21",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c5_triangle/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C5.H2",
+      "label": "Triangle-free fork",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  ¬triangle ∧ fork → False",
+      "statement_sha256": "94cf546fbe285b0129add5bbff1f4b85d4e1906f4da4535a47e38e2c209daa30",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+      "line": 27,
+      "parent_sha256": "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1",
+      "candidate": {
+        "key": "c5_fork",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2",
+        "sha256": "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c5_fork/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C5.H3",
+      "label": "Neither triangle nor fork",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H3",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  ¬triangle ∧ ¬fork → False",
+      "statement_sha256": "be80d9f5c773b06fc6e36fc64417221a6a84c30ed51b3ce5b58944d5f7208e22",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+      "line": 44,
+      "parent_sha256": "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1",
+      "candidate": {
+        "key": "c5_no_fork",
+        "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3",
+        "sha256": "eac813803b33d5f92207dbc2084acfde7f16865e5df87284320737d0453e1f23",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean"
+        ],
+        "subgoals": 0,
+        "theorem": "OMA.solution",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H3",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c5_no_fork/guard.json",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C6.H1",
+      "label": "Triangle",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  triangle → False",
+      "statement_sha256": "9b58ed1a723fc3749a6b4f0d4d3368ca9bbd41b6ffdd927154b89de71e84d26a",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+      "line": 10,
+      "parent_sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1",
+      "candidate": {
+        "key": "c6_triangle",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1",
+        "sha256": "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c6_triangle/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C6.H2",
+      "label": "Triangle-free fork",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  ¬triangle ∧ fork → False",
+      "statement_sha256": "a0df54d5c0a8f3b52ce84d87262800dfd0bdd4dc367f910c1738938f5455ae30",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+      "line": 27,
+      "parent_sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1",
+      "candidate": {
+        "key": "c6_fork",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2",
+        "sha256": "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c6_fork/guard.log",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C6.H3",
+      "label": "Neither triangle nor fork",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H3",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H3",
+      "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  let fork := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ v ≠ w\n  ¬triangle ∧ ¬fork → False",
+      "statement_sha256": "f7c43c9635f69094cf9204265f7150faefb42e09a23f0559cda3fed3945e3f7a",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+      "line": 44,
+      "parent_sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1",
+      "candidate": {
+        "key": "c6_no_fork",
+        "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H3.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H3",
+        "sha256": "9b6bc07e272d6b249beb9cdb659e707699d52aa1178ce8481af49f15c41aa9bc",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean"
+        ],
+        "subgoals": 0,
+        "theorem": "OMA.solution",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H3",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "local_record": "evidence/c6_no_fork/guard.json",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C7.H1",
+      "label": "One nine on axis 1",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.H1",
+      "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 then 9 else 7) ∧\n    (∀ a, p (Fin.last 51) a = true)",
+      "statement_sha256": "13b242c480a17bccb2f123211748f0ca3f7ce410b3830a73d6eea54242279f5d",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean",
+      "line": 9,
+      "parent_sha256": "76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1",
+      "candidate": {
+        "key": "c7_nine",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1",
+        "sha256": "cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.H1",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext"
+        ],
+        "local_record": "evidence/c7_nine/guard.json",
+        "official": "pending"
+      }
+    },
+    {
+      "key": "C7.H2",
+      "label": "Two eights on axes 1 and 2",
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.H2",
+      "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 ∨ a = 2 then 8 else 7) ∧\n    (∀ a, p (Fin.last 51) a = if a = 1 ∨ a = 2 then false else true)",
+      "statement_sha256": "2de9cb3a109e4f3ff42b04c5974fcbe150af19bb16b73208381e0bcde8e6010a",
+      "parent_file": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean",
+      "line": 18,
+      "parent_sha256": "76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89",
+      "parent_workflow": 51066967933,
+      "parent_job": 157677448410,
+      "parent_module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1",
+      "candidate": {
+        "key": "c7_eights",
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2",
+        "sha256": "583314427162c7a1aaee52b4e6cf2812a2273690883df26801903f9571858a05",
+        "inputs": [
+          "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean"
+        ],
+        "subgoals": 2,
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1.main",
+        "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.H2",
+        "lint": "passed",
+        "guard": "passed",
+        "local_axioms": [
+          "propext"
+        ],
+        "local_record": "evidence/c7_eights/guard.json",
+        "official": "pending"
+      }
+    }
+  ],
+  "descendants": [
+    {
+      "key": "c7_nine_no_fork",
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
+      "sha256": "9b2e9a55d1845c890d1725ec91629cd345c0139ff54969df44a4e14b360cc9b6",
+      "inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean"
+      ],
+      "subgoals": 0,
+      "theorem": "OMA.solution",
+      "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H1",
+      "lint": "passed",
+      "guard": "passed",
+      "local_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "local_record": "evidence/c7_nine_no_fork/guard.json",
+      "official": "pending"
+    },
+    {
+      "key": "c7_eights_no_fork",
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H1",
+      "sha256": "68963a74d231ecde66fbec10ee4ecaf633bee172d0ec55932310a8162acc8e21",
+      "inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean"
+      ],
+      "subgoals": 0,
+      "theorem": "OMA.solution",
+      "lean_target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1.H1",
+      "lint": "passed",
+      "guard": "passed",
+      "local_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "local_record": "evidence/c7_eights_no_fork/guard.json",
+      "official": "pending"
+    }
+  ]
+}
