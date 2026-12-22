@@ -21,7 +21,7 @@ The five direct exclusions use an upper bound of nine odd holes and two incident
 
 Theorems square5 and square6 only establish geometry. When 60 is present, every additional port lies among the sixteen entries of Wedge.outer. Each is isolated from the four initial ports. The proof uses the no-triangle hypothesis and a five-port incidence bound. An isometry preserving the exact side sequence and all path constraints maps a chosen additional port to 21 or 31 and permutes the four initial ports. In C6 the other additional port stays unconstrained. The separate Wedge.Sheet.saturation theorem requires at least six occupied exclusive odd neighbors, at most one occupied shared odd neighbor, and at least fifteen occupied far odd columns. When 24 projected odd columns are occupied the counts are exactly 8, 0, 16.
 
-The immediate C5 gap is a standalone refutation for each of the port sets {0,12,48,60,21} and {0,12,48,60,31}. The private proofs for these cases use a declaration mechanism blocked by the public checker. The associated combined-group certificate files have the following identities.
+The two normalized C5 sets are {0,12,48,60,21} and {0,12,48,60,31}. The private proofs for these cases use a declaration mechanism blocked by the public checker. The associated combined-group certificate files have the following identities.
 
 | Group | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -29,3 +29,18 @@ The immediate C5 gap is a standalone refutation for each of the port sets {0,12,
 | P1231 | 16363643 | 35018c6df6958b5b293dc9b67dcc64f22de2b75a768c6f46b14f5e42939836ec |
 
 These files are far larger than the normal 512 KiB proof allowance and are not included. Their size does not imply a lower bound on an individual proof. No SAT search or path generation was used.
+
+## Reusing proofs for the two fourth-port lists
+
+Run `bash redirect.sh` with the same toolchain. [Redirect.lean](Redirect.lean) imports the exact parent definitions from the derived ledger and the fork lemmas above. Both [audits](Redirect.log) list only propext, Classical.choice and Quot.sound.
+
+| Parent | Checked implication | Source proof to prioritize |
+|---|---|---|
+| C5.H2 | `reuse5 : H1 → H2` | C5.H2.H1 |
+| C6.H2 | `reuse6 : H1 → H2` | C6.H2.H1 |
+
+Each implication eliminates a separate certificate task once the first proof is available. The second public ID still requires its own complete submission. Neither implication assumes that a sibling proof can be imported by the checker. The proof body can be reused when preparing the second source file. No public subgoal or reduction has been added.
+
+At five crossings the existing exclusions leave only the fourth corner 60. The checked isometry for the square sends an extra port to 21 or 31. For 31, XOR by 12 and interchange the two high coordinate pairs to get 7 while permuting the four corners. Both 7 and 21 belong to the first list.
+
+At six crossings the same argument applies whenever 60 is present. Otherwise the three extra ports must lie outside {0,12,48}. The neighborhood capacities, forbidden triangles and nonadjacency leave only weight-three and weight-five words. Every allowed weight-three word can be sent to 7 or 21 while preserving the fork. Three distinct weight-five words share the neighbor 63 and would form a forbidden triangle. Every transport preserves the exact side sequence, the injectivity and induced adjacency conditions, and the no-triangle premise.

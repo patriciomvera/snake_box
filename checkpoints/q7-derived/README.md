@@ -22,7 +22,7 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 The [C2.H1.H2 projection](two-axis/README.md) gives an exact signed degree identity, 26 occupied columns, two doubles and three holes of each color. The remaining step is to prove inconsistency of a path with these constraints.
 
-The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. No public subgoal was added.
+The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
 ## Ledger
 
