@@ -43,6 +43,7 @@ These alternatives prove the parents outright. The corresponding children alread
 | Target | Complete source | Official client | Audit | Replaces |
 |---|---|---|---|---|
 | Separated pair bound | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.lean) | [Verdict](direct/pairroot/verdict.json) | [Job](https://github.com/patriciomvera/snake_box/actions/runs/51101429948/job/157797334057) | 5 reductions and 8 leaves |
+| C2.H1 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.lean) | [Verdict](direct/c2_all/verdict.json) | [Job](https://github.com/patriciomvera/snake_box/actions/runs/51101429948/job/157797333662) | 1 reduction and 4 leaves |
 
 ## Reconciliation
 
