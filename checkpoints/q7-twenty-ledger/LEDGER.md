@@ -6,7 +6,7 @@ The seven reductions checked by GitHub Actions supply exactly the twenty definit
 
 | Check | Complete proofs | Reductions with subgoals | Pending |
 |---|---:|---:|---:|
-| Official checker on staged ancestry | 1 | 3 | 16 |
+| Official checker on staged ancestry | 3 | 17 | 0 |
 | Local guard and official syntax checks | 3 | 17 | 0 |
 
 See [the verdicts by file](ACTIONS.md) for the source commit, runner job, checker time and axiom report. These are checks on staged ancestors. They confer no merged or submitted status.
@@ -15,24 +15,24 @@ Each row of counts partitions the same twenty leaves. Private bank applications 
 
 | Leaf | Subject | Public candidate | Subgoals | Official checker |
 |---|---|---|---:|---|
-| [C2.H1](#c2h1) | Induced Q6 path cap | Reduction | 4 | pending |
-| [C2.H2](#c2h2) | Middle run 23 or 24 | Reduction | 4 | pending |
-| [C2.H3](#c2h3) | Middle run 25 or 26 | Reduction | 2 | pending |
-| [C3.H1](#c3h1) | Larger total 24 | Reduction | 4 | pending |
-| [C3.H2](#c3h2) | Larger total 25 | Reduction | 4 | pending |
-| [C3.H3](#c3h3) | Larger total 26 | Reduction | 3 | pending |
+| [C2.H1](#c2h1) | Induced Q6 path cap | Reduction | 4 | accepted |
+| [C2.H2](#c2h2) | Middle run 23 or 24 | Reduction | 4 | accepted |
+| [C2.H3](#c2h3) | Middle run 25 or 26 | Reduction | 2 | accepted |
+| [C3.H1](#c3h1) | Larger total 24 | Reduction | 4 | accepted |
+| [C3.H2](#c3h2) | Larger total 25 | Reduction | 4 | accepted |
+| [C3.H3](#c3h3) | Larger total 26 | Reduction | 3 | accepted |
 | [C4.H1](#c4h1) | Three ordered tuples | Proof | 0 | accepted |
 | [C4.H2](#c4h2) | Complement of the three tuples | Reduction | 2 | accepted |
-| [PAIR.H1](#pairh1) | Longer run 14–17 | Reduction | 2 | pending |
-| [PAIR.H2](#pairh2) | Longer run 18–21 | Reduction | 2 | pending |
-| [PAIR.H3](#pairh3) | Longer run 22–24 | Reduction | 2 | pending |
-| [PAIR.H4](#pairh4) | Longer run 25–27 | Reduction | 2 | pending |
-| [C5.H1](#c5h1) | Triangle | Reduction | 2 | pending |
-| [C5.H2](#c5h2) | Triangle-free fork | Reduction | 2 | pending |
-| [C5.H3](#c5h3) | Neither triangle nor fork | Proof | 0 | pending |
-| [C6.H1](#c6h1) | Triangle | Reduction | 2 | pending |
-| [C6.H2](#c6h2) | Triangle-free fork | Reduction | 2 | pending |
-| [C6.H3](#c6h3) | Neither triangle nor fork | Proof | 0 | pending |
+| [PAIR.H1](#pairh1) | Longer run 14–17 | Reduction | 2 | accepted |
+| [PAIR.H2](#pairh2) | Longer run 18–21 | Reduction | 2 | accepted |
+| [PAIR.H3](#pairh3) | Longer run 22–24 | Reduction | 2 | accepted |
+| [PAIR.H4](#pairh4) | Longer run 25–27 | Reduction | 2 | accepted |
+| [C5.H1](#c5h1) | Triangle | Reduction | 2 | accepted |
+| [C5.H2](#c5h2) | Triangle-free fork | Reduction | 2 | accepted |
+| [C5.H3](#c5h3) | Neither triangle nor fork | Proof | 0 | accepted |
+| [C6.H1](#c6h1) | Triangle | Reduction | 2 | accepted |
+| [C6.H2](#c6h2) | Triangle-free fork | Reduction | 2 | accepted |
+| [C6.H3](#c6h3) | Neither triangle nor fork | Proof | 0 | accepted |
 | [C7.H1](#c7h1) | One nine on axis 1 | Reduction | 2 | accepted |
 | [C7.H2](#c7h2) | Two eights on axes 1 and 2 | Reduction | 2 | accepted |
 
@@ -71,7 +71,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean#L10) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean) · [guard](evidence/c2_cap/guard.log) · [lint and any residual statements](evidence/c2_cap/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean) · [guard](evidence/c2_cap/guard.log) · [lint and any residual statements](evidence/c2_cap/lint.json) · [official verdict](evidence/c2_cap/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -92,7 +92,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean#L18) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean) · [guard](evidence/c2_middle23/guard.log) · [lint and any residual statements](evidence/c2_middle23/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean) · [guard](evidence/c2_middle23/guard.log) · [lint and any residual statements](evidence/c2_middle23/lint.json) · [official verdict](evidence/c2_middle23/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -119,7 +119,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.lean#L32) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean) · [guard](evidence/c2_middle25/guard.log) · [lint and any residual statements](evidence/c2_middle25/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean) · [guard](evidence/c2_middle25/guard.log) · [lint and any residual statements](evidence/c2_middle25/lint.json) · [official verdict](evidence/c2_middle25/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -146,7 +146,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean#L10) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean) · [guard](evidence/c3_max24/guard.log) · [lint and any residual statements](evidence/c3_max24/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean) · [guard](evidence/c3_max24/guard.log) · [lint and any residual statements](evidence/c3_max24/lint.json) · [official verdict](evidence/c3_max24/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -170,7 +170,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean#L21) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean) · [guard](evidence/c3_max25/guard.log) · [lint and any residual statements](evidence/c3_max25/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean) · [guard](evidence/c3_max25/guard.log) · [lint and any residual statements](evidence/c3_max25/lint.json) · [official verdict](evidence/c3_max25/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -194,7 +194,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean#L32) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean) · [guard](evidence/c3_max26/guard.log) · [lint and any residual statements](evidence/c3_max26/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean) · [guard](evidence/c3_max26/guard.log) · [lint and any residual statements](evidence/c3_max26/lint.json) · [official verdict](evidence/c3_max26/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -272,7 +272,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean#L9) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51068900379/job/157684069160)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean) · [guard](evidence/pair1/guard.log) · [lint and any residual statements](evidence/pair1/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean) · [guard](evidence/pair1/guard.log) · [lint and any residual statements](evidence/pair1/lint.json) · [official verdict](evidence/pair1/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -296,7 +296,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean#L20) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51068900379/job/157684069160)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean) · [guard](evidence/pair2/guard.log) · [lint and any residual statements](evidence/pair2/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean) · [guard](evidence/pair2/guard.log) · [lint and any residual statements](evidence/pair2/lint.json) · [official verdict](evidence/pair2/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -320,7 +320,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean#L31) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51068900379/job/157684069160)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean) · [guard](evidence/pair3/guard.log) · [lint and any residual statements](evidence/pair3/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean) · [guard](evidence/pair3/guard.log) · [lint and any residual statements](evidence/pair3/lint.json) · [official verdict](evidence/pair3/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -344,7 +344,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H4_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.lean#L42) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51068900379/job/157684069160)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean) · [guard](evidence/pair4/guard.log) · [lint and any residual statements](evidence/pair4/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean) · [guard](evidence/pair4/guard.log) · [lint and any residual statements](evidence/pair4/lint.json) · [official verdict](evidence/pair4/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -368,7 +368,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean#L10) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean) · [guard](evidence/c5_triangle/guard.log) · [lint and any residual statements](evidence/c5_triangle/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean) · [guard](evidence/c5_triangle/guard.log) · [lint and any residual statements](evidence/c5_triangle/lint.json) · [official verdict](evidence/c5_triangle/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -398,7 +398,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean#L27) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean) · [guard](evidence/c5_fork/guard.log) · [lint and any residual statements](evidence/c5_fork/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean) · [guard](evidence/c5_fork/guard.log) · [lint and any residual statements](evidence/c5_fork/lint.json) · [official verdict](evidence/c5_fork/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -428,7 +428,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean#L44) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3.lean) · [guard](evidence/c5_no_fork/guard.json) · [lint and any residual statements](evidence/c5_no_fork/lint.json)
+[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H3.lean) · [guard](evidence/c5_no_fork/guard.json) · [lint and any residual statements](evidence/c5_no_fork/lint.json) · [official verdict](evidence/c5_no_fork/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -458,7 +458,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean#L10) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean) · [guard](evidence/c6_triangle/guard.log) · [lint and any residual statements](evidence/c6_triangle/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean) · [guard](evidence/c6_triangle/guard.log) · [lint and any residual statements](evidence/c6_triangle/lint.json) · [official verdict](evidence/c6_triangle/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -488,7 +488,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean#L27) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean) · [guard](evidence/c6_fork/guard.log) · [lint and any residual statements](evidence/c6_fork/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean) · [guard](evidence/c6_fork/guard.log) · [lint and any residual statements](evidence/c6_fork/lint.json) · [official verdict](evidence/c6_fork/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -518,7 +518,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean#L44) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H3.lean) · [guard](evidence/c6_no_fork/guard.json) · [lint and any residual statements](evidence/c6_no_fork/lint.json)
+[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H3.lean) · [guard](evidence/c6_no_fork/guard.json) · [lint and any residual statements](evidence/c6_no_fork/lint.json) · [official verdict](evidence/c6_no_fork/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>

@@ -11,28 +11,28 @@ See the [ledger](LEDGER.md) for the statements and the [source kit](../q7-twenty
 | Target | Checker verdict | Subgoals | Job | Time (s) | Axioms |
 |---|---|---:|---|---:|---|
 | [C4.H1](evidence/c4_three/receipt.json) | [Proof accepted](evidence/c4_three/verdict.json) | 0 | [four](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715531704) | 128.52 | [propext, Classical.choice, Quot.sound](evidence/c4_three/check.log) |
-| C5.H3 | Pending | 0 | — | — | — |
-| C6.H3 | Pending | 0 | — | — | — |
+| [C5.H3](evidence/c5_no_fork/receipt.json) | [Proof accepted](evidence/c5_no_fork/verdict.json) | 0 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 133.85 | [propext, Classical.choice, Quot.sound](evidence/c5_no_fork/check.log) |
+| [C6.H3](evidence/c6_no_fork/receipt.json) | [Proof accepted](evidence/c6_no_fork/verdict.json) | 0 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 31.75 | [propext, Classical.choice, Quot.sound](evidence/c6_no_fork/check.log) |
 
 ## Reductions
 
 | Target | Checker verdict | Subgoals | Job | Time (s) | Axioms |
 |---|---|---:|---|---:|---|
-| C2.H1 | Pending | 4 | — | — | — |
-| C2.H2 | Pending | 4 | — | — | — |
-| C2.H3 | Pending | 2 | — | — | — |
-| C3.H1 | Pending | 4 | — | — | — |
-| C3.H2 | Pending | 4 | — | — | — |
-| C3.H3 | Pending | 3 | — | — | — |
+| [C2.H1](evidence/c2_cap/receipt.json) | [Reduction accepted](evidence/c2_cap/verdict.json) | 4 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 102.86 | [propext, Quot.sound](evidence/c2_cap/check.log) |
+| [C2.H2](evidence/c2_middle23/receipt.json) | [Reduction accepted](evidence/c2_middle23/verdict.json) | 4 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 10.03 | [propext, Classical.choice, Quot.sound](evidence/c2_middle23/check.log) |
+| [C2.H3](evidence/c2_middle25/receipt.json) | [Reduction accepted](evidence/c2_middle25/verdict.json) | 2 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 7.88 | [propext, Classical.choice, Quot.sound](evidence/c2_middle25/check.log) |
+| [C3.H1](evidence/c3_max24/receipt.json) | [Reduction accepted](evidence/c3_max24/verdict.json) | 4 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 17.28 | [propext, Classical.choice, Quot.sound](evidence/c3_max24/check.log) |
+| [C3.H2](evidence/c3_max25/receipt.json) | [Reduction accepted](evidence/c3_max25/verdict.json) | 4 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 8.86 | [propext, Classical.choice, Quot.sound](evidence/c3_max25/check.log) |
+| [C3.H3](evidence/c3_max26/receipt.json) | [Reduction accepted](evidence/c3_max26/verdict.json) | 3 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 8.26 | [propext, Classical.choice, Quot.sound](evidence/c3_max26/check.log) |
 | [C4.H2](evidence/c4_rest/receipt.json) | [Reduction accepted](evidence/c4_rest/verdict.json) | 2 | [four](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715531704) | 10.17 | [propext, Classical.choice, Quot.sound](evidence/c4_rest/check.log) |
-| PAIR.H1 | Pending | 2 | — | — | — |
-| PAIR.H2 | Pending | 2 | — | — | — |
-| PAIR.H3 | Pending | 2 | — | — | — |
-| PAIR.H4 | Pending | 2 | — | — | — |
-| C5.H1 | Pending | 2 | — | — | — |
-| C5.H2 | Pending | 2 | — | — | — |
-| C6.H1 | Pending | 2 | — | — | — |
-| C6.H2 | Pending | 2 | — | — | — |
+| [PAIR.H1](evidence/pair1/receipt.json) | [Reduction accepted](evidence/pair1/verdict.json) | 2 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 11.35 | [propext, Classical.choice, Quot.sound](evidence/pair1/check.log) |
+| [PAIR.H2](evidence/pair2/receipt.json) | [Reduction accepted](evidence/pair2/verdict.json) | 2 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 7.95 | [propext, Classical.choice, Quot.sound](evidence/pair2/check.log) |
+| [PAIR.H3](evidence/pair3/receipt.json) | [Reduction accepted](evidence/pair3/verdict.json) | 2 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 8.07 | [propext, Classical.choice, Quot.sound](evidence/pair3/check.log) |
+| [PAIR.H4](evidence/pair4/receipt.json) | [Reduction accepted](evidence/pair4/verdict.json) | 2 | [lower](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532039) | 8.27 | [propext, Classical.choice, Quot.sound](evidence/pair4/check.log) |
+| [C5.H1](evidence/c5_triangle/receipt.json) | [Reduction accepted](evidence/c5_triangle/verdict.json) | 2 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 13.51 | [propext, Classical.choice, Quot.sound](evidence/c5_triangle/check.log) |
+| [C5.H2](evidence/c5_fork/receipt.json) | [Reduction accepted](evidence/c5_fork/verdict.json) | 2 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 13.51 | [propext, Classical.choice, Quot.sound](evidence/c5_fork/check.log) |
+| [C6.H1](evidence/c6_triangle/receipt.json) | [Reduction accepted](evidence/c6_triangle/verdict.json) | 2 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 13.39 | [propext, Classical.choice, Quot.sound](evidence/c6_triangle/check.log) |
+| [C6.H2](evidence/c6_fork/receipt.json) | [Reduction accepted](evidence/c6_fork/verdict.json) | 2 | [wedge](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715532087) | 13.44 | [propext, Classical.choice, Quot.sound](evidence/c6_fork/check.log) |
 | [C7.H1](evidence/c7_nine/receipt.json) | [Reduction accepted](evidence/c7_nine/verdict.json) | 2 | [profiles](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715531980) | 98.45 | [propext](evidence/c7_nine/check.log) |
 | [C7.H2](evidence/c7_eights/receipt.json) | [Reduction accepted](evidence/c7_eights/verdict.json) | 2 | [profiles](https://github.com/patriciomvera/snake_box/actions/runs/51078041056/job/157715531980) | 9.60 | [propext](evidence/c7_eights/check.log) |
 
