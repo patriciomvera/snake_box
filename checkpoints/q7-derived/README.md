@@ -1,0 +1,65 @@
+# Q7 derived obligations
+
+Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
+
+| Public IDs | Accepted complete proofs | IDs pending | Distinct pending propositions |
+|---:|---:|---:|---:|
+| 43 | 2 | 41 | 38 |
+
+The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
+
+## Reconciliation
+
+Lean compared every pair of closed propositions under full transparency. The [903 comparisons](comparison.log) found six matching pairs, all among the four instances of the same separated-pair bound with total length 26 and shorter length 1 through 12. The representative is C2.H2.H1. The three [kernel-checked equalities](Matches.lean) use only propext. Each ID still needs an eligible proof against its own parent. No semantic identification beyond definitional equality is assumed.
+
+For C2.H1.H4 the earlier hypothesis string also included the following private theorem. In the four PAIR H2 records it included the following set_option command. The exact declaration bodies come from the source files, and both the raw and corrected hashes are retained. No accepted parent source was changed.
+
+Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results, reconstructs each expression, and checks the extracted definitions and equalities. It performs no path search. The equality checks establish statement identity only. Each new terminal verdict, if present, is recorded under accepted.
+
+## Ledger
+
+| Target | Work representative | Official checker |
+|---|---|---|
+| [C2.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L10) | C2.H1.H1 | Open |
+| [C2.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L23) | C2.H1.H2 | Open |
+| [C2.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L36) | C2.H1.H3 | Open |
+| [C2.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L49) | C2.H1.H4 | Open |
+| [C2.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L10) | C2.H2.H1 | Open |
+| [C2.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L21) | C2.H2.H2 | Open |
+| [C2.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L38) | C2.H2.H3 | Open |
+| [C2.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L55) | C2.H2.H4 | Open |
+| [C2.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L10) | C2.H3.H1 | Open |
+| [C2.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L27) | C2.H3.H2 | Open |
+| [C3.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L11) | C2.H2.H1 | Open |
+| [C3.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L22) | C3.H1.H2 | Open |
+| [C3.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L54) | C3.H1.H3 | Open |
+| [C3.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L86) | C3.H1.H4 | Open |
+| [C3.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L11) | C2.H2.H1 | Open |
+| [C3.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L22) | C3.H2.H2 | Open |
+| [C3.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L42) | C3.H2.H3 | Open |
+| [C3.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L62) | C3.H2.H4 | Open |
+| [C3.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L10) | C2.H2.H1 | Open |
+| [C3.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L21) | C3.H3.H2 | Open |
+| [C3.H3.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L33) | C3.H3.H3 | Open |
+| [C4.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L11) | C4.H2.H1 | Open |
+| [C4.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L29) | C4.H2.H2 | Open |
+| [PAIR.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L10) | PAIR.H1.H1 | Open |
+| [PAIR.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L24) | PAIR.H1.H2 | Open |
+| [PAIR.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean#L10) | PAIR.H2.H1 | Open |
+| [PAIR.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean#L24) | PAIR.H2.H2 | Open |
+| [PAIR.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean#L10) | PAIR.H3.H1 | Open |
+| [PAIR.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean#L24) | PAIR.H3.H2 | Open |
+| [PAIR.H4.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean#L10) | PAIR.H4.H1 | Open |
+| [PAIR.H4.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean#L24) | PAIR.H4.H2 | Open |
+| [C5.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean#L12) | C5.H1.H1 | Open |
+| [C5.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean#L25) | C5.H1.H2 | Open |
+| [C5.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean#L12) | C5.H2.H1 | Open |
+| [C5.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean#L30) | C5.H2.H2 | Open |
+| [C6.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean#L12) | C6.H1.H1 | Open |
+| [C6.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean#L25) | C6.H1.H2 | Open |
+| [C6.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean#L12) | C6.H2.H1 | Open |
+| [C6.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean#L30) | C6.H2.H2 | Open |
+| [C7.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean#L9) | C7.H1.H1 | [Proof accepted](../q7-twenty-ledger/evidence/c7_nine_no_fork/verdict.json) |
+| [C7.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean#L26) | C7.H1.H2 | Open |
+| [C7.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean#L9) | C7.H2.H1 | [Proof accepted](../q7-twenty-ledger/evidence/c7_eights_no_fork/verdict.json) |
+| [C7.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean#L26) | C7.H2.H2 | Open |
