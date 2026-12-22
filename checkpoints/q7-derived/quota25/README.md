@@ -67,3 +67,4 @@ To regenerate the third chart in a scratch copy run python3 chart25.py 241591911
 
 compression.txt measures only index expressions for the fourteen charts remaining just before this third chart was sealed. Encoding and decoding were compared in Python. Only the GridK blocks are credited here as Lean-verified compressed coverage. No source-size waiver is assumed.
 Chart 105 is also sealed. Q6TwoAxis.Mid25.D105.route105 covers the 792 by 12 pool product and checks all 274 retained layer masks. The replay order and audit are in more.txt and more.log. Twelve charts are still open.
+Chart 16777238 is sealed. D16777238.route16777238 covers 23 × 320 choices with 705 layer representatives. Eleven charts remain.
