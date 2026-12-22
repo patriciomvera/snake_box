@@ -64,4 +64,37 @@ need(sum(r['reported_sha256']!=r['sha256'] for r in rows)==5,'raw boundaries')
 emit('Definitions.lean','\n'.join(defs))
 emit('Matches.lean','import Definitions\n\n'+'\n'.join(checks))
 emit('obligations.json',json.dumps(dict(base=pin,rows=rows),ensure_ascii=False,indent=2)+'\n')
-print('43 definitions, 2 accepted IDs, 41 open IDs, 38 distinct open expressions')
+terminal=root.parent/'q7-terminal'
+subprocess.run(['sha256sum','--quiet','-c','SHA256SUMS'],cwd=terminal,check=True)
+candidates=read(terminal/'cases.json')
+accepted={r['key'] for r in rows if r['ancestor_proof']}
+for path in sorted((root/'accepted').glob('*/receipt.json')):
+ tag=path.parent.name
+ r,=[r for r in rows if r['key']==tag]
+ receipt=read(path)
+ lane=receipt['lane']
+ candidate=candidates[lane]
+ v=read(path.parent/'verdict.json')
+ need(receipt['conclusion']=='success' and receipt['public_key']==tag and tag not in accepted,tag)
+ need(sha((path.parent/'verdict.json').read_bytes())==receipt['verdict_sha256'],tag)
+ need(v['ok'] and v['verdict']=='accepted' and v['type']=='step' and v['polarity']=='proof' and not v.get('hypotheses') and not v.get('errors'),tag)
+ need(v['theorem']=='OMA.solution' and v['target']==r['lean_target'] and v['problem']==r['id']==candidate['target'],tag)
+ need(v['file']==receipt['file']==candidate['file'] and candidate['subgoals']==0,tag)
+ need(sha((terminal/v['file']).read_bytes())==candidate['sha256']==receipt['file_sha256'],tag)
+ need(v['prerequisite']==r['parent_file']==receipt['parent'] and r['parent_sha256']==receipt['parent_sha256'],tag)
+ need(receipt['base']==(terminal/'oma-main.txt').read_text().strip(),tag)
+ log=(path.parent/'check.log').read_text().splitlines()
+ need('Starting '+lane in log and 'Official repository base '+receipt['base'] in log,tag)
+ need('Verified '+r['id'] in log and 'Client exit 0' in log,tag)
+ need('OMA guard: ok' in v['log'] and 'sorryAx' not in v['log'] and "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" in v['log'],tag)
+ need(all(x in log for x in v['log'].splitlines()),tag)
+ need('parents/'+Path(v['prerequisite']).name in candidate['inputs'],tag)
+ for f in candidate['inputs']:
+  digest=sha((terminal/f).read_bytes())
+  need('Proposed ancestor '+Path(f).name+' '+digest in log,tag)
+  need(digest==sha((kit/'reductions'/Path(f).name).read_bytes()) if (kit/'reductions'/Path(f).name).exists() else digest==sha((kit/f).read_bytes()),tag)
+ accepted.add(tag)
+ print('Verified terminal receipt',tag,receipt['url'])
+pending=[r for r in rows if r['key'] not in accepted]
+distinct={r['sha256'] for r in pending}
+print(f"{len(rows)} definitions, {len(accepted)} accepted IDs, {len(pending)} open IDs, {len(distinct)} distinct open expressions")

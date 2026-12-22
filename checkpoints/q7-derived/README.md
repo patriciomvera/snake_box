@@ -4,9 +4,11 @@ Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315
 
 | Public IDs | Accepted complete proofs | IDs pending | Distinct pending propositions |
 |---:|---:|---:|---:|
-| 43 | 2 | 41 | 38 |
+| 43 | 3 | 40 | 37 |
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
+
+The [C2.H1.H1 source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H1.lean) passed [the official client](https://github.com/patriciomvera/snake_box/actions/runs/51082629789/job/157731521333) with zero new hypotheses. The proof uses the imported five-dimensional bound. With at most one flip the only possible split has two 13-edge runs. Their projected odd vertices away from the junction, together with its five neighbors, would require 17 places in a color class of size 16. See the [audit](accepted/C2.H1.H1/check.log) and [runner instructions](../q7-terminal/README.md).
 
 ## Reconciliation
 
@@ -20,7 +22,7 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 | Target | Work representative | Official checker |
 |---|---|---|
-| [C2.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L10) | C2.H1.H1 | Open |
+| [C2.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L10) | C2.H1.H1 | [Proof accepted](accepted/C2.H1.H1/verdict.json) |
 | [C2.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L23) | C2.H1.H2 | Open |
 | [C2.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L36) | C2.H1.H3 | Open |
 | [C2.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L49) | C2.H1.H4 | Open |
