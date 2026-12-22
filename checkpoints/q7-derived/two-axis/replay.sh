@@ -7,6 +7,10 @@ if [[ -n "${1:-}" ]]; then
   diff -u <(sed -n '/^def H2 : Prop :=/,/^     c 0 = 2)/p' "$1") \
           <(sed -n '/^def H2 : Prop :=/,/^     c 0 = 2)/p' Q6TwoAxis.lean)
 fi
-actual=$(lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false Q6TwoAxis.lean) || { echo "$actual"; exit 1; }
-echo "$actual"
-diff -u Q6TwoAxis.log <(echo "$actual")
+work=$(mktemp -d)
+export LEAN_PATH="$work:${LEAN_PATH:-}"
+for m in Q6TwoAxis Common Saturation; do
+  lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$work/$m.olean" "$m.lean" | tee "$work/$m.log"
+  cmp "$m.log" "$work/$m.log"
+  if grep -Eq 'sorryAx|error:' "$work/$m.log"; then exit 1; fi
+done
