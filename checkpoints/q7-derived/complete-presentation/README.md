@@ -48,3 +48,7 @@ The parent application was tested against the archived interfaces on Linux. The 
 | Assembly | Local consumer axioms in application.log | Official whole-proof format and acceptance |
 
 The two unmodified producer graphs exceed even the 4 MiB exception without any certificate files. For example the unsliced P127Roots file alone exceeds 512 KiB. The packet readers depend on external files. The isolated refutations cannot stand in for a public leaf. No new official verdicts or reductions are credited. Keep the four requested size exceptions on hold.
+
+## Lower supplement
+
+The later [C3 supplement](C3.md) supersedes the Extra452 gap above. Nine pinned input archives matched, including the predecessor Q7-C3-197.tar.xz. Inside that chain 4135 additional source files were recovered. All 61 conflicting Donor24 choices matched the source digests in the continuation's checked seals. The graph for ThreeClosed now traverses 9673 sources without a missing module name. A clean source build remains untested. The combined lower graph reaches 10896 files and stops at Q7TwoCrossingsFinal. See C3.md for the exact missing input name and hash. The compact resolution package also passed new-directory replays of the C4 and C7 refutations, recorded in fresh.log.
