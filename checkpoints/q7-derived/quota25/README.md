@@ -99,3 +99,5 @@ Use separate fresh output directories for different IDs. Repeat the second comma
 D2105353.route2105353 has passed all 8100 choices. ChartApplication.lean imports the ten sealed charts and checks the exact C2.H3.H1 expression given LongestSnakeInTheBox 5 ≤ 13 and precisely six RoutedChart arguments. Their pairs (mask, number of sites) are (1,1), (22,3), (8201,3), (268435465,3), (134217750,4), (268443657,4). Only the internal conditional application is proved. No new public reduction or official verdict is credited.
 
 The six grids together have 11284 retained layer representatives. Observed Input object sizes across eight compiled charts ranged from 3381 to 5917 bytes per representative, before grid and replay files. Use a persistent filesystem with room for both sources and objects. The all-source submission still needs a compact representation.
+
+Seal D134217750.route134217750 with the indexed grid. 11 of 16 charts checked locally.
