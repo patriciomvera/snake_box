@@ -47,7 +47,25 @@ def confirm(item):
   v=read(d/'verdict.json')
   need(v['ok'] and v['verdict']=='accepted' and 'OMA guard: ok' in v['log'],k)
   need(all(v.get(a)==lint.get(a) for a in ('target','type','file','polarity','hypotheses','prerequisite','imports','theorem')),k)
-  need(set(item['official_axioms'])<=allowed,k)
+  receipt=read(d/'receipt.json')
+  need(receipt['source_sha256']==sha(src) and receipt['key']==k and receipt['inputs']==t['inputs'],k+' source')
+  need(receipt['verified_on']==db['upstream'] and receipt['verdict_sha256']==sha(d/'verdict.json'),k+' lineage')
+  need(v['reason'].startswith('kernel accepted') and 'sorryAx' not in v['log'],k+' kernel')
+  report=' '.join(v['log'].split())
+  audit=re.search(re.escape("'"+v['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',report)
+  need(audit and audit[1].split(', ')==item['official_axioms']==receipt['axioms'],k+' audit')
+  need(set(item['official_axioms'])<=allowed,k+' unexpected axiom')
+  log=(d/'check.log').read_text().splitlines()
+  need(all(s in log for s in ('Client exit 0','OMA guard: ok',audit[0],'Verified '+src.stem,'Official repository base '+db['upstream'])),k+' client')
+  for path in t['inputs']:
+   need('Proposed ancestor '+P(path).name+' '+sha(kit/path) in log,k+' ancestor')
+  need(receipt['timing'] in log,k+' times')
+  need(receipt['source_commit']==item['source_commit'] and receipt['run']==item['workflow_run'] and receipt['job']==item['job'],k+' job')
+  need(receipt['evidence'] in ('verified artifact','Actions job log'),k+' evidence type')
+  if receipt['evidence']=='verified artifact':
+   need(re.fullmatch('sha256:[a-f0-9]{64}',receipt['artifact_digest']),k+' artifact')
+  if n==0:
+   need(v['theorem']=='OMA.solution' and v['polarity']=='proof' and v['type']=='step',k+' proof')
  else:need(item['official']=='pending' and not (d/'verdict.json').exists(),k)
 for r in db['leaves']:
  name=r['key']

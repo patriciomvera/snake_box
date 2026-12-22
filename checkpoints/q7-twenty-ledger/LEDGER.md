@@ -6,8 +6,10 @@ The seven reductions checked by GitHub Actions supply exactly the twenty definit
 
 | Check | Complete proofs | Reductions with subgoals | Pending |
 |---|---:|---:|---:|
-| Official checker on staged ancestry | 0 | 0 | 20 |
+| Official checker on staged ancestry | 1 | 3 | 16 |
 | Local guard and official syntax checks | 3 | 17 | 0 |
+
+See [the verdicts by file](ACTIONS.md) for the source commit, runner job, checker time and axiom report. These are checks on staged ancestors. They confer no merged or submitted status.
 
 Each row of counts partitions the same twenty leaves. Private bank applications and the two descendants below C7 are excluded from both counts. A reduction proves an implication and still requires its listed subgoals. Local guards use a smaller dependency scope than the full official client.
 
@@ -19,8 +21,8 @@ Each row of counts partitions the same twenty leaves. Private bank applications 
 | [C3.H1](#c3h1) | Larger total 24 | Reduction | 4 | pending |
 | [C3.H2](#c3h2) | Larger total 25 | Reduction | 4 | pending |
 | [C3.H3](#c3h3) | Larger total 26 | Reduction | 3 | pending |
-| [C4.H1](#c4h1) | Three ordered tuples | Proof | 0 | pending |
-| [C4.H2](#c4h2) | Complement of the three tuples | Reduction | 2 | pending |
+| [C4.H1](#c4h1) | Three ordered tuples | Proof | 0 | accepted |
+| [C4.H2](#c4h2) | Complement of the three tuples | Reduction | 2 | accepted |
 | [PAIR.H1](#pairh1) | Longer run 14–17 | Reduction | 2 | pending |
 | [PAIR.H2](#pairh2) | Longer run 18–21 | Reduction | 2 | pending |
 | [PAIR.H3](#pairh3) | Longer run 22–24 | Reduction | 2 | pending |
@@ -31,8 +33,8 @@ Each row of counts partitions the same twenty leaves. Private bank applications 
 | [C6.H1](#c6h1) | Triangle | Reduction | 2 | pending |
 | [C6.H2](#c6h2) | Triangle-free fork | Reduction | 2 | pending |
 | [C6.H3](#c6h3) | Neither triangle nor fork | Proof | 0 | pending |
-| [C7.H1](#c7h1) | One nine on axis 1 | Reduction | 2 | pending |
-| [C7.H2](#c7h2) | Two eights on axes 1 and 2 | Reduction | 2 | pending |
+| [C7.H1](#c7h1) | One nine on axis 1 | Reduction | 2 | accepted |
+| [C7.H2](#c7h2) | Two eights on axes 1 and 2 | Reduction | 2 | accepted |
 
 ## C4 priority and C7 descendants
 
@@ -40,8 +42,8 @@ The standalone C4 proof uses the ordered tuples `[0,37,54,56]`, `[0,41,50,60]` a
 
 Both C7 reductions split on whether a coordinate lacks a fork. The proof for the missing-fork child of each profile is a separate file. Both all-forks children still need standalone public proofs.
 
-- `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1` · [local check](evidence/c7_nine_no_fork/guard.json) · official pending
-- `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H1` · [local check](evidence/c7_eights_no_fork/guard.json) · official pending
+- `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1` · [local check](evidence/c7_nine_no_fork/guard.json) · official accepted
+- `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H1` · [local check](evidence/c7_eights_no_fork/guard.json) · official accepted
 
 ## Reuse and remaining work
 
@@ -216,7 +218,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean#L10) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H1.lean) · [guard](evidence/c4_three/guard.json) · [lint and any residual statements](evidence/c4_three/lint.json)
+[Candidate](../q7-twenty/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H1.lean) · [guard](evidence/c4_three/guard.json) · [lint and any residual statements](evidence/c4_three/lint.json) · [official verdict](evidence/c4_three/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -243,7 +245,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean#L24) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677447616)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean) · [guard](evidence/c4_rest/guard.log) · [lint and any residual statements](evidence/c4_rest/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean) · [guard](evidence/c4_rest/guard.log) · [lint and any residual statements](evidence/c4_rest/lint.json) · [official verdict](evidence/c4_rest/verdict.json)
 
 ```lean
 let edge := fun x y : Fin 6 → Bool =>
@@ -546,7 +548,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean#L9) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean) · [guard](evidence/c7_nine/guard.json) · [lint and any residual statements](evidence/c7_nine/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean) · [guard](evidence/c7_nine/guard.json) · [lint and any residual statements](evidence/c7_nine/lint.json) · [official verdict](evidence/c7_nine/verdict.json)
 
 ```lean
 ¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧
@@ -568,7 +570,7 @@ Lean target `OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.
 
 [Parent declaration](../q7-twenty/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean#L18) · [parent check](https://github.com/patriciomvera/snake_box/actions/runs/51066967933/job/157677448410)
 
-[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean) · [guard](evidence/c7_eights/guard.json) · [lint and any residual statements](evidence/c7_eights/lint.json)
+[Candidate](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean) · [guard](evidence/c7_eights/guard.json) · [lint and any residual statements](evidence/c7_eights/lint.json) · [official verdict](evidence/c7_eights/verdict.json)
 
 ```lean
 ¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧
