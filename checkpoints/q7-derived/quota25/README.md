@@ -58,3 +58,11 @@ Routed25.fromMenu combines a checked menu certificate and a checked layer table 
 Total25 checks both the layer refutation and membership of any surviving masks in bank25. Seal278 proves route278 with the full chart coverage, mapping all 2,376 hole assignments through 136 masks. This makes two charts complete. The layer input now includes the sealed 278 block for reproducibility. Do not replay it when resuming. The other fourteen charts have 16,606 unverified layer rows. Their finite menu sizes from the emitter are exploratory until their Lean coverage checks.
 
 Run python3 chart25.py D from a copy of this directory to emit the four modules for one pending double mask D. The order is InputD, then MapD and CheckD independently, then SealD. The generator reads only the existing layer inputs and enumerates the symmetries of the five-coordinate projection. Large map proofs need to be split before kernel checking. The monolithic representation for all the layer and symmetry tables is too large for official submission.
+
+## Third routed chart and packed symmetry indices
+
+GridEnd proves route2415919113. The two pools have 90 entries each. The ten GridK modules each cover 810 combinations. They decode the compressed stabilizer indices and verify membership of the image for every row. Check2415919113 checks the layer pass and bank membership for all 229 retained masks. This leaves thirteen charts open. The pending input file still includes both sealed blocks 278 and 2415919113 for reproduction.
+
+To regenerate the third chart in a scratch copy run python3 chart25.py 2415919113 then python3 grid.py. Run replay.sh for the self-contained modular checks with pinned Mathlib. For other pending D, chart25.py D and compress25.py D emit both ordinary and compressed coverage candidates. Use grid.py as the splitting example for oversized checks. Do not import a generated Map and its Packed variant together.
+
+compression.txt measures only index expressions for the fourteen charts remaining just before this third chart was sealed. Encoding and decoding were compared in Python. Only the GridK blocks are credited here as Lean-verified compressed coverage. No source-size waiver is assumed.
