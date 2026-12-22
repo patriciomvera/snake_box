@@ -78,7 +78,11 @@ else
   git init -q "$oma"
   cd "$oma"
   git remote add origin https://github.com/lefttosolve2/open-math-agents.git
-  git fetch --no-tags --filter=blob:none --depth=1 origin "$OMA_LINT_BASE"
+  for wait_time in 0 30 60 120; do
+    sleep "$wait_time"
+    if git fetch --no-tags --filter=blob:none --depth=1 origin "$OMA_LINT_BASE"; then break; fi
+  done
+  python3 -B "$pkg/fetch-inputs.py"
 fi
 cut -d ' ' -f3 "$pkg/oma-objects.txt" | sed 's|^|/|' | git sparse-checkout set --no-cone --stdin
 git checkout -q --detach "$OMA_LINT_BASE"
