@@ -7,6 +7,7 @@ lean --version | grep -F '4.33.1, x86_64-unknown-linux-gnu'
 cd "$out"
 export LEAN_PATH="$out:${LEAN_PATH:-}" LEAN_NUM_THREADS=1
 cp "$src"/../halves/Common13.lean .
+cp "$src"/../middle26/Spec.lean Spec25.lean
 cp "$src"/../middle26/{QDefs,QBase,Kernel,Sound,Light}.lean .
 cp "$src"/{Capacity,Quota,Both,Outer,Force,Link,Sweep,Debt,Round25,Run25,Out25_00}.lean .
 for m in Common13 QDefs QBase Kernel Sound Light Capacity Quota Both Outer Force Link Sweep Debt Round25 Run25 Out25_00; do
@@ -29,3 +30,4 @@ grep -F "'Cert26.L.Pair25.lands25' depends on axioms: [propext, Classical.choice
 grep -F "'Q6TwoAxis.Mid25.fromMenu' depends on axioms: [propext, Classical.choice, Quot.sound]" Routed25.log
 grep -F "'Q6TwoAxis.Mid25.route278' depends on axioms: [propext, Classical.choice, Quot.sound]" Seal278.log
 grep -F "'Q6TwoAxis.Mid25.route2415919113' depends on axioms: [propext, Classical.choice, Quot.sound]" GridEnd.log
+grep -F "'Q6TwoAxis.Mid25.assemble25' depends on axioms: [propext, Classical.choice, Quot.sound]" ExactAssembly25.log
