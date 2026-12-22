@@ -61,7 +61,7 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 ## Source results outside the official proof count
 
-The [13+13 classifier](halves/README.md) maps every heavy support to 15 donors. [C2.H2.H3](halves/C2/README.md) has a complete local modular proof. Its single-file export exceeds the standard size cap. C3.H3.H3 has a separate light-side audit.
+The [13+13 classifier](halves/README.md) maps every heavy support to 15 donors. [C2.H2.H3](halves/C2/README.md) has a complete local modular proof. Its single-file export exceeds the standard size cap. [C3.H3.H3](halves/C3/README.md) also has a complete local modular proof above the export limit. Neither is included in the official count.
 
 The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
