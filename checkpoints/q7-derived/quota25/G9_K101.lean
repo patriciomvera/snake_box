@@ -1,0 +1,9 @@
+import G9_Start
+namespace Q6TwoAxis.Mid25.D9
+open Stabilizer Cert26.L.Pair25
+set_option maxHeartbeats 90000000
+set_option maxRecDepth 12000
+def clues101 := refs25 18 1 0x4040404040404040426262626262626262611
+theorem piece101 : Segment leftIds iso9 (grid leftK101 rightK) clues101 := by decide +kernel
+#print axioms piece101
+end Q6TwoAxis.Mid25.D9
