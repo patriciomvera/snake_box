@@ -1,5 +1,7 @@
 # Necessary conditions on the common 26-edge pair
 
+**Historical stage.** See [the complete public-source certificate](../geometry26/README.md) for the replacement coverage and all four checker lanes.
+
 This is a supporting theorem. It adds no public subgoals. It does not exclude every pair.
 
 The four targets C2.H2.H1, C3.H1.H1, C3.H2.H1 and C3.H3.H1 have the same declaration body. Given the five-dimensional bound and the negation of that body, `Q6TwoAxis.Pair26.consequence` yields a pair with all of the following properties simultaneously.

@@ -1,5 +1,7 @@
 # The 39 archived supports
 
+**Historical stage.** See [the complete public-source certificate](../geometry26/README.md) for the replacement coverage and all four checker lanes.
+
 The four exact targets C2.H2.H1, C3.H1.H1, C3.H2.H1 and C3.H3.H1 share one proposition. This is a local proof with archived dependencies. It earns no official credit.
 
 The old 26-edge extension proof deletes the final vertex of the second path, covers the shortened pair using the 25-edge banks, then checks which vertices can be restored. Its 39 resulting masks suffice. No light-side proof or 26-edge split classifier is needed here.
