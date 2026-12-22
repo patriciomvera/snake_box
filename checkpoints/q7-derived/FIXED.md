@@ -1,6 +1,6 @@
 # Fixed Q7 ledger
 
-**16/40 complete · 24 pending**
+**17/40 complete · 23 pending**
 
 Each row is one distinct proposition from d121e4410d. An accepted proof of an identical statement counts once. The [ID ledger](README.md#ledger) tracks each filing separately. The direct parent proofs replace the listed children without adding credit. Only accepted source proofs count.
 
@@ -22,7 +22,7 @@ Each row is one distinct proposition from d121e4410d. An accepted proof of an id
 | C3.H2.H2 | [C3.H2.H2](README.md#ledger) | Pending |  |  |
 | C3.H2.H3 | [C3.H2.H3](README.md#ledger) | Pending |  |  |
 | C3.H2.H4 | [C3.H2.H4](README.md#ledger) | Pending |  |  |
-| C3.H3.H2 | [C3.H3.H2](README.md#ledger) | Pending |  |  |
+| C3.H3.H2 | [C3.H3.H2](README.md#ledger) | Complete | C3.H3.H2 |  |
 | C3.H3.H3 | [C3.H3.H3](README.md#ledger) | Pending |  |  |
 | C4.H2.H1 | [C4.H2.H1](README.md#ledger) | Pending |  |  |
 | C4.H2.H2 | [C4.H2.H2](README.md#ledger) | Pending |  |  |
