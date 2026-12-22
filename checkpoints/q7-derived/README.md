@@ -4,11 +4,21 @@ Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315
 
 | Public IDs | Accepted complete proofs | IDs pending | Distinct pending propositions |
 |---:|---:|---:|---:|
-| 43 | 3 | 40 | 37 |
+| 43 | 4 | 39 | 36 |
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
 The [C2.H1.H1 source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H1.lean) passed [the official client](https://github.com/patriciomvera/snake_box/actions/runs/51082629789/job/157731521333) with zero new hypotheses. The proof uses the imported five-dimensional bound. With at most one flip the only possible split has two 13-edge runs. Their projected odd vertices away from the junction, together with its five neighbors, would require 17 places in a color class of size 16. See the [audit](accepted/C2.H1.H1/check.log) and [runner instructions](../q7-terminal/README.md).
+
+## New terminal proofs since 02ab00b451
+
+Each file listed here was checked as a complete public proof with the exact staged ancestors. All certificates are inline and every result has zero additional hypotheses. The source code and the unmodified verifier JSON are linked separately.
+
+| ID | Proof | Check | Audit |
+|---|---|---|---|
+| C2.H1.H2 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51091776717/job/157763421336) | [Log](accepted/C2.H1.H2/check.log) |
+
+These proofs project a hypothetical path onto five coordinates. Double columns have at most two occupied neighbors. At two flips the [incidence bounds](two-axis/README.md) force three holes at each of two nonadjacent ports of opposite color. Checked permutations leave 14 geometries. For each one, an integer combination of degree equations would require an impossible sum of endpoint weights.
 
 ## Reconciliation
 
@@ -20,8 +30,6 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 ## Source results outside the official proof count
 
-The [C2.H1.H2 projection](two-axis/README.md) gives an exact signed degree identity, 26 occupied columns, two doubles and three holes of each color. The remaining step is to prove inconsistency of a path with these constraints.
-
 The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
 ## Ledger
@@ -29,7 +37,7 @@ The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 u
 | Target | Work representative | Official checker |
 |---|---|---|
 | [C2.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L10) | C2.H1.H1 | [Proof accepted](accepted/C2.H1.H1/verdict.json) |
-| [C2.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L23) | C2.H1.H2 | Open |
+| [C2.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L23) | C2.H1.H2 | [Proof accepted](accepted/C2.H1.H2/verdict.json) |
 | [C2.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L36) | C2.H1.H3 | Open |
 | [C2.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L49) | C2.H1.H4 | Open |
 | [C2.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L10) | C2.H2.H1 | Open |
