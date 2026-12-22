@@ -18,6 +18,10 @@ For C2.H1.H4 the earlier hypothesis string also included the following private t
 
 Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results, reconstructs each expression, and checks the extracted definitions and equalities. It performs no path search. The equality checks establish statement identity only. Each new terminal verdict, if present, is recorded under accepted.
 
+## Source results outside the official proof count
+
+The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. No public subgoal was added.
+
 ## Ledger
 
 | Target | Work representative | Official checker |

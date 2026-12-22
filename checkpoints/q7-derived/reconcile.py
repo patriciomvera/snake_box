@@ -98,3 +98,6 @@ for path in sorted((root/'accepted').glob('*/receipt.json')):
 pending=[r for r in rows if r['key'] not in accepted]
 distinct={r['sha256'] for r in pending}
 print(f"{len(rows)} definitions, {len(accepted)} accepted IDs, {len(pending)} open IDs, {len(distinct)} distinct open expressions")
+for c in (5,6):
+ fork,=[r for r in rows if r['key']==f'C{c}.H2.H2']
+ need((root/'fork'/f'H2-C{c}.txt').read_text().strip()==fork['expression'],fork['key'])
