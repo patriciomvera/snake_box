@@ -7,3 +7,9 @@ The middle component has 25 edges. Its two ends have opposite colors. The 26 out
 ## Exploratory impact
 
 On 51 candidate supports from the geometric projection, the original two-deficit recurrence visited 2,276,831 nodes. The same inputs with the color and saturation cuts visited 745,843 nodes. Node counts include both decisions and terminals. These measurements do not prove coverage of those supports, verify the refutations or close C2.H3.H1. The next obligations include the witness-to-mask link, exhaustive geometry coverage, and a compact checked recurrence for the residual cases.
+
+## Forced choices
+
+Outer and Force package the exact endpoint deficit bounds for two separated outer segments covering 26 vertices. The first and last outer vertices have opposite colors even if a segment has length zero. For a fixed color, only one selected vertex can have fewer possible neighbors than its degree budget. Once one such vertex is known, every candidate neighbor of any different selected vertex of that color with exactly its required number of candidates is mandatory. A color with only 13 candidates must use all of them. After 13 are selected no more can be added.
+
+The local theorem fromRuns takes an embedded ordered middle component, two embedded outer segments and their two port links. It supplies the hypotheses of these cuts. The original witness bridge and full refutation are still open. The exploratory occupancy calculation with these propagation rules visited 81,741 nodes on the same inputs. No path generation entered this measurement.

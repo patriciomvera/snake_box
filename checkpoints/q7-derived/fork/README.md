@@ -48,3 +48,7 @@ At six crossings the same argument applies whenever 60 is present. Otherwise the
 ## Source-size check on the existing C5 traces
 
 Restricting the archived traces to literals 61, 125 and 341 and propagating the forced units allows a backward pass through the recorded hints. This is an encoding measurement, not a Lean exclusion. Even after omitting the clause literals and gzip-compressing the renumbered hint differences, the two streams measured 5,439,198 and 6,977,221 bytes. Neither can fit in a 524,288-byte public source file in that encoding. These numbers describe that encoding only. The private traces and logs remain outside Git.
+
+## Triangle branch
+
+Triple.lean imports ForkEvidence. For any fourth port in {3, 15, 27, 39} the three ports 40, 48 and the fourth have the same parity. Their neighborhoods contain 16 distinct columns. At most six can be occupied, but at most nine can be empty. The exact shape and adjacency assumptions for five and six crossings imply the contradiction via wideTriple. This leaves {24, 31} in C5.H1.H2 and {24, 31, 35} in C6.H1.H2. Neither public statement has been discharged. Run bash triple.sh to check the two cuts.
