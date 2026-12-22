@@ -101,3 +101,5 @@ D2105353.route2105353 has passed all 8100 choices. ChartApplication.lean imports
 The six grids together have 11284 retained layer representatives. Observed Input object sizes across eight compiled charts ranged from 3381 to 5917 bytes per representative, before grid and replay files. Use a persistent filesystem with room for both sources and objects. The all-source submission still needs a compact representation.
 
 Seal D134217750.route134217750 with the indexed grid. 11 of 16 charts checked locally.
+
+Seal D268443657.route268443657 using 29 original pieces and 16 checked indexed pieces. 12 of 16 charts checked locally.
