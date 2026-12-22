@@ -23,3 +23,18 @@ Sweep computes all 64 degree bounds in parallel with six bit permutations. Debt 
 Cover25.lean proves that any induced 25-edge middle run, given the Q5 bound, admits a minimum-axis chart from the sixteen listed double-column sets. For one through four crossings the respective hole counts by color are (3,4) in either order, (4,4), (4,5) in either order, and (5,5). Each double has three or four neighboring holes. The menu covers every admissible hole assignment. It still needs a proof that all compatible layer assignments map to excluded hosts.
 
 The second replay stage uses the same public Common13 prelude as the first. The local audits used the corresponding split modules from the pinned build. Pop25 proves the equality of the packed counting calculation with the original list count. FastRun uses the faster formula for the remaining supports. Each Out25 module proves its own explicit host and pin exclusion. See more.txt for the current list after Out25_00. Run25 and FastRun are independent alternatives with matching declaration names, so import just one in each file.
+
+## Checked list and missing coverage
+
+All25 combines the 51 exclusions under the faster checker. First25 uses the exact same certificate as Out25_00 so that the combined theorem imports just one implementation. No path searches are needed. Applied25 connects the table to the C2.H3.H1 witness. End25 proves that every faithful labeling onto a listed support automatically carries both endpoint pins correctly, in either order. PPhysical proves the layer occupancy identity and the isometry used for chart coordinates.
+
+The first missing theorem is the following host classification for an induced middle run x with 25 edges, under the public Q5 bound. Use the Word and Iso definitions in Q6TwoAxis.Pair26 and hosts25 from Cert26.L.Pair25.
+
+```lean
+∀ x : Fin 26 → Word, Function.Injective x →
+  (∀ i j, edge6 (x i) (x j) ↔ i.val + 1 = j.val ∨ j.val + 1 = i.val) →
+  ∃ f : Word → Nat, Iso f ∧ ∃ t ∈ hosts25,
+    ∀ a, t.1.testBit a = true ↔ ∃ j, f (x j) = a
+```
+
+The saved exploratory layer trees contain 879,906 splits across 16,818 chart masks. A fixed-width stream using five bits per choice alone would require 549,942 bytes before adding Lean code or coverage. This rules out that encoding at 512 KiB. These counts have no role as Lean premises. No public reduction has been added and the official ledger is unchanged.
