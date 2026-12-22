@@ -105,3 +105,38 @@ two,=[r for r in rows if r['key']=='C2.H1.H2']
 name,short=two['lean_target'].rsplit('.',1)
 decl='namespace '+name+'\ndef '+short+' : Prop :=\n  '+two['expression']+'\nend '+name
 need(decl in (root/'two-axis'/'Q6TwoAxis.lean').read_text(),two['key'])
+
+# Full parent proofs replace a potential subtree. Count them separately.
+top='SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1'
+expected={'pairroot':(top+'.H4','PAIR.'),'c2_all':(top+'.H1.R1.H1','C2.H1.')}
+for path in sorted((root/'direct').glob('*/receipt.json')):
+ tag=path.parent.name
+ receipt=read(path)
+ target,prefix=expected[tag]
+ p,j=target.rsplit('.',1)
+ candidate=candidates[tag]
+ v=read(path.parent/'verdict.json')
+ need(receipt['lane']==receipt['public_key']==tag and receipt['conclusion']=='success',tag)
+ need(sha((path.parent/'verdict.json').read_bytes())==receipt['verdict_sha256'],tag)
+ need(v['ok'] and v['verdict']=='accepted' and v['type']=='step' and v['polarity']=='proof' and not v.get('hypotheses') and not v.get('errors'),tag)
+ need(v['theorem']=='OMA.solution' and v['target']=='OMA.R_'+p.replace('.','_')+'.'+j and v['problem']==target==candidate['target'],tag)
+ need(v['file']==receipt['file']==candidate['file'] and candidate['subgoals']==0,tag)
+ need(sha((terminal/v['file']).read_bytes())==candidate['sha256']==receipt['file_sha256'],tag)
+ need(v['prerequisite']=='reductions/'+p+'.lean'==receipt['parent'],tag)
+ need(receipt['base']==(terminal/'oma-main.txt').read_text().strip(),tag)
+ log=(path.parent/'check.log').read_text().splitlines()
+ need('Starting '+tag in log and 'Official repository base '+receipt['base'] in log,tag)
+ need('Verified '+target in log and 'Client exit 0' in log,tag)
+ need('OMA guard: ok' in v['log'] and 'sorryAx' not in v['log'] and "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" in v['log'],tag)
+ need(all(x in log for x in v['log'].splitlines()),tag)
+ if tag=='pairroot':
+  need(not candidate['inputs'],tag)
+  need(any(line.split()[1:]==[receipt['parent_sha256'],receipt['parent']] for line in (terminal/'oma-objects.txt').read_text().splitlines()),tag)
+ else:
+  source='parents/'+p+'.lean'
+  need(candidate['inputs']==[source],tag)
+  need(sha((terminal/source).read_bytes())==receipt['parent_sha256']==sha((kit/source).read_bytes()),tag)
+  need('Proposed ancestor '+p+'.lean '+receipt['parent_sha256'] in log,tag)
+ covered=[r for r in rows if r['key'].startswith(prefix)]
+ need(len(covered)==(8 if tag=='pairroot' else 4) and all(r['key'] in accepted and r['id'].startswith(target+'.R1.') for r in covered),tag)
+ print('Verified complete parent',target,receipt['url'])

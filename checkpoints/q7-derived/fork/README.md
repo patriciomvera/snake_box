@@ -44,3 +44,7 @@ Each implication eliminates a separate certificate task once the first proof is 
 At five crossings the existing exclusions leave only the fourth corner 60. The checked isometry for the square sends an extra port to 21 or 31. For 31, XOR by 12 and interchange the two high coordinate pairs to get 7 while permuting the four corners. Both 7 and 21 belong to the first list.
 
 At six crossings the same argument applies whenever 60 is present. Otherwise the three extra ports must lie outside {0,12,48}. The neighborhood capacities, forbidden triangles and nonadjacency leave only weight-three and weight-five words. Every allowed weight-three word can be sent to 7 or 21 while preserving the fork. Three distinct weight-five words share the neighbor 63 and would form a forbidden triangle. Every transport preserves the exact side sequence, the injectivity and induced adjacency conditions, and the no-triangle premise.
+
+## Source-size check on the existing C5 traces
+
+Restricting the archived traces to literals 61, 125 and 341 and propagating the forced units allows a backward pass through the recorded hints. This is an encoding measurement, not a Lean exclusion. Even after omitting the clause literals and gzip-compressing the renumbered hint differences, the two streams measured 5,439,198 and 6,977,221 bytes. Neither can fit in a 524,288-byte public source file in that encoding. These numbers describe that encoding only. The private traces and logs remain outside Git.

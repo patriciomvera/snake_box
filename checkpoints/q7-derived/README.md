@@ -36,6 +36,14 @@ At four flips the path endpoints differ on exactly three axes. Lean maps the eig
 
 The PAIR files prove the same stronger lemma. Two mutually separated induced paths with 27 total edges cannot exist in the six-dimensional cube. The proof derives six port charts and uses checked cube isometries to route the hole sets to 46 signed degree certificates. The files share the argument and each invokes it on its own exact public statement. Only the individual accepted verdicts above count.
 
+## Direct parent proofs
+
+These alternatives prove the parents outright. The corresponding children already have their own receipts and are counted only once. After the relevant ancestors merge, use the direct proof instead of the intermediate reductions and their descendants. These are checks against the exact staged parents from [PR 335136](https://github.com/lefttosolve2/open-math-agents/pull/335136), not submissions.
+
+| Target | Complete source | Official client | Audit | Replaces |
+|---|---|---|---|---|
+| Separated pair bound | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.lean) | [Verdict](direct/pairroot/verdict.json) | [Job](https://github.com/patriciomvera/snake_box/actions/runs/51101429948/job/157797334057) | 5 reductions and 8 leaves |
+
 ## Reconciliation
 
 Lean compared every pair of closed propositions under full transparency. The [903 comparisons](comparison.log) found six matching pairs, all among the four instances of the same separated-pair bound with total length 26 and shorter length 1 through 12. The representative is C2.H2.H1. The three [kernel-checked equalities](Matches.lean) use only propext. Each ID still needs an eligible proof against its own parent. No semantic identification beyond definitional equality is assumed.
@@ -49,6 +57,21 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
 The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. Every endpoint is blocked, and a minimum of four flips admits a projection with four holes of each color. This result applies to four identical declarations and does not yet exclude them.
+
+## Remaining source proofs
+
+All 29 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. The table counts the common 26-edge proposition once. A successful direct parent above does not change these totals.
+
+| Work | Distinct | IDs | First missing public proof |
+|---|---:|---:|---|
+| C2.H2.H1 and C3.H1.H1, C3.H2.H1, C3.H3.H1 | 1 | 4 | Exclude the four-endpoint model in [Conditions.lean](pair26/Conditions.lean), or replace the private 26-edge split classifier. |
+| Other C2 | 5 | 5 | Exclude the three-run configurations for middle lengths 23 through 26. The local applications import the private triple theorem. |
+| Other C3 | 8 | 8 | Independent exclusions for the three 24-edge, three 25-edge and two 26-edge targets. The local projection theorem uses the earlier private bound. |
+| C4.H2 | 2 | 2 | Exclude the complement of the three checked tuples for even and odd budgets. |
+| C5 and C6 | 8 | 8 | Close both triangle lists and the first fork list per crossing. The checked transfers then handle the second fork list once the complete donor proof is inlined. |
+| C7 | 2 | 2 | Supply the shared port certificates for both all-forks profiles. The missing-fork proofs are separate. |
+
+The [public ledger](#ledger) links each ID to its exact statement. The original private bank proofs and logs are outside this repository. No new public reduction is required for any result reported here.
 
 ## Ledger
 
