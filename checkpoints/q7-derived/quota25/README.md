@@ -38,3 +38,11 @@ The first missing theorem is the following host classification for an induced mi
 ```
 
 The saved exploratory layer trees contain 879,906 splits across 16,818 chart masks. A fixed-width stream using five bits per choice alone would require 549,942 bytes before adding Lean code or coverage. This rules out that encoding at 512 KiB. These counts have no role as Lean premises. No public reduction has been added and the official ledger is unchanged.
+
+## Antipodal middle chart
+
+The kernel checked Q6TwoAxis.Mid25.excludeA for D = 2147483649, the two opposite projected ports 0 and 31. AntiBase proves the two 105-element color pools and validates the 240 maps. Block0 through Block6 cover all 11,025 combinations in seven disjoint chunks. Ant0 through Ant3 verify the trees for the 76 retained masks. ExcludeA joins the coverage, predicate transport and empty result banks with layerRoot. It excludes any ordered middle component with this chart and its menu premises. This closes one of the sixteen chart types.
+
+Layer25 proves that the same capacity checker is sound for a single 25-edge middle run with a zero pin mask. Match25 propagates each forced placement to the opposite layer. Tree25 verifies packed five-bit binary choices. The resulting exploratory tree stream has 84,245 choices over all sixteen charts and reproduces the archived set of 464 layer assignments exactly, including their chart labels.
+
+The fifteen other charts are pending. The file layer-input.txt contains only unverified certificate inputs for these charts. Each line gives the double mask, hole mask, initial lower-layer column, hexadecimal choice stream with the earliest choice in the low five bits, then the surviving occupancy masks if any. The layer check is passes D (H,i,stream,bank). The missing steps are to certify the chart stabilizer maps, check the streams and reconcile surviving masks with connectivity, minimum direction counts and hosts25. The antipodal chart is absent from the pending file. No other chart is credited by the input file.
