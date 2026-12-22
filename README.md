@@ -1,9 +1,23 @@
 # Snake-in-the-Box in Q₇
 
-This snapshot records the crossing exclusions used toward the bound
-`LongestSnakeInTheBox 7 ≤ 50`. Some historical results still need their original proof banks for replay.
-**The exact upstream H₂ statement has not been assembled and audited.**
-There is no claim here of a completed upstream proof or a submission.
+**Lean 4.33.1 has verified the unconditional Q₇ upper bound locally. Official Left to Solve acceptance is pending.**
+
+```lean
+checkedBound : SnakeInBox.LongestSnakeInTheBox 7 ≤ 50
+```
+
+The recorded axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
+A fresh Linux replay completed the final assembly in 49.605 seconds using pinned dependencies and previously checked proof interfaces. A public clone alone does not contain the historical certificate banks needed for a full independent replay.
+
+## Current proof checkpoints (2026-12-22)
+
+- [Unconditional local theorem, sources and dependency inventory](https://github.com/patriciomvera/snake_box/tree/1c431d368c16830dcd99be76435758721e945d42/checkpoints/h2-local) and [fresh replay log](https://github.com/patriciomvera/snake_box/blob/1c431d368c16830dcd99be76435758721e945d42/checkpoints/h2-6687/r2/high/closure/evidence/clean-H2.log).
+- [Upstream minimum-axis reduction #326128](https://github.com/lefttosolve2/open-math-agents/pull/326128): merged.
+- [Upstream batch #335136](https://github.com/lefttosolve2/open-math-agents/pull/335136): two child reductions passed the official checker; awaiting upstream merge.
+- [Seven additional verified reductions and their results](https://github.com/patriciomvera/snake_box/tree/30c05d263aeac19423177c0c8b37696f1847a625/checkpoints/h2-seven-results): 20 explicit public subgoals remain; these checks certify the reductions, not the final exclusions in the upstream format.
+- [Request for direct verification of the complete source-and-certificate package](https://github.com/lefttosolve2/open-math-agents/issues/325256#issuecomment-7953225166).
+
+The historical crossing proofs below are preserved for reference.
 
 The recovered workspace lacks some earlier proof banks. This repository
 therefore cannot independently replay every case. The source directories
@@ -31,7 +45,7 @@ Use Linux x86-64 Lean 4.33.1, build 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,
 including lean and leantar. See UPSTREAM.lock for the formal-conjectures
 target, Mathlib and the Left to Solve reduction revisions. The reduction
 namespace in that lock is distinct from the project label
-`SnakeInBox.snake_small_dimensions.R1.H2`. Upstream integration remains to be checked.
+`SnakeInBox.snake_small_dimensions.R1.H2`. Official upstream acceptance remains pending.
 
 The project sources are from Patricio's Q7 checkpoints. Preserve embedded
 attributions and upstream terms. No new license is granted in this snapshot.
