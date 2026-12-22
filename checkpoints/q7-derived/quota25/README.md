@@ -83,3 +83,19 @@ Chart 129 uses python3 chart25.py 129 then python3 pair16.py 129 2 and python3 c
 Run python3 inventory.py before replay to check the staged import order and measure source size including the shared definitions. This test does not invoke the Lean kernel. Chart 129 now has pass129 for all 559 layer representatives.
 D9.route9 seals 501 checked grid pieces and 464 layer representatives over the entire 1001 by 9 pool product. Eight charts have passed.
 Chart 129 now has route129 over all 11025 choices. The theorem twoSites covers every d in charts 2 by route9, route129 and excludedSite. Nine of sixteen charts are sealed. The chart 2105353 layer pass checks all 1092 representatives. Generate this chart with python3 chart25.py 2105353, python3 periodic.py 2105353 2 and python3 combine.py 2105353.
+
+## Remaining grids on a persistent volume
+
+Use the prefix compiled by replay.sh only if you do not have the matching checked modules already. Set PREFIX to the absolute directory containing the compiled quota25 prefix and MATH_ROOT to the pinned Mathlib directory. Keep this prefix unchanged across resumes. In this directory run
+
+    export LEAN_PATH="$PREFIX:$MATH_ROOT"
+    bash resume-grid.sh 268435465 /persistent/q7/268435465 --prepare-only
+    bash resume-grid.sh 268435465 /persistent/q7/268435465
+
+Use separate fresh output directories for different IDs. Repeat the second command after an interruption to verify and skip sealed modules. A manifest pins the generated source files and an individual seal records the log and object of each successful compilation. Reuse only seals produced with the same toolchain and prefix. This script is for stock Lean, not the OMA client. The preparation test matched all 145 generated Lean files for 268435465 against the working tree. Its proofs remain pending. The six unsealed grids after 2105353 are 1, 22, 8201, 268435465, 134217750 and 268443657. The odd cases have two menu summands. The wider right pools may need further splitting if a kernel step exceeds the available RAM.
+
+## Current checked application
+
+D2105353.route2105353 has passed all 8100 choices. ChartApplication.lean imports the ten sealed charts and checks the exact C2.H3.H1 expression given LongestSnakeInTheBox 5 ≤ 13 and precisely six RoutedChart arguments. Their pairs (mask, number of sites) are (1,1), (22,3), (8201,3), (268435465,3), (134217750,4), (268443657,4). Only the internal conditional application is proved. No new public reduction or official verdict is credited.
+
+The six grids together have 11284 retained layer representatives. Observed Input object sizes across eight compiled charts ranged from 3381 to 5917 bytes per representative, before grid and replay files. Use a persistent filesystem with room for both sources and objects. The all-source submission still needs a compact representation.

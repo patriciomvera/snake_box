@@ -31,3 +31,4 @@ grep -F "'Q6TwoAxis.Mid25.fromMenu' depends on axioms: [propext, Classical.choic
 grep -F "'Q6TwoAxis.Mid25.route278' depends on axioms: [propext, Classical.choice, Quot.sound]" Seal278.log
 grep -F "'Q6TwoAxis.Mid25.route2415919113' depends on axioms: [propext, Classical.choice, Quot.sound]" GridEnd.log
 grep -F "'Q6TwoAxis.Mid25.assemble25' depends on axioms: [propext, Classical.choice, Quot.sound]" ExactAssembly25.log
+grep -F "'Q6TwoAxis.Mid25.chartApplication' depends on axioms: [propext, Classical.choice, Quot.sound]" ChartApplication.log
