@@ -4,7 +4,7 @@ Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315
 
 | Public IDs | Accepted complete proofs | IDs pending | Distinct pending propositions |
 |---:|---:|---:|---:|
-| 43 | 6 | 37 | 34 |
+| 43 | 9 | 34 | 31 |
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -19,12 +19,17 @@ Each file listed here was checked as a complete public proof with the exact stag
 | C2.H1.H2 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51091776717/job/157763421336) | [Log](accepted/C2.H1.H2/check.log) |
 | C2.H1.H3 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H3.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51093739182/job/157770276472) | [Log](accepted/C2.H1.H3/check.log) |
 | C2.H1.H4 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H4.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51097501316/job/157783468561) | [Log](accepted/C2.H1.H4/check.log) |
+| PAIR.H1.H2 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.H2.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51098727686/job/157787830355) | [Log](accepted/PAIR.H1.H2/check.log) |
+| PAIR.H3.H1 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.H1.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51098727686/job/157787829496) | [Log](accepted/PAIR.H3.H1/check.log) |
+| PAIR.H4.H2 | [Lean source](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.H2.lean) | [Official client](https://github.com/patriciomvera/snake_box/actions/runs/51098727686/job/157787830402) | [Log](accepted/PAIR.H4.H2/check.log) |
 
 These proofs project a hypothetical path onto five coordinates. Double columns have at most two occupied neighbors. At two flips the [incidence bounds](two-axis/README.md) force three holes at each of two nonadjacent ports of opposite color. Checked permutations leave 14 geometries. For each one, an integer combination of degree equations would require an impossible sum of endpoint weights.
 
 At three flips the two projected endpoints contribute with opposite signs. Lean normalizes the ports to three sets, maps all 466 compatible hole lists into 86 classes, and excludes each. A remaining disconnected degree assignment contradicts the required edge along a coordinate in the projected path.
 
 At four flips the path endpoints differ on exactly three axes. Lean maps the eight possible port sets and their compatible hole lists to 156 classes. The proof uses signed degree identities, endpoint restrictions and connectivity. C2.H1 now has all four complete child proofs. No other C2 parent is counted on that basis.
+
+The PAIR files prove the same stronger lemma. Two mutually separated induced paths with 27 total edges cannot exist in the six-dimensional cube. The proof derives six port charts and uses checked cube isometries to route the hole sets to 46 signed degree certificates. The files share the argument and each invokes it on its own exact public statement. Only the individual accepted verdicts above count.
 
 ## Reconciliation
 
@@ -68,13 +73,13 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 | [C4.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L11) | C4.H2.H1 | Open |
 | [C4.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L29) | C4.H2.H2 | Open |
 | [PAIR.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L10) | PAIR.H1.H1 | Open |
-| [PAIR.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L24) | PAIR.H1.H2 | Open |
+| [PAIR.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L24) | PAIR.H1.H2 | [Proof accepted](accepted/PAIR.H1.H2/verdict.json) |
 | [PAIR.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean#L10) | PAIR.H2.H1 | Open |
 | [PAIR.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.lean#L24) | PAIR.H2.H2 | Open |
-| [PAIR.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean#L10) | PAIR.H3.H1 | Open |
+| [PAIR.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean#L10) | PAIR.H3.H1 | [Proof accepted](accepted/PAIR.H3.H1/verdict.json) |
 | [PAIR.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.lean#L24) | PAIR.H3.H2 | Open |
 | [PAIR.H4.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean#L10) | PAIR.H4.H1 | Open |
-| [PAIR.H4.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean#L24) | PAIR.H4.H2 | Open |
+| [PAIR.H4.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.lean#L24) | PAIR.H4.H2 | [Proof accepted](accepted/PAIR.H4.H2/verdict.json) |
 | [C5.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean#L12) | C5.H1.H1 | Open |
 | [C5.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.lean#L25) | C5.H1.H2 | Open |
 | [C5.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean#L12) | C5.H2.H1 | Open |
