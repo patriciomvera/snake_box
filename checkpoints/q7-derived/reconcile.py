@@ -140,3 +140,26 @@ for path in sorted((root/'direct').glob('*/receipt.json')):
  covered=[r for r in rows if r['key'].startswith(prefix)]
  need(len(covered)==(8 if tag=='pairroot' else 4) and all(r['key'] in accepted and r['id'].startswith(target+'.R1.') for r in covered),tag)
  print('Verified complete parent',target,receipt['url'])
+
+# Freeze the public universe at d121e4410d. Direct proofs do not add units.
+need(sha((root/'obligations.json').read_bytes())=='324559d1cdd47c4a4dd58b937aae2213fae31d0f63fc985374e999616dfe2146','fixed declaration set changed')
+groups=collections.defaultdict(list)
+for row in rows:
+ groups[row['representative']].append(row)
+need(len(groups)==40 and len({r['sha256'] for r in rows})==40,'fixed denominator')
+complete=0
+lines=[]
+for key,bucket in groups.items():
+ need(len({r['sha256'] for r in bucket})==1 and bucket[0]['key']==key,key)
+ ids=[r['key'] for r in bucket]
+ checked=[k for k in ids if k in accepted]
+ complete+=bool(checked)
+ parent='pairroot' if key.startswith('PAIR.') else 'c2_all' if key.startswith('C2.H1.') else ''
+ alt=f'[Direct proof](direct/{parent}/verdict.json)' if parent and (root/'direct'/parent/'receipt.json').is_file() else ''
+ links=', '.join(f'[{k}](README.md#ledger)' for k in ids)
+ lines.append(f"| {key} | {links} | {'Complete' if checked else 'Pending'} | {', '.join(checked)} | {alt} |")
+title=['# Fixed Q7 ledger','',f'**{complete}/40 complete · {40-complete} pending**','',
+ 'Each row is one distinct proposition from d121e4410d. An accepted proof of an identical statement counts once. The [ID ledger](README.md#ledger) tracks each filing separately. The direct parent proofs replace the listed children without adding credit. Only accepted source proofs count.','',
+ '| Representative | Original IDs | Status | Accepted IDs | Parent replacement |','|---|---|---|---|---|']
+emit('FIXED.md','\n'.join(title+lines)+'\n')
+print(f'{complete}/40 complete, {40-complete} pending across {len(pending)} outstanding IDs')

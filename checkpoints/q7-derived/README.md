@@ -2,9 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-| Public IDs | Accepted complete proofs | IDs pending | Distinct pending propositions |
-|---:|---:|---:|---:|
-| 43 | 14 | 29 | 26 |
+**[Fixed ledger](FIXED.md) · 14/40 complete.** There are 29 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -65,7 +63,7 @@ All 29 pending IDs have earlier local applications of private interfaces. Those 
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
-| C2.H2.H1 and C3.H1.H1, C3.H2.H1, C3.H3.H1 | 1 | 4 | Exclude the four-endpoint model in [Conditions.lean](pair26/Conditions.lean), or replace the private 26-edge split classifier. |
+| C2.H2.H1 and C3.H1.H1, C3.H2.H1, C3.H3.H1 | 1 | 4 | Replace the private 25-edge coverage dependency of the [39-support proof](components26/README.md). The component exclusions and all four local applications passed. |
 | Other C2 | 5 | 5 | Exclude the three-run configurations for middle lengths 23 through 26. The local applications import the private triple theorem. |
 | Other C3 | 8 | 8 | Independent exclusions for the three 24-edge, three 25-edge and two 26-edge targets. The local projection theorem uses the earlier private bound. |
 | C4.H2 | 2 | 2 | Exclude the complement of the three checked tuples for even and odd budgets. |
