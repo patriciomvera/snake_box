@@ -15,3 +15,14 @@ With the pinned Mathlib cache ready as in the [terminal checker](../../q7-termin
     lake env bash /absolute/path/to/checkpoints/q7-derived/halves/replay.sh
 
 The [local audit](audit.log) used the existing checked supporting modules. This package gathers the common definitions in Common13 and supplies the inline certificates as separate modules in build order. The classification is a local milestone. Neither public 13+13 ID is credited for this step.
+
+## Endpoint certificates
+
+C2 and C3 have independent progress files and audit logs. Use their order.txt after the common classification. Keep their module paths separate. The two endpoints on the first run and the two on the second are tips. C2 marks two of them and C3 marks three. The finite menus cover all distinct choices, including the order of the marks. Each reused mark set requires a cube map and inverse that preserve the whole donor and carry the exact mask. There are 67 C2 and 37 C3 occupancy certificates. The checker branches on vertex membership, using degrees and cardinality. C3 allows one extra degree deficit. No path search is used.
+
+Only entries with local_checked set to true have a successful local Lean check. The field official stays false unless the official client accepts the exact statement. The terminal applications use the public expressions copied into Close2 and Close3. Recreate the single-file candidates in an empty directory with
+
+    python3 /absolute/path/to/halves/standalone.py C2
+    python3 /absolute/path/to/halves/standalone.py C3
+
+These exports include all staged modules, even if some checks are pending. The standard checker size limit applies. The upstream exception list is unchanged.

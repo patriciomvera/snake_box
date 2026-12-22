@@ -4,7 +4,7 @@ namespace Q6TwoAxis.Pair26
 open Area
 namespace Extra
 set_option maxHeartbeats 50000000 in
-theorem case105 (f : N → ℤ) (h : Wide.Shape 4 105 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case105 (f : N → ℤ) (h : Wide.Shape 4 105 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     ∃ l ∈ family 105, ∀ i, i ∈ l ↔ f i = 1 := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -47,12 +47,12 @@ theorem case105 (f : N → ℤ) (h : Wide.Shape 4 105 f) (over : score f (side f
   obtain ⟨e6,t6⟩ := h.port 6 (by decide)
   rw [show neighbors 6 = [2,4,7,14,22] from by decide +kernel] at t6
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t0 t3 t5 t6
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t0 t3 t5 t6
   have core : f 1 = 1 ∧ f 2 = 1 ∧ f 4 = 1 ∧ f 7 = 1 ∧ score f [8,11,13,14,16,19,21,22,25,26,28,31] = (1 : Nat) ∧ score f [9,10,12,15,17,18,20,23,24,27,29,30] = (3 : Nat) ∧ f 0 = 0 ∧ f 3 = 0 ∧ f 5 = 0 ∧ f 6 = 0 := by
     simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
     omega
@@ -71,7 +71,7 @@ theorem case105 (f : N → ℤ) (h : Wide.Shape 4 105 f) (over : score f (side f
   refine List.mem_flatMap.mpr ⟨_,p0,List.mem_map.mpr ⟨_,p1,?_⟩⟩
   simp only [extra,yes,takeH,List.filter_append,List.nil_append,List.append_assoc]
 set_option maxHeartbeats 50000000 in
-theorem case278 (f : N → ℤ) (h : Wide.Shape 4 278 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case278 (f : N → ℤ) (h : Wide.Shape 4 278 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     ∃ l ∈ family 278, ∀ i, i ∈ l ↔ f i = 1 := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -114,12 +114,12 @@ theorem case278 (f : N → ℤ) (h : Wide.Shape 4 278 f) (over : score f (side f
   obtain ⟨e8,t8⟩ := h.port 8 (by decide)
   rw [show neighbors 8 = [0,9,10,12,24] from by decide +kernel] at t8
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t1 t2 t4 t8
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t1 t2 t4 t8
   have choice : (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 10 = 1 ∧ f 12 = 1) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 6 = 1 ∧ f 9 = 1 ∧ f 12 = 1) ∨ (f 0 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ f 9 = 1 ∧ f 10 = 1) := by omega
   rcases choice with c|c|c
   · have core : f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 10 = 1 ∧ f 12 = 1 ∧ score f [7,11,13,14,16,19,21,22,25,26,28,31] = (3 : Nat) ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 4 = 0 ∧ f 6 = 0 ∧ f 8 = 0 ∧ f 9 = 0 ∧ f 15 = 0 ∧ f 17 = 0 ∧ f 18 = 0 ∧ f 20 = 0 ∧ f 23 = 0 ∧ f 24 = 0 ∧ f 27 = 0 ∧ f 29 = 0 ∧ f 30 = 0 := by
@@ -176,7 +176,7 @@ theorem case278 (f : N → ℤ) (h : Wide.Shape 4 278 f) (over : score f (side f
     refine List.mem_map.mpr ⟨_,p0,?_⟩
     rfl
 set_option maxHeartbeats 50000000 in
-theorem case32790 (f : N → ℤ) (h : Wide.Shape 4 32790 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case32790 (f : N → ℤ) (h : Wide.Shape 4 32790 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     ∃ l ∈ family 32790, ∀ i, i ∈ l ↔ f i = 1 := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -219,12 +219,12 @@ theorem case32790 (f : N → ℤ) (h : Wide.Shape 4 32790 f) (over : score f (si
   obtain ⟨e15,t15⟩ := h.port 15 (by decide)
   rw [show neighbors 15 = [7,11,13,14,31] from by decide +kernel] at t15
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t1 t2 t4 t15
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t1 t2 t4 t15
   have choice : (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1) ∨ (f 0 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ f 3 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 6 = 1 ∧ f 5 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 0) := by omega
   rcases choice with c|c|c|c
   · have core : f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ score f [9,10,12,17,18,20,23,24,27,29,30] = (1 : Nat) ∧ score f [7,11,13,14,31] = (3 : Nat) ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 4 = 0 ∧ f 8 = 0 ∧ f 15 = 0 ∧ f 16 = 0 ∧ f 19 = 0 ∧ f 21 = 0 ∧ f 22 = 0 ∧ f 25 = 0 ∧ f 26 = 0 ∧ f 28 = 0 := by
@@ -308,7 +308,7 @@ theorem case32790 (f : N → ℤ) (h : Wide.Shape 4 32790 f) (over : score f (si
     refine List.mem_flatMap.mpr ⟨_,p0,List.mem_flatMap.mpr ⟨_,p1,List.mem_map.mpr ⟨_,p2,?_⟩⟩⟩
     simp only [extra,yes,takeH,List.filter_append,List.nil_append,List.append_assoc]
 set_option maxHeartbeats 50000000 in
-theorem case16777238 (f : N → ℤ) (h : Wide.Shape 4 16777238 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case16777238 (f : N → ℤ) (h : Wide.Shape 4 16777238 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     ∃ l ∈ family 16777238, ∀ i, i ∈ l ↔ f i = 1 := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -351,12 +351,12 @@ theorem case16777238 (f : N → ℤ) (h : Wide.Shape 4 16777238 f) (over : score
   obtain ⟨e24,t24⟩ := h.port 24 (by decide)
   rw [show neighbors 24 = [8,16,25,26,28] from by decide +kernel] at t24
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t1 t2 t4 t24
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t1 t2 t4 t24
   have choice : (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1) ∨ (f 0 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ f 3 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 6 = 1 ∧ f 5 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 0) := by omega
   rcases choice with c|c|c|c
   · have core : f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ score f [9,10,12,15,17,18,20,23,27,29,30] = (1 : Nat) ∧ score f [8,16,25,26,28] = (3 : Nat) ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 4 = 0 ∧ f 7 = 0 ∧ f 11 = 0 ∧ f 13 = 0 ∧ f 14 = 0 ∧ f 19 = 0 ∧ f 21 = 0 ∧ f 22 = 0 ∧ f 24 = 0 ∧ f 31 = 0 := by
@@ -440,7 +440,7 @@ theorem case16777238 (f : N → ℤ) (h : Wide.Shape 4 16777238 f) (over : score
     refine List.mem_flatMap.mpr ⟨_,p0,List.mem_flatMap.mpr ⟨_,p1,List.mem_map.mpr ⟨_,p2,?_⟩⟩⟩
     simp only [extra,yes,takeH,List.filter_append,List.nil_append,List.append_assoc]
 set_option maxHeartbeats 50000000 in
-theorem case134217750 (f : N → ℤ) (h : Wide.Shape 4 134217750 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case134217750 (f : N → ℤ) (h : Wide.Shape 4 134217750 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     ∃ l ∈ family 134217750, ∀ i, i ∈ l ↔ f i = 1 := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -483,12 +483,12 @@ theorem case134217750 (f : N → ℤ) (h : Wide.Shape 4 134217750 f) (over : sco
   obtain ⟨e27,t27⟩ := h.port 27 (by decide)
   rw [show neighbors 27 = [11,19,25,26,31] from by decide +kernel] at t27
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t1 t2 t4 t27
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t1 t2 t4 t27
   have choice : (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1) ∨ (f 0 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ f 3 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 6 = 1 ∧ f 5 = 0) ∨ (f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 0) := by omega
   rcases choice with c|c|c|c
   · have core : f 0 = 1 ∧ f 3 = 1 ∧ f 5 = 1 ∧ f 6 = 1 ∧ score f [9,10,12,15,17,18,20,23,24,29,30] = (1 : Nat) ∧ score f [11,19,25,26,31] = (3 : Nat) ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 4 = 0 ∧ f 7 = 0 ∧ f 8 = 0 ∧ f 13 = 0 ∧ f 14 = 0 ∧ f 16 = 0 ∧ f 21 = 0 ∧ f 22 = 0 ∧ f 27 = 0 ∧ f 28 = 0 := by
@@ -572,7 +572,7 @@ theorem case134217750 (f : N → ℤ) (h : Wide.Shape 4 134217750 f) (over : sco
     refine List.mem_flatMap.mpr ⟨_,p0,List.mem_flatMap.mpr ⟨_,p1,List.mem_map.mpr ⟨_,p2,?_⟩⟩⟩
     simp only [extra,yes,takeH,List.filter_append,List.nil_append,List.append_assoc]
 set_option maxHeartbeats 50000000 in
-theorem case24585 (f : N → ℤ) (h : Wide.Shape 4 24585 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case24585 (f : N → ℤ) (h : Wide.Shape 4 24585 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     False := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -615,15 +615,15 @@ theorem case24585 (f : N → ℤ) (h : Wide.Shape 4 24585 f) (over : score f (si
   obtain ⟨e14,t14⟩ := h.port 14 (by decide)
   rw [show neighbors 14 = [6,10,12,15,30] from by decide +kernel] at t14
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t0 t3 t13 t14
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t0 t3 t13 t14
   omega
 set_option maxHeartbeats 50000000 in
-theorem case2105353 (f : N → ℤ) (h : Wide.Shape 4 2105353 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case2105353 (f : N → ℤ) (h : Wide.Shape 4 2105353 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     False := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -666,15 +666,15 @@ theorem case2105353 (f : N → ℤ) (h : Wide.Shape 4 2105353 f) (over : score f
   obtain ⟨e21,t21⟩ := h.port 21 (by decide)
   rw [show neighbors 21 = [5,17,20,23,29] from by decide +kernel] at t21
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t0 t3 t13 t21
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t0 t3 t13 t21
   omega
 set_option maxHeartbeats 50000000 in
-theorem case268443657 (f : N → ℤ) (h : Wide.Shape 4 268443657 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case268443657 (f : N → ℤ) (h : Wide.Shape 4 268443657 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     False := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -717,15 +717,15 @@ theorem case268443657 (f : N → ℤ) (h : Wide.Shape 4 268443657 f) (over : sco
   obtain ⟨e28,t28⟩ := h.port 28 (by decide)
   rw [show neighbors 28 = [12,20,24,29,30] from by decide +kernel] at t28
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t0 t3 t13 t28
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t0 t3 t13 t28
   omega
 set_option maxHeartbeats 50000000 in
-theorem case2415919113 (f : N → ℤ) (h : Wide.Shape 4 2415919113 f) (over : score f (side false) > 4 ∨ score f (side true) > 4) :
+theorem case2415919113 (f : N → ℤ) (h : Wide.Shape 4 2415919113 f) (hExcess : score f (side false) > 4 ∨ score f (side true) > 4) :
     False := by
   have r0 := h.bit 0
   have r1 := h.bit 1
@@ -768,12 +768,12 @@ theorem case2415919113 (f : N → ℤ) (h : Wide.Shape 4 2415919113 f) (over : s
   obtain ⟨e31,t31⟩ := h.port 31 (by decide)
   rw [show neighbors 31 = [15,23,27,29,30] from by decide +kernel] at t31
   have cap0 := h.cap false
-  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 over
+  rw [show side false = [0,3,5,6,9,10,12,15,17,18,20,23,24,27,29,30] from by decide +kernel] at cap0 hExcess
   have cap1 := h.cap true
-  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 over
+  rw [show side true = [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31] from by decide +kernel] at cap1 hExcess
   have total := h.total
   rw [show List.finRange 32 = ([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] : List N) from by decide +kernel] at total
-  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total over t0 t3 t28 t31
+  simp only [score,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at cap0 cap1 total hExcess t0 t3 t28 t31
   omega
 end Extra
 end Q6TwoAxis.Pair26

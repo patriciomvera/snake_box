@@ -102,7 +102,7 @@ theorem cover (u : Nat) (x : X) (hu : 13 ≤ u ∧ u ≤ 26) (hx : ordered u x)
   obtain ⟨E,hE,D,hd,db⟩ := chart
   let f := fun i => hole x (E i)
   have hw : Wide.Shape (count u x) D f := Wide.ofPair u x hx _ ct cap need E hE D db
-  by_cases over : Area.score f (Area.side false) > 4 ∨ Area.score f (Area.side true) > 4
+  by_cases hExcess : Area.score f (Area.side false) > 4 ∨ Area.score f (Area.side true) > 4
   · have k4 : count u x = 4 := by
       by_contra ne
       have sh := ofPair u x hx (count u x) ct (fun c => by
@@ -110,21 +110,21 @@ theorem cover (u : Nat) (x : X) (hu : 13 ≤ u ∧ u ≤ 26) (hx : ordered u x)
         split_ifs at * <;> omega) need E hE D db
       have a := sh.cap false
       have b := sh.cap true
-      unfold f at over
+      unfold f at hExcess
       split_ifs at * <;> omega
     rw [k4] at hd hw
     have both : D ∈ Extra.zones ∧ ∃ l ∈ Extra.family D, ∀ i, i ∈ l ↔ f i = 1 := by
       simp only [show charts 4 = charts4 from rfl,charts4,List.mem_cons,List.not_mem_nil,or_false] at hd
       rcases hd with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-      · exact ⟨by decide,Extra.case278 _ hw over⟩
-      · exact ⟨by decide,Extra.case105 _ hw over⟩
-      · exact ⟨by decide,Extra.case32790 _ hw over⟩
-      · exact ⟨by decide,Extra.case16777238 _ hw over⟩
-      · exact ⟨by decide,Extra.case134217750 _ hw over⟩
-      · exact False.elim (Extra.case24585 _ hw over)
-      · exact False.elim (Extra.case2105353 _ hw over)
-      · exact False.elim (Extra.case268443657 _ hw over)
-      · exact False.elim (Extra.case2415919113 _ hw over)
+      · exact ⟨by decide,Extra.case278 _ hw hExcess⟩
+      · exact ⟨by decide,Extra.case105 _ hw hExcess⟩
+      · exact ⟨by decide,Extra.case32790 _ hw hExcess⟩
+      · exact ⟨by decide,Extra.case16777238 _ hw hExcess⟩
+      · exact ⟨by decide,Extra.case134217750 _ hw hExcess⟩
+      · exact False.elim (Extra.case24585 _ hw hExcess)
+      · exact False.elim (Extra.case2105353 _ hw hExcess)
+      · exact False.elim (Extra.case268443657 _ hw hExcess)
+      · exact False.elim (Extra.case2415919113 _ hw hExcess)
     obtain ⟨zone,l,h,inl⟩ := both
     obtain ⟨H,hl,F,adj,fix,hit⟩ := Extra.reduce26 D zone l h
     refine ⟨D,H,List.mem_append.mpr (.inr hl),F.trans E,fun i j => ?_,fun i => ?_⟩

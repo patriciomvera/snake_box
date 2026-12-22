@@ -40,6 +40,8 @@ The PAIR files prove the same stronger lemma. Two mutually separated induced pat
 
 The [shared 26-edge proof](geometry26/README.md) passed for C2.H2.H1, C3.H1.H1, C3.H2.H1 and C3.H3.H1. All four receipts count as one distinct proposition. A projection with a least-used axis gives 15 double sets. The proof verifies the isometries, covers 332 occupancy classes and excludes each using degrees, endpoints and component cuts. The archived component tags are [reconciled here](geometry26/reuse.py).
 
+The two singleton certificates use a common projection, including 3+5 hole distributions. Within 618 geometry classes, two possible heavy masks map to the same donor. The C2 light side has two fixed tips. C3 allows one residual degree deficit. The certificates determine vertex occupancy without enumerating path order. Acceptance is recorded individually in the table above.
+
 ## Direct parent proofs
 
 These alternatives prove the parents outright. The corresponding children already have their own receipts and are counted only once. After the relevant ancestors merge, use the direct proof instead of the intermediate reductions and their descendants. These are checks against the exact staged parents from [PR 335136](https://github.com/lefttosolve2/open-math-agents/pull/335136), not submissions.
@@ -59,7 +61,7 @@ Run `bash check.sh` here on Linux with Lean 4.33.1. It checks the saved results,
 
 ## Source results outside the official proof count
 
-The [13+13 classifier](halves/README.md) maps every heavy support to 15 donors. Its local axiom audit is independent of the two outstanding light-side proofs.
+The [13+13 classifier](halves/README.md) maps every heavy support to 15 donors. [C2.H2.H3](halves/C2/README.md) has a complete local modular proof. Its single-file export exceeds the standard size cap. C3.H3.H3 has a separate light-side audit.
 
 The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
@@ -71,8 +73,8 @@ All 25 pending IDs have earlier local applications of private interfaces. Those 
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
-| Other C2 | 5 | 5 | Exclude the three-run configurations for middle lengths 23 through 26. The local applications import the private triple theorem. |
-| Other C3 | 8 | 8 | Independent exclusions for the three 24-edge, three 25-edge and two 26-edge targets. The local projection theorem uses the earlier private bound. |
+| Other C2 | 5 | 5 | See the pending C2 expressions in [the fixed ledger](FIXED.md). |
+| Other C3 | 8 | 8 | See the pending C3 expressions in [the fixed ledger](FIXED.md). |
 | C4.H2 | 2 | 2 | Exclude the complement of the three checked tuples for even and odd budgets. |
 | C5 and C6 | 8 | 8 | Close both triangle lists and the first fork list per crossing. The checked transfers then handle the second fork list once the complete donor proof is inlined. |
 | C7 | 2 | 2 | Supply the shared port certificates for both all-forks profiles. The missing-fork proofs are separate. |
