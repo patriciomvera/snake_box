@@ -105,3 +105,11 @@ Seal D134217750.route134217750 with the indexed grid. 11 of 16 charts checked lo
 Seal D268443657.route268443657 using 29 original pieces and 16 checked indexed pieces. 12 of 16 charts checked locally.
 
 Seal D268435465.route268435465 across all 64 pieces. 13 of 16 charts checked locally.
+
+# 16 of 16 charts checked with Linux Lean 4.33.1
+
+Q6TwoAxis.Mid25.completedCharts applies chartApplication with the six missing routes, in order 1, 22, 8201, 268435465, 134217750, 268443657. Its sole explicit premise is SnakeInBox.LongestSnakeInTheBox 5 ≤ 13. Its conclusion is OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H3_R1.H1. See quota25/CompletedCharts.lean and the last line of quota25/more.log.
+
+The 268443657 chart includes 29 previously checked pieces and 16 pieces using a checked binary lookup hint. The 8201 chart proves the index equality by composing smaller blocks. No failed module or partial derivation is used. For chart 22 the large right pools are joined using the one-left-row condition. No path searches were run. These charts do not require the C2 source archive for replay.
+
+Official status remains 17/40. This archive supplies a local proof with a premise and a source replay, not an official verdict.
