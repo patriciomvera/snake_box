@@ -17,3 +17,9 @@ The local theorem fromRuns takes an embedded ordered middle component, two embed
 ## Kernel certificate
 
 Sweep computes all 64 degree bounds in parallel with six bit permutations. Debt derives the forced sites from the one-deficit rule for each color. Round25 proves that a valid outer pair survives one application of these rules. Run25 checks a tree encoded with six bits per binary choice. Forced steps consume no bits. A successful check proves Refuted for the specified host and pins. Out25_00 is the first checked support. The list of supports still needs exhaustive middle-component coverage. Run replay.sh for the local kernel audit.
+
+## Projection and replay
+
+Cover25.lean proves that any induced 25-edge middle run, given the Q5 bound, admits a minimum-axis chart from the sixteen listed double-column sets. For one through four crossings the respective hole counts by color are (3,4) in either order, (4,4), (4,5) in either order, and (5,5). Each double has three or four neighboring holes. The menu covers every admissible hole assignment. It still needs a proof that all compatible layer assignments map to excluded hosts.
+
+The second replay stage uses the same public Common13 prelude as the first. The local audits used the corresponding split modules from the pinned build. Pop25 proves the equality of the packed counting calculation with the original list count. FastRun uses the faster formula for the remaining supports. Each Out25 module proves its own explicit host and pin exclusion. See more.txt for the current list after Out25_00. Run25 and FastRun are independent alternatives with matching declaration names, so import just one in each file.

@@ -13,3 +13,11 @@ for m in Common13 QDefs QBase Kernel Sound Light Capacity Quota Both Outer Force
   lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { tail -30 "$m.log"; exit 1; }
 done
 grep -F "'Cert26.L.Pair25.pairedQuota' depends on axioms: [propext, Classical.choice, Quot.sound]" Both.log
+while read -r m; do
+  cp "$src/$m.lean" .
+  lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { tail -30 "$m.log"; exit 1; }
+  if [[ "$m" == Out25_* ]]; then
+    grep -F "'Cert26.L.Pair25.outer${m#Out25_}' depends on axioms: [propext, Classical.choice, Quot.sound]" "$m.log"
+  fi
+done < "$src/more.txt"
+grep -F "'Q6TwoAxis.Mid25.cover25' depends on axioms: [propext, Classical.choice, Quot.sound]" Cover25.log
