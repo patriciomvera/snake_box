@@ -63,7 +63,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_SnakeInBox_snake_small_dimensio
       (sep : ∀ i j, l i ≠ r j ∧ ¬ edge (l i) (r j)) (long : c ≤ a) :
       a + c ≤ 26 := by
     apply Classical.byContradiction
-    intro over
+    intro hTooLong
     let u := min 27 a
     let v := 27 - u
     have upl : u ≤ a := by dsimp [u]; omega
