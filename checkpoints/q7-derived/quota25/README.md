@@ -46,3 +46,9 @@ The kernel checked Q6TwoAxis.Mid25.excludeA for D = 2147483649, the two opposite
 Layer25 proves that the same capacity checker is sound for a single 25-edge middle run with a zero pin mask. Match25 propagates each forced placement to the opposite layer. Tree25 verifies packed five-bit binary choices. The resulting exploratory tree stream has 84,245 choices over all sixteen charts and reproduces the archived set of 464 layer assignments exactly, including their chart labels.
 
 The fifteen other charts are pending. The file layer-input.txt contains only unverified certificate inputs for these charts. Each line gives the double mask, hole mask, initial lower-layer column, hexadecimal choice stream with the earliest choice in the low five bits, then the surviving occupancy masks if any. The layer check is passes D (H,i,stream,bank). The missing steps are to certify the chart stabilizer maps, check the streams and reconcile surviving masks with connectivity, minimum direction counts and hosts25. The antipodal chart is absent from the pending file. No other chart is credited by the input file.
+
+## Final support bank
+
+Bank25 proves lands25 for the 464 entries of bank25. Of these, 255 have a certified separation, 15 have degree two everywhere and cannot carry a path endpoint, and 194 have checked isometries onto hosts25. The isometries check both adjacency directions, inverse maps and all occupied bits. This route no longer needs another minimum-axis comparison after the chart is chosen.
+
+Routed25.fromMenu combines a checked menu certificate and a checked layer table with that bank. The pending step for the fifteen remaining charts is to supply those two certificates per chart. The 464 bank entries have been handled, but no completeness claim about the pending streams follows from that fact. Only the chart covered by excludeA is fully excluded.

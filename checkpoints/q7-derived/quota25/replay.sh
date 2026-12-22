@@ -25,3 +25,5 @@ for pair in All25:all25 Applied25:applied25 End25:markEnds; do
   grep -F "'Cert26.L.Pair25.${pair#*:}' depends on axioms: [propext, Classical.choice, Quot.sound]" "${pair%:*}.log"
 done
 grep -F "'Q6TwoAxis.Mid25.excludeA' depends on axioms: [propext, Classical.choice, Quot.sound]" ExcludeA.log
+grep -F "'Cert26.L.Pair25.lands25' depends on axioms: [propext, Classical.choice, Quot.sound]" Bank25.log
+grep -F "'Q6TwoAxis.Mid25.fromMenu' depends on axioms: [propext, Classical.choice, Quot.sound]" Routed25.log
