@@ -1,0 +1,9 @@
+import G129_Start
+namespace Q6TwoAxis.Mid25.D129
+open Stabilizer Cert26.L.Pair25
+set_option maxHeartbeats 90000000
+set_option maxRecDepth 12000
+def clues30 := refs25 210 6 0xaa7c0000004b8e84000018210020010000616060212021a1010100e1e1e0a1a1a0e060e0e0e060e0a020a0a020a0a0e060e0a0a020a2a0000002e262e2a222a2616262616262612222222122222162626221222221e1e1e2e1e2e1e1a2a1a1a1a1a2a1e2e1e1a1a2a1a1a021a2a0e261e1e0a221a1a0069
+theorem piece30 : Segment leftIds iso129 (grid leftK30 rightK) clues30 := by decide +kernel
+#print axioms piece30
+end Q6TwoAxis.Mid25.D129
