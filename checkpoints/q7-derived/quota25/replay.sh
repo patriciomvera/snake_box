@@ -15,7 +15,7 @@ for m in Common13 QDefs QBase Kernel Sound Light Capacity Quota Both Outer Force
 done
 grep -F "'Cert26.L.Pair25.pairedQuota' depends on axioms: [propext, Classical.choice, Quot.sound]" Both.log
 while read -r m; do
-  cp "$src/$m.lean" .
+  if [[ $m != Spec25 ]]; then cp "$src/$m.lean" .; fi
   lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { tail -30 "$m.log"; exit 1; }
   if [[ "$m" == Out25_* ]]; then
     grep -F "'Cert26.L.Pair25.outer${m#Out25_}' depends on axioms: [propext, Classical.choice, Quot.sound]" "$m.log"
