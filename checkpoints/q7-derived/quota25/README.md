@@ -52,3 +52,9 @@ The fifteen other charts are pending. The file layer-input.txt contains only unv
 Bank25 proves lands25 for the 464 entries of bank25. Of these, 255 have a certified separation, 15 have degree two everywhere and cannot carry a path endpoint, and 194 have checked isometries onto hosts25. The isometries check both adjacency directions, inverse maps and all occupied bits. This route no longer needs another minimum-axis comparison after the chart is chosen.
 
 Routed25.fromMenu combines a checked menu certificate and a checked layer table with that bank. The pending step for the fifteen remaining charts is to supply those two certificates per chart. The 464 bank entries have been handled, but no completeness claim about the pending streams follows from that fact. Only the chart covered by excludeA is fully excluded.
+
+## Second routed chart
+
+Total25 checks both the layer refutation and membership of any surviving masks in bank25. Seal278 proves route278 with the full chart coverage, mapping all 2,376 hole assignments through 136 masks. This makes two charts complete. The layer input now includes the sealed 278 block for reproducibility. Do not replay it when resuming. The other fourteen charts have 16,606 unverified layer rows. Their finite menu sizes from the emitter are exploratory until their Lean coverage checks.
+
+Run python3 chart25.py D from a copy of this directory to emit the four modules for one pending double mask D. The order is InputD, then MapD and CheckD independently, then SealD. The generator reads only the existing layer inputs and enumerates the symmetries of the five-coordinate projection. Large map proofs need to be split before kernel checking. The monolithic representation for all the layer and symmetry tables is too large for official submission.
