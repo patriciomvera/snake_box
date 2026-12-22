@@ -101,3 +101,7 @@ print(f"{len(rows)} definitions, {len(accepted)} accepted IDs, {len(pending)} op
 for c in (5,6):
  fork,=[r for r in rows if r['key']==f'C{c}.H2.H2']
  need((root/'fork'/f'H2-C{c}.txt').read_text().strip()==fork['expression'],fork['key'])
+two,=[r for r in rows if r['key']=='C2.H1.H2']
+name,short=two['lean_target'].rsplit('.',1)
+decl='namespace '+name+'\ndef '+short+' : Prop :=\n  '+two['expression']+'\nend '+name
+need(decl in (root/'two-axis'/'Q6TwoAxis.lean').read_text(),two['key'])
