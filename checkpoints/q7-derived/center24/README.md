@@ -27,3 +27,7 @@ The unpartitioned coverage diagnostic without reachability hit an allocation lim
 ## Residual and timing inputs
 
 Residual imports RootColor and verifies that the 32 lists of 24 retained endpoint pairs concatenate to exactly Joint24.alive. CenterDraft is a standalone candidate, pending complete verification. TimingCenter tests only the kernel declarations for 16 retained pairs and six frontier states in the pinned Mathlib environment. It contains timing commands absent from the draft. No submission checker or limits changed.
+
+## Exact parent assembly
+
+Compile ../shared24/CenterNode, Reach, NodeOne, ColorArms, ColorBridge, ColorFirst, RootColor, Residual and CenterAssembly in that order with the common CenterPrefix. The definition of H4 is copied byte for byte from the pinned parent. The local theorem exactAssembly consumes node0, node1, armTest, the exact residual and the frontier identity. It takes two internal verification conditions for the remaining states and pairs. Its audit uses propext, Classical.choice and Quot.sound. It is a diagnostic, not an upstream reduction or acceptance. The standalone draft retains the full list of checks and does not import these test modules.
