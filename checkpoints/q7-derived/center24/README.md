@@ -50,3 +50,11 @@ After the preceding modules, with CenterNode from ../shared24 and NodeOne from h
     do
       lean -j1 -s65536 -o "$obj/${m%.lean}.olean" "$m" || exit 1
     done
+
+## Standalone C2.H2.H4, still pending
+
+The 420037-byte proof uses declaration-scoped options. Local pinned lint and official lint with the exact staged ancestors passed. See attempts.json for the proof path, hashes, job links, phase timestamps and selected public logs. The checker was unchanged. Both clients were interrupted by runner shutdown with exit 143 before any verdict. No exact standalone guard or audit was returned. Keep 19/40.
+
+The single-thread check sampled a maximum Lean RSS of 14222540 KiB. The last MemAvailable was 1989588 KiB. Memory pressure is plausible, but the log does not establish OOM or identify a particular declaration. Avoid repeating either full run. The next diagnostic should measure cumulative memory across the split middle certificates in a single process and test bounded retention before another submission. C3 remains parked.
+
+For reproduction of the pinned setup see .github/workflows/q7-terminal.yml at e057450f15ebcb68bf5fdadd01a5e6afa171a9fa. Use the sparse checkpoints/q7-terminal directory, GROUP=c2_center24 and a dedicated empty WORK directory. Run bash check-leaves.sh probe "$WORK", then bash check-leaves.sh warm "$WORK". The final command on the existing warm directory is LEAN_NUM_THREADS=1 bash check-leaves.sh check "$WORK". These receipts do not change the fixed ledger.
