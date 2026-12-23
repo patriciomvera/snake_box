@@ -13,3 +13,9 @@ Use the Lean 4.33.1 and Mathlib pins in ../../q7-terminal with a warm Lake envir
     done
 
 measurements.json records elapsed seconds, peak RSS in KiB and axiom lines for the local modules. Sample checks one donor. Eight checks the first eight including that donor. The Eight2 and Eight3 checks hit a local virtual memory limit of 6553600 KiB. Root checks isolate the first coverage child and hit a local virtual memory limit of 9000000 KiB. No timeout or allocation failure proves a branch. The center draft reuses 116 frontier states and 1228 archived endpoint pairs. Only its prefix, first coverage node and first endpoint check have local audits here. No search data or private imports are needed for these local tests.
+
+## Coverage diagnostics
+
+Run the same measurement loop with Interior Adapters Region Fine. Interior and Region are independent variants of Quick. Interior moves the degree-two capacity check before the first run descends. Region also checks reachable-region capacity in both runs. The extremal_masks_sound audit covers this change. Neither variant completed the first depth-eight coverage child under the local memory cap. Fine imports Region and checks only the first saved depth-nine node at rank 12. Its six allowed masks do not establish coverage for the other nodes. The recorded depth-nine frontier has 348 entries across the three ranks.
+
+Adapters uses the unchanged H2, H3 and H4 definitions from the pinned parent. It checks only the final step from the relevant C3Banks.Ranked statements. No new public reduction, complete proof verdict or ledger change.
