@@ -2522,18 +2522,18 @@ theorem stays {x free sel used : Nat} {xs : List Nat}
 def candidates (c : Config) : Nat → State → List Nat
   | 0,s => [s.selected]
   | k+1,s => if stay c (k+1) s then (next c s).flatMap (candidates c k) else []
-def frontier (c : Config) (tail : Nat) : Nat → State → List State
+def q7Frontier (c : Config) (tail : Nat) : Nat → State → List State
   | 0,s => [s]
-  | k+1,s => if stay c (tail+k+1) s then (next c s).flatMap (frontier c tail k) else []
+  | k+1,s => if stay c (tail+k+1) s then (next c s).flatMap (q7Frontier c tail k) else []
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem coverage (c : Config) (tail cut : Nat) (s : State) :
-    candidates c (tail+cut) s = (frontier c tail cut s).flatMap (candidates c tail) := by
+    candidates c (tail+cut) s = (q7Frontier c tail cut s).flatMap (candidates c tail) := by
   induction cut generalizing s with
-  | zero => simp [frontier]
+  | zero => simp [q7Frontier]
   | succ k ih =>
     change candidates c (tail+k+1) s = _
-    rw [candidates,frontier]
+    rw [candidates,q7Frontier]
     by_cases h : stay c (tail+k+1) s = true
     · simp only [h,if_true,List.flatMap_assoc]
       exact congrArg (fun f => (next c s).flatMap f) (funext ih)
@@ -2564,7 +2564,7 @@ set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem covered_pool {c : Config} {tail cut : Nat} {s : State}
     {pool : List State} {masks : List Nat}
-    (cover : frontier c tail cut s = pool)
+    (cover : q7Frontier c tail cut s = pool)
     (includes : ∀ v ∈ pool, ∀ m ∈ candidates c tail v, m ∈ masks) :
     ∀ m ∈ candidates c (tail+cut) s, m ∈ masks := by
   rw [coverage,cover]
@@ -2580,14 +2580,14 @@ open SnakePairRoute SnakePairLink SnakePairPrunedFirst SnakePairLiteral
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem unfold_frontier (c : Config) (tail d inner : Nat) (s : State) :
-    frontier c tail (inner+d) s =
-      (frontier c (tail+inner) d s).flatMap (frontier c tail inner) := by
+    q7Frontier c tail (inner+d) s =
+      (q7Frontier c (tail+inner) d s).flatMap (q7Frontier c tail inner) := by
   induction d generalizing s with
-  | zero => simp [frontier]
+  | zero => simp [q7Frontier]
   | succ k ih =>
-    change (if stay c (tail+(inner+k)+1) s then (next c s).flatMap (frontier c tail (inner+k)) else []) =
-      (if stay c ((tail+inner)+k+1) s then (next c s).flatMap (frontier c (tail+inner) k) else []).flatMap
-        (frontier c tail inner)
+    change (if stay c (tail+(inner+k)+1) s then (next c s).flatMap (q7Frontier c tail (inner+k)) else []) =
+      (if stay c ((tail+inner)+k+1) s then (next c s).flatMap (q7Frontier c (tail+inner) k) else []).flatMap
+        (q7Frontier c tail inner)
     rw [Nat.add_assoc tail inner k]
     by_cases h : stay c (tail+(inner+k)+1) s = true
     · simp only [h,if_true,List.flatMap_assoc]
@@ -2596,7 +2596,7 @@ theorem unfold_frontier (c : Config) (tail d inner : Nat) (s : State) :
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem unfolded {a b d : Nat} {s : State} {children : List State}
-    (edges : frontier literal6 a d s = children)
+    (edges : q7Frontier literal6 a d s = children)
     (leaves : ∀ t ∈ children,
       (SnakePairPrunedFirst.candidates literal6 a t).all (safePass b) = true) :
     (SnakePairPrunedFirst.candidates literal6 (a+d) s).all (safePass b) = true := by
@@ -3361,12 +3361,12 @@ def endpoints (c : Config) : Nat → State → List (Nat × Nat)
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem split_centers (c : Config) (tail cut : Nat) (s : State) :
-    endpoints c (tail+cut) s = (frontier c tail cut s).flatMap (endpoints c tail) := by
+    endpoints c (tail+cut) s = (q7Frontier c tail cut s).flatMap (endpoints c tail) := by
   induction cut generalizing s with
-  | zero => simp [frontier]
+  | zero => simp [q7Frontier]
   | succ k ih =>
     change endpoints c (tail+k+1) s = _
-    rw [endpoints,frontier]
+    rw [endpoints,q7Frontier]
     by_cases h : stay c (tail+k+1) s = true
     · simp only [h,if_true,List.flatMap_assoc]
       exact congrArg (fun f => (next c s).flatMap f) (funext ih)
@@ -3387,7 +3387,7 @@ theorem has_endpoint {x free used selected : Nat} {xs : List Nat}
       simp only [List.length_cons,endpoints,keep,if_true,List.mem_flatMap]
       refine ⟨⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩,?_,?_⟩
       · apply List.mem_filterMap.mpr
-        refine ⟨i,List.mem_range.mpr (by change i<min 6 (used+1); omega),?_⟩
+        refine ⟨i,List.mem_range.mpr (by change i < min 6 (used+1); omega),?_⟩
         simp [flip.symm,early,trim]
       · have last : (y::ys).getLastD x = ys.getLastD y := List.getLastD_cons
         simpa only [drawn,Nat.or_assoc,last] using (ih tail (selected:=selected ||| oneBit y))
@@ -3395,7 +3395,7 @@ set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem checked_centers {a d : Nat} {s : State} {rows : List State}
     {pass : Nat × Nat → Bool}
-    (cover : frontier literal6 a d s = rows)
+    (cover : q7Frontier literal6 a d s = rows)
     (checks : ∀ t ∈ rows, (endpoints literal6 a t).all pass=true) :
     (endpoints literal6 (a+d) s).all pass=true := by
   rw [split_centers,cover,List.all_flatMap]
@@ -5596,12 +5596,12 @@ theorem marked_ends {n s m x y z : Nat} (h : Marked n s m x y z) :
     ⟨fun _ _ e => H.rightOrdered.1 (iso.1 e),fun i j => (iso.2 _ _).trans (H.rightOrdered.2 i j)⟩
   have endR : ∀ j : Fin (c+1), j.val=0 ∨ j.val=c → pack (f (H.right j)) ∈ ends m := by
     intro j hj
-    refine endpoint (m:=m) (i:=j) right hj ((supp (f (H.right j))).mpr (.inr ⟨j,rfl⟩)) ?_
+    refine @endpoint m c (f ∘ H.right) j right hj ((supp (f (H.right j))).mpr (.inr ⟨j,rfl⟩)) ?_
     intro w bit edge
     rcases (supp w).mp bit with ⟨i,rfl⟩|r
     · exact False.elim ((H.apart i j).2 ((iso.2 _ _).mp (wordAdj_sym 6 edge)))
     · exact r
-  refine ⟨endpoint (m:=m) left (i:=Fin.last a) (.inr rfl) ((supp (f (H.left (Fin.last a)))).mpr (.inl ⟨Fin.last a,rfl⟩)) ?_,
+  refine ⟨@endpoint m a (f ∘ H.left) (Fin.last a) left (.inr rfl) ((supp (f (H.left (Fin.last a)))).mpr (.inl ⟨Fin.last a,rfl⟩)) ?_,
     endR 0 (.inl rfl),endR (Fin.last c) (.inr rfl),?_,?_,?_⟩
   · intro w bit edge
     rcases (supp w).mp bit with l|⟨j,rfl⟩
