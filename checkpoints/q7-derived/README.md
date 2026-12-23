@@ -2,7 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-**[Fixed ledger](FIXED.md) · 18/40 complete.** There are 22 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
+**[Fixed ledger](FIXED.md) · 19/40 complete.** There are 21 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -77,7 +77,7 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 
 ## Remaining source proofs
 
-All 22 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
+All 21 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
@@ -109,7 +109,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C3.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L86) | C3.H1.H4 | Open |
 | [C3.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L11) | C2.H2.H1 | [Proof accepted](accepted/C3.H2.H1/verdict.json) |
 | [C3.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L22) | C3.H2.H2 | Open |
-| [C3.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L42) | C3.H2.H3 | Open |
+| [C3.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L42) | C3.H2.H3 | [Proof accepted](accepted/C3.H2.H3/verdict.json) |
 | [C3.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L62) | C3.H2.H4 | [Proof accepted](accepted/C3.H2.H4/verdict.json) |
 | [C3.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L10) | C2.H2.H1 | [Proof accepted](accepted/C3.H3.H1/verdict.json) |
 | [C3.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L21) | C3.H3.H2 | [Proof accepted](accepted/C3.H3.H2/verdict.json) |
@@ -140,3 +140,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 ## C3.H2.H4 acceptance
 
 [Official job](https://github.com/patriciomvera/snake_box/actions/runs/51361844460/job/158683889577) accepted the [complete proof](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H4.lean). The guard passed. The audit lists only propext, Classical.choice and Quot.sound. Lean took 1569.77 s and the client took 1716.14 s. An earlier fetch of tools/check.sh received HTTP 429 before compilation. The successful job verified pinned blobs and SHA-256 with unchanged checker inputs.
+
+## C3.H2.H3 acceptance
+
+[Official job](https://github.com/patriciomvera/snake_box/actions/runs/51387935639/job/158774618601) accepted the [complete proof](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H3.lean). The guard passed. The audit lists only propext, Classical.choice and Quot.sound. Lean took 1587.75 s and the client took 1689.27 s. The [serial profile](timedC3/README.md) took 2900.83 s. [Sharing 33 roots](https://github.com/patriciomvera/snake_box/actions/runs/51372716115/job/158721528940) lowered it to 1989.28 s. [Early pool checks with runner thread settings](https://github.com/patriciomvera/snake_box/actions/runs/51381445308/job/158751971297) passed in 1544.47 s with C3Low.low_outside using only the same three axioms. These are diagnostic timings, with different concurrency in the last measurement. Reproduce the exact accepted source from checkpoints/q7-terminal at ed156f6 by piping git show bfa4e8b:checkpoints/q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H3.lean through python3 share3.py /dev/stdin and then python3 early.py. Verify against candidates.sha256.
