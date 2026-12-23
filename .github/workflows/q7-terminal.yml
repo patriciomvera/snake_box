@@ -55,10 +55,10 @@ jobs:
         if: matrix.group == 'profile3'
         run: |
           set -euo pipefail
-          python3 share3.py "$(python3 -c 'import json; print(json.load(open("cases.json"))["c3_rank3"]["file"])')" | python3 profile3.py /dev/stdin > "$WORK/FC/Trace3.lean"
+          python3 share3.py "$(python3 -c 'import json; print(json.load(open("cases.json"))["c3_rank3"]["file"])')" | python3 early.py | python3 profile3.py /dev/stdin > "$WORK/FC/Trace3.lean"
           cd "$WORK/FC"
           trap 'tail -n +1 markers | awk "NR>1 {print \$1-t, p, \$2} {t=\$1;p=\$2}" | sort -rn | head -40 || true; cp markers "$WORK/markers.log"' EXIT
-          /usr/bin/time -v timeout 2000 lake env lean -j1 -s65536 -DElab.async=false Trace3.lean 2>&1 | tee "$WORK/profile.log"
+          /usr/bin/time -v timeout 1795 lake env lean -s65536 Trace3.lean 2>&1 | tee "$WORK/profile.log"
       - name: Save readiness results, logs and verdicts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
