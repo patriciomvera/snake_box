@@ -59,3 +59,15 @@ Standalone9.lean is a diagnostic candidate, pending all node proofs and the offi
 Local replay in dependency order using the measurement loop above
 
     Prefix9 Glue
+
+## Linked node proofs and H3 batch
+
+The theorem restRoute in Joined2 consumes the six local H2 kernel proofs at offsets 0 to 3, 100 and 347. The two remaining hypotheses cover 4 to 99 and 101 to 346 inclusive. Joined4 imports Fine and applies the previously checked first rank-12 node, leaving the tail of the frontier. Both give membership in the archived routing list. Donor validity and transfer checks are separate.
+
+Pool.exactN proves equality of the bit population counts and the endpoint-distance-one exclusion pools by color. Pool.same specializes to the three marked ports. Segment360.exclude covers all eight donor pairs at offsets 360 to 367 of T3. It reuses Pool360 and proves the other seven independently. This module does not require a success assumption for offsets 0 to 359. The FastPool variant checks degree and component separation with masks too. It used more time than Pool on the two matched inputs. Keep Pool for further experiments.
+
+Replay after the previous node-costs and depth-nine modules, with Fine imported from the original checkpoint. No full verdict or ledger change.
+
+Local replay in dependency order using the measurement loop above
+
+    Joined2 Joined4 Pool Pool0 Pool360 FastPool FastPool0 FastPool360 Segment360
