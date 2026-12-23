@@ -5991,7 +5991,7 @@ open C3Rows C3Sat SnakeCross3PortColor SFE SPL
 def tested : List Key := (9267043763581407371,34,0,22)::(rowsB ++ rowsC ++ rowsD ++ rowsE)
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
-theorem matches_ledger : residual = tested := by decide +kernel
+theorem matches_ledger : C3Sat.residual = tested := by decide +kernel
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem tested_ok : tested.all (fun (m,x,y,z) => !possible m x y z) = true := by
@@ -6316,7 +6316,8 @@ theorem move_ok (b : Nat) (ps : Moves) :
   unfold move
   rw [hu]
   funext i
-  simp [translate]
+  change ((w i).xor (bits b i)).xor (bits b i) = w i
+  cases w i <;> cases bits b i <;> rfl
 def Exact (m d : Nat) (g : Word 6 → Word 6) : Prop :=
   ∀ w, d.testBit (pack (g w)) = m.testBit (pack w)
 set_option maxHeartbeats 600000000 in
