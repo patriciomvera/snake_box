@@ -17,3 +17,8 @@ For a replay use the pinned workflow .github/workflows/q7-terminal.yml at the jo
 * [center_split4](https://github.com/patriciomvera/snake_box/actions/runs/51446872491/job/158978142287) accepted [source](../../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H4.lean) · [verdict](verdict4.json) · [measurements](job4.json)
 
 The earlier four proofs failed because the full Mathlib import already declared residual. Only this identifier changed in the corrected proofs. Prior receipts are retained for comparison.
+* [center_split2](https://github.com/patriciomvera/snake_box/actions/runs/51446872491/job/158978141668) accepted [source](../../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H2.lean) · [verdict](verdict2.json) · [measurements](job2.json)
+
+The read-only preflight.py checks three related C3 lanes in parallel against ../shared24. It groups rows linked by a common donor before balancing. H2 and H4 have identical frontier keys but different pools. The largest inseparable row counts are 85 and 50 respectively if each donor occurs in one job only. H3 has a 63-entry fragment. No new reductions are generated. Cost and complete witness links must be established independently.
+
+All five checks passed. From the repository root run `python3 checkpoints/q7-derived/center-split/verify.py` to verify the receipts and file hashes. An optional new directory argument exports only the five upstream submission files. These checks use staged ancestors and are separate from upstream merge.
