@@ -15,3 +15,11 @@ Replay from this directory in the pinned warm Lake environment. Use a clean dire
     done
 
 JointFirst checks the same pair as CenterFirst. The earlier all-length comparison took 60.869 seconds and 7397392 KiB peak RSS. The new check took 8.177 seconds and 3329292 KiB. Process times include imports. See joint.json for the audits.
+
+## Color capacity and frontier partition
+
+The main variant uses ColorArms and ColorBridge in place of CenterJoint and CenterBridge. Keep the two alternatives in separate Lean files to avoid declaration collisions. Run the same loop with Reach NodeOne ColorArms ColorBridge ColorFirst RootColor after CenterPrefix.
+
+Joint24.lower applies the alternating-color count after removing the first available successor on each arm. At 25 edges there must still be at least 11 vertices of each color in the union. Joint24.sizes verifies 1228 table entries, 460 rejected before arm recursion and 768 requiring further proof. Joint24.rejects excludes every entry in gone. Joint24.exclude still needs full coverage and the remaining checks. The first retained pair took 5.870 seconds on the same local machine as JointFirst.
+
+The unpartitioned coverage diagnostic without reachability hit an allocation limit of 8900000 KiB virtual memory. Reach retains the region check and visits a superset of allowed directions. NodeOne certifies the four children of the second saved state once each, then joins by Joint24.branch. Node zero already has a proof in ../shared24/CenterNode. These checks do not constitute an official result.
