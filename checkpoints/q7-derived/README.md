@@ -2,7 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-**[Fixed ledger](FIXED.md) · 17/40 complete.** There are 23 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
+**[Fixed ledger](FIXED.md) · 18/40 complete.** There are 22 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -77,7 +77,7 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 
 ## Remaining source proofs
 
-All 23 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
+All 22 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
@@ -110,7 +110,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C3.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L11) | C2.H2.H1 | [Proof accepted](accepted/C3.H2.H1/verdict.json) |
 | [C3.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L22) | C3.H2.H2 | Open |
 | [C3.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L42) | C3.H2.H3 | Open |
-| [C3.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L62) | C3.H2.H4 | Open |
+| [C3.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L62) | C3.H2.H4 | [Proof accepted](accepted/C3.H2.H4/verdict.json) |
 | [C3.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L10) | C2.H2.H1 | [Proof accepted](accepted/C3.H3.H1/verdict.json) |
 | [C3.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L21) | C3.H3.H2 | [Proof accepted](accepted/C3.H3.H2/verdict.json) |
 | [C3.H3.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L33) | C3.H3.H3 | Open |
@@ -136,3 +136,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C7.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean#L26) | C7.H1.H2 | Open |
 | [C7.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean#L9) | C7.H2.H1 | [Proof accepted](../q7-twenty-ledger/evidence/c7_eights_no_fork/verdict.json) |
 | [C7.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean#L26) | C7.H2.H2 | Open |
+
+## C3.H2.H4 acceptance
+
+[Official job](https://github.com/patriciomvera/snake_box/actions/runs/51361844460/job/158683889577) accepted the [complete proof](../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H4.lean). The guard passed. The audit lists only propext, Classical.choice and Quot.sound. Lean took 1569.77 s and the client took 1716.14 s. An earlier fetch of tools/check.sh received HTTP 429 before compilation. The successful job verified pinned blobs and SHA-256 with unchanged checker inputs.
