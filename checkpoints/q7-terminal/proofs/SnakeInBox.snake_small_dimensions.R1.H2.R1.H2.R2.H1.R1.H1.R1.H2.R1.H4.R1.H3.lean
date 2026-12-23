@@ -5311,10 +5311,10 @@ set_option maxRecDepth 50000 in
 def part31 : List (Nat × Nat) := [(14439414723609937035, 48), (14439414723911131275, 48), (14439414724146012299, 48), (14439416922934386827, 48), (14439416923169267851, 48), (14439428141183193227, 48), (14439428141216747659, 48), (14439977673561261195, 48), (14439977673862202507, 48), (14439977674097083531, 48), (14584084065544094859, 48), (14584084066079917195, 48), (15027126933273224331, 48), (15132981455041627275, 48), (15567558888557683851, 48), (15709422276819854475, 48)]
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-def residual := part0 ++ part1 ++ part2 ++ part3 ++ part4 ++ part5 ++ part6 ++ part7 ++ part8 ++ part9 ++ part10 ++ part11 ++ part12 ++ part13 ++ part14 ++ part15 ++ part16 ++ part17 ++ part18 ++ part19 ++ part20 ++ part21 ++ part22 ++ part23 ++ part24 ++ part25 ++ part26 ++ part27 ++ part28 ++ part29 ++ part30 ++ part31
+def center24BlockResidual := part0 ++ part1 ++ part2 ++ part3 ++ part4 ++ part5 ++ part6 ++ part7 ++ part8 ++ part9 ++ part10 ++ part11 ++ part12 ++ part13 ++ part14 ++ part15 ++ part16 ++ part17 ++ part18 ++ part19 ++ part20 ++ part21 ++ part22 ++ part23 ++ part24 ++ part25 ++ part26 ++ part27 ++ part28 ++ part29 ++ part30 ++ part31
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem residual_eq : residual = Joint24.alive := by decide +kernel
+theorem residual_eq : center24BlockResidual = Joint24.alive := by decide +kernel
 open CenterDegree
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
@@ -5568,7 +5568,7 @@ theorem append_pass {a b c d : List Joint24.Entry}
   (List.filter_append a b).trans (congrArg₂ List.append x y)
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem filter_eq : residual.filter CenterDegree.pass = finalPairs :=
+theorem filter_eq : center24BlockResidual.filter CenterDegree.pass = finalPairs :=
   (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass counted0 counted1) counted2) counted3) counted4) counted5) counted6) counted7) counted8) counted9) counted10) counted11) counted12) counted13) counted14) counted15) counted16) counted17) counted18) counted19) counted20) counted21) counted22) counted23) counted24) counted25) counted26) counted27) counted28) counted29) counted30) counted31)
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
@@ -5588,7 +5588,7 @@ theorem allArms (p : Joint24.Entry) (hp : p ∈ catalogueRows) (ok : CenterDegre
   by_cases h : Joint24.roomAt p = true
   · have a : p ∈ Joint24.alive := List.mem_filter.mpr ⟨hp,h⟩
     rw [← residual_eq] at a
-    have b : p ∈ residual.filter CenterDegree.pass := List.mem_filter.mpr ⟨a,ok⟩
+    have b : p ∈ center24BlockResidual.filter CenterDegree.pass := List.mem_filter.mpr ⟨a,ok⟩
     rw [filter_eq] at b
     exact List.all_eq_true.mp armSeals p b
   · exact Joint24.cut (by simpa using h)
