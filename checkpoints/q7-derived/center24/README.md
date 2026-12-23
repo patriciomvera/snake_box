@@ -31,3 +31,9 @@ Residual imports RootColor and verifies that the 32 lists of 24 retained endpoin
 ## Exact parent assembly
 
 Compile ../shared24/CenterNode, Reach, NodeOne, ColorArms, ColorBridge, ColorFirst, RootColor, Residual and CenterAssembly in that order with the common CenterPrefix. The definition of H4 is copied byte for byte from the pinned parent. The local theorem exactAssembly consumes node0, node1, armTest, the exact residual and the frontier identity. It takes two internal verification conditions for the remaining states and pairs. Its audit uses propext, Classical.choice and Quot.sound. It is a diagnostic, not an upstream reduction or acceptance. The standalone draft retains the full list of checks and does not import these test modules.
+
+## Internal neighbor constraint
+
+Use RootColor and Reach from the earlier checks. Replay Degree, OddPool, DegreeWitness, DegreeBridge and Count0 (the latter also imports Residual). Joint24.by_degree uses the exact ordered arms. At least eleven odd vertices occur after dropping the first successor of each arm. At least ten still occur after dropping the final vertex too. Whenever the odd pool has at most twelve sites, all but at most one must be used. CenterDegree.selectBits checks the full pool and possible single omissions. Any vertex adjacent to three retained odd vertices is unavailable by inducedness. Each internal odd vertex needs two distinct remaining neighbors. CenterDegree.gate proves this necessary condition. Count0 is the first exact filtered block.
+
+The pinned runner profiled 16 original shared-arm calls in 65.256 seconds and six frontier states in 52.841 seconds. The measured commands use the same coverage recursion as the degree variant. No claims of acceptance from these diagnostics.
