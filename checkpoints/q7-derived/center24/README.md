@@ -23,3 +23,7 @@ The main variant uses ColorArms and ColorBridge in place of CenterJoint and Cent
 Joint24.lower applies the alternating-color count after removing the first available successor on each arm. At 25 edges there must still be at least 11 vertices of each color in the union. Joint24.sizes verifies 1228 table entries, 460 rejected before arm recursion and 768 requiring further proof. Joint24.rejects excludes every entry in gone. Joint24.exclude still needs full coverage and the remaining checks. The first retained pair took 5.870 seconds on the same local machine as JointFirst.
 
 The unpartitioned coverage diagnostic without reachability hit an allocation limit of 8900000 KiB virtual memory. Reach retains the region check and visits a superset of allowed directions. NodeOne certifies the four children of the second saved state once each, then joins by Joint24.branch. Node zero already has a proof in ../shared24/CenterNode. These checks do not constitute an official result.
+
+## Residual and timing inputs
+
+Residual imports RootColor and verifies that the 32 lists of 24 retained endpoint pairs concatenate to exactly Joint24.alive. CenterDraft is a standalone candidate, pending complete verification. TimingCenter tests only the kernel declarations for 16 retained pairs and six frontier states in the pinned Mathlib environment. It contains timing commands absent from the draft. No submission checker or limits changed.

@@ -1,4 +1,4 @@
-name: Q7 kernel timings at depth nine
+name: Q7 center declaration timings
 on:
   push:
     branches:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [c3_edge24_2]
+        group: [c2_center24]
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             checkpoints/q7-terminal
-            checkpoints/q7-derived/shared24
+            checkpoints/q7-derived/center24
       - name: Verify checkpoint and install the pinned Lean toolchain
         run: |
           set -euo pipefail
@@ -53,13 +53,13 @@ jobs:
       - name: Fetch the full cache and require Lake readiness
         timeout-minutes: 25
         run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
-      - name: Time isolated coverage nodes
+      - name: Measure shared arms and frontier children
         run: |
           set -euo pipefail
-          (cd ../q7-derived && grep ' ./shared24/' SHA256SUMS | sha256sum -c --quiet -)
-          python3 ../q7-derived/shared24/measure9.py > "$WORK/FC/Nodes.lean"
+          (cd ../q7-derived && grep ' ./center24/' SHA256SUMS | sha256sum -c --quiet -)
+          cp ../q7-derived/center24/TimingCenter.lean "$WORK/FC/Nodes.lean"
           cd "$WORK/FC"
-          trap 'if test -f depth9.times; then cp depth9.times "$WORK/node.log"; cat depth9.times; fi' EXIT
+          trap 'if test -f c2.times; then cp c2.times "$WORK/node.log"; cat c2.times; fi' EXIT
           LEAN_PATH="$(lake env printenv LEAN_PATH)" /usr/bin/time -v timeout 490 lean -j1 -s65536 Nodes.lean 2>&1 | tee "$WORK/measurement.log"
       - name: Save readiness results, logs and verdicts
         if: always()
