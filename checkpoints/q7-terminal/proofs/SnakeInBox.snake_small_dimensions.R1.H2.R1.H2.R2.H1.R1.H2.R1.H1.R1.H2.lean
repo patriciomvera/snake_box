@@ -4003,11 +4003,19 @@ theorem companions_sound {r av : Nat} (o : OtherPath r) (fit : Fits o av) :
     rw [Nat.testBit_two_pow_sub_one]
     exact decide_eq_true bound
   exact ⟨bound,by simp [Nat.testBit_and,Nat.testBit_xor,bit,inside,new]⟩
+def room (_c : Config) (_r av : Nat) : Bool := av != 0
+theorem room_sound {r av : Nat} (o : OtherPath r) (fit : Fits o av) :
+    room cfg r av = true := by
+  have b := (fit o.root (by simp)).2
+  have u : av ≠ 0 := by
+    intro h
+    simp [h] at b
+  exact bne_iff_ne.mpr u
 def eM (c : Config) (r edges : Nat) : Nat → State → Nat → List Nat
   | 0,s,av =>
-    if jointBudget c edges (s.selected ||| s.free) && extraBudget c r av && enoughFast c r av then (companions c r av).map (fun m => s.selected ||| m) else []
+    if room c r av then (companions c r av).map (fun m => s.selected ||| m) else []
   | k+1,s,av =>
-    if (extraBudget c r av && parityBudget c s.x s.free (k+1)) && jointBudget c edges (s.selected ||| s.free) then
+    if room c r av && parityBudget c s.x s.free (k+1) then
       (next c s).flatMap (fun t => eM c r edges k t (xS c t.x av))
     else []
 set_option maxHeartbeats 600000000 in
@@ -4029,7 +4037,7 @@ theorem extremal_masks_sound {edges x free selected used av : Nat}
       eM cfg r edges xs.length ⟨x,free,selected,used⟩ av := by
   induction normal generalizing free selected av pre with
   | nil =>
-    have budget := (available_can_host o fit).1
+    have budget := room_sound o fit
     have goodInterior := enoughFast_sound o fit
     have ob := fit o.root (by simp)
     have oalt := induced_alternates o.induced ob.1 (fun v h => (fit v (by simp [h])).1)
@@ -4051,7 +4059,7 @@ theorem extremal_masks_sound {edges x free selected used av : Nat}
         prefixBits fit sub len nd alt oalt'
       have ok := budget_sound x free (y::ys) good.1 good.2.1 good.2.2
       change parityBudget cfg x free (ys.length+1)=true at ok
-      have budget := (available_can_host o fit).1
+      have budget := room_sound o fit
       simp only [List.length_cons,eM,budget,ok,joint,Bool.and_self,if_true]
       let t : State := ⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩
       apply List.mem_flatMap.mpr
