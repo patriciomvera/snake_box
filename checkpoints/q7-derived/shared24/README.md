@@ -51,3 +51,11 @@ Light replaces the two light-path neighbor loops with bit visits. Light0 and Lig
 Local replay in dependency order using the measurement loop above
 
     Parts4 Bit1 Bit2 Bit3 Bit100 Bit347 Light Light0 Light360
+
+## Standalone H2 candidate
+
+Standalone9.lean is a diagnostic candidate, pending all node proofs and the official verifier. It keeps the exact archived donors. Prefix9 imports Zero and verifies the named frontier and its side conditions. Glue checks the grouping proof parametrically with node results supplied explicitly. The standalone file replaces these parameters by individual kernel proofs. measure9.py extracts a fixed strided sample of previously unmeasured nodes for timing on the pinned runner. Run it from q7-terminal. This timing step omits the submission theorem.
+
+Local replay in dependency order using the measurement loop above
+
+    Prefix9 Glue
