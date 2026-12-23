@@ -749,7 +749,7 @@ theorem decompose {V : Type} {g : Graph V} {a b : Nat}
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem possible_lengths (a b : Nat)
-    (total : a+b+1=51) (ha : a≤26) (hb : b≤26) (orient : a≤b) :
+    (total : a+b+1=51) (ha : a≤26) (hb : b≤26) (orient : a ≤ b) :
     (a=24 ∧ b=26) ∨ (a=25 ∧ b=25) := by omega
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
@@ -917,7 +917,7 @@ theorem q7_one_crossing_of_no_pairs
   have ha := cap a l hl
   have hb := cap b r hr
   have pair := reverse_for_pair l r hl hr overlap
-  by_cases ordered : a≤b
+  by_cases ordered : a ≤ b
   · rcases possible_lengths a b (by omega) ha hb ordered with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
     · exact no24_26 pair
     · exact no25_25 pair
@@ -1269,7 +1269,7 @@ set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem needs_only_short_left
     (cap : CapSix)
-    (reject : ∀ a b c, a+b+c=49 → a≤c → (2 ≤ b ∧ b ≤ 26) →
+    (reject : ∀ a b c, a+b+c=49 → a ≤ c → (2 ≤ b ∧ b ≤ 26) →
       a≤26 → c≤26 → ¬ Nonempty (ThreeRuns (@wordAdj 6) a b c)) :
     ¬ CaseWitness 2 := by
   rintro ⟨axis,w,valid,two⟩
@@ -1277,7 +1277,7 @@ theorem needs_only_short_left
   have left := cap a t.left t.leftOrdered
   have right := cap c t.right t.rightOrdered
   have center := middle_bounds t cap
-  by_cases h : a≤c
+  by_cases h : a ≤ c
   · exact reject a b c sum h center left right ⟨t⟩
   · exact reject c b a (by omega) (by omega) center right left ⟨reverse_three (wordAdj_sym 6) t⟩
 end SnakeTwoCrossings
@@ -1291,12 +1291,12 @@ structure Separate (g : Graph V) (a c : Nat) where
   leftOrdered : Ordered g left
   rightOrdered : Ordered g right
   apart : ∀ i j, left i ≠ right j ∧ ¬ g (left i) (right j)
-def prefixIndex {a c : Nat} (h : a≤c) (i : Fin (a+1)) : Fin (c+1) :=
+def prefixIndex {a c : Nat} (h : a ≤ c) (i : Fin (a+1)) : Fin (c+1) :=
   ⟨i.val,by have := i.isLt; omega⟩
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem prefix_ordered {g : Graph V} {a c : Nat} {f : Fin (c+1) → V}
-    (ordered : Ordered g f) (h : a≤c) :
+    (ordered : Ordered g f) (h : a ≤ c) :
     Ordered g (f ∘ prefixIndex h) := by
   constructor
   · intro i j he
@@ -1305,14 +1305,14 @@ theorem prefix_ordered {g : Graph V} {a c : Nat} {f : Fin (c+1) → V}
   · intro i j
     exact ordered.2 (prefixIndex h i) (prefixIndex h j)
 def truncate {g : Graph V} {a c a' c' : Nat} (w : Separate g a c)
-    (ha : a'≤a) (hc : c'≤c) : Separate g a' c' :=
+    (ha : a' ≤ a) (hc : c' ≤ c) : Separate g a' c' :=
   ⟨w.left ∘ prefixIndex ha,w.right ∘ prefixIndex hc,
     prefix_ordered w.leftOrdered ha,prefix_ordered w.rightOrdered hc,
     fun i j => w.apart (prefixIndex ha i) (prefixIndex hc j)⟩
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem cap_from_splits (pathCap : CapSix)
-    (excluded : ∀ a c : Nat, a+c=27 → 1≤a → a≤c → c≤26 →
+    (excluded : ∀ a c : Nat, a+c=27 → 1 ≤ a → a ≤ c → c≤26 →
       ¬ Nonempty (Separate (@wordAdj 6) a c)) :
     ∀ a c : Nat, Separate (@wordAdj 6) a c → a+c≤26 := by
   intro a c w
@@ -1321,14 +1321,14 @@ theorem cap_from_splits (pathCap : CapSix)
   by_cases h : a+c≤26
   · exact h
   · let a' := 27-c
-    have aPos : 1≤a' := by dsimp [a']; omega
-    have aFits : a'≤a := by dsimp [a']; omega
+    have aPos : 1 ≤ a' := by dsimp [a']; omega
+    have aFits : a' ≤ a := by dsimp [a']; omega
     have length : a'+c=27 := by dsimp [a']; omega
     have tr := truncate w aFits (Nat.le_refl c)
     exfalso
-    by_cases short : a'≤c
+    by_cases short : a' ≤ c
     · exact excluded a' c length aPos short hc ⟨tr⟩
-    · have cPos : 1≤c := by omega
+    · have cPos : 1 ≤ c := by omega
       exact excluded c a' (by omega) cPos (by omega) (by omega)
         ⟨⟨tr.right,tr.left,tr.rightOrdered,tr.leftOrdered,fun i j =>
           ⟨fun e => (tr.apart j i).1 e.symm,fun e =>
@@ -1338,7 +1338,7 @@ set_option maxRecDepth 25000 in
 theorem central_four_choices (pathCap : CapSix)
     (forestCap : ∀ a c : Nat, Separate (@wordAdj 6) a c → a+c≤26)
     (a b c : Nat) (total : a+b+c=49)
-    (triplet : ThreeRuns (@wordAdj 6) a b c) : 23≤b ∧ b≤26 := by
+    (triplet : ThreeRuns (@wordAdj 6) a b c) : 23 ≤ b ∧ b≤26 := by
   have mid := pathCap b triplet.middle triplet.middleOrdered
   have outside := forestCap a c ⟨triplet.left,triplet.right,triplet.leftOrdered,
     triplet.rightOrdered,triplet.separated⟩
@@ -1397,11 +1397,11 @@ theorem swap_preserves_adjacency {n : Nat} (i j : Fin n) (a b : Word n) :
   · rintro ⟨k,h⟩
     exact ⟨_,swap_flip i j h⟩
 def useBelow {n : Nat} (u : Nat) (w : Word n) : Prop :=
-  ∀ t : Fin n, u≤t.val → w t = false
+  ∀ t : Fin n, u ≤ t.val → w t = false
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem unused_swap_fixed {n u : Nat} (i j : Fin n)
-    (hu : u≤i.val) (hv : u≤j.val) {w : Word n} (h : useBelow u w) :
+    (hu : u ≤ i.val) (hv : u ≤ j.val) {w : Word n} (h : useBelow u w) :
     swap i j w = w := by
   funext k
   by_cases ki : k=i
@@ -1414,13 +1414,13 @@ theorem unused_swap_fixed {n u : Nat} (i j : Fin n)
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem introduce_axis {n u : Nat} {a b : Word n} {k : Fin n} (h : FlipAt a b k) :
-    ∃ (f : Word n → Word n) (i : Fin n), i.val≤u ∧
+    ∃ (f : Word n → Word n) (i : Fin n), i.val ≤ u ∧
       (∀ z, useBelow u z → f z=z) ∧ FlipAt (f a) (f b) i ∧
       Function.Injective f ∧ (∀ x y, wordAdj (f x) (f y) ↔ wordAdj x y) := by
-  by_cases old : k.val≤u
+  by_cases old : k.val ≤ u
   · exact ⟨id,k,old,fun _ _ => rfl,h,fun _ _ h => h,fun _ _ => Iff.rfl⟩
   · let j : Fin n := ⟨u,by have B := k.isLt; omega⟩
-    have hj : j.val≤k.val := by change u≤k.val; omega
+    have hj : j.val ≤ k.val := by change u ≤ k.val; omega
     refine ⟨swap k j,j,Nat.le_refl _,fun _ hz => unused_swap_fixed k j hj (Nat.le_refl _) hz,?_,?_,?_⟩
     · simpa [swapIdx] using swap_flip k j h
     · intro x y eq
@@ -1452,7 +1452,7 @@ def AdjSeq {n : Nat} : Word n → List (Word n) → Prop
   | a,b::bs => wordAdj a b ∧ AdjSeq b bs
 def NormalSeq {n : Nat} : Nat → Word n → List (Word n) → Prop
   | _,_,[] => True
-  | used,a,b::bs => ∃ i : Fin n, i.val≤used ∧
+  | used,a,b::bs => ∃ i : Fin n, i.val ≤ used ∧
       FlipAt a b i ∧ NormalSeq (max (i.val+1) used) b bs
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
@@ -1465,7 +1465,7 @@ theorem adjacency_map {n : Nat} {a : Word n} {xs : List (Word n)}
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem used_mono {n : Nat} {u v : Nat} {x : Word n}
-    (h : u≤v) (support : useBelow u x) : useBelow v x :=
+    (h : u ≤ v) (support : useBelow u x) : useBelow v x :=
   fun i hi => support i (Nat.le_trans h hi)
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
@@ -1500,7 +1500,7 @@ theorem normal_form {n : Nat} (xs : List (Word n)) (u : Nat) (a : Word n)
     · intro z hz
       change g (f z) = z
       rw [fix z hz,gfix z (used_mono (Nat.le_max_right ..) hz)]
-    · change ∃ i : Fin n, i.val≤u ∧ FlipAt (g (f a)) (g (f b)) i ∧
+    · change ∃ i : Fin n, i.val ≤ u ∧ FlipAt (g (f a)) (g (f b)) i ∧
         NormalSeq (max (i.val+1) u) (g (f b)) (bs.map (g∘f))
       refine ⟨j,juse,?_ ,?_⟩
       · rw [gfix (f a) (used_mono (Nat.le_max_right ..) suppA),gfix (f b) suppB]
@@ -2090,7 +2090,7 @@ def drawn : List Nat → Nat
 inductive NormalTail : Nat → Nat → List Nat → Prop
   | nil (used x : Nat) : NormalTail used x []
   | cons {used x y : Nat} {ys : List Nat} (i : Nat)
-      (bound : i < 6) (canonical : i≤used)
+      (bound : i < 6) (canonical : i ≤ used)
       (flip : y = x ^^^ 2^i) (rest : NormalTail (max (i+1) used) y ys) :
       NormalTail used x (y::ys)
 set_option maxHeartbeats 600000000 in
@@ -2278,13 +2278,13 @@ open SnakeCut SnakeOneCrossing SnakeJointNormal SnakePairSecond SnakePairTail
   SnakePairProgram SnakePairFirst SnakePairLink SnakePairPacking LeftToSolvePilot
 def getW {n k : Nat} (p : Fin (k+1) → Word n) (i : Nat) : Word n :=
   if valid : i < k+1 then p ⟨i,valid⟩ else fun _ => false
-def segment {n k : Nat} (p : Fin (k+1) → Word n) (off count : Nat) : List (Word n) :=
+def q7Segment {n k : Nat} (p : Fin (k+1) → Word n) (off count : Nat) : List (Word n) :=
   List.ofFn (fun t : Fin count => getW p (off+1+t.val))
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem segment_cons {n k : Nat} (p : Fin (k+1) → Word n) (off count : Nat) :
-    segment p off (count+1) = getW p (off+1) :: segment p (off+1) count := by
-  simp only [segment,List.ofFn_succ,Fin.val_zero,Nat.add_zero]
+    q7Segment p off (count+1) = getW p (off+1) :: q7Segment p (off+1) count := by
+  simp only [q7Segment,List.ofFn_succ,Fin.val_zero,Nat.add_zero]
   congr 2
   funext i
   congr 1
@@ -2296,8 +2296,8 @@ def WordSuffix {n : Nat} : Word n → List (Word n) → Prop
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem ordered_segment {n k : Nat} {p : Fin (k+1) → Word n} (h : Ordered (@wordAdj n) p)
-    (count off : Nat) (fits : off+count≤k) :
-    WordSuffix (getW p off) (segment p off count) := by
+    (count off : Nat) (fits : off+count ≤ k) :
+    WordSuffix (getW p off) (q7Segment p off count) := by
   induction count generalizing off with
   | zero => trivial
   | succ count ih =>
@@ -2338,19 +2338,19 @@ theorem packed_suffix {x : Word 6} {xs : List (Word 6)} (h : WordSuffix x xs) :
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem segment_maps {n k : Nat} (p : Fin (k+1) → Word n) (f : Word n → Word n) :
-    segment (f∘p) 0 k = (segment p 0 k).map f := by
-  simp only [segment,List.map_ofFn]
+    q7Segment (f∘p) 0 k = (q7Segment p 0 k).map f := by
+  simp only [q7Segment,List.map_ofFn]
   congr 1
   funext i
   have h : 0+1+i.val < k+1 := by have hh := i.isLt; omega
-  simp [getW,h]
+  simp only [getW,dif_pos h,Function.comp_apply]
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem numeric_segment_nodup {n k : Nat} {p : Fin (k+1) → Word n}
-    (h : Ordered (@wordAdj n) p) (count off : Nat) (bound : off+count≤k) :
-    ((segment p off count).map pack).Nodup := by
+    (h : Ordered (@wordAdj n) p) (count off : Nat) (bound : off+count ≤ k) :
+    ((q7Segment p off count).map pack).Nodup := by
   induction count generalizing off with
-  | zero => simp [segment]
+  | zero => simp [q7Segment]
   | succ count ih =>
     rw [segment_cons,List.map_cons,List.nodup_cons]
     refine ⟨?_, ih (off+1) (by omega)⟩
@@ -2368,8 +2368,8 @@ theorem numeric_segment_nodup {n k : Nat} {p : Fin (k+1) → Word n}
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem numeric_member {n k : Nat} (p : Fin (k+1) → Word n) {v : Nat}
-    (h : v ∈ (segment p 0 k).map pack) :
-    ∃ i : Fin (k+1),0<i.val ∧ v=pack (p i) := by
+    (h : v ∈ (q7Segment p 0 k).map pack) :
+    ∃ i : Fin (k+1),0 < i.val ∧ v=pack (p i) := by
   obtain ⟨w,mem,rfl⟩ := List.mem_map.mp h
   obtain ⟨i,rfl⟩ := List.mem_ofFn.mp mem
   have used := i.isLt
@@ -2380,7 +2380,7 @@ set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem numeric_zero_avoided {k : Nat} {p : Fin (k+1) → Word 6}
     (h : Ordered (@wordAdj 6) p) (zero : pack (p 0)=0)
-    {v : Nat} (mem : v ∈ (segment p 0 k).map pack) : v<64 ∧ v≠0 := by
+    {v : Nat} (mem : v ∈ (q7Segment p 0 k).map pack) : v<64 ∧ v≠0 := by
   obtain ⟨i,lt,rfl⟩ := numeric_member p mem
   refine ⟨pack_lt _,?_⟩
   intro t
@@ -2398,9 +2398,9 @@ theorem rooted_pair_of_normalized_exclusion {a b : Nat}
   rintro ⟨left,right,hL,hR,overlap⟩
   have root := (overlap 0 0).mpr ⟨rfl,rfl⟩
   have Lword := ordered_segment hL a 0 (by omega)
-  have adj : AdjSeq (left 0) (segment left 0 a) := by
+  have adj : AdjSeq (left 0) (q7Segment left 0 a) := by
     simpa [getW] using suffix_adj Lword
-  obtain ⟨f,iso,fRoot,norm⟩ := root_and_normalize (left 0) (segment left 0 a) adj
+  obtain ⟨f,iso,fRoot,norm⟩ := root_and_normalize (left 0) (q7Segment left 0 a) adj
   let l := f∘left
   let r := f∘right
   obtain ⟨ol,orr,hBoth⟩ := SnakePairSymmetry.common_renaming iso.1 iso.2 left right hL hR overlap
@@ -2410,10 +2410,10 @@ theorem rooted_pair_of_normalized_exclusion {a b : Nat}
   have zeror : pack (r 0)=0 := by
     change pack (f (right 0))=0
     rw [←root,fRoot,pack_zero]
-  let ll := (segment l 0 a).map pack
-  let rr := (segment r 0 b).map pack
-  have llen : ll.length=a := by simp [ll,segment]
-  have rlen : rr.length=b := by simp [rr,segment]
+  let ll := (q7Segment l 0 a).map pack
+  let rr := (q7Segment r 0 b).map pack
+  have llen : ll.length=a := by simp [ll,q7Segment]
+  have rlen : rr.length=b := by simp [rr,q7Segment]
   have lzero : pack (getW l 0)=0 := by simpa [getW] using zerol
   have rzero : pack (getW r 0)=0 := by simpa [getW] using zeror
   have hll : InducedSuffix 0 ll := by
@@ -2436,8 +2436,8 @@ theorem rooted_pair_of_normalized_exclusion {a b : Nat}
       simpa [oneBit] using (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
     exact ⟨bound,by simp [starting,Nat.testBit_xor,first,zeroBit]⟩
   have normL : NormalTail 0 0 ll := by
-    have e : segment l 0 a = (segment left 0 a).map f := segment_maps left f
-    have h : NormalSeq 0 (l 0) (segment l 0 a) := by
+    have e : q7Segment l 0 a = (q7Segment left 0 a).map f := segment_maps left f
+    have h : NormalSeq 0 (l 0) (q7Segment l 0 a) := by
       rw [e]; exact norm
     simpa only [zerol,ll] using normal_pack h
   apply exclusion ll rr llen rlen pathL normL hrr (numeric_segment_nodup orr b 0 (by omega))
@@ -3116,9 +3116,9 @@ theorem split_impossible {a b : Nat}
     ¬ Nonempty (Separate (@wordAdj 6) a b) := by
   rintro ⟨w⟩
   have firstWord := ordered_segment w.leftOrdered a 0 (by omega)
-  have adj : AdjSeq (w.left 0) (segment w.left 0 a) := by
+  have adj : AdjSeq (w.left 0) (q7Segment w.left 0 a) := by
     simpa [getW] using suffix_adj firstWord
-  obtain ⟨f,iso,origin,norm⟩ := root_and_normalize (w.left 0) (segment w.left 0 a) adj
+  obtain ⟨f,iso,origin,norm⟩ := root_and_normalize (w.left 0) (q7Segment w.left 0 a) adj
   let l := f ∘ w.left
   let r := f ∘ w.right
   have orderedL : Ordered (@wordAdj 6) l :=
@@ -3128,10 +3128,10 @@ theorem split_impossible {a b : Nat}
   have lzero : pack (l 0) = 0 := by
     change pack (f (w.left 0)) = 0
     rw [origin,pack_zero]
-  let ll := (segment l 0 a).map pack
-  let rr := (segment r 0 b).map pack
-  have lenL : ll.length = a := by simp [ll,segment]
-  have lenR : rr.length = b := by simp [rr,segment]
+  let ll := (q7Segment l 0 a).map pack
+  let rr := (q7Segment r 0 b).map pack
+  have lenL : ll.length = a := by simp [ll,q7Segment]
+  have lenR : rr.length = b := by simp [rr,q7Segment]
   have lSuffix : InducedSuffix 0 ll := by
     have proof := packed_suffix (ordered_segment orderedL a 0 (by omega))
     change InducedSuffix (pack (getW l 0)) ll at proof
@@ -3154,8 +3154,8 @@ theorem split_impossible {a b : Nat}
       simpa [oneBit] using (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
     exact ⟨bound,by simp [starting,Nat.testBit_xor,first,zeroBit]⟩
   have lNorm : NormalTail 0 0 ll := by
-    have h : NormalSeq 0 (l 0) (segment l 0 a) := by
-      rw [show segment l 0 a = (segment w.left 0 a).map f from segment_maps w.left f]
+    have h : NormalSeq 0 (l 0) (q7Segment l 0 a) := by
+      rw [show q7Segment l 0 a = (q7Segment w.left 0 a).map f from segment_maps w.left f]
       exact norm
     simpa only [lzero,ll] using normal_pack h
   have rNoRepeat : (pack (r 0)::rr).Nodup := by
@@ -3409,11 +3409,11 @@ open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
   SnakePairPrunedFirst SnakePairLink SnakePairLiteral SnakeCenter SnakeTwoJoin
   SnakeForestSearch LeftToSolvePilot
 def pathList {n : Nat} (p : Fin (n+1) → Word 6) : List Nat :=
-  (segment p 0 n).map pack
+  (q7Segment p 0 n).map pack
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem pathList_length {n : Nat} (p : Fin (n+1) → Word 6) :
-    (pathList p).length=n := by simp [pathList,segment]
+    (pathList p).length=n := by simp [pathList,q7Segment]
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem pathList_suffix {n : Nat} {p : Fin (n+1) → Word 6}
@@ -3431,7 +3431,7 @@ theorem pathList_last {n : Nat} {p : Fin (n+1) → Word 6} (pos : 0<n) :
     | nil => rfl
     | cons x xs => rw [List.getLast?_eq_some_getLast (by simp),List.getLastD.eq_def]; rfl
   rw [last,List.getLast?_eq_getElem?,pathList_length]
-  unfold pathList segment
+  unfold pathList q7Segment
   rw [List.getElem?_map,List.getElem?_ofFn,dif_pos getNe]
   simp only [Option.map_some,Option.getD_some,getW]
   rw [dif_pos (by omega)]
@@ -3453,7 +3453,7 @@ theorem occupied_is_site {n : Nat} {p : Fin (n+1) → Word 6} (zero : pack (p 0)
     · left
       rw [show i=0 from Fin.ext h,zero]
     · right
-      unfold pathList segment
+      unfold pathList q7Segment
       apply List.mem_map.mpr
       refine ⟨p i, List.mem_ofFn.mpr ?_,rfl⟩
       have hlt := i.isLt
@@ -3498,9 +3498,9 @@ theorem no_center_length {b : Nat} (pos : 0<b)
   rintro ⟨t⟩
   let aLast : Fin (a+1) := ⟨a,by omega⟩
   let bLast : Fin (b+1) := ⟨b,by omega⟩
-  have middleAdj : AdjSeq (t.middle 0) (segment t.middle 0 b) := by
+  have middleAdj : AdjSeq (t.middle 0) (q7Segment t.middle 0 b) := by
     simpa [getW] using suffix_adj (ordered_segment t.middleOrdered b 0 (by omega))
-  obtain ⟨f,iso,origin,normal⟩ := root_and_normalize (t.middle 0) (segment t.middle 0 b) middleAdj
+  obtain ⟨f,iso,origin,normal⟩ := root_and_normalize (t.middle 0) (q7Segment t.middle 0 b) middleAdj
   let m := f ∘ t.middle
   let l := fun i : Fin (a+1) => f (t.left i.rev)
   let r := f ∘ t.right
@@ -3521,8 +3521,8 @@ theorem no_center_length {b : Nat} (pos : 0<b)
   let mask := 1 ||| drawn tailM
   let endpoint := pack (m bLast)
   have mNorm : NormalTail 0 0 tailM := by
-    have h : NormalSeq 0 (m 0) (segment m 0 b) := by
-      rw [show segment m 0 b = (segment t.middle 0 b).map f from segment_maps t.middle f]
+    have h : NormalSeq 0 (m 0) (q7Segment m 0 b) := by
+      rw [show q7Segment m 0 b = (q7Segment t.middle 0 b).map f from segment_maps t.middle f]
       exact normal
     simpa only [mzero,tailM,pathList] using normal_pack h
   have terminal := has_endpoint (zero_starts mo mzero) mNorm (selected:=1)
@@ -3847,7 +3847,7 @@ theorem axis_exact {i x av : Nat} (hi : i<6) (hx : x<64) :
   have side :
       ∀ (j : Fin 6) (z : Fin 64),
         if z.val.testBit j.val then
-          2^j.val≤z.val ∧ (lo j.val).testBit (z.val-2^j.val)=true ∧
+          2^j.val ≤ z.val ∧ (lo j.val).testBit (z.val-2^j.val)=true ∧
             z.val ^^^ 2^j.val=z.val-2^j.val ∧
             (18446744073709551615 ^^^ lo j.val).testBit (2^j.val+z.val)=false
         else
@@ -4121,13 +4121,13 @@ theorem cover_separate {a b edges : Nat} (w : Separate (@wordAdj 6) a b)
       (∀ x y, @wordAdj 6 (f x) (f y) ↔ @wordAdj 6 x y) ∧ Function.Injective f ∧
       let l := f ∘ w.left
       let r := f ∘ w.right
-      let vs := pack (l 0) :: (segment l 0 a).map pack
-      let ws := pack (r 0) :: (segment r 0 b).map pack
+      let vs := pack (l 0) :: (q7Segment l 0 a).map pack
+      let ws := pack (r 0) :: (q7Segment r 0 b).map pack
       drawn (vs++ws) ∈ extremalMasks literal6 b edges a (starting literal6) (startAvailable literal6) := by
   have firstWord := ordered_segment w.leftOrdered a 0 (by omega)
-  have adj : AdjSeq (w.left 0) (segment w.left 0 a) := by
+  have adj : AdjSeq (w.left 0) (q7Segment w.left 0 a) := by
     simpa [getW] using suffix_adj firstWord
-  obtain ⟨f,iso,origin,norm⟩ := root_and_normalize (w.left 0) (segment w.left 0 a) adj
+  obtain ⟨f,iso,origin,norm⟩ := root_and_normalize (w.left 0) (q7Segment w.left 0 a) adj
   let l := f ∘ w.left
   let r := f ∘ w.right
   have orderedL : Ordered (@wordAdj 6) l :=
@@ -4137,10 +4137,10 @@ theorem cover_separate {a b edges : Nat} (w : Separate (@wordAdj 6) a b)
   have lzero : pack (l 0) = 0 := by
     change pack (f (w.left 0)) = 0
     rw [origin,pack_zero]
-  let ll := (segment l 0 a).map pack
-  let rr := (segment r 0 b).map pack
-  have lenL : ll.length = a := by simp [ll,segment]
-  have lenR : rr.length = b := by simp [rr,segment]
+  let ll := (q7Segment l 0 a).map pack
+  let rr := (q7Segment r 0 b).map pack
+  have lenL : ll.length = a := by simp [ll,q7Segment]
+  have lenR : rr.length = b := by simp [rr,q7Segment]
   have lSuffix : InducedSuffix 0 ll := by
     have proof := packed_suffix (ordered_segment orderedL a 0 (by omega))
     change InducedSuffix (pack (getW l 0)) ll at proof
@@ -4163,8 +4163,8 @@ theorem cover_separate {a b edges : Nat} (w : Separate (@wordAdj 6) a b)
       simpa [oneBit] using (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
     exact ⟨bound,by simp [starting,Nat.testBit_xor,first,zeroBit]⟩
   have lNorm : NormalTail 0 0 ll := by
-    have h : NormalSeq 0 (l 0) (segment l 0 a) := by
-      rw [show segment l 0 a = (segment w.left 0 a).map f from segment_maps w.left f]
+    have h : NormalSeq 0 (l 0) (q7Segment l 0 a) := by
+      rw [show q7Segment l 0 a = (q7Segment w.left 0 a).map f from segment_maps w.left f]
       exact norm
     simpa only [lzero,ll] using normal_pack h
   have rNoRepeat : (pack (r 0)::rr).Nodup := by
@@ -4363,7 +4363,7 @@ theorem later_run {V : Type} {e off len : Nat} (p : Fin (e+1) → Bool × V)
     RunSide p off len bound side := by
   intro i
   apply get_side p _ (L.length+i.val) (by simp [atRun]; omega)
-  rw [shape,List.getElem?_append_left (by simp),
+  rw [shape,List.getElem?_append_left (by simp only [List.length_append,List.length_replicate]; omega),
     List.getElem?_append_right (by omega)]
   rw [show L.length+i.val-L.length=i.val by omega,List.getElem?_replicate,if_pos i.isLt]
 set_option maxHeartbeats 600000000 in
@@ -4373,7 +4373,7 @@ theorem interior_min {e a b c off : Nat} (p : Fin (e+1) → Bool × Word 6)
     (lb : off+a ≤ e) (mb : off+a+1+b ≤ e) (rb : (off+a+1)+b+1+c ≤ e)
     (l : RunSide p off a lb s) (m : RunSide p (off+a+1) b mb (!s))
     (r : RunSide p ((off+a+1)+b+1) c rb s) :
-    2≤b := by
+    2 ≤ b := by
   have rb' : RunSide p ((off+a+1)+b+1) c rb (!(!s)) := by simpa using r
   let i : Fin (a+1) := ⟨a,by omega⟩
   let j : Fin (b+1) := ⟨b,by omega⟩
@@ -4504,7 +4504,7 @@ private theorem singleton_reverse (blocked : SingletonBlocked)
 def LowerTotalBlocked (edges : Nat) : Prop :=
   ∀ (axis : Fin 7) (w : Fin 52 → Word 7), Ordered (@wordAdj 7) w →
     ∀ a b c d, Shape axis w a b c d →
-      a+c≤edges → b+d≤edges → (a+c=edges ∨ b+d=edges) → False
+      a+c ≤ edges → b+d ≤ edges → (a+c=edges ∨ b+d=edges) → False
 def BalancedBlocked : Prop :=
   ∀ (axis : Fin 7) (w : Fin 52 → Word 7), Ordered (@wordAdj 7) w →
     ∀ a b c d, Shape axis w a b c d →
@@ -4897,7 +4897,7 @@ def colorCapacity (mask x y z remainingTail : Nat) (wanted : Bool) : Nat :=
 def splitFits (mask x y z interior tail : Nat) : Bool :=
   [false,true].all fun c => decide (colorNeed x interior c + colorNeed z tail c ≤
     colorCapacity mask x y z tail c)
-def occupied {k : Nat} (w : Fin (k+1) → Word 6) := pack (w 0) :: (segment w 0 k).map pack
+def occupied {k : Nat} (w : Fin (k+1) → Word 6) := pack (w 0) :: (q7Segment w 0 k).map pack
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 theorem occ_mem {k : Nat} (w : Fin (k+1) → Word 6) {v : Nat}
@@ -4922,17 +4922,17 @@ set_option maxRecDepth 25000 in
 private theorem occupied_color {k : Nat} (w : Fin (k+1) → Word 6)
     (ord : Ordered (@wordAdj 6) w) (wanted : Bool) :
     countColor wanted ((occupied w).map color) = colorNeed (pack (w 0)) k wanted := by
-  have tail : InducedSuffix (pack (w 0)) ((segment w 0 k).map pack) := by
+  have tail : InducedSuffix (pack (w 0)) ((q7Segment w 0 k).map pack) := by
     apply packed_suffix
     simpa [getW] using ordered_segment ord k 0 (by omega)
   have alt := induced_alternates tail (pack_lt _) (fun v mem => by
     obtain ⟨i,_,rfl⟩ := numeric_member w mem
     exact pack_lt (w i))
   obtain ⟨other,own⟩ := colorBudget _ _ alt
-  have size : (((segment w 0 k).map pack).map color).length = k := by simp [segment]
+  have size : (((q7Segment w 0 k).map pack).map color).length = k := by simp [q7Segment]
   rw [size] at other own
   change (if color (pack (w 0)) = wanted then 1 else 0) +
-    countColor wanted (((segment w 0 k).map pack).map color) = _
+    countColor wanted (((q7Segment w 0 k).map pack).map color) = _
   by_cases same : color (pack (w 0)) = wanted
   · rw [←same,own]
     simp [colorNeed,Nat.add_comm]
@@ -4970,7 +4970,7 @@ private theorem packed_not_adj {u v : Word 6} (separate : ¬ wordAdj u v) :
   Bool.eq_false_iff.mpr (fun h => separate ((packAdj u v).mp h))
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
-theorem split_fits_of_words {m k r : Nat} (mk : 2≤k)
+theorem split_fits_of_words {m k r : Nat} (mk : 2 ≤ k)
     (a : Fin (k+1) → Word 6) (b : Fin (r+1) → Word 6)
     (oa : Ordered (@wordAdj 6) a) (ob : Ordered (@wordAdj 6) b)
     (avoidA : ∀ i, i.val ≠ 0 → i.val ≠ k → m.testBit (pack (a i)) = false)
@@ -5053,16 +5053,16 @@ set_option maxRecDepth 25000 in
 theorem endParity {k : Nat} (hk : 0<k) (a : Fin (k+1) → Word 6)
     (oa : Ordered (@wordAdj 6) a) :
     color (pack (a (Fin.last k))) = if k%2=0 then color (pack (a 0)) else !color (pack (a 0)) := by
-  have tail : InducedSuffix (pack (a 0)) ((segment a 0 k).map pack) := by
+  have tail : InducedSuffix (pack (a 0)) ((q7Segment a 0 k).map pack) := by
     apply packed_suffix
     simpa [getW] using ordered_segment oa k 0 (by omega)
   have h := SnakeCross3Ports.portColor tail (pack_lt _) (fun v mem => by
     obtain ⟨i,_,rfl⟩ := numeric_member a mem
     exact pack_lt (a i))
-  have length : (segment a 0 k).length = k := by simp [segment]
-  have last : (segment a 0 k).getLastD (a 0) = a (Fin.last k) := by
+  have length : (q7Segment a 0 k).length = k := by simp [q7Segment]
+  have last : (q7Segment a 0 k).getLastD (a 0) = a (Fin.last k) := by
     rw [List.getLastD_eq_getLast?,List.getLast?_eq_getElem?,List.getElem?_eq_getElem (by omega)]
-    simp only [Option.getD_some,segment,List.getElem_ofFn,getW]
+    simp only [Option.getD_some,q7Segment,List.getElem_ofFn,getW]
     rw [dif_pos (by simp; omega)]
     congr 1
     apply Fin.ext
@@ -5070,7 +5070,7 @@ theorem endParity {k : Nat} (hk : 0<k) (a : Fin (k+1) → Word 6)
   rw [List.getLastD_map,last,List.length_map,length] at h
   exact h
 def LightExcluded (short total m x y z : Nat) : Prop :=
-  ∀ k, k≤total → 2≤k → short≤min k (total-k) →
+  ∀ k, k ≤ total → 2 ≤ k → short ≤ min k (total-k) →
   ∀ (a : Fin (k+1) → Word 6) (b : Fin (total-k+1) → Word 6),
     Ordered (@wordAdj 6) a → Ordered (@wordAdj 6) b →
     pack (a 0)=x → pack (a (Fin.last k))=y → pack (b 0)=z →
@@ -5143,7 +5143,7 @@ private theorem normalized {a c n : Nat} (H : Separate (@wordAdj 6) a c) (sum : 
     · unfold masks; rw [Nat.min_eq_left h,show n-a=c by omega]; exact mem
 def Marked (n s m x y z : Nat) : Prop :=
   ∃ (a c : Nat) (H : Separate (@wordAdj 6) a c) (f : Word 6 → Word 6),
-    a+c=n ∧ min a c=s ∧ 2≤c ∧ Isometry f ∧ Support H f m ∧
+    a+c=n ∧ min a c=s ∧ 2 ≤ c ∧ Isometry f ∧ Support H f m ∧
     pack (f (H.left (Fin.last a)))=x ∧ pack (f (H.right 0))=y ∧
     pack (f (H.right (Fin.last c)))=z
 def Rows (n s : Nat) : Prop :=
@@ -5157,7 +5157,7 @@ private theorem moved {k : Nat} {p : Fin (k+1) → Word 6} {f : Word 6 → Word 
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 private theorem useLight {s t m x y z k r : Nat} (cut : LightExcluded s t m x y z)
-    (sum : k+r=t) (mk : 2≤k) (rank : s≤min k r)
+    (sum : k+r=t) (mk : 2 ≤ k) (rank : s ≤ min k r)
     (a : Fin (k+1) → Word 6) (b : Fin (r+1) → Word 6)
     (oa : Ordered (@wordAdj 6) a) (ob : Ordered (@wordAdj 6) b)
     (hx : pack (a 0)=x) (hy : pack (a (Fin.last k))=y) (hz : pack (b 0)=z)
@@ -5215,7 +5215,7 @@ theorem ranked_of_rows {n s : Nat} (rows : Rows n s) : Ranked n s := by
     exact ⟨fun eq => ap.1 (iso.1 eq),fun edge => ap.2 ((iso.2 _ _).mp edge)⟩
 open SnakePairParity LeftToSolvePilot
 def FitsRoot (s t m x y z : Nat) : Prop :=
-  ∃ k, k≤t ∧ 2≤k ∧ s≤min k (t-k) ∧
+  ∃ k, k ≤ t ∧ 2 ≤ k ∧ s ≤ min k (t-k) ∧
     (color y = if k%2=0 then color x else !color x) ∧ splitFits m x y z k (t-k) = true
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
@@ -5852,7 +5852,7 @@ def possible (m x y z : Nat) :=
 set_option maxHeartbeats 600000000 in
 set_option maxRecDepth 25000 in
 private theorem path {k : Nat} {a : Fin (k+1) → Word 6} (oa : Ordered (@wordAdj 6) a) :
-    InducedSuffix (pack (a 0)) ((segment a 0 k).map pack) := by
+    InducedSuffix (pack (a 0)) ((q7Segment a 0 k).map pack) := by
   apply packed_suffix
   simpa [getW] using ordered_segment oa k 0 (by omega)
 set_option maxHeartbeats 600000000 in
@@ -5862,8 +5862,8 @@ theorem exclude {m x y z : Nat} (cert : possible m x y z = false) :
   intro k hk mk _ a b oa ob hx hy hz ha hb apart
   subst x y z
   let f := (cfg.all ^^^ m) ||| oneBit (pack (a (Fin.last k)))
-  let xs := (segment a 0 k).map pack
-  let ys := (segment b 0 (23-k)).map pack
+  let xs := (q7Segment a 0 k).map pack
+  let ys := (q7Segment b 0 (23-k)).map pack
   have free (u : Nat) (hu : u < 64) (h : m.testBit u = false) : f.testBit u = true := by
     have all : cfg.all.testBit u = true := by
       change ((2^64)-1).testBit u = true
@@ -5903,17 +5903,17 @@ theorem exclude {m x y z : Nat} (cert : possible m x y z = false) :
     intro u hu
     obtain ⟨i,_,rfl⟩ := numeric_member a hu
     exact Bool.eq_false_iff.mpr (fun e => (apart i 0).2 (wordAdj_sym 6 ((packAdj _ _).mp e)))
-  have last : (segment a 0 k).getLastD (a 0) = a (Fin.last k) := by
+  have last : (q7Segment a 0 k).getLastD (a 0) = a (Fin.last k) := by
     rw [List.getLastD_eq_getLast?,List.getLast?_eq_getElem?,List.getElem?_eq_getElem
-      (by simp [segment]; omega)]
-    simp only [Option.getD_some,segment,List.getElem_ofFn,getW]
+      (by simp [q7Segment]; omega)]
+    simp only [Option.getD_some,q7Segment,List.getElem_ofFn,getW]
     rw [dif_pos (by simp; omega)]
     congr 1
     apply Fin.ext
     simp; omega
   have ok := joint_sound (pack_lt _) (pack_lt _) (path oa) (path ob) nd fit sep away
-  rw [List.getLastD_map,last,show (segment a 0 k |>.map pack).length +
-      (segment b 0 (23-k) |>.map pack).length = 23 by simp [segment]; omega] at ok
+  rw [List.getLastD_map,last,show (q7Segment a 0 k |>.map pack).length +
+      (q7Segment b 0 (23-k) |>.map pack).length = 23 by simp [q7Segment]; omega] at ok
   unfold f cfg at ok
   rw [configure6_exact] at ok
   exact Bool.false_ne_true (cert.symm.trans ok)
