@@ -41,3 +41,13 @@ Prerequisites are Zero and Region. Each derived file uses a separate Lean module
 Local replay in dependency order using the measurement loop above
 
     Sheet2 Sheet4 Route2 Scalar N0 Scalar0 Bits Bit0 Join
+
+## Shared routing and cost comparisons
+
+The H4 rank-12 list check is partitioned into eight segments. Parts4 proves their concatenation covers every entry after the single traversal exceeded a 8700000 KiB virtual memory cap. Routing.linked still requires the per-node proofs. For H2 the six measured node indices are 0, 1, 2, 3, 100 and 347, zero based. Bit0 uses the literal argument of pass. Each timing includes process startup and imports.
+
+Light replaces the two light-path neighbor loops with bit visits. Light0 and Light360 use donor offsets 0 and 360 from T3. The first matched donor took 11.455 seconds compared with 7.990 for Sample3, so this variant is retained for comparison only. Neither H3 nor H4 has a complete timing margin. No official run was started. The ledger remains 19/40.
+
+Local replay in dependency order using the measurement loop above
+
+    Parts4 Bit1 Bit2 Bit3 Bit100 Bit347 Light Light0 Light360
