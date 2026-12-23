@@ -1,0 +1,5649 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H2_R1_H4_R1
+import Mathlib
+section
+namespace SnakeCut
+abbrev Graph (V : Type) := V → V → Prop
+def Undirected (g : Graph V) : Prop := ∀ ⦃a b⦄, g a b → g b a
+inductive Reach (g : Graph V) : V → V → Prop where
+  | refl (a) : Reach g a a
+  | edge {a b} : g a b → Reach g a b
+  | trans {a b c} : Reach g a b → Reach g b c → Reach g a c
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem Reach.mono {g h : Graph V} (inc : ∀ ⦃x y⦄, g x y → h x y)
+    {x y} (p : Reach g x y) : Reach h x y := by
+  induction p with
+  | refl x => exact .refl x
+  | edge e => exact .edge (inc e)
+  | trans _ _ h₁ h₂ => exact .trans h₁ h₂
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem Reach.reverse {g : Graph V} (sym : Undirected g)
+    {x y} (p : Reach g x y) : Reach g y x := by
+  induction p with
+  | refl x => exact .refl x
+  | edge e => exact .edge (sym e)
+  | trans _ _ h₁ h₂ => exact .trans h₂ h₁
+def PairEdge (a b : V) : Graph V :=
+  fun x y => (x = a ∧ y = b) ∨ (x = b ∧ y = a)
+def insert (g : Graph V) (a b : V) : Graph V :=
+  fun x y => g x y ∨ PairEdge a b x y
+def erase (g : Graph V) (a b : V) : Graph V :=
+  fun x y => g x y ∧ ¬ PairEdge a b x y
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pair_reverse {a b x y : V} (e : PairEdge a b x y) :
+    PairEdge a b y x := by
+  rcases e with e | e
+  · exact Or.inr ⟨e.2,e.1⟩
+  · exact Or.inl ⟨e.2,e.1⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem insert_sym {g : Graph V} (s : Undirected g) (a b : V) :
+    Undirected (insert g a b) := by
+  intro x y e
+  exact e.elim (fun h => Or.inl (s h)) (fun h => Or.inr (pair_reverse h))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem erase_sym {g : Graph V} (s : Undirected g) (a b : V) :
+    Undirected (erase g a b) := by
+  intro x y e
+  exact ⟨s e.1, fun h => e.2 (pair_reverse h)⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem reach_insert {g : Graph V} (_s : Undirected g) (a b x y : V) :
+    Reach (insert g a b) x y ↔
+    Reach g x y ∨ (Reach g x a ∧ Reach g b y) ∨ (Reach g x b ∧ Reach g a y) := by
+  constructor
+  · intro p
+    induction p with
+    | refl z => exact Or.inl (.refl z)
+    | edge e =>
+      rcases e with h | (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩)
+      · exact Or.inl (.edge h)
+      · exact Or.inr (Or.inl ⟨.refl _, .refl _⟩)
+      · exact Or.inr (Or.inr ⟨.refl _, .refl _⟩)
+    | trans _ _ P Q =>
+      rcases P with p | ⟨p,q⟩ | ⟨p,q⟩ <;> rcases Q with r | ⟨r,t⟩ | ⟨r,t⟩
+      · exact Or.inl (p.trans r)
+      · exact Or.inr (Or.inl ⟨p.trans r,t⟩)
+      · exact Or.inr (Or.inr ⟨p.trans r,t⟩)
+      · exact Or.inr (Or.inl ⟨p,q.trans r⟩)
+      · exact Or.inr (Or.inl ⟨p,t⟩)
+      · exact Or.inl (p.trans t)
+      · exact Or.inr (Or.inr ⟨p,q.trans r⟩)
+      · exact Or.inl (p.trans t)
+      · exact Or.inr (Or.inr ⟨p,t⟩)
+  · have lift {u v} (p : Reach g u v) : Reach (insert g a b) u v :=
+      p.mono (fun {_ _} e => Or.inl e)
+    rintro (p | ⟨p,q⟩ | ⟨p,q⟩)
+    · exact lift p
+    · exact (lift p).trans ((Reach.edge (g := insert g a b) (Or.inr (Or.inl ⟨rfl,rfl⟩))).trans (lift q))
+    · exact (lift p).trans ((Reach.edge (g := insert g a b) (Or.inr (Or.inr ⟨rfl,rfl⟩))).trans (lift q))
+def Forest (g : Graph V) : Prop :=
+  ∀ a b, g a b → ¬ Reach (erase g a b) a b
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem forest_mono {g h : Graph V}
+    (inc : ∀ ⦃a b⦄, g a b → h a b) (hf : Forest h) : Forest g := by
+  intro a b e p
+  exact hf a b (inc e) (p.mono fun {_ _} f => ⟨inc f.1, f.2⟩)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem forest_insert {g : Graph V} (s : Undirected g) (a b : V) (fresh : ¬ g a b) :
+    Forest (insert g a b) ↔ Forest g ∧ ¬ Reach g a b := by
+  constructor
+  · intro h
+    refine ⟨forest_mono (g := g) (fun {_ _} e => Or.inl e) h, ?_⟩
+    intro p
+    apply h a b (Or.inr (Or.inl ⟨rfl,rfl⟩))
+    apply p.mono
+    intro x y e
+    refine ⟨Or.inl e, ?_⟩
+    rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩)
+    · exact fresh e
+    · exact fresh (s e)
+  · rintro ⟨hf, disconnected⟩ x y (old | new) p
+    · have inc : ∀ ⦃u v⦄, erase (insert g a b) x y u v →
+          insert (erase g x y) a b u v := by
+        rintro u v ⟨h | h, d⟩
+        · exact Or.inl ⟨h,d⟩
+        · exact Or.inr h
+      rcases (reach_insert (erase_sym s x y) a b x y).mp (p.mono inc) with
+        h | ⟨q,r⟩ | ⟨q,r⟩
+      · exact hf x y old h
+      · apply disconnected
+        have Q := q.mono (h := g) (fun {_ _} e => e.1)
+        have R := r.mono (h := g) (fun {_ _} e => e.1)
+        exact (Q.reverse s).trans ((Reach.edge old).trans (R.reverse s))
+      · apply disconnected
+        have Q := q.mono (h := g) (fun {_ _} e => e.1)
+        have R := r.mono (h := g) (fun {_ _} e => e.1)
+        exact R.trans ((Reach.edge (s old)).trans Q)
+    · rcases new with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+      · apply disconnected
+        exact p.mono (fun {_ _} e => e.1.resolve_right e.2)
+      · apply disconnected
+        have q := p.mono (h := g) (fun {_ _} e => e.1.resolve_right (fun f => by
+          rcases f with ⟨h,k⟩ | ⟨h,k⟩
+          · exact e.2 (Or.inr ⟨h,k⟩)
+          · exact e.2 (Or.inl ⟨h,k⟩)))
+        exact q.reverse s
+def insertAll (g : Graph V) : List (V × V) → Graph V
+  | [] => g
+  | (a,b) :: es => insertAll (insert g a b) es
+def Safe (g : Graph V) : List (V × V) → Prop
+  | [] => True
+  | (a,b) :: es => (¬ Reach g a b) ∧ Safe (insert g a b) es
+def Fresh (g : Graph V) : List (V × V) → Prop
+  | [] => True
+  | (a,b) :: es => (¬ g a b) ∧ Fresh (insert g a b) es
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem exact_forest {g : Graph V} (s : Undirected g) (es : List (V × V))
+    (fresh : Fresh g es) :
+    Forest (insertAll g es) ↔ Forest g ∧ Safe g es := by
+  induction es generalizing g with
+  | nil => simp [insertAll, Safe]
+  | cons e es ih =>
+    obtain ⟨a,b⟩ := e
+    obtain ⟨h₁,h₂⟩ := fresh
+    change Forest (insertAll (insert g a b) es) ↔
+      Forest g ∧ ((¬ Reach g a b) ∧ Safe (insert g a b) es)
+    rw [ih (insert_sym s a b) h₂, forest_insert s a b h₁, and_assoc]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem reach_quotient_insert {g : Graph V} {q : Graph W}
+    (sg : Undirected g) (sq : Undirected q) (label : V → W)
+    (classify : ∀ a b, Reach g a b ↔ Reach q (label a) (label b))
+    (a b : V) :
+    ∀ x y, Reach (insert g a b) x y ↔
+      Reach (insert q (label a) (label b)) (label x) (label y) := by
+  intro x y
+  rw [reach_insert sg, reach_insert sq, classify x y, classify x a,
+    classify b y, classify x b, classify a y]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem quotient_exact {g : Graph V} {q : Graph W}
+    (sg : Undirected g) (sq : Undirected q) (label : V → W)
+    (classify : ∀ a b, Reach g a b ↔ Reach q (label a) (label b))
+    (es : List (V × V)) :
+    (Safe g es ↔ Safe q (es.map fun (a,b) => (label a,label b))) ∧
+    (∀ x y, Reach (insertAll g es) x y ↔
+      Reach (insertAll q (es.map fun (a,b) => (label a,label b))) (label x) (label y)) := by
+  induction es generalizing g q with
+  | nil => exact ⟨Iff.rfl, classify⟩
+  | cons e es ih =>
+    obtain ⟨a,b⟩ := e
+    have h := ih (insert_sym sg a b) (insert_sym sq (label a) (label b))
+      (reach_quotient_insert sg sq label classify a b)
+    refine ⟨?_, h.2⟩
+    change ((¬ Reach g a b) ∧ Safe (insert g a b) es) ↔
+      ((¬ Reach q (label a) (label b)) ∧
+        Safe (insert q (label a) (label b)) (es.map fun (a,b) => (label a,label b)))
+    rw [classify, h.1]
+def EmptyGraph (W : Type) : Graph W := fun _ _ => False
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem empty_reach {a b : W} : Reach (EmptyGraph W) a b ↔ a = b := by
+  constructor
+  · intro p
+    induction p with
+    | refl _ => rfl
+    | edge h => exact False.elim h
+    | trans _ _ h₁ h₂ => exact h₁.trans h₂
+  · rintro rfl
+    exact .refl _
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem gluing {g : Graph V} (sg : Undirected g) (hf : Forest g)
+    (label : V → W) (classes : ∀ a b, Reach g a b ↔ label a = label b)
+    (crossings : List (V × V)) (fresh : Fresh g crossings) :
+    let bridges := crossings.map fun (a,b) => (label a,label b)
+    (Forest (insertAll g crossings) ↔ Safe (EmptyGraph W) bridges) ∧
+    ((∀ a b, Reach (insertAll g crossings) a b) ↔
+      ∀ a b, Reach (insertAll (EmptyGraph W) bridges) (label a) (label b)) := by
+  have h := quotient_exact sg (q := EmptyGraph W) (fun {_ _} e => False.elim e)
+    label (fun a b => (classes a b).trans empty_reach.symm) crossings
+  exact ⟨(exact_forest sg crossings fresh).trans ((and_iff_right hf).trans h.1),
+    ⟨fun p a b => (h.2 a b).mp (p a b), fun p a b => (h.2 a b).mpr (p a b)⟩⟩
+def productAdj (adj : Graph V) : Graph (Bool × V) :=
+  fun a b => (a.1 = b.1 ∧ adj a.2 b.2) ∨ (a.1 ≠ b.1 ∧ a.2 = b.2)
+set_option maxHeartbeats 600000000 in
+theorem crossing_iff_same_site (adj : Graph V) {a b : Bool × V} (h : a.1 ≠ b.1) :
+    productAdj adj a b ↔ a.2 = b.2 := by simp [productAdj, h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem insertAll_iff (g : Graph V) (es : List (V × V)) (x y : V) :
+    insertAll g es x y ↔ g x y ∨ ∃ e ∈ es, PairEdge e.1 e.2 x y := by
+  induction es generalizing g with
+  | nil => simp [insertAll]
+  | cons e es ih =>
+    obtain ⟨a,b⟩ := e
+    rw [insertAll, ih]
+    simp only [insert, List.mem_cons]
+    constructor
+    · rintro ((h | h) | ⟨f,hf,h⟩)
+      · exact Or.inl h
+      · exact Or.inr ⟨(a,b),Or.inl rfl,h⟩
+      · exact Or.inr ⟨f,Or.inr hf,h⟩
+    · rintro (h | ⟨f,rfl | hf,h⟩)
+      · exact Or.inl (Or.inl h)
+      · exact Or.inl (Or.inr h)
+      · exact Or.inr ⟨f,hf,h⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem fresh_of_nodup {g : Graph V} (es : List (V × V)) (unique : es.Nodup)
+    (base : ∀ e ∈ es, ¬ g e.1 e.2)
+    (indep : ∀ e ∈ es, ∀ f ∈ es, PairEdge e.1 e.2 f.1 f.2 → e = f) :
+    Fresh g es := by
+  induction es generalizing g with
+  | nil => trivial
+  | cons e es ih =>
+    obtain ⟨a,b⟩ := e
+    obtain ⟨new, nad⟩ := List.nodup_cons.mp unique
+    refine ⟨base (a,b) (by simp), ih nad ?_ ?_⟩
+    · intro e he
+      rintro (h | h)
+      · exact base e (by simp [he]) h
+      · have eq := indep (a,b) (by simp) e (by simp [he]) h
+        exact new (eq.symm ▸ he)
+    · intro e he f hf h
+      exact indep e (by simp [he]) f (by simp [hf]) h
+abbrev Selected (P : Bool → V → Prop) := { v : Bool × V // P v.1 v.2 }
+def layerGraph (P : Bool → V → Prop) (adj : Graph V) : Graph (Selected P) :=
+  fun a b => a.val.1 = b.val.1 ∧ adj a.val.2 b.val.2
+def fullGraph (P : Bool → V → Prop) (adj : Graph V) : Graph (Selected P) :=
+  fun a b => productAdj adj a.val b.val
+def Rung (P : Bool → V → Prop) (e : Selected P × Selected P) : Prop :=
+  e.1.val.1 = false ∧ e.2.val.1 = true ∧ e.1.val.2 = e.2.val.2
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem layer_sym {P : Bool → V → Prop} {adj : Graph V} (s : Undirected adj) :
+    Undirected (layerGraph P adj) := by
+  intro a b h
+  exact ⟨h.1.symm,s h.2⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem exact_cube_edges {P : Bool → V → Prop} (adj : Graph V)
+    (crossings : List (Selected P × Selected P))
+    (complete : ∀ e, e ∈ crossings ↔ Rung P e) :
+    insertAll (layerGraph P adj) crossings = fullGraph P adj := by
+  funext x y
+  apply propext
+  rw [insertAll_iff]
+  change (layerGraph P adj x y ∨ ∃ e ∈ crossings, PairEdge e.1 e.2 x y) ↔
+    (layerGraph P adj x y ∨ (x.val.1 ≠ y.val.1 ∧ x.val.2 = y.val.2))
+  constructor
+  · rintro (h | ⟨⟨a,b⟩,he,h⟩)
+    · exact Or.inl h
+    · obtain ⟨ha,hb,hs⟩ := (complete (a,b)).mp he
+      apply Or.inr
+      rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+      · exact ⟨by rw [ha,hb]; decide, hs⟩
+      · exact ⟨by rw [ha,hb]; decide, hs.symm⟩
+  · rintro (h | ⟨h,s⟩)
+    · exact Or.inl h
+    · cases hx : x.val.1 <;> cases hy : y.val.1
+      · exact False.elim (h (hx.trans hy.symm))
+      · exact Or.inr ⟨(x,y),(complete (x,y)).mpr ⟨hx,hy,s⟩,Or.inl ⟨rfl,rfl⟩⟩
+      · exact Or.inr ⟨(y,x),(complete (y,x)).mpr ⟨hy,hx,s.symm⟩,Or.inr ⟨rfl,rfl⟩⟩
+      · exact False.elim (h (hx.trans hy.symm))
+set_option maxHeartbeats 600000000 in
+theorem cube_gluing {P : Bool → V → Prop} {adj : Graph V}
+    (s : Undirected adj) (hf : Forest (layerGraph P adj))
+    (label : Selected P → W)
+    (classes : ∀ a b, Reach (layerGraph P adj) a b ↔ label a = label b)
+    (crossings : List (Selected P × Selected P)) (unique : crossings.Nodup)
+    (complete : ∀ e, e ∈ crossings ↔ Rung P e) :
+    let bridges := crossings.map fun (a,b) => (label a,label b)
+    (Forest (fullGraph P adj) ↔ Safe (EmptyGraph W) bridges) ∧
+    ((∀ a b, Reach (fullGraph P adj) a b) ↔
+      ∀ a b, Reach (insertAll (EmptyGraph W) bridges) (label a) (label b)) := by
+  have fresh : Fresh (layerGraph P adj) crossings := by
+    apply fresh_of_nodup crossings unique
+    · intro e h base
+      obtain ⟨ha,hb,_⟩ := (complete e).mp h
+      have hxy := base.1
+      rw [ha,hb] at hxy
+      cases hxy
+    · rintro ⟨a,b⟩ e ⟨c,d⟩ f h
+      have ha := ((complete (a,b)).mp e).1
+      have hd := ((complete (c,d)).mp f).2.1
+      rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+      · rfl
+      · have x := ha.symm.trans hd
+        cases x
+  have result := gluing (layer_sym s) hf label classes crossings fresh
+  rw [exact_cube_edges adj crossings complete] at result
+  exact result
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem reach_classes {g : Graph V} (s : Undirected g) (a b : V) :
+    Reach g a b ↔ (fun v => Reach g a v) = (fun v => Reach g b v) := by
+  constructor
+  · intro p
+    funext x
+    exact propext ⟨fun q => (p.reverse s).trans q, fun q => p.trans q⟩
+  · intro h
+    have h₁ := congrFun h b
+    exact h₁.symm ▸ Reach.refl b
+set_option maxHeartbeats 600000000 in
+theorem cube_gluing_canonical {P : Bool → V → Prop} {adj : Graph V}
+    (s : Undirected adj) (hf : Forest (layerGraph P adj))
+    (crossings : List (Selected P × Selected P)) (unique : crossings.Nodup)
+    (complete : ∀ e, e ∈ crossings ↔ Rung P e) :
+    let label := fun a b => Reach (layerGraph P adj) a b
+    let bridges := crossings.map fun (a,b) => (label a,label b)
+    (Forest (fullGraph P adj) ↔ Safe (EmptyGraph (Selected P → Prop)) bridges) ∧
+    ((∀ a b, Reach (fullGraph P adj) a b) ↔
+      ∀ a b, Reach (insertAll (EmptyGraph (Selected P → Prop)) bridges) (label a) (label b)) :=
+  cube_gluing s hf (fun a b => Reach (layerGraph P adj) a b)
+    (reach_classes (layer_sym s)) crossings unique complete
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rung_sites_independent {P : Bool → V → Prop} {adj : Graph V}
+    (sym : Undirected adj) (loopless : ∀ v, ¬ adj v v)
+    (forest : Forest (fullGraph P adj))
+    {a b c d : Selected P} (ab : Rung P (a,b)) (cd : Rung P (c,d)) :
+    ¬ adj a.val.2 c.val.2 := by
+  intro ac
+  obtain ⟨a0,b1,sab⟩ := ab
+  obtain ⟨c0,d1,scd⟩ := cd
+  have different : a.val.2 ≠ c.val.2 := by
+    intro eq
+    exact loopless _ (eq ▸ ac)
+  have neq_ab : a ≠ b := by
+    intro eq
+    have eq' := congrArg (fun (x : Selected P) => x.val.1) eq
+    rw [a0,b1] at eq'
+    cases eq'
+  have neq_ac : a ≠ c := fun h => different (congrArg (fun (x : Selected P) => x.val.2) h)
+  have neq_bd : b ≠ d := by
+    intro eq
+    exact different (sab.trans ((congrArg (fun (x : Selected P) => x.val.2) eq).trans scd.symm))
+  have eab : fullGraph P adj a b := Or.inr
+    ⟨by rw [a0,b1]; decide,sab⟩
+  have eac : fullGraph P adj a c := Or.inl ⟨a0.trans c0.symm,ac⟩
+  have ecd : fullGraph P adj c d := Or.inr
+    ⟨by rw [c0,d1]; decide,scd⟩
+  have edb : fullGraph P adj d b := Or.inl
+    ⟨d1.trans b1.symm, by rw [← sab, ← scd]; exact sym ac⟩
+  have qac : erase (fullGraph P adj) a b a c := ⟨eac, by
+    rintro (⟨_,h⟩ | ⟨h,_⟩)
+    · have ha' := congrArg (fun (x : Selected P) => x.val.1) h
+      rw [c0,b1] at ha'
+      cases ha'
+    · exact neq_ab h⟩
+  have qcd : erase (fullGraph P adj) a b c d := ⟨ecd, by
+    rintro (⟨h,_⟩ | ⟨_,h⟩)
+    · exact neq_ac h.symm
+    · have hd := congrArg (fun (x : Selected P) => x.val.1) h
+      rw [d1,a0] at hd
+      cases hd⟩
+  have qdb : erase (fullGraph P adj) a b d b := ⟨edb, by
+    rintro (⟨h,_⟩ | ⟨h,_⟩)
+    · have hd := congrArg (fun (x : Selected P) => x.val.1) h
+      rw [d1,a0] at hd
+      cases hd
+    · exact neq_bd h.symm⟩
+  exact forest _ _ eab ((Reach.edge qac).trans ((Reach.edge qcd).trans (Reach.edge qdb)))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem degree_bound (internal : Nat) (otherSelected : Bool) :
+    internal + otherSelected.toNat ≤ 2 ↔
+      internal ≤ 2 ∧ (otherSelected = true → internal ≤ 1) := by
+  cases otherSelected <;> simp <;> omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem sum_lower_of_all (counts : List Nat) (k : Nat)
+    (h : ∀ c ∈ counts, k ≤ c) : k * counts.length ≤ counts.sum := by
+  induction counts with
+  | nil => simp
+  | cons c cs ih =>
+    have h₁ := h c (by simp)
+    have h₂ := ih (fun x hx => h x (by simp [hx]))
+    simp only [List.length_cons, List.sum_cons, Nat.mul_add, Nat.mul_one]
+    omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem seven_dim_cut_budget (counts : List Nat) (dim : counts.length = 7)
+    (steps : counts.sum = 51) : ∃ c ∈ counts, c ≤ 7 := by
+  apply Classical.byContradiction
+  intro no
+  have h := sum_lower_of_all counts 8 (fun c hc => by
+    have h₁ : ¬ c ≤ 7 := fun le => no ⟨c,hc,le⟩
+    omega)
+  omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem sum_pointwise_add (keys : List Nat) (f g : Nat → Nat) :
+    (keys.map fun i => f i + g i).sum = (keys.map f).sum + (keys.map g).sum := by
+  induction keys with
+  | nil => simp
+  | cons a tail ih => simp only [List.map_cons, List.sum_cons, ih]; omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem indicators_count (keys : List Nat) (i : Nat) :
+    (keys.map fun j => if i = j then 1 else 0).sum = keys.count i := by
+  induction keys with
+  | nil => simp
+  | cons j js ih =>
+    by_cases h : i = j
+    · subst j
+      simp [List.count_cons_self, ih, Nat.add_comm]
+    · simp [h, List.count_cons_of_ne (Ne.symm h), ih]
+set_option maxHeartbeats 600000000 in
+theorem count_once (keys : List Nat) (a : Nat) (uniq : keys.Nodup)
+    (has : a ∈ keys) : keys.count a = 1 := by
+  induction keys with
+  | nil => simp at has
+  | cons k ks ih =>
+    obtain ⟨notin,nodup⟩ := List.nodup_cons.mp uniq
+    rcases List.mem_cons.mp has with rfl | mem
+    · simp [List.count_cons_self, List.count_eq_zero_of_not_mem notin]
+    · have ne : k ≠ a := fun e => notin (e.symm ▸ mem)
+      rw [List.count_cons_of_ne ne, ih nodup mem]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem tally_total (keys flips : List Nat)
+    (keysUnique : keys.Nodup) (covered : ∀ a ∈ flips, a ∈ keys) :
+    (keys.map fun i => flips.count i).sum = flips.length := by
+  induction flips with
+  | nil => induction keys <;> simp_all
+  | cons a rest ih =>
+    have ha := covered a (by simp)
+    have hRest := ih (fun x hx => covered x (by simp [hx]))
+    have once : keys.count a = 1 := count_once keys a keysUnique ha
+    simp only [List.count_cons, beq_iff_eq, List.length_cons]
+    rw [sum_pointwise_add, hRest, indicators_count, once]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem exists_sparse_coordinate (flips : List Nat) (len : flips.length = 51)
+    (valid : ∀ i ∈ flips, i < 7) : ∃ i < 7, flips.count i ≤ 7 := by
+  let keys := List.range 7
+  let counts := keys.map fun i => flips.count i
+  have hsum : counts.sum = 51 :=
+    (tally_total keys flips List.nodup_range
+      (fun i hi => List.mem_range.mpr (valid i hi))).trans len
+  have hlen : counts.length = 7 := by simp [counts, keys]
+  obtain ⟨c, mem, le⟩ := seven_dim_cut_budget counts hlen hsum
+  obtain ⟨i, hi, rfl⟩ := List.mem_map.mp mem
+  exact ⟨i, List.mem_range.mp hi, le⟩
+abbrev Word (n : Nat) := Fin n → Bool
+def FlipAt {n : Nat} (a b : Word n) (i : Fin n) : Prop :=
+  a i ≠ b i ∧ ∀ j, j ≠ i → a j = b j
+def wordAdj {n : Nat} (a b : Word n) : Prop :=
+  ∃ i, FlipAt a b i
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem wordAdj_sym (n : Nat) : Undirected (@wordAdj n) := by
+  rintro a b ⟨i, h, same⟩
+  exact ⟨i, Ne.symm h, fun j neq => (same j neq).symm⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem wordAdj_loopless (n : Nat) (a : Word n) : ¬ wordAdj a a := by
+  rintro ⟨i, h, _⟩
+  exact h rfl
+def splitWord {n : Nat} (a : Word (n+1)) : Bool × Word n :=
+  (a 0, fun i => a i.succ)
+def joinWord {n : Nat} (a : Bool × Word n) : Word (n+1) :=
+  Fin.cases a.1 a.2
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_join {n : Nat} (a : Bool × Word n) : splitWord (joinWord a) = a := by
+  obtain ⟨b, x⟩ := a
+  simp [splitWord, joinWord]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem join_split {n : Nat} (a : Word (n+1)) : joinWord (splitWord a) = a := by
+  funext i
+  refine Fin.cases ?_ (fun j => ?_) i <;> simp [joinWord, splitWord]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_word_adj {n : Nat} (a b : Word (n+1)) :
+    wordAdj a b ↔ productAdj (@wordAdj n) (splitWord a) (splitWord b) := by
+  change (∃ i, FlipAt a b i) ↔
+    (a 0 = b 0 ∧ ∃ i : Fin n, FlipAt (fun j => a j.succ) (fun j => b j.succ) i) ∨
+    (a 0 ≠ b 0 ∧ (fun j : Fin n => a j.succ) = (fun j : Fin n => b j.succ))
+  constructor
+  · rintro ⟨i,h⟩
+    revert h
+    refine Fin.cases ?_ (fun j => ?_) i
+    · intro ⟨neq,same⟩
+      exact Or.inr ⟨neq, funext fun j => same j.succ j.succ_ne_zero⟩
+    · intro ⟨neq,same⟩
+      exact Or.inl ⟨same 0 j.succ_ne_zero.symm, j, neq,
+        fun k h => same k.succ (fun eq => h (Fin.succ_inj.mp eq))⟩
+  · rintro (⟨same, i, neq, rest⟩ | ⟨neq, same⟩)
+    · refine ⟨i.succ,neq,fun j => ?_⟩
+      refine Fin.cases (fun _ => same) (fun k h => ?_) j
+      exact rest k (fun eq => h (congrArg Fin.succ eq))
+    · refine ⟨0,neq,fun j => ?_⟩
+      refine Fin.cases (fun h => False.elim (h rfl)) (fun k _ => ?_) j
+      exact congrFun same k
+def swapZero {n : Nat} (i j : Fin (n+1)) : Fin (n+1) :=
+  if j = 0 then i else if j = i then 0 else j
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swapZero_invol {n : Nat} (i j : Fin (n+1)) :
+    swapZero i (swapZero i j) = j := by
+  by_cases j0 : j = 0
+  · subst j
+    by_cases i0 : i = 0 <;> simp [swapZero, i0]
+  · by_cases ji : j = i
+    · subst j; simp [swapZero, j0]
+    · simp [swapZero, j0, ji]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swapZero_inj {n : Nat} (i : Fin (n+1)) {j k : Fin (n+1)}
+    (h : swapZero i j = swapZero i k) : j = k := by
+  simpa only [swapZero_invol] using congrArg (swapZero i) h
+def swapWord {n : Nat} (i : Fin (n+1)) (a : Word (n+1)) : Word (n+1) :=
+  fun j => a (swapZero i j)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swap_flip {n : Nat} (i : Fin (n+1)) {a b : Word (n+1)} {j : Fin (n+1)}
+    (h : FlipAt a b j) : FlipAt (swapWord i a) (swapWord i b) (swapZero i j) := by
+  constructor
+  · simpa [swapWord, swapZero_invol] using h.1
+  · intro k neq
+    apply h.2
+    intro eq
+    apply neq
+    apply swapZero_inj i
+    simpa only [swapZero_invol] using eq
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swapWord_invol {n : Nat} (i : Fin (n+1)) (a : Word (n+1)) :
+    swapWord i (swapWord i a) = a := by
+  funext k
+  simp [swapWord, swapZero_invol]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swap_adj {n : Nat} (i : Fin (n+1)) (a b : Word (n+1)) :
+    wordAdj (swapWord i a) (swapWord i b) ↔ wordAdj a b := by
+  constructor
+  · rintro ⟨j,h⟩
+    refine ⟨swapZero i j, ?_⟩
+    simpa only [swapWord_invol] using swap_flip i h
+  · rintro ⟨j,h⟩
+    exact ⟨swapZero i j,swap_flip i h⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem arbitrary_cut_adj {n : Nat} (i : Fin (n+1)) (a b : Word (n+1)) :
+    wordAdj a b ↔
+      productAdj (@wordAdj n) (splitWord (swapWord i a)) (splitWord (swapWord i b)) :=
+  (swap_adj i a b).symm.trans (split_word_adj _ _)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem unique_flip {n : Nat} {a b : Word n} {i j : Fin n}
+    (hi : FlipAt a b i) (hj : FlipAt a b j) : i = j := by
+  apply Classical.byContradiction
+  intro neq
+  exact hi.1 (hj.2 i neq)
+inductive WalkFlips (n : Nat) : Word n → List (Word n) → List Nat → Prop where
+  | nil (a) : WalkFlips n a [] []
+  | cons {a b tail flips} (i : Fin n) (h : FlipAt a b i)
+      (rest : WalkFlips n b tail flips) : WalkFlips n a (b :: tail) (i.val :: flips)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem WalkFlips.length_and_range {n : Nat} {a : Word n}
+    {tail : List (Word n)} {flips : List Nat} (w : WalkFlips n a tail flips) :
+    flips.length = tail.length ∧ ∀ i ∈ flips, i < n := by
+  induction w with
+  | nil _ => simp
+  | cons j h _ ih =>
+    refine ⟨by simp [ih.1], ?_⟩
+    intro i original
+    rcases List.mem_cons.mp original with rfl | mem
+    · exact j.isLt
+    · exact ih.2 i mem
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7_walk_cut {a : Word 7} {tail : List (Word 7)} {flips : List Nat}
+    (w : WalkFlips 7 a tail flips) (len : tail.length = 51) :
+    ∃ i < 7, flips.count i ≤ 7 :=
+  exists_sparse_coordinate flips (w.length_and_range.1.trans len) w.length_and_range.2
+def changes : Bool → List Bool → Nat
+  | _, [] => 0
+  | b, c :: rest => (if b = c then 0 else 1) + changes c rest
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem WalkFlips.crosses {n : Nat} {a : Word n}
+    {tail : List (Word n)} {flips : List Nat} (w : WalkFlips n a tail flips) (i : Fin n) :
+    changes (a i) (tail.map fun x => x i) = flips.count i.val := by
+  induction w with
+  | nil _ => rfl
+  | @cons a b rest fs j h _ ih =>
+    by_cases eq : j = i
+    · subst j
+      simp [changes, h.1, ih, List.count_cons_self, Nat.add_comm]
+    · have nv : j.val ≠ i.val := fun h => eq (Fin.ext h)
+      simp [changes, h.2 i (Ne.symm eq), ih, List.count_cons_of_ne nv]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7_walk_crossings {a : Word 7} {tail : List (Word 7)} {flips : List Nat}
+    (w : WalkFlips 7 a tail flips) (len : tail.length = 51) :
+    ∃ i : Fin 7, changes (a i) (tail.map fun x => x i) ≤ 7 := by
+  obtain ⟨i, bound, count⟩ := q7_walk_cut w len
+  exact ⟨⟨i,bound⟩, (w.crosses ⟨i,bound⟩).symm ▸ count⟩
+def newRuns (side : Bool) : Bool → List Bool → Nat
+  | _, [] => 0
+  | b, c :: rest => (if b ≠ c ∧ c = side then 1 else 0) + newRuns side c rest
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem run_balance (b : Bool) (tail : List Bool) :
+    newRuns b b tail ≤ newRuns (!b) b tail ∧
+    newRuns (!b) b tail ≤ newRuns b b tail + 1 := by
+  induction tail generalizing b with
+  | nil => simp [newRuns]
+  | cons c rest ih =>
+    cases b <;> cases c
+    · simpa [newRuns] using ih false
+    · have h := ih true
+      simp [newRuns] at h ⊢
+      omega
+    · have h := ih false
+      simp [newRuns] at h ⊢
+      omega
+    · simpa [newRuns] using ih true
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem run_sum (b : Bool) (tail : List Bool) :
+    newRuns b b tail + newRuns (!b) b tail = changes b tail := by
+  induction tail generalizing b with
+  | nil => simp [newRuns, changes]
+  | cons c rest ih =>
+    cases b <;> cases c
+    · simpa [newRuns, changes] using ih false
+    · have h := ih true
+      simp [newRuns, changes] at h ⊢
+      omega
+    · have h := ih false
+      simp [newRuns, changes] at h ⊢
+      omega
+    · simpa [newRuns, changes] using ih true
+def runs (side b : Bool) (tail : List Bool) : Nat :=
+  (if side = b then 1 else 0) + newRuns side b tail
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem at_most_four_runs (b : Bool) (tail : List Bool) (k : changes b tail ≤ 7) :
+    ∀ side, runs side b tail ≤ 4 := by
+  intro side
+  have h := run_sum b tail
+  obtain ⟨le₁,le₂⟩ := run_balance b tail
+  cases b <;> cases side <;> simp [runs] at * <;> omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7_at_most_four_runs_per_side
+    {a : Word 7} {tail : List (Word 7)} {flips : List Nat}
+    (w : WalkFlips 7 a tail flips) (len : tail.length = 51) :
+    ∃ i : Fin 7, ∀ side, runs side (a i) (tail.map fun x => x i) ≤ 4 := by
+  obtain ⟨i,hi⟩ := q7_walk_crossings w len
+  exact ⟨i, at_most_four_runs _ _ hi⟩
+end SnakeCut
+end
+section
+namespace SnakeOneCrossing
+open SnakeCut
+def Ordered {V : Type} (g : Graph V) {edges : Nat} (p : Fin (edges+1) → V) : Prop :=
+  Function.Injective p ∧ ∀ i j, g (p i) (p j) ↔ i.val+1=j.val ∨ j.val+1=i.val
+def leftIndex {a b : Nat} (i : Fin (a+1)) : Fin (a+1+b+1) := ⟨i.val,by omega⟩
+def rightIndex {a b : Nat} (j : Fin (b+1)) : Fin (a+1+b+1) := ⟨a+1+j.val,by omega⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem decompose {V : Type} {g : Graph V} {a b : Nat}
+    (p : Fin (a+1+b+1) → Bool × V)
+    (snake : Ordered (productAdj g) p)
+    (side : Bool)
+    (leftSide : ∀ i : Fin (a+1), (p (leftIndex i)).1 = side)
+    (rightSide : ∀ j : Fin (b+1), (p (rightIndex j)).1 = !side) :
+    let l := fun i : Fin (a+1) => (p (leftIndex i)).2
+    let r := fun j : Fin (b+1) => (p (rightIndex j)).2
+    Ordered g l ∧ Ordered g r ∧
+      ∀ i j, l i = r j ↔ i.val=a ∧ j.val=0 := by
+  dsimp
+  refine ⟨⟨?_,?_⟩,⟨?_,?_⟩,?_⟩
+  · intro i j h
+    have he := Prod.ext ((leftSide i).trans (leftSide j).symm) h
+    have indices := snake.1 he
+    apply Fin.ext
+    exact congrArg (fun i : Fin (a+1+b+1) => i.val) indices
+  · intro i j
+    have adj := snake.2 (leftIndex i) (leftIndex j)
+    rw [productAdj,leftSide i,leftSide j] at adj
+    simpa [leftIndex] using adj
+  · intro i j h
+    have he := Prod.ext ((rightSide i).trans (rightSide j).symm) h
+    have indices := congrArg Fin.val (snake.1 he)
+    simp only [rightIndex] at indices
+    apply Fin.ext
+    omega
+  · intro i j
+    have adj := snake.2 (rightIndex i) (rightIndex j)
+    rw [productAdj,rightSide i,rightSide j] at adj
+    simp [rightIndex] at adj
+    constructor
+    · intro x
+      have e := adj.mp x
+      omega
+    · intro x
+      exact adj.mpr (by omega)
+  · intro i j
+    have adj := snake.2 (leftIndex i) (rightIndex j)
+    rw [productAdj,leftSide i,rightSide j] at adj
+    have notSame : side ≠ !side := by cases side <;> decide
+    simp only [notSame, false_and, false_or, leftIndex, rightIndex] at adj
+    constructor
+    · intro h
+      have ns := adj.mp ⟨notSame,h⟩
+      have bound := i.isLt
+      omega
+    · intro h
+      exact (adj.mpr (by omega)).2
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem possible_lengths (a b : Nat)
+    (total : a+b+1=51) (ha : a≤26) (hb : b≤26) (orient : a ≤ b) :
+    (a=24 ∧ b=26) ∨ (a=25 ∧ b=25) := by omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem no_change_constant (side : Bool) (tail : List Bool) :
+    changes side tail = 0 ↔ ∀ b ∈ tail, b=side := by
+  induction tail generalizing side with
+  | nil => simp [changes]
+  | cons b tail ih =>
+    by_cases eq : side=b
+    · subst b
+      simp [changes,ih]
+    · simp [changes,eq,Ne.symm eq]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem replicate_of_constant (side : Bool) (tail : List Bool)
+    (constant : ∀ x ∈ tail, x=side) : tail = List.replicate tail.length side := by
+  induction tail with
+  | nil => rfl
+  | cons x tail ih =>
+    have e : x = side := constant x (by simp)
+    have f := ih (fun x hx => constant x (by simp [hx]))
+    rw [List.length_cons,List.replicate_succ,e,←f]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem one_change_split (side : Bool) (tail : List Bool)
+    (h : changes side tail = 1) :
+    ∃ m k, tail = List.replicate m side ++ List.replicate (k+1) (!side) := by
+  induction tail generalizing side with
+  | nil => simp [changes] at h
+  | cons b tail ih =>
+    by_cases eq : side=b
+    · subst b
+      obtain ⟨m,k,shape⟩ := ih side (by simpa [changes] using h)
+      exact ⟨m+1,k,by simp [List.replicate_succ,shape]⟩
+    · have other : b = !side := by cases side <;> cases b <;> simp_all
+      subst b
+      have z : changes (!side) tail = 0 := by cases side <;> simp [changes] at h ⊢ <;> omega
+      have const := (no_change_constant (!side) tail).mp z
+      have rep := replicate_of_constant (!side) tail const
+      exact ⟨0,tail.length,by simp only [List.replicate_zero,List.nil_append,List.replicate_succ,←rep]⟩
+def sideSequence {V : Type} {e : Nat} (p : Fin (e+1) → Bool × V) : List Bool :=
+  List.ofFn fun i : Fin e => (p ⟨i.val+1,by omega⟩).1
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_of_unique_crossing {V : Type} {g : Graph V} {e : Nat}
+    (p : Fin (e+1) → Bool × V) (snake : Ordered (productAdj g) p)
+    (one : changes (p 0).1 (sideSequence p) = 1) :
+    ∃ a b : Nat, e = a+1+b ∧
+      ∃ (l : Fin (a+1) → V) (r : Fin (b+1) → V),
+        Ordered g l ∧ Ordered g r ∧
+        ∀ i j, l i = r j ↔ i.val=a ∧ j.val=0 := by
+  obtain ⟨a,b,shape⟩ := one_change_split _ _ one
+  have len := congrArg List.length shape
+  simp only [sideSequence,List.length_ofFn,List.length_append,List.length_replicate] at len
+  let q : Fin (a+1+b+1) → Bool × V := fun i => p ⟨i.val,by omega⟩
+  have oq : Ordered (productAdj g) q := by
+    constructor
+    · intro i j eq
+      apply Fin.ext
+      have h := snake.1 eq
+      exact congrArg (fun t : Fin (e+1) => t.val) h
+    · intro i j
+      exact snake.2 ⟨i.val,by omega⟩ ⟨j.val,by omega⟩
+  have front : ∀ i : Fin (a+1), (q (leftIndex i)).1 = (p 0).1 := by
+    intro i
+    have bound := i.isLt
+    cases n : i.val with
+    | zero =>
+      have h : (⟨i.val,by omega⟩ : Fin (e+1)) = 0 := Fin.ext n
+      change (p ⟨i.val,by omega⟩).1 = (p 0).1
+      rw [h]
+    | succ d =>
+      have ld : d < a := by omega
+      have de : d < e := by omega
+      have atPos := congrArg (fun xs : List Bool => xs[d]?) shape
+      simp only [sideSequence,List.getElem?_ofFn,dif_pos de] at atPos
+      rw [List.getElem?_append_left (by simpa only [List.length_replicate] using ld),
+        List.getElem?_replicate,if_pos ld] at atPos
+      change (p ⟨i.val,by omega⟩).1 = (p 0).1
+      have eq : (⟨i.val,by omega⟩ : Fin (e+1)) = ⟨d+1,by omega⟩ := Fin.ext n
+      rw [eq]
+      exact Option.some.inj atPos
+  have back : ∀ j : Fin (b+1), (q (rightIndex j)).1 = !(p 0).1 := by
+    intro j
+    have bound := j.isLt
+    have ae : a+j.val < e := by omega
+    have atPos := congrArg (fun xs : List Bool => xs[a+j.val]?) shape
+    simp only [sideSequence,List.getElem?_ofFn,dif_pos ae] at atPos
+    rw [List.getElem?_append_right (by simp),
+      List.length_replicate,List.getElem?_replicate] at atPos
+    have trimmed : a + j.val - a < b+1 := by omega
+    rw [if_pos trimmed] at atPos
+    change (p ⟨a+1+j.val,by omega⟩).1 = !(p 0).1
+    have eq : (⟨a+1+j.val,by omega⟩ : Fin (e+1)) = ⟨a+j.val+1,by omega⟩ := Fin.ext (by change a+1+j.val = a+j.val+1; omega)
+    rw [eq]
+    exact Option.some.inj atPos
+  exact ⟨a,b,by omega,_,_,decompose q oq _ front back⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem word_split_of_unique_crossing {n e : Nat}
+    (axis : Fin (n+1)) (w : Fin (e+1) → Word (n+1))
+    (snake : Ordered (@wordAdj (n+1)) w)
+    (one : changes (splitWord (swapWord axis (w 0))).1
+      (sideSequence (fun i => splitWord (swapWord axis (w i)))) = 1) :
+    ∃ a b : Nat, e=a+1+b ∧
+      ∃ (l : Fin (a+1) → Word n) (r : Fin (b+1) → Word n),
+        Ordered (@wordAdj n) l ∧ Ordered (@wordAdj n) r ∧
+        ∀ i j, l i = r j ↔ i.val=a ∧ j.val=0 := by
+  let p := fun i => splitWord (swapWord axis (w i))
+  have ordered : Ordered (productAdj (@wordAdj n)) p := by
+    constructor
+    · intro i j eq
+      apply snake.1
+      have eq' := congrArg (@joinWord n) eq
+      change joinWord (splitWord (swapWord axis (w i))) =
+        joinWord (splitWord (swapWord axis (w j))) at eq'
+      simp only [join_split] at eq'
+      simpa only [swapWord_invol] using congrArg (swapWord axis) eq'
+    · intro i j
+      exact (arbitrary_cut_adj axis (w i) (w j)).symm.trans (snake.2 i j)
+  exact split_of_unique_crossing p ordered one
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem reverse_ordered {V : Type} {g : Graph V} {e : Nat} {p : Fin (e+1) → V}
+    (h : Ordered g p) : Ordered g (fun i => p i.rev) := by
+  constructor
+  · intro i j eq
+    exact Fin.rev_inj.mp (h.1 eq)
+  · intro i j
+    refine (h.2 i.rev j.rev).trans ?_
+    rw [Fin.val_rev, Fin.val_rev]
+    have hi := i.isLt
+    have hj := j.isLt
+    omega
+def RootedPair (n a b : Nat) : Prop :=
+  ∃ (l : Fin (a+1) → Word n) (r : Fin (b+1) → Word n),
+    Ordered (@wordAdj n) l ∧ Ordered (@wordAdj n) r ∧
+      ∀ i j, l i = r j ↔ i.val=0 ∧ j.val=0
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem reverse_for_pair {n a b : Nat} (l : Fin (a+1) → Word n) (r : Fin (b+1) → Word n)
+    (hl : Ordered (@wordAdj n) l) (hr : Ordered (@wordAdj n) r)
+    (overlap : ∀ i j, l i = r j ↔ i.val=a ∧ j.val=0) : RootedPair n a b := by
+  refine ⟨fun i => l i.rev, r, reverse_ordered hl, hr, ?_⟩
+  intro i j
+  apply (overlap i.rev j).trans
+  rw [Fin.val_rev]
+  have bound := i.isLt
+  omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rooted_pair_swap {n a b : Nat} : RootedPair n a b → RootedPair n b a := by
+  rintro ⟨l,r,hl,hr,h⟩
+  exact ⟨r,l,hr,hl,fun i j => by rw [eq_comm,h j i,and_comm]⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7_one_crossing_of_no_pairs
+    (cap : ∀ k (x : Fin (k+1) → Word 6), Ordered (@wordAdj 6) x → k≤26)
+    (no24_26 : ¬ RootedPair 6 24 26) (no25_25 : ¬ RootedPair 6 25 25)
+    (axis : Fin 7) (w : Fin 52 → Word 7) (snake : Ordered (@wordAdj 7) w) :
+    changes (splitWord (swapWord axis (w 0))).1
+      (sideSequence (fun i => splitWord (swapWord axis (w i)))) ≠ 1 := by
+  intro one
+  obtain ⟨a,b,len,l,r,hl,hr,overlap⟩ := word_split_of_unique_crossing axis w snake one
+  have ha := cap a l hl
+  have hb := cap b r hr
+  have pair := reverse_for_pair l r hl hr overlap
+  by_cases ordered : a ≤ b
+  · rcases possible_lengths a b (by omega) ha hb ordered with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · exact no24_26 pair
+    · exact no25_25 pair
+  · have swap := rooted_pair_swap pair
+    rcases possible_lengths b a (by omega) hb ha (by omega) with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · exact no24_26 swap
+    · exact no25_25 swap
+end SnakeOneCrossing
+end
+section
+namespace SnakeCrossingCaps
+open SnakeCut SnakeOneCrossing
+abbrev CapSix := ∀ k (x : Fin (k+1) → Word 6), Ordered (@wordAdj 6) x → k≤26
+set_option maxHeartbeats 600000000 in
+theorem cap_from_no_27 (excluded : ¬ RootedPair 6 27 0) : CapSix := by
+  intro k x good
+  apply Decidable.byContradiction
+  intro h
+  let front : Fin 28 → Fin (k+1) := fun i => ⟨i.val,by omega⟩
+  apply excluded
+  refine ⟨x ∘ front, fun _ => x 0, ⟨?_,?_⟩, ⟨?_,?_⟩, ?_⟩
+  · intro a b he
+    have e := good.1 he
+    exact Fin.ext (congrArg (fun j : Fin (k+1) => j.val) e)
+  · intro a b
+    exact good.2 (front a) (front b)
+  · intro a b _
+    have ha := a.isLt
+    have hb := b.isLt
+    exact Fin.ext (by omega)
+  · intro a b
+    have ha := a.isLt
+    have hb := b.isLt
+    simp only [wordAdj_loopless, false_iff]
+    omega
+  · intro a b
+    constructor
+    · intro he
+      have e := good.1 he
+      have ea : (front a).val = 0 := congrArg Fin.val e
+      have hb := b.isLt
+      exact ⟨ea,by omega⟩
+    · rintro ⟨ha,_⟩
+      have e : front a = 0 := Fin.ext ha
+      exact congrArg x e
+def count (axis : Fin 7) (w : Fin 52 → Word 7) : Nat :=
+  changes (splitWord (swapWord axis (w 0))).1
+    (sideSequence (fun i => splitWord (swapWord axis (w i))))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludes_zero (cap : CapSix) (axis : Fin 7) (w : Fin 52 → Word 7)
+    (snake : Ordered (@wordAdj 7) w) : count axis w ≠ 0 := by
+  intro hz
+  let p : Fin 52 → Bool × Word 6 := fun i => splitWord (swapWord axis (w i))
+  have allSide := (no_change_constant (p 0).1 (sideSequence p)).mp hz
+  have side (i : Fin 52) : (p i).1 = (p 0).1 := by
+    by_cases e : i.val = 0
+    · have same : i = 0 := Fin.ext e
+      exact congrArg (fun j => (p j).1) same
+    · have hi := i.isLt
+      let j : Fin 51 := ⟨i.val-1,by omega⟩
+      apply allSide
+      unfold sideSequence
+      apply List.mem_ofFn.mpr
+      refine ⟨j,?_⟩
+      have eq : (⟨j.val+1,by omega⟩ : Fin 52) = i := Fin.ext (by dsimp [j]; omega)
+      rw [eq]
+  have ordered : Ordered (@wordAdj 6) (fun i => (p i).2) := by
+    constructor
+    · intro i j he
+      apply snake.1
+      have e : p i = p j := Prod.ext ((side i).trans (side j).symm) he
+      have joined := congrArg (@joinWord 6) e
+      simp only [p,join_split] at joined
+      simpa only [swapWord_invol] using congrArg (swapWord axis) joined
+    · intro i j
+      have adj := (arbitrary_cut_adj axis (w i) (w j)).symm.trans (snake.2 i j)
+      change productAdj (@wordAdj 6) (p i) (p j) ↔ _ at adj
+      simpa [productAdj,side] using adj
+  have impossible := cap 51 (fun i => (p i).2) ordered
+  omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludes_one (cap : CapSix)
+    (no26_24 : ¬ RootedPair 6 26 24) (no25_25 : ¬ RootedPair 6 25 25)
+    (axis : Fin 7) (w : Fin 52 → Word 7) (snake : Ordered (@wordAdj 7) w) :
+    count axis w ≠ 1 :=
+  q7_one_crossing_of_no_pairs cap (fun h => no26_24 (rooted_pair_swap h)) no25_25 axis w snake
+end SnakeCrossingCaps
+end
+section
+namespace SnakeAllCrossings
+open SnakeCut SnakeOneCrossing SnakeCrossingCaps
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem actual_walk {n e : Nat} (w : Fin (e+1) → Word n)
+    (good : Ordered (@wordAdj n) w) (k offset : Nat) (bound : offset+k ≤ e) :
+    ∃ fs, WalkFlips n (w ⟨offset,by omega⟩)
+      (List.ofFn fun j : Fin k => w ⟨offset+j.val+1,by omega⟩) fs := by
+  induction k generalizing offset with
+  | zero => exact ⟨[],by simpa using WalkFlips.nil (w ⟨offset,by omega⟩)⟩
+  | succ k ih =>
+    obtain ⟨i,step⟩ := (good.2 ⟨offset,by omega⟩ ⟨offset+1,by omega⟩).mpr (.inl rfl)
+    have hk : offset+1+k ≤ e := by omega
+    obtain ⟨fs,trace⟩ := ih (offset+1) hk
+    refine ⟨i.val::fs,?_⟩
+    rw [List.ofFn_succ]
+    exact WalkFlips.cons i step (by
+      have same : (List.ofFn fun j : Fin k => w ⟨offset+j.succ.val+1,by omega⟩) =
+          (List.ofFn fun j : Fin k => w ⟨offset+1+j.val+1,by omega⟩) := by
+        apply congrArg List.ofFn
+        funext j
+        apply congrArg w
+        exact Fin.ext (by simp; omega)
+      simpa only [same, Fin.val_zero, Nat.add_zero] using trace)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem few_crossings (w : Fin 52 → Word 7)
+    (good : Ordered (@wordAdj 7) w) : ∃ axis, count axis w ≤ 7 := by
+  obtain ⟨fs,walk⟩ := actual_walk w good 51 0 (by decide)
+  obtain ⟨axis,low⟩ := q7_walk_crossings walk List.length_ofFn
+  refine ⟨axis,?_⟩
+  simpa [count, sideSequence, splitWord, swapWord, swapZero, List.map_ofFn] using low
+def CaseWitness (c : Nat) :=
+  ∃ (axis : Fin 7) (w : Fin 52 → Word 7), Ordered (@wordAdj 7) w ∧ count axis w = c
+set_option maxHeartbeats 600000000 in
+theorem certificateReduction
+    (cap : CapSix) (no26_24 : ¬ RootedPair 6 26 24) (no25_25 : ¬ RootedPair 6 25 25)
+    (rest : ∀ c,2 ≤ c → c ≤ 7 → ¬ CaseWitness c) :
+    ¬ ∃ w : Fin 52 → Word 7, Ordered (@wordAdj 7) w := by
+  rintro ⟨w,ordered⟩
+  obtain ⟨axis,low⟩ := few_crossings w ordered
+  have not0 := excludes_zero cap axis w ordered
+  have not1 := excludes_one cap no26_24 no25_25 axis w ordered
+  exact rest (count axis w) (by omega) low ⟨axis,w,ordered,rfl⟩
+end SnakeAllCrossings
+end
+section
+namespace SnakeTwoCrossings
+open SnakeCut SnakeOneCrossing SnakeCrossingCaps SnakeAllCrossings
+structure ThreeRuns (g : Graph V) (a b c : Nat) where
+  left : Fin (a+1) → V
+  middle : Fin (b+1) → V
+  right : Fin (c+1) → V
+  leftOrdered : Ordered g left
+  middleOrdered : Ordered g middle
+  rightOrdered : Ordered g right
+  leftOverlap : ∀ i j, left i = middle j ↔ i.val=a ∧ j.val=0
+  rightOverlap : ∀ j k, middle j = right k ↔ j.val=b ∧ k.val=0
+  separated : ∀ i k, left i ≠ right k ∧ ¬ g (left i) (right k)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem two_change_shape (s : Bool) (xs : List Bool) (h : changes s xs = 2) :
+    ∃ a b c, xs = List.replicate a s ++ List.replicate (b+1) (!s) ++ List.replicate (c+1) s := by
+  induction xs generalizing s with
+  | nil => simp [changes] at h
+  | cons x xs ih =>
+    by_cases hx : s=x
+    · subst x
+      obtain ⟨a,b,c,shape⟩ := ih s (by simpa [changes] using h)
+      exact ⟨a+1,b,c,by simp [List.replicate_succ,shape]⟩
+    · have other : x = !s := by cases s <;> cases x <;> simp_all
+      subst x
+      have htail : changes (!s) xs = 1 := by
+        have adj : s ≠ !s := by cases s <;> decide
+        simp only [changes,adj,if_false] at h
+        omega
+      obtain ⟨b,c,shape⟩ := one_change_split (!s) xs htail
+      exact ⟨0,b,c,by simp [shape,List.replicate_succ]⟩
+def atRun {e : Nat} (offset len : Nat) (bound : offset+len ≤ e)
+    (i : Fin (len+1)) : Fin (e+1) := ⟨offset+i.val,by omega⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem same_run {V : Type} {g : Graph V} {e len offset : Nat}
+    (p : Fin (e+1) → Bool × V) (good : Ordered (productAdj g) p)
+    (bound : offset+len ≤ e) (s : Bool)
+    (same : ∀ i : Fin (len+1), (p (atRun offset len bound i)).1=s) :
+    Ordered g (fun i : Fin (len+1) => (p (atRun offset len bound i)).2) := by
+  constructor
+  · intro i j eq
+    have all : p (atRun offset len bound i)=p (atRun offset len bound j) :=
+      Prod.ext ((same i).trans (same j).symm) eq
+    have ix := congrArg (fun j : Fin (e+1) => j.val) (good.1 all)
+    change offset+i.val = offset+j.val at ix
+    exact Fin.ext (by omega)
+  · intro i j
+    have rel := good.2 (atRun offset len bound i) (atRun offset len bound j)
+    rw [productAdj,same i,same j] at rel
+    simp [atRun] at rel
+    exact rel.trans (by omega)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem neighbor_runs {V : Type} {g : Graph V} {e a b offset : Nat}
+    (p : Fin (e+1) → Bool × V) (good : Ordered (productAdj g) p)
+    (leftBound : offset+a ≤ e) (rightBound : offset+a+1+b ≤ e)
+    (s : Bool)
+    (leftSide : ∀ i : Fin (a+1), (p (atRun offset a leftBound i)).1=s)
+    (rightSide : ∀ j : Fin (b+1), (p (atRun (offset+a+1) b rightBound j)).1= !s)
+    (i : Fin (a+1)) (j : Fin (b+1)) :
+    (p (atRun offset a leftBound i)).2 = (p (atRun (offset+a+1) b rightBound j)).2 ↔
+      i.val=a ∧ j.val=0 := by
+  have rel := good.2 (atRun offset a leftBound i) (atRun (offset+a+1) b rightBound j)
+  have diff : s ≠ !s := by cases s <;> decide
+  rw [productAdj,leftSide i,rightSide j] at rel
+  simp [diff, atRun] at rel
+  exact rel.trans (by have hi := i.isLt; omega)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem apart_runs {V : Type} {g : Graph V} {e a c left right : Nat}
+    (p : Fin (e+1) → Bool × V) (good : Ordered (productAdj g) p)
+    (lb : left+a ≤ e) (rb : right+c ≤ e) (gap : left+a+1 < right)
+    (s : Bool)
+    (sameL : ∀ i : Fin (a+1), (p (atRun left a lb i)).1=s)
+    (sameR : ∀ k : Fin (c+1), (p (atRun right c rb k)).1=s)
+    (i : Fin (a+1)) (k : Fin (c+1)) :
+    (p (atRun left a lb i)).2 ≠ (p (atRun right c rb k)).2 ∧
+      ¬ g (p (atRun left a lb i)).2 (p (atRun right c rb k)).2 := by
+  have hi := i.isLt
+  constructor
+  · intro h
+    have both : p (atRun left a lb i) = p (atRun right c rb k) :=
+      Prod.ext ((sameL i).trans (sameR k).symm) h
+    have eq := congrArg (fun j : Fin (e+1) => j.val) (good.1 both)
+    change left+i.val = right+k.val at eq
+    omega
+  · intro h
+    have edge : productAdj g (p (atRun left a lb i)) (p (atRun right c rb k)) := by
+      rw [productAdj,sameL i,sameR k]
+      exact Or.inl ⟨rfl,h⟩
+    have v := (good.2 _ _).mp edge
+    change left+i.val+1=right+k.val ∨ right+k.val+1=left+i.val at v
+    omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem get_side {V : Type} {e : Nat} (p : Fin (e+1) → Bool × V)
+    (u : Fin (e+1)) (j : Nat) (hj : j+1=u.val)
+    {b : Bool} (lookup : (sideSequence p)[j]? = some b) : (p u).1=b := by
+  have h : j<e := by have := u.isLt; omega
+  rw [sideSequence,List.getElem?_ofFn,dif_pos h] at lookup
+  have eq : (⟨j+1,by omega⟩ : Fin (e+1)) = u := Fin.ext hj
+  rw [eq] at lookup
+  exact Option.some.inj lookup
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_two {V : Type} {g : Graph V} {e : Nat}
+    (p : Fin (e+1) → Bool × V) (good : Ordered (productAdj g) p)
+    (two : changes (p 0).1 (sideSequence p) = 2) :
+    ∃ a b c : Nat, e=a+b+c+2 ∧ Nonempty (ThreeRuns g a b c) := by
+  let side := (p 0).1
+  obtain ⟨a,b,c,shape⟩ := two_change_shape side (sideSequence p) two
+  have count := congrArg List.length shape
+  simp only [sideSequence,List.length_ofFn,List.length_append,List.length_replicate] at count
+  have lb : 0+a ≤ e := by omega
+  have mb : 0+a+1+b ≤ e := by omega
+  have rb : (0+a+1)+b+1+c ≤ e := by omega
+  let l := fun i => (p (atRun 0 a lb i)).2
+  let m := fun j => (p (atRun (0+a+1) b mb j)).2
+  let r := fun k => (p (atRun ((0+a+1)+b+1) c rb k)).2
+  have leftSide (i : Fin (a+1)) : (p (atRun 0 a lb i)).1=side := by
+    cases h : i.val with
+    | zero =>
+      have eq : atRun 0 a lb i = 0 := Fin.ext (by simp [atRun,h])
+      simp [eq,side]
+    | succ j =>
+      have small : j<a := by have := i.isLt; omega
+      apply get_side p _ j (by simp [atRun,h])
+      rw [shape,List.getElem?_append_left (by simp; omega),
+        List.getElem?_append_left (by simp; omega),List.getElem?_replicate,if_pos small]
+  have middleSide (j : Fin (b+1)) : (p (atRun (0+a+1) b mb j)).1= !side := by
+    apply get_side p _ (a+j.val) (by simp [atRun]; omega)
+    have small : a+j.val < a+(b+1) := by have := j.isLt; omega
+    rw [shape,List.getElem?_append_left (by simpa using small),
+      List.getElem?_append_right (by simp),List.length_replicate]
+    have eq : a+j.val-a=j.val := by omega
+    rw [eq,List.getElem?_replicate,if_pos j.isLt]
+  have rightSide (k : Fin (c+1)) :
+      (p (atRun ((0+a+1)+b+1) c rb k)).1=side := by
+    apply get_side p _ (a+(b+1)+k.val) (by simp [atRun]; omega)
+    rw [shape,List.getElem?_append_right (by simp),List.length_append,
+      List.length_replicate,List.length_replicate]
+    have eq : a+(b+1)+k.val-(a+(b+1))=k.val := by omega
+    rw [eq,List.getElem?_replicate,if_pos k.isLt]
+  have rm (k : Fin (c+1)) :
+      (p (atRun ((0+a+1)+b+1) c rb k)).1= !(!side) := by rw [rightSide k, Bool.not_not]
+  refine ⟨a,b,c,by omega,⟨⟨l,m,r,same_run p good lb side leftSide,
+    same_run p good mb (!side) middleSide,same_run p good rb side rightSide,
+    neighbor_runs p good lb mb side leftSide middleSide,
+    neighbor_runs p good mb rb (!side) middleSide rm,
+    apart_runs p good lb rb (by omega) side leftSide rightSide⟩⟩⟩
+set_option maxHeartbeats 600000000 in
+theorem cube_three_runs {axis : Fin 7} {w : Fin 52 → Word 7}
+    (good : Ordered (@wordAdj 7) w) (two : count axis w = 2) :
+    ∃ a b c : Nat, a+b+c=49 ∧ Nonempty (ThreeRuns (@wordAdj 6) a b c) := by
+  let p : Fin 52 → Bool × Word 6 := fun i => splitWord (swapWord axis (w i))
+  have order : Ordered (productAdj (@wordAdj 6)) p := by
+    constructor
+    · intro i j eq
+      apply good.1
+      have e := congrArg (@joinWord 6) eq
+      simp only [p,join_split] at e
+      simpa only [swapWord_invol] using congrArg (swapWord axis) e
+    · intro i j
+      exact (arbitrary_cut_adj axis (w i) (w j)).symm.trans (good.2 i j)
+  obtain ⟨a,b,c,len,t⟩ := split_two p order two
+  exact ⟨a,b,c,by omega,t⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem middle_bounds {a b c : Nat} (t : ThreeRuns (@wordAdj 6) a b c)
+    (cap : CapSix) : 2 ≤ b ∧ b ≤ 26 := by
+  let lEnd : Fin (a+1) := ⟨a,by omega⟩
+  let mEnd : Fin (b+1) := ⟨b,by omega⟩
+  have left := (t.leftOverlap lEnd 0).mpr ⟨rfl,rfl⟩
+  have right := (t.rightOverlap mEnd 0).mpr ⟨rfl,rfl⟩
+  have equalEnd := (t.separated lEnd 0).1
+  have noEdge := (t.separated lEnd 0).2
+  refine ⟨?_,cap b t.middle t.middleOrdered⟩
+  by_cases zero : b=0
+  · have eq : (0 : Fin (b+1)) = mEnd := Fin.ext (by simp [mEnd,zero])
+    exact False.elim (equalEnd (left.trans ((congrArg t.middle eq).trans right)))
+  · by_cases one : b=1
+    · have adj := (t.middleOrdered.2 0 mEnd).mpr (Or.inl (by simp [mEnd,one]))
+      rw [←left,right] at adj
+      exact False.elim (noEdge adj)
+    · omega
+def reverse_three {V : Type} {g : Graph V} (sym : Undirected g)
+    {a b c : Nat} (t : ThreeRuns g a b c) : ThreeRuns g c b a := by
+  refine ⟨fun i => t.right i.rev,fun j => t.middle j.rev,fun k => t.left k.rev,
+    reverse_ordered t.rightOrdered,reverse_ordered t.middleOrdered,
+    reverse_ordered t.leftOrdered,?_,?_,?_⟩
+  · intro i j
+    rw [eq_comm,t.rightOverlap]
+    have hi := i.isLt
+    have hj := j.isLt
+    simp only [Fin.val_rev]
+    omega
+  · intro j k
+    rw [eq_comm,t.leftOverlap]
+    have hj := j.isLt
+    have hk := k.isLt
+    simp only [Fin.val_rev]
+    omega
+  · intro i k
+    exact ⟨fun e => (t.separated k.rev i.rev).1 e.symm,
+      fun e => (t.separated k.rev i.rev).2 (sym e)⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem needs_only_short_left
+    (cap : CapSix)
+    (reject : ∀ a b c, a+b+c=49 → a ≤ c → (2 ≤ b ∧ b ≤ 26) →
+      a≤26 → c≤26 → ¬ Nonempty (ThreeRuns (@wordAdj 6) a b c)) :
+    ¬ CaseWitness 2 := by
+  rintro ⟨axis,w,valid,two⟩
+  obtain ⟨a,b,c,sum,⟨t⟩⟩ := cube_three_runs valid two
+  have left := cap a t.left t.leftOrdered
+  have right := cap c t.right t.rightOrdered
+  have center := middle_bounds t cap
+  by_cases h : a ≤ c
+  · exact reject a b c sum h center left right ⟨t⟩
+  · exact reject c b a (by omega) (by omega) center right left ⟨reverse_three (wordAdj_sym 6) t⟩
+end SnakeTwoCrossings
+end
+section
+namespace SnakeTwoForest
+open SnakeCut SnakeOneCrossing SnakeCrossingCaps SnakeTwoCrossings
+structure Separate (g : Graph V) (a c : Nat) where
+  left : Fin (a+1) → V
+  right : Fin (c+1) → V
+  leftOrdered : Ordered g left
+  rightOrdered : Ordered g right
+  apart : ∀ i j, left i ≠ right j ∧ ¬ g (left i) (right j)
+def prefixIndex {a c : Nat} (h : a ≤ c) (i : Fin (a+1)) : Fin (c+1) :=
+  ⟨i.val,by have := i.isLt; omega⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem prefix_ordered {g : Graph V} {a c : Nat} {f : Fin (c+1) → V}
+    (ordered : Ordered g f) (h : a ≤ c) :
+    Ordered g (f ∘ prefixIndex h) := by
+  constructor
+  · intro i j he
+    have hi := ordered.1 he
+    exact Fin.ext (congrArg (fun k : Fin (c+1) => k.val) hi)
+  · intro i j
+    exact ordered.2 (prefixIndex h i) (prefixIndex h j)
+def truncate {g : Graph V} {a c a' c' : Nat} (w : Separate g a c)
+    (ha : a' ≤ a) (hc : c' ≤ c) : Separate g a' c' :=
+  ⟨w.left ∘ prefixIndex ha,w.right ∘ prefixIndex hc,
+    prefix_ordered w.leftOrdered ha,prefix_ordered w.rightOrdered hc,
+    fun i j => w.apart (prefixIndex ha i) (prefixIndex hc j)⟩
+set_option maxHeartbeats 600000000 in
+theorem cap_from_splits (pathCap : CapSix)
+    (excluded : ∀ a c : Nat, a+c=27 → 1 ≤ a → a ≤ c → c≤26 →
+      ¬ Nonempty (Separate (@wordAdj 6) a c)) :
+    ∀ a c : Nat, Separate (@wordAdj 6) a c → a+c≤26 := by
+  intro a c w
+  have ha := pathCap a w.left w.leftOrdered
+  have hc := pathCap c w.right w.rightOrdered
+  by_cases h : a+c≤26
+  · exact h
+  · let a' := 27-c
+    have aPos : 1 ≤ a' := by dsimp [a']; omega
+    have aFits : a' ≤ a := by dsimp [a']; omega
+    have length : a'+c=27 := by dsimp [a']; omega
+    have tr := truncate w aFits (Nat.le_refl c)
+    exfalso
+    by_cases short : a' ≤ c
+    · exact excluded a' c length aPos short hc ⟨tr⟩
+    · have cPos : 1 ≤ c := by omega
+      exact excluded c a' (by omega) cPos (by omega) (by omega)
+        ⟨⟨tr.right,tr.left,tr.rightOrdered,tr.leftOrdered,fun i j =>
+          ⟨fun e => (tr.apart j i).1 e.symm,fun e =>
+            (tr.apart j i).2 (wordAdj_sym 6 e)⟩⟩⟩
+set_option maxHeartbeats 600000000 in
+theorem central_four_choices (pathCap : CapSix)
+    (forestCap : ∀ a c : Nat, Separate (@wordAdj 6) a c → a+c≤26)
+    (a b c : Nat) (total : a+b+c=49)
+    (triplet : ThreeRuns (@wordAdj 6) a b c) : 23 ≤ b ∧ b≤26 := by
+  have mid := pathCap b triplet.middle triplet.middleOrdered
+  have outside := forestCap a c ⟨triplet.left,triplet.right,triplet.leftOrdered,
+    triplet.rightOrdered,triplet.separated⟩
+  omega
+end SnakeTwoForest
+end
+section
+namespace SnakePairSymmetry
+open SnakeCut SnakeOneCrossing
+def swapIdx {n : Nat} (i j k : Fin n) : Fin n :=
+  if k=i then j else if k=j then i else k
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swapIdx_invol {n : Nat} (i j k : Fin n) :
+    swapIdx i j (swapIdx i j k) = k := by
+  by_cases h : i=j
+  · subst j; by_cases e : k=i <;> simp [swapIdx,e]
+  · by_cases ki : k=i
+    · subst k; simp [swapIdx,Ne.symm h]
+    · by_cases kj : k=j
+      · subst k; simp [swapIdx,Ne.symm h]
+      · simp [swapIdx,ki,kj]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swapIdx_inj {n : Nat} (i j : Fin n) : Function.Injective (swapIdx i j) := by
+  intro x y he
+  simpa only [swapIdx_invol] using congrArg (swapIdx i j) he
+def swap {n : Nat} (i j : Fin n) (w : Word n) : Word n :=
+  fun k => w (swapIdx i j k)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swap_invol {n : Nat} (i j : Fin n) (w : Word n) :
+    swap i j (swap i j w) = w := by
+  funext k
+  simp [swap,swapIdx_invol]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swap_flip {n : Nat} (i j : Fin n) {a b : Word n} {k : Fin n}
+    (h : FlipAt a b k) : FlipAt (swap i j a) (swap i j b) (swapIdx i j k) := by
+  constructor
+  · simpa [swap,swapIdx_invol] using h.1
+  · intro t neq
+    apply h.2
+    intro e
+    apply neq
+    apply swapIdx_inj i j
+    simpa only [swapIdx_invol] using e
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem swap_preserves_adjacency {n : Nat} (i j : Fin n) (a b : Word n) :
+    wordAdj (swap i j a) (swap i j b) ↔ wordAdj a b := by
+  constructor
+  · rintro ⟨k,h⟩
+    refine ⟨swapIdx i j k,?_⟩
+    simpa only [swap_invol] using swap_flip i j h
+  · rintro ⟨k,h⟩
+    exact ⟨_,swap_flip i j h⟩
+def useBelow {n : Nat} (u : Nat) (w : Word n) : Prop :=
+  ∀ t : Fin n, u ≤ t.val → w t = false
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem unused_swap_fixed {n u : Nat} (i j : Fin n)
+    (hu : u ≤ i.val) (hv : u ≤ j.val) {w : Word n} (h : useBelow u w) :
+    swap i j w = w := by
+  funext k
+  by_cases ki : k=i
+  · subst k
+    simp [swap,swapIdx,h i hu,h j hv]
+  · by_cases kj : k=j
+    · subst k
+      simp [swap,swapIdx,ki,h i hu,h j hv]
+    · simp [swap,swapIdx,ki,kj]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem introduce_axis {n u : Nat} {a b : Word n} {k : Fin n} (h : FlipAt a b k) :
+    ∃ (f : Word n → Word n) (i : Fin n), i.val ≤ u ∧
+      (∀ z, useBelow u z → f z=z) ∧ FlipAt (f a) (f b) i ∧
+      Function.Injective f ∧ (∀ x y, wordAdj (f x) (f y) ↔ wordAdj x y) := by
+  by_cases old : k.val ≤ u
+  · exact ⟨id,k,old,fun _ _ => rfl,h,fun _ _ h => h,fun _ _ => Iff.rfl⟩
+  · let j : Fin n := ⟨u,by have B := k.isLt; omega⟩
+    have hj : j.val ≤ k.val := by change u ≤ k.val; omega
+    refine ⟨swap k j,j,Nat.le_refl _,fun _ hz => unused_swap_fixed k j hj (Nat.le_refl _) hz,?_,?_,?_⟩
+    · simpa [swapIdx] using swap_flip k j h
+    · intro x y eq
+      simpa only [swap_invol] using congrArg (swap k j) eq
+    · exact swap_preserves_adjacency k j
+set_option maxHeartbeats 600000000 in
+theorem common_renaming {n a b : Nat} {f : Word n → Word n}
+    (inj : Function.Injective f) (adj : ∀ x y, wordAdj (f x) (f y) ↔ wordAdj x y)
+    (l : Fin (a+1) → Word n) (r : Fin (b+1) → Word n)
+    (hl : Ordered (@wordAdj n) l) (hr : Ordered (@wordAdj n) r)
+    (overlap : ∀ i j, l i = r j ↔ i.val=0 ∧ j.val=0) :
+    Ordered (@wordAdj n) (fun i => f (l i)) ∧
+    Ordered (@wordAdj n) (fun j => f (r j)) ∧
+    ∀ i j, f (l i) = f (r j) ↔ i.val=0 ∧ j.val=0 := by
+  refine ⟨⟨fun _ _ h => hl.1 (inj h), fun i j => (adj _ _).trans (hl.2 i j)⟩,
+    ⟨fun _ _ h => hr.1 (inj h), fun i j => (adj _ _).trans (hr.2 i j)⟩,?_⟩
+  intro i j
+  exact (Iff.intro (fun he => inj he) (congrArg f)).trans (overlap i j)
+end SnakePairSymmetry
+end
+section
+namespace SnakeJointNormal
+open SnakeCut SnakePairSymmetry SnakeOneCrossing
+def Isometry {n : Nat} (f : Word n → Word n) : Prop :=
+  Function.Injective f ∧ ∀ x y, wordAdj (f x) (f y) ↔ wordAdj x y
+def AdjSeq {n : Nat} : Word n → List (Word n) → Prop
+  | _,[] => True
+  | a,b::bs => wordAdj a b ∧ AdjSeq b bs
+def NormalSeq {n : Nat} : Nat → Word n → List (Word n) → Prop
+  | _,_,[] => True
+  | used,a,b::bs => ∃ i : Fin n, i.val ≤ used ∧
+      FlipAt a b i ∧ NormalSeq (max (i.val+1) used) b bs
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem adjacency_map {n : Nat} {a : Word n} {xs : List (Word n)}
+    {f : Word n → Word n} (iso : Isometry f) (adj : AdjSeq a xs) :
+    AdjSeq (f a) (xs.map f) := by
+  induction xs generalizing a with
+  | nil => trivial
+  | cons b bs ih => exact ⟨(iso.2 a b).mpr adj.1, ih adj.2⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem used_mono {n : Nat} {u v : Nat} {x : Word n}
+    (h : u ≤ v) (support : useBelow u x) : useBelow v x :=
+  fun i hi => support i (Nat.le_trans h hi)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem next_support {n u : Nat} {a b : Word n} {i : Fin n}
+    (first : useBelow u a) (flip : FlipAt a b i) :
+    useBelow (max (i.val+1) u) b := by
+  intro t ht
+  have not_i : t ≠ i := by
+    intro e
+    subst t
+    have hh : i.val+1 ≤ i.val := Nat.le_trans (Nat.le_max_left ..) ht
+    omega
+  exact (flip.2 t not_i).symm.trans (first t (Nat.le_trans (Nat.le_max_right ..) ht))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem normal_form {n : Nat} (xs : List (Word n)) (u : Nat) (a : Word n)
+    (ha : useBelow u a) (path : AdjSeq a xs) :
+    ∃ f : Word n → Word n,
+      Isometry f ∧ (∀ z, useBelow u z → f z=z) ∧ NormalSeq u (f a) (xs.map f) := by
+  cases xs with
+  | nil =>
+    exact ⟨id,⟨fun _ _ h => h,fun _ _ => Iff.rfl⟩,fun _ _ => rfl,trivial⟩
+  | cons b bs =>
+    obtain ⟨i,flip⟩ := path.1
+    obtain ⟨f,j,juse,fix,move,inj,iso⟩ := introduce_axis (u := u) flip
+    have ia : Isometry f := ⟨inj,iso⟩
+    have suppA : useBelow u (f a) := by simpa only [fix a ha] using ha
+    have suppB := next_support suppA move
+    obtain ⟨g,ig,gfix,normalTail⟩ := normal_form (bs.map f) (max (j.val+1) u) (f b) suppB
+      (adjacency_map ia path.2)
+    refine ⟨g∘f,⟨ig.1.comp ia.1,fun x y => (ig.2 (f x) (f y)).trans (ia.2 x y)⟩,?_ ,?_⟩
+    · intro z hz
+      change g (f z) = z
+      rw [fix z hz,gfix z (used_mono (Nat.le_max_right ..) hz)]
+    · change ∃ i : Fin n, i.val ≤ u ∧ FlipAt (g (f a)) (g (f b)) i ∧
+        NormalSeq (max (i.val+1) u) (g (f b)) (bs.map (g∘f))
+      refine ⟨j,juse,?_ ,?_⟩
+      · rw [gfix (f a) (used_mono (Nat.le_max_right ..) suppA),gfix (f b) suppB]
+        exact move
+      · simpa only [List.map_map] using normalTail
+termination_by xs.length
+decreasing_by subst_vars; simp
+def translate {n : Nat} (root w : Word n) : Word n := fun i => (w i).xor (root i)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem translate_root {n : Nat} (r : Word n) : translate r r = (fun _ => false) := by
+  funext i
+  simp [translate]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem translate_isometry {n : Nat} (r : Word n) : Isometry (translate r) := by
+  have bitInj (i : Fin n) : Function.Injective (fun b : Bool => b.xor (r i)) := by
+    intro a b h
+    cases hr : r i <;> cases a <;> cases b <;> simp_all
+  constructor
+  · intro a b h
+    funext i
+    exact bitInj i (congrFun h i)
+  · intro a b
+    constructor
+    · rintro ⟨i,ne,other⟩
+      exact ⟨i,fun eq => ne (by simp [translate,eq]),
+        fun k h => bitInj k (other k h)⟩
+    · rintro ⟨i,ne,other⟩
+      exact ⟨i,fun eq => ne (bitInj i eq),
+        fun k h => by simp [translate,other k h]⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem root_and_normalize {n : Nat} (r : Word n) (xs : List (Word n))
+    (path : AdjSeq r xs) :
+    ∃ f : Word n → Word n, Isometry f ∧ f r = (fun _ => false) ∧
+      NormalSeq 0 (f r) (xs.map f) := by
+  have tr := translate_isometry r
+  have rootSupport : useBelow 0 (translate r r) := by
+    rw [translate_root]; exact fun _ _ => rfl
+  obtain ⟨g,ig,fix,hn⟩ := normal_form (xs.map (translate r)) 0 (translate r r)
+    rootSupport (adjacency_map tr path)
+  refine ⟨g∘translate r,⟨ig.1.comp tr.1,fun x y => (ig.2 _ _).trans (tr.2 x y)⟩,?_,?_⟩
+  · change g (translate r r) = _
+    rw [fix _ rootSupport,translate_root]
+  · simpa only [List.map_map,Function.comp_apply] using hn
+end SnakeJointNormal
+end
+section
+namespace SPP
+def oneBit (x : Nat) := 1 <<< x
+def popByte (x : Nat) : Nat :=
+  (0x8776766576656554766565546554544376656554655454436554544354434332766565546554544365545443544343326554544354434332544343324332322176656554655454436554544354434332655454435443433254434332433232216554544354434332544343324332322154434332433232214332322132212110 >>> (4 * (x % 256))) % 16
+def popBytes : Nat → Nat → Nat
+  | 0,_ => 0
+  | k+1,x => popByte x + popBytes k (x >>> 8)
+def parity (d x : Nat) : Bool :=
+  (List.range d).foldl (fun p i => p.xor (x.testBit i)) false
+structure Config where
+  dim : Nat
+  all : Nat
+  adj : Array Nat
+  odd : Nat
+  even : Nat
+  grid : List (Nat × Nat)
+  bytes : Nat
+deriving DecidableEq
+def configure (n : Nat) : Config :=
+  let vs := List.range (2^n)
+  let all := 2^(2^n)-1
+  let odd := vs.foldl (fun m v => if parity n v then m ||| oneBit v else m) 0
+  let adj := vs.map (fun v => (List.range n).foldl
+    (fun m i => m ||| oneBit (v ^^^ (2^i))) 0)
+  let grid := (List.range n).map fun i =>
+    (2^i,vs.foldl (fun m v => if v.testBit i then m else m ||| oneBit v) 0)
+  ⟨n,all,adj.toArray,odd,all ^^^ odd,grid,(2^n+7)/8⟩
+def parityBudget (cfg : Config) (x free rem : Nat) : Bool :=
+  let color := cfg.odd.testBit x
+  let me := if color then cfg.odd else cfg.even
+  let other := if color then cfg.even else cfg.odd
+  (rem/2 ≤ popBytes cfg.bytes (free &&& me)) &&
+    ((rem+1)/2 ≤ popBytes cfg.bytes (free &&& other))
+def spread (cfg : Config) (x free : Nat) : Nat → Nat → Nat
+  | 0,reach => reach
+  | fuel+1,reach =>
+    let grow := cfg.grid.foldl (fun acc (d,grid) =>
+      acc ||| ((reach &&& grid) <<< d) ||| ((reach &&& (cfg.all ^^^ grid)) >>> d)) reach
+    let ext := (grow &&& free) ||| oneBit x
+    if ext=reach then reach else spread cfg x free fuel ext
+def second (cfg : Config) : Nat → Nat → Nat → Bool
+  | 0,_,_ => true
+  | k+1,x,free =>
+    if !parityBudget cfg x free (k+1) then false
+    else if (k+1)%4=0 &&
+        !parityBudget cfg x ((spread cfg x free (2^cfg.dim) (oneBit x)) &&& free) (k+1) then false
+    else
+      let keep := free &&& (cfg.all ^^^ cfg.adj[x]!)
+      (List.range cfg.dim).any fun i =>
+        let y := x ^^^ 2^i
+        free.testBit y && second cfg k y keep
+structure State where
+  x : Nat
+  free : Nat
+  selected : Nat
+  used : Nat
+deriving Repr, Inhabited, DecidableEq
+def starting (cfg : Config) : State :=
+  ⟨0,cfg.all ^^^ 1,1,0⟩
+def next (cfg : Config) (s : State) : List State :=
+  let keep := s.free &&& (cfg.all ^^^ cfg.adj[s.x]!)
+  (List.range (min cfg.dim (s.used+1))).filterMap fun i =>
+    let y := s.x ^^^ 2^i
+    if s.free.testBit y then
+      some ⟨y,keep,s.selected ||| oneBit y,max (i+1) s.used⟩
+    else none
+def candidates (cfg : Config) : Nat → State → List Nat
+  | 0,s => [s.selected]
+  | k+1,s =>
+    if parityBudget cfg s.x s.free (k+1) then
+      (next cfg s).flatMap (candidates cfg k)
+    else []
+def passes (cfg : Config) (otherLen mask : Nat) : Bool :=
+  !second cfg otherLen 0 (cfg.all ^^^ mask)
+def runPair (dim leftLen rightLen : Nat) : Nat × Bool :=
+  let cfg := configure dim
+  let masks := candidates cfg leftLen (starting cfg)
+  (masks.length,masks.all (passes cfg rightLen))
+end SPP
+end
+section
+namespace SnakePairClosure
+open SnakeCut SPP
+def legalEdge (cfg : Config) (free : Nat) : Graph Nat :=
+  fun u v => u < 2^cfg.dim ∧ ∃ i < cfg.dim, v = u ^^^ 2^i ∧ free.testBit v = true
+def closedMask (cfg : Config) (start free region : Nat) : Bool :=
+  region.testBit start &&
+    (List.range (2^cfg.dim)).all fun u =>
+      !region.testBit u || (List.range cfg.dim).all fun i =>
+        let v := u ^^^ 2^i
+        !free.testBit v || region.testBit v
+set_option maxHeartbeats 600000000 in
+theorem closedMask_sound (cfg : Config) (start free region : Nat)
+    (cert : closedMask cfg start free region = true) {goal : Nat}
+    (route : Reach (legalEdge cfg free) start goal) :
+    region.testBit goal = true := by
+  have closed := Bool.and_eq_true_iff.mp cert
+  have step {u v} (edge : legalEdge cfg free u v) (inside : region.testBit u = true) :
+      region.testBit v = true := by
+    obtain ⟨hu,i,hi,rfl,hf⟩ := edge
+    have atU := List.all_eq_true.mp closed.2 u (List.mem_range.mpr hu)
+    rw [inside] at atU
+    simp only [Bool.not_true,Bool.false_or] at atU
+    have atI := List.all_eq_true.mp atU i (List.mem_range.mpr hi)
+    simpa only [hf,Bool.not_true,Bool.false_or] using atI
+  have lifts {a b} (walk : Reach (legalEdge cfg free) a b) :
+      region.testBit a = true → region.testBit b = true := by
+    induction walk with
+    | refl _ => exact id
+    | edge h => exact step h
+    | trans _ _ ha hb => exact fun startOfRoute => hb (ha startOfRoute)
+  exact lifts route closed.1
+def guardedRegion (cfg : Config) (start free proposal : Nat) : Nat :=
+  if closedMask cfg start free proposal then proposal else cfg.all
+end SnakePairClosure
+end
+section
+namespace SnakePairCounts
+open SPP
+def countBits (x n : Nat) : Nat := (List.range n).countP fun i => x.testBit i
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem byteTable : ∀ x : Fin 256, popByte x.val = countBits x.val 8 := by decide +kernel
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem popByte_exact (x : Nat) : popByte x = countBits x 8 := by
+  let y : Fin 256 := ⟨x%256,Nat.mod_lt _ (by decide)⟩
+  calc
+    popByte x = popByte y.val := by simp [popByte,y,Nat.mod_mod]
+    _ = countBits y.val 8 := byteTable y
+    _ = countBits x 8 := by
+      apply List.countP_congr
+      intro i hi
+      have small := List.mem_range.mp hi
+      change (x % 2^8).testBit i = true ↔ x.testBit i = true
+      rw [Nat.testBit_mod_two_pow]
+      simp [small]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem popBytes_exact (k x : Nat) : popBytes k x = countBits x (8*k) := by
+  induction k generalizing x with
+  | zero => rfl
+  | succ k ih =>
+    rw [popBytes,popByte_exact,ih,Nat.mul_succ,Nat.add_comm (8*k)]
+    simp only [countBits,List.range_add,List.countP_append,List.countP_map]
+    congr 1
+    apply List.countP_congr
+    intro i _
+    simp only [Function.comp_apply,Nat.testBit_shiftRight]
+end SnakePairCounts
+end
+section
+namespace LeftToSolvePilot
+def Alternates : Bool → List Bool → Prop
+  | _, [] => True
+  | c, x :: xs => x = !c ∧ Alternates x xs
+def countColor (c : Bool) : List Bool → Nat
+  | [] => 0
+  | x :: xs => (if x = c then 1 else 0) + countColor c xs
+set_option maxHeartbeats 600000000 in
+theorem colorBudget (c : Bool) (xs : List Bool) (h : Alternates c xs) :
+    countColor (!c) xs = (xs.length + 1) / 2 ∧
+    countColor c xs = xs.length / 2 := by
+  induction xs generalizing c with
+  | nil => simp [countColor]
+  | cons x xs ih =>
+    change (x = !c ∧ Alternates x xs) at h
+    obtain ⟨rfl, ht⟩ := h
+    have hh := ih (!c) ht
+    cases c <;> simp [countColor] at hh ⊢ <;> omega
+set_option maxHeartbeats 600000000 in
+theorem countColor_sublist {a b : List Bool} (c : Bool) (h : a.Sublist b) :
+    countColor c a ≤ countColor c b := by
+  induction h with
+  | slnil => simp [countColor]
+  | cons z h ih => simp only [countColor]; omega
+  | cons_cons z h ih => simp only [countColor]; omega
+set_option maxHeartbeats 600000000 in
+theorem colorCut_sound (c : Bool) (tail available : List Bool)
+    (h : Alternates c tail) (alloc : tail.Sublist available) :
+    (tail.length + 1) / 2 ≤ countColor (!c) available ∧
+    tail.length / 2 ≤ countColor c available := by
+  obtain ⟨h₁, h₂⟩ := colorBudget c tail h
+  exact ⟨h₁ ▸ countColor_sublist (!c) alloc, h₂ ▸ countColor_sublist c alloc⟩
+def parity : Nat → Nat → Bool
+  | 0, _ => false
+  | n+1, x => (x.testBit n).xor (parity n x)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem parity_xor (n x y : Nat) :
+    parity n (x ^^^ y) = (parity n x).xor (parity n y) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [parity, Nat.testBit_xor, ih]
+    cases x.testBit n <;> cases y.testBit n <;>
+      cases parity n x <;> cases parity n y <;> rfl
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem parity_power (n i : Nat) :
+    parity n (2^i) = decide (i < n) := by
+  induction n with
+  | zero => simp [parity]
+  | succ n ih =>
+    simp only [parity, Nat.testBit_two_pow, ih]
+    rcases Nat.lt_trichotomy i n with h | h | h
+    · simp [Nat.ne_of_lt h, h, Nat.lt_succ_of_lt h]
+    · subst i
+      simp
+    · simp [Nat.ne_of_gt h, Nat.not_lt.mpr (Nat.le_of_lt h), Nat.not_lt.mpr h]
+def singleFlip (n x y : Nat) : Bool :=
+  (List.range n).any (fun i => x ^^^ (1 <<< i) == y)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem singleFlip_changesParity {n x y : Nat} (h : singleFlip n x y = true) :
+    parity n y = !(parity n x) := by
+  obtain ⟨i, hi, hxy⟩ := List.any_eq_true.mp h
+  have hi' := List.mem_range.mp hi
+  have hxy' : x ^^^ (1 <<< i) = y := beq_iff_eq.mp hxy
+  rw [← hxy', Nat.shiftLeft_eq, Nat.one_mul, parity_xor, parity_power]
+  simp [hi']
+def induced (n : Nat) : List Nat → Bool
+  | [] => true
+  | x :: xs =>
+    match xs with
+    | [] => x < 2^n
+    | y :: ys =>
+      x < 2^n && singleFlip n x y &&
+        ys.all (fun z => x != z && !singleFlip n x z) &&
+        induced n xs
+def q3Witness : List Nat := [0,1,3,7,6]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q3Witness_checked :
+    induced 3 q3Witness = true ∧ q3Witness.length = 5 := by decide
+def q7Witness : List Nat := [0,1,3,7,6,14,12,13,29,25,27,26,18,50,51,49,53,37,36,100,68,69,85,81,80,88,72,73,75,79,95,94,86,118,119,103,99,98,106,122,123,121,125,124,60,56,40,41,43,47,63]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7Witness_checked :
+    induced 7 q7Witness = true ∧ q7Witness.length = 51 := by decide
+def allowed (n x y : Nat) (prev : List Nat) : Bool :=
+  y < 2^n && singleFlip n x y && prev.all (fun z => z != y && !singleFlip n z y)
+inductive Extends (n : Nat) : Nat → Nat → List Nat → Prop where
+  | done (x prev) : Extends n 0 x prev
+  | step {k x y prev} : allowed n x y prev = true →
+      Extends n k y (x :: prev) → Extends n (k + 1) x prev
+def search (n : Nat) : Nat → Nat → List Nat → Bool
+  | 0, _, _ => true
+  | k + 1, x, prev => (List.range (2^n)).any
+      (fun y => allowed n x y prev && search n k y (x :: prev))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem search_correct (n k x : Nat) (prev : List Nat) :
+    search n k x prev = true ↔ Extends n k x prev := by
+  induction k generalizing x prev with
+  | zero => constructor
+            · intro _
+              exact .done x prev
+            · intro _
+              rfl
+  | succ k ih =>
+    rw [search, List.any_eq_true]
+    constructor
+    · rintro ⟨y, _, hy⟩
+      obtain ⟨ha, hh⟩ := Bool.and_eq_true_iff.mp hy
+      exact .step ha ((ih y (x :: prev)).mp hh)
+    · intro h
+      cases h with
+      | @step _ _ y _ ha ht =>
+        have hy : y < 2^n := by
+          simp [allowed] at ha
+          exact ha.1.1
+        exact ⟨y, List.mem_range.mpr hy,
+          Bool.and_eq_true_iff.mpr ⟨ha, (ih y (x :: prev)).mpr ht⟩⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem noFiveFromZero : ¬ Extends 3 5 0 [] := by
+  intro h
+  have hh := (search_correct 3 5 0 []).mpr h
+  have no : search 3 5 0 [] = false := by decide
+  rw [no] at hh
+  contradiction
+end LeftToSolvePilot
+end
+section
+namespace SnakePairParity
+open SPP SnakePairCounts LeftToSolvePilot
+def color (x : Nat) : Bool := (configure 6).odd.testBit x
+def palette (b : Bool) : Nat := if b then (configure 6).odd else (configure 6).even
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem palette_lookup : ∀ v : Fin 64, ∀ b : Bool,
+    (palette b).testBit v.val = (color v.val == b) := by decide +kernel
+set_option maxHeartbeats 600000000 in
+theorem color_lookup : ∀ v : Fin 64, color v.val = LeftToSolvePilot.parity 6 v.val := by decide +kernel
+set_option maxHeartbeats 600000000 in
+theorem count_filtered (xs : List Nat) (b : Bool) :
+    countColor b (xs.map color) = (xs.filter fun x => color x == b).length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    by_cases e : color x = b <;> simp [countColor,List.filter_cons,e,ih,Nat.add_comm]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem fits_color (xs : List Nat) (free : Nat) (b : Bool)
+    (nd : xs.Nodup) (fits : ∀ v ∈ xs, v < 64 ∧ free.testBit v = true) :
+    countColor b (xs.map color) ≤ countBits (free &&& palette b) 64 := by
+  rw [count_filtered,countBits,List.countP_eq_length_filter]
+  apply (nd.sublist (List.filter_sublist)).length_le_of_subset
+  intro v hv
+  obtain ⟨hx,correct⟩ := List.mem_filter.mp hv
+  have bounds := fits v hx
+  refine List.mem_filter.mpr ⟨List.mem_range.mpr bounds.1,?_⟩
+  rw [Nat.testBit_and,bounds.2]
+  simpa only [Bool.true_and,palette_lookup ⟨v,bounds.1⟩ b] using correct
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem budget_sound (x free : Nat) (xs : List Nat)
+    (nd : xs.Nodup) (fit : ∀ v ∈ xs, v < 64 ∧ free.testBit v = true)
+    (alt : Alternates (color x) (xs.map color)) :
+    parityBudget (configure 6) x free xs.length = true := by
+  have c0 := fits_color xs free (color x) nd fit
+  have c1 := fits_color xs free (!color x) nd fit
+  obtain ⟨n1,n0⟩ := colorBudget (color x) (xs.map color) alt
+  simp only [List.length_map] at n0 n1
+  rw [n0] at c0
+  rw [n1] at c1
+  simp only [parityBudget,Bool.and_eq_true,decide_eq_true_eq]
+  have cfgBytes : (configure 6).bytes = 8 := rfl
+  rw [cfgBytes,popBytes_exact,popBytes_exact]
+  constructor
+  · exact c0
+  · change (xs.length+1)/2 ≤ countBits (free &&&
+      (if color x then (configure 6).even else (configure 6).odd)) 64
+    have e : palette (!color x) = (if color x then (configure 6).even else (configure 6).odd) := by
+      cases color x <;> rfl
+    simpa only [e] using c1
+end SnakePairParity
+end
+section
+namespace SnakePairSecond
+open SnakeCut SPP SnakePairClosure SnakePairParity LeftToSolvePilot
+def cfg := configure 6
+def trim (x free : Nat) := free &&& (cfg.all ^^^ cfg.adj[x]!)
+def Good (x free : Nat) (xs : List Nat) : Prop :=
+  xs.Nodup ∧ (∀ v ∈ xs, v < 64 ∧ free.testBit v = true) ∧
+    Alternates (color x) (xs.map color)
+inductive Tail : Nat → Nat → List Nat → Prop
+  | nil (x free : Nat) : Tail x free []
+  | cons {x free y : Nat} {xs : List Nat} (i : Nat) (bound : i < 6)
+      (xBound : x < 64) (step : y = x ^^^ 2^i)
+      (good : Good x free (y::xs))
+      (rest : Tail y (trim x free) xs) : Tail x free (y::xs)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem trace_reaches {x free : Nat} {xs : List Nat} (tail : Tail x free xs) :
+    ∀ y ∈ xs, Reach (legalEdge cfg free) x y := by
+  induction tail with
+  | nil => simp
+  | @cons x free y xs i b h step good _ ih =>
+    intro z member
+    have go : legalEdge cfg free x y := ⟨h,i,b,step,(good.2.1 y (by simp)).2⟩
+    rcases List.mem_cons.mp member with rfl | rest
+    · exact .edge go
+    · apply Reach.trans (.edge go)
+      apply (ih z rest).mono
+      intro a b e
+      obtain ⟨ha,j,bj,eq,fit⟩ := e
+      have pf : free.testBit b = true := by
+        simp only [trim,Nat.testBit_and,Bool.and_eq_true] at fit
+        exact fit.1
+      exact ⟨ha,j,bj,eq,pf⟩
+def safeSecond : Nat → Nat → Nat → Bool
+  | 0,_,_ => true
+  | k+1,x,free =>
+    if !parityBudget cfg x free (k+1) then false
+    else
+      let region := spread cfg x free 64 (oneBit x)
+      if (k+1)%4=0 &&
+          !parityBudget cfg x (region &&& free) (k+1) &&
+            closedMask cfg x free region then false
+      else
+        (List.range 6).any fun i =>
+          let y := x ^^^ 2^i
+          free.testBit y && safeSecond k y (trim x free)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem safeSecond_complete {x free : Nat} {xs : List Nat} (tail : Tail x free xs) :
+    safeSecond xs.length x free = true := by
+  induction tail with
+  | nil => rfl
+  | @cons x free y xs i bound xb move good tail ih =>
+    have ok := budget_sound x free (y::xs) good.1 good.2.1 good.2.2
+    simp only [List.length_cons] at ok
+    have hfree := (good.2.1 y (by simp)).2
+    let region := spread cfg x free 64 (oneBit x)
+    have noPrune : ((xs.length+1)%4=0 &&
+        !parityBudget cfg x (region &&& free) (xs.length+1) &&
+          closedMask cfg x free region) = false := by
+      apply Bool.eq_false_iff.mpr
+      intro h
+      obtain ⟨bad,cl⟩ := Bool.and_eq_true_iff.mp h
+      have ok₂ := budget_sound x (region &&& free) (y::xs) good.1 (by
+        intro v hv
+        have bounds := good.2.1 v hv
+        have reach := trace_reaches (Tail.cons i bound xb move good tail) v hv
+        have marked := closedMask_sound cfg x free region cl reach
+        exact ⟨bounds.1,by simp [Nat.testBit_and,marked,bounds.2]⟩) good.2.2
+      have wrong := (Bool.and_eq_true_iff.mp bad).2
+      simp only [List.length_cons] at ok₂
+      change parityBudget cfg x (region &&& free) (xs.length+1) = true at ok₂
+      rw [ok₂] at wrong
+      contradiction
+    change safeSecond (xs.length+1) x free = true
+    unfold safeSecond
+    change (if !parityBudget cfg x free (xs.length+1) then false
+      else if ((xs.length+1)%4=0 &&
+          !parityBudget cfg x (region &&& free) (xs.length+1) &&
+            closedMask cfg x free region) then false
+      else (List.range 6).any (fun i => free.testBit (x ^^^ 2^i) &&
+        safeSecond xs.length (x ^^^ 2^i) (trim x free))) = true
+    change parityBudget cfg x free (xs.length+1) = true at ok
+    rw [ok,noPrune]
+    simp only [Bool.not_true,Bool.false_eq_true,if_false,List.any_eq_true]
+    exact ⟨i,List.mem_range.mpr bound,by simpa only [←move,hfree,ih, Bool.true_and]⟩
+end SnakePairSecond
+end
+section
+namespace SnakePairTail
+open SPP SnakePairSecond SnakePairParity LeftToSolvePilot
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem oneBitTest (x y : Nat) : (oneBit x).testBit y = decide (x=y) := by
+  simp [oneBit,Nat.shiftLeft_eq,Nat.testBit_two_pow]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem bitFoldTest (xs : List Nat) (acc y : Nat) :
+    (xs.foldl (fun m x => m ||| oneBit x) acc).testBit y =
+      (acc.testBit y || xs.any (fun x => x==y)) := by
+  induction xs generalizing acc with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.foldl_cons,ih,Nat.testBit_or,oneBitTest,List.any_cons]
+    simp only [BEq.beq, Bool.or_assoc]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem indexFoldTest (xs : List Nat) (f : Nat → Nat) (acc y : Nat) :
+    (xs.foldl (fun m x => m ||| oneBit (f x)) acc).testBit y =
+      (acc.testBit y || xs.any (fun x => f x==y)) := by
+  have h : xs.foldl (fun m x => m ||| oneBit (f x)) acc =
+      (xs.map f).foldl (fun m x => m ||| oneBit x) acc := by
+    induction xs generalizing acc with
+    | nil => rfl
+    | cons x xs ih => exact ih _
+  rw [h,bitFoldTest,List.any_map]
+  rfl
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem neighbors_exact {x y : Nat} (hx : x<64) :
+    (cfg.adj[x]!).testBit y = singleFlip 6 x y := by
+  have adjAt : cfg.adj[x]! =
+      (List.range 6).foldl (fun m i => m ||| oneBit (x ^^^ 2^i)) 0 := by
+    unfold cfg configure
+    have h : x < (((List.range (2^6)).map (fun v =>
+      (List.range 6).foldl (fun m i => m ||| oneBit (v ^^^ 2^i)) 0)).toArray).size := by
+      simpa using hx
+    simp [getElem!_pos,h,List.getElem_range,List.getElem?_range hx]
+  rw [adjAt,indexFoldTest]
+  simp [singleFlip,Nat.shiftLeft_eq]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem remains_free {x y free : Nat} (hx : x<64) (hy : y<64)
+    (hf : free.testBit y = true) (no : singleFlip 6 x y=false) :
+    (trim x free).testBit y = true := by
+  have all : cfg.all.testBit y = true := by
+    change ((2^64)-1).testBit y = true
+    rw [Nat.testBit_two_pow_sub_one]; exact decide_eq_true hy
+  simp only [trim,Nat.testBit_and,hf,Nat.testBit_xor,all,neighbors_exact hx,no]
+  decide
+def InducedSuffix : Nat → List Nat → Prop
+  | _,[] => True
+  | x,y::ys =>
+    singleFlip 6 x y = true ∧ (∀ v ∈ ys, singleFlip 6 x v=false) ∧ InducedSuffix y ys
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem induced_alternates {x : Nat} {xs : List Nat} (h : InducedSuffix x xs)
+    (hx : x<64) (bound : ∀ v ∈ xs, v<64) :
+    Alternates (color x) (xs.map color) := by
+  induction xs generalizing x with
+  | nil => trivial
+  | cons y ys ih =>
+    have hy := bound y (by simp)
+    have hFlip := singleFlip_changesParity h.1
+    constructor
+    · rw [color_lookup ⟨y,hy⟩, color_lookup ⟨x,hx⟩]
+      exact hFlip
+    · exact ih h.2.2 hy (fun z hz => bound z (by simp [hz]))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem suffix_has_trace {x free : Nat} {xs : List Nat}
+    (hx : x<64) (route : InducedSuffix x xs) (nodup : xs.Nodup)
+    (fit : ∀ v ∈ xs, v<64 ∧ free.testBit v = true) :
+    Tail x free xs := by
+  induction xs generalizing x free with
+  | nil => exact .nil _ _
+  | cons y ys ih =>
+    have adj := route.1
+    obtain ⟨i,hi,move⟩ := List.any_eq_true.mp adj
+    have iv := List.mem_range.mp hi
+    have value : y = x ^^^ 2^i := by simpa [Nat.shiftLeft_eq] using (beq_iff_eq.mp move).symm
+    have alt := induced_alternates route hx (fun v hv => (fit v hv).1)
+    apply Tail.cons i iv hx value ⟨nodup,fit,alt⟩
+    apply ih (fit y (by simp)).1 route.2.2 (List.nodup_cons.mp nodup).2
+    intro v hv
+    have old := fit v (by simp [hv])
+    exact ⟨old.1,remains_free hx old.1 old.2 (route.2.1 v hv)⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem safeSecond_accepts_induced {x free : Nat} {xs : List Nat}
+    (hx : x<64) (route : InducedSuffix x xs) (nodup : xs.Nodup)
+    (fit : ∀ v ∈ xs, v<64 ∧ free.testBit v = true) :
+    safeSecond xs.length x free=true :=
+  safeSecond_complete (suffix_has_trace hx route nodup fit)
+end SnakePairTail
+end
+section
+namespace SnakePairFirst
+open SPP SnakePairSecond SnakePairParity SnakePairTail
+def drawn : List Nat → Nat
+  | [] => 0
+  | x::xs => oneBit x ||| drawn xs
+inductive NormalTail : Nat → Nat → List Nat → Prop
+  | nil (used x : Nat) : NormalTail used x []
+  | cons {used x y : Nat} {ys : List Nat} (i : Nat)
+      (bound : i < 6) (canonical : i ≤ used)
+      (flip : y = x ^^^ 2^i) (rest : NormalTail (max (i+1) used) y ys) :
+      NormalTail used x (y::ys)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem normal_candidates {x free used selected : Nat} {xs : List Nat}
+    (route : Tail x free xs) (normal : NormalTail used x xs) :
+    selected ||| drawn xs ∈ candidates cfg xs.length ⟨x,free,selected,used⟩ := by
+  induction normal generalizing free selected with
+  | nil => simp [drawn,candidates]
+  | @cons used x y ys i bound canonical flip nrm ih =>
+    cases route with
+    | @cons _ _ _ _ j hj xb step good tail =>
+      have bud := budget_sound x free (y::ys) good.1 good.2.1 good.2.2
+      change parityBudget cfg x free (ys.length+1) = true at bud
+      have stepGood := (good.2.1 y (by simp)).2
+      simp only [List.length_cons,candidates,bud,if_true,List.mem_flatMap]
+      refine ⟨⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩,?_,?_⟩
+      · apply List.mem_filterMap.mpr
+        refine ⟨i,?_,?_⟩
+        · apply List.mem_range.mpr
+          change i < min 6 (used+1)
+          omega
+        · simp [flip.symm,stepGood,next,trim]
+      · simpa only [drawn,Nat.or_assoc] using (ih tail (selected := selected ||| oneBit y))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem all_candidates_required {xs : List Nat} (trace : Tail 0 (starting cfg).free xs)
+    (norm : NormalTail 0 0 xs) :
+    (1 ||| drawn xs) ∈ candidates cfg xs.length (starting cfg) :=
+  normal_candidates trace norm
+end SnakePairFirst
+end
+section
+namespace SnakePairLink
+open SPP SnakePairSecond SnakePairTail SnakePairFirst
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem drawn_spec (p : List Nat) (x : Nat) :
+    (drawn p).testBit x = true ↔ x ∈ p := by
+  induction p with
+  | nil => simp [drawn]
+  | cons h p ih =>
+    simp only [drawn,Nat.testBit_or,Bool.or_eq_true,oneBitTest,decide_eq_true_eq,ih,List.mem_cons]
+    exact ⟨fun h => h.elim (fun e => Or.inl e.symm) Or.inr,
+      fun h => h.elim (fun e => Or.inl e.symm) Or.inr⟩
+def safePass (rlen mask : Nat) : Bool :=
+  !safeSecond rlen 0 (cfg.all ^^^ mask)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem passes_contradicted_by_right (l r : List Nat)
+    (rightSeq : InducedSuffix 0 r) (rightNodup : r.Nodup)
+    (clean : ∀ v ∈ r, v<64 ∧ v≠0 ∧ v ∉ l) :
+    safePass r.length (1 ||| drawn l) = false := by
+  let occ := 1 ||| drawn l
+  have possible : safeSecond r.length 0 (cfg.all ^^^ occ) = true := by
+    apply safeSecond_accepts_induced (by decide) rightSeq rightNodup
+    intro v hv
+    obtain ⟨bound,nonzero,apart⟩ := clean v hv
+    have inside : cfg.all.testBit v = true := by
+      change (2^64-1).testBit v=true
+      rw [Nat.testBit_two_pow_sub_one]
+      exact decide_eq_true bound
+    have outside : occ.testBit v = false := by
+      apply Bool.eq_false_iff.mpr
+      intro bad
+      change ((1 : Nat) ||| drawn l).testBit v = true at bad
+      rw [Nat.testBit_or,Bool.or_eq_true] at bad
+      rcases bad with h | h
+      · have hh := oneBitTest 0 v
+        change (1 : Nat).testBit v = decide (0=v) at hh
+        rw [hh] at h
+        exact nonzero (decide_eq_true_eq.mp h).symm
+      · exact apart ((drawn_spec l v).mp h)
+    exact ⟨bound,by simp [Nat.testBit_xor,inside,outside]⟩
+  simp [safePass,occ,possible]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludes_normalized_pair (l r : List Nat)
+    (all : (candidates cfg l.length (starting cfg)).all (safePass r.length) = true)
+    (leftTrace : Tail 0 (starting cfg).free l) (leftCanonical : NormalTail 0 0 l)
+    (rightSeq : InducedSuffix 0 r) (rightNodup : r.Nodup)
+    (clean : ∀ v ∈ r, v<64 ∧ v≠0 ∧ v ∉ l) : False := by
+  let occ := 1 ||| drawn l
+  have reachesLeaf : occ ∈ candidates cfg l.length (starting cfg) :=
+    all_candidates_required leftTrace leftCanonical
+  have checked := List.all_eq_true.mp all occ reachesLeaf
+  rw [passes_contradicted_by_right l r rightSeq rightNodup clean] at checked
+  cases checked
+end SnakePairLink
+end
+section
+namespace SnakePairPacking
+open SnakeCut SnakeOneCrossing SnakeJointNormal SnakePairSecond SnakePairTail
+  SnakePairFirst SPP SnakePairLink LeftToSolvePilot
+def pack {n : Nat} (w : Word n) : Nat := (BitVec.ofBoolListLE (List.ofFn w)).toNat
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pack_lt {n : Nat} (w : Word n) : pack w < 2^n := by
+  simpa only [pack,List.length_ofFn] using (BitVec.ofBoolListLE (List.ofFn w)).isLt
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pack_bit {n : Nat} (w : Word n) (i : Fin n) : (pack w).testBit i.val = w i := by
+  change (BitVec.ofBoolListLE (List.ofFn w)).getLsbD i.val = w i
+  rw [BitVec.getLsbD_ofBoolListLE,List.getD_eq_getElem?_getD,List.getD_getElem?]
+  rw [dif_pos (by simp [i.isLt]),List.getElem_ofFn]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pack_injective {n : Nat} : Function.Injective (@pack n) := by
+  intro a b he
+  funext i
+  rw [←pack_bit a i,←pack_bit b i,he]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pack_zero (n : Nat) : pack (fun (_ : Fin n) => false) = 0 := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  simp only [Nat.zero_testBit]
+  by_cases hi : i < n
+  · exact pack_bit (fun _ => false) ⟨i,hi⟩
+  · have le : 2^n ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
+    exact Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (pack_lt (fun (_ : Fin n) => false)) le)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem flip_pack {n : Nat} {a b : Word n} {i : Fin n} :
+    FlipAt a b i ↔ pack a ^^^ 2^i.val = pack b := by
+  constructor
+  · intro h
+    apply Nat.eq_of_testBit_eq
+    intro k
+    rw [Nat.testBit_xor,Nat.testBit_two_pow]
+    by_cases hk : k < n
+    · let j : Fin n := ⟨k,hk⟩
+      change ((pack a).testBit j.val ^^ decide (i.val=j.val)) = (pack b).testBit j.val
+      rw [pack_bit a j,pack_bit b j]
+      by_cases eq : i.val=j.val
+      · have eql : i=j := Fin.ext eq
+        subst j
+        have ne := h.1
+        cases ha : a i <;> cases hb : b i <;> simp_all
+      · have ne : j≠i := fun e => eq (congrArg Fin.val e).symm
+        simp [eq,h.2 j ne]
+    · have le : 2^n ≤ 2^k := Nat.pow_le_pow_right (by decide) (by omega)
+      have ha := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (pack_lt a) le)
+      have hb := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (pack_lt b) le)
+      have ne : i.val ≠ k := by have h := i.isLt; omega
+      simp [ha,hb,ne]
+  · intro he
+    constructor
+    · have e := congrArg (fun v : Nat => v.testBit i.val) he
+      simp only [Nat.testBit_xor,Nat.testBit_two_pow,decide_true,pack_bit] at e
+      intro same
+      rw [same] at e
+      cases b i <;> simp_all
+    · intro j neq
+      have ne : i.val≠j.val := fun h => neq (Fin.ext h.symm)
+      have e := congrArg (fun v : Nat => v.testBit j.val) he
+      simpa only [Nat.testBit_xor,Nat.testBit_two_pow,decide_eq_false ne,Bool.xor_false,pack_bit] using e
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem packAdj {n : Nat} (a b : Word n) :
+    singleFlip n (pack a) (pack b) = true ↔ wordAdj a b := by
+  rw [singleFlip,List.any_eq_true]
+  constructor
+  · rintro ⟨j,mem,e⟩
+    have h := List.mem_range.mp mem
+    refine ⟨⟨j,h⟩,flip_pack.mpr ?_⟩
+    simpa [Nat.shiftLeft_eq] using beq_iff_eq.mp e
+  · rintro ⟨i,h⟩
+    refine ⟨i.val,List.mem_range.mpr i.isLt,beq_iff_eq.mpr ?_⟩
+    simpa [Nat.shiftLeft_eq] using flip_pack.mp h
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem normal_pack {u : Nat} {a : Word 6} {xs : List (Word 6)}
+    (h : NormalSeq u a xs) : NormalTail u (pack a) (xs.map pack) := by
+  induction xs generalizing u a with
+  | nil => exact .nil _ _
+  | cons b bs ih =>
+    obtain ⟨i, hi, hf, hr⟩ := h
+    exact .cons i.val i.isLt hi (flip_pack.mp hf).symm (ih hr)
+end SnakePairPacking
+end
+section
+namespace SnakePairRoute
+open SnakeCut SnakeOneCrossing SnakeJointNormal SnakePairSecond SnakePairTail
+  SPP SnakePairFirst SnakePairLink SnakePairPacking LeftToSolvePilot
+def getW {n k : Nat} (p : Fin (k+1) → Word n) (i : Nat) : Word n :=
+  if valid : i < k+1 then p ⟨i,valid⟩ else fun _ => false
+def q7Segment {n k : Nat} (p : Fin (k+1) → Word n) (off count : Nat) : List (Word n) :=
+  List.ofFn (fun t : Fin count => getW p (off+1+t.val))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem segment_cons {n k : Nat} (p : Fin (k+1) → Word n) (off count : Nat) :
+    q7Segment p off (count+1) = getW p (off+1) :: q7Segment p (off+1) count := by
+  simp only [q7Segment,List.ofFn_succ,Fin.val_zero,Nat.add_zero]
+  congr 2
+  funext i
+  congr 1
+  change off+1+(i.val+1) = off+1+1+i.val
+  omega
+def WordSuffix {n : Nat} : Word n → List (Word n) → Prop
+  | _,[] => True
+  | a,b::bs => wordAdj a b ∧ (∀ t ∈ bs, ¬wordAdj a t) ∧ WordSuffix b bs
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem ordered_segment {n k : Nat} {p : Fin (k+1) → Word n} (h : Ordered (@wordAdj n) p)
+    (count off : Nat) (fits : off+count ≤ k) :
+    WordSuffix (getW p off) (q7Segment p off count) := by
+  induction count generalizing off with
+  | zero => trivial
+  | succ count ih =>
+    rw [segment_cons]
+    refine ⟨?_,?_,ih (off+1) (by omega)⟩
+    · have a : off < k+1 := by omega
+      have b : off+1 < k+1 := by omega
+      simp only [getW,dif_pos a,dif_pos b]
+      exact (h.2 ⟨off,a⟩ ⟨off+1,b⟩).mpr (Or.inl rfl)
+    · intro y hy adj
+      obtain ⟨t,rfl⟩ := List.mem_ofFn.mp hy
+      have v := t.isLt
+      have a : off < k+1 := by omega
+      have b : off+1+1+t.val < k+1 := by omega
+      change wordAdj (getW p off) (getW p (off+1+1+t.val)) at adj
+      simp only [getW,dif_pos a,dif_pos b] at adj
+      have false' := (h.2 ⟨off,a⟩ ⟨_,b⟩).mp adj
+      change off+1=off+1+1+t.val ∨ off+1+1+t.val+1=off at false'
+      omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem suffix_adj {n : Nat} {x : Word n} {xs : List (Word n)}
+    (h : WordSuffix x xs) : AdjSeq x xs := by
+  induction xs generalizing x with
+  | nil => trivial
+  | cons y ys ih => exact ⟨h.1,ih h.2.2⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem packed_suffix {x : Word 6} {xs : List (Word 6)} (h : WordSuffix x xs) :
+    InducedSuffix (pack x) (xs.map pack) := by
+  induction xs generalizing x with
+  | nil => trivial
+  | cons y ys ih =>
+    refine ⟨(packAdj x y).mpr h.1,?_,ih h.2.2⟩
+    intro v hv
+    obtain ⟨w,m,rfl⟩ := List.mem_map.mp hv
+    exact Bool.eq_false_iff.mpr (fun p => h.2.1 w m ((packAdj x w).mp p))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem segment_maps {n k : Nat} (p : Fin (k+1) → Word n) (f : Word n → Word n) :
+    q7Segment (f∘p) 0 k = (q7Segment p 0 k).map f := by
+  simp only [q7Segment,List.map_ofFn]
+  congr 1
+  funext i
+  have h : 0+1+i.val < k+1 := by have hh := i.isLt; omega
+  simp only [getW,dif_pos h,Function.comp_apply]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem numeric_segment_nodup {n k : Nat} {p : Fin (k+1) → Word n}
+    (h : Ordered (@wordAdj n) p) (count off : Nat) (bound : off+count ≤ k) :
+    ((q7Segment p off count).map pack).Nodup := by
+  induction count generalizing off with
+  | zero => simp [q7Segment]
+  | succ count ih =>
+    rw [segment_cons,List.map_cons,List.nodup_cons]
+    refine ⟨?_, ih (off+1) (by omega)⟩
+    intro eq
+    obtain ⟨word,mem,matchPack⟩ := List.mem_map.mp eq
+    obtain ⟨j,rfl⟩ := List.mem_ofFn.mp mem
+    have iBound := j.isLt
+    have ha : off+1 < k+1 := by omega
+    have hb : off+1+1+j.val < k+1 := by omega
+    change pack (getW p (off+1+1+j.val)) = pack (getW p (off+1)) at matchPack
+    simp only [getW,dif_pos ha,dif_pos hb] at matchPack
+    have key := congrArg Fin.val (h.1 (pack_injective matchPack))
+    change off+1+1+j.val=off+1 at key
+    omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem numeric_member {n k : Nat} (p : Fin (k+1) → Word n) {v : Nat}
+    (h : v ∈ (q7Segment p 0 k).map pack) :
+    ∃ i : Fin (k+1),0 < i.val ∧ v=pack (p i) := by
+  obtain ⟨w,mem,rfl⟩ := List.mem_map.mp h
+  obtain ⟨i,rfl⟩ := List.mem_ofFn.mp mem
+  have used := i.isLt
+  have hi : 0+1+i.val < k+1 := by omega
+  refine ⟨⟨0+1+i.val,hi⟩,by change 0 < 0+1+i.val; omega,?_⟩
+  simp only [getW,dif_pos hi]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem numeric_zero_avoided {k : Nat} {p : Fin (k+1) → Word 6}
+    (h : Ordered (@wordAdj 6) p) (zero : pack (p 0)=0)
+    {v : Nat} (mem : v ∈ (q7Segment p 0 k).map pack) : v<64 ∧ v≠0 := by
+  obtain ⟨i,lt,rfl⟩ := numeric_member p mem
+  refine ⟨pack_lt _,?_⟩
+  intro t
+  rw [←zero] at t
+  have was := congrArg Fin.val (h.1 (pack_injective t))
+  change i.val=0 at was
+  omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rooted_pair_of_normalized_exclusion {a b : Nat}
+    (exclusion : ∀ l r : List Nat, l.length=a → r.length=b →
+      Tail 0 (starting cfg).free l → NormalTail 0 0 l →
+      InducedSuffix 0 r → r.Nodup → (∀ v ∈ r, v<64 ∧ v≠0 ∧ v ∉ l) → False) :
+    ¬ RootedPair 6 a b := by
+  rintro ⟨left,right,hL,hR,overlap⟩
+  have root := (overlap 0 0).mpr ⟨rfl,rfl⟩
+  have Lword := ordered_segment hL a 0 (by omega)
+  have adj : AdjSeq (left 0) (q7Segment left 0 a) := by
+    simpa [getW] using suffix_adj Lword
+  obtain ⟨f,iso,fRoot,norm⟩ := root_and_normalize (left 0) (q7Segment left 0 a) adj
+  let l := f∘left
+  let r := f∘right
+  obtain ⟨ol,orr,hBoth⟩ := SnakePairSymmetry.common_renaming iso.1 iso.2 left right hL hR overlap
+  have zerol : pack (l 0)=0 := by
+    change pack (f (left 0))=0
+    rw [fRoot,pack_zero]
+  have zeror : pack (r 0)=0 := by
+    change pack (f (right 0))=0
+    rw [←root,fRoot,pack_zero]
+  let ll := (q7Segment l 0 a).map pack
+  let rr := (q7Segment r 0 b).map pack
+  have llen : ll.length=a := by simp [ll,q7Segment]
+  have rlen : rr.length=b := by simp [rr,q7Segment]
+  have lzero : pack (getW l 0)=0 := by simpa [getW] using zerol
+  have rzero : pack (getW r 0)=0 := by simpa [getW] using zeror
+  have hll : InducedSuffix 0 ll := by
+    have test := packed_suffix (ordered_segment ol a 0 (by omega))
+    change InducedSuffix (pack (getW l 0)) ll at test
+    rwa [lzero] at test
+  have hrr : InducedSuffix 0 rr := by
+    have test := packed_suffix (ordered_segment orr b 0 (by omega))
+    change InducedSuffix (pack (getW r 0)) rr at test
+    rwa [rzero] at test
+  have pathL : Tail 0 (starting cfg).free ll := by
+    apply suffix_has_trace (by decide) hll (numeric_segment_nodup ol a 0 (by omega))
+    intro v hv
+    obtain ⟨bound,nz⟩ := numeric_zero_avoided ol zerol hv
+    have first : cfg.all.testBit v=true := by
+      change (2^64-1).testBit v=true
+      rw [Nat.testBit_two_pow_sub_one]
+      exact decide_eq_true bound
+    have zeroBit : (1:Nat).testBit v=false := by
+      simpa [oneBit] using (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
+    exact ⟨bound,by simp [starting,Nat.testBit_xor,first,zeroBit]⟩
+  have normL : NormalTail 0 0 ll := by
+    have e : q7Segment l 0 a = (q7Segment left 0 a).map f := segment_maps left f
+    have h : NormalSeq 0 (l 0) (q7Segment l 0 a) := by
+      rw [e]; exact norm
+    simpa only [zerol,ll] using normal_pack h
+  apply exclusion ll rr llen rlen pathL normL hrr (numeric_segment_nodup orr b 0 (by omega))
+  intro v hv
+  obtain ⟨bound,nz⟩ := numeric_zero_avoided orr zeror hv
+  refine ⟨bound,nz,?_⟩
+  intro both
+  obtain ⟨i,iPos,il⟩ := numeric_member l both
+  obtain ⟨j,jPos,jr⟩ := numeric_member r hv
+  have eq : f (left i)=f (right j) := pack_injective (il.symm.trans jr)
+  have not := iPos
+  rw [(hBoth i j).mp eq |>.1] at not
+  omega
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rooted_pair_of_guarded_check {a b : Nat}
+    (cert : (candidates cfg a (starting cfg)).all (safePass b) = true) :
+    ¬ RootedPair 6 a b := by
+  apply rooted_pair_of_normalized_exclusion
+  intro l r la rb
+  apply excludes_normalized_pair l r
+  simpa only [la,rb] using cert
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem q7_one_cut_from_checks
+    (cap : ∀ k (x : Fin (k+1) → Word 6), Ordered (@wordAdj 6) x → k≤26)
+    (first : (candidates cfg 24 (starting cfg)).all (safePass 26) = true)
+    (second : (candidates cfg 25 (starting cfg)).all (safePass 25) = true)
+    (axis : Fin 7) (w : Fin 52 → Word 7) (snake : Ordered (@wordAdj 7) w) :
+    changes (splitWord (swapWord axis (w 0))).1
+      (sideSequence (fun i => splitWord (swapWord axis (w i)))) ≠ 1 :=
+  q7_one_crossing_of_no_pairs cap (rooted_pair_of_guarded_check first)
+    (rooted_pair_of_guarded_check second) axis w snake
+end SnakePairRoute
+end
+section
+namespace SPL
+open SPP
+def l6 : Config :=
+  ⟨6,18446744073709551615, #[4295033110,8590066217,17180132425,34360264838,68720529505,137441058962,274882117780,549764235368,1099528410625,2199056820482,4398113638660,8796227274248,17592454504720,35184908997152,70369817957440,140739635865728,281474994929665,562949989662722,1125899978735620,2251799956684808,4503599902162960,9007199801180192,18014399592923200,36028799173263488,72057594407092480,144115188763853312,288230377376711680,576460754552096768,1152921506235289600,2305843011665272832,4611686020914626560,9223372038608027648,282668977618945,565325070336002,1130611485966340,2261171432325128,4521608425242640,9043010692055072,18085402908819520,36169981183918208,72081787588706560,144160276642529792,288310657680409600,576608121221285888,1153028225954222080,2306003675350310912,4611849021026222080,9223486935819911168,78250047820595200,155655670711058432,308778066631720960,614178433542914048,1180224646068305920,2346938493254500352,4653344589862666240,9252645984196886528,1585549643339530240,2954926504565276672,5261334662789201920,9657978197123268608,6994107813760860160,10529451113701179392,10682608685940736000,7530159316599308288],7608434000728254870,10838310072981296745, [(1,6148914691236517205),(2,3689348814741910323),(4,1085102592571150095),(8,71777214294589695),(16,281470681808895),(32,4294967295)],8⟩
+set_option maxHeartbeats 600000000 in
+theorem configure6_exact : configure 6 = l6 := by decide +kernel
+end SPL
+end
+section
+namespace SnakePairPrunedFirst
+open SPP SnakePairSecond SnakePairFirst SnakePairTail SnakePairParity SnakePairClosure
+open SnakePairRoute SnakePairSymmetry SnakeCut LeftToSolvePilot
+def regionReject (c : Config) (rem x free : Nat) : Bool :=
+  if rem % 4 = 0 then
+    let region := spread c x free 64 (oneBit x)
+    !parityBudget c x (region &&& free) rem && closedMask c x free region
+  else false
+def stay (c : Config) (rem : Nat) (s : State) : Bool :=
+  parityBudget c s.x s.free rem && !regionReject c rem s.x s.free
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem stays {x free sel used : Nat} {xs : List Nat}
+    (t : Tail x free (xs)) (h : Good x free xs) :
+    stay cfg xs.length ⟨x,free,sel,used⟩ = true := by
+  have all := budget_sound x free xs h.1 h.2.1 h.2.2
+  let region := spread cfg x free 64 (oneBit x)
+  have no : regionReject cfg xs.length x free = false := by
+    unfold regionReject
+    split
+    · change (!parityBudget cfg x (region &&& free) xs.length &&
+        closedMask cfg x free region) = false
+      apply Bool.eq_false_iff.mpr
+      intro bad
+      obtain ⟨neg,cl⟩ := Bool.and_eq_true_iff.mp bad
+      have ok := budget_sound x (region &&& free) xs h.1 (by
+        intro v hv
+        have fit := h.2.1 v hv
+        have marked := closedMask_sound cfg x free region cl (trace_reaches t v hv)
+        exact ⟨fit.1,by simp [Nat.testBit_and,marked,fit.2]⟩) h.2.2
+      change parityBudget cfg x (region &&& free) xs.length = true at ok
+      simp [ok] at neg
+    · rfl
+  change parityBudget cfg x free xs.length = true at all
+  simp [stay,all,no]
+def candidates (c : Config) : Nat → State → List Nat
+  | 0,s => [s.selected]
+  | k+1,s => if stay c (k+1) s then (next c s).flatMap (candidates c k) else []
+def q7Frontier (c : Config) (tail : Nat) : Nat → State → List State
+  | 0,s => [s]
+  | k+1,s => if stay c (tail+k+1) s then (next c s).flatMap (q7Frontier c tail k) else []
+set_option maxHeartbeats 600000000 in
+theorem coverage (c : Config) (tail cut : Nat) (s : State) :
+    candidates c (tail+cut) s = (q7Frontier c tail cut s).flatMap (candidates c tail) := by
+  induction cut generalizing s with
+  | zero => simp [q7Frontier]
+  | succ k ih =>
+    change candidates c (tail+k+1) s = _
+    rw [candidates,q7Frontier]
+    by_cases h : stay c (tail+k+1) s = true
+    · simp only [h,if_true,List.flatMap_assoc]
+      exact congrArg (fun f => (next c s).flatMap f) (funext ih)
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem traced {x free used selected : Nat} {xs : List Nat}
+    (route : Tail x free xs) (normal : NormalTail used x xs) :
+    selected ||| drawn xs ∈ candidates cfg xs.length ⟨x,free,selected,used⟩ := by
+  induction normal generalizing free selected with
+  | nil => simp [drawn,candidates]
+  | @cons used x y ys i bound canonical flip nrm ih =>
+    cases route with
+    | @cons _ _ _ _ j hj xb step good tail =>
+      have keep := stays (Tail.cons j hj xb step good tail) good (sel := selected) (used := used)
+      simp only [List.length_cons] at keep
+      have stepGood := (good.2.1 y (by simp)).2
+      simp only [List.length_cons,candidates,keep,if_true,List.mem_flatMap]
+      refine ⟨⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩,?_,?_⟩
+      · apply List.mem_filterMap.mpr
+        refine ⟨i,?_,?_⟩
+        · apply List.mem_range.mpr
+          change i < min 6 (used+1)
+          omega
+        · simp [flip.symm,stepGood,trim]
+      · simpa only [drawn,Nat.or_assoc] using (ih tail (selected := selected ||| oneBit y))
+set_option maxHeartbeats 600000000 in
+theorem covered_pool {c : Config} {tail cut : Nat} {s : State}
+    {pool : List State} {masks : List Nat}
+    (cover : q7Frontier c tail cut s = pool)
+    (includes : ∀ v ∈ pool, ∀ m ∈ candidates c tail v, m ∈ masks) :
+    ∀ m ∈ candidates c (tail+cut) s, m ∈ masks := by
+  rw [coverage,cover]
+  intro m hm
+  obtain ⟨v,hv,hvm⟩ := List.mem_flatMap.mp hm
+  exact includes v hv m hvm
+end SnakePairPrunedFirst
+end
+section
+namespace SnakePairUnfolded
+open SPP SnakePairSecond SnakePairFirst SnakePairTail
+open SnakePairRoute SnakePairLink SnakePairPrunedFirst SPL
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem unfold_frontier (c : Config) (tail d inner : Nat) (s : State) :
+    q7Frontier c tail (inner+d) s =
+      (q7Frontier c (tail+inner) d s).flatMap (q7Frontier c tail inner) := by
+  induction d generalizing s with
+  | zero => simp [q7Frontier]
+  | succ k ih =>
+    change (if stay c (tail+(inner+k)+1) s then (next c s).flatMap (q7Frontier c tail (inner+k)) else []) =
+      (if stay c ((tail+inner)+k+1) s then (next c s).flatMap (q7Frontier c (tail+inner) k) else []).flatMap
+        (q7Frontier c tail inner)
+    rw [Nat.add_assoc tail inner k]
+    by_cases h : stay c (tail+(inner+k)+1) s = true
+    · simp only [h,if_true,List.flatMap_assoc]
+      exact congrArg (fun f => (next c s).flatMap f) (funext ih)
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem unfolded {a b d : Nat} {s : State} {children : List State}
+    (edges : q7Frontier l6 a d s = children)
+    (leaves : ∀ t ∈ children,
+      (SnakePairPrunedFirst.candidates l6 a t).all (safePass b) = true) :
+    (SnakePairPrunedFirst.candidates l6 (a+d) s).all (safePass b) = true := by
+  rw [coverage,edges,List.all_flatMap]
+  exact List.all_eq_true.mpr leaves
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excluded_by_sheet {a b : Nat} {s : State} {masks : List Nat}
+    (coverage : SnakePairPrunedFirst.candidates l6 a s = masks)
+    (checked : masks.all (safePass b) = true) :
+    (SnakePairPrunedFirst.candidates l6 a s).all (safePass b) = true :=
+  coverage ▸ checked
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rooted_pair_of_unfolded {a b : Nat}
+    (complete : (SnakePairPrunedFirst.candidates l6 a (starting l6)).all
+      (safePass b) = true) :
+    ¬ SnakeOneCrossing.RootedPair 6 a b := by
+  apply rooted_pair_of_normalized_exclusion
+  intro l r llen rlen path norm right nodup clean
+  have m := traced path norm (selected := 1)
+  change 1 ||| drawn l ∈ SnakePairPrunedFirst.candidates cfg l.length (starting cfg) at m
+  rw [llen,show cfg=l6 by exact configure6_exact] at m
+  have passed := List.all_eq_true.mp complete _ m
+  have fail := passes_contradicted_by_right l r right nodup clean
+  rw [rlen] at fail
+  rw [fail] at passed
+  cases passed
+end SnakePairUnfolded
+end
+section
+namespace SnakePairFastSecond
+open SPP SnakePairSecond SnakePairClosure SPL SnakePairLink
+def safeSecondOn (c : Config) : Nat → Nat → Nat → Bool
+  | 0,_,_ => true
+  | k+1,x,free =>
+    if !parityBudget c x free (k+1) then false
+    else if SnakePairPrunedFirst.regionReject c (k+1) x free then false
+    else
+      let trimmed := free &&& (c.all ^^^ c.adj[x]!)
+      (List.range c.dim).any fun i =>
+        let y := x ^^^ 2^i
+        free.testBit y && safeSecondOn c k y trimmed
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem on_cfg (k x free : Nat) : safeSecondOn cfg k x free = safeSecond k x free := by
+  induction k generalizing x free with
+  | zero => rfl
+  | succ k ih =>
+    by_cases cadence : (k+1)%4=0 <;>
+      simp only [safeSecondOn, safeSecond, SnakePairPrunedFirst.regionReject,
+        cadence, decide_true, decide_false, if_true, if_false, Bool.false_and, Bool.true_and, Bool.false_eq_true,
+        show cfg.dim=6 from rfl, trim, ih]
+def fastPass (rlen mask : Nat) : Bool :=
+  !safeSecondOn l6 rlen 0 (l6.all ^^^ mask)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem fastPass_eq (rlen mask : Nat) : fastPass rlen mask = safePass rlen mask := by
+  have same : cfg = l6 := configure6_exact
+  rw [fastPass,←same,on_cfg,safePass]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem same_check (r : Nat) (xs : List Nat) (checked : xs.all (fastPass r) = true) :
+    xs.all (safePass r) = true := by
+  rwa [show fastPass r = safePass r from funext (fastPass_eq r)] at checked
+end SnakePairFastSecond
+end
+section
+namespace SnakePairUnfoldedRight
+open SPP SPL SnakePairFastSecond SnakePairPrunedFirst
+def nextRight (c : Config) (x free : Nat) : List (Nat × Nat) :=
+  let trim := free &&& (c.all ^^^ c.adj[x]!)
+  (List.range c.dim).filterMap fun i =>
+    let y := x ^^^ 2^i
+    if free.testBit y then some (y,trim) else none
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+private theorem filtering {α β : Type} (xs : List α) (keep : α → Bool)
+    (make : α → β) (p : β → Bool) :
+    (xs.filterMap (fun a => if keep a then some (make a) else none)).any p =
+      xs.any (fun a => keep a && p (make a)) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih => cases h : keep a <;> simp [h,ih]
+def permit (c : Config) (r x free : Nat) : Bool :=
+  parityBudget c x free r && !regionReject c r x free
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem expand (c : Config) (k x free : Nat) :
+    safeSecondOn c (k+1) x free =
+      if permit c (k+1) x free then (nextRight c x free).any
+        (fun t => safeSecondOn c k t.1 t.2) else false := by
+  rw [safeSecondOn]
+  unfold permit nextRight
+  rw [filtering]
+  cases h : parityBudget c x free (k+1) <;>
+    cases j : regionReject c (k+1) x free <;> simp [h,j]
+def rightFrontier (c : Config) (tail : Nat) : Nat → Nat → Nat → List (Nat × Nat)
+  | 0,x,free => [(x,free)]
+  | d+1,x,free =>
+    if permit c (tail+d+1) x free then (nextRight c x free).flatMap
+      (fun t => rightFrontier c tail d t.1 t.2)
+    else []
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem exact_right_frontier (c : Config) (tail depth x free : Nat) :
+    safeSecondOn c (tail+depth) x free =
+      (rightFrontier c tail depth x free).any (fun t => safeSecondOn c tail t.1 t.2) := by
+  induction depth generalizing x free with
+  | zero => simp [rightFrontier]
+  | succ d ih =>
+    change safeSecondOn c (tail+d+1) x free = _
+    rw [expand,rightFrontier]
+    by_cases h : permit c (tail+d+1) x free = true
+    · simp only [h,if_true,List.any_flatMap,ih]
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem right_batch {tail depth x free : Nat} {rows : List (Nat × Nat)}
+    (record : rightFrontier l6 tail depth x free = rows)
+    (leaves : ∀ t ∈ rows, safeSecondOn l6 tail t.1 t.2 = false) :
+    safeSecondOn l6 (tail+depth) x free = false := by
+  rw [exact_right_frontier,record]
+  exact List.any_eq_false.mpr (fun t ht => by simp [leaves t ht])
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem fastPass_from_false {r m : Nat}
+    (h : safeSecondOn l6 r 0 (l6.all ^^^ m) = false) : fastPass r m = true := by
+  simp [fastPass,h]
+end SnakePairUnfoldedRight
+end
+section
+namespace SFS
+open SPP SnakePairCounts SnakePairParity SnakePairTail SnakePairSecond
+  SnakePairPrunedFirst SnakePairFirst SnakeCut SnakeOneCrossing LeftToSolvePilot
+def xS (c : Config) (x available : Nat) : Nat :=
+  available &&& (c.all ^^^ (c.adj[x]! ||| oneBit x))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludeSite_preserves {x v mask : Nat} (hx : x<64) (hv : v<64)
+    (prev : mask.testBit v = true) (notSame : v≠x) (apart : singleFlip 6 x v = false) :
+    (xS cfg x mask).testBit v = true := by
+  have inside : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true hv
+  have noBit : (oneBit x).testBit v=false := by
+    rw [oneBitTest]
+    exact decide_eq_false (Ne.symm notSame)
+  simp only [xS,Nat.testBit_and,Nat.testBit_xor,Nat.testBit_or,
+    prev,inside,noBit,neighbors_exact hx,apart]
+  decide
+def extraBudget (c : Config) (r available : Nat) : Bool :=
+  (r+1)/2 ≤ popBytes c.bytes (available &&& c.even) &&
+    (r+1)/2 ≤ popBytes c.bytes (available &&& c.odd) &&
+      ((r+2)/2 ≤ popBytes c.bytes (available &&& c.even) ||
+       (r+2)/2 ≤ popBytes c.bytes (available &&& c.odd))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem extraBudget_sound {r x available : Nat} {ys : List Nat}
+    (hlen : ys.length=r) (alt : Alternates (color x) (ys.map color))
+    (nd : (x::ys).Nodup) (good : ∀ v ∈ x::ys, v<64 ∧ available.testBit v=true) :
+    extraBudget cfg r available = true := by
+  have alt' : Alternates (!(color x)) ((x::ys).map color) := by
+    change (color x = !(!(color x))) ∧ Alternates (color x) (ys.map color)
+    exact ⟨by simp,alt⟩
+  obtain ⟨hbig,hsmall⟩ := colorBudget (!(color x)) ((x::ys).map color) alt'
+  simp only [List.length_map,List.length_cons,hlen,Bool.not_not] at hbig hsmall
+  have lb := fits_color (x::ys) available (color x) nd good
+  have ls := fits_color (x::ys) available (!(color x)) nd good
+  rw [hbig] at lb
+  rw [hsmall] at ls
+  have bytes : cfg.bytes=8 := rfl
+  have sub : (r+1)/2 ≤ (r+1+1)/2 := by omega
+  simp only [extraBudget,bytes,popBytes_exact, Bool.and_eq_true, Bool.or_eq_true,decide_eq_true_eq]
+  cases h : color x with
+  | false =>
+    rw [h] at lb ls
+    change (r+1+1)/2 ≤ countBits (available &&& cfg.even) 64 at lb
+    change (r+1)/2 ≤ countBits (available &&& cfg.odd) 64 at ls
+    exact ⟨⟨Nat.le_trans sub lb,ls⟩,Or.inl lb⟩
+  | true =>
+    rw [h] at lb ls
+    change (r+1+1)/2 ≤ countBits (available &&& cfg.odd) 64 at lb
+    change (r+1)/2 ≤ countBits (available &&& cfg.even) 64 at ls
+    exact ⟨⟨ls,Nat.le_trans sub lb⟩,Or.inr lb⟩
+def forestFailed (c : Config) (rightLen : Nat) : Nat → State → Nat → Bool
+  | 0,_,available =>
+    !extraBudget c rightLen available ||
+    !(List.range (2^c.dim)).any (fun root =>
+      available.testBit root &&
+      SnakePairFastSecond.safeSecondOn c rightLen root (available &&& (c.all ^^^ oneBit root)))
+  | k+1,s,available =>
+    if extraBudget c rightLen available && stay c (k+1) s then
+      (next c s).all (fun t =>
+        forestFailed c rightLen k t (xS c t.x available))
+    else true
+structure OtherPath (r : Nat) where
+  root : Nat
+  suffix : List Nat
+  length : suffix.length=r
+  induced : InducedSuffix root suffix
+  nodup : (root::suffix).Nodup
+def Fits {r : Nat} (p : OtherPath r) (available : Nat) : Prop :=
+  ∀ v ∈ p.root::p.suffix, v<64 ∧ available.testBit v=true
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem available_can_host {r available : Nat} (p : OtherPath r) (fits : Fits p available) :
+    extraBudget cfg r available=true ∧
+    (List.range 64).any (fun root => available.testBit root &&
+      SnakePairFastSecond.safeSecondOn cfg r root (available &&& (cfg.all ^^^ oneBit root))) = true := by
+  have start := fits p.root (by simp)
+  have alt := induced_alternates p.induced start.1 (fun v h => (fits v (by simp [h])).1)
+  refine ⟨extraBudget_sound p.length alt p.nodup fits,List.any_eq_true.mpr ⟨p.root,List.mem_range.mpr start.1,?_⟩⟩
+  simp only [start.2,Bool.true_and,SnakePairFastSecond.on_cfg,←p.length]
+  apply safeSecond_accepts_induced start.1 p.induced (List.nodup_cons.mp p.nodup).2
+  intro v h
+  have original := fits v (by simp [h])
+  have new : (oneBit p.root).testBit v=false := by
+    rw [oneBitTest]
+    exact decide_eq_false (fun e => (List.nodup_cons.mp p.nodup).1 (e ▸ h))
+  have inside : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true original.1
+  exact ⟨original.1,by simp [Nat.testBit_and,Nat.testBit_xor,original.2,inside,new]⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem rejects_no_separated_trace {x free selected used r available : Nat} {xs : List Nat}
+    (path : Tail x free xs) (normal : NormalTail used x xs)
+    (other : OtherPath r) (fit : Fits other available)
+    (future_separation : ∀ u ∈ xs, ∀ v ∈ other.root::other.suffix,
+      v≠u ∧ singleFlip 6 u v=false) :
+    forestFailed cfg r xs.length ⟨x,free,selected,used⟩ available=false := by
+  induction normal generalizing free selected available with
+  | nil =>
+    obtain ⟨budget,otherOK⟩ := available_can_host other fit
+    have n : 2^cfg.dim=64 := rfl
+    simp [forestFailed,budget,otherOK,n]
+  | @cons used x y ys i dim canonical flip nrm ih =>
+    cases path with
+    | @cons _ _ _ _ j jdim hb mv good rest =>
+      have allowed := stays (Tail.cons j jdim hb mv good rest) good (sel := selected) (used := used)
+      simp only [List.length_cons] at allowed
+      have budget := (available_can_host other fit).1
+      simp only [List.length_cons,forestFailed,allowed,budget,Bool.and_self,if_true]
+      apply Bool.eq_false_iff.mpr
+      intro checked
+      let t : State := ⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩
+      have nextT : t ∈ next cfg ⟨x,free,selected,used⟩ := by
+        apply List.mem_filterMap.mpr
+        refine ⟨i,List.mem_range.mpr (by change i < min 6 (used+1); omega),?_⟩
+        have freeY := (good.2.1 y (by simp)).2
+        simp [flip.symm,freeY,trim,t]
+      have ex := List.all_eq_true.mp checked t nextT
+      have newFit : Fits other (xS cfg y available) := by
+        intro v hv
+        have old := fit v hv
+        have apart := future_separation y (by simp) v hv
+        have bound := (good.2.1 y (by simp)).1
+        exact ⟨old.1,excludeSite_preserves bound old.1 old.2 apart.1 apart.2⟩
+      have kept := ih rest (selected:=selected ||| oneBit y) newFit
+        (fun u hu v hv => future_separation u (by simp [hu]) v hv)
+      change forestFailed cfg r ys.length t (xS cfg y available) = true at ex
+      rw [kept] at ex
+      cases ex
+end SFS
+end
+section
+namespace SnakeForestJointBudget
+open SPP SnakePairCounts SnakePairParity LeftToSolvePilot
+  SFS SnakePairSecond SnakePairTail
+def jointBudget (c : Config) (edges pool : Nat) : Bool :=
+  edges+2 ≤ popBytes c.bytes pool &&
+    (edges/2 ≤ popBytes c.bytes (pool &&& c.even) &&
+      edges/2 ≤ popBytes c.bytes (pool &&& c.odd))
+set_option maxHeartbeats 600000000 in
+theorem color_at_least_half {xs : List Nat} {start : Bool}
+    (alt : Alternates start (xs.map color)) (b : Bool) :
+    xs.length / 2 ≤ countColor b (xs.map color) := by
+  obtain ⟨a, c⟩ := colorBudget start (xs.map color) alt
+  simp only [List.length_map] at a c
+  by_cases h : b=start
+  · subst b
+    omega
+  · have e : b = !start := by cases b <;> cases start <;> simp_all
+    rw [e]
+    omega
+set_option maxHeartbeats 600000000 in
+theorem count_append_color (xs ys : List Nat) (b : Bool) :
+    countColor b ((xs++ys).map color) =
+      countColor b (xs.map color) + countColor b (ys.map color) := by
+  simp only [count_filtered,List.filter_append,List.length_append]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem jointBudget_sound {edges pool : Nat} {xs ys : List Nat} {sx sy : Bool}
+    (len : xs.length + ys.length = edges + 2) (nd : (xs++ys).Nodup)
+    (fit : ∀ v ∈ xs++ys, v<64 ∧ pool.testBit v = true)
+    (ax : Alternates sx (xs.map color)) (ay : Alternates sy (ys.map color)) :
+    jointBudget (configure 6) edges pool = true := by
+  have bits : edges+2 ≤ countBits pool 64 := by
+    rw [←len,←List.length_append,countBits,List.countP_eq_length_filter]
+    exact nd.length_le_of_subset (fun v h =>
+      List.mem_filter.mpr ⟨List.mem_range.mpr (fit v h).1,(fit v h).2⟩)
+  have colors (b : Bool) :
+      edges/2 ≤ countBits (pool &&& palette b) 64 := by
+    have lowerX := color_at_least_half ax b
+    have lowerY := color_at_least_half ay b
+    have upper := fits_color (xs++ys) pool b nd fit
+    rw [count_append_color] at upper
+    omega
+  have ev := colors false
+  have od := colors true
+  change edges/2 ≤ countBits (pool &&& (configure 6).even) 64 at ev
+  change edges/2 ≤ countBits (pool &&& (configure 6).odd) 64 at od
+  have bytes : (configure 6).bytes=8 := rfl
+  simp only [jointBudget, Bool.and_eq_true, decide_eq_true_eq, bytes,popBytes_exact]
+  exact ⟨bits,ev,od⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem tail_fits {x free : Nat} {xs : List Nat} (t : Tail x free xs) :
+    ∀ v ∈ xs, v<64 ∧ free.testBit v = true := by
+  cases t with
+  | nil => simp
+  | cons i b hx step good rest => exact good.2.1
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem prefix_pool_sound {edges x selected free side : Nat}
+    {pre xs ys : List Nat} {sx sy : Bool}
+    (t : Tail x free xs)
+    (selectedPrefix : ∀ v ∈ pre, v<64 ∧ selected.testBit v = true)
+    (fitOther : ∀ v ∈ ys, v<64 ∧ side.testBit v = true)
+    (sideSubset : ∀ v < 64, side.testBit v=true → free.testBit v=true)
+    (len : (pre++xs).length + ys.length = edges+2)
+    (nd : ((pre++xs)++ys).Nodup)
+    (ax : Alternates sx ((pre++xs).map color)) (ay : Alternates sy (ys.map color)) :
+    jointBudget cfg edges (selected ||| free) = true := by
+  apply jointBudget_sound len nd _ ax ay
+  intro v hv
+  rcases List.mem_append.mp hv with h | h
+  · rcases List.mem_append.mp h with h | h
+    · obtain ⟨small,bit⟩ := selectedPrefix v h
+      exact ⟨small,by simp [Nat.testBit_or,bit]⟩
+    · obtain ⟨small,bit⟩ := tail_fits t v h
+      exact ⟨small,by simp [Nat.testBit_or,bit]⟩
+  · obtain ⟨small,bit⟩ := fitOther v h
+    exact ⟨small,by simp [Nat.testBit_or,sideSubset v small bit]⟩
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludeSite_subset {x available v : Nat}
+    (h : (xS cfg x available).testBit v=true) :
+    available.testBit v=true := by
+  simp only [xS,Nat.testBit_and,Bool.and_eq_true] at h
+  exact h.1
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem excludeSite_nonadjacent {x available v : Nat} (hx : x<64) (hv : v<64)
+    (h : (xS cfg x available).testBit v=true) : singleFlip 6 x v=false := by
+  have all : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true hv
+  simp only [xS,Nat.testBit_and,Nat.testBit_xor,Nat.testBit_or,
+    Bool.and_eq_true,all,neighbors_exact hx] at h
+  cases e : singleFlip 6 x v <;> simp_all
+set_option maxHeartbeats 600000000 in
+theorem child_side_subset {parent child av free : Nat} (hp : parent<64)
+    (hsub : ∀ v < 64, (xS cfg parent av).testBit v=true → free.testBit v=true) :
+    ∀ v < 64, (xS cfg child (xS cfg parent av)).testBit v=true →
+      (trim parent free).testBit v=true := by
+  intro v hv h
+  have prev := excludeSite_subset h
+  exact remains_free hp hv (hsub v hv prev) (excludeSite_nonadjacent hp hv prev)
+end SnakeForestJointBudget
+end
+section
+namespace SnakeForestExtremal
+open SnakeForestJointBudget SFS SPP SnakePairParity
+  SnakePairSecond SnakePairTail SnakePairFirst SnakePairPrunedFirst SnakePairUnfoldedRight
+  SPL LeftToSolvePilot
+def sideMasks (c : Config) : Nat → Nat → Nat → List Nat
+  | 0,x,_ => [oneBit x]
+  | k+1,x,free =>
+    if parityBudget c x free (k+1) then
+      (nextRight c x free).flatMap (fun t =>
+        (sideMasks c k t.1 t.2).map (fun m => oneBit x ||| m))
+    else []
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem side_masks_sound {x free : Nat} {xs : List Nat} (t : Tail x free xs) :
+    oneBit x ||| drawn xs ∈ sideMasks cfg xs.length x free := by
+  induction t with
+  | nil => simp [sideMasks,drawn]
+  | @cons x free y ys i dim xb step good rest ih =>
+    have allowed := budget_sound x free (y::ys) good.1 good.2.1 good.2.2
+    change parityBudget cfg x free (ys.length+1)=true at allowed
+    simp only [List.length_cons,sideMasks,allowed,if_true,List.mem_flatMap]
+    refine ⟨(y,trim x free),?_,?_⟩
+    · apply List.mem_filterMap.mpr
+      exact ⟨i,List.mem_range.mpr dim,by simp [step.symm,trim,(good.2.1 y (by simp)).2]⟩
+    · exact List.mem_map.mpr ⟨oneBit y ||| drawn ys,ih,rfl⟩
+def companions (c : Config) (r av : Nat) : List Nat :=
+  (List.range (2^c.dim)).flatMap (fun z =>
+    if av.testBit z then sideMasks c r z (av &&& (c.all ^^^ oneBit z)) else [])
+set_option maxHeartbeats 600000000 in
+theorem companions_sound {r av : Nat} (o : OtherPath r) (fit : Fits o av) :
+    oneBit o.root ||| drawn o.suffix ∈ companions cfg r av := by
+  have root := fit o.root (by simp)
+  have n : 2^cfg.dim=64 := rfl
+  unfold companions
+  rw [n]
+  apply List.mem_flatMap.mpr
+  refine ⟨o.root,List.mem_range.mpr root.1,?_⟩
+  simp only [root.2,if_true,←o.length]
+  apply side_masks_sound
+  apply suffix_has_trace root.1 o.induced (List.nodup_cons.mp o.nodup).2
+  intro v h
+  obtain ⟨bound,bit⟩ := fit v (by simp [h])
+  have new : (oneBit o.root).testBit v=false := by
+    rw [oneBitTest]
+    exact decide_eq_false (fun e => (List.nodup_cons.mp o.nodup).1 (e ▸ h))
+  have inside : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true bound
+  exact ⟨bound,by simp [Nat.testBit_and,Nat.testBit_xor,bit,inside,new]⟩
+def eM (c : Config) (r edges : Nat) : Nat → State → Nat → List Nat
+  | 0,s,av =>
+    if extraBudget c r av then (companions c r av).map (fun m => s.selected ||| m) else []
+  | k+1,s,av =>
+    if (extraBudget c r av && parityBudget c s.x s.free (k+1)) && jointBudget c edges (s.selected ||| s.free) then
+      (next c s).flatMap (fun t => eM c r edges k t (xS c t.x av))
+    else []
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem extremal_masks_sound {edges x free selected used av : Nat}
+    {xs : List Nat}
+    (normal : NormalTail used x xs)
+    (trace : Tail x free xs) {r : Nat} (o : OtherPath r)
+    (fit : Fits o av)
+    (sub : ∀ v < 64, av.testBit v=true → free.testBit v=true)
+    (separate : ∀ u ∈ xs, ∀ v ∈ o.root::o.suffix, v≠u ∧ singleFlip 6 u v=false)
+    (nonadjacent : ∀ v < 64, av.testBit v=true → singleFlip 6 x v=false)
+    {pre : List Nat} {start : Bool}
+    (prefixBits : ∀ v ∈ pre, v<64 ∧ selected.testBit v=true)
+    (len : (pre++xs).length + (o.root::o.suffix).length = edges+2)
+    (nd : ((pre++xs)++(o.root::o.suffix)).Nodup)
+    (alt : Alternates start ((pre++xs).map color)) :
+    (selected ||| drawn xs) ||| (oneBit o.root ||| drawn o.suffix) ∈
+      eM cfg r edges xs.length ⟨x,free,selected,used⟩ av := by
+  induction normal generalizing free selected av pre with
+  | nil =>
+    have budget := (available_can_host o fit).1
+    simp only [List.length_nil,eM,budget,if_true,drawn,Nat.or_zero]
+    exact List.mem_map.mpr ⟨oneBit o.root ||| drawn o.suffix,companions_sound o fit,rfl⟩
+  | @cons used x y ys i dim canonical flip norm ih =>
+    cases trace with
+    | @cons _ _ _ _ j jdim hx step good rest =>
+      have ob := fit o.root (by simp)
+      have oalt := induced_alternates o.induced ob.1 (fun v h => (fit v (by simp [h])).1)
+      have oalt' : Alternates (!color o.root) ((o.root::o.suffix).map color) := by
+        change (color o.root = !(!color o.root)) ∧ _
+        exact ⟨by simp,oalt⟩
+      have joint := prefix_pool_sound (Tail.cons j jdim hx step good rest)
+        prefixBits fit sub len nd alt oalt'
+      have ok := budget_sound x free (y::ys) good.1 good.2.1 good.2.2
+      change parityBudget cfg x free (ys.length+1)=true at ok
+      have budget := (available_can_host o fit).1
+      simp only [List.length_cons,eM,budget,ok,joint,Bool.and_self,if_true]
+      let t : State := ⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩
+      apply List.mem_flatMap.mpr
+      refine ⟨t,?_,?_⟩
+      · apply List.mem_filterMap.mpr
+        refine ⟨i,List.mem_range.mpr (by change i < min 6 (used+1); omega),?_⟩
+        simp [flip.symm,trim,t,(good.2.1 y (by simp)).2]
+      · let av' := xS cfg y av
+        have hy := (good.2.1 y (by simp)).1
+        have fit' : Fits o av' := by
+          intro v hv
+          have h := fit v hv
+          have sep := separate y (by simp) v hv
+          exact ⟨h.1,excludeSite_preserves hy h.1 h.2 sep.1 sep.2⟩
+        have sub' : ∀ v < 64, av'.testBit v=true → (trim x free).testBit v=true := by
+          intro v hv h
+          have prev := excludeSite_subset h
+          exact remains_free hx hv (sub v hv prev) (nonadjacent v hv prev)
+        have p' : ∀ v ∈ pre++[y], v<64 ∧ (selected ||| oneBit y).testBit v=true := by
+          intro v h
+          rcases List.mem_append.mp h with h | h
+          · have b := prefixBits v h
+            exact ⟨b.1,by simp [Nat.testBit_or,b.2]⟩
+          · have same : v=y := by simpa using h
+            subst v
+            exact ⟨hy,by simp [Nat.testBit_or,oneBitTest]⟩
+        have same : (pre++[y])++ys = pre++(y::ys) := by simp [List.append_assoc]
+        have done := ih rest fit' sub'
+          (fun u hu v hv => separate u (by simp [hu]) v hv)
+          (fun v hv h => excludeSite_nonadjacent hy hv h)
+          p' (by rw [same]; exact len) (by rw [same]; exact nd) (by rw [same]; exact alt)
+        simpa only [drawn,Nat.or_assoc,t,av'] using done
+end SnakeForestExtremal
+end
+section
+namespace SnakeForestCert
+open SnakePairRoute SnakePairPacking SnakeJointNormal SnakePairSecond SnakePairTail
+  SPP SnakePairFirst SnakePairParity SPL SnakePairPrunedFirst
+  SFS SnakeTwoForest SnakeCut SnakeOneCrossing LeftToSolvePilot
+def startAvailable (c : Config) : Nat := xS c 0 c.all
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_impossible {a b : Nat}
+    (checked : forestFailed l6 b a (starting l6) (startAvailable l6)=true) :
+    ¬ Nonempty (Separate (@wordAdj 6) a b) := by
+  rintro ⟨w⟩
+  have firstWord := ordered_segment w.leftOrdered a 0 (by omega)
+  have adj : AdjSeq (w.left 0) (q7Segment w.left 0 a) := by
+    simpa [getW] using suffix_adj firstWord
+  obtain ⟨f,iso,origin,norm⟩ := root_and_normalize (w.left 0) (q7Segment w.left 0 a) adj
+  let l := f ∘ w.left
+  let r := f ∘ w.right
+  have orderedL : Ordered (@wordAdj 6) l :=
+    ⟨fun _ _ h => w.leftOrdered.1 (iso.1 h),fun i j => (iso.2 _ _).trans (w.leftOrdered.2 i j)⟩
+  have orderedR : Ordered (@wordAdj 6) r :=
+    ⟨fun _ _ h => w.rightOrdered.1 (iso.1 h),fun i j => (iso.2 _ _).trans (w.rightOrdered.2 i j)⟩
+  have lzero : pack (l 0) = 0 := by
+    change pack (f (w.left 0)) = 0
+    rw [origin,pack_zero]
+  let ll := (q7Segment l 0 a).map pack
+  let rr := (q7Segment r 0 b).map pack
+  have lenL : ll.length = a := by simp [ll,q7Segment]
+  have lenR : rr.length = b := by simp [rr,q7Segment]
+  have lSuffix : InducedSuffix 0 ll := by
+    have proof := packed_suffix (ordered_segment orderedL a 0 (by omega))
+    change InducedSuffix (pack (getW l 0)) ll at proof
+    have z : pack (getW l 0)=0 := by simpa [getW] using lzero
+    rwa [z] at proof
+  have rSuffix : InducedSuffix (pack (r 0)) rr := by
+    have proof := packed_suffix (ordered_segment orderedR b 0 (by omega))
+    change InducedSuffix (pack (getW r 0)) rr at proof
+    have z : pack (getW r 0)=pack (r 0) := by simp [getW]
+    rwa [z] at proof
+  have lTrace : Tail 0 (starting cfg).free ll := by
+    apply suffix_has_trace (by decide) lSuffix (numeric_segment_nodup orderedL a 0 (by omega))
+    intro v hv
+    obtain ⟨bound,nz⟩ := numeric_zero_avoided orderedL lzero hv
+    have first : cfg.all.testBit v=true := by
+      change (2^64-1).testBit v=true
+      rw [Nat.testBit_two_pow_sub_one]
+      exact decide_eq_true bound
+    have zeroBit : (1:Nat).testBit v=false := by
+      simpa [oneBit] using (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
+    exact ⟨bound,by simp [starting,Nat.testBit_xor,first,zeroBit]⟩
+  have lNorm : NormalTail 0 0 ll := by
+    have h : NormalSeq 0 (l 0) (q7Segment l 0 a) := by
+      rw [show q7Segment l 0 a = (q7Segment w.left 0 a).map f from segment_maps w.left f]
+      exact norm
+    simpa only [lzero,ll] using normal_pack h
+  have rNoRepeat : (pack (r 0)::rr).Nodup := by
+    refine List.nodup_cons.mpr ⟨?_,numeric_segment_nodup orderedR b 0 (by omega)⟩
+    intro repeated
+    obtain ⟨j,pos,e⟩ := numeric_member r repeated
+    have e' := orderedR.1 (pack_injective e)
+    have zero := congrArg Fin.val e'
+    change 0=j.val at zero
+    omega
+  let other : OtherPath b := ⟨pack (r 0),rr,lenR,rSuffix,rNoRepeat⟩
+  have member (v : Nat) (hv : v ∈ other.root::other.suffix) :
+      ∃ j, v=pack (r j) := by
+    change v ∈ pack (r 0)::rr at hv
+    rcases List.mem_cons.mp hv with same | rest
+    · exact ⟨0,same⟩
+    · obtain ⟨j,_,eq⟩ := numeric_member r rest
+      exact ⟨j,eq⟩
+  have apart (i : Fin (a+1)) (v : Nat) (hv : v ∈ other.root::other.suffix) :
+      v≠pack (l i) ∧ singleFlip 6 (pack (l i)) v=false := by
+    obtain ⟨j,rfl⟩ := member v hv
+    constructor
+    · intro e
+      exact (w.apart i j).1 ((iso.1 (pack_injective e)).symm)
+    · apply Bool.eq_false_iff.mpr
+      intro e
+      exact (w.apart i j).2 ((iso.2 _ _).mp ((packAdj _ _).mp e))
+  have fit : Fits other (startAvailable cfg) := by
+    intro v hv
+    obtain ⟨j,eq⟩ := member v hv
+    have bound : v<64 := eq ▸ pack_lt _
+    have present : cfg.all.testBit v=true := by
+      change (2^64-1).testBit v=true
+      rw [Nat.testBit_two_pow_sub_one]
+      exact decide_eq_true bound
+    obtain ⟨different,notAdj⟩ := apart 0 v hv
+    rw [lzero] at different notAdj
+    exact ⟨bound,excludeSite_preserves (by decide) bound present different notAdj⟩
+  have safe := rejects_no_separated_trace (selected:=1) lTrace lNorm other fit (by
+    intro u hu v hv
+    obtain ⟨i,_,rfl⟩ := numeric_member l hu
+    exact apart i v hv)
+  change forestFailed cfg b ll.length (starting cfg) (startAvailable cfg) = false at safe
+  rw [lenL,show cfg=l6 from configure6_exact] at safe
+  rw [safe] at checked
+  cases checked
+abbrev Node := State × Nat
+def descend (c : Config) (n : Node) : List Node :=
+  (next c n.1).map (fun t => (t,xS c t.x n.2))
+def forestFrontier (c : Config) (r tail : Nat) : Nat → Node → List Node
+  | 0,n => [n]
+  | d+1,n =>
+    if extraBudget c r n.2 && stay c (tail+d+1) n.1 then
+      (descend c n).flatMap (forestFrontier c r tail d)
+    else []
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem exact_forest_frontier (c : Config) (r tail depth : Nat) (n : Node) :
+    forestFailed c r (tail+depth) n.1 n.2 =
+     (forestFrontier c r tail depth n).all (fun t => forestFailed c r tail t.1 t.2) := by
+  induction depth generalizing n with
+  | zero => simp [forestFrontier]
+  | succ d ih =>
+    change forestFailed c r (tail+d+1) n.1 n.2 = _
+    rw [forestFailed,forestFrontier]
+    by_cases h : (extraBudget c r n.2 && stay c (tail+d+1) n.1) = true
+    · simp only [h,if_true,descend,List.all_flatMap,List.all_map]
+      exact congrArg ((next c n.1).all) (funext fun i => ih (i,xS c i.x n.2))
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem forest_blocks {c : Config} {r tail depth : Nat} {n : Node} {rows : List Node}
+    (listed : forestFrontier c r tail depth n = rows)
+    (checked : ∀ x ∈ rows, forestFailed c r tail x.1 x.2=true) :
+    forestFailed c r (tail+depth) n.1 n.2 = true := by
+  rw [exact_forest_frontier,listed]
+  exact List.all_eq_true.mpr checked
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem forest_layers (c : Config) (r tail d inner : Nat) (n : Node) :
+    forestFrontier c r tail (inner+d) n =
+    (forestFrontier c r (tail+inner) d n).flatMap (forestFrontier c r tail inner) := by
+  induction d generalizing n with
+  | zero => simp [forestFrontier]
+  | succ k ih =>
+    change (if extraBudget c r n.2 && stay c (tail+(inner+k)+1) n.1
+      then (descend c n).flatMap (forestFrontier c r tail (inner+k)) else []) =
+      (if extraBudget c r n.2 && stay c ((tail+inner)+k+1) n.1
+        then (descend c n).flatMap (forestFrontier c r (tail+inner) k) else []).flatMap
+          (forestFrontier c r tail inner)
+    rw [Nat.add_assoc tail inner k]
+    by_cases h : (extraBudget c r n.2 && stay c (tail+(inner+k)+1) n.1) = true
+    · simp only [h,if_true,List.flatMap_assoc]
+      exact congrArg (fun f => (descend c n).flatMap f) (funext ih)
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem separated_symmetric {a b : Nat} (h : Separate (@wordAdj 6) a b) :
+    Nonempty (Separate (@wordAdj 6) b a) :=
+  ⟨⟨h.right,h.left,h.rightOrdered,h.leftOrdered,fun j i => ⟨
+    fun e => (h.apart i j).1 e.symm,
+    fun e => (h.apart i j).2 (wordAdj_sym 6 e)⟩⟩⟩
+end SnakeForestCert
+end
+section
+namespace SnakeTwoJoin
+open SPP SnakePairSecond SnakePairTail SnakePairParity SnakePairPrunedFirst
+  SnakePairFastSecond SnakePairUnfoldedRight SFS LeftToSolvePilot
+def retire (c : Config) (u free : Nat) : Nat := free &&& (c.all ^^^ oneBit u)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem retire_keeps {u v free : Nat} (bound : v < 64) (ne : v ≠ u)
+    (fit : free.testBit v=true) : (retire cfg u free).testBit v=true := by
+  have inside : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true bound
+  have out : (oneBit u).testBit v=false := by
+    rw [oneBitTest]
+    exact decide_eq_false (Ne.symm ne)
+  simp [retire,Nat.testBit_and,Nat.testBit_xor,inside,out,fit]
+def rejectOuter (c : Config) (rootR r : Nat) : Nat → Nat → Nat → Nat → Bool
+  | 0,_,_,q => !safeSecondOn c r rootR q
+  | k+1,x,p,q =>
+    if permit c (k+1) x p then
+      (nextRight c x p).all (fun t => rejectOuter c rootR r k t.1 t.2 (xS c t.1 q))
+    else true
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem outer_sound {x p q y : Nat} {l r : List Nat}
+    (path : Tail x p l) (hy : y<64) (right : InducedSuffix y r) (nd : r.Nodup)
+    (fit : ∀ v ∈ r, v<64 ∧ q.testBit v=true)
+    (apart : ∀ u ∈ l, ∀ v ∈ r, v≠u ∧ singleFlip 6 u v=false) :
+    rejectOuter cfg y r.length l.length x p q=false := by
+  induction path generalizing q with
+  | nil =>
+    have yes := safeSecond_accepts_induced hy right nd fit
+    simp [rejectOuter,on_cfg,yes]
+  | @cons x p z l i bound hx step good rest ih =>
+    have ok := stays (Tail.cons i bound hx step good rest) good (sel:=0) (used:=0)
+    change permit cfg (l.length+1) x p=true at ok
+    simp only [List.length_cons,rejectOuter,ok, if_true]
+    apply Bool.eq_false_iff.mpr
+    intro all
+    have next : (z,trim x p) ∈ nextRight cfg x p := by
+      apply List.mem_filterMap.mpr
+      refine ⟨i,List.mem_range.mpr bound,?_⟩
+      simp [step.symm,trim,(good.2.1 z (by simp)).2]
+    have inside := List.all_eq_true.mp all _ next
+    have kept : ∀ v ∈ r, v<64 ∧ (xS cfg z q).testBit v=true := by
+      intro v hv
+      have existing := fit v hv
+      obtain ⟨different,noEdge⟩ := apart z (by simp) v hv
+      exact ⟨existing.1,excludeSite_preserves (good.2.1 z (by simp)).1 existing.1
+        existing.2 different noEdge⟩
+    have false' := ih kept (fun u hu v hv => apart u (by simp [hu]) v hv)
+    simp [false'] at inside
+def armCheck (c : Config) (total mask endpoint a : Nat) : Bool :=
+  let unused := c.all ^^^ mask
+  rejectOuter c endpoint (total-a) a 0
+    (xS c endpoint unused) (xS c 0 unused)
+def endpointCheck (c : Config) (total mask endpoint : Nat) : Bool :=
+  if endpoint=0 || !mask.testBit endpoint then true
+  else (List.range (total+1)).all (armCheck c total mask endpoint)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem endpoint_from_arms {c : Config} {total mask endpoint : Nat}
+    (arms : (List.range (total+1)).all (armCheck c total mask endpoint)=true) :
+    endpointCheck c total mask endpoint=true := by
+  simp [endpointCheck,arms]
+def middlePass (c : Config) (total mask : Nat) : Bool :=
+  (List.range (2^c.dim)).all (endpointCheck c total mask)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem endpoint_sound_at {a rem mask y : Nat} {l r : List Nat}
+    (hy : y<64) (nz : y≠0) (inside : mask.testBit y=true)
+    (lenL : l.length=a) (lenR : l.length+r.length=rem)
+    (left : Tail 0 (xS cfg y (cfg.all ^^^ mask)) l)
+    (right : InducedSuffix y r) (nd : r.Nodup)
+    (geo : ∀ v ∈ r, v<64 ∧ (xS cfg 0 (cfg.all ^^^ mask)).testBit v=true)
+    (apart : ∀ u ∈ l, ∀ v ∈ r, v≠u ∧ singleFlip 6 u v=false) :
+    endpointCheck cfg rem mask y=false := by
+  apply Bool.eq_false_iff.mpr
+  intro ep
+  simp only [endpointCheck,nz,decide_false,inside,Bool.not_true,Bool.false_or,
+    Bool.false_eq_true,if_false] at ep
+  have bad := List.all_eq_true.mp ep a (List.mem_range.mpr (by omega))
+  have no := outer_sound left hy right nd geo apart
+  have v : rem-a=r.length := by omega
+  unfold armCheck at bad
+  rw [v,←lenL,no] at bad
+  cases bad
+end SnakeTwoJoin
+end
+section
+namespace SnakeCenter
+open SPP SnakePairSecond SnakePairPrunedFirst SnakePairFirst SnakePairTail
+  SPL
+def endpoints (c : Config) : Nat → State → List (Nat × Nat)
+  | 0,s => [(s.selected,s.x)]
+  | k+1,s =>
+    if stay c (k+1) s then (next c s).flatMap (endpoints c k) else []
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem split_centers (c : Config) (tail cut : Nat) (s : State) :
+    endpoints c (tail+cut) s = (q7Frontier c tail cut s).flatMap (endpoints c tail) := by
+  induction cut generalizing s with
+  | zero => simp [q7Frontier]
+  | succ k ih =>
+    change endpoints c (tail+k+1) s = _
+    rw [endpoints,q7Frontier]
+    by_cases h : stay c (tail+k+1) s = true
+    · simp only [h,if_true,List.flatMap_assoc]
+      exact congrArg (fun f => (next c s).flatMap f) (funext ih)
+    · simp [h]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem has_endpoint {x free used selected : Nat} {xs : List Nat}
+    (path : Tail x free xs) (normal : NormalTail used x xs) :
+    (selected ||| drawn xs, xs.getLastD x) ∈ endpoints cfg xs.length ⟨x,free,selected,used⟩ := by
+  induction normal generalizing free selected with
+  | nil => simp [drawn,endpoints]
+  | @cons used x y ys i bound canonical flip nrm ih =>
+    cases path with
+    | @cons _ _ _ _ j hj xb step good tail =>
+      have keep := stays (Tail.cons j hj xb step good tail) good (sel:=selected) (used:=used)
+      simp only [List.length_cons] at keep
+      have early := (good.2.1 y (by simp)).2
+      simp only [List.length_cons,endpoints,keep,if_true,List.mem_flatMap]
+      refine ⟨⟨y,trim x free,selected ||| oneBit y,max (i+1) used⟩,?_,?_⟩
+      · apply List.mem_filterMap.mpr
+        refine ⟨i,List.mem_range.mpr (by change i < min 6 (used+1); omega),?_⟩
+        simp [flip.symm,early,trim]
+      · have last : (y::ys).getLastD x = ys.getLastD y := List.getLastD_cons
+        simpa only [drawn,Nat.or_assoc,last] using (ih tail (selected:=selected ||| oneBit y))
+set_option maxHeartbeats 600000000 in
+theorem checked_centers {a d : Nat} {s : State} {rows : List State}
+    {pass : Nat × Nat → Bool}
+    (cover : q7Frontier l6 a d s = rows)
+    (checks : ∀ t ∈ rows, (endpoints l6 a t).all pass=true) :
+    (endpoints l6 (a+d) s).all pass=true := by
+  rw [split_centers,cover,List.all_flatMap]
+  exact List.all_eq_true.mpr checks
+end SnakeCenter
+end
+section
+namespace SnakeCenterCert
+open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
+  SnakeJointNormal SnakePairSecond SnakePairTail SnakePairFirst SPP
+  SnakePairPrunedFirst SnakePairLink SPL SnakeCenter SnakeTwoJoin
+  SFS LeftToSolvePilot
+def pathList {n : Nat} (p : Fin (n+1) → Word 6) : List Nat :=
+  (q7Segment p 0 n).map pack
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pathList_length {n : Nat} (p : Fin (n+1) → Word 6) :
+    (pathList p).length=n := by simp [pathList,q7Segment]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pathList_suffix {n : Nat} {p : Fin (n+1) → Word 6}
+    (good : Ordered (@wordAdj 6) p) : InducedSuffix (pack (p 0)) (pathList p) := by
+  have packed := packed_suffix (ordered_segment good n 0 (by omega))
+  have z : getW p 0=p 0 := by simp [getW]
+  rwa [z] at packed
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem pathList_last {n : Nat} {p : Fin (n+1) → Word 6} (pos : 0<n) :
+    (pathList p).getLastD (pack (p 0)) = pack (p ⟨n,by omega⟩) := by
+  have getNe : n-1<n := by omega
+  have last (xs : List Nat) (d : Nat) : xs.getLastD d = xs.getLast?.getD d := by
+    cases xs with
+    | nil => rfl
+    | cons x xs => rw [List.getLast?_eq_some_getLast (by simp),List.getLastD.eq_def]; rfl
+  rw [last,List.getLast?_eq_getElem?,pathList_length]
+  unfold pathList q7Segment
+  rw [List.getElem?_map,List.getElem?_ofFn,dif_pos getNe]
+  simp only [Option.map_some,Option.getD_some,getW]
+  rw [dif_pos (by omega)]
+  exact congrArg pack (congrArg p (Fin.ext (by change 0+1+(n-1)=n; omega)))
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem occupied_is_site {n : Nat} {p : Fin (n+1) → Word 6} (zero : pack (p 0)=0) {v : Nat} :
+    ((1 : Nat) ||| drawn (pathList p)).testBit v=true ↔ ∃ i, v=pack (p i) := by
+  rw [Nat.testBit_or,Bool.or_eq_true,drawn_spec]
+  have zz : (1:Nat).testBit v=decide (0=v) := oneBitTest 0 v
+  rw [zz,decide_eq_true_eq]
+  constructor
+  · rintro (eq|inside)
+    · exact ⟨0,eq.symm.trans zero.symm⟩
+    · obtain ⟨i,_,eq⟩ := numeric_member p inside
+      exact ⟨i,eq⟩
+  · rintro ⟨i,rfl⟩
+    by_cases h : i.val=0
+    · left
+      rw [show i=0 from Fin.ext h,zero]
+    · right
+      unfold pathList q7Segment
+      apply List.mem_map.mpr
+      refine ⟨p i, List.mem_ofFn.mpr ?_,rfl⟩
+      have hlt := i.isLt
+      let j : Fin n := ⟨i.val-1,by omega⟩
+      refine ⟨j,?_⟩
+      have bound : 0+1+j.val<n+1 := by dsimp [j]; omega
+      simp only [getW,dif_pos bound]
+      congr 1
+      exact Fin.ext (by dsimp [j]; omega)
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem zero_starts {n : Nat} {p : Fin (n+1) → Word 6}
+    (good : Ordered (@wordAdj 6) p) (zero : pack (p 0)=0) :
+    Tail 0 (starting cfg).free (pathList p) := by
+  have h := pathList_suffix good
+  rw [zero] at h
+  apply suffix_has_trace (by decide) h (numeric_segment_nodup good n 0 (by omega))
+  intro v hv
+  obtain ⟨bound,nz⟩ := numeric_zero_avoided good zero hv
+  have vb : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true bound
+  have zb : (1:Nat).testBit v=false :=
+    (oneBitTest 0 v).trans (decide_eq_false (Ne.symm nz))
+  exact ⟨bound,by simp [starting,Nat.testBit_xor,vb,zb]⟩
+set_option maxHeartbeats 600000000 in
+theorem complement_has {mask v : Nat} (bound : v<64) (notIn : mask.testBit v=false) :
+    (cfg.all ^^^ mask).testBit v=true := by
+  have vb : cfg.all.testBit v=true := by
+    change (2^64-1).testBit v=true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true bound
+  simp [Nat.testBit_xor,vb,notIn]
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem no_center_length {b : Nat} (pos : 0<b)
+    (checked : (endpoints l6 b (starting l6)).all
+      (fun pair => endpointCheck l6 (49-b) pair.1 pair.2)=true)
+    {a c : Nat} (size : a+b+c=49) : ¬ Nonempty (ThreeRuns (@wordAdj 6) a b c) := by
+  rintro ⟨t⟩
+  let aLast : Fin (a+1) := ⟨a,by omega⟩
+  let bLast : Fin (b+1) := ⟨b,by omega⟩
+  have middleAdj : AdjSeq (t.middle 0) (q7Segment t.middle 0 b) := by
+    simpa [getW] using suffix_adj (ordered_segment t.middleOrdered b 0 (by omega))
+  obtain ⟨f,iso,origin,normal⟩ := root_and_normalize (t.middle 0) (q7Segment t.middle 0 b) middleAdj
+  let m := f ∘ t.middle
+  let l := fun i : Fin (a+1) => f (t.left i.rev)
+  let r := f ∘ t.right
+  have preserved {k : Nat} {g' : Fin (k+1) → Word 6} (o : Ordered (@wordAdj 6) g') :
+      Ordered (@wordAdj 6) (f ∘ g') :=
+    ⟨fun _ _ h => o.1 (iso.1 h),fun i j => (iso.2 _ _).trans (o.2 i j)⟩
+  have mo : Ordered (@wordAdj 6) m := preserved t.middleOrdered
+  have lo : Ordered (@wordAdj 6) l := preserved (reverse_ordered t.leftOrdered)
+  have ro : Ordered (@wordAdj 6) r := preserved t.rightOrdered
+  have mzero : pack (m 0)=0 := by change pack (f (t.middle 0))=0; rw [origin,pack_zero]
+  have mstart : l 0 = m 0 := by
+    apply congrArg f
+    apply (t.leftOverlap _ 0).mpr
+    simp
+  have mend : m bLast = r 0 :=
+    congrArg f ((t.rightOverlap bLast 0).mpr ⟨rfl,rfl⟩)
+  let tailM := pathList m
+  let mask := 1 ||| drawn tailM
+  let endpoint := pack (m bLast)
+  have mNorm : NormalTail 0 0 tailM := by
+    have h : NormalSeq 0 (m 0) (q7Segment m 0 b) := by
+      rw [show q7Segment m 0 b = (q7Segment t.middle 0 b).map f from segment_maps t.middle f]
+      exact normal
+    simpa only [mzero,tailM,pathList] using normal_pack h
+  have terminal := has_endpoint (zero_starts mo mzero) mNorm (selected:=1)
+  have lastEq := pathList_last (p:=m) pos
+  rw [mzero] at lastEq
+  rw [pathList_length m,lastEq] at terminal
+  change (mask,endpoint) ∈ endpoints cfg b (starting cfg) at terminal
+  have literal : cfg=l6 := configure6_exact
+  rw [literal] at terminal
+  have yes := List.all_eq_true.mp checked _ terminal
+  change endpointCheck l6 (49-b) mask endpoint=true at yes
+  rw [←literal] at yes
+  have endBound : endpoint<64 := pack_lt _
+  have endNz : endpoint≠0 := by
+    intro e
+    have ix := mo.1 (pack_injective (e.trans mzero.symm))
+    have ev := congrArg Fin.val ix
+    change b=0 at ev
+    omega
+  have endInside : mask.testBit endpoint=true :=
+    (occupied_is_site mzero).mpr ⟨bLast,rfl⟩
+  have leftApart (u : Nat) (h : u ∈ pathList l) :
+      u<64 ∧ (xS cfg endpoint (cfg.all ^^^ mask)).testBit u=true := by
+    obtain ⟨i,ipos,rfl⟩ := numeric_member l h
+    have vb := pack_lt (l i)
+    have notIn : mask.testBit (pack (l i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro hit
+      obtain ⟨j,eq⟩ := (occupied_is_site mzero).mp hit
+      have h' := ((t.leftOverlap i.rev j).mp (iso.1 (pack_injective eq))).1
+      simp [Fin.val_rev] at h'
+      omega
+    have sep := t.separated i.rev 0
+    have sameEnd : endpoint = pack (r 0) := congrArg pack mend
+    have different : pack (l i) ≠ endpoint := by
+      rw [sameEnd]
+      intro x
+      exact sep.1 (iso.1 (pack_injective x))
+    have noEdge : singleFlip 6 endpoint (pack (l i))=false := by
+      rw [sameEnd]
+      apply Bool.eq_false_iff.mpr
+      intro x
+      exact sep.2 (wordAdj_sym 6 ((iso.2 _ _).mp ((packAdj _ _).mp x)))
+    exact ⟨vb,excludeSite_preserves endBound vb (complement_has vb notIn) different noEdge⟩
+  have rightApart (u : Nat) (h : u ∈ pathList r) :
+      u<64 ∧ (xS cfg 0 (cfg.all ^^^ mask)).testBit u=true := by
+    obtain ⟨i,ipos,rfl⟩ := numeric_member r h
+    have vb := pack_lt (r i)
+    have notIn : mask.testBit (pack (r i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro hit
+      obtain ⟨j,eq⟩ := (occupied_is_site mzero).mp hit
+      have h' := ((t.rightOverlap j i).mp (iso.1 (pack_injective eq.symm))).2
+      omega
+    have sep := t.separated aLast i
+    have rootWord : f (t.left aLast)=m 0 :=
+      congrArg f ((t.leftOverlap aLast 0).mpr ⟨rfl,rfl⟩)
+    have root : pack (f (t.left aLast))=0 := (congrArg pack rootWord).trans mzero
+    have different : pack (r i) ≠ 0 := by
+      intro x
+      exact sep.1 (iso.1 (pack_injective (root.trans x.symm)))
+    have noEdge : singleFlip 6 0 (pack (r i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro x
+      rw [← root] at x
+      exact sep.2 ((iso.2 _ _).mp ((packAdj _ _).mp x))
+    exact ⟨vb,excludeSite_preserves (by decide) vb (complement_has vb notIn) different noEdge⟩
+  have leftTrail : Tail 0 (xS cfg endpoint (cfg.all ^^^ mask)) (pathList l) := by
+    apply suffix_has_trace (by decide) _ (numeric_segment_nodup lo a 0 (by omega)) leftApart
+    have h := pathList_suffix lo
+    rwa [mstart,mzero] at h
+  have rightTrail : InducedSuffix endpoint (pathList r) := by
+    have h := pathList_suffix ro
+    rwa [←mend] at h
+  have between (u : Nat) (hu : u ∈ pathList l) (v : Nat) (hv : v ∈ pathList r) :
+      v≠u ∧ singleFlip 6 u v=false := by
+    obtain ⟨i,_,rfl⟩ := numeric_member l hu
+    obtain ⟨j,_,rfl⟩ := numeric_member r hv
+    have sep := t.separated i.rev j
+    exact ⟨fun e => sep.1 (iso.1 (pack_injective e.symm)),
+      Bool.eq_false_iff.mpr (fun e => sep.2 ((iso.2 _ _).mp ((packAdj _ _).mp e)))⟩
+  have no := endpoint_sound_at (rem:=49-b) endBound endNz endInside (pathList_length l)
+    (by rw [pathList_length l,pathList_length r]; omega) leftTrail rightTrail
+    (numeric_segment_nodup ro c 0 (by omega)) rightApart between
+  rw [no] at yes
+  cases yes
+end SnakeCenterCert
+end
+section
+
+namespace Joint24
+open SnakePairParity SPP SPL SFS SnakePairCounts SnakePairSecond SnakePairTail SnakeForestJointBudget LeftToSolvePilot
+def after (c : Config) (x p : Nat) := p &&& (c.all ^^^ c.adj[x]!)
+def lastArm (c : Config) : Nat → Nat → Nat → Bool
+| 0,_,_ => false
+| k+1,x,p =>
+  let f := after c x p
+  decide (popBytes 8 f < k) || (List.range 6).all fun i =>
+    let v := x ^^^ 2^i
+    !p.testBit v || lastArm c k v f
+def room (c : Config) (n f : Nat) : Bool :=
+  let k := (n-3)/2
+  decide (k ≤ popBytes 8 (f &&& c.odd)) &&
+    decide (k ≤ popBytes 8 (f &&& c.even)) &&
+    decide (n ≤ popBytes 8 f + 2)
+def both (c : Config) (y : Nat) : Nat → Nat → Nat → Nat → Nat → Bool
+| 0,n,_,_,q => lastArm c n y q
+| a+1,n,x,p,q =>
+  let f := after c x p
+  !room c n (f ||| after c y q) ||
+    (lastArm c n y q && (List.range 6).all fun i =>
+      let v := x ^^^ 2^i
+      !p.testBit v || both c y a (n-1) v f (xS c v q))
+
+theorem count {f : Nat} {xs : List Nat} (nd : xs.Nodup)
+    (fit : ∀ v ∈ xs, v < 64 ∧ f.testBit v = true) : xs.length ≤ popBytes 8 f := by
+  rw [popBytes_exact,countBits,List.countP_eq_length_filter]
+  exact nd.length_le_of_subset (fun v h =>
+    List.mem_filter.mpr ⟨List.mem_range.mpr (fit v h).1,(fit v h).2⟩)
+
+theorem finish {x p : Nat} {l : List Nat} (path : Tail x p l) :
+    lastArm cfg l.length x p = false := by
+  induction path with
+  | nil => rfl
+  | @cons x p v t i hi hx step good rest ih =>
+    have size := count (List.nodup_cons.mp good.1).2 (tail_fits rest)
+    change t.length ≤ popBytes 8 (after cfg x p) at size
+    simp only [List.length_cons,lastArm,decide_eq_false (Nat.not_lt.mpr size),Bool.false_or]
+    apply Bool.eq_false_iff.mpr
+    intro h
+    have z := List.all_eq_true.mp h i (List.mem_range.mpr hi)
+    simp only [←step,(good.2.1 v (by simp)).2,Bool.not_true,Bool.false_or] at z
+    exact Bool.false_ne_true (ih.symm.trans z)
+
+theorem afterFit {x p : Nat} {l : List Nat} (t : Tail x p l) :
+    ∀ v ∈ l.tail, v < 64 ∧ (after cfg x p).testBit v = true := by
+  cases t with
+  | nil => simp
+  | cons i hi hx step good rest => exact tail_fits rest
+
+theorem lower {x p : Nat} {l : List Nat} (t : Tail x p l) (b : Bool) :
+    l.tail.length / 2 ≤ countColor b (l.tail.map color) := by
+  cases t with
+  | nil => simp [countColor]
+  | cons i hi hx step good rest =>
+    exact color_at_least_half good.2.2.2 b
+
+theorem jointSize {x p y q : Nat} {l r : List Nat}
+    (lp : Tail x p l) (rp : Tail y q r) (nd : l.Nodup) (nr : r.Nodup)
+    (sep : ∀ u ∈ l, ∀ v ∈ r, v ≠ u ∧ singleFlip 6 u v = false) :
+    room cfg (l.length + r.length) (after cfg x p ||| after cfg y q) = true := by
+  have unique : (l.tail ++ r.tail).Nodup := by
+    apply List.nodup_append.mpr
+    refine ⟨nd.tail,nr.tail,?_⟩
+    intro v a w b eq
+    exact (sep v (List.mem_of_mem_tail a) w (List.mem_of_mem_tail b)).1 eq.symm
+  let f := after cfg x p ||| after cfg y q
+  have fit : ∀ v ∈ l.tail ++ r.tail, v < 64 ∧ f.testBit v = true := by
+    unfold f
+    intro v hv
+    rw [Nat.testBit_or]
+    rcases List.mem_append.mp hv with a|b
+    · exact ⟨(afterFit lp v a).1, by simp [(afterFit lp v a).2]⟩
+    · exact ⟨(afterFit rp v b).1, by simp [(afterFit rp v b).2]⟩
+  have h := count unique fit
+  have per (b : Bool) : (l.length+r.length-3)/2 ≤ popBytes 8 (f &&& palette b) := by
+    rw [popBytes_exact]
+    have hn := fits_color _ f b unique fit
+    rw [count_append_color] at hn
+    have u := lower lp b
+    have v := lower rp b
+    rw [List.length_tail] at u v
+    exact Nat.le_trans (by omega) hn
+  rw [List.length_append,List.length_tail,List.length_tail] at h
+  have total : l.length + r.length ≤ popBytes 8 f + 2 := by omega
+  exact Bool.and_eq_true_iff.mpr ⟨Bool.and_eq_true_iff.mpr
+    ⟨decide_eq_true (per true),decide_eq_true (per false)⟩,decide_eq_true total⟩
+
+theorem sound {x p y q fuel : Nat} {l r : List Nat}
+    (lp : Tail x p l) (hy : y < 64) (right : InducedSuffix y r) (nr : r.Nodup)
+    (fit : ∀ v ∈ r, v<64 ∧ q.testBit v=true)
+    (sep : ∀ u ∈ l, ∀ v ∈ r, v ≠ u ∧ singleFlip 6 u v = false)
+    (le : l.length ≤ fuel) : both cfg y fuel (l.length+r.length) x p q = false := by
+  induction lp generalizing q fuel with
+  | @nil x p =>
+    have endOK := finish (suffix_has_trace hy right nr fit)
+    cases fuel with
+    | zero => simpa [both] using endOK
+    | succ a =>
+      have bound := jointSize (Tail.nil x p) (suffix_has_trace hy right nr fit) (by simp) nr sep
+      simp only [List.length_nil,Nat.zero_add] at bound ⊢
+      simp [both, endOK, bound]
+  | @cons x p v t i hi hx step good rest ih =>
+    cases fuel with
+    | zero => simp at le
+    | succ a =>
+      have bound := jointSize (Tail.cons i hi hx step good rest) (suffix_has_trace hy right nr fit) good.1 nr sep
+      have kept : ∀ w ∈ r, w<64 ∧ (xS cfg v q).testBit w=true := by
+        intro w hw
+        obtain ⟨ne,no⟩ := sep v (by simp) w hw
+        exact ⟨(fit w hw).1,excludeSite_preserves (good.2.1 v (by simp)).1 (fit w hw).1 (fit w hw).2 ne no⟩
+      have child := ih kept (fun u hu => sep u (by simp [hu])) (by simpa using le)
+      rw [both,bound,Bool.not_true,Bool.false_or]
+      apply Bool.eq_false_iff.mpr
+      intro h
+      have z := List.all_eq_true.mp (Bool.and_eq_true_iff.mp h).2 i (List.mem_range.mpr hi)
+      simp only [←step,(good.2.1 v (by simp)).2,Bool.not_true,Bool.false_or,List.length_cons,Nat.succ_add] at z
+      exact Bool.false_ne_true (child.symm.trans z)
+
+def verify (mask tip : Nat) : Bool :=
+  let unused := l6.all ^^^ mask
+  both l6 tip 12 25 0 (xS l6 tip unused) (xS l6 0 unused)
+end Joint24
+end
+namespace Center24Buckets
+def buckets : Array (List Nat) := #[[], [], [], [], [], [], [], [], [], [], [197124036936901771, 269179431951574155, 605482568888919179, 658945513796711563, 669675632894968971, 669693087642059915, 669763387666760843, 676396945175000203, 676396945711867019, 676959895126324363, 1831288775020684427, 5281449131216241803, 6425523362874827915, 6425593713365656715, 9850598633455789195, 9994705025438622859, 10062524190530253963, 10062524191067120779, 10062524191602947211, 10062541508375258251, 10066760420453295243, 11070986377700353163, 12111687122181727371, 14097744869861667979, 14422526380948366475, 14494003570285782155, 14494073920776610955, 14638177013957178507], [], [129265186806731915, 244617631581115531, 244634948625011851, 244714319884883083, 606363502835437707, 651645720963879051, 1282169580105536651, 4856400063434364043, 13935049843974116491], [], [], [], [], [], [606340411262554251, 669667934515548299, 676396945677537419, 676399144700792971, 1831342601413099659, 2889946828625989771, 2907961158415995019, 2957498761452245131, 6370947933789278347, 13912926793275556043, 13987790186351968459, 14006791122508354699, 14057041981334634699, 14417191413193392331, 14438583716273246347, 14438583716809068683, 14494073920442118283, 14511448214407000203, 14511448214407008395, 14511448214942830731, 14582663771382396043, 14654719166397068427, 15177138939539804299, 15177146636121198731], [], [264901147210323083, 264943202628314251, 264960519936451723, 280663745906119819, 1237995137883193547, 1238133676348293323, 1273460984948736203, 1273599523413835979, 1282169580106581131, 1289223583644532939, 1289362122109632715, 1417530198002279563, 1417714711472914635, 1433477310168711371, 1831342601413886091, 2435090894814232715, 2957498762260430987, 2957506458724384907, 2957506459800469643, 2957523913471475851, 2957523914547560587, 2957576811364778123, 2973833089822802059, 2975803414542336139, 3010706311654457483, 5849734052459085963, 5885199899524628619, 5957169617440907403, 6370935618160067723, 6370970733812679819, 6416620601105219723, 9918397887965872267, 13924748536136622283, 13935050187567301771, 13951066652617498827, 14007916884974146699, 14095181840676577483, 14491498607901958347, 14500505738437222603, 15170960646403826827, 15177716045844882571, 15249193235182298251], [], [], [], [5272672209786413195, 5277175671974830219, 6416620601073762443, 12111687122198503563, 13879011257604915403, 13879018954186309835, 13879036408933400779, 14419443212889374923, 14422526380965142667, 14493722095263195275, 14498225557451612299], [], [], [192607430873755787, 192607431946449035, 192615127455150219, 192615128527843467, 197110894134866059, 197118590716260491, 226673599668596875, 244617629433640075, 244705316831273099, 264662825888428171, 264662826961121419, 269166289149538443, 1252896128845009035, 1397274994897100939, 1417594226665103499, 5270701885066879115, 6423271563132706955, 9483636559603318987, 9918410102100242571, 9918410102637109387, 9918410103172935819, 11717318739905261707, 11717326436486656139, 11789374134919934091, 12188224314294972555, 12188224315367665803, 13879011257722355915, 13879018954303750347, 13879036409050841291, 14097759970933387403], [], [9918397888501694603], [], [], [], [], [584160927097847947, 584195011958309003, 592886651375878283, 592920736236339339, 628352498441420939, 628386583301881995, 651653552683667595, 651661251565617291, 651678706312708235, 651749006337409163, 658382563845648523, 658382563845656715, 658382564382515339, 676396756734627979, 1829352483101921419, 1831315111357501579, 2975510754784235659, 2982239765946224779, 6370935635339149451, 6370947658915565707, 6370970750991761547, 9267043765137199307, 9267043765170753739, 9267051461718593739, 9267051461752148171, 9917789857887068299, 9917860157911769227, 11928663720950288523, 14006791002267095179, 14306268418671943819, 14306285048248455307, 14313023818112999563], [], [129235704420290699, 129247800779113611, 129265255526204555, 192607293499814027, 192614990081208459, 264662688514486411, 264901009773466763, 264943063979308171, 280663608469263499, 676396808274235531, 676399007297491083, 2894168952745021579, 2929634799810564235, 2975510806323843211, 2982239817485832331, 2982242016509087883, 9241007192352510155, 9241007192386064587, 9529237551324352715, 9917776663210668171, 9917776663210676363, 9917776663747534987, 9917847014774976651, 9917847015311843467, 9918409964726300811, 10062524053156312203, 12187590875405398155, 12187590875405406347, 12187661226969706635, 12188224176921030795, 12206168069249217675, 12206168206686073995, 13864118218826744971, 13866088543663719563, 13924748604855050443, 13935049912693589131, 13953627277760676043, 14007891613536243915, 14007899310117638347, 14007916747537290379, 14007943153012737163, 14024287511624593547, 14024295208205987979, 14096342906639265931, 14097760176892588171, 14097760177429454987, 14493504098744447115, 14493504099281313931, 14511448128509490315, 14511448129046357131, 14511448265946346635], [], [], [], [2975508744739541131, 6352128744844730507, 11717598016964702347, 13987799137063551179, 14023157351105998987, 14025409099382173835, 14029912699007447179, 14095212746120671371, 14097464494396846219, 14101968094022119563, 14166955742929670283, 14422579276359708811, 14422579276896575627, 14493499975575842955, 14493499976112709771, 14494062925527167115, 15178260441400135819], [], [], [99936193441222795, 99938392464478347, 244335054979117195, 244335054979125387, 244615430443938955, 264951998581878923, 417474052026847371, 2435089984429015179, 11645195193578201227, 11717605713546096779, 14023165047687393419, 14025416795963568267, 14029920395588841611, 14166963439511064715, 15178268137981530251], [], [99964729203937419, 606340273859252363, 651655751706923147, 651663450588872843, 651680905335963787, 651733802153181323, 1831317310380757131, 13951066652619587787, 14095181840678666443, 14491498607904047307, 14511483536717959307], [651731603129925771, 658452915409957003, 658452915946823819, 9918416699035791499, 9918416699572658315, 9918416700108484747, 9918416700171399307, 12188230911230521483, 12188230912303214731, 12188230912366129291], [], [27909334189265035, 27917030770659467, 154608309082828939, 154616005664223371, 192888906985812107, 192896603567206539, 279564320179786891, 345413159454036107, 345420856035430539, 675833995759767691, 675836194783023243, 696093613655109771, 696093613655117963, 696093614191976587, 696163965219418251, 696163965756285067, 731069061352697995, 840207702085121163, 840207702621987979, 840278053649429643, 840278054186296459, 840295371494433931, 856057970324186251, 1288379432031010955, 2478420364067116171, 2478420501503972491, 2903457558792818827, 2972707189111967883, 2981677004971364491, 2981679203994620043, 3198430191652226187, 4056379062862794891, 5957451075299615883, 9846306209636860043, 9846340294497321099, 9917213850696200331, 9917213850696208523, 9917213851233067147, 9917284202260508811, 9917284202797375627, 10061327939126211723, 10061327939663078539, 10061398290690520203, 10061398291227387019, 10061415608535524491, 11856610524958871691, 12178056048008286347, 12187028062890930315, 12187028062890938507, 12187098414455238795, 12205042444220281995, 13862992593797809291, 14025694680347619467, 14025702376929013899, 14439408127194473611, 14439428141703286923, 14510885453431878795], [], [], [29879659026239627, 29887355607634059, 93207182279233675, 93219278638056587, 93236733385147531, 156578633919803531, 156586330501197963, 191411179469713547, 191411179469721739, 191418876051107979, 191418876051116171, 191481531034022027, 191489227615416459, 228634028934475915, 228914404399297675, 246675641550807179, 263466574484385931, 263466574484394123, 263536926048694411, 605777461344784523, 1246140783091811467, 1399509461024933003, 1399526777396700299, 1399526778068829323, 2480390688904090763, 2480390826340947083, 6415494701234028683, 13864962918634783883, 13915178593088979147, 14059293781148057803, 14130931345517465803, 14130939042098860235], [], [244634948891350155, 244635086328206475, 821155073212064907, 14494073920444215435, 14494073920981082251], [1252913584965468299], [], [], [], [9555274124109041867, 9555281820690436299], [], [1759285007442280587], [], [], [9267325239244669067, 9267325239362109579, 9267332935826063499, 9267332935943504011, 9267350390573154443, 9267350390690594955, 9411475730725122187, 9411483427306516619, 9411757206774263947, 9411764903355658379, 9412531416510804107, 9412531416510812299, 9412539113092198539, 9412539113092206731, 9412601768075112587, 9412609464656507019, 9483531125739794571, 9484586811525476491, 9484586811525484683, 9484657163089784971, 9486074433343107211, 9486074433879974027, 9486074434415800459, 9486074434478715019, 9486091751188111499, 9555274122548793483, 9555281819130187915, 9694603427867578507, 9706474650129703051, 9807757194529128587, 9810840362571317387, 9810874447431778443, 9826897698385875083, 9828848008673928331, 9828854743900930187, 9828856942924185739, 9828888828761391243, 9828917277906478219, 9882381305146290315, 9899762196519637131, 9899762384960009355, 9899762385496876171, 9900325334911333515, 9972103652861850763, 10026495393576301707, 10044159047876523147, 10044245652958912651, 10044527110738977931, 10420271826460524683, 10420271826577965195, 11052691586550113419, 11052709041030866059, 11052709042104345739, 11052990396838748299, 11053271854618813579, 11054654214805693579]]
+def known24 (p : Nat × Nat) : Bool := (buckets[p.2]?.getD []).contains p.1
+end Center24Buckets
+section
+open SnakeCenter SPP SPL SnakePairPrunedFirst Center24Buckets
+def pinned24 : List State := [⟨29,18446620054636462080,536899787,5⟩,⟨29,17293733734383878144,805327051,5⟩,⟨24,17293733734383878144,285233355,5⟩,⟨20,17293733734383878144,269504715,5⟩,⟨60,17293733734383878144,1152921504875303115,6⟩,⟨27,18158438057583321088,201344203,5⟩,⟨24,18158438057583321088,83903691,5⟩,⟨18,18158438057583321088,67388619,5⟩,⟨58,18158438057583321088,288230376218838219,6⟩,⟨29,4611614773563629568,3758112971,5⟩,⟨27,4611614773563629568,3355459787,5⟩,⟨63,4611614773563629568,9223372040076017867,6⟩,⟨29,12682065305927950336,1879064779,5⟩,⟨24,12682065305927950336,1358971083,5⟩,⟨20,12682065305927950336,1343242443,5⟩,⟨60,12682065305927950336,1152921505949040843,6⟩,⟨27,13546756434786525184,1275085003,5⟩,⟨24,13546756434786525184,1157644491,5⟩,⟨18,13546756434786525184,1141129419,5⟩,⟨58,13546756434786525184,288230377292579019,6⟩,⟨63,3152448494966677504,13835058056355922123,6⟩,⟨60,3152448494966677504,5764607524107993291,6⟩,⟨58,3152448494966677504,4899916395652858059,6⟩,⟨54,3152448494966677504,4629700418010628299,6⟩,⟨29,17293593269630140416,805359755,5⟩,⟨24,17293593269630140416,285266059,5⟩,⟨20,17293593269630140416,269537419,5⟩,⟨60,17293593269630140416,1152921504875335819,6⟩,⟨27,18158297592829575168,201376907,5⟩,⟨24,18158297592829575168,83936395,5⟩,⟨18,18158297592829575168,67421323,5⟩,⟨58,18158297592829575168,288230376218870923,6⟩,⟨29,12681924843317493760,1879097483,5⟩,⟨24,12681924843317493760,1359003787,5⟩,⟨20,12681924843317493760,1343275147,5⟩,⟨60,12681924843317493760,1152921505949073547,6⟩,⟨27,13546615972176068608,1275117707,5⟩,⟨24,13546615972176068608,1157677195,5⟩,⟨18,13546615972176068608,1141162123,5⟩,⟨58,13546615972176068608,288230377292611723,6⟩,⟨20,13816831949968244736,1079033995,5⟩,⟨18,13816831949968244736,1078247563,5⟩,⟨54,13816831949968244736,18014399587467403,6⟩,⟨63,3152308032356220928,13835058056355954827,6⟩,⟨60,3152308032356220928,5764607524108025995,6⟩,⟨58,3152308032356220928,4899916395652890763,6⟩,⟨54,3152308032356220928,4629700418010661003,6⟩,⟨30,17293628454002230272,1342222475,5⟩,⟨24,17293628454002230272,285257867,5⟩,⟨20,17293628454002230272,269529227,5⟩,⟨60,17293628454002230272,1152921504875327627,6⟩,⟨30,14987803036938929152,1879089291,5⟩,⟨24,14987803036938929152,822124683,5⟩,⟨20,14987803036938929152,806396043,5⟩,⟨60,14987803036938929152,1152921505412194443,6⟩,⟨24,15996609354410492928,587243659,5⟩,⟨27,15996609354410492928,704684171,5⟩,⟨57,15996609354410492928,144115188646322315,6⟩,⟨20,16131717343381554176,540057739,5⟩,⟨53,16131717343381554176,9007199793750155,6⟩,⟨60,5611308613845124096,3458764514357452939,6⟩,⟨63,5611308613845124096,11529215046605381771,6⟩,⟨57,5611308613845124096,2449958197826461835,6⟩,⟨53,5611308613845124096,2314850209005346955,6⟩,⟨24,3458623175072678912,3506471051,5⟩,⟨20,3458623175072678912,3490742411,5⟩,⟨12,3458623175072678912,3489697931,5⟩,⟨60,3458623175072678912,1152921508096540811,6⟩,⟨24,4323314303528603648,3305144459,5⟩,⟨18,4323314303528603648,3288629387,5⟩,⟨10,4323314303528603648,3288368267,5⟩,⟨58,4323314303528603648,288230379440078987,6⟩,⟨20,4593530281186563072,3226501259,5⟩,⟨18,4593530281186563072,3225714827,5⟩,⟨54,4593530281186563072,18014401734934667,6⟩,⟨60,3152308031685137408,5764607526255493259,6⟩,⟨58,3152308031685137408,4899916397800358027,6⟩,⟨54,3152308031685137408,4629700420158128267,6⟩,⟨46,3152308031685137408,4611756390392823947,6⟩,⟨24,5764466184322024448,2969600139,5⟩,⟨20,5764466184322024448,2953871499,5⟩,⟨12,5764466184322024448,2952827019,5⟩,⟨60,5764466184322024448,1152921507559669899,6⟩,⟨24,6773272500854068224,2734719115,5⟩,⟨57,6773272500854068224,144115190793797771,6⟩,⟨20,6908380489690911744,2687533195,5⟩,⟨53,6908380489690911744,9007201941225611,6⟩,⟨60,5611308612637168640,3458764516504928395,6⟩,⟨57,5611308612637168640,2449958199973937291,6⟩,⟨53,5611308612637168640,2314850211152822411,6⟩,⟨45,5611308612637168640,2305878196270170251,6⟩,⟨24,8358539569891643392,2365620363,5⟩,⟨18,8358539569891643392,2349105291,5⟩,⟨10,8358539569891643392,2348844171,5⟩,⟨58,8358539569891643392,288230378500554891,6⟩,⟨24,8502654757967762432,2332065931,5⟩,⟨57,8502654757967762432,144115190391144587,6⟩,⟨58,8212163785926120448,864691130736869515,6⟩,⟨57,8212163785926120448,720575942661013643,6⟩,⟨51,8212163785926120448,578712554398843019,6⟩,⟨43,8212163785926120448,576469550678179979,6⟩,⟨60,233975473488794624,14987979562036527243,6⟩,⟨58,233975473488794624,14123288433581392011,6⟩,⟨54,233975473488794624,13853072455939162251,6⟩,⟨46,233975473488794624,13835128426173857931,6⟩,⟨60,387133045191480320,12682136552822833291,6⟩,⟨57,387133045191480320,11673330236291842187,6⟩,⟨53,387133045191480320,11538222247470727307,6⟩,⟨45,387133045191480320,11529250232588075147,6⟩,⟨58,1258605961366737920,10088063167457427595,6⟩,⟨57,1258605961366737920,9943947979381571723,6⟩,⟨51,1258605961366737920,9802084591119401099,6⟩,⟨43,1258605961366737920,9799841587398738059,6⟩,⟨54,1663938723923104768,9277415234530738315,6⟩,⟨53,1663938723923104768,9268408035275997323,6⟩,⟨51,1663938723923104768,9261652635834941579,6⟩]
+set_option maxHeartbeats 600000000 in
+theorem fixed_front : q7Frontier l6 16 8 (starting l6) = pinned24 := by decide +kernel
+
+
+def catalogueRows : List (Nat × Nat) :=
+  (List.range Center24Buckets.buckets.size).flatMap fun t =>
+    ((Center24Buckets.buckets[t]?).getD []).map (fun m => (m,t))
+
+namespace Joint24
+open SPL SPP SFS SnakePairTail SnakePairSecond LeftToSolvePilot SnakeCenter SnakePairPrunedFirst Center24Buckets
+def visit (p : Nat → Bool) : Nat → Nat → Bool
+| 0,m => m == 0
+| k+1,m => m == 0 || (p m.log2 && visit p k (m ^^^ oneBit m.log2))
+
+theorem visit_ok {p : Nat → Bool} {k m z : Nat}
+    (h : visit p k m = true) (b : m.testBit z = true) : p z = true := by
+  induction k generalizing m with
+  | zero => simp [visit] at h; simp [h] at b
+  | succ k ih =>
+    have nz : m ≠ 0 := by intro e; simp [e] at b
+    rw [visit,beq_eq_false_iff_ne.mpr nz,Bool.false_or,Bool.and_eq_true] at h
+    by_cases e : m.log2 = z
+    · exact e ▸ h.1
+    · exact ih h.2 (by simp [Nat.testBit_xor,oneBitTest,e,b])
+
+
+def cover : Nat → Nat → Nat → Nat → Bool
+| 0,x,_,m => known24 (m,x)
+| k+1,x,f,m =>
+  !stay l6 (k+1) ⟨x,f,0,0⟩ || visit (fun y =>
+    cover k y (f &&& (l6.all ^^^ l6.adj[x]!)) (m ||| oneBit y)) 6 (f &&& l6.adj[x]!)
+theorem cover_ok {k : Nat} {s : State} (hx : s.x < 64)
+    (h : cover k s.x s.free s.selected = true) :
+    (endpoints l6 k s).all known24 = true := by
+  induction k generalizing s with
+  | zero => simpa [endpoints,cover] using h
+  | succ k ih =>
+    apply List.all_eq_true.mpr
+    intro m hm
+    rw [endpoints] at hm
+    split at hm
+    · rename_i gate
+      have allow : stay l6 (k+1) ⟨s.x,s.free,0,0⟩ = true := gate
+      rw [cover,allow,Bool.not_true,Bool.false_or] at h
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp hm
+      obtain ⟨i,hi,eq⟩ := List.mem_filterMap.mp ht
+      dsimp only at eq
+      split at eq
+      · rename_i free
+        simp only [Option.some.injEq] at eq
+        subst t
+        have dim : i < 6 := Nat.lt_of_lt_of_le (List.mem_range.mp hi) (Nat.min_le_left _ _)
+        let y := s.x ^^^ 2^i
+        have hy : y < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) dim)
+        have adj : l6.adj[s.x]!.testBit y = true := by
+          rw [← configure6_exact]
+          exact (neighbors_exact hx).trans (List.any_eq_true.mpr ⟨i,List.mem_range.mpr dim,by simp [y,Nat.shiftLeft_eq]⟩)
+        have fy : (s.free &&& l6.adj[s.x]!).testBit y = true := by
+          rw [Nat.testBit_and,adj,Bool.and_true]; exact free
+        have child := visit_ok h fy
+        exact List.all_eq_true.mp (ih hy child) m u
+      · simp at eq
+    · simp at hm
+theorem branch {k : Nat} {s : State}
+    (checks : ∀ t ∈ next l6 s, (endpoints l6 k t).all known24 = true) :
+    (endpoints l6 (k+1) s).all known24 = true := by
+  rw [endpoints]
+  split
+  · rw [List.all_flatMap]; exact List.all_eq_true.mpr checks
+  · rfl
+end Joint24
+section
+open SPP SPL SFS
+namespace Joint24
+abbrev Entry := Nat × Nat
+def roomAt (p : Entry) :=
+  let unused := l6.all ^^^ p.1
+  room l6 25 (after l6 0 (xS l6 p.2 unused) ||| after l6 p.2 (xS l6 0 unused))
+def alive := catalogueRows.filter roomAt
+def gone := catalogueRows.filter fun p => !roomAt p
+theorem cut {p : Entry} (h : roomAt p = false) : verify p.1 p.2 = true := by
+  unfold verify
+  rw [both]
+  unfold roomAt at h
+  simp only [h,Bool.not_false,Bool.true_or]
+theorem rejects (p : Entry) (h : p ∈ gone) : verify p.1 p.2 = true :=
+  cut (by simpa using (List.mem_filter.mp h).2)
+theorem lift (hs : ∀ p ∈ alive, verify p.1 p.2 = true) (p : Entry) (h : p ∈ catalogueRows) :
+    verify p.1 p.2 = true := by
+  cases e : roomAt p with
+  | false => exact cut e
+  | true => exact hs p (List.mem_filter.mpr ⟨h,e⟩)
+end Joint24
+end
+section
+namespace CenterDegree
+open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
+  LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem flip_swap {x y : Nat} (h : singleFlip 6 x y = true) :
+    singleFlip 6 y x = true := by
+  obtain ⟨i,hi,he⟩ := List.any_eq_true.mp h
+  apply List.any_eq_true.mpr
+  refine ⟨i,hi,?_⟩
+  have e : x ^^^ 2 ^ i = y := by simpa [Nat.shiftLeft_eq] using (beq_iff_eq.mp he)
+  have e' : y ^^^ 2 ^ i = x := by rw [←e,Nat.xor_assoc,Nat.xor_self,Nat.xor_zero]
+  simpa [Nat.shiftLeft_eq] using (beq_iff_eq.mpr e')
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def lo (i : Nat) : Nat :=
+  (#[6148914691236517205,3689348814741910323,1085102592571150095,
+     71777214294589695,281470681808895,4294967295] : Array Nat)[i]?.getD 0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def shiftAxis (i av : Nat) : Nat :=
+  ((av &&& lo i) <<< 2^i) ||| ((av &&& (18446744073709551615 ^^^ lo i)) >>> 2^i)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem axis_exact {i x av : Nat} (hi : i<6) (hx : x<64) :
+    (shiftAxis i av).testBit x = av.testBit (x ^^^ 2^i) := by
+  have side :
+      ∀ (j : Fin 6) (z : Fin 64),
+        if z.val.testBit j.val then
+          2^j.val ≤ z.val ∧ (lo j.val).testBit (z.val-2^j.val)=true ∧
+            z.val ^^^ 2^j.val=z.val-2^j.val ∧
+            (18446744073709551615 ^^^ lo j.val).testBit (2^j.val+z.val)=false
+        else
+          (18446744073709551615 ^^^ lo j.val).testBit (2^j.val+z.val)=true ∧
+            z.val ^^^ 2^j.val=2^j.val+z.val ∧
+            (z.val < 2^j.val ∨ (lo j.val).testBit (z.val-2^j.val)=false) := by
+    decide +kernel
+  have h := side ⟨i,hi⟩ ⟨x,hx⟩
+  simp only [shiftAxis,Nat.testBit_or,Nat.testBit_shiftLeft,Nat.testBit_shiftRight,
+    Nat.testBit_and]
+  cases b : x.testBit i with
+  | false =>
+    simp only [b,Bool.false_eq_true,if_false] at h
+    obtain ⟨hit,eq,miss⟩ := h
+    rw [eq,hit]
+    rcases miss with lt | z
+    · simp [decide_eq_false (Nat.not_le.mpr lt)]
+    · simp [z]
+  | true =>
+    simp only [b,if_true] at h
+    obtain ⟨bound,hit,eq,miss⟩ := h
+    simp [eq,hit,miss,bound]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def seen (av : Nat) : List Nat → Nat × Nat
+  | [] => (0,0)
+  | i::xs =>
+    let old := seen av xs
+    let dir := shiftAxis i av
+    (old.1 ||| dir, old.2 ||| (old.1 &&& dir))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem seen_one {av x i : Nat} {xs : List Nat} (mem : i∈xs)
+    (bit : (shiftAxis i av).testBit x=true) :
+    (seen av xs).1.testBit x = true := by
+  induction xs with
+  | nil => cases mem
+  | cons j js ih =>
+    rcases List.mem_cons.mp mem with e | h
+    · subst j
+      simp [seen,Nat.testBit_or,bit]
+    · simp [seen,Nat.testBit_or,ih h]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem seen_two {av x i j : Nat} {xs : List Nat}
+    (mi : i∈xs) (mj : j∈xs) (neq : i≠j)
+    (bi : (shiftAxis i av).testBit x=true) (bj : (shiftAxis j av).testBit x=true) :
+    (seen av xs).2.testBit x = true := by
+  induction xs with
+  | nil => cases mi
+  | cons k ks ih =>
+    rcases List.mem_cons.mp mi with ei | hi <;>
+      rcases List.mem_cons.mp mj with ej | hj
+    · exact False.elim (neq (ei.trans ej.symm))
+    · subst k
+      simp [seen,Nat.testBit_or,Nat.testBit_and,seen_one hj bj,bi]
+    · subst k
+      simp [seen,Nat.testBit_or,Nat.testBit_and,seen_one hi bi,bj]
+    · simp [seen,Nat.testBit_or,ih hi hj]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def innerMask (c : Config) (av : Nat) : Nat := av &&& (seen av (List.range c.dim)).2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem two_in_mask {av x a b : Nat} (hx : x<64)
+    (distinct : a≠b) (ax : singleFlip 6 x a=true) (bx : singleFlip 6 x b=true)
+    (af : av.testBit a=true) (bf : av.testBit b=true) (xf : av.testBit x=true) :
+    (innerMask cfg av).testBit x = true := by
+  obtain ⟨i,hi,ia⟩ := List.any_eq_true.mp ax
+  obtain ⟨j,hj,jb⟩ := List.any_eq_true.mp bx
+  have e1 : x ^^^ 2^i = a := by simpa [Nat.shiftLeft_eq] using beq_iff_eq.mp ia
+  have e2 : x ^^^ 2^j = b := by simpa [Nat.shiftLeft_eq] using beq_iff_eq.mp jb
+  have ne : i≠j := fun e => distinct (e1.symm.trans (e ▸ e2))
+  have bi : (shiftAxis i av).testBit x=true := by rw [axis_exact (List.mem_range.mp hi) hx,e1,af]
+  have bj : (shiftAxis j av).testBit x=true := by rw [axis_exact (List.mem_range.mp hj) hx,e2,bf]
+  change (av &&& (seen av (List.range 6)).2).testBit x=true
+  simp [Nat.testBit_and,xf,seen_two hi hj ne bi bj]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem interior_ok {av x : Nat} {xs : List Nat}
+    (ind : InducedSuffix x xs) (nd : (x::xs).Nodup)
+    (fit : ∀ v ∈ x::xs, v<64 ∧ av.testBit v=true) :
+    ∀ v ∈ xs.dropLast, (innerMask cfg av).testBit v = true := by
+  induction xs generalizing x with
+  | nil => simp
+  | cons y ys ih =>
+    cases ys with
+    | nil => simp
+    | cons z zs =>
+      intro v hv
+      change v ∈ y :: (z::zs).dropLast at hv
+      have fitY := fit y (by simp)
+      rcases List.mem_cons.mp hv with e | h
+      · subst v
+        have fitX := fit x (by simp)
+        have fitZ := fit z (by simp)
+        have nxz : x≠z := fun e => (List.nodup_cons.mp nd).1 (by simp [e])
+        have d1 : singleFlip 6 y x=true := flip_swap ind.1
+        have d2 : singleFlip 6 y z=true := ind.2.2.1
+        exact two_in_mask fitY.1 nxz d1 d2 fitX.2 fitZ.2 fitY.2
+      · exact ih ind.2.2 (List.nodup_cons.mp nd).2
+          (fun u hu => fit u (List.mem_cons_of_mem x hu)) v h
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def three (av : Nat) : List Nat → Nat
+| [] => 0
+| i::xs => three av xs ||| (shiftAxis i av &&& (seen av xs).2)
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem detected (av x : Nat) (xs : List Nat) :
+    let n := xs.countP fun i => (shiftAxis i av).testBit x
+    ((seen av xs).1.testBit x = true → 1 ≤ n) ∧
+    ((seen av xs).2.testBit x = true → 2 ≤ n) ∧
+    ((three av xs).testBit x = true → 3 ≤ n) := by
+  induction xs with
+  | nil => simp [seen,three]
+  | cons i xs ih =>
+    dsimp only at *
+    cases b : (shiftAxis i av).testBit x <;>
+      simp only [seen,three,Nat.testBit_or,Nat.testBit_and,List.countP_cons,b,Bool.and_false,Bool.false_and,Bool.and_true,Bool.true_and,Bool.or_false,Bool.or_true,Bool.false_or,Bool.true_or,Bool.or_eq_true,Bool.false_eq_true,if_true,if_false] <;> grind
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def Path (l : List Nat) := ∀ x xs, l=x::xs → InducedSuffix x xs
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem deg {x : Nat} {xs : List Nat} (p : InducedSuffix x xs) (nd : (x::xs).Nodup) :
+    ∀ u ∈ x::xs, ∃ a b : Nat, ∀ v ∈ x::xs, singleFlip 6 u v=true → v=a ∨ v=b := by
+  induction xs generalizing x with
+  | nil =>
+    intro u hu
+    exact ⟨x,x,fun v hv _ => .inl (by simpa using hv)⟩
+  | cons y ys ih =>
+    intro u hu
+    rcases List.mem_cons.mp hu with e|hu
+    · subst u
+      refine ⟨x,y,?_⟩
+      intro v hv b
+      simp only [List.mem_cons] at hv
+      rcases hv with e|e|h
+      · exact .inl e
+      · exact .inr e
+      · simp [p.2.1 v h] at b
+    rcases List.mem_cons.mp hu with e|hu
+    · subst u
+      refine ⟨x,ys.headD y,?_⟩
+      intro v hv b
+      rcases List.mem_cons.mp hv with e|h
+      · exact .inl e
+      rcases List.mem_cons.mp h with e|h
+      · subst v
+        obtain ⟨i,hi,g⟩ := List.any_eq_true.mp b
+        have w : y ^^^ 2^i = y := by simpa [Nat.shiftLeft_eq] using beq_iff_eq.mp g
+        have eq := congrArg (fun z => y ^^^ z) w
+        simp [← Nat.xor_assoc] at eq
+      · cases ys with
+        | nil => simp at h
+        | cons z zs =>
+          rcases List.mem_cons.mp h with e|t
+          · exact .inr e
+          · simp [p.2.2.2.1 v t] at b
+    obtain ⟨a,b,h⟩ := ih p.2.2 (List.nodup_cons.mp nd).2 u (List.mem_cons_of_mem _ hu)
+    refine ⟨a,b,?_⟩
+    intro v hv f
+    rcases List.mem_cons.mp hv with e|hv
+    · subst v
+      have q := flip_swap f
+      simp [p.2.1 u hu] at q
+    exact h v hv f
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem few {x a b mask : Nat} (hx : x<64)
+    (h : ∀ v < 64, mask.testBit v = true → singleFlip 6 x v = true → v=a ∨ v=b) :
+    (three mask (List.range 6)).testBit x = false := by
+  apply Bool.eq_false_iff.mpr
+  intro bad
+  have many := (detected mask x (List.range 6)).2.2 bad
+  rw [List.countP_eq_length_filter] at many
+  let l := ((List.range 6).filter fun i => (shiftAxis i mask).testBit x).map fun i => x ^^^ 2^i
+  have nd : l.Nodup := by
+    apply List.Nodup.map _ ((List.nodup_range).filter _)
+    intro i j eq
+    have u := congrArg (fun k => x ^^^ k) eq
+    simp [←Nat.xor_assoc] at u
+    exact u
+  have small : l.length ≤ [a,b].length := by
+    apply nd.length_le_of_subset
+    intro v hv
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hv
+    obtain ⟨hb,g⟩ := List.mem_filter.mp hi
+    have ib := List.mem_range.mp hb
+    rw [axis_exact ib hx] at g
+    have bound : x ^^^ 2^i < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) ib)
+    have adj : singleFlip 6 x (x ^^^ 2^i) = true :=
+      List.any_eq_true.mpr ⟨i,hb,by simp [Nat.shiftLeft_eq]⟩
+    simpa using h _ bound g adj
+  simp only [l,List.length_map,List.length_cons,List.length_nil] at small
+  omega
+end CenterDegree
+end
+section
+namespace CenterDegree
+open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
+  LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def safe (u o : Nat) := u &&& (l6.all ^^^ three o (List.range 6))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def room10 (u o : Nat) := decide (10 ≤ popBytes 8 (o &&& innerMask l6 (safe u o)))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def allows (u pool : Nat) := decide (12 < popBytes 8 pool) || room10 u pool ||
+  !visit (fun w => !room10 u (pool ^^^ oneBit w)) 12 pool
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem selectBits {l : List Nat} {pool u : Nat} (nd : l.Nodup)
+    (hi : 11 ≤ l.length) (ft : ∀ v ∈ l, v<64 ∧ pool.testBit v=true)
+    (good : ∀ o : Nat, (∀ v < 64, o.testBit v=true ↔ v ∈ l) → room10 u o = true) :
+    allows u pool = true := by
+  by_cases big : 12 < popBytes 8 pool
+  · simp [allows,big]
+  let f := (List.range 64).filter fun v => pool.testBit v
+  have bound : f.length ≤ 12 := by
+    rw [popBytes_exact,countBits,List.countP_eq_length_filter] at big
+    exact Nat.le_of_not_gt big
+  have sub : l.toFinset ⊆ f.toFinset := by
+    intro v hv
+    obtain ⟨b,t⟩ := ft v (List.mem_toFinset.mp hv)
+    exact List.mem_toFinset.mpr (List.mem_filter.mpr ⟨List.mem_range.mpr b,t⟩)
+  have sz : (f.toFinset \ l.toFinset).card ≤ 1 := by
+    rw [Finset.card_sdiff_of_subset sub,List.toFinset_card_of_nodup nd]
+    have hf := List.toFinset_card_le (l:=f)
+    omega
+  have eq (v : Nat) (b : v < 64) :
+      v ∈ f.toFinset \ l.toFinset ↔ pool.testBit v = true ∧ v ∉ l := by
+    simp [Finset.mem_sdiff,f,b]
+  by_cases atOne : (f.toFinset \ l.toFinset).card = 1
+  · obtain ⟨w,hw⟩ := Finset.card_eq_one.mp atOne
+    have wb : w ∈ f.toFinset \ l.toFinset := hw.symm ▸ Finset.mem_singleton_self w
+    have wm := Finset.mem_sdiff.mp wb
+    have wp := (List.mem_filter.mp (List.mem_toFinset.mp wm.1)).2
+    have ok := good (pool ^^^ oneBit w) (by
+      intro v b
+      rw [Nat.testBit_xor,oneBitTest]
+      by_cases e : w=v
+      · subst v
+        have no : w ∉ l := by simpa using wm.2
+        simp [wp,no]
+      · have ne : v ∉ f.toFinset \ l.toFinset := by simp [hw,Ne.symm e]
+        have t := eq v b
+        simp only [e,decide_false,Bool.xor_false]
+        exact ⟨fun z => Classical.byContradiction fun n => ne (t.mpr ⟨z,n⟩),fun h => (ft v h).2⟩)
+    apply Bool.or_eq_true_iff.mpr
+    right
+    simp only [Bool.not_eq_true']
+    apply Bool.eq_false_iff.mpr
+    intro h
+    have k := visit_ok h wp
+    simp [ok] at k
+  have emp := Finset.card_eq_zero.mp (show (f.toFinset \ l.toFinset).card = 0 by omega)
+  have ok := good pool (by
+    intro v b
+    have ne : v ∉ f.toFinset \ l.toFinset := by simp [emp]
+    exact ⟨fun z => Classical.byContradiction fun n => ne ((eq v b).mpr ⟨z,n⟩),fun h => (ft v h).2⟩)
+  simp [allows,ok]
+end CenterDegree
+end
+section
+namespace CenterDegree
+open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
+  LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def pool (m y : Nat) :=
+  let u := l6.all ^^^ m
+  (after l6 0 (xS l6 y u) ||| after l6 y (xS l6 0 u)) &&& l6.odd
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def pass (e : Entry) := allows (l6.all ^^^ e.1) (pool e.1 e.2)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def odds (l : List Nat) := l.filter fun v => color v == true
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem middle {x : Nat} {l : List Nat} (t : InducedSuffix x l)
+    (hx : x < 64) (lt : ∀ v ∈ l, v < 64) :
+    l.tail.dropLast.length/2 ≤ (odds l.tail.dropLast).length := by
+  unfold odds
+  rw [← count_filtered]
+  cases l with
+  | nil => simp [countColor]
+  | cons u us =>
+    have h := induced_alternates t hx lt
+    have a : Alternates (color u) (us.map color) := h.2
+    change us.dropLast.length / 2 ≤ countColor true (us.dropLast.map color)
+    apply color_at_least_half (start:=color u)
+    cases e : us with
+    | nil => trivial
+    | cons z zs =>
+      have ne : us ≠ [] := by simp [e]
+      have b := List.dropLast_append_getLast ne
+      have sub (v : Bool) (l r : List Bool) (m : Alternates v (l++r)) : Alternates v l := by
+        induction l generalizing v with
+        | nil => trivial
+        | cons w ws ih => exact ⟨m.1,ih w m.2⟩
+      have aa := sub (color u) (us.dropLast.map color) ([us.getLast ne].map color)
+        (by rw [← List.map_append,b]; exact a)
+      rw [e] at aa
+      exact aa
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem safe_path {x u o : Nat} {l r : List Nat}
+    (t : InducedSuffix x l) (nd : l.Nodup)
+    (fit : ∀ v ∈ l, v < 64 ∧ u.testBit v=true)
+    (sub : ∀ v < 64, o.testBit v=true → v ∈ l ∨ v ∈ r)
+    (sep : ∀ a ∈ l, ∀ b ∈ r, singleFlip 6 a b=false) :
+    ∀ v ∈ l, v < 64 ∧ (safe u o).testBit v = true := by
+  cases l with
+  | nil => simp
+  | cons a xs =>
+    intro v hv
+    obtain ⟨b,g⟩ := fit v hv
+    obtain ⟨i,j,k⟩ := deg t.2.2 nd v hv
+    have no : (three o (List.range 6)).testBit v = false := by
+      apply few (a:=i) (b:=j) b
+      intro w hw bit edge
+      rcases sub w hw bit with y|y
+      · exact k w y edge
+      · simp [sep v hv w y] at edge
+    have all : l6.all.testBit v=true := by
+      change (2^64-1).testBit v=true
+      rw [Nat.testBit_two_pow_sub_one]; exact decide_eq_true b
+    exact ⟨b,by simp [safe,Nat.testBit_and,Nat.testBit_xor,g,no,all]⟩
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem inner {x f : Nat} {l : List Nat} (t : InducedSuffix x l) (nd : l.Nodup)
+    (ft : ∀ v ∈ l, v < 64 ∧ f.testBit v = true) :
+    ∀ v ∈ l.tail.dropLast, (innerMask l6 f).testBit v = true := by
+  cases l with
+  | nil => simp
+  | cons a xs =>
+    rw [← configure6_exact]
+    exact interior_ok t.2.2 nd ft
+
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem gate {m y : Nat} {l r : List Nat} (hy : y<64) (size : l.length+r.length=25)
+    (lp : InducedSuffix 0 l) (rp : InducedSuffix y r) (nl : l.Nodup) (nr : r.Nodup)
+    (fl : ∀ v ∈ l, v<64 ∧ (xS cfg y (cfg.all ^^^ m)).testBit v=true)
+    (fr : ∀ v ∈ r, v<64 ∧ (xS cfg 0 (cfg.all ^^^ m)).testBit v=true)
+    (sep : ∀ a ∈ l, ∀ b ∈ r, b ≠ a ∧ singleFlip 6 a b=false) : pass (m,y) = true := by
+  let u := cfg.all ^^^ m
+  have lpath := suffix_has_trace (by decide) lp nl fl
+  have rpath := suffix_has_trace hy rp nr fr
+  have nd : (l++r).Nodup := List.nodup_append.mpr ⟨nl,nr,fun a ha b hb e => (sep a ha b hb).1 e.symm⟩
+  have tails : (l.tail++r.tail).Nodup := List.nodup_append.mpr
+    ⟨nl.tail,nr.tail,fun a ha b hb e => (sep a (List.mem_of_mem_tail ha) b (List.mem_of_mem_tail hb)).1 e.symm⟩
+  apply selectBits (l:=odds (l.tail++r.tail)) (tails.filter _)
+  · unfold odds
+    rw [←count_filtered,count_append_color]
+    have a := lower lpath true
+    have b := lower rpath true
+    rw [List.length_tail] at a b
+    omega
+  · intro v hv
+    obtain ⟨hv,c⟩ := List.mem_filter.mp hv
+    have h : v < 64 ∧ (after cfg 0 (xS cfg y u) ||| after cfg y (xS cfg 0 u)).testBit v=true := by
+      rw [Nat.testBit_or]
+      rcases List.mem_append.mp hv with a|a
+      · exact ⟨(afterFit lpath v a).1,Bool.or_eq_true_iff.mpr (.inl (afterFit lpath v a).2)⟩
+      · exact ⟨(afterFit rpath v a).1,Bool.or_eq_true_iff.mpr (.inr (afterFit rpath v a).2)⟩
+    refine ⟨h.1,?_⟩
+    rw [pool,←configure6_exact,Nat.testBit_and]
+    exact Bool.and_eq_true_iff.mpr ⟨h.2,beq_iff_eq.mp c⟩
+  intro o bits
+  have sub : ∀ v < 64, o.testBit v = true → v ∈ l ∨ v ∈ r := by
+    intro v b e
+    exact (List.mem_append.mp (List.mem_filter.mp ((bits v b).mp e)).1).imp
+      List.mem_of_mem_tail List.mem_of_mem_tail
+  have lf : ∀ v ∈ l, v<64 ∧ u.testBit v=true := fun v h => ⟨(fl v h).1,excludeSite_subset (fl v h).2⟩
+  have rf : ∀ v ∈ r, v<64 ∧ u.testBit v=true := fun v h => ⟨(fr v h).1,excludeSite_subset (fr v h).2⟩
+  have li := inner lp nl (safe_path lp nl lf sub (fun a ha b hb => (sep a ha b hb).2))
+  have ri := inner rp nr (safe_path rp nr rf (fun v b h => (sub v b h).symm) (by
+    intro a ha b hb
+    apply Bool.eq_false_iff.mpr
+    intro g
+    have w := flip_swap g
+    simp [(sep b hb a ha).2] at w))
+  let t := l.tail.dropLast ++ r.tail.dropLast
+  have n : t.Nodup := tails.sublist ((List.dropLast_sublist _).append (List.dropLast_sublist _))
+  have ten : 10 ≤ (odds t).length := by
+    have a := middle lp (by decide) (fun v h => (lf v h).1)
+    have b := middle rp hy (fun v h => (rf v h).1)
+    simp only [odds,t,List.filter_append,List.length_append]
+    simp only [odds,List.length_dropLast,List.length_tail] at a b
+    omega
+  have fit : ∀ v ∈ odds t, v<64 ∧ (o &&& innerMask l6 (safe u o)).testBit v = true := by
+    intro v hv
+    obtain ⟨h,c⟩ := List.mem_filter.mp hv
+    have sub' : t.Sublist (l.tail++r.tail) := (List.dropLast_sublist _).append (List.dropLast_sublist _)
+    have lt : v < 64 := by
+      rcases List.mem_append.mp (sub'.subset h) with a|a
+      · exact (lf v (List.mem_of_mem_tail a)).1
+      · exact (rf v (List.mem_of_mem_tail a)).1
+    refine ⟨lt,?_⟩
+    rw [Nat.testBit_and,(bits v lt).mpr (List.mem_filter.mpr ⟨sub'.subset h,c⟩),Bool.true_and]
+    exact (List.mem_append.mp h).elim (li v) (ri v)
+  unfold room10
+  apply decide_eq_true
+  rw [←configure6_exact]
+  exact Nat.le_trans ten (Joint24.count (n.filter _) fit)
+end CenterDegree
+end
+section
+namespace Joint24
+open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
+  SnakeJointNormal SnakePairSecond SnakePairTail SnakePairFirst SPP
+  SnakePairPrunedFirst SnakePairLink SPL SnakeCenter SnakeTwoJoin
+  SFS LeftToSolvePilot SnakeCenterCert
+def tag (z : Nat) : Nat :=
+  if z % 1009 ≤ 225 then 0 else if z % 1009 ≤ 552 then 1 else if z % 1009 ≤ 764 then 2 else 3
+theorem sequence_iff (xs : List (Word 6)) (u : Nat) (a : Word 6) :
+    xs.foldr (fun y recu k x => ∃ i : Fin 6, i.val ≤ k ∧
+      (x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j) ∧ recu (max (i.val+1) k) y)
+      (fun (_ : Nat) (_ : Word 6) => True) u a ↔ NormalSeq u a xs := by
+  induction xs generalizing u a with
+  | nil => simp [NormalSeq]
+  | cons y ys ih => simp only [List.foldr_cons,NormalSeq,FlipAt,ih]
+theorem bits_eq (xs : List Nat) :
+    xs.foldr (fun x n => (1 <<< x) ||| n) (0 : Nat) = drawn xs := by
+  induction xs <;> simp_all [drawn,oneBit]
+set_option maxHeartbeats 600000000 in
+theorem route {x free used selected : Nat} {xs : List Nat}
+    (path : Tail x free xs) (normal : NormalTail used x xs)
+    (n k : Nat) (len : xs.length = k+n) :
+    ∃ s ∈ q7Frontier cfg k n ⟨x,free,selected,used⟩,
+      s.selected = selected ||| drawn (xs.take n) ∧
+      (selected ||| drawn xs,xs.getLastD x) ∈ endpoints cfg k s := by
+  induction n generalizing x free used selected xs with
+  | zero =>
+    refine ⟨_,List.mem_singleton_self _,by simp [drawn],?_⟩
+    simpa only [len,Nat.add_zero] using has_endpoint path normal (selected:=selected)
+  | succ n ih =>
+    cases normal with
+    | nil => simp at len
+    | @cons used x y ys i bound canonical flip nrm =>
+      cases path with
+      | @cons _ _ _ _ j hj xb step good tail =>
+        have keep := stays (Tail.cons j hj xb step good tail) good (sel:=selected) (used:=used)
+        rw [len,← Nat.add_assoc] at keep
+        have early := (good.2.1 y (by simp)).2
+        obtain ⟨s,hs,hsel,hm⟩ := ih (selected:=selected ||| oneBit y) tail nrm (by simp at len; omega)
+        refine ⟨s,?_,?_,?_⟩
+        · rw [q7Frontier,if_pos keep]
+          refine List.mem_flatMap.mpr ⟨_,?_,hs⟩
+          apply List.mem_filterMap.mpr
+          refine ⟨i,List.mem_range.mpr (by change i < min 6 (used+1); omega),?_⟩
+          simp [flip.symm,early,trim]
+        · simpa only [List.take_succ_cons,drawn,Nat.or_assoc] using hsel
+        · simpa only [drawn,Nat.or_assoc,List.getLastD_cons] using hm
+end Joint24
+namespace Joint24
+open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
+  SnakeJointNormal SnakePairSecond SnakePairTail SnakePairFirst SPP
+  SnakePairPrunedFirst SnakePairLink SPL SnakeCenter SnakeTwoJoin
+  SFS LeftToSolvePilot SnakeCenterCert
+
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 50000 in
+theorem by_degree {a b c : Nat} (bm : b=24) (sm : a ≤ c)
+    (size : a+b+c=49)
+    (t : ThreeRuns (@wordAdj 6) a b c) (f : Word 6 → Word 6)
+    (iso : Isometry f) (origin : f (t.middle 0) = (fun _ => false))
+    (normal : NormalSeq 0 (f (t.middle 0)) ((q7Segment t.middle 0 b).map f))
+    (block : Nat)
+    (checked : ∀ s ∈ pinned24, tag s.selected = block →
+      ∀ p ∈ endpoints l6 16 s, CenterDegree.pass p = true → verify p.1 p.2 = true) :
+    tag (1 ||| drawn ((((q7Segment t.middle 0 b).map f).map pack).take 8)) ≠ block := by
+  intro hit
+  have pos : 0 < b := by omega
+  let aLast : Fin (a+1) := ⟨a,by omega⟩
+  let bLast : Fin (b+1) := ⟨b,by omega⟩
+  let m := f ∘ t.middle
+  let l := fun i : Fin (a+1) => f (t.left i.rev)
+  let r := f ∘ t.right
+  have preserved {k : Nat} {g' : Fin (k+1) → Word 6} (o : Ordered (@wordAdj 6) g') :
+      Ordered (@wordAdj 6) (f ∘ g') :=
+    ⟨fun _ _ h => o.1 (iso.1 h),fun i j => (iso.2 _ _).trans (o.2 i j)⟩
+  have mo : Ordered (@wordAdj 6) m := preserved t.middleOrdered
+  have lo : Ordered (@wordAdj 6) l := preserved (reverse_ordered t.leftOrdered)
+  have ro : Ordered (@wordAdj 6) r := preserved t.rightOrdered
+  have mzero : pack (m 0)=0 := by change pack (f (t.middle 0))=0; rw [origin,pack_zero]
+  have mstart : l 0 = m 0 := by
+    apply congrArg f
+    apply (t.leftOverlap _ 0).mpr
+    simp
+  have mend : m bLast = r 0 :=
+    congrArg f ((t.rightOverlap bLast 0).mpr ⟨rfl,rfl⟩)
+  let tailM := pathList m
+  let mask := 1 ||| drawn tailM
+  let endpoint := pack (m bLast)
+  have mNorm : NormalTail 0 0 tailM := by
+    have h : NormalSeq 0 (m 0) (q7Segment m 0 b) := by
+      rw [show q7Segment m 0 b = (q7Segment t.middle 0 b).map f from segment_maps t.middle f]
+      exact normal
+    simpa only [mzero,tailM,pathList] using normal_pack h
+  obtain ⟨st,hs,hsel,terminal⟩ := route (zero_starts mo mzero) mNorm 8 16
+    (by rw [pathList_length]; omega) (selected:=1)
+  have lastEq := pathList_last (p:=m) pos
+  rw [mzero] at lastEq
+  rw [lastEq] at terminal
+  have literal : cfg=l6 := configure6_exact
+  change st ∈ q7Frontier cfg 16 8 (starting cfg) at hs
+  rw [literal,fixed_front] at hs
+  rw [literal] at terminal
+  have key : tag st.selected = block := by
+    rw [hsel]
+    unfold pathList
+    rw [show q7Segment m 0 b = (q7Segment t.middle 0 b).map f from segment_maps t.middle f]
+    exact hit
+  have yes := checked st hs key (mask,endpoint) terminal
+  have endBound : endpoint<64 := pack_lt _
+  have endNz : endpoint≠0 := by
+    intro e
+    have ix := mo.1 (pack_injective (e.trans mzero.symm))
+    have ev := congrArg Fin.val ix
+    change b=0 at ev
+    omega
+  have endInside : mask.testBit endpoint=true :=
+    (occupied_is_site mzero).mpr ⟨bLast,rfl⟩
+  have leftApart (u : Nat) (h : u ∈ pathList l) :
+      u<64 ∧ (xS cfg endpoint (cfg.all ^^^ mask)).testBit u=true := by
+    obtain ⟨i,ipos,rfl⟩ := numeric_member l h
+    have vb := pack_lt (l i)
+    have notIn : mask.testBit (pack (l i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro hit
+      obtain ⟨j,eq⟩ := (occupied_is_site mzero).mp hit
+      have h' := ((t.leftOverlap i.rev j).mp (iso.1 (pack_injective eq))).1
+      simp [Fin.val_rev] at h'
+      omega
+    have sep := t.separated i.rev 0
+    have sameEnd : endpoint = pack (r 0) := congrArg pack mend
+    have different : pack (l i) ≠ endpoint := by
+      rw [sameEnd]
+      intro x
+      exact sep.1 (iso.1 (pack_injective x))
+    have noEdge : singleFlip 6 endpoint (pack (l i))=false := by
+      rw [sameEnd]
+      apply Bool.eq_false_iff.mpr
+      intro x
+      exact sep.2 (wordAdj_sym 6 ((iso.2 _ _).mp ((packAdj _ _).mp x)))
+    exact ⟨vb,excludeSite_preserves endBound vb (complement_has vb notIn) different noEdge⟩
+  have rightApart (u : Nat) (h : u ∈ pathList r) :
+      u<64 ∧ (xS cfg 0 (cfg.all ^^^ mask)).testBit u=true := by
+    obtain ⟨i,ipos,rfl⟩ := numeric_member r h
+    have vb := pack_lt (r i)
+    have notIn : mask.testBit (pack (r i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro hit
+      obtain ⟨j,eq⟩ := (occupied_is_site mzero).mp hit
+      have h' := ((t.rightOverlap j i).mp (iso.1 (pack_injective eq.symm))).2
+      omega
+    have sep := t.separated aLast i
+    have rootWord : f (t.left aLast)=m 0 :=
+      congrArg f ((t.leftOverlap aLast 0).mpr ⟨rfl,rfl⟩)
+    have root : pack (f (t.left aLast))=0 := (congrArg pack rootWord).trans mzero
+    have different : pack (r i) ≠ 0 := by
+      intro x
+      exact sep.1 (iso.1 (pack_injective (root.trans x.symm)))
+    have noEdge : singleFlip 6 0 (pack (r i))=false := by
+      apply Bool.eq_false_iff.mpr
+      intro x
+      rw [← root] at x
+      exact sep.2 ((iso.2 _ _).mp ((packAdj _ _).mp x))
+    exact ⟨vb,excludeSite_preserves (by decide) vb (complement_has vb notIn) different noEdge⟩
+  have leftTrail : Tail 0 (xS cfg endpoint (cfg.all ^^^ mask)) (pathList l) := by
+    apply suffix_has_trace (by decide) _ (numeric_segment_nodup lo a 0 (by omega)) leftApart
+    have h := pathList_suffix lo
+    rwa [mstart,mzero] at h
+  have rightTrail : InducedSuffix endpoint (pathList r) := by
+    have h := pathList_suffix ro
+    rwa [←mend] at h
+  have between (u : Nat) (hu : u ∈ pathList l) (v : Nat) (hv : v ∈ pathList r) :
+      v≠u ∧ singleFlip 6 u v=false := by
+    obtain ⟨i,_,rfl⟩ := numeric_member l hu
+    obtain ⟨j,_,rfl⟩ := numeric_member r hv
+    have sep := t.separated i.rev j
+    exact ⟨fun e => sep.1 (iso.1 (pack_injective e.symm)),
+      Bool.eq_false_iff.mpr (fun e => sep.2 ((iso.2 _ _).mp ((packAdj _ _).mp e)))⟩
+  have leftInd : InducedSuffix 0 (pathList l) := by
+    have e := pathList_suffix lo
+    rwa [mstart,mzero] at e
+  have capacity := CenterDegree.gate (l:=pathList l) (r:=pathList r) (m:=mask) endBound
+    (by rw [pathList_length,pathList_length]; omega) leftInd rightTrail
+    (numeric_segment_nodup lo a 0 (by omega)) (numeric_segment_nodup ro c 0 (by omega))
+    leftApart rightApart between
+  specialize yes capacity
+  change verify mask endpoint = true at yes
+  unfold verify at yes
+  rw [←literal] at yes
+  have no := sound (fuel:=12) leftTrail endBound rightTrail
+    (numeric_segment_nodup ro c 0 (by omega)) rightApart between (by rw [pathList_length]; omega)
+  rw [show 25 = (pathList l).length + (pathList r).length by rw [pathList_length,pathList_length]; omega,no] at yes
+  cases yes
+end Joint24
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k2_0 : (endpoints l6 15 ⟨25,17221676140245286912,318787787,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k2_1 : (endpoints l6 15 ⟨26,17221676140245286912,352342219,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k2_2 : (endpoints l6 15 ⟨56,17221676140245286912,72057594323161291,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node2 : (endpoints l6 16 ⟨24,17293733734383878144,285233355,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨24,17293733734383878144,285233355,5⟩ = [⟨25,17221676140245286912,318787787,5⟩,⟨26,17221676140245286912,352342219,5⟩,⟨56,17221676140245286912,72057594323161291,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k2_0
+  · exact k2_1
+  · exact k2_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k10_0 : (endpoints l6 15 ⟨25,4035154021226651648,3389014219,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k10_1 : (endpoints l6 15 ⟨59,4035154021226651648,576460755658883275,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node10 : (endpoints l6 16 ⟨27,4611614773563629568,3355459787,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨27,4611614773563629568,3355459787,5⟩ = [⟨25,4035154021226651648,3389014219,5⟩,⟨59,4035154021226651648,576460755658883275,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k10_0
+  · exact k10_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k12_0 : (endpoints l6 15 ⟨25,10376222296678596608,1912619211,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k12_1 : (endpoints l6 15 ⟨21,10376222296678596608,1881161931,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k12_2 : (endpoints l6 15 ⟨13,10376222296678596608,1879072971,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k12_3 : (endpoints l6 15 ⟨61,10376222296678596608,2305843011092758731,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node12 : (endpoints l6 16 ⟨29,12682065305927950336,1879064779,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨29,12682065305927950336,1879064779,5⟩ = [⟨25,10376222296678596608,1912619211,5⟩,⟨21,10376222296678596608,1881161931,5⟩,⟨13,10376222296678596608,1879072971,5⟩,⟨61,10376222296678596608,2305843011092758731,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k12_0
+  · exact k12_1
+  · exact k12_2
+  · exact k12_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k14_0 : (endpoints l6 15 ⟨21,12677561706298482688,1345339595,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k14_1 : (endpoints l6 15 ⟨52,12677561706298482688,4503600970612939,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node14 : (endpoints l6 16 ⟨20,12682065305927950336,1343242443,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨20,12682065305927950336,1343242443,5⟩ = [⟨21,12677561706298482688,1345339595,5⟩,⟨52,12677561706298482688,4503600970612939,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k14_0
+  · exact k14_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k19_0 : (endpoints l6 15 ⟨59,12897107790491820032,864691129596002507,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k19_1 : (endpoints l6 15 ⟨56,12897107790491820032,360287971330506955,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k19_2 : (endpoints l6 15 ⟨50,12897107790491820032,289356277199421643,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k19_3 : (endpoints l6 15 ⟨42,12897107790491820032,288234775339090123,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node19 : (endpoints l6 16 ⟨58,13546756434786525184,288230377292579019,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨58,13546756434786525184,288230377292579019,6⟩ = [⟨59,12897107790491820032,864691129596002507,6⟩,⟨56,12897107790491820032,360287971330506955,6⟩,⟨50,12897107790491820032,289356277199421643,6⟩,⟨42,12897107790491820032,288234775339090123,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k19_0
+  · exact k19_1
+  · exact k19_2
+  · exact k19_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k20_0 : (endpoints l6 15 ⟨61,233975198942240768,16140901065569616075,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k20_1 : (endpoints l6 15 ⟨59,233975198942240768,14411518808659345611,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k20_2 : (endpoints l6 15 ⟨55,233975198942240768,13871086853374886091,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k20_3 : (endpoints l6 15 ⟨47,233975198942240768,13835198793844277451,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node20 : (endpoints l6 16 ⟨63,3152448494966677504,13835058056355922123,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨63,3152448494966677504,13835058056355922123,6⟩ = [⟨61,233975198942240768,16140901065569616075,6⟩,⟨59,233975198942240768,14411518808659345611,6⟩,⟨55,233975198942240768,13871086853374886091,6⟩,⟨47,233975198942240768,13835198793844277451,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k20_0
+  · exact k20_1
+  · exact k20_2
+  · exact k20_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k24_0 : (endpoints l6 15 ⟨25,14987750260380794880,838914187,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k24_1 : (endpoints l6 15 ⟨21,14987750260380794880,807456907,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k24_2 : (endpoints l6 15 ⟨61,14987750260380794880,2305843010019053707,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node24 : (endpoints l6 16 ⟨29,17293593269630140416,805359755,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨29,17293593269630140416,805359755,5⟩ = [⟨25,14987750260380794880,838914187,5⟩,⟨21,14987750260380794880,807456907,5⟩,⟨61,14987750260380794880,2305843010019053707,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k24_0
+  · exact k24_1
+  · exact k24_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k26_0 : (endpoints l6 15 ⟨21,17289089669996478464,271634571,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k26_1 : (endpoints l6 15 ⟨22,17289089669996478464,273731723,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k26_2 : (endpoints l6 15 ⟨52,17289089669996478464,4503599896907915,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node26 : (endpoints l6 16 ⟨20,17293593269630140416,269537419,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨20,17293593269630140416,269537419,5⟩ = [⟨21,17289089669996478464,271634571,5⟩,⟨22,17289089669996478464,273731723,5⟩,⟨52,17289089669996478464,4503599896907915,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k26_0
+  · exact k26_1
+  · exact k26_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k27_0 : (endpoints l6 15 ⟨61,10299503048323760128,3458764514089029771,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k27_1 : (endpoints l6 15 ⟨62,10299503048323760128,5764607523302723723,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k27_2 : (endpoints l6 15 ⟨56,10299503048323760128,1224979098913263755,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k27_3 : (endpoints l6 15 ⟨52,10299503048323760128,1157425104502706315,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node27 : (endpoints l6 16 ⟨60,17293593269630140416,1152921504875335819,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨60,17293593269630140416,1152921504875335819,6⟩ = [⟨61,10299503048323760128,3458764514089029771,6⟩,⟨62,10299503048323760128,5764607523302723723,6⟩,⟨56,10299503048323760128,1224979098913263755,6⟩,⟨52,10299503048323760128,1157425104502706315,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k27_0
+  · exact k27_1
+  · exact k27_2
+  · exact k27_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k31_0 : (endpoints l6 15 ⟨59,12896967328153993216,864691128522294411,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k31_1 : (endpoints l6 15 ⟨56,12896967328153993216,360287970256798859,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k31_2 : (endpoints l6 15 ⟨62,12896967328153993216,4899916394646258827,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k31_3 : (endpoints l6 15 ⟨50,12896967328153993216,289356276125713547,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node31 : (endpoints l6 16 ⟨58,18158297592829575168,288230376218870923,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨58,18158297592829575168,288230376218870923,6⟩ = [⟨59,12896967328153993216,864691128522294411,6⟩,⟨56,12896967328153993216,360287970256798859,6⟩,⟨62,12896967328153993216,4899916394646258827,6⟩,⟨50,12896967328153993216,289356276125713547,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k31_0
+  · exact k31_1
+  · exact k31_2
+  · exact k31_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k36_0 : (endpoints l6 15 ⟨25,12970155219839090688,1308672139,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k36_1 : (endpoints l6 15 ⟨59,12970155219839090688,576460753578541195,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node36 : (endpoints l6 16 ⟨27,13546615972176068608,1275117707,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨27,13546615972176068608,1275117707,5⟩ = [⟨25,12970155219839090688,1308672139,5⟩,⟨59,12970155219839090688,576460753578541195,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k36_0
+  · exact k36_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k37_0 : (endpoints l6 15 ⟨25,13474558378104586240,1191231627,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k37_1 : (endpoints l6 15 ⟨56,13474558378104586240,72057595195605131,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node37 : (endpoints l6 16 ⟨24,13546615972176068608,1157677195,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨24,13546615972176068608,1157677195,5⟩ = [⟨25,13474558378104586240,1191231627,5⟩,⟨56,13474558378104586240,72057595195605131,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k37_0
+  · exact k37_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k47_0 : (endpoints l6 15 ⟨26,12681942435503539200,1409331339,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k47_1 : (endpoints l6 15 ⟨22,12681942435503539200,1346416779,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k47_2 : (endpoints l6 15 ⟨62,12681942435503539200,4611686019769610379,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node47 : (endpoints l6 16 ⟨30,17293628454002230272,1342222475,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨30,17293628454002230272,1342222475,5⟩ = [⟨26,12681942435503539200,1409331339,5⟩,⟨22,12681942435503539200,1346416779,5⟩,⟨62,12681942435503539200,4611686019769610379,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k47_0
+  · exact k47_1
+  · exact k47_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k49_0 : (endpoints l6 15 ⟨21,17289124854368568320,271626379,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k49_1 : (endpoints l6 15 ⟨22,17289124854368568320,273723531,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k49_2 : (endpoints l6 15 ⟨52,17289124854368568320,4503599896899723,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node49 : (endpoints l6 16 ⟨20,17293628454002230272,269529227,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨20,17293628454002230272,269529227,5⟩ = [⟨21,17289124854368568320,271626379,5⟩,⟨22,17289124854368568320,273723531,5⟩,⟨52,17289124854368568320,4503599896899723,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k49_0
+  · exact k49_1
+  · exact k49_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k53_0 : (endpoints l6 15 ⟨22,14983299437307364352,810590347,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k53_1 : (endpoints l6 15 ⟨52,14983299437307364352,4503600433766539,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node53 : (endpoints l6 16 ⟨20,14987803036938929152,806396043,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨20,14987803036938929152,806396043,5⟩ = [⟨22,14983299437307364352,810590347,5⟩,⟨52,14983299437307364352,4503600433766539,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k53_0
+  · exact k53_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k54_0 : (endpoints l6 15 ⟨62,10299538232660198400,5764607523839582347,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k54_1 : (endpoints l6 15 ⟨56,10299538232660198400,1224979099450122379,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k54_2 : (endpoints l6 15 ⟨52,10299538232660198400,1157425105039564939,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k54_3 : (endpoints l6 15 ⟨44,10299538232660198400,1152939097598238859,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node54 : (endpoints l6 16 ⟨60,14987803036938929152,1152921505412194443,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨60,14987803036938929152,1152921505412194443,6⟩ = [⟨62,10299538232660198400,5764607523839582347,6⟩,⟨56,10299538232660198400,1224979099450122379,6⟩,⟨52,10299538232660198400,1157425105039564939,6⟩,⟨44,10299538232660198400,1152939097598238859,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k54_0
+  · exact k54_1
+  · exact k54_2
+  · exact k54_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k57_0 : (endpoints l6 15 ⟨56,15347525859092464640,216172782684250251,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k57_1 : (endpoints l6 15 ⟨59,15347525859092464640,720575940949745803,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k57_2 : (endpoints l6 15 ⟨49,15347525859092464640,144678138599743627,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k57_3 : (endpoints l6 15 ⟨41,15347525859092464640,144117387669577867,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node57 : (endpoints l6 16 ⟨57,15996609354410492928,144115188646322315,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨57,15996609354410492928,144115188646322315,6⟩ = [⟨56,15347525859092464640,216172782684250251,6⟩,⟨59,15347525859092464640,720575940949745803,6⟩,⟨49,15347525859092464640,144678138599743627,6⟩,⟨41,15347525859092464640,144117387669577867,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k57_0
+  · exact k57_1
+  · exact k57_2
+  · exact k57_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k59_0 : (endpoints l6 15 ⟨52,16090621859342844928,13510799421120651,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k59_1 : (endpoints l6 15 ⟨55,16090621859342844928,45035996812714123,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k59_2 : (endpoints l6 15 ⟨49,16090621859342844928,9570149747171467,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k59_3 : (endpoints l6 15 ⟨37,16090621859342844928,9007337232703627,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node59 : (endpoints l6 16 ⟨53,16131717343381554176,9007199793750155,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨53,16131717343381554176,9007199793750155,6⟩ = [⟨52,16090621859342844928,13510799421120651,6⟩,⟨55,16090621859342844928,45035996812714123,6⟩,⟨49,16090621859342844928,9570149747171467,6⟩,⟨37,16090621859342844928,9007337232703627,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k59_0
+  · exact k59_1
+  · exact k59_2
+  · exact k59_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k61_0 : (endpoints l6 15 ⟨62,387133046095348736,16140901065032769675,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k61_1 : (endpoints l6 15 ⟨59,387133046095348736,12105675798908805259,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k61_2 : (endpoints l6 15 ⟨55,387133046095348736,11565243843624345739,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node61 : (endpoints l6 16 ⟨63,5611308613845124096,11529215046605381771,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨63,5611308613845124096,11529215046605381771,6⟩ = [⟨62,387133046095348736,16140901065032769675,6⟩,⟨59,387133046095348736,12105675798908805259,6⟩,⟨55,387133046095348736,11565243843624345739,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k61_0
+  · exact k61_1
+  · exact k61_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k74_0 : (endpoints l6 15 ⟨55,4551871709755479040,54043198753898635,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k74_1 : (endpoints l6 15 ⟨52,4551871709755479040,22518001362305163,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k74_2 : (endpoints l6 15 ⟨50,4551871709755479040,19140301641777291,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k74_3 : (endpoints l6 15 ⟨38,4551871709755479040,18014676612841611,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node74 : (endpoints l6 16 ⟨54,4593530281186563072,18014401734934667,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨54,4593530281186563072,18014401734934667,6⟩ = [⟨55,4551871709755479040,54043198753898635,6⟩,⟨52,4551871709755479040,22518001362305163,6⟩,⟨50,4551871709755479040,19140301641777291,6⟩,⟨38,4551871709755479040,18014676612841611,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k74_0
+  · exact k74_1
+  · exact k74_2
+  · exact k74_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k79_0 : (endpoints l6 15 ⟨26,5692408590216987648,3036709003,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k79_1 : (endpoints l6 15 ⟨56,5692408590216987648,72057597007528075,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node79 : (endpoints l6 16 ⟨24,5764466184322024448,2969600139,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨24,5764466184322024448,2969600139,5⟩ = [⟨26,5692408590216987648,3036709003,5⟩,⟨56,5692408590216987648,72057597007528075,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k79_0
+  · exact k79_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k83_0 : (endpoints l6 15 ⟨26,6701214906749031424,2801827979,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k83_1 : (endpoints l6 15 ⟨56,6701214906749031424,72057596772647051,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node83 : (endpoints l6 16 ⟨24,6773272500854068224,2734719115,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨24,6773272500854068224,2734719115,5⟩ = [⟨26,6701214906749031424,2801827979,5⟩,⟨56,6701214906749031424,72057596772647051,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k83_0
+  · exact k83_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k85_0 : (endpoints l6 15 ⟨22,6903876890059346944,2691727499,5⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k85_1 : (endpoints l6 15 ⟨52,6903876890059346944,4503602314903691,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node85 : (endpoints l6 16 ⟨20,6908380489690911744,2687533195,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨20,6908380489690911744,2687533195,5⟩ = [⟨22,6903876890059346944,2691727499,5⟩,⟨52,6903876890059346944,4503602314903691,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl
+  · exact k85_0
+  · exact k85_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k90_0 : (endpoints l6 15 ⟨44,5611288683988915200,2305895788456214667,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k90_1 : (endpoints l6 15 ⟨41,5611288683988915200,2305880395293425803,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k90_2 : (endpoints l6 15 ⟨37,5611288683988915200,2305878333709123723,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node90 : (endpoints l6 16 ⟨45,5611308612637168640,2305878196270170251,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨45,5611308612637168640,2305878196270170251,6⟩ = [⟨44,5611288683988915200,2305895788456214667,6⟩,⟨41,5611288683988915200,2305880395293425803,6⟩,⟨37,5611288683988915200,2305878333709123723,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k90_0
+  · exact k90_1
+  · exact k90_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k93_0 : (endpoints l6 15 ⟨42,8358535171845132288,4400395355275,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node93 : (endpoints l6 16 ⟨10,8358539569891643392,2348844171,5⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨10,8358539569891643392,2348844171,5⟩ = [⟨42,8358535171845132288,4400395355275,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl
+  · exact k93_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k94_0 : (endpoints l6 15 ⟨56,3673665659472973824,360287972538482827,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k94_1 : (endpoints l6 15 ⟨62,3673665659472973824,4899916396927942795,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k94_2 : (endpoints l6 15 ⟨50,3673665659472973824,289356278407397515,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k94_3 : (endpoints l6 15 ⟨42,3673665659472973824,288234776547065995,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node94 : (endpoints l6 16 ⟨58,8358539569891643392,288230378500554891,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨58,8358539569891643392,288230378500554891,6⟩ = [⟨56,3673665659472973824,360287972538482827,6⟩,⟨62,3673665659472973824,4899916396927942795,6⟩,⟨50,3673665659472973824,289356278407397515,6⟩,⟨42,3673665659472973824,288234776547065995,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k94_0
+  · exact k94_1
+  · exact k94_2
+  · exact k94_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k99_0 : (endpoints l6 15 ⟨50,8174446139046892544,579838454305685643,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k99_1 : (endpoints l6 15 ⟨49,8174446139046892544,579275504352264331,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k99_2 : (endpoints l6 15 ⟨55,8174446139046892544,614741351417806987,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node99 : (endpoints l6 16 ⟨51,8212163785926120448,578712554398843019,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨51,8212163785926120448,578712554398843019,6⟩ = [⟨50,8174446139046892544,579838454305685643,6⟩,⟨49,8174446139046892544,579275504352264331,6⟩,⟨55,8174446139046892544,614741351417806987,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k99_0
+  · exact k99_1
+  · exact k99_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k103_0 : (endpoints l6 15 ⟨52,228345699072480256,13857576055566532747,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k103_1 : (endpoints l6 15 ⟨50,228345699072480256,13854198355846004875,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k103_2 : (endpoints l6 15 ⟨38,228345699072480256,13853072730817069195,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k103_3 : (endpoints l6 15 ⟨22,228345699072480256,13853072455943356555,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node103 : (endpoints l6 16 ⟨54,233975473488794624,13853072455939162251,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨54,233975473488794624,13853072455939162251,6⟩ = [⟨52,228345699072480256,13857576055566532747,6⟩,⟨50,228345699072480256,13854198355846004875,6⟩,⟨38,228345699072480256,13853072730817069195,6⟩,⟨22,228345699072480256,13853072455943356555,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl
+  · exact k103_0
+  · exact k103_1
+  · exact k103_2
+  · exact k103_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k108_0 : (endpoints l6 15 ⟨44,387113116543226880,11529267824774119563,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k108_1 : (endpoints l6 15 ⟨41,387113116543226880,11529252431611330699,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem k108_2 : (endpoints l6 15 ⟨37,387113116543226880,11529250370027028619,6⟩).all known24 = true := by
+  apply Joint24.cover_ok (by decide)
+  decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem node108 : (endpoints l6 16 ⟨45,387133045191480320,11529250232588075147,6⟩).all known24 = true := by
+  apply Joint24.branch
+  intro t ht
+  rw [show next l6 ⟨45,387133045191480320,11529250232588075147,6⟩ = [⟨44,387113116543226880,11529267824774119563,6⟩,⟨41,387113116543226880,11529252431611330699,6⟩,⟨37,387113116543226880,11529250370027028619,6⟩] by decide +kernel] at ht
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact k108_0
+  · exact k108_1
+  · exact k108_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part0 : List (Nat × Nat) := [(197124036936901771, 10), (269179431951574155, 10), (605482568888919179, 10), (658945513796711563, 10), (669675632894968971, 10), (669693087642059915, 10), (669763387666760843, 10), (676396945175000203, 10), (676396945711867019, 10), (676959895126324363, 10), (1831288775020684427, 10), (5281449131216241803, 10), (6425523362874827915, 10), (6425593713365656715, 10)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part1 : List (Nat × Nat) := [(9850598633455789195, 10), (9994705025438622859, 10), (10062524190530253963, 10), (10062524191067120779, 10), (10062524191602947211, 10), (10062541508375258251, 10), (10066760420453295243, 10)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part2 : List (Nat × Nat) := [(11070986377700353163, 10), (12111687122181727371, 10), (14097744869861667979, 10), (14422526380948366475, 10), (14494003570285782155, 10), (14494073920776610955, 10), (14638177013957178507, 10), (129265186806731915, 12), (244617631581115531, 12), (244634948625011851, 12), (244714319884883083, 12), (606363502835437707, 12)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part3 : List (Nat × Nat) := [(651645720963879051, 12), (1282169580105536651, 12), (4856400063434364043, 12)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part4 : List (Nat × Nat) := [(13935049843974116491, 12), (606340411262554251, 18), (669667934515548299, 18), (676396945677537419, 18), (676399144700792971, 18), (1831342601413099659, 18), (2889946828625989771, 18), (2907961158415995019, 18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part5 : List (Nat × Nat) := [(2957498761452245131, 18), (6370947933789278347, 18), (13912926793275556043, 18), (13987790186351968459, 18), (14006791122508354699, 18), (14057041981334634699, 18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part6 : List (Nat × Nat) := [(14417191413193392331, 18), (14438583716273246347, 18), (14438583716809068683, 18), (14494073920442118283, 18), (14511448214407000203, 18), (14511448214407008395, 18), (14511448214942830731, 18), (14582663771382396043, 18), (14654719166397068427, 18), (15177138939539804299, 18), (15177146636121198731, 18), (264901147210323083, 20), (264943202628314251, 20), (264960519936451723, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part7 : List (Nat × Nat) := [(280663745906119819, 20), (1237995137883193547, 20), (1238133676348293323, 20), (1273460984948736203, 20), (1273599523413835979, 20), (1282169580106581131, 20), (1289223583644532939, 20), (1289362122109632715, 20), (1417530198002279563, 20), (1417714711472914635, 20), (1433477310168711371, 20), (1831342601413886091, 20), (2435090894814232715, 20), (2957498762260430987, 20), (2957506458724384907, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part8 : List (Nat × Nat) := [(2957506459800469643, 20), (2957523913471475851, 20), (2957523914547560587, 20), (2957576811364778123, 20), (2973833089822802059, 20), (2975803414542336139, 20), (3010706311654457483, 20), (5849734052459085963, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part9 : List (Nat × Nat) := [(5885199899524628619, 20), (5957169617440907403, 20), (6370935618160067723, 20), (6370970733812679819, 20), (6416620601105219723, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part10 : List (Nat × Nat) := [(9918397887965872267, 20), (13924748536136622283, 20), (13935050187567301771, 20), (13951066652617498827, 20), (14007916884974146699, 20), (14095181840676577483, 20), (14491498607901958347, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part11 : List (Nat × Nat) := [(14500505738437222603, 20), (15170960646403826827, 20), (15177716045844882571, 20), (15249193235182298251, 20), (5272672209786413195, 24), (5277175671974830219, 24), (6416620601073762443, 24), (12111687122198503563, 24), (13879011257604915403, 24)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part12 : List (Nat × Nat) := [(13879018954186309835, 24), (13879036408933400779, 24), (14419443212889374923, 24), (14422526380965142667, 24), (14493722095263195275, 24), (14498225557451612299, 24)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part13 : List (Nat × Nat) := [(584160927097847947, 34), (584195011958309003, 34), (592886651375878283, 34), (592920736236339339, 34), (628352498441420939, 34), (628386583301881995, 34), (651653552683667595, 34), (651661251565617291, 34), (651678706312708235, 34), (651749006337409163, 34), (658382563845648523, 34), (658382563845656715, 34), (658382564382515339, 34), (676396756734627979, 34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part14 : List (Nat × Nat) := [(1829352483101921419, 34), (1831315111357501579, 34), (2975510754784235659, 34), (2982239765946224779, 34), (6370935635339149451, 34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part15 : List (Nat × Nat) := [(6370947658915565707, 34), (6370970750991761547, 34), (9267043765137199307, 34), (9267043765170753739, 34), (9267051461718593739, 34), (9267051461752148171, 34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part16 : List (Nat × Nat) := [(9917789857887068299, 34), (9917860157911769227, 34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part17 : List (Nat × Nat) := [(11928663720950288523, 34), (14006791002267095179, 34), (14306268418671943819, 34), (14306285048248455307, 34), (14313023818112999563, 34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part18 : List (Nat × Nat) := [(129235704420290699, 36), (129247800779113611, 36), (129265255526204555, 36), (192607293499814027, 36), (192614990081208459, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part19 : List (Nat × Nat) := [(264662688514486411, 36), (264901009773466763, 36), (264943063979308171, 36), (280663608469263499, 36), (676396808274235531, 36), (676399007297491083, 36), (2894168952745021579, 36), (2929634799810564235, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part20 : List (Nat × Nat) := [(2975510806323843211, 36), (2982239817485832331, 36), (2982242016509087883, 36), (9241007192352510155, 36), (9241007192386064587, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part21 : List (Nat × Nat) := [(9529237551324352715, 36), (9917776663210668171, 36), (9917776663210676363, 36), (9917776663747534987, 36), (9917847014774976651, 36), (9917847015311843467, 36), (9918409964726300811, 36), (10062524053156312203, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part22 : List (Nat × Nat) := [(12187590875405398155, 36), (12187590875405406347, 36), (12187661226969706635, 36), (12188224176921030795, 36), (12206168069249217675, 36), (12206168206686073995, 36), (13864118218826744971, 36), (13866088543663719563, 36), (13924748604855050443, 36), (13935049912693589131, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part23 : List (Nat × Nat) := [(13953627277760676043, 36), (14007891613536243915, 36), (14007899310117638347, 36), (14007916747537290379, 36), (14007943153012737163, 36), (14024287511624593547, 36), (14024295208205987979, 36), (14096342906639265931, 36), (14097760176892588171, 36), (14097760177429454987, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part24 : List (Nat × Nat) := [(14493504098744447115, 36), (14493504099281313931, 36), (14511448128509490315, 36), (14511448129046357131, 36), (14511448265946346635, 36), (2975508744739541131, 40), (6352128744844730507, 40)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part25 : List (Nat × Nat) := [(11717598016964702347, 40), (13987799137063551179, 40), (14023157351105998987, 40), (14025409099382173835, 40), (14029912699007447179, 40), (14095212746120671371, 40), (14097464494396846219, 40), (14101968094022119563, 40), (14166955742929670283, 40), (14422579276359708811, 40)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part26 : List (Nat × Nat) := [(14422579276896575627, 40), (14493499975575842955, 40), (14493499976112709771, 40), (14494062925527167115, 40), (15178260441400135819, 40), (27909334189265035, 48), (27917030770659467, 48), (154608309082828939, 48), (154616005664223371, 48), (192888906985812107, 48), (192896603567206539, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part27 : List (Nat × Nat) := [(279564320179786891, 48), (345413159454036107, 48), (345420856035430539, 48), (675833995759767691, 48), (675836194783023243, 48), (696093613655109771, 48), (696093613655117963, 48), (696093614191976587, 48), (696163965219418251, 48), (696163965756285067, 48), (731069061352697995, 48), (840207702085121163, 48), (840207702621987979, 48), (840278053649429643, 48), (840278054186296459, 48), (840295371494433931, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part28 : List (Nat × Nat) := [(856057970324186251, 48), (1288379432031010955, 48), (2478420364067116171, 48), (2478420501503972491, 48), (2903457558792818827, 48), (2972707189111967883, 48), (2981677004971364491, 48), (2981679203994620043, 48), (3198430191652226187, 48), (4056379062862794891, 48), (5957451075299615883, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part29 : List (Nat × Nat) := [(9846306209636860043, 48), (9846340294497321099, 48), (9917213850696200331, 48), (9917213850696208523, 48), (9917213851233067147, 48), (9917284202260508811, 48), (9917284202797375627, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part30 : List (Nat × Nat) := [(10061327939126211723, 48), (10061327939663078539, 48), (10061398290690520203, 48), (10061398291227387019, 48), (10061415608535524491, 48), (11856610524958871691, 48), (12178056048008286347, 48), (12187028062890930315, 48), (12187028062890938507, 48), (12187098414455238795, 48), (12205042444220281995, 48), (13862992593797809291, 48), (14025694680347619467, 48), (14025702376929013899, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def part31 : List (Nat × Nat) := [(14439408127194473611, 48), (14439428141703286923, 48), (14510885453431878795, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def residual := part0 ++ part1 ++ part2 ++ part3 ++ part4 ++ part5 ++ part6 ++ part7 ++ part8 ++ part9 ++ part10 ++ part11 ++ part12 ++ part13 ++ part14 ++ part15 ++ part16 ++ part17 ++ part18 ++ part19 ++ part20 ++ part21 ++ part22 ++ part23 ++ part24 ++ part25 ++ part26 ++ part27 ++ part28 ++ part29 ++ part30 ++ part31
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem residual_eq : residual = Joint24.alive := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept0 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted0 : part0.filter CenterDegree.pass = kept0 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept1 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted1 : part1.filter CenterDegree.pass = kept1 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept2 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted2 : part2.filter CenterDegree.pass = kept2 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept3 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted3 : part3.filter CenterDegree.pass = kept3 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept4 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted4 : part4.filter CenterDegree.pass = kept4 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept5 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted5 : part5.filter CenterDegree.pass = kept5 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept6 : List Joint24.Entry := [(15177146636121198731, 18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted6 : part6.filter CenterDegree.pass = kept6 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept7 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted7 : part7.filter CenterDegree.pass = kept7 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept8 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted8 : part8.filter CenterDegree.pass = kept8 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept9 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted9 : part9.filter CenterDegree.pass = kept9 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept10 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted10 : part10.filter CenterDegree.pass = kept10 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept11 : List Joint24.Entry := [(6416620601073762443, 24)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted11 : part11.filter CenterDegree.pass = kept11 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept12 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted12 : part12.filter CenterDegree.pass = kept12 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept13 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted13 : part13.filter CenterDegree.pass = kept13 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept14 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted14 : part14.filter CenterDegree.pass = kept14 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept15 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted15 : part15.filter CenterDegree.pass = kept15 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept16 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted16 : part16.filter CenterDegree.pass = kept16 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept17 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted17 : part17.filter CenterDegree.pass = kept17 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept18 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted18 : part18.filter CenterDegree.pass = kept18 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept19 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted19 : part19.filter CenterDegree.pass = kept19 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept20 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted20 : part20.filter CenterDegree.pass = kept20 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept21 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted21 : part21.filter CenterDegree.pass = kept21 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept22 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted22 : part22.filter CenterDegree.pass = kept22 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept23 : List Joint24.Entry := [(14024287511624593547, 36), (14024295208205987979, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted23 : part23.filter CenterDegree.pass = kept23 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept24 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted24 : part24.filter CenterDegree.pass = kept24 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept25 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted25 : part25.filter CenterDegree.pass = kept25 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept26 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted26 : part26.filter CenterDegree.pass = kept26 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept27 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted27 : part27.filter CenterDegree.pass = kept27 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept28 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted28 : part28.filter CenterDegree.pass = kept28 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept29 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted29 : part29.filter CenterDegree.pass = kept29 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept30 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted30 : part30.filter CenterDegree.pass = kept30 := by decide +kernel
+open CenterDegree
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def kept31 : List Joint24.Entry := [(14439428141703286923, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem counted31 : part31.filter CenterDegree.pass = kept31 := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pair163 : Joint24.verify 15177146636121198731 18 = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pair278 : Joint24.verify 6416620601073762443 24 = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pair560 : Joint24.verify 14024287511624593547 36 = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pair561 : Joint24.verify 14024295208205987979 36 = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pair752 : Joint24.verify 14439428141703286923 48 = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+def finalPairs : List Joint24.Entry := kept0 ++ kept1 ++ kept2 ++ kept3 ++ kept4 ++ kept5 ++ kept6 ++ kept7 ++ kept8 ++ kept9 ++ kept10 ++ kept11 ++ kept12 ++ kept13 ++ kept14 ++ kept15 ++ kept16 ++ kept17 ++ kept18 ++ kept19 ++ kept20 ++ kept21 ++ kept22 ++ kept23 ++ kept24 ++ kept25 ++ kept26 ++ kept27 ++ kept28 ++ kept29 ++ kept30 ++ kept31
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem append_pass {a b c d : List Joint24.Entry}
+    (x : a.filter CenterDegree.pass = c) (y : b.filter CenterDegree.pass = d) :
+    (a ++ b).filter CenterDegree.pass = c ++ d :=
+  (List.filter_append a b).trans (congrArg₂ List.append x y)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem filter_eq : residual.filter CenterDegree.pass = finalPairs :=
+  (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass counted0 counted1) counted2) counted3) counted4) counted5) counted6) counted7) counted8) counted9) counted10) counted11) counted12) counted13) counted14) counted15) counted16) counted17) counted18) counted19) counted20) counted21) counted22) counted23) counted24) counted25) counted26) counted27) counted28) counted29) counted30) counted31)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem pass_cons {m t : Nat} {xs : List Joint24.Entry} (v : Joint24.verify m t = true)
+    (r : xs.all (fun p => Joint24.verify p.1 p.2) = true) :
+    ((m,t)::xs).all (fun p => Joint24.verify p.1 p.2) = true := Bool.and_eq_true_iff.mpr ⟨v,r⟩
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem armSeals : finalPairs.all (fun p => Joint24.verify p.1 p.2) = true :=
+  (pass_cons pair163 (pass_cons pair278 (pass_cons pair560 (pass_cons pair561 (pass_cons pair752 (show ([] : List Joint24.Entry).all (fun p => Joint24.verify p.1 p.2) = true from rfl))))))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem degreeSize : finalPairs.length = 5 := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem allArms (p : Joint24.Entry) (hp : p ∈ catalogueRows) (ok : CenterDegree.pass p = true) : Joint24.verify p.1 p.2 = true := by
+  by_cases h : Joint24.roomAt p = true
+  · have a : p ∈ Joint24.alive := List.mem_filter.mpr ⟨hp,h⟩
+    rw [← residual_eq] at a
+    have b : p ∈ residual.filter CenterDegree.pass := List.mem_filter.mpr ⟨a,ok⟩
+    rw [filter_eq] at b
+    exact List.all_eq_true.mp armSeals p b
+  · exact Joint24.cut (by simpa using h)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem known_rejected (p : Nat × Nat) (hp : Center24Buckets.known24 p = true) :
+    CenterDegree.pass p = true → Joint24.verify p.1 p.2 = true := by
+  rcases p with ⟨m,t⟩
+  change ((Center24Buckets.buckets[t]?).getD []).contains m = true at hp
+  have ht : t < Center24Buckets.buckets.size := by
+    by_cases h : t < Center24Buckets.buckets.size
+    · exact h
+    · have hs : Center24Buckets.buckets.size ≤ t := by omega
+      rw [Array.getElem?_eq_none hs] at hp
+      simp at hp
+  have hm : m ∈ (Center24Buckets.buckets[t]?).getD [] :=
+    List.contains_iff_mem.mp hp
+  have hr : (m,t) ∈ catalogueRows := by
+    apply List.mem_flatMap.mpr
+    exact ⟨t, List.mem_range.mpr ht, List.mem_map.mpr ⟨m, hm, rfl⟩⟩
+  exact allArms (m,t) hr
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem group_eq : pinned24.filter (fun t => Joint24.tag t.selected == 0) =
+    ([⟨24,17293733734383878144,285233355,5⟩,⟨27,4611614773563629568,3355459787,5⟩,⟨29,12682065305927950336,1879064779,5⟩,⟨20,12682065305927950336,1343242443,5⟩,⟨58,13546756434786525184,288230377292579019,6⟩,⟨63,3152448494966677504,13835058056355922123,6⟩,⟨29,17293593269630140416,805359755,5⟩,⟨20,17293593269630140416,269537419,5⟩,⟨60,17293593269630140416,1152921504875335819,6⟩,⟨58,18158297592829575168,288230376218870923,6⟩,⟨27,13546615972176068608,1275117707,5⟩,⟨24,13546615972176068608,1157677195,5⟩,⟨30,17293628454002230272,1342222475,5⟩,⟨20,17293628454002230272,269529227,5⟩,⟨20,14987803036938929152,806396043,5⟩,⟨60,14987803036938929152,1152921505412194443,6⟩,⟨57,15996609354410492928,144115188646322315,6⟩,⟨53,16131717343381554176,9007199793750155,6⟩,⟨63,5611308613845124096,11529215046605381771,6⟩,⟨54,4593530281186563072,18014401734934667,6⟩,⟨24,5764466184322024448,2969600139,5⟩,⟨24,6773272500854068224,2734719115,5⟩,⟨20,6908380489690911744,2687533195,5⟩,⟨45,5611308612637168640,2305878196270170251,6⟩,⟨10,8358539569891643392,2348844171,5⟩,⟨58,8358539569891643392,288230378500554891,6⟩,⟨51,8212163785926120448,578712554398843019,6⟩,⟨54,233975473488794624,13853072455939162251,6⟩,⟨45,387133045191480320,11529250232588075147,6⟩] : List State) := by decide +kernel
+theorem state_cons {t : State} {xs : List State} (v : (endpoints l6 16 t).all known24 = true)
+    (r : xs.all (fun u => (endpoints l6 16 u).all known24) = true) :
+    (t::xs).all (fun u => (endpoints l6 16 u).all known24) = true :=
+  Bool.and_eq_true_iff.mpr ⟨v,r⟩
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem localCoverage (u : State) (hu : u ∈ pinned24) (ht : Joint24.tag u.selected = 0)
+    (p : Nat × Nat) (hp : p ∈ endpoints l6 16 u) : CenterDegree.pass p = true → Joint24.verify p.1 p.2 = true := by
+  have hm : u ∈ pinned24.filter (fun t => Joint24.tag t.selected == 0) := List.mem_filter.mpr ⟨hu,beq_iff_eq.mpr ht⟩
+  rw [group_eq] at hm
+  have ok : ([⟨24,17293733734383878144,285233355,5⟩,⟨27,4611614773563629568,3355459787,5⟩,⟨29,12682065305927950336,1879064779,5⟩,⟨20,12682065305927950336,1343242443,5⟩,⟨58,13546756434786525184,288230377292579019,6⟩,⟨63,3152448494966677504,13835058056355922123,6⟩,⟨29,17293593269630140416,805359755,5⟩,⟨20,17293593269630140416,269537419,5⟩,⟨60,17293593269630140416,1152921504875335819,6⟩,⟨58,18158297592829575168,288230376218870923,6⟩,⟨27,13546615972176068608,1275117707,5⟩,⟨24,13546615972176068608,1157677195,5⟩,⟨30,17293628454002230272,1342222475,5⟩,⟨20,17293628454002230272,269529227,5⟩,⟨20,14987803036938929152,806396043,5⟩,⟨60,14987803036938929152,1152921505412194443,6⟩,⟨57,15996609354410492928,144115188646322315,6⟩,⟨53,16131717343381554176,9007199793750155,6⟩,⟨63,5611308613845124096,11529215046605381771,6⟩,⟨54,4593530281186563072,18014401734934667,6⟩,⟨24,5764466184322024448,2969600139,5⟩,⟨24,6773272500854068224,2734719115,5⟩,⟨20,6908380489690911744,2687533195,5⟩,⟨45,5611308612637168640,2305878196270170251,6⟩,⟨10,8358539569891643392,2348844171,5⟩,⟨58,8358539569891643392,288230378500554891,6⟩,⟨51,8212163785926120448,578712554398843019,6⟩,⟨54,233975473488794624,13853072455939162251,6⟩,⟨45,387133045191480320,11529250232588075147,6⟩] : List State).all (fun t => (endpoints l6 16 t).all known24) = true :=
+    (state_cons node2 (state_cons node10 (state_cons node12 (state_cons node14 (state_cons node19 (state_cons node20 (state_cons node24 (state_cons node26 (state_cons node27 (state_cons node31 (state_cons node36 (state_cons node37 (state_cons node47 (state_cons node49 (state_cons node53 (state_cons node54 (state_cons node57 (state_cons node59 (state_cons node61 (state_cons node74 (state_cons node79 (state_cons node83 (state_cons node85 (state_cons node90 (state_cons node93 (state_cons node94 (state_cons node99 (state_cons node103 (state_cons node108 (show ([] : List State).all (fun t => (endpoints l6 16 t).all known24) = true from rfl))))))))))))))))))))))))))))))
+  exact known_rejected p (List.all_eq_true.mp (List.all_eq_true.mp ok u hm) p hp)
+end
+open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
+  SnakeJointNormal SnakePairSecond SnakePairTail SnakePairFirst SPP
+  SnakePairPrunedFirst SnakePairLink SPL SnakeCenter SnakeTwoJoin
+  SFS LeftToSolvePilot SnakeCenterCert
+set_option maxHeartbeats 600000000 in
+set_option maxRecDepth 25000 in
+theorem OMA.solution  : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H2_R1_H4_R1.H1 := by
+  intro a b c len eq small l m r lo mo ro lm mr lr
+  let t : ThreeRuns (@wordAdj 6) a b c := ⟨l,m,r,lo,mo,ro,lm,mr,lr⟩
+  have adj : AdjSeq (m 0) (q7Segment m 0 b) := by
+    simpa [getW] using suffix_adj (ordered_segment t.middleOrdered b 0 (by omega))
+  obtain ⟨f,h,o,n⟩ := root_and_normalize (m 0) (q7Segment m 0 b) adj
+  refine ⟨f,h,o,(Joint24.sequence_iff _ _ _).mpr n,?_⟩
+  have key := Joint24.by_degree eq small len t f h o n 0 localCoverage
+  rw [← Joint24.bits_eq] at key
+  exact key
