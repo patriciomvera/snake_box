@@ -12,8 +12,12 @@ for line in (root/'oma-objects.txt').read_text().splitlines():
         raise SystemExit('Wrong Git blob for '+name)
     url='https://raw.githubusercontent.com/lefttosolve2/open-math-agents/'+rev+'/'+name
     print('Verifying',name,flush=True)
-    data=sp.check_output(['curl','--proto','=https','--max-time','80','--retry','5',
-                          '--retry-max-time','240','--retry-all-errors','-fsS',url])
+    try:
+        data=sp.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',
+                              '/repos/lefttosolve2/open-math-agents/git/blobs/'+expected])
+    except sp.CalledProcessError:
+        data=sp.check_output(['curl','--proto','=https','--max-time','80','--retry','5',
+                              '--retry-max-time','240','--retry-all-errors','-fsS',url])
     if hashlib.sha256(data).hexdigest()!=checksum or git('hash-object','--stdin',body=data)!=expected:
         raise SystemExit('Unexpected public source '+name)
     # Make the verified unmodified blob available to the sparse checkout before Git materializes it.
