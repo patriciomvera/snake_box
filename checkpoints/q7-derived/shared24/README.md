@@ -29,3 +29,15 @@ Zero and Zero2 are local diagnostic variants. The singleton case needs a nonempt
 [Singleton preflight](https://github.com/patriciomvera/snake_box/actions/runs/51408834408/job/158847280957) reached the 225-second diagnostic timeout before the three coverage audits completed. This interval includes the shared declarations, unlike the original r00 to r03 interval. The official step was skipped. No complete proof was accepted in this batch. Keep the 19/40 ledger and all three obligations pending. Do not repeat either job unchanged. Further optimization needs to reduce the cost of covering the normalized heavy path in H2 and H4, and of checking the marked light paths in H3. The H4 donor stage also took about 1484 seconds before the first transfer marker.
 
 For sparse recovery use the branch checkpoint/q7-c3-24-1ba3dc0 and pin the desired revision. Select checkpoints/q7-terminal and checkpoints/q7-derived/shared24. Check the terminal manifest in its directory and the shared24 subset of the derived manifest from its parent directory. Use the pinned workflow for the Linux toolchain and Mathlib setup.
+
+## Depth-nine coverage
+
+The 348 ordered frontier states are taken from the archived table. Sheet2 imports Zero and Sheet4 imports Region. Both check the full node projection by kernel equality against front 9. The two state lists coincide. The attached mask lists differ by rank. DepthNine.lift requires a proof for each node. Route2 verifies every listed mask has an entry in the pinned donor or image list. This lookup alone does not prove donor validity.
+
+N0, Scalar0 and Bit0 compare the same H2 node and list of outputs. The new FastNine.sound lemma proves coverage by visiting the set bits of the free neighbor mask. It allows all six directions, drops the parity guard and carries a superset of possible singleton positions. An exhausted enumeration budget with bits left returns false. Proof9.validAll checks the superset invariant on the whole frontier. Proof9.assemble consumes the per-node results without evaluating the original eM tree again. Only the first node was tested in this comparison. No official verdict. See depth-nine.json for timings and axiom reports.
+
+Prerequisites are Zero and Region. Each derived file uses a separate Lean module for diagnostic replay only.
+
+Local replay in dependency order using the measurement loop above
+
+    Sheet2 Sheet4 Route2 Scalar N0 Scalar0 Bits Bit0 Join
