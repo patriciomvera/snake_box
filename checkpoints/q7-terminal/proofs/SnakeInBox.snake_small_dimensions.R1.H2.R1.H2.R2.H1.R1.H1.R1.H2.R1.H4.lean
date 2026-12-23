@@ -3813,12 +3813,12 @@ theorem lift (hs : ∀ p ∈ alive, verify p.1 p.2 = true) (p : Entry) (h : p �
   | true => exact hs p (List.mem_filter.mpr ⟨h,e⟩)
 end Joint24
 end
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
 section
 namespace CenterDegree
 open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
   LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem flip_swap {x y : Nat} (h : singleFlip 6 x y = true) :
     singleFlip 6 y x = true := by
   obtain ⟨i,hi,he⟩ := List.any_eq_true.mp h
@@ -3827,13 +3827,17 @@ theorem flip_swap {x y : Nat} (h : singleFlip 6 x y = true) :
   have e : x ^^^ 2 ^ i = y := by simpa [Nat.shiftLeft_eq] using (beq_iff_eq.mp he)
   have e' : y ^^^ 2 ^ i = x := by rw [←e,Nat.xor_assoc,Nat.xor_self,Nat.xor_zero]
   simpa [Nat.shiftLeft_eq] using (beq_iff_eq.mpr e')
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def lo (i : Nat) : Nat :=
   (#[6148914691236517205,3689348814741910323,1085102592571150095,
      71777214294589695,281470681808895,4294967295] : Array Nat)[i]?.getD 0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def shiftAxis (i av : Nat) : Nat :=
   ((av &&& lo i) <<< 2^i) ||| ((av &&& (18446744073709551615 ^^^ lo i)) >>> 2^i)
-set_option maxHeartbeats 600000000 in
-set_option maxRecDepth 25000 in
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem axis_exact {i x av : Nat} (hi : i<6) (hx : x<64) :
     (shiftAxis i av).testBit x = av.testBit (x ^^^ 2^i) := by
   have side :
@@ -3862,14 +3866,16 @@ theorem axis_exact {i x av : Nat} (hi : i<6) (hx : x<64) :
     simp only [b,if_true] at h
     obtain ⟨bound,hit,eq,miss⟩ := h
     simp [eq,hit,miss,bound]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def seen (av : Nat) : List Nat → Nat × Nat
   | [] => (0,0)
   | i::xs =>
     let old := seen av xs
     let dir := shiftAxis i av
     (old.1 ||| dir, old.2 ||| (old.1 &&& dir))
-set_option maxHeartbeats 600000000 in
-set_option maxRecDepth 25000 in
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem seen_one {av x i : Nat} {xs : List Nat} (mem : i∈xs)
     (bit : (shiftAxis i av).testBit x=true) :
     (seen av xs).1.testBit x = true := by
@@ -3880,8 +3886,8 @@ theorem seen_one {av x i : Nat} {xs : List Nat} (mem : i∈xs)
     · subst j
       simp [seen,Nat.testBit_or,bit]
     · simp [seen,Nat.testBit_or,ih h]
-set_option maxHeartbeats 600000000 in
-set_option maxRecDepth 25000 in
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem seen_two {av x i j : Nat} {xs : List Nat}
     (mi : i∈xs) (mj : j∈xs) (neq : i≠j)
     (bi : (shiftAxis i av).testBit x=true) (bj : (shiftAxis j av).testBit x=true) :
@@ -3897,9 +3903,11 @@ theorem seen_two {av x i j : Nat} {xs : List Nat}
     · subst k
       simp [seen,Nat.testBit_or,Nat.testBit_and,seen_one hi bi,bj]
     · simp [seen,Nat.testBit_or,ih hi hj]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def innerMask (c : Config) (av : Nat) : Nat := av &&& (seen av (List.range c.dim)).2
-set_option maxHeartbeats 600000000 in
-set_option maxRecDepth 25000 in
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem two_in_mask {av x a b : Nat} (hx : x<64)
     (distinct : a≠b) (ax : singleFlip 6 x a=true) (bx : singleFlip 6 x b=true)
     (af : av.testBit a=true) (bf : av.testBit b=true) (xf : av.testBit x=true) :
@@ -3913,6 +3921,8 @@ theorem two_in_mask {av x a b : Nat} (hx : x<64)
   have bj : (shiftAxis j av).testBit x=true := by rw [axis_exact (List.mem_range.mp hj) hx,e2,bf]
   change (av &&& (seen av (List.range 6)).2).testBit x=true
   simp [Nat.testBit_and,xf,seen_two hi hj ne bi bj]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem interior_ok {av x : Nat} {xs : List Nat}
     (ind : InducedSuffix x xs) (nd : (x::xs).Nodup)
     (fit : ∀ v ∈ x::xs, v<64 ∧ av.testBit v=true) :
@@ -3936,10 +3946,14 @@ theorem interior_ok {av x : Nat} {xs : List Nat}
         exact two_in_mask fitY.1 nxz d1 d2 fitX.2 fitZ.2 fitY.2
       · exact ih ind.2.2 (List.nodup_cons.mp nd).2
           (fun u hu => fit u (List.mem_cons_of_mem x hu)) v h
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def three (av : Nat) : List Nat → Nat
 | [] => 0
 | i::xs => three av xs ||| (shiftAxis i av &&& (seen av xs).2)
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem detected (av x : Nat) (xs : List Nat) :
     let n := xs.countP fun i => (shiftAxis i av).testBit x
     ((seen av xs).1.testBit x = true → 1 ≤ n) ∧
@@ -3952,8 +3966,12 @@ theorem detected (av x : Nat) (xs : List Nat) :
     cases b : (shiftAxis i av).testBit x <;>
       simp only [seen,three,Nat.testBit_or,Nat.testBit_and,List.countP_cons,b,Bool.and_false,Bool.false_and,Bool.and_true,Bool.true_and,Bool.or_false,Bool.or_true,Bool.false_or,Bool.true_or,Bool.or_eq_true,Bool.false_eq_true,if_true,if_false] <;> grind
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def Path (l : List Nat) := ∀ x xs, l=x::xs → InducedSuffix x xs
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem deg {x : Nat} {xs : List Nat} (p : InducedSuffix x xs) (nd : (x::xs).Nodup) :
     ∀ u ∈ x::xs, ∃ a b : Nat, ∀ v ∈ x::xs, singleFlip 6 u v=true → v=a ∨ v=b := by
   induction xs generalizing x with
@@ -3998,6 +4016,8 @@ theorem deg {x : Nat} {xs : List Nat} (p : InducedSuffix x xs) (nd : (x::xs).Nod
       simp [p.2.1 u hu] at q
     exact h v hv f
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem few {x a b mask : Nat} (hx : x<64)
     (h : ∀ v < 64, mask.testBit v = true → singleFlip 6 x v = true → v=a ∨ v=b) :
     (three mask (List.range 6)).testBit x = false := by
@@ -4031,11 +4051,19 @@ section
 namespace CenterDegree
 open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
   LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def safe (u o : Nat) := u &&& (l6.all ^^^ three o (List.range 6))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def room10 (u o : Nat) := decide (10 ≤ popBytes 8 (o &&& innerMask l6 (safe u o)))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def allows (u pool : Nat) := decide (12 < popBytes 8 pool) || room10 u pool ||
   !visit (fun w => !room10 u (pool ^^^ oneBit w)) 12 pool
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem selectBits {l : List Nat} {pool u : Nat} (nd : l.Nodup)
     (hi : 11 ≤ l.length) (ft : ∀ v ∈ l, v<64 ∧ pool.testBit v=true)
     (good : ∀ o : Nat, (∀ v < 64, o.testBit v=true ↔ v ∈ l) → room10 u o = true) :
@@ -4092,12 +4120,20 @@ section
 namespace CenterDegree
 open SFS SPP SPL SnakePairCounts SnakePairParity SnakePairSecond SnakePairTail
   LeftToSolvePilot SnakeForestJointBudget Joint24
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def pool (m y : Nat) :=
   let u := l6.all ^^^ m
   (after l6 0 (xS l6 y u) ||| after l6 y (xS l6 0 u)) &&& l6.odd
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def pass (e : Entry) := allows (l6.all ^^^ e.1) (pool e.1 e.2)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def odds (l : List Nat) := l.filter fun v => color v == true
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem middle {x : Nat} {l : List Nat} (t : InducedSuffix x l)
     (hx : x < 64) (lt : ∀ v ∈ l, v < 64) :
     l.tail.dropLast.length/2 ≤ (odds l.tail.dropLast).length := by
@@ -4124,6 +4160,8 @@ theorem middle {x : Nat} {l : List Nat} (t : InducedSuffix x l)
       rw [e] at aa
       exact aa
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem safe_path {x u o : Nat} {l r : List Nat}
     (t : InducedSuffix x l) (nd : l.Nodup)
     (fit : ∀ v ∈ l, v < 64 ∧ u.testBit v=true)
@@ -4147,6 +4185,8 @@ theorem safe_path {x u o : Nat} {l r : List Nat}
       rw [Nat.testBit_two_pow_sub_one]; exact decide_eq_true b
     exact ⟨b,by simp [safe,Nat.testBit_and,Nat.testBit_xor,g,no,all]⟩
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem inner {x f : Nat} {l : List Nat} (t : InducedSuffix x l) (nd : l.Nodup)
     (ft : ∀ v ∈ l, v < 64 ∧ f.testBit v = true) :
     ∀ v ∈ l.tail.dropLast, (innerMask l6 f).testBit v = true := by
@@ -4156,6 +4196,8 @@ theorem inner {x f : Nat} {l : List Nat} (t : InducedSuffix x l) (nd : l.Nodup)
     rw [← configure6_exact]
     exact interior_ok t.2.2 nd ft
 
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem gate {m y : Nat} {l r : List Nat} (hy : y<64) (size : l.length+r.length=25)
     (lp : InducedSuffix 0 l) (rp : InducedSuffix y r) (nl : l.Nodup) (nr : r.Nodup)
     (fl : ∀ v ∈ l, v<64 ∧ (xS cfg y (cfg.all ^^^ m)).testBit v=true)
@@ -4230,7 +4272,7 @@ open SnakeCut SnakeOneCrossing SnakeTwoCrossings SnakePairRoute SnakePairPacking
   SnakePairPrunedFirst SnakePairLink SPL SnakeCenter SnakeTwoJoin
   SFS LeftToSolvePilot SnakeCenterCert
 
-set_option maxHeartbeats 600000000 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem by_degree {a b c : Nat} (bm : b=24) (sm : a ≤ c)
     (size : a+b+c=49)
@@ -4362,18 +4404,28 @@ theorem by_degree {a b c : Nat} (bm : b=24) (sm : a ≤ c)
   cases yes
 end Joint24
 end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k0_0 : (endpoints l6 15 ⟨31,16140777043239632896,2684383435,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k0_1 : (endpoints l6 15 ⟨25,16140777043239632896,570454219,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k0_2 : (endpoints l6 15 ⟨21,16140777043239632896,538996939,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k0_3 : (endpoints l6 15 ⟨61,16140777043239632896,2305843009750593739,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node0 : (endpoints l6 16 ⟨29,18446620054636462080,536899787,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4384,18 +4436,28 @@ theorem node0 : (endpoints l6 16 ⟨29,18446620054636462080,536899787,5⟩).all 
   · exact k0_1
   · exact k0_2
   · exact k0_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k1_0 : (endpoints l6 15 ⟨31,14987890722987048960,2952810699,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k1_1 : (endpoints l6 15 ⟨25,14987890722987048960,838881483,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k1_2 : (endpoints l6 15 ⟨21,14987890722987048960,807424203,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k1_3 : (endpoints l6 15 ⟨61,14987890722987048960,2305843010019021003,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node1 : (endpoints l6 16 ⟨29,17293733734383878144,805327051,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4406,15 +4468,23 @@ theorem node1 : (endpoints l6 16 ⟨29,17293733734383878144,805327051,5⟩).all 
   · exact k1_1
   · exact k1_2
   · exact k1_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k2_0 : (endpoints l6 15 ⟨25,17221676140245286912,318787787,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k2_1 : (endpoints l6 15 ⟨26,17221676140245286912,352342219,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k2_2 : (endpoints l6 15 ⟨56,17221676140245286912,72057594323161291,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node2 : (endpoints l6 16 ⟨24,17293733734383878144,285233355,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4424,12 +4494,18 @@ theorem node2 : (endpoints l6 16 ⟨24,17293733734383878144,285233355,5⟩).all 
   · exact k2_0
   · exact k2_1
   · exact k2_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k3_0 : (endpoints l6 15 ⟨21,17289230134754410496,271601867,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k3_1 : (endpoints l6 15 ⟨52,17289230134754410496,4503599896875211,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node3 : (endpoints l6 16 ⟨20,17293733734383878144,269504715,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4438,18 +4514,28 @@ theorem node3 : (endpoints l6 16 ⟨20,17293733734383878144,269504715,5⟩).all 
   rcases ht with rfl | rfl
   · exact k3_0
   · exact k3_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k4_0 : (endpoints l6 15 ⟨61,10299643513077497856,3458764514088997067,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k4_1 : (endpoints l6 15 ⟨62,10299643513077497856,5764607523302691019,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k4_2 : (endpoints l6 15 ⟨56,10299643513077497856,1224979098913231051,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k4_3 : (endpoints l6 15 ⟨52,10299643513077497856,1157425104502673611,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node4 : (endpoints l6 16 ⟨60,17293733734383878144,1152921504875303115,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4460,15 +4546,23 @@ theorem node4 : (endpoints l6 16 ⟨60,17293733734383878144,1152921504875303115,
   · exact k4_1
   · exact k4_2
   · exact k4_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k5_0 : (endpoints l6 15 ⟨25,17581977303098859520,234898635,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k5_1 : (endpoints l6 15 ⟨31,17581977303098859520,2348827851,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k5_2 : (endpoints l6 15 ⟨59,17581977303098859520,576460752504767691,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node5 : (endpoints l6 16 ⟨27,18158438057583321088,201344203,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4478,15 +4572,23 @@ theorem node5 : (endpoints l6 16 ⟨27,18158438057583321088,201344203,5⟩).all 
   · exact k5_0
   · exact k5_1
   · exact k5_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k6_0 : (endpoints l6 15 ⟨25,18086380463243403264,117458123,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k6_1 : (endpoints l6 15 ⟨28,18086380463243403264,352339147,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k6_2 : (endpoints l6 15 ⟨56,18086380463243403264,72057594121831627,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node6 : (endpoints l6 16 ⟨24,18158438057583321088,83903691,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4496,9 +4598,13 @@ theorem node6 : (endpoints l6 16 ⟨24,18158438057583321088,83903691,5⟩).all k
   · exact k6_0
   · exact k6_1
   · exact k6_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k7_0 : (endpoints l6 15 ⟨50,18157312157676478464,1125899974231243,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node7 : (endpoints l6 16 ⟨18,18158438057583321088,67388619,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4506,18 +4612,28 @@ theorem node7 : (endpoints l6 16 ⟨18,18158438057583321088,67388619,5⟩).all k
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k7_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k8_0 : (endpoints l6 15 ⟨59,12897107792907739136,864691128522261707,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k8_1 : (endpoints l6 15 ⟨56,12897107792907739136,360287970256766155,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k8_2 : (endpoints l6 15 ⟨62,12897107792907739136,4899916394646226123,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k8_3 : (endpoints l6 15 ⟨50,12897107792907739136,289356276125680843,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node8 : (endpoints l6 16 ⟨58,18158438057583321088,288230376218838219,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4528,18 +4644,28 @@ theorem node8 : (endpoints l6 16 ⟨58,18158438057583321088,288230376218838219,6
   · exact k8_1
   · exact k8_2
   · exact k8_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k9_0 : (endpoints l6 15 ⟨25,2305771764314275840,3791667403,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k9_1 : (endpoints l6 15 ⟨21,2305771764314275840,3760210123,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k9_2 : (endpoints l6 15 ⟨13,2305771764314275840,3758121163,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k9_3 : (endpoints l6 15 ⟨61,2305771764314275840,2305843012971806923,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node9 : (endpoints l6 16 ⟨29,4611614773563629568,3758112971,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4550,12 +4676,18 @@ theorem node9 : (endpoints l6 16 ⟨29,4611614773563629568,3758112971,5⟩).all 
   · exact k9_1
   · exact k9_2
   · exact k9_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k10_0 : (endpoints l6 15 ⟨25,4035154021226651648,3389014219,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k10_1 : (endpoints l6 15 ⟨59,4035154021226651648,576460755658883275,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node10 : (endpoints l6 16 ⟨27,4611614773563629568,3355459787,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4564,18 +4696,28 @@ theorem node10 : (endpoints l6 16 ⟨27,4611614773563629568,3355459787,5⟩).all
   rcases ht with rfl | rfl
   · exact k10_0
   · exact k10_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k11_0 : (endpoints l6 15 ⟨61,1693141477539192832,11529215049289711819,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k11_1 : (endpoints l6 15 ⟨59,1693141477539192832,9799832792379441355,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k11_2 : (endpoints l6 15 ⟨55,1693141477539192832,9259400837094981835,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k11_3 : (endpoints l6 15 ⟨47,1693141477539192832,9223512777564373195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node11 : (endpoints l6 16 ⟨63,4611614773563629568,9223372040076017867,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4586,18 +4728,28 @@ theorem node11 : (endpoints l6 16 ⟨63,4611614773563629568,9223372040076017867,
   · exact k11_1
   · exact k11_2
   · exact k11_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k12_0 : (endpoints l6 15 ⟨25,10376222296678596608,1912619211,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k12_1 : (endpoints l6 15 ⟨21,10376222296678596608,1881161931,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k12_2 : (endpoints l6 15 ⟨13,10376222296678596608,1879072971,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k12_3 : (endpoints l6 15 ⟨61,10376222296678596608,2305843011092758731,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node12 : (endpoints l6 16 ⟨29,12682065305927950336,1879064779,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4608,12 +4760,18 @@ theorem node12 : (endpoints l6 16 ⟨29,12682065305927950336,1879064779,5⟩).al
   · exact k12_1
   · exact k12_2
   · exact k12_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k13_0 : (endpoints l6 15 ⟨25,12610007711856467968,1392525515,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k13_1 : (endpoints l6 15 ⟨56,12610007711856467968,72057595396899019,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node13 : (endpoints l6 16 ⟨24,12682065305927950336,1358971083,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4622,12 +4780,18 @@ theorem node13 : (endpoints l6 16 ⟨24,12682065305927950336,1358971083,5⟩).al
   rcases ht with rfl | rfl
   · exact k13_0
   · exact k13_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k14_0 : (endpoints l6 15 ⟨21,12677561706298482688,1345339595,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k14_1 : (endpoints l6 15 ⟨52,12677561706298482688,4503600970612939,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node14 : (endpoints l6 16 ⟨20,12682065305927950336,1343242443,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4636,18 +4800,28 @@ theorem node14 : (endpoints l6 16 ⟨20,12682065305927950336,1343242443,5⟩).al
   rcases ht with rfl | rfl
   · exact k14_0
   · exact k14_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k15_0 : (endpoints l6 15 ⟨61,10299643510862913536,3458764515162734795,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k15_1 : (endpoints l6 15 ⟨56,10299643510862913536,1224979099986968779,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k15_2 : (endpoints l6 15 ⟨52,10299643510862913536,1157425105576411339,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k15_3 : (endpoints l6 15 ⟨44,10299643510862913536,1152939098135085259,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node15 : (endpoints l6 16 ⟨60,12682065305927950336,1152921505949040843,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4658,12 +4832,18 @@ theorem node15 : (endpoints l6 16 ⟨60,12682065305927950336,1152921505949040843
   · exact k15_1
   · exact k15_2
   · exact k15_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k16_0 : (endpoints l6 15 ⟨25,12970295682449547264,1308639435,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k16_1 : (endpoints l6 15 ⟨59,12970295682449547264,576460753578508491,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node16 : (endpoints l6 16 ⟨27,13546756434786525184,1275085003,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4672,12 +4852,18 @@ theorem node16 : (endpoints l6 16 ⟨27,13546756434786525184,1275085003,5⟩).al
   rcases ht with rfl | rfl
   · exact k16_0
   · exact k16_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k17_0 : (endpoints l6 15 ⟨25,13474698840715042816,1191198923,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k17_1 : (endpoints l6 15 ⟨56,13474698840715042816,72057595195572427,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node17 : (endpoints l6 16 ⟨24,13546756434786525184,1157644491,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4686,9 +4872,13 @@ theorem node17 : (endpoints l6 16 ⟨24,13546756434786525184,1157644491,5⟩).al
   rcases ht with rfl | rfl
   · exact k17_0
   · exact k17_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k18_0 : (endpoints l6 15 ⟨50,13545630534879682560,1125901047972043,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node18 : (endpoints l6 16 ⟨18,13546756434786525184,1141129419,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4696,18 +4886,28 @@ theorem node18 : (endpoints l6 16 ⟨18,13546756434786525184,1141129419,5⟩).al
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k18_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k19_0 : (endpoints l6 15 ⟨59,12897107790491820032,864691129596002507,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k19_1 : (endpoints l6 15 ⟨56,12897107790491820032,360287971330506955,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k19_2 : (endpoints l6 15 ⟨50,12897107790491820032,289356277199421643,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k19_3 : (endpoints l6 15 ⟨42,12897107790491820032,288234775339090123,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node19 : (endpoints l6 16 ⟨58,13546756434786525184,288230377292579019,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4718,18 +4918,28 @@ theorem node19 : (endpoints l6 16 ⟨58,13546756434786525184,288230377292579019,
   · exact k19_1
   · exact k19_2
   · exact k19_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k20_0 : (endpoints l6 15 ⟨61,233975198942240768,16140901065569616075,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k20_1 : (endpoints l6 15 ⟨59,233975198942240768,14411518808659345611,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k20_2 : (endpoints l6 15 ⟨55,233975198942240768,13871086853374886091,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k20_3 : (endpoints l6 15 ⟨47,233975198942240768,13835198793844277451,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node20 : (endpoints l6 16 ⟨63,3152448494966677504,13835058056355922123,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4740,18 +4950,28 @@ theorem node20 : (endpoints l6 16 ⟨63,3152448494966677504,13835058056355922123
   · exact k20_1
   · exact k20_2
   · exact k20_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k21_0 : (endpoints l6 15 ⟨61,770026699901640704,8070450533321687243,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k21_1 : (endpoints l6 15 ⟨56,770026699901640704,5836665118145921227,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k21_2 : (endpoints l6 15 ⟨52,770026699901640704,5769111123735363787,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k21_3 : (endpoints l6 15 ⟨44,770026699901640704,5764625116294037707,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node21 : (endpoints l6 16 ⟨60,3152448494966677504,5764607524107993291,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4762,18 +4982,28 @@ theorem node21 : (endpoints l6 16 ⟨60,3152448494966677504,5764607524107993291,
   · exact k21_1
   · exact k21_2
   · exact k21_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k22_0 : (endpoints l6 15 ⟨59,2502799850671972352,5476377147956281547,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k22_1 : (endpoints l6 15 ⟨56,2502799850671972352,4971973989690785995,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k22_2 : (endpoints l6 15 ⟨50,2502799850671972352,4901042295559700683,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k22_3 : (endpoints l6 15 ⟨42,2502799850671972352,4899920793699369163,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node22 : (endpoints l6 16 ⟨58,3152448494966677504,4899916395652858059,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4784,15 +5014,23 @@ theorem node22 : (endpoints l6 16 ⟨58,3152448494966677504,4899916395652858059,
   · exact k22_1
   · exact k22_2
   · exact k22_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k23_0 : (endpoints l6 15 ⟨55,3110790198413500416,4665729215029592267,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k23_1 : (endpoints l6 15 ⟨52,3110790198413500416,4634204017637998795,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k23_2 : (endpoints l6 15 ⟨50,3110790198413500416,4630826317917470923,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node23 : (endpoints l6 16 ⟨54,3152448494966677504,4629700418010628299,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4802,15 +5040,23 @@ theorem node23 : (endpoints l6 16 ⟨54,3152448494966677504,4629700418010628299,
   · exact k23_0
   · exact k23_1
   · exact k23_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k24_0 : (endpoints l6 15 ⟨25,14987750260380794880,838914187,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k24_1 : (endpoints l6 15 ⟨21,14987750260380794880,807456907,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k24_2 : (endpoints l6 15 ⟨61,14987750260380794880,2305843010019053707,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node24 : (endpoints l6 16 ⟨29,17293593269630140416,805359755,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4820,15 +5066,23 @@ theorem node24 : (endpoints l6 16 ⟨29,17293593269630140416,805359755,5⟩).all
   · exact k24_0
   · exact k24_1
   · exact k24_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k25_0 : (endpoints l6 15 ⟨25,17221535675491549184,318820491,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k25_1 : (endpoints l6 15 ⟨26,17221535675491549184,352374923,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k25_2 : (endpoints l6 15 ⟨56,17221535675491549184,72057594323193995,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node25 : (endpoints l6 16 ⟨24,17293593269630140416,285266059,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4838,15 +5092,23 @@ theorem node25 : (endpoints l6 16 ⟨24,17293593269630140416,285266059,5⟩).all
   · exact k25_0
   · exact k25_1
   · exact k25_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k26_0 : (endpoints l6 15 ⟨21,17289089669996478464,271634571,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k26_1 : (endpoints l6 15 ⟨22,17289089669996478464,273731723,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k26_2 : (endpoints l6 15 ⟨52,17289089669996478464,4503599896907915,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node26 : (endpoints l6 16 ⟨20,17293593269630140416,269537419,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4856,18 +5118,28 @@ theorem node26 : (endpoints l6 16 ⟨20,17293593269630140416,269537419,5⟩).all
   · exact k26_0
   · exact k26_1
   · exact k26_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k27_0 : (endpoints l6 15 ⟨61,10299503048323760128,3458764514089029771,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k27_1 : (endpoints l6 15 ⟨62,10299503048323760128,5764607523302723723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k27_2 : (endpoints l6 15 ⟨56,10299503048323760128,1224979098913263755,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k27_3 : (endpoints l6 15 ⟨52,10299503048323760128,1157425104502706315,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node27 : (endpoints l6 16 ⟨60,17293593269630140416,1152921504875335819,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4878,12 +5150,18 @@ theorem node27 : (endpoints l6 16 ⟨60,17293593269630140416,1152921504875335819
   · exact k27_1
   · exact k27_2
   · exact k27_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k28_0 : (endpoints l6 15 ⟨25,17581836840492597248,234931339,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k28_1 : (endpoints l6 15 ⟨59,17581836840492597248,576460752504800395,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node28 : (endpoints l6 16 ⟨27,18158297592829575168,201376907,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4892,15 +5170,23 @@ theorem node28 : (endpoints l6 16 ⟨27,18158297592829575168,201376907,5⟩).all
   rcases ht with rfl | rfl
   · exact k28_0
   · exact k28_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k29_0 : (endpoints l6 15 ⟨25,18086239998489657344,117490827,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k29_1 : (endpoints l6 15 ⟨28,18086239998489657344,352371851,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k29_2 : (endpoints l6 15 ⟨56,18086239998489657344,72057594121864331,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node29 : (endpoints l6 16 ⟨24,18158297592829575168,83936395,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4910,12 +5196,18 @@ theorem node29 : (endpoints l6 16 ⟨24,18158297592829575168,83936395,5⟩).all 
   · exact k29_0
   · exact k29_1
   · exact k29_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k30_0 : (endpoints l6 15 ⟨22,18157171692918538240,71615627,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k30_1 : (endpoints l6 15 ⟨50,18157171692918538240,1125899974263947,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node30 : (endpoints l6 16 ⟨18,18158297592829575168,67421323,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4924,18 +5216,28 @@ theorem node30 : (endpoints l6 16 ⟨18,18158297592829575168,67421323,5⟩).all 
   rcases ht with rfl | rfl
   · exact k30_0
   · exact k30_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k31_0 : (endpoints l6 15 ⟨59,12896967328153993216,864691128522294411,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k31_1 : (endpoints l6 15 ⟨56,12896967328153993216,360287970256798859,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k31_2 : (endpoints l6 15 ⟨62,12896967328153993216,4899916394646258827,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k31_3 : (endpoints l6 15 ⟨50,12896967328153993216,289356276125713547,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node31 : (endpoints l6 16 ⟨58,18158297592829575168,288230376218870923,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4946,15 +5248,23 @@ theorem node31 : (endpoints l6 16 ⟨58,18158297592829575168,288230376218870923,
   · exact k31_1
   · exact k31_2
   · exact k31_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k32_0 : (endpoints l6 15 ⟨25,10376081834068148224,1912651915,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k32_1 : (endpoints l6 15 ⟨21,10376081834068148224,1881194635,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k32_2 : (endpoints l6 15 ⟨61,10376081834068148224,2305843011092791435,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node32 : (endpoints l6 16 ⟨29,12681924843317493760,1879097483,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4964,12 +5274,18 @@ theorem node32 : (endpoints l6 16 ⟨29,12681924843317493760,1879097483,5⟩).al
   · exact k32_0
   · exact k32_1
   · exact k32_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k33_0 : (endpoints l6 15 ⟨25,12609867249246011392,1392558219,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k33_1 : (endpoints l6 15 ⟨56,12609867249246011392,72057595396931723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node33 : (endpoints l6 16 ⟨24,12681924843317493760,1359003787,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4978,12 +5294,18 @@ theorem node33 : (endpoints l6 16 ⟨24,12681924843317493760,1359003787,5⟩).al
   rcases ht with rfl | rfl
   · exact k33_0
   · exact k33_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k34_0 : (endpoints l6 15 ⟨21,12677421243688026112,1345372299,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k34_1 : (endpoints l6 15 ⟨52,12677421243688026112,4503600970645643,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node34 : (endpoints l6 16 ⟨20,12681924843317493760,1343275147,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -4992,18 +5314,28 @@ theorem node34 : (endpoints l6 16 ⟨20,12681924843317493760,1343275147,5⟩).al
   rcases ht with rfl | rfl
   · exact k34_0
   · exact k34_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k35_0 : (endpoints l6 15 ⟨61,10299503048252456960,3458764515162767499,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k35_1 : (endpoints l6 15 ⟨56,10299503048252456960,1224979099987001483,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k35_2 : (endpoints l6 15 ⟨52,10299503048252456960,1157425105576444043,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k35_3 : (endpoints l6 15 ⟨44,10299503048252456960,1152939098135117963,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node35 : (endpoints l6 16 ⟨60,12681924843317493760,1152921505949073547,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5014,12 +5346,18 @@ theorem node35 : (endpoints l6 16 ⟨60,12681924843317493760,1152921505949073547
   · exact k35_1
   · exact k35_2
   · exact k35_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k36_0 : (endpoints l6 15 ⟨25,12970155219839090688,1308672139,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k36_1 : (endpoints l6 15 ⟨59,12970155219839090688,576460753578541195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node36 : (endpoints l6 16 ⟨27,13546615972176068608,1275117707,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5028,12 +5366,18 @@ theorem node36 : (endpoints l6 16 ⟨27,13546615972176068608,1275117707,5⟩).al
   rcases ht with rfl | rfl
   · exact k36_0
   · exact k36_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k37_0 : (endpoints l6 15 ⟨25,13474558378104586240,1191231627,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k37_1 : (endpoints l6 15 ⟨56,13474558378104586240,72057595195605131,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node37 : (endpoints l6 16 ⟨24,13546615972176068608,1157677195,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5042,9 +5386,13 @@ theorem node37 : (endpoints l6 16 ⟨24,13546615972176068608,1157677195,5⟩).al
   rcases ht with rfl | rfl
   · exact k37_0
   · exact k37_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k38_0 : (endpoints l6 15 ⟨50,13545490072269225984,1125901048004747,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node38 : (endpoints l6 16 ⟨18,13546615972176068608,1141162123,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5052,18 +5400,28 @@ theorem node38 : (endpoints l6 16 ⟨18,13546615972176068608,1141162123,5⟩).al
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k38_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k39_0 : (endpoints l6 15 ⟨59,12896967327881363456,864691129596035211,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k39_1 : (endpoints l6 15 ⟨56,12896967327881363456,360287971330539659,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k39_2 : (endpoints l6 15 ⟨50,12896967327881363456,289356277199454347,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k39_3 : (endpoints l6 15 ⟨42,12896967327881363456,288234775339122827,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node39 : (endpoints l6 16 ⟨58,13546615972176068608,288230377292611723,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5074,12 +5432,18 @@ theorem node39 : (endpoints l6 16 ⟨58,13546615972176068608,288230377292611723,
   · exact k39_1
   · exact k39_2
   · exact k39_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k40_0 : (endpoints l6 15 ⟨21,13812328350338777088,1081131147,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k40_1 : (endpoints l6 15 ⟨52,13812328350338777088,4503600706404491,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node40 : (endpoints l6 16 ⟨20,13816831949968244736,1079033995,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5088,9 +5452,13 @@ theorem node40 : (endpoints l6 16 ⟨20,13816831949968244736,1079033995,5⟩).al
   rcases ht with rfl | rfl
   · exact k40_0
   · exact k40_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k41_0 : (endpoints l6 15 ⟨50,13815706050061402112,1125900985090187,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node41 : (endpoints l6 16 ⟨18,13816831949968244736,1078247563,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5098,18 +5466,28 @@ theorem node41 : (endpoints l6 16 ⟨18,13816831949968244736,1078247563,5⟩).al
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k41_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k42_0 : (endpoints l6 15 ⟨55,13775173378537160704,54043196606431371,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k42_1 : (endpoints l6 15 ⟨52,13775173378537160704,22517999214837899,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k42_2 : (endpoints l6 15 ⟨50,13775173378537160704,19140299494310027,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k42_3 : (endpoints l6 15 ⟨38,13775173378537160704,18014674465374347,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node42 : (endpoints l6 16 ⟨54,13816831949968244736,18014399587467403,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5120,15 +5498,23 @@ theorem node42 : (endpoints l6 16 ⟨54,13816831949968244736,18014399587467403,6
   · exact k42_1
   · exact k42_2
   · exact k42_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k43_0 : (endpoints l6 15 ⟨61,233975473820139520,16140901065569648779,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k43_1 : (endpoints l6 15 ⟨59,233975473820139520,14411518808659378315,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k43_2 : (endpoints l6 15 ⟨55,233975473820139520,13871086853374918795,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node43 : (endpoints l6 16 ⟨63,3152308032356220928,13835058056355954827,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5138,18 +5524,28 @@ theorem node43 : (endpoints l6 16 ⟨63,3152308032356220928,13835058056355954827
   · exact k43_0
   · exact k43_1
   · exact k43_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k44_0 : (endpoints l6 15 ⟨61,769886237291184128,8070450533321719947,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k44_1 : (endpoints l6 15 ⟨56,769886237291184128,5836665118145953931,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k44_2 : (endpoints l6 15 ⟨52,769886237291184128,5769111123735396491,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k44_3 : (endpoints l6 15 ⟨44,769886237291184128,5764625116294070411,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node44 : (endpoints l6 16 ⟨60,3152308032356220928,5764607524108025995,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5160,18 +5556,28 @@ theorem node44 : (endpoints l6 16 ⟨60,3152308032356220928,5764607524108025995,
   · exact k44_1
   · exact k44_2
   · exact k44_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k45_0 : (endpoints l6 15 ⟨59,2502659388061515776,5476377147956314251,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k45_1 : (endpoints l6 15 ⟨56,2502659388061515776,4971973989690818699,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k45_2 : (endpoints l6 15 ⟨50,2502659388061515776,4901042295559733387,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k45_3 : (endpoints l6 15 ⟨42,2502659388061515776,4899920793699401867,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node45 : (endpoints l6 16 ⟨58,3152308032356220928,4899916395652890763,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5182,18 +5588,28 @@ theorem node45 : (endpoints l6 16 ⟨58,3152308032356220928,4899916395652890763,
   · exact k45_1
   · exact k45_2
   · exact k45_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k46_0 : (endpoints l6 15 ⟨55,3110649460925136896,4665729215029624971,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k46_1 : (endpoints l6 15 ⟨52,3110649460925136896,4634204017638031499,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k46_2 : (endpoints l6 15 ⟨50,3110649460925136896,4630826317917503627,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k46_3 : (endpoints l6 15 ⟨38,3110649460925136896,4629700692888567947,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node46 : (endpoints l6 16 ⟨54,3152308032356220928,4629700418010661003,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5204,15 +5620,23 @@ theorem node46 : (endpoints l6 16 ⟨54,3152308032356220928,4629700418010661003,
   · exact k46_1
   · exact k46_2
   · exact k46_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k47_0 : (endpoints l6 15 ⟨26,12681942435503539200,1409331339,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k47_1 : (endpoints l6 15 ⟨22,12681942435503539200,1346416779,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k47_2 : (endpoints l6 15 ⟨62,12681942435503539200,4611686019769610379,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node47 : (endpoints l6 16 ⟨30,17293628454002230272,1342222475,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5222,15 +5646,23 @@ theorem node47 : (endpoints l6 16 ⟨30,17293628454002230272,1342222475,5⟩).al
   · exact k47_0
   · exact k47_1
   · exact k47_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k48_0 : (endpoints l6 15 ⟨25,17221570859863639040,318812299,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k48_1 : (endpoints l6 15 ⟨26,17221570859863639040,352366731,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k48_2 : (endpoints l6 15 ⟨56,17221570859863639040,72057594323185803,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node48 : (endpoints l6 16 ⟨24,17293628454002230272,285257867,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5240,15 +5672,23 @@ theorem node48 : (endpoints l6 16 ⟨24,17293628454002230272,285257867,5⟩).all
   · exact k48_0
   · exact k48_1
   · exact k48_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k49_0 : (endpoints l6 15 ⟨21,17289124854368568320,271626379,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k49_1 : (endpoints l6 15 ⟨22,17289124854368568320,273723531,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k49_2 : (endpoints l6 15 ⟨52,17289124854368568320,4503599896899723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node49 : (endpoints l6 16 ⟨20,17293628454002230272,269529227,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5258,18 +5698,28 @@ theorem node49 : (endpoints l6 16 ⟨20,17293628454002230272,269529227,5⟩).all
   · exact k49_0
   · exact k49_1
   · exact k49_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k50_0 : (endpoints l6 15 ⟨61,10299538232695849984,3458764514089021579,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k50_1 : (endpoints l6 15 ⟨62,10299538232695849984,5764607523302715531,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k50_2 : (endpoints l6 15 ⟨56,10299538232695849984,1224979098913255563,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k50_3 : (endpoints l6 15 ⟨52,10299538232695849984,1157425104502698123,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node50 : (endpoints l6 16 ⟨60,17293628454002230272,1152921504875327627,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5280,15 +5730,23 @@ theorem node50 : (endpoints l6 16 ⟨60,17293628454002230272,1152921504875327627
   · exact k50_1
   · exact k50_2
   · exact k50_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k51_0 : (endpoints l6 15 ⟨26,10376117018440238080,1946198155,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k51_1 : (endpoints l6 15 ⟨22,10376117018440238080,1883283595,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k51_2 : (endpoints l6 15 ⟨62,10376117018440238080,4611686020306477195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node51 : (endpoints l6 16 ⟨30,14987803036938929152,1879089291,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5298,12 +5756,18 @@ theorem node51 : (endpoints l6 16 ⟨30,14987803036938929152,1879089291,5⟩).al
   · exact k51_0
   · exact k51_1
   · exact k51_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k52_0 : (endpoints l6 15 ⟨26,14915745442833892352,889233547,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k52_1 : (endpoints l6 15 ⟨56,14915745442833892352,72057594860052619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node52 : (endpoints l6 16 ⟨24,14987803036938929152,822124683,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5312,12 +5776,18 @@ theorem node52 : (endpoints l6 16 ⟨24,14987803036938929152,822124683,5⟩).all
   rcases ht with rfl | rfl
   · exact k52_0
   · exact k52_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k53_0 : (endpoints l6 15 ⟨22,14983299437307364352,810590347,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k53_1 : (endpoints l6 15 ⟨52,14983299437307364352,4503600433766539,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node53 : (endpoints l6 16 ⟨20,14987803036938929152,806396043,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5326,18 +5796,28 @@ theorem node53 : (endpoints l6 16 ⟨20,14987803036938929152,806396043,5⟩).all
   rcases ht with rfl | rfl
   · exact k53_0
   · exact k53_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k54_0 : (endpoints l6 15 ⟨62,10299538232660198400,5764607523839582347,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k54_1 : (endpoints l6 15 ⟨56,10299538232660198400,1224979099450122379,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k54_2 : (endpoints l6 15 ⟨52,10299538232660198400,1157425105039564939,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k54_3 : (endpoints l6 15 ⟨44,10299538232660198400,1152939097598238859,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node54 : (endpoints l6 16 ⟨60,14987803036938929152,1152921505412194443,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5348,12 +5828,18 @@ theorem node54 : (endpoints l6 16 ⟨60,14987803036938929152,1152921505412194443
   · exact k54_1
   · exact k54_2
   · exact k54_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k55_0 : (endpoints l6 15 ⟨26,15924551760305456128,654352523,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k55_1 : (endpoints l6 15 ⟨56,15924551760305456128,72057594625171595,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node55 : (endpoints l6 16 ⟨24,15996609354410492928,587243659,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5362,12 +5848,18 @@ theorem node55 : (endpoints l6 16 ⟨24,15996609354410492928,587243659,5⟩).all
   rcases ht with rfl | rfl
   · exact k55_0
   · exact k55_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k56_0 : (endpoints l6 15 ⟨26,15420148602039960576,771793035,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k56_1 : (endpoints l6 15 ⟨59,15420148602039960576,576460753008107659,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node56 : (endpoints l6 16 ⟨27,15996609354410492928,704684171,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5376,18 +5868,28 @@ theorem node56 : (endpoints l6 16 ⟨27,15996609354410492928,704684171,5⟩).all
   rcases ht with rfl | rfl
   · exact k56_0
   · exact k56_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k57_0 : (endpoints l6 15 ⟨56,15347525859092464640,216172782684250251,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k57_1 : (endpoints l6 15 ⟨59,15347525859092464640,720575940949745803,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k57_2 : (endpoints l6 15 ⟨49,15347525859092464640,144678138599743627,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k57_3 : (endpoints l6 15 ⟨41,15347525859092464640,144117387669577867,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node57 : (endpoints l6 16 ⟨57,15996609354410492928,144115188646322315,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5398,12 +5900,18 @@ theorem node57 : (endpoints l6 16 ⟨57,15996609354410492928,144115188646322315,
   · exact k57_1
   · exact k57_2
   · exact k57_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k58_0 : (endpoints l6 15 ⟨22,16127213743749989376,544252043,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k58_1 : (endpoints l6 15 ⟨52,16127213743749989376,4503600167428235,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node58 : (endpoints l6 16 ⟨20,16131717343381554176,540057739,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5412,18 +5920,28 @@ theorem node58 : (endpoints l6 16 ⟨20,16131717343381554176,540057739,5⟩).all
   rcases ht with rfl | rfl
   · exact k58_0
   · exact k58_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k59_0 : (endpoints l6 15 ⟨52,16090621859342844928,13510799421120651,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k59_1 : (endpoints l6 15 ⟨55,16090621859342844928,45035996812714123,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k59_2 : (endpoints l6 15 ⟨49,16090621859342844928,9570149747171467,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k59_3 : (endpoints l6 15 ⟨37,16090621859342844928,9007337232703627,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node59 : (endpoints l6 16 ⟨53,16131717343381554176,9007199793750155,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5434,18 +5952,28 @@ theorem node59 : (endpoints l6 16 ⟨53,16131717343381554176,9007199793750155,6�
   · exact k59_1
   · exact k59_2
   · exact k59_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k60_0 : (endpoints l6 15 ⟨62,923043809566393344,8070450532784840843,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k60_1 : (endpoints l6 15 ⟨56,923043809566393344,3530822108395380875,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k60_2 : (endpoints l6 15 ⟨52,923043809566393344,3463268113984823435,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k60_3 : (endpoints l6 15 ⟨44,923043809566393344,3458782106543497355,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node60 : (endpoints l6 16 ⟨60,5611308613845124096,3458764514357452939,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5456,15 +5984,23 @@ theorem node60 : (endpoints l6 16 ⟨60,5611308613845124096,3458764514357452939,
   · exact k60_1
   · exact k60_2
   · exact k60_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k61_0 : (endpoints l6 15 ⟨62,387133046095348736,16140901065032769675,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k61_1 : (endpoints l6 15 ⟨59,387133046095348736,12105675798908805259,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k61_2 : (endpoints l6 15 ⟨55,387133046095348736,11565243843624345739,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node61 : (endpoints l6 16 ⟨63,5611308613845124096,11529215046605381771,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5474,18 +6010,28 @@ theorem node61 : (endpoints l6 16 ⟨63,5611308613845124096,11529215046605381771
   · exact k61_0
   · exact k61_1
   · exact k61_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k62_0 : (endpoints l6 15 ⟨56,4962225118527095808,2522015791864389771,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k62_1 : (endpoints l6 15 ⟨59,4962225118527095808,3026418950129885323,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k62_2 : (endpoints l6 15 ⟨49,4962225118527095808,2450521147779883147,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k62_3 : (endpoints l6 15 ⟨41,4962225118527095808,2449960396849717387,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node62 : (endpoints l6 16 ⟨57,5611308613845124096,2449958197826461835,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5496,18 +6042,28 @@ theorem node62 : (endpoints l6 16 ⟨57,5611308613845124096,2449958197826461835,
   · exact k62_1
   · exact k62_2
   · exact k62_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k63_0 : (endpoints l6 15 ⟨52,5570213129806414848,2319353808632717451,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k63_1 : (endpoints l6 15 ⟨55,5570213129806414848,2350879006024310923,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k63_2 : (endpoints l6 15 ⟨49,5570213129806414848,2315413158958768267,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k63_3 : (endpoints l6 15 ⟨37,5570213129806414848,2314850346444300427,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node63 : (endpoints l6 16 ⟨53,5611308613845124096,2314850209005346955,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5518,12 +6074,18 @@ theorem node63 : (endpoints l6 16 ⟨53,5611308613845124096,2314850209005346955,
   · exact k63_1
   · exact k63_2
   · exact k63_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k64_0 : (endpoints l6 15 ⟨25,3386565581001196544,3540025483,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k64_1 : (endpoints l6 15 ⟨56,3386565581001196544,72057597544398987,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node64 : (endpoints l6 16 ⟨24,3458623175072678912,3506471051,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5532,12 +6094,18 @@ theorem node64 : (endpoints l6 16 ⟨24,3458623175072678912,3506471051,5⟩).all
   rcases ht with rfl | rfl
   · exact k64_0
   · exact k64_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k65_0 : (endpoints l6 15 ⟨21,3454119575443211264,3492839563,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k65_1 : (endpoints l6 15 ⟨52,3454119575443211264,4503603118112907,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node65 : (endpoints l6 16 ⟨20,3458623175072678912,3490742411,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5546,9 +6114,13 @@ theorem node65 : (endpoints l6 16 ⟨20,3458623175072678912,3490742411,5⟩).all
   rcases ht with rfl | rfl
   · exact k65_0
   · exact k65_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k66_0 : (endpoints l6 15 ⟨44,3458605582886634496,17595675742347,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node66 : (endpoints l6 16 ⟨12,3458623175072678912,3489697931,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5556,18 +6128,28 @@ theorem node66 : (endpoints l6 16 ⟨12,3458623175072678912,3489697931,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k66_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k67_0 : (endpoints l6 15 ⟨61,1076201380007642112,3458764517310234763,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k67_1 : (endpoints l6 15 ⟨56,1076201380007642112,1224979102134468747,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k67_2 : (endpoints l6 15 ⟨52,1076201380007642112,1157425107723911307,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k67_3 : (endpoints l6 15 ⟨44,1076201380007642112,1152939100282585227,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node67 : (endpoints l6 16 ⟨60,3458623175072678912,1152921508096540811,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5578,12 +6160,18 @@ theorem node67 : (endpoints l6 16 ⟨60,3458623175072678912,1152921508096540811,
   · exact k67_1
   · exact k67_2
   · exact k67_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k68_0 : (endpoints l6 15 ⟨25,4251256709457121280,3338698891,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k68_1 : (endpoints l6 15 ⟨56,4251256709457121280,72057597343072395,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node68 : (endpoints l6 16 ⟨24,4323314303528603648,3305144459,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5592,9 +6180,13 @@ theorem node68 : (endpoints l6 16 ⟨24,4323314303528603648,3305144459,5⟩).all
   rcases ht with rfl | rfl
   · exact k68_0
   · exact k68_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k69_0 : (endpoints l6 15 ⟨50,4322188403621761024,1125903195472011,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node69 : (endpoints l6 16 ⟨18,4323314303528603648,3288629387,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5602,9 +6194,13 @@ theorem node69 : (endpoints l6 16 ⟨18,4323314303528603648,3288629387,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k69_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k70_0 : (endpoints l6 15 ⟨42,4323309905482092544,4401334879371,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node70 : (endpoints l6 16 ⟨10,4323314303528603648,3288368267,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5612,18 +6208,28 @@ theorem node70 : (endpoints l6 16 ⟨10,4323314303528603648,3288368267,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k70_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k71_0 : (endpoints l6 15 ⟨59,3673665659233898496,864691131743502475,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k71_1 : (endpoints l6 15 ⟨56,3673665659233898496,360287973478006923,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k71_2 : (endpoints l6 15 ⟨50,3673665659233898496,289356279346921611,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k71_3 : (endpoints l6 15 ⟨42,3673665659233898496,288234777486590091,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node71 : (endpoints l6 16 ⟨58,4323314303528603648,288230379440078987,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5634,12 +6240,18 @@ theorem node71 : (endpoints l6 16 ⟨58,4323314303528603648,288230379440078987,6
   · exact k71_1
   · exact k71_2
   · exact k71_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k72_0 : (endpoints l6 15 ⟨21,4589026681557095424,3228598411,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k72_1 : (endpoints l6 15 ⟨52,4589026681557095424,4503602853871755,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node72 : (endpoints l6 16 ⟨20,4593530281186563072,3226501259,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5648,9 +6260,13 @@ theorem node72 : (endpoints l6 16 ⟨20,4593530281186563072,3226501259,5⟩).all
   rcases ht with rfl | rfl
   · exact k72_0
   · exact k72_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k73_0 : (endpoints l6 15 ⟨50,4592404381279720448,1125903132557451,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node73 : (endpoints l6 16 ⟨18,4593530281186563072,3225714827,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5658,18 +6274,28 @@ theorem node73 : (endpoints l6 16 ⟨18,4593530281186563072,3225714827,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k73_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k74_0 : (endpoints l6 15 ⟨55,4551871709755479040,54043198753898635,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k74_1 : (endpoints l6 15 ⟨52,4551871709755479040,22518001362305163,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k74_2 : (endpoints l6 15 ⟨50,4551871709755479040,19140301641777291,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k74_3 : (endpoints l6 15 ⟨38,4551871709755479040,18014676612841611,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node74 : (endpoints l6 16 ⟨54,4593530281186563072,18014401734934667,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5680,18 +6306,28 @@ theorem node74 : (endpoints l6 16 ⟨54,4593530281186563072,18014401734934667,6�
   · exact k74_1
   · exact k74_2
   · exact k74_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k75_0 : (endpoints l6 15 ⟨61,769886236620100608,8070450535469187211,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k75_1 : (endpoints l6 15 ⟨56,769886236620100608,5836665120293421195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k75_2 : (endpoints l6 15 ⟨52,769886236620100608,5769111125882863755,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k75_3 : (endpoints l6 15 ⟨44,769886236620100608,5764625118441537675,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node75 : (endpoints l6 16 ⟨60,3152308031685137408,5764607526255493259,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5702,18 +6338,28 @@ theorem node75 : (endpoints l6 16 ⟨60,3152308031685137408,5764607526255493259,
   · exact k75_1
   · exact k75_2
   · exact k75_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k76_0 : (endpoints l6 15 ⟨59,2502659387390432256,5476377150103781515,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k76_1 : (endpoints l6 15 ⟨56,2502659387390432256,4971973991838285963,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k76_2 : (endpoints l6 15 ⟨50,2502659387390432256,4901042297707200651,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k76_3 : (endpoints l6 15 ⟨42,2502659387390432256,4899920795846869131,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node76 : (endpoints l6 16 ⟨58,3152308031685137408,4899916397800358027,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5724,18 +6370,28 @@ theorem node76 : (endpoints l6 16 ⟨58,3152308031685137408,4899916397800358027,
   · exact k76_1
   · exact k76_2
   · exact k76_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k77_0 : (endpoints l6 15 ⟨55,3110649460254053376,4665729217177092235,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k77_1 : (endpoints l6 15 ⟨52,3110649460254053376,4634204019785498763,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k77_2 : (endpoints l6 15 ⟨50,3110649460254053376,4630826320064970891,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k77_3 : (endpoints l6 15 ⟨38,3110649460254053376,4629700695036035211,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node77 : (endpoints l6 16 ⟨54,3152308031685137408,4629700420158128267,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5746,15 +6402,23 @@ theorem node77 : (endpoints l6 16 ⟨54,3152308031685137408,4629700420158128267,
   · exact k77_1
   · exact k77_2
   · exact k77_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k78_0 : (endpoints l6 15 ⟨44,3152285766574674944,4611773982578868363,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k78_1 : (endpoints l6 15 ⟨42,3152285766574674944,4611760788439335051,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k78_2 : (endpoints l6 15 ⟨38,3152285766574674944,4611756665270730891,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node78 : (endpoints l6 16 ⟨46,3152308031685137408,4611756390392823947,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5764,12 +6428,18 @@ theorem node78 : (endpoints l6 16 ⟨46,3152308031685137408,4611756390392823947,
   · exact k78_0
   · exact k78_1
   · exact k78_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k79_0 : (endpoints l6 15 ⟨26,5692408590216987648,3036709003,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k79_1 : (endpoints l6 15 ⟨56,5692408590216987648,72057597007528075,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node79 : (endpoints l6 16 ⟨24,5764466184322024448,2969600139,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5778,12 +6448,18 @@ theorem node79 : (endpoints l6 16 ⟨24,5764466184322024448,2969600139,5⟩).all
   rcases ht with rfl | rfl
   · exact k79_0
   · exact k79_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k80_0 : (endpoints l6 15 ⟨22,5759962584690459648,2958065803,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k80_1 : (endpoints l6 15 ⟨52,5759962584690459648,4503602581241995,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node80 : (endpoints l6 16 ⟨20,5764466184322024448,2953871499,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5792,9 +6468,13 @@ theorem node80 : (endpoints l6 16 ⟨20,5764466184322024448,2953871499,5⟩).all
   rcases ht with rfl | rfl
   · exact k80_0
   · exact k80_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k81_0 : (endpoints l6 15 ⟨44,5764448592135980032,17595138871435,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node81 : (endpoints l6 16 ⟨12,5764466184322024448,2952827019,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5802,18 +6482,28 @@ theorem node81 : (endpoints l6 16 ⟨12,5764466184322024448,2952827019,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k81_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k82_0 : (endpoints l6 15 ⟨62,1076201380043293696,5764607525987057803,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k82_1 : (endpoints l6 15 ⟨56,1076201380043293696,1224979101597597835,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k82_2 : (endpoints l6 15 ⟨52,1076201380043293696,1157425107187040395,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k82_3 : (endpoints l6 15 ⟨44,1076201380043293696,1152939099745714315,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node82 : (endpoints l6 16 ⟨60,5764466184322024448,1152921507559669899,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5824,12 +6514,18 @@ theorem node82 : (endpoints l6 16 ⟨60,5764466184322024448,1152921507559669899,
   · exact k82_1
   · exact k82_2
   · exact k82_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k83_0 : (endpoints l6 15 ⟨26,6701214906749031424,2801827979,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k83_1 : (endpoints l6 15 ⟨56,6701214906749031424,72057596772647051,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node83 : (endpoints l6 16 ⟨24,6773272500854068224,2734719115,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5838,18 +6534,28 @@ theorem node83 : (endpoints l6 16 ⟨24,6773272500854068224,2734719115,5⟩).all
   rcases ht with rfl | rfl
   · exact k83_0
   · exact k83_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k84_0 : (endpoints l6 15 ⟨56,6124189005536039936,216172784831725707,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k84_1 : (endpoints l6 15 ⟨59,6124189005536039936,720575943097221259,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k84_2 : (endpoints l6 15 ⟨49,6124189005536039936,144678140747219083,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k84_3 : (endpoints l6 15 ⟨41,6124189005536039936,144117389817053323,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node84 : (endpoints l6 16 ⟨57,6773272500854068224,144115190793797771,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5860,12 +6566,18 @@ theorem node84 : (endpoints l6 16 ⟨57,6773272500854068224,144115190793797771,6
   · exact k84_1
   · exact k84_2
   · exact k84_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k85_0 : (endpoints l6 15 ⟨22,6903876890059346944,2691727499,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k85_1 : (endpoints l6 15 ⟨52,6903876890059346944,4503602314903691,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node85 : (endpoints l6 16 ⟨20,6908380489690911744,2687533195,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5874,18 +6586,28 @@ theorem node85 : (endpoints l6 16 ⟨20,6908380489690911744,2687533195,5⟩).all
   rcases ht with rfl | rfl
   · exact k85_0
   · exact k85_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k86_0 : (endpoints l6 15 ⟨52,6867285005652202496,13510801568596107,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k86_1 : (endpoints l6 15 ⟨55,6867285005652202496,45035998960189579,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k86_2 : (endpoints l6 15 ⟨49,6867285005652202496,9570151894646923,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k86_3 : (endpoints l6 15 ⟨37,6867285005652202496,9007339380179083,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node86 : (endpoints l6 16 ⟨53,6908380489690911744,9007201941225611,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5896,18 +6618,28 @@ theorem node86 : (endpoints l6 16 ⟨53,6908380489690911744,9007201941225611,6�
   · exact k86_1
   · exact k86_2
   · exact k86_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k87_0 : (endpoints l6 15 ⟨62,923043808358437888,8070450534932316299,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k87_1 : (endpoints l6 15 ⟨56,923043808358437888,3530822110542856331,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k87_2 : (endpoints l6 15 ⟨52,923043808358437888,3463268116132298891,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k87_3 : (endpoints l6 15 ⟨44,923043808358437888,3458782108690972811,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node87 : (endpoints l6 16 ⟨60,5611308612637168640,3458764516504928395,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5918,18 +6650,28 @@ theorem node87 : (endpoints l6 16 ⟨60,5611308612637168640,3458764516504928395,
   · exact k87_1
   · exact k87_2
   · exact k87_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k88_0 : (endpoints l6 15 ⟨56,4962225117319140352,2522015794011865227,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k88_1 : (endpoints l6 15 ⟨59,4962225117319140352,3026418952277360779,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k88_2 : (endpoints l6 15 ⟨49,4962225117319140352,2450521149927358603,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k88_3 : (endpoints l6 15 ⟨41,4962225117319140352,2449960398997192843,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node88 : (endpoints l6 16 ⟨57,5611308612637168640,2449958199973937291,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5940,18 +6682,28 @@ theorem node88 : (endpoints l6 16 ⟨57,5611308612637168640,2449958199973937291,
   · exact k88_1
   · exact k88_2
   · exact k88_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k89_0 : (endpoints l6 15 ⟨52,5570213128598459392,2319353810780192907,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k89_1 : (endpoints l6 15 ⟨55,5570213128598459392,2350879008171786379,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k89_2 : (endpoints l6 15 ⟨49,5570213128598459392,2315413161106243723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k89_3 : (endpoints l6 15 ⟨37,5570213128598459392,2314850348591775883,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node89 : (endpoints l6 16 ⟨53,5611308612637168640,2314850211152822411,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5962,15 +6714,23 @@ theorem node89 : (endpoints l6 16 ⟨53,5611308612637168640,2314850211152822411,
   · exact k89_1
   · exact k89_2
   · exact k89_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k90_0 : (endpoints l6 15 ⟨44,5611288683988915200,2305895788456214667,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k90_1 : (endpoints l6 15 ⟨41,5611288683988915200,2305880395293425803,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k90_2 : (endpoints l6 15 ⟨37,5611288683988915200,2305878333709123723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node90 : (endpoints l6 16 ⟨45,5611308612637168640,2305878196270170251,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5980,12 +6740,18 @@ theorem node90 : (endpoints l6 16 ⟨45,5611308612637168640,2305878196270170251,
   · exact k90_0
   · exact k90_1
   · exact k90_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k91_0 : (endpoints l6 15 ⟨28,8286481975585280000,2634055819,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k91_1 : (endpoints l6 15 ⟨56,8286481975585280000,72057596403548299,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node91 : (endpoints l6 16 ⟨24,8358539569891643392,2365620363,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -5994,12 +6760,18 @@ theorem node91 : (endpoints l6 16 ⟨24,8358539569891643392,2365620363,5⟩).all
   rcases ht with rfl | rfl
   · exact k91_0
   · exact k91_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k92_0 : (endpoints l6 15 ⟨22,8357413669980606464,2353299595,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k92_1 : (endpoints l6 15 ⟨50,8357413669980606464,1125902255947915,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node92 : (endpoints l6 16 ⟨18,8358539569891643392,2349105291,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6008,9 +6780,13 @@ theorem node92 : (endpoints l6 16 ⟨18,8358539569891643392,2349105291,5⟩).all
   rcases ht with rfl | rfl
   · exact k92_0
   · exact k92_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k93_0 : (endpoints l6 15 ⟨42,8358535171845132288,4400395355275,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node93 : (endpoints l6 16 ⟨10,8358539569891643392,2348844171,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6018,18 +6794,28 @@ theorem node93 : (endpoints l6 16 ⟨10,8358539569891643392,2348844171,5⟩).all
   simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
   rcases ht with rfl
   · exact k93_0
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k94_0 : (endpoints l6 15 ⟨56,3673665659472973824,360287972538482827,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k94_1 : (endpoints l6 15 ⟨62,3673665659472973824,4899916396927942795,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k94_2 : (endpoints l6 15 ⟨50,3673665659472973824,289356278407397515,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k94_3 : (endpoints l6 15 ⟨42,3673665659472973824,288234776547065995,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node94 : (endpoints l6 16 ⟨58,8358539569891643392,288230378500554891,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6040,12 +6826,18 @@ theorem node94 : (endpoints l6 16 ⟨58,8358539569891643392,288230378500554891,6
   · exact k94_1
   · exact k94_2
   · exact k94_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k95_0 : (endpoints l6 15 ⟨28,8430597163661399040,2600501387,5⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k95_1 : (endpoints l6 15 ⟨56,8430597163661399040,72057596369993867,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node95 : (endpoints l6 16 ⟨24,8502654757967762432,2332065931,5⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6054,18 +6846,28 @@ theorem node95 : (endpoints l6 16 ⟨24,8502654757967762432,2332065931,5⟩).all
   rcases ht with rfl | rfl
   · exact k95_0
   · exact k95_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k96_0 : (endpoints l6 15 ⟨56,6124189005739463680,216172784429072523,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k96_1 : (endpoints l6 15 ⟨61,6124189005739463680,2449958199604838539,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k96_2 : (endpoints l6 15 ⟨49,6124189005739463680,144678140344565899,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k96_3 : (endpoints l6 15 ⟨41,6124189005739463680,144117389414400139,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node96 : (endpoints l6 16 ⟨57,8502654757967762432,144115190391144587,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6076,18 +6878,28 @@ theorem node96 : (endpoints l6 16 ⟨57,8502654757967762432,144115190391144587,6
   · exact k96_1
   · exact k96_2
   · exact k96_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k97_0 : (endpoints l6 15 ⟨56,3527289875507450880,936748724774797451,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k97_1 : (endpoints l6 15 ⟨62,3527289875507450880,5476377149164257419,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k97_2 : (endpoints l6 15 ⟨50,3527289875507450880,865817030643712139,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k97_3 : (endpoints l6 15 ⟨42,3527289875507450880,864695528783380619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node97 : (endpoints l6 16 ⟨58,8212163785926120448,864691130736869515,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6098,18 +6910,28 @@ theorem node97 : (endpoints l6 16 ⟨58,8212163785926120448,864691130736869515,6
   · exact k97_1
   · exact k97_2
   · exact k97_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k98_0 : (endpoints l6 15 ⟨56,5833698033697821696,792633536698941579,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k98_1 : (endpoints l6 15 ⟨61,5833698033697821696,3026418951874707595,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k98_2 : (endpoints l6 15 ⟨49,5833698033697821696,721138892614434955,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k98_3 : (endpoints l6 15 ⟨41,5833698033697821696,720578141684269195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node98 : (endpoints l6 16 ⟨57,8212163785926120448,720575942661013643,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6120,15 +6942,23 @@ theorem node98 : (endpoints l6 16 ⟨57,8212163785926120448,720575942661013643,6
   · exact k98_1
   · exact k98_2
   · exact k98_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k99_0 : (endpoints l6 15 ⟨50,8174446139046892544,579838454305685643,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k99_1 : (endpoints l6 15 ⟨49,8174446139046892544,579275504352264331,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k99_2 : (endpoints l6 15 ⟨55,8174446139046892544,614741351417806987,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node99 : (endpoints l6 16 ⟨51,8212163785926120448,578712554398843019,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6138,12 +6968,18 @@ theorem node99 : (endpoints l6 16 ⟨51,8212163785926120448,578712554398843019,6
   · exact k99_0
   · exact k99_1
   · exact k99_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k100_0 : (endpoints l6 15 ⟨42,8212157188856353792,576473948724691083,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k100_1 : (endpoints l6 15 ⟨41,8212157188856353792,576471749701435531,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node100 : (endpoints l6 16 ⟨43,8212163785926120448,576469550678179979,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6152,18 +6988,28 @@ theorem node100 : (endpoints l6 16 ⟨43,8212163785926120448,576469550678179979,
   rcases ht with rfl | rfl
   · exact k100_0
   · exact k100_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k101_0 : (endpoints l6 15 ⟨56,157396687369016320,15060037156074455179,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k101_1 : (endpoints l6 15 ⟨52,157396687369016320,14992483161663897739,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k101_2 : (endpoints l6 15 ⟨44,157396687369016320,14987997154222571659,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k101_3 : (endpoints l6 15 ⟨28,157396687369016320,14987979562304962699,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node101 : (endpoints l6 16 ⟨60,233975473488794624,14987979562036527243,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6174,18 +7020,28 @@ theorem node101 : (endpoints l6 16 ⟨60,233975473488794624,14987979562036527243
   · exact k101_1
   · exact k101_2
   · exact k101_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k102_0 : (endpoints l6 15 ⟨56,160787581430404096,14195346027619319947,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k102_1 : (endpoints l6 15 ⟨50,160787581430404096,14124414333488234635,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k102_2 : (endpoints l6 15 ⟨42,160787581430404096,14123292831627903115,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k102_3 : (endpoints l6 15 ⟨26,160787581430404096,14123288433648500875,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node102 : (endpoints l6 16 ⟨58,233975473488794624,14123288433581392011,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6196,18 +7052,28 @@ theorem node102 : (endpoints l6 16 ⟨58,233975473488794624,14123288433581392011
   · exact k102_1
   · exact k102_2
   · exact k102_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k103_0 : (endpoints l6 15 ⟨52,228345699072480256,13857576055566532747,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k103_1 : (endpoints l6 15 ⟨50,228345699072480256,13854198355846004875,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k103_2 : (endpoints l6 15 ⟨38,228345699072480256,13853072730817069195,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k103_3 : (endpoints l6 15 ⟨22,228345699072480256,13853072455943356555,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node103 : (endpoints l6 16 ⟨54,233975473488794624,13853072455939162251,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6218,15 +7084,23 @@ theorem node103 : (endpoints l6 16 ⟨54,233975473488794624,13853072455939162251
   · exact k103_1
   · exact k103_2
   · exact k103_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k104_0 : (endpoints l6 15 ⟨44,233953208378332160,13835146018359902347,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k104_1 : (endpoints l6 15 ⟨42,233953208378332160,13835132824220369035,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k104_2 : (endpoints l6 15 ⟨38,233953208378332160,13835128701051764875,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node104 : (endpoints l6 16 ⟨46,233975473488794624,13835128426173857931,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6236,18 +7110,28 @@ theorem node104 : (endpoints l6 16 ⟨46,233975473488794624,13835128426173857931
   · exact k104_0
   · exact k104_1
   · exact k104_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k105_0 : (endpoints l6 15 ⟨56,310554259071702016,12754194146860761227,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k105_1 : (endpoints l6 15 ⟨52,310554259071702016,12686640152450203787,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k105_2 : (endpoints l6 15 ⟨44,310554259071702016,12682154145008877707,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k105_3 : (endpoints l6 15 ⟨28,310554259071702016,12682136553091268747,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node105 : (endpoints l6 16 ⟨60,387133045191480320,12682136552822833291,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6258,18 +7142,28 @@ theorem node105 : (endpoints l6 16 ⟨60,387133045191480320,12682136552822833291
   · exact k105_1
   · exact k105_2
   · exact k105_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k106_0 : (endpoints l6 15 ⟨56,314510302143321088,11745387830329770123,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k106_1 : (endpoints l6 15 ⟨49,314510302143321088,11673893186245263499,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k106_2 : (endpoints l6 15 ⟨41,314510302143321088,11673332435315097739,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k106_3 : (endpoints l6 15 ⟨25,314510302143321088,11673330236325396619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node106 : (endpoints l6 16 ⟨57,387133045191480320,11673330236291842187,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6280,18 +7174,28 @@ theorem node106 : (endpoints l6 16 ⟨57,387133045191480320,11673330236291842187
   · exact k106_1
   · exact k106_2
   · exact k106_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k107_0 : (endpoints l6 15 ⟨52,382066358169637888,11542725847098097803,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k107_1 : (endpoints l6 15 ⟨49,382066358169637888,11538785197424148619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k107_2 : (endpoints l6 15 ⟨37,382066358169637888,11538222384909680779,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k107_3 : (endpoints l6 15 ⟨21,382066358169637888,11538222247472824459,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node107 : (endpoints l6 16 ⟨53,387133045191480320,11538222247470727307,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6302,15 +7206,23 @@ theorem node107 : (endpoints l6 16 ⟨53,387133045191480320,11538222247470727307
   · exact k107_1
   · exact k107_2
   · exact k107_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k108_0 : (endpoints l6 15 ⟨44,387113116543226880,11529267824774119563,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k108_1 : (endpoints l6 15 ⟨41,387113116543226880,11529252431611330699,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k108_2 : (endpoints l6 15 ⟨37,387113116543226880,11529250370027028619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node108 : (endpoints l6 16 ⟨45,387133045191480320,11529250232588075147,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6320,18 +7232,28 @@ theorem node108 : (endpoints l6 16 ⟨45,387133045191480320,11529250232588075147
   · exact k108_0
   · exact k108_1
   · exact k108_2
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k109_0 : (endpoints l6 15 ⟨56,1185418069308347392,10160120761495355531,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k109_1 : (endpoints l6 15 ⟨50,1185418069308347392,10089189067364270219,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k109_2 : (endpoints l6 15 ⟨42,1185418069308347392,10088067565503938699,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k109_3 : (endpoints l6 15 ⟨26,1185418069308347392,10088063167524536459,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node109 : (endpoints l6 16 ⟨58,1258605961366737920,10088063167457427595,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6342,18 +7264,28 @@ theorem node109 : (endpoints l6 16 ⟨58,1258605961366737920,1008806316745742759
   · exact k109_1
   · exact k109_2
   · exact k109_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k110_0 : (endpoints l6 15 ⟨56,1185983218318578688,10016005573419499659,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k110_1 : (endpoints l6 15 ⟨49,1185983218318578688,9944510929334993035,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k110_2 : (endpoints l6 15 ⟨41,1185983218318578688,9943950178404827275,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k110_3 : (endpoints l6 15 ⟨25,1185983218318578688,9943947979415126155,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node110 : (endpoints l6 16 ⟨57,1258605961366737920,9943947979381571723,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6364,12 +7296,18 @@ theorem node110 : (endpoints l6 16 ⟨57,1258605961366737920,9943947979381571723
   · exact k110_1
   · exact k110_2
   · exact k110_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k111_0 : (endpoints l6 15 ⟨50,1256917111506473984,9803210491026243723,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k111_1 : (endpoints l6 15 ⟨49,1256917111506473984,9802647541072822411,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node111 : (endpoints l6 16 ⟨51,1258605961366737920,9802084591119401099,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6378,12 +7316,18 @@ theorem node111 : (endpoints l6 16 ⟨51,1258605961366737920,9802084591119401099
   rcases ht with rfl | rfl
   · exact k111_0
   · exact k111_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k112_0 : (endpoints l6 15 ⟨42,1258599364296971264,9799845985445249163,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k112_1 : (endpoints l6 15 ⟨41,1258599364296971264,9799843786421993611,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node112 : (endpoints l6 16 ⟨43,1258605961366737920,9799841587398738059,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6392,18 +7336,28 @@ theorem node112 : (endpoints l6 16 ⟨43,1258605961366737920,9799841587398738059
   rcases ht with rfl | rfl
   · exact k112_0
   · exact k112_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k113_0 : (endpoints l6 15 ⟨52,1658308949506790400,9281918834158108811,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k113_1 : (endpoints l6 15 ⟨50,1658308949506790400,9278541134437580939,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k113_2 : (endpoints l6 15 ⟨38,1658308949506790400,9277415509408645259,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k113_3 : (endpoints l6 15 ⟨22,1658308949506790400,9277415234534932619,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node113 : (endpoints l6 16 ⟨54,1663938723923104768,9277415234530738315,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6414,18 +7368,28 @@ theorem node113 : (endpoints l6 16 ⟨54,1663938723923104768,9277415234530738315
   · exact k113_1
   · exact k113_2
   · exact k113_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k114_0 : (endpoints l6 15 ⟨52,1658872036901262336,9272911634903367819,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k114_1 : (endpoints l6 15 ⟨49,1658872036901262336,9268970985229418635,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k114_2 : (endpoints l6 15 ⟨37,1658872036901262336,9268408172714950795,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k114_3 : (endpoints l6 15 ⟨21,1658872036901262336,9268408035278094475,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node114 : (endpoints l6 16 ⟨53,1663938723923104768,9268408035275997323,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6436,12 +7400,18 @@ theorem node114 : (endpoints l6 16 ⟨53,1663938723923104768,9268408035275997323
   · exact k114_1
   · exact k114_2
   · exact k114_3
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k115_0 : (endpoints l6 15 ⟨50,1662249874062840832,9262778535741784203,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem k115_1 : (endpoints l6 15 ⟨49,1662249874062840832,9262215585788362891,6⟩).all known24 = true := by
   apply Joint24.cover_ok (by decide)
   decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem node115 : (endpoints l6 16 ⟨51,1663938723923104768,9261652635834941579,6⟩).all known24 = true := by
   apply Joint24.branch
   intro t ht
@@ -6450,275 +7420,419 @@ theorem node115 : (endpoints l6 16 ⟨51,1663938723923104768,9261652635834941579
   rcases ht with rfl | rfl
   · exact k115_0
   · exact k115_1
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pinned24_checked : (endpoints l6 24 (starting l6)).all known24 = true := by
   apply checked_centers (a:=16) (d:=8) (s:=starting l6) (rows:=pinned24) (pass:=known24) fixed_front
   apply List.all_eq_true.mp
   simp only [pinned24,List.all_cons,List.all_nil,Bool.and_self,node0,node1,node2,node3,node4,node5,node6,node7,node8,node9,node10,node11,node12,node13,node14,node15,node16,node17,node18,node19,node20,node21,node22,node23,node24,node25,node26,node27,node28,node29,node30,node31,node32,node33,node34,node35,node36,node37,node38,node39,node40,node41,node42,node43,node44,node45,node46,node47,node48,node49,node50,node51,node52,node53,node54,node55,node56,node57,node58,node59,node60,node61,node62,node63,node64,node65,node66,node67,node68,node69,node70,node71,node72,node73,node74,node75,node76,node77,node78,node79,node80,node81,node82,node83,node84,node85,node86,node87,node88,node89,node90,node91,node92,node93,node94,node95,node96,node97,node98,node99,node100,node101,node102,node103,node104,node105,node106,node107,node108,node109,node110,node111,node112,node113,node114,node115]
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part0 : List (Nat × Nat) := [(29060438523151499,10),(31030763360126091,10),(99992132389995659,10),(197124036936901771,10),(269179431951574155,10),(605482568888919179,10),(658945513796711563,10),(669675632894968971,10),(669693087642059915,10),(669763387666760843,10),(676396945175000203,10),(676396945711867019,10),(676959895126324363,10),(1417583233131119755,10),(1822597137750590603,10),(1831288774483817611,10),(1831288775020684427,10),(1831288777168159883,10),(5281449131216241803,10),(5957248697318540427,10),(6425523362874827915,10),(6425593713365656715,10),(6425593715513132171,10),(6425627748850500747,10)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part1 : List (Nat × Nat) := [(9407006355364283531,10),(9479063949368657035,10),(9486021384054543499,10),(9810840363344102539,10),(9810874448204563595,10),(9810910663368803467,10),(9810944748229264523,10),(9828854607236859019,10),(9828854744673715339,10),(9828888829534176395,10),(9828925044698416267,10),(9828959129558877323,10),(9850598633455789195,10),(9899820523401020555,10),(9899890823425721483,10),(9994705025438622859,10),(10062524190530253963,10),(10062524191067120779,10),(10062524191602947211,10),(10062524192139814027,10),(10062541508375258251,10),(10062541509447951499,10),(10066760420453295243,10),(10631985453958726795,10)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part2 : List (Nat × Nat) := [(11034957582295139467,10),(11052971963624752267,10),(11070986377163486347,10),(11070986377700353163,10),(12111687122181727371,10),(14097744869861667979,10),(14422519629362799755,10),(14422526380948366475,10),(14494003570285782155,10),(14494073920776610955,10),(14638177013957178507,10),(99992080850391179,12),(99992080883945611,12),(99992081285812363,12),(129265186806731915,12),(192607433021231243,12),(192615129602625675,12),(226673601816072331,12),(244353490844946571,12),(244617631581115531,12),(244634948625011851,12),(244714319884883083,12),(264662828035903627,12),(606363502835437707,12)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part3 : List (Nat × Nat) := [(651645720963879051,12),(1252896130992476299,12),(1252966482556784779,12),(1282169580105536651,12),(1417594228275712139,12),(1831307279637713035,12),(4856400063434364043,12),(9406373053863335051,12),(9406443405427643531,12),(9412556569602986123,12),(9484614163607359627,12),(9486074435490582667,12),(9694603430015045771,12),(9694673781579354251,12),(9829712449644040331,12),(9829782801208348811,12),(9899787538052191371,12),(9899822808320741515,12),(9900350350566659211,12),(9900385466219271307,12),(9971027181371954315,12),(9972103655009326219,12),(9972117690748277899,12),(9972152806400889995,12)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part4 : List (Nat × Nat) := [(10026495395723777163,12),(10043084775376327819,12),(10044159050023998603,12),(10044175284752651403,12),(10044210400405263499,12),(10631985454020596875,12),(11052691588160722059,12),(11054654216416302219,12),(11054670519863383179,12),(13935049843974116491,12),(13987729851488179339,12),(14061757701645702283,12),(224807456846659787,18),(493896432215150795,18),(606340410742460555,18),(606340411262554251,18),(669667934515548299,18),(676396945677537419,18),(676399144700792971,18),(1282169580508447883,18),(1831342601413099659,18),(2889946828625989771,18),(2907961158415995019,18),(2912183282517201035,18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part5 : List (Nat × Nat) := [(2957498761452245131,18),(2964279313787289739,18),(5270138935144915083,18),(5272109259864449163,18),(5276612722052866187,18),(5307575106929991819,18),(5312078569118408843,18),(6370947933789278347,18),(6422991187699081355,18),(6423271563162075275,18),(6424953815954661515,18),(6460419663020204171,18),(9445355963844677835,18),(9449859494754668747,18),(9454363094379942091,18),(9555274124528734411,18),(9555281821110128843,18),(13912926793275556043,18),(13987790186351968459,18),(14006791122508354699,18),(14022528448811278475,18),(14022536145392672907,18),(14057041981334634699,18),(14094583843825950859,18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part6 : List (Nat × Nat) := [(14417191413193392331,18),(14417191413193425035,18),(14438583716273246347,18),(14438583716809068683,18),(14489218358227288203,18),(14493441719829569675,18),(14493722095292563595,18),(14494073920442118283,18),(14495404348085149835,18),(14498225557480980619,18),(14499907810273566859,18),(14511448214407000203,18),(14511448214407008395,18),(14511448214942830731,18),(14582663771382396043,18),(14654719166397068427,18),(15177138939539796107,18),(15177138939539804299,18),(15177146636121190539,18),(15177146636121198731,18),(264901147210323083,20),(264943202628314251,20),(264960519936451723,20),(269105490981581003,20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part7 : List (Nat × Nat) := [(280663745906119819,20),(1237995137883193547,20),(1238133676348293323,20),(1273460984948736203,20),(1273599523413835979,20),(1282169580106581131,20),(1289223583644532939,20),(1289362122109632715,20),(1417530198002279563,20),(1417594228276756619,20),(1417714709392539851,20),(1417714711472914635,20),(1433477308088336587,20),(1433477310168711371,20),(1831342601413886091,20),(2435090894814232715,20),(2893311334207767691,20),(2893311335017259147,20),(2893381635041960075,20),(2911325715537380491,20),(2912170140119385227,20),(2912732952633853067,20),(2957498762260430987,20),(2957506458724384907,20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part8 : List (Nat × Nat) := [(2957506459800469643,20),(2957523913471475851,20),(2957523914547560587,20),(2957576811364778123,20),(2964788523545183371,20),(2964788524354674827,20),(2966758849074208907,20),(2967104078662901899,20),(2967111775126855819,20),(2967129092434993291,20),(2973833089822802059,20),(2975803414542336139,20),(2982802904874796171,20),(2982891690191265931,20),(3010706311654457483,20),(5270138935145701515,20),(5272109259865235595,20),(5281353953746927755,20),(5281361650210881675,20),(5281379104957972619,20),(5288134503996375179,20),(5307575106930778251,20),(5849734052056432779,20),(5849734052459085963,20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part9 : List (Nat × Nat) := [(5885199899121975435,20),(5885199899524628619,20),(5957169617440907403,20),(6352076810876919947,20),(6370935616012592267,20),(6370935618160067723,20),(6370970733812679819,20),(6414579923745292427,20),(6416542552000872587,20),(6416620601105219723,20),(6422991187699867787,20),(6424953815955447947,20),(6460419663020990603,20),(9234520194428454091,20),(9236490519265428683,20),(9313033914334605515,20),(9313036113357861067,20),(9454898419288273099,20),(9483636559401992395,20),(9490391753087541451,20),(9522750570579903691,20),(9524720895416878283,20),(9810840209243522251,20),(9850598633237684363,20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part10 : List (Nat × Nat) := [(9918064872813535371,20),(9918397886892131467,20),(9918397887965872267,20),(9918410102402228363,20),(9994671766050726091,20),(10492414064755765451,20),(10492416263779021003,20),(10492442670311432395,20),(10631985454021641355,20),(11054705841672324235,20),(11070986377164539019,20),(11071004794240147595,20),(13924748536136622283,20),(13935050187567301771,20),(13946561128846901387,20),(13951066652617498827,20),(14007916884974146699,20),(14095181840676577483,20),(14441378451679126667,20),(14485030455875780747,20),(14485047910622871691,20),(14486993084131360907,20),(14491498607901958347,20),(14493441719830356107,20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part11 : List (Nat × Nat) := [(14495404348085936267,20),(14500505738437222603,20),(15170960646403826827,20),(15171539126820324491,20),(15177716045844882571,20),(15249193235182298251,20),(224806374531416267,24),(224823829278507211,24),(587468325252022411,24),(587502410112483467,24),(2957506458661470347,24),(2957523913408561291,24),(5272672209786413195,24),(5277175671974830219,24),(6416620601073762443,24),(6423375948572557451,24),(7578515218998009995,24),(7583018629647605899,24),(7583018681186427019,24),(9846024734597496971,24),(9846058819457958027,24),(9918397887902957707,24),(12111687122198503563,24),(13879011257604915403,24)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part12 : List (Nat × Nat) := [(13879011257604948107,24),(13879018954186309835,24),(13879018954186342539,24),(13879036408933400779,24),(13879036408933433483,24),(14022528448827793547,24),(14022536145409187979,24),(14419443212889374923,24),(14419443212889407627,24),(14422526380931596427,24),(14422526380965142667,24),(14422560465792057483,24),(14493722095263195275,24),(14498225557451612299,24),(15140690730495013067,24),(15141698245538119819,24),(15142261058019033227,24),(15147302113237037259,24),(15147309809818431691,24),(15714192714187960523,24),(15723199913441652939,24),(277723461914222795,34),(584160924950372491,34),(584160926023852171,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part13 : List (Nat × Nat) := [(584160927097847947,34),(584195011958309003,34),(592886649228402827,34),(592886650301882507,34),(592886651375878283,34),(592920736236339339,34),(628352496293945483,34),(628352497367425163,34),(628352498441420939,34),(628386583301881995,34),(651653552683667595,34),(651653553994121355,34),(651661250458075275,34),(651661251565617291,34),(651678705205166219,34),(651678706312708235,34),(651749006337409163,34),(658382563845648523,34),(658382563845656715,34),(658382564382515339,34),(658434104243568779,34),(676396756734627979,34),(1804582753737688203,34),(1813274393155257483,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part14 : List (Nat × Nat) := [(1829352483101921419,34),(1829352483102704779,34),(1829369937583457419,34),(1831315111357501579,34),(1831315111358284939,34),(1831340262302991499,34),(1831340264986542219,34),(1848740240220800139,34),(2894155759008138379,34),(2910481170352358539,34),(2929621606073681035,34),(2975510754518680715,34),(2975510754784235659,34),(2975510754785019019,34),(2975518450982634635,34),(2975526147681469579,34),(2975526147947807883,34),(2982239765946224779,34),(2982239765947008139,34),(5276612670514045067,34),(5312078517579587723,34),(6370934602397172875,34),(6370935633191673995,34),(6370935635339149451,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part15 : List (Nat × Nat) := [(6370947658915565707,34),(6370968687257633931,34),(6370970750991761547,34),(9234520211388908747,34),(9234520211623789771,34),(9236490536225883339,34),(9236490536460764363,34),(9240993998414300363,34),(9240993998649181387,34),(9267043765137199307,34),(9267043765170753739,34),(9267051461718593739,34),(9267051461752148171,34),(9267184295597850827,34),(9267184295715291339,34),(9267199688760639691,34),(9267199688878080203,34),(9267452644080764107,34),(9267452644198204619,34),(9267452644464542923,34),(9267452645154504907,34),(9267452645271945419,34),(9339378436276241611,34),(9483492524840469707,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part16 : List (Nat × Nat) := [(9483509979587560651,34),(9699106754894254283,34),(9699245291245424843,34),(9807616250882310347,34),(9807631644045099211,34),(9810840226203976907,34),(9810840226438857931,34),(9849472733335036043,34),(9849472734408515723,34),(9879810391560701131,34),(9917789857887068299,34),(9917860157911769227,34),(10387441509655921867,34),(10389411834492896459,34),(10393915434301670603,34),(10420374079968134347,34),(10420374080085574859,34),(10420374081041875147,34),(10420374081159315659,34),(10423470305094681803,34),(10461451836344779979,34),(10461478224623846603,34),(10492414081937458379,34),(10492414083011199179,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part17 : List (Nat × Nat) := [(10492440470216525003,34),(10492440471290265803,34),(10852028259500052683,34),(10852166795851223243,34),(11069860477261890699,34),(11640416714955736203,34),(11640416715222074507,34),(11928663720950288523,34),(12131332919742746763,34),(12180848670240195723,34),(12180848670506534027,34),(13863376200949318859,34),(13863376201250260171,34),(13863376201367700683,34),(13863376201485141195,34),(14006791002267095179,34),(14306268418405605515,34),(14306268418671943819,34),(14306285048248455307,34),(14313023818112999563,34),(14422526243557646475,34),(14439696215764387019,34),(14439696215764419723,34),(14439696216065328331,34)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part18 : List (Nat × Nat) := [(14439696216065361035,34),(14439696216300209355,34),(14439696216300242059,34),(14441378468858208395,34),(14441378469093089419,34),(14441398191046054027,34),(14583241857355260043,34),(14583802607747220683,34),(14583802607747253387,34),(14583802608283043019,34),(14583802608283075723,34),(15141135158179299467,34),(15170956248359421067,34),(15170976176703587467,34),(129235704154735755,36),(129235704420290699,36),(129235704421074059,36),(129247800779113611,36),(129265255526204555,36),(192607293499814027,36),(192614990081208459,36),(220303856612167883,36),(224806235012096203,36),(224807317327339723,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part19 : List (Nat × Nat) := [(264602097511592139,36),(264662688514486411,36),(264901009773466763,36),(264943063979308171,36),(269105559700009163,36),(280364696207388875,36),(280663608469263499,36),(676396808274235531,36),(676399007297491083,36),(856875887400870091,36),(1282169305634735243,36),(1417594090839900299,36),(2316934129206460555,36),(2316941825787854987,36),(2318904454043435147,36),(2318912150624829579,36),(2354370301108977803,36),(2354377997690372235,36),(2388436469606023307,36),(2894168952745021579,36),(2929634799810564235,36),(2964822471224639627,36),(2966785099480219787,36),(2975510806058288267,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part20 : List (Nat × Nat) := [(2975510806323843211,36),(2975510806324626571,36),(2975518502522242187,36),(2982239817485832331,36),(2982239817486615691,36),(2982242016509087883,36),(2982802630001083531,36),(5957214679091949707,36),(5957214681177555083,36),(5957222375673344139,36),(5957222377758949515,36),(9241007192352510155,36),(9241007192386064587,36),(9274221238044348619,36),(9308530520864616651,36),(9308532719887872203,36),(9313033983053033675,36),(9313036182076289227,36),(9339521234275164363,36),(9342026041096696011,36),(9342026041365123275,36),(9342028240119951563,36),(9342028240388378827,36),(9450395025818284235,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part21 : List (Nat × Nat) := [(9454898488006701259,36),(9483610016909115595,36),(9490391821805969611,36),(9529237551324352715,36),(9555414722598162635,36),(9879953189559623883,36),(9888960388813316299,36),(9917776663210668171,36),(9917776663210676363,36),(9917776663747534987,36),(9917847014774976651,36),(9917847015311843467,36),(9918397596414820491,36),(9918399812647018699,36),(9918409964726300811,36),(10021816577805279435,36),(10030823777058971851,36),(10062524053156312203,36),(10461452025320460491,36),(10461454224343716043,36),(10487526943444206731,36),(10492414133474193611,36),(10492416332497449163,36),(10492442739029860555,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part22 : List (Nat × Nat) := [(10494966118217695435,36),(10638643838874570955,36),(10638782375225741515,36),(10638799831182885067,36),(11071004657875992715,36),(12134697476864132235,36),(12187590875405398155,36),(12187590875405406347,36),(12187661226969706635,36),(12188224176921030795,36),(12206168069249217675,36),(12206168206686073995,36),(13864118218826744971,36),(13864220471260628171,36),(13864220471561569483,36),(13864220471679009995,36),(13864220471796450507,36),(13866088543663719563,36),(13866190796097602763,36),(13866190796398544075,36),(13866190796515984587,36),(13866190796633425099,36),(13924748604855050443,36),(13935049912693589131,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part23 : List (Nat × Nat) := [(13938230935620186315,36),(13938233134643441867,36),(13953627277760676043,36),(13953627277760708747,36),(14007891613536243915,36),(14007899310117638347,36),(14007916747537290379,36),(14007943153012737163,36),(14024287511624593547,36),(14024295208205987979,36),(14096342906639265931,36),(14097760176892588171,36),(14097760177429454987,36),(14440540486075696331,36),(14440540486075729035,36),(14440540486376637643,36),(14440540486376670347,36),(14440540486611518667,36),(14440540486611551371,36),(14440574570936157387,36),(14440574570936190091,36),(14440574571237098699,36),(14440574571237131403,36),(14440574571471979723,36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part24 : List (Nat × Nat) := [(14440574571472012427,36),(14493504098744447115,36),(14493504099281313931,36),(14511448128509490315,36),(14511448129046357131,36),(14511448265946346635,36),(14511506264803034251,36),(15073139158409048267,36),(15106204771775967435,36),(15142798719617093835,36),(15142806416198488267,36),(15142944952549658827,36),(15170971349430871179,36),(152749860761911499,40),(2975508744739541131,40),(5937623512188735691,40),(5957210555923345547,40),(6352128744307863691,40),(6352128744844730507,40),(9267463777709736139,40),(9267463777827176651,40),(9376113119573594315,40),(9448166298418958539,40),(9483632143370571979,40)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part25 : List (Nat × Nat) := [(9483632143506883787,40),(9483632143773222091,40),(9483632144580624587,40),(9664343478545436875,40),(9699246373577183435,40),(9807895732994195659,40),(10529034624179392715,40),(10817264983151235275,40),(10852167878182981835,40),(11717598016964702347,40),(13987799137063551179,40),(14008038722628767947,40),(14023157351105998987,40),(14025409099382173835,40),(14029912699007447179,40),(14079555494384783563,40),(14095212746120671371,40),(14097464494396846219,40),(14101968094022119563,40),(14166955742929637579,40),(14166955742929670283,40),(14422579276359708811,40),(14422579276438352011,40),(14422579276740337803,40)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part26 : List (Nat × Nat) := [(14422579276896575627,40),(14422579276975218827,40),(14493499975575842955,40),(14493499976112709771,40),(14494062925527167115,40),(15005583841215934667,40),(15005583841333375179,40),(15005586040239190219,40),(15005586040356630731,40),(15027425038791918731,40),(15142972371620876491,40),(15178260441400127627,40),(15178260441400135819,40),(15178260441802785931,40),(15574586004537132171,40),(15574586005072954507,40),(15718692396519965835,40),(15718692397055788171,40),(27909334189265035,48),(27917030770659467,48),(154608309082828939,48),(154616005664223371,48),(192888906985812107,48),(192896603567206539,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part27 : List (Nat × Nat) := [(279537846405338251,48),(279564320179786891,48),(345413159454036107,48),(345420856035430539,48),(597601406629758091,48),(597618036743128203,48),(597635491490219147,48),(675833995759767691,48),(675836194783023243,48),(696093613655109771,48),(696093613655117963,48),(696093614191976587,48),(696163965219418251,48),(696163965756285067,48),(731069061352697995,48),(840207702085121163,48),(840207702621987979,48),(840207704769463435,48),(840278053649429643,48),(840278054186296459,48),(840278056333771915,48),(840295371494433931,48),(840295373641909387,48),(840330489294521483,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part28 : List (Nat × Nat) := [(855996399685506187,48),(856031515338118283,48),(856057970324186251,48),(1288379432031010955,48),(1828809325668253835,48),(2478420364067116171,48),(2478420501503972491,48),(2903457558792818827,48),(2910199815634732171,48),(2910762628149200011,48),(2963716362527096971,48),(2972707189111967883,48),(2981677004971364491,48),(2981679203994620043,48),(3198430191652226187,48),(4056379062862794891,48),(5957451075299615883,48),(6362208586066609291,48),(6362242670927070347,48),(9414009144921587851,48),(9414016841502982283,48),(9414034158811119755,48),(9484895484214809739,48),(9484922026846356619,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part29 : List (Nat × Nat) := [(9827765214551249035,48),(9846306208262177931,48),(9846306208563119243,48),(9846306208798000267,48),(9846306209636860043,48),(9846340293122638987,48),(9846340293423580299,48),(9846340293658461323,48),(9846340294497321099,48),(9917213850696200331,48),(9917213850696208523,48),(9917213851233067147,48),(9917284202260508811,48),(9917284202797375627,48),(9954441100237504651,48),(9972385130002547851,48),(9972400248056743051,48),(9972435363709355147,48),(9972469517289292939,48),(9972489514887709835,48),(9972504632941905035,48),(9990412600245011595,48),(9990412600780833931,48),(9990446685105472651,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part30 : List (Nat × Nat) := [(9990446685641294987,48),(10061327939126211723,48),(10061327939663078539,48),(10061398290690520203,48),(10061398291227387019,48),(10061415608535524491,48),(10980686719158091915,48),(11856610524958871691,48),(12116120420456907915,48),(12126829594993283211,48),(12133571851835196555,48),(12134134801786520715,48),(12178056048008286347,48),(12187028062890930315,48),(12187028062890938507,48),(12187098414455238795,48),(12205042444220281995,48),(13862992593797809291,48),(13863657658746160331,48),(13863657659047101643,48),(13863657659164542155,48),(13863657659281982667,48),(14025694680347619467,48),(14025702376929013899,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def part31 : List (Nat × Nat) := [(14439408127194473611,48),(14439414723609937035,48),(14439414723911131275,48),(14439414724146012299,48),(14439416922934386827,48),(14439416923169267851,48),(14439428141183193227,48),(14439428141216747659,48),(14439428141703286923,48),(14439977673561228491,48),(14439977673561261195,48),(14439977673862169803,48),(14439977673862202507,48),(14439977674097050827,48),(14439977674097083531,48),(14510885453431878795,48),(14584084065544062155,48),(14584084065544094859,48),(14584084066079884491,48),(14584084066079917195,48),(15027126933273224331,48),(15132981455041627275,48),(15567558888557683851,48),(15709422276819854475,48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def residual := part0 ++ part1 ++ part2 ++ part3 ++ part4 ++ part5 ++ part6 ++ part7 ++ part8 ++ part9 ++ part10 ++ part11 ++ part12 ++ part13 ++ part14 ++ part15 ++ part16 ++ part17 ++ part18 ++ part19 ++ part20 ++ part21 ++ part22 ++ part23 ++ part24 ++ part25 ++ part26 ++ part27 ++ part28 ++ part29 ++ part30 ++ part31
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem residual_eq : residual = Joint24.alive := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept0 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted0 : part0.filter CenterDegree.pass = kept0 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept1 : List Joint24.Entry := [(9479063949368657035, 10), (10631985453958726795, 10)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted1 : part1.filter CenterDegree.pass = kept1 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept2 : List Joint24.Entry := [(192607433021231243, 12), (192615129602625675, 12)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted2 : part2.filter CenterDegree.pass = kept2 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept3 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted3 : part3.filter CenterDegree.pass = kept3 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept4 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted4 : part4.filter CenterDegree.pass = kept4 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept5 : List Joint24.Entry := [(5307575106929991819, 18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted5 : part5.filter CenterDegree.pass = kept5 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept6 : List Joint24.Entry := [(15177146636121190539, 18), (15177146636121198731, 18)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted6 : part6.filter CenterDegree.pass = kept6 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept7 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted7 : part7.filter CenterDegree.pass = kept7 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept8 : List Joint24.Entry := [(5849734052056432779, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted8 : part8.filter CenterDegree.pass = kept8 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept9 : List Joint24.Entry := [(5885199899121975435, 20)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted9 : part9.filter CenterDegree.pass = kept9 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept10 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted10 : part10.filter CenterDegree.pass = kept10 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept11 : List Joint24.Entry := [(6416620601073762443, 24), (6423375948572557451, 24), (7578515218998009995, 24)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted11 : part11.filter CenterDegree.pass = kept11 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept12 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted12 : part12.filter CenterDegree.pass = kept12 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept13 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted13 : part13.filter CenterDegree.pass = kept13 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept14 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted14 : part14.filter CenterDegree.pass = kept14 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept15 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted15 : part15.filter CenterDegree.pass = kept15 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept16 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted16 : part16.filter CenterDegree.pass = kept16 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept17 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted17 : part17.filter CenterDegree.pass = kept17 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept18 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted18 : part18.filter CenterDegree.pass = kept18 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept19 : List Joint24.Entry := [(2388436469606023307, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted19 : part19.filter CenterDegree.pass = kept19 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept20 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted20 : part20.filter CenterDegree.pass = kept20 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept21 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted21 : part21.filter CenterDegree.pass = kept21 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept22 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted22 : part22.filter CenterDegree.pass = kept22 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept23 : List Joint24.Entry := [(14024287511624593547, 36), (14024295208205987979, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted23 : part23.filter CenterDegree.pass = kept23 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept24 : List Joint24.Entry := [(14511506264803034251, 36)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted24 : part24.filter CenterDegree.pass = kept24 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept25 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted25 : part25.filter CenterDegree.pass = kept25 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept26 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted26 : part26.filter CenterDegree.pass = kept26 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept27 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted27 : part27.filter CenterDegree.pass = kept27 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept28 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted28 : part28.filter CenterDegree.pass = kept28 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept29 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted29 : part29.filter CenterDegree.pass = kept29 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept30 : List Joint24.Entry := []
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted30 : part30.filter CenterDegree.pass = kept30 := by decide +kernel
 open CenterDegree
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def kept31 : List Joint24.Entry := [(14439428141183193227, 48), (14439428141703286923, 48)]
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem counted31 : part31.filter CenterDegree.pass = kept31 := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair25 : Joint24.verify 9479063949368657035 10 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair47 : Joint24.verify 10631985453958726795 10 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair63 : Joint24.verify 192607433021231243 12 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair64 : Joint24.verify 192615129602625675 12 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair125 : Joint24.verify 5307575106929991819 18 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair162 : Joint24.verify 15177146636121190539 18 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair163 : Joint24.verify 15177146636121198731 18 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair214 : Joint24.verify 5849734052056432779 20 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair216 : Joint24.verify 5885199899121975435 20 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair278 : Joint24.verify 6416620601073762443 24 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair279 : Joint24.verify 6423375948572557451 24 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair280 : Joint24.verify 7578515218998009995 24 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair474 : Joint24.verify 2388436469606023307 36 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair560 : Joint24.verify 14024287511624593547 36 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair561 : Joint24.verify 14024295208205987979 36 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair582 : Joint24.verify 14511506264803034251 36 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair750 : Joint24.verify 14439428141183193227 48 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pair752 : Joint24.verify 14439428141703286923 48 = true := by decide +kernel
-set_option maxHeartbeats 800000000
-set_option maxRecDepth 50000
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 def finalPairs : List Joint24.Entry := kept0 ++ kept1 ++ kept2 ++ kept3 ++ kept4 ++ kept5 ++ kept6 ++ kept7 ++ kept8 ++ kept9 ++ kept10 ++ kept11 ++ kept12 ++ kept13 ++ kept14 ++ kept15 ++ kept16 ++ kept17 ++ kept18 ++ kept19 ++ kept20 ++ kept21 ++ kept22 ++ kept23 ++ kept24 ++ kept25 ++ kept26 ++ kept27 ++ kept28 ++ kept29 ++ kept30 ++ kept31
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem append_pass {a b c d : List Joint24.Entry}
     (x : a.filter CenterDegree.pass = c) (y : b.filter CenterDegree.pass = d) :
     (a ++ b).filter CenterDegree.pass = c ++ d :=
   (List.filter_append a b).trans (congrArg₂ List.append x y)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem filter_eq : residual.filter CenterDegree.pass = finalPairs :=
   (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass (append_pass counted0 counted1) counted2) counted3) counted4) counted5) counted6) counted7) counted8) counted9) counted10) counted11) counted12) counted13) counted14) counted15) counted16) counted17) counted18) counted19) counted20) counted21) counted22) counted23) counted24) counted25) counted26) counted27) counted28) counted29) counted30) counted31)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem pass_cons {m t : Nat} {xs : List Joint24.Entry} (v : Joint24.verify m t = true)
     (r : xs.all (fun p => Joint24.verify p.1 p.2) = true) :
     ((m,t)::xs).all (fun p => Joint24.verify p.1 p.2) = true := Bool.and_eq_true_iff.mpr ⟨v,r⟩
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem armSeals : finalPairs.all (fun p => Joint24.verify p.1 p.2) = true :=
   (pass_cons pair25 (pass_cons pair47 (pass_cons pair63 (pass_cons pair64 (pass_cons pair125 (pass_cons pair162 (pass_cons pair163 (pass_cons pair214 (pass_cons pair216 (pass_cons pair278 (pass_cons pair279 (pass_cons pair280 (pass_cons pair474 (pass_cons pair560 (pass_cons pair561 (pass_cons pair582 (pass_cons pair750 (pass_cons pair752 (show ([] : List Joint24.Entry).all (fun p => Joint24.verify p.1 p.2) = true from rfl)))))))))))))))))))
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem degreeSize : finalPairs.length = 18 := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem allArms (p : Joint24.Entry) (hp : p ∈ catalogueRows) (ok : CenterDegree.pass p = true) : Joint24.verify p.1 p.2 = true := by
   by_cases h : Joint24.roomAt p = true
   · have a : p ∈ Joint24.alive := List.mem_filter.mpr ⟨hp,h⟩
@@ -6727,6 +7841,8 @@ theorem allArms (p : Joint24.Entry) (hp : p ∈ catalogueRows) (ok : CenterDegre
     rw [filter_eq] at b
     exact List.all_eq_true.mp armSeals p b
   · exact Joint24.cut (by simpa using h)
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem known_rejected (p : Nat × Nat) (hp : Center24Buckets.known24 p = true) :
     CenterDegree.pass p = true → Joint24.verify p.1 p.2 = true := by
   rcases p with ⟨m,t⟩
@@ -6744,6 +7860,8 @@ theorem known_rejected (p : Nat × Nat) (hp : Center24Buckets.known24 p = true) 
     exact ⟨t, List.mem_range.mpr ht, List.mem_map.mpr ⟨m, hm, rfl⟩⟩
   exact allArms (m,t) hr
 end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H2_R1.H4 := by
   rintro a b c len rfl small ⟨l,m,r,_,_,lo,mo,ro,lm,mr,lr⟩
   apply Joint24.by_degree (a:=a) (b:=24) (c:=c) rfl small len
