@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [c3_rank4]
+        group: [profile3]
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -51,10 +51,14 @@ jobs:
       - name: Fetch the full cache and require Lake readiness
         timeout-minutes: 25
         run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
-      - name: Check each candidate with the official OMA client
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash check-leaves.sh check "$WORK" 2>&1 | tee "$WORK/03-check.log"
+      - name: Profile H3 declarations only
+        if: matrix.group == 'profile3'
+        run: |
+          set -euo pipefail
+          python3 share3.py "$(python3 -c 'import json; print(json.load(open("cases.json"))["c3_rank3"]["file"])')" | python3 profile3.py /dev/stdin > "$WORK/FC/Trace3.lean"
+          cd "$WORK/FC"
+          trap 'tail -n +1 markers | awk "NR>1 {print \$1-t, p, \$2} {t=\$1;p=\$2}" | sort -rn | head -40 || true; cp markers "$WORK/markers.log"' EXIT
+          /usr/bin/time -v timeout 2000 lake env lean -j1 -s65536 -DElab.async=false Trace3.lean 2>&1 | tee "$WORK/profile.log"
       - name: Save readiness results, logs and verdicts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
