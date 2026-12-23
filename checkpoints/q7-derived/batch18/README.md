@@ -35,3 +35,22 @@ python3 inventory18.py "$PRIVATE_ROOT" "$INVENTORY" "$C2" ../.. | cmp - sizes.js
 ```
 
 INVENTORY is Q7-lower-inventory.zip (ced6fa961eca9c311d0cfcd46f465c36beb76d058161cd3a37a3dda51c99551c), LOWER is Q7-lower-sources.zip (171e87a7fd9925ea7da4cf46872fdfced824c2be06e81e01e44b773fc6bef371). C2 is Snake-Q7-Two-Crossings-Source.zip. PRIVATE_ROOT contains private-review and branches with the lower, C3 supplement and upper ZIPs. The inventory validates private application records and reads certificate hashes without copying banks. No new search is involved.
+
+## Official outcomes
+
+Both submissions passed lint and staged ancestry. The unchanged checker **rejected** both at the 30-minute Lean limit. See [receipts](results.json), [H3](c3_rank3.verdict.json) and [H4](c3_rank4.verdict.json). The timeout logs also contain elaboration errors. Neither result provides a final axiom report. Credit remains 17/40.
+
+The local follow-up in compat.py renames segment to avoid the Mathlib collision, separates notation from identifiers and makes two simplifications explicit. Both rewritten files pass the pinned lint. Only the prefixes through C3Sat.treeSix were kernel checked on the local Mathlib subset. Neither full rewritten file has an official verdict. Resume with the corrected versions, checking the remaining tree and rank certificates under the exact parent and full Mathlib imports. No second matrix was launched.
+
+To reproduce the local prefix checks, set LEAN_PATH to the Lean 4.33.1 Mathlib dependencies at the pinned revision and OUT to a writable folder. From here run
+
+```sh
+set -eu
+for r in 3 4; do
+  file=$(python3 -c 'import json,sys; print(json.load(open("results.json"))["c3_rank"+sys.argv[1]]["target"].split(".")[-1])' "$r")
+  src="../../q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.$file.lean"
+  python3 compat.py "$src" > "$OUT/candidate$r.lean"
+  python3 compat.py "$src" --prefix > "$OUT/prefix$r.lean"
+  lean -j1 -s65536 "$OUT/prefix$r.lean"
+done
+```
