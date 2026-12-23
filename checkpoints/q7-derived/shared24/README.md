@@ -77,3 +77,11 @@ Local replay in dependency order using the measurement loop above
 [Runner job](https://github.com/patriciomvera/snake_box/actions/runs/51419219650/job/158883185994) verified 24 additional declarations at offsets 7 + 14j for j from 0 through 23. All returned only propext. The profile used one thread, Mathlib, direct Lean timing and the pinned source projection. The 24 intervals between declaration markers include axiom output and command overhead. They took 155.889 seconds after a 33.276 second prefix. Total process time was 193.67 seconds and maximum RSS was 11523192 KiB. This is insufficient evidence for headroom below the 1800 second official limit. No official run.
 
 The union of local and runner measurements covers 30 distinct node checks. runner-nodes.json records the 318 untested offsets. These are individual kernel checks. restRoute consumes the six local proofs. The 24 runner results need their source declarations in the standalone proof and are not imported as logs. Donor, image and final guard results are separate. To reproduce, use the sparse checkout and pinned toolchain from the job, run measure9.py from q7-terminal, and run Lean on its output as in the workflow. The script selects exactly the 24 original rows.
+
+## H3 affine transfers
+
+Use the replay order below after Quick, Pool and Pool0. Unique360 and UniqueBatch360 are namespaced versions of Pool360 and Segment360 to avoid the duplicate local C3Low.first when combining the saved tests. Use one version only. The four batches are exactly T3 offsets 0 through 7 and 360 through 383 inclusive. Links3.imgs contains every archived T3 image whose donor is in those batches. Links3.covered proves the marked LightExcluded obligation for the resulting masks at any positive rank. Links3.size verifies 63 distinct masks including 32 direct and 31 transferred. These do not establish the rest of the bank or heavy coverage. No accepted complete proposition is added.
+
+Local replay in dependency order using the measurement loop above
+
+    Segment0 Unique360 UniqueBatch360 Segment368 Segment376 Links3
