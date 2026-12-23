@@ -37,3 +37,16 @@ Compile ../shared24/CenterNode, Reach, NodeOne, ColorArms, ColorBridge, ColorFir
 Use RootColor and Reach from the earlier checks. Replay Degree, OddPool, DegreeWitness, DegreeBridge and Count0 (the latter also imports Residual). Joint24.by_degree uses the exact ordered arms. At least eleven odd vertices occur after dropping the first successor of each arm. At least ten still occur after dropping the final vertex too. Whenever the odd pool has at most twelve sites, all but at most one must be used. CenterDegree.selectBits checks the full pool and possible single omissions. Any vertex adjacent to three retained odd vertices is unavailable by inducedness. Each internal odd vertex needs two distinct remaining neighbors. CenterDegree.gate proves this necessary condition. Count0 is the first exact filtered block.
 
 The pinned runner profiled 16 original shared-arm calls in 65.256 seconds and six frontier states in 52.841 seconds. The measured commands use the same coverage recursion as the degree variant. No claims of acceptance from these diagnostics.
+
+## Complete arm checks and conditional assembly
+
+On the archived 1228 pairs, the color capacity theorem cuts 460, the degree check cuts 750 more in 32 blocks, and the 18 remaining joint arm checks all pass. ArmLedger.allArms and degreeSize certify this join. The first simp-based join exceeded 85 s. Explicit append_pass and pass_cons brought the join to 1.897 s. The block processes summed to 87.386 s, the surviving pairs to 107.747 s, including separate Lean startup and imports.
+
+Closing24.exactAssembly uses the public parent definition with only the middle coverage beyond nodes 0 and 1 as a hypothesis. It checked in 1.735 s. Neither this result nor the component measurements constitute an official verdict. Candidate 434033bfac5cda630187746921275b2da1691df8 supplies all 116 nodes inline, splitting node 0 like the rest. Its parent SHA-256 is 7016f4945377d5915190da3c42760c931527decb1c9397307008d05ac9d314ab.
+
+After the preceding modules, with CenterNode from ../shared24 and NodeOne from here, replay using the same object path and Bash.
+
+    for m in Count{0..31}.lean Pair[0-9]*.lean ArmLedger.lean Closing24.lean
+    do
+      lean -j1 -s65536 -o "$obj/${m%.lean}.olean" "$m" || exit 1
+    done
