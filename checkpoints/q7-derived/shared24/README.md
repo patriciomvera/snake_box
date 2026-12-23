@@ -71,3 +71,9 @@ Replay after the previous node-costs and depth-nine modules, with Fine imported 
 Local replay in dependency order using the measurement loop above
 
     Joined2 Joined4 Pool Pool0 Pool360 FastPool FastPool0 FastPool360 Segment360
+
+## Measured H2 nodes
+
+[Runner job](https://github.com/patriciomvera/snake_box/actions/runs/51419219650/job/158883185994) verified 24 additional declarations at offsets 7 + 14j for j from 0 through 23. All returned only propext. The profile used one thread, Mathlib, direct Lean timing and the pinned source projection. The 24 intervals between declaration markers include axiom output and command overhead. They took 155.889 seconds after a 33.276 second prefix. Total process time was 193.67 seconds and maximum RSS was 11523192 KiB. This is insufficient evidence for headroom below the 1800 second official limit. No official run.
+
+The union of local and runner measurements covers 30 distinct node checks. runner-nodes.json records the 318 untested offsets. These are individual kernel checks. restRoute consumes the six local proofs. The 24 runner results need their source declarations in the standalone proof and are not imported as logs. Donor, image and final guard results are separate. To reproduce, use the sparse checkout and pinned toolchain from the job, run measure9.py from q7-terminal, and run Lean on its output as in the workflow. The script selects exactly the 24 original rows.
