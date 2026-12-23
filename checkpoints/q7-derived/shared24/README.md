@@ -1,0 +1,15 @@
+# 24-edge checks
+
+19/40 accepted, 21 pending. None of the four standalone drafts here has an official verdict. headers.json compares the literal declaration against obligations.json. The official statement guard still has to run.
+
+Quick.lean proves that a partial first run must leave the minimum length of the other run available. At the root, for 24 total edges the two color demands depend only on parity and whether the tail is empty. Thus testing splits 2, 3 and 24 suffices for a necessary condition. With a positive lower bound omit 24. At rank 12 test only 12. C24Far.applyCheck combines the filter with the existing joint recurrence. C3Affine.useAny transfers the marked obligation. T2, T3 and T4 use lower bounds 0, 1 and 12 respectively. The earlier run 51401256480 measures the unoptimized sources at eb34fb6.
+
+Use the Lean 4.33.1 and Mathlib pins in ../../q7-terminal with a warm Lake environment. From this directory run
+
+    export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+    for m in Quick Sample2 Sample3 Sample4 Eight4 CenterPrefix CenterFirst CenterNode
+    do
+      /usr/bin/time -v lean -j1 -s65536 -o "$m.olean" "$m.lean" || exit 1
+    done
+
+measurements.json records elapsed seconds, peak RSS in KiB and axiom lines for the local modules. Sample checks one donor. Eight checks the first eight including that donor. The Eight2 and Eight3 checks hit a local virtual memory limit of 6553600 KiB. Root checks isolate the first coverage child and hit a local virtual memory limit of 9000000 KiB. No timeout or allocation failure proves a branch. The center draft reuses 116 frontier states and 1228 archived endpoint pairs. Only its prefix, first coverage node and first endpoint check have local audits here. No search data or private imports are needed for these local tests.
