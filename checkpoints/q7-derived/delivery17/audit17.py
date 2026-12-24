@@ -64,3 +64,4 @@ def audit(tag,label,root):
 prefix='SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.'
 audit('pair13_split','C2.H2.H3',prefix+'H1.R1.H2.R1.H3')
 audit('three13_split','C3.H3.H3',prefix+'H2.R1.H3.R1.H3')
+assert audit('mid26_delivery','C2.H3.H2',prefix+'H1.R1.H3.R1.H2')

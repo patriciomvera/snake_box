@@ -1,6 +1,6 @@
 # Fixed Q7 ledger
 
-**25/40 complete · 15 pending**
+**26/40 complete · 14 pending**
 
 Each row is one distinct proposition from d121e4410d. An accepted proof of an identical statement counts once. The [ID ledger](README.md#ledger) tracks each filing separately. The direct parent proofs replace the listed children without adding credit. Only accepted source proofs count.
 
@@ -15,7 +15,7 @@ Each row is one distinct proposition from d121e4410d. An accepted proof of an id
 | C2.H2.H3 | [C2.H2.H3](README.md#ledger) | Complete | [13+13 assembly](delivery17/) |  |
 | C2.H2.H4 | [C2.H2.H4](README.md#ledger) | Complete | [Four-block assembly](center-split/) |  |
 | C2.H3.H1 | [C2.H3.H1](README.md#ledger) | Pending |  |  |
-| C2.H3.H2 | [C2.H3.H2](README.md#ledger) | Pending |  |  |
+| C2.H3.H2 | [C2.H3.H2](README.md#ledger) | Complete | [26-edge assembly](delivery17/MID26.md) |  |
 | C3.H1.H2 | [C3.H1.H2](README.md#ledger) | Complete | [Four-block assembly](blocks24/) |  |
 | C3.H1.H3 | [C3.H1.H3](README.md#ledger) | Complete | [Four-block assembly](blocks24/) |  |
 | C3.H1.H4 | [C3.H1.H4](README.md#ledger) | Complete | [Two-stage assembly](blocks24/SPLIT4.md) |  |

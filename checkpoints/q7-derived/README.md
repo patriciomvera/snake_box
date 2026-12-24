@@ -2,7 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-**[Fixed ledger](FIXED.md) · 25/40 complete.** There are 15 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
+**[Fixed ledger](FIXED.md) · 26/40 complete.** There are 14 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -67,7 +67,7 @@ The [25-edge middle-run cuts](quota25/README.md) check conditional color and deg
 
 The [C3.H2.H2 source](zero25/README.md) checks the full statement locally assuming the Q5 bound. The single file exceeds 512 KiB. The fixed ledger requires an official acceptance.
 
-The [single middle-run proof](middle26/README.md) checks C2.H3.H2 locally assuming the five-dimensional bound. The standalone candidate supplies hi5 and is above the default size limit.
+The [middle-run delivery](delivery17/MID26.md) passed with ten files using the incidence bound. No size exception is needed.
 
 The [13+13 deliveries](delivery17/) for C2.H2.H3 and C3.H3.H3 passed under the standard cap. Both use the original certificate data and two-stage classification.
 
@@ -77,11 +77,11 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 
 ## Remaining source proofs
 
-All 15 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
+All 14 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
-| Other C2 | 2 | 2 | See the pending C2 expressions in [the fixed ledger](FIXED.md). |
+| Other C2 | 1 | 1 | See the pending C2 expressions in [the fixed ledger](FIXED.md). |
 | Other C3 | 1 | 1 | See the pending C3 expressions in [the fixed ledger](FIXED.md). |
 | C4.H2 | 2 | 2 | Exclude the complement of the three checked tuples for even and odd budgets. |
 | C5 and C6 | 8 | 8 | Close both triangle lists and the first fork list per crossing. The checked transfers then handle the second fork list once the complete donor proof is inlined. |
@@ -102,7 +102,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C2.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L38) | C2.H2.H3 | [Accepted full tree](delivery17/) |
 | [C2.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L55) | C2.H2.H4 | [Accepted reduction and four complete proofs](center-split/) |
 | [C2.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L10) | C2.H3.H1 | Open |
-| [C2.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L27) | C2.H3.H2 | Open |
+| [C2.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L27) | C2.H3.H2 | [Accepted full tree](delivery17/MID26.md) |
 | [C3.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L11) | C2.H2.H1 | [Proof accepted](accepted/C3.H1.H1/verdict.json) |
 | [C3.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L22) | C3.H1.H2 | [Accepted bridge and four complete proofs](blocks24/) |
 | [C3.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L54) | C3.H1.H3 | [Accepted bridge and four complete proofs](blocks24/) |
