@@ -27,3 +27,17 @@ Use sparse paths checkpoints/q7-terminal and checkpoints/q7-derived/blocks24. Fr
 * [c3_block2_4](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279181) accepted · [receipt](c3_block2_4.json)
 
 [Coverage, donor equivalence and routing checks](routing-checks/) contain diagnostic audits and the three later interrupted jobs.
+
+## Verified delivery status
+
+Each original proposition needs its bridge and four complete children. Only accepted official receipts count. All runs used pinned proposed ancestors. Hold submission until the actual ancestors land unchanged.
+
+| Original | Accepted files | Outstanding check |
+|---|---|---|
+| C3.H1.H2 | Bridge and children 2–4 | Child 1, [job 159084865667](https://github.com/patriciomvera/snake_box/actions/runs/51478458868/job/159084865667) |
+| C3.H1.H3 | None | Representative child 3, [job 159075812602](https://github.com/patriciomvera/snake_box/actions/runs/51475740846/job/159075812602). Other children and bridge held |
+| C3.H1.H4 | Bridge and children 2–4 | Child 1, [job 159086994725](https://github.com/patriciomvera/snake_box/actions/runs/51479102363/job/159086994725) |
+
+The outstanding attempted jobs exited 137 within the 12 GiB, zero-swap scope. There is no definitive failing declaration in those logs. Neither the local component checks nor the separate conditional dispatch audits count as a complete proof. Preserve the accepted files. Isolate the peak during the full file before any further runner attempt.
+
+From the checkpoint root, verify with `python3 checkpoints/q7-derived/blocks24/verify.py`. Export only a complete family by passing its number and a fresh output directory as the two arguments. Only the four proofs and one reduction belong in a submission. No upstream submission has been made from this batch.
