@@ -4176,473 +4176,821 @@ theorem completeChart (D : Nat) (k : ℤ) (rows : List Item) (ts refs : List Nat
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
-def chunk9_0 : List Item := [
+def chunk9_0p0 : List Item := [
 (1782,8,0x15ceed5edffb9d2b4f7798,[]),
 (3702,7,0x5b35c6711d5b35ed39886f3bf77f7,[]),
 (525942,7,0x1dc33b9bfe1cc7790c6f1bf77ef,[]),
 (591462,4,0x7f734e377feef0ff778c,[]),
 (4854,8,0x15b5ef58,[]),
-(6774,7,0x1ad635886f5bf77f7,[]),
+(6774,7,0x1ad635886f5bf77f7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p0 : chunk9_0p0.all (routeTest 9) := by decide +kernel
+def chunk9_0p6 : List Item := [
 (529014,7,0xf5ffad6b1886fef,[]),
 (5094,4,0xd6b72d6e74,[]),
 (70374,4,0x15d6fddc3bdfd6b73,[]),
 (7014,4,0x355adedaf563bfde74,[]),
 (529254,4,0xd7b5eed7efb57dafbd74,[]),
-(72294,4,0x358cd7dadf758e7bb4fdf5ea5654af77fb52bda7ef3,[]),
+(72294,4,0x358cd7dadf758e7bb4fdf5ea5654af77fb52bda7ef3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p6 : chunk9_0p6.all (routeTest 9) := by decide +kernel
+def chunk9_0p12 : List Item := [
 (594534,4,0x1fd395f7bbda56ffefe9eb,[]),
 (131830,8,0x6f4aeea795dbdde6f58,[]),
 (133750,7,0xc439ace39ed6f5bf77f7,[]),
 (133990,4,0x2feb7e7cd677ff6b17f7794,[]),
 (656230,4,0x677daceffed6358f7794,[]),
-(262902,8,0x2aaeff9574f3fced6ef7798,[]),
+(262902,8,0x2aaeff9574f3fced6ef7798,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p12 : chunk9_0p12.all (routeTest 9) := by decide +kernel
+def chunk9_0p18 : List Item := [
 (264822,7,0x67335c661c7671846f3bf77f7,[15072000979388953737,12792831023284138377,7190401466651280777]),
 (265062,4,0xadfb5fe675bbabddffb5bcf17f7794,[]),
 (787302,4,0x33ced7995e67aefbfbfae9cf5e338f7794,[]),
 (1049334,8,0x6f4a5ef58,[]),
 (1051254,7,0xfe91cee33ed6f5bf77f7,[]),
-(1573494,7,0x308feb3ed6f5bf77ef,[]),
+(1573494,7,0x308feb3ed6f5bf77ef,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p18 : chunk9_0p18.all (routeTest 9) := by decide +kernel
+def chunk9_0p24 : List Item := [
 (1049574,4,0xee2defebdadbb73,[]),
 (1114854,4,0x1b5eb3656b5bd6e6c,[]),
 (1051494,4,0xfeab1fde39d6b31dfef3,[]),
 (1573734,4,0x18f6b3ed6facfbf3ead7bbfb58e67deb,[]),
 (1116774,4,0x1dd6baef37bfbb7dbfbb5dfde6c,[]),
-(1639014,4,0x3febd69ce7f5cadffdc73d6c,[]),
+(1639014,4,0x3febd69ce7f5cadffdc73d6c,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p24 : chunk9_0p24.all (routeTest 9) := by decide +kernel
+def chunk9_0p30 : List Item := [
 (16777974,8,0x35afed5596bd7fbb73,[]),
 (16779894,7,0xfeab1d56daf5ab186f5bf77f7,[11564334587211624585]),
 (17302134,7,0x3cca5feefe95cb6bde76f5bf77ef,[11584801996157387145]),
 (16778214,4,0xb575bdcbeedcffeff794,[6540132697933399065]),
 (16843494,4,0x77eed6f4baffcedee7ff778c,[5395938017382548505]),
-(16780134,4,0x1ab56b7addd2af77fbcffeff794,[6540124451596190745]),
+(16780134,4,0x1ab56b7addd2af77fbcffeff794,[6540124451596190745])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p30 : chunk9_0p30.all (routeTest 9) := by decide +kernel
+def chunk9_0p36 : List Item := [
 (17302374,4,0x3bed7cf7b574eb3befb57ae7affeff794,[12737688316123717785]),
 (16845414,4,0xefb56f7eefefffabcdd6ad9dfbfbeeade7ff778c,[12708248892297326745]),
 (17367654,4,0x1a739fe77d6e7b9b5eeffe73d7ff778c,[6499470009168051225]),
 (536871670,8,0xde95b5ef58,[]),
 (536873590,7,0x1cb6b1ac437adfbf7,[]),
-(537395830,7,0x308d3adad6310de3ef,[]),
+(537395830,7,0x308d3adad6310de3ef,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p36 : chunk9_0p36.all (routeTest 9) := by decide +kernel
+def chunk9_0p42 : List Item := [
 (536873830,4,0xd5afad46de75e78bfb94,[]),
 (537396070,4,0xd4a56f6b1ac7b94,[]),
 (537461350,4,0x1fefb97cd395ed638c,[]),
 (1073742582,8,0x34ad6d78,[]),
 (1073744502,7,0xd66b8c66bac4379df7f7,[12792831022210658697]),
-(1074266742,7,0x14feb08462dacd758c4379df7ef,[12790588018489995657,2698967935413867657]),
+(1074266742,7,0x14feb08462dacd758c4379df7ef,[12790588018489995657,2698967935413867657])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p42 : chunk9_0p42.all (routeTest 9) := by decide +kernel
+def chunk9_0p48 : List Item := [
 (1073744742,4,0x2b7adf558de78bf794,[]),
 (1074266982,4,0x359effb57daba7af19c7794,[]),
 (1074332262,4,0x1d73ddfd2f6b6bdca73d787f78c,[]),
 (37110,8,0x329d6f38,[]),
 (39030,7,0xce711ce217,[]),
-(561270,7,0x2b8f477ace710,[]),
+(561270,7,0x2b8f477ace710,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p48 : chunk9_0p48.all (routeTest 9) := by decide +kernel
+def chunk9_0p54 : List Item := [
 (39270,4,0xad6b7b6ab98de74,[])]
-def chunk9_1 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_0p54 : chunk9_0p54.all (routeTest 9) := by decide +kernel
+def chunk9_0 := chunk9_0p0 ++ chunk9_0p6 ++ chunk9_0p12 ++ chunk9_0p18 ++ chunk9_0p24 ++ chunk9_0p30 ++ chunk9_0p36 ++ chunk9_0p42 ++ chunk9_0p48 ++ chunk9_0p54
+theorem pieceschunk9_0 : chunk9_0.all (routeTest 9) := by
+  simp only [chunk9_0,List.all_append,okchunk9_0p0,okchunk9_0p6,okchunk9_0p12,okchunk9_0p18,okchunk9_0p24,okchunk9_0p30,okchunk9_0p36,okchunk9_0p42,okchunk9_0p48,okchunk9_0p54,Bool.and_self]
+def chunk9_1p0 : List Item := [
 (561510,4,0x33cefad1b5fb7aefbebefddbd574,[]),
 (626790,4,0xe777ac6549a73b9d539ed652b,[]),
 (1052918,8,0xca738,[]),
 (1054838,7,0x328e7b08e635dcef3bf77f7,[]),
 (1053158,4,0x11cefb8d676b,[]),
-(1055078,4,0x67f58fefddfef3,[]),
+(1055078,4,0x67f58fefddfef3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p0 : chunk9_1p0.all (routeTest 9) := by decide +kernel
+def chunk9_1p6 : List Item := [
 (1577318,4,0xcff18d773befdfddfdeb,[]),
 (8392950,8,0x194ef38,[]),
 (8394870,7,0x277aceb388e710,[]),
 (8917110,7,0xca7386ef59ce20f,[]),
 (8395110,4,0xcd63cceb9acc674,[]),
-(8917350,4,0x673bdf738ffbbc7f33dfeb3bcbd74,[]),
+(8917350,4,0x673bdf738ffbbc7f33dfeb3bcbd74,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p6 : chunk9_1p6.all (routeTest 9) := by decide +kernel
+def chunk9_1p12 : List Item := [
 (8460390,4,0x37bee71eef318ee77eeff7bee71ff77947c7b8ceeb1ec73acee93,[]),
 (16781558,8,0xda92b,[]),
 (16783478,7,0x3358eab6cdab186f3bf77f7,[]),
 (17305718,7,0x1aca72986f3bf77ef,[]),
 (16781798,4,0x16aee2dbff79fed74,[]),
-(16847078,4,0x33fdd76b,[]),
+(16847078,4,0x33fdd76b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p12 : chunk9_1p12.all (routeTest 9) := by decide +kernel
+def chunk9_1p18 : List Item := [
 (16783718,4,0x7eb7adfb6f563bfde74,[]),
 (17305958,4,0x2f6ae6b5efdf6af5bdfbd74,[]),
 (16848998,4,0x67d6ed6d5a6f9eed3f7a57cd6f77fb52bda7ef3,[]),
 (17371238,4,0x1a9fbd3ed7729dfdeb,[]),
 (134222070,8,0x194d338,[]),
-(134223990,7,0x5ab9c671ab66b1c439ee77f7,[]),
+(134223990,7,0x5ab9c671ab66b1c439ee77f7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p18 : chunk9_1p18.all (routeTest 9) := by decide +kernel
+def chunk9_1p24 : List Item := [
 (134746230,7,0xfc738ae310f77ef,[]),
 (134222310,4,0xceab6cdab1ac574,[]),
 (134287590,4,0x1df56face7b2f5b36bc7b7ad149f3b39d75bad652b,[]),
 (134224230,4,0x15bd6b7edbd58de74,[]),
 (134746470,4,0x6735eb9bdffadfed5f6af6ae6bd74,[]),
-(134289510,4,0x1da57beb76b6ad3beed3f7a56be6b7bfce1fff7796a56f3,[]),
+(134289510,4,0x1da57beb76b6ad3beed3f7a56be6b7bfce1fff7796a56f3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p24 : chunk9_1p24.all (routeTest 9) := by decide +kernel
+def chunk9_1p30 : List Item := [
 (134811750,4,0x67ae6b53f7f7f9d7bfaca5eb,[]),
 (536875254,8,0x194ef58,[]),
 (536877174,7,0xd6b1ac437adfbf7,[]),
 (537399414,7,0xd6b1886fef,[]),
 (536875494,4,0xd4b5bd6d74,[]),
-(536940774,4,0x1f76bdaddb6b,[]),
+(536940774,4,0x1f76bdaddb6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p30 : chunk9_1p30.all (routeTest 9) := by decide +kernel
+def chunk9_1p36 : List Item := [
 (536877414,4,0x1ab5af6d57598de74,[]),
 (537399654,4,0x1ad7ffeb3eb6d3d74,[]),
 (536942694,4,0x6a96f6b74fdddaf6ff5a5af3,[]),
 (537464934,4,0xfe9ca4fdffcebfaca5eb,[]),
 (150995190,8,0x1dadbb6ac5b16bb328a97dadbd6ac5d273569,[]),
-(150997110,7,0x19eda95679bdad99d77ad58d628e3bdc6f7f7,[11564334587077407369,13869577262405604489]),
+(150997110,7,0x19eda95679bdad99d77ad58d628e3bdc6f7f7,[11564334587077407369,13869577262405604489])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p36 : chunk9_1p36.all (routeTest 9) := by decide +kernel
+def chunk9_1p42 : List Item := [
 (150997350,4,0xcf6d5bd6e992abfb79314dbf5eb6f3bbbd76f794,[3793531211777483289,5963665898316022809]),
 (151519590,4,0x1df67fd69ef6ab9b5b35f6ab5ebfbbdf6f794,[12737688315989500569,15033923792065053849]),
 (553648374,8,0x6f5ada92b,[]),
 (553650294,7,0x355b56358a37adfbf7,[]),
 (553648614,4,0x2b6d6daeded7177b94,[]),
-(553650534,4,0xadad7b5ed58cade75e7777b94,[]),
+(553650534,4,0xadad7b5ed58cade75e7777b94,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p42 : chunk9_1p42.all (routeTest 9) := by decide +kernel
+def chunk9_1p48 : List Item := [
 (554172774,4,0x1e7deb66b95e73eb673d7777b94,[]),
 (1610612982,8,0x194e778,[]),
 (1610614902,7,0x359c231b8eff7,[]),
 (1610615142,4,0x2b7dc67bc5f94,[]),
 (1611137382,4,0x65abdbd7bc676fbe394,[]),
-(37558,6,0x5ef588f672d5b10,[]),
+(37558,6,0x5ef588f672d5b10,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p48 : chunk9_1p48.all (routeTest 9) := by decide +kernel
+def chunk9_1p54 : List Item := [
 (39478,6,0x37df6212b5ec7,[])]
-def chunk9_2 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_1p54 : chunk9_1p54.all (routeTest 9) := by decide +kernel
+def chunk9_1 := chunk9_1p0 ++ chunk9_1p6 ++ chunk9_1p12 ++ chunk9_1p18 ++ chunk9_1p24 ++ chunk9_1p30 ++ chunk9_1p36 ++ chunk9_1p42 ++ chunk9_1p48 ++ chunk9_1p54
+theorem pieceschunk9_1 : chunk9_1.all (routeTest 9) := by
+  simp only [chunk9_1,List.all_append,okchunk9_1p0,okchunk9_1p6,okchunk9_1p12,okchunk9_1p18,okchunk9_1p24,okchunk9_1p30,okchunk9_1p36,okchunk9_1p42,okchunk9_1p48,okchunk9_1p54,Bool.and_self]
+def chunk9_2p0 : List Item := [
 (561718,6,0x2cecef5856ad886b12d621857ac7,[]),
 (627238,4,0xff95ea5ada728fcf6f4ed28fcf2ac6,[]),
 (135862,6,0x3d6b56bdadde5b5bd6b53bd6,[]),
 (137782,6,0x765fb3bf6beac7,[]),
 (660022,6,0x577d673dc7,[]),
-(201382,4,0x3aed6e8af5b9ff6b6b,[]),
+(201382,4,0x3aed6e8af5b9ff6b6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p0 : chunk9_2p0.all (routeTest 9) := by decide +kernel
+def chunk9_2p6 : List Item := [
 (725542,4,0x76bee77de777b7fb7fd673ce6,[]),
 (266934,6,0x1dac42aeeff79aa9d0fdb5efbb6b,[]),
 (268854,6,0x7759dfdd6be6b8743e7,[]),
 (791094,6,0xee54efd9cfee9c7,[4891658004552828105]),
 (332454,4,0x1d5ee7fbf6b9e7e7f5ceb6b,[]),
-(856614,4,0x1df73bef3a9dedfede73ce6,[]),
+(856614,4,0x1df73bef3a9dedfede73ce6,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p6 : chunk9_2p6.all (routeTest 9) := by decide +kernel
+def chunk9_2p12 : List Item := [
 (1053366,6,0x16ffb4eddb73,[]),
 (1055286,6,0xecbeeb5ec7,[]),
 (1577526,6,0x15d53bf673dc7,[]),
 (1053606,4,0x5bdadbb73,[]),
 (1118886,4,0xb675b76b73,[]),
-(1055526,4,0x2e695bdbfbaf3,[]),
+(1055526,4,0x2e695bdbfbaf3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p12 : chunk9_2p12.all (routeTest 9) := by decide +kernel
+def chunk9_2p18 : List Item := [
 (1577766,4,0x3cea77b7fb7b5f73ce6,[]),
 (1120806,4,0xb9a56f6feed58dd37ef3,[]),
 (1643046,4,0xd7de753bdbfdbfe73ce6,[]),
 (8393398,6,0xbdeb0e5db10,[]),
 (8395318,6,0x12d6359d5b128c358c4212d79c7,[]),
-(8917558,6,0xcdb5f429cfee9c7,[]),
+(8917558,6,0xcdb5f429cfee9c7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p18 : chunk9_2p18.all (routeTest 9) := by decide +kernel
+def chunk9_2p24 : List Item := [
 (8393638,4,0x19b6b7397ad4,[]),
 (8458918,4,0xebbdade55aceb6b,[]),
 (8395558,4,0x35a960f397ad4,[]),
 (8917798,4,0x6bfcf39e7efad4,[]),
 (8460838,4,0xf539ed4bfbd29db539e7ce9ca77b5297ad9ff7f8e78e6,[14587728229865152601]),
-(8983078,4,0xed7dcf3f3da7395c73ce6,[14569784200103503961]),
+(8983078,4,0xed7dcf3f3da7395c73ce6,[14569784200103503961])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p24 : chunk9_2p24.all (routeTest 9) := by decide +kernel
+def chunk9_2p30 : List Item := [
 (536875702,6,0xbdeb0e5db10,[]),
 (536877622,6,0xfd9dfb5ec7,[]),
 (537399862,6,0x2bd673dc7,[]),
 (536941222,4,0x2c6ffb5b76b73,[]),
 (537465382,4,0xefe9ce79ffed39cab7fd673ce6,[]),
-(1073746614,6,0x6b6bc6a515db10,[]),
+(1073746614,6,0x6b6bc6a515db10,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p30 : chunk9_2p30.all (routeTest 9) := by decide +kernel
+def chunk9_2p36 : List Item := [
 (1073748534,6,0x10959d5b5ec7,[]),
 (1074270774,6,0xab39e8d7dc7,[281097886032282825]),
 (1073812134,4,0x2d5d6eeed6773,[]),
 (1074336294,4,0x51dafb9cafbcff776bf72adf73ce6,[]),
 (537002678,6,0x358a4b08f63586291ed6292d618a47ace,[]),
-(537004598,6,0x1b979dfb5ec7,[]),
+(537004598,6,0x1b979dfb5ec7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p36 : chunk9_2p36.all (routeTest 9) := by decide +kernel
+def chunk9_2p42 : List Item := [
 (1073873590,6,0x4f3fe69d3b6179ff3565bb08,[]),
 (1073875510,6,0x39c97ed277ed7ec2c7,[]),
 (1311414,6,0x4f1b9e113dffddfee7f5ab0bd618a45bce,[]),
 (1313334,6,0x3be75bf7af61ecbbe7,[]),
 (1835574,6,0x66edefe6ca77dcfea1c7,[5630257689117412425]),
-(1311654,4,0xcf3b3bee3d9abfec77f6b,[]),
+(1311654,4,0xcf3b3bee3d9abfec77f6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p42 : chunk9_2p42.all (routeTest 9) := by decide +kernel
+def chunk9_2p48 : List Item := [
 (1376934,4,0x1a7397bd7d6a579cc,[13260925283833395225]),
 (1313574,4,0xf31d9ffbf977ee7edbdbfff37bb8e6,[]),
 (1835814,4,0x34efb9acf33ee79f9cd7dfd7b8e6,[12808602692945621145]),
 (1378854,4,0x6766e73f9cc,[]),
 (1901094,4,0x3396f3bdcc,[13258674033775523865]),
-(537133750,6,0x73149e11cc43d3c6b0c5235cc538bd618a45bce,[]),
+(537133750,6,0x73149e11cc43d3c6b0c5235cc538bd618a45bce,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p48 : chunk9_2p48.all (routeTest 9) := by decide +kernel
+def chunk9_2p54 : List Item := [
 (537135670,6,0x6fceb5ed883be7,[])]
-def chunk9_3 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_2p54 : chunk9_2p54.all (routeTest 9) := by decide +kernel
+def chunk9_2 := chunk9_2p0 ++ chunk9_2p6 ++ chunk9_2p12 ++ chunk9_2p18 ++ chunk9_2p24 ++ chunk9_2p30 ++ chunk9_2p36 ++ chunk9_2p42 ++ chunk9_2p48 ++ chunk9_2p54
+theorem pieceschunk9_2 : chunk9_2.all (routeTest 9) := by
+  simp only [chunk9_2,List.all_append,okchunk9_2p0,okchunk9_2p6,okchunk9_2p12,okchunk9_2p18,okchunk9_2p24,okchunk9_2p30,okchunk9_2p36,okchunk9_2p42,okchunk9_2p48,okchunk9_2p54,Bool.and_self]
+def chunk9_3p0 : List Item := [
 (537657910,6,0xdeff653bee7a1c7,[]),
 (537723430,4,0xf719cb79dcc,[]),
 (1074004662,6,0x3bccbb73c55535f7995bb08,[]),
 (1074006582,6,0xee62ee3335c42f5c43e7,[2713950980362342857,11255205242809708617,11111103248906937417]),
 (1074528822,6,0xed788cd54efb9ecea1c7,[1023075270317395017]),
-(1074594342,4,0xe3396e73cec,[]),
+(1074594342,4,0xe3396e73cec,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p0 : chunk9_3p0.all (routeTest 9) := by decide +kernel
+def chunk9_3p6 : List Item := [
 (9437878,6,0x4b088635ed6212d618a45bce,[]),
 (9439798,6,0xefb588c256f3dd856b08979c7,[]),
 (9962038,6,0xefb08539fa469c7,[]),
 (9440038,4,0x3fe9798eeead289ed9d7b5989f99f49c6,[]),
 (9962278,4,0x69de6b1cf3bceaf3dc6,[]),
-(10027558,4,0x1cb76b8f3bdcc,[]),
+(10027558,4,0x1cb76b8f3bdcc,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p6 : chunk9_3p6.all (routeTest 9) := by decide +kernel
+def chunk9_3p12 : List Item := [
 (17826486,6,0x6ef29efd6f7f6f56e6e,[]),
 (17828406,6,0x25df3ae7,[]),
 (18350646,6,0x1653bee7f5c7,[]),
 (17892006,4,0x37adb9cb579cc,[]),
 (18416166,4,0x19cb3bdcc,[]),
-(135266998,6,0x1896110f2b1ac3148c4b93d618a45bce,[6098784332481872201]),
+(135266998,6,0x1896110f2b1ac3148c4b93d618a45bce,[6098784332481872201])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p12 : chunk9_3p12.all (routeTest 9) := by decide +kernel
+def chunk9_3p18 : List Item := [
 (135268918,6,0xef9dfb5ec7,[6098776086144663881,3793531211793211721]),
 (135791158,6,0x3965391e73edeea1c7,[]),
 (135267238,4,0x16b3edaf5a3336a72f19dabc5bfe3ed19f9cc,[5828568354902556761,3523323480551104601]),
 (135332518,4,0x1d59b9ee69dfe5b4b579cc,[3552461913069853721]),
 (135856678,4,0xef4ce3bdcc,[]),
-(537920182,6,0x6ef29ebded6dea56e6e,[]),
+(537920182,6,0x6ef29ebded6dea56e6e,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p18 : chunk9_3p18.all (routeTest 9) := by decide +kernel
+def chunk9_3p24 : List Item := [
 (537922102,6,0x4bceb5ec7,[]),
 (538444342,6,0xb29df73dc7,[]),
 (537920422,4,0x16f6b6cf3b73,[]),
 (537985702,4,0xdaf5b5a9cc,[]),
 (537922342,4,0xb3ae6b6ada8baf3,[]),
-(538444582,4,0x73b56f7d8e79f1a7effe7b8e6,[]),
+(538444582,4,0x73b56f7d8e79f1a7effe7b8e6,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p24 : chunk9_3p24.all (routeTest 9) := by decide +kernel
+def chunk9_3p30 : List Item := [
 (537987622,4,0x7b56b9dcc,[]),
 (538509862,4,0x397a79dcc,[]),
 (1074791094,6,0x421db55b73,[]),
 (1074793014,6,0x19966d275af9c7ec7,[]),
 (1075315254,6,0x3f64594efb9ecea1c7,[1019697570596867145]),
-(1074791334,4,0xfe6badbb73,[]),
+(1074791334,4,0xfe6badbb73,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p30 : chunk9_3p30.all (routeTest 9) := by decide +kernel
+def chunk9_3p36 : List Item := [
 (1074856614,4,0xd2f39b696a5a9cc,[13260925282759915545]),
 (1074793254,4,0xb3bf737f36d7f598baf3,[]),
 (1075315494,4,0x188b5df7358e79dd9eb7bf73ce6,[12808602691872141465]),
 (1074858534,4,0x6d3adb75cec,[12775798762465539225]),
 (1075380774,4,0x19cb6fdce73cec,[13258674032702044185]),
-(1610613430,6,0x2d6ec5b10,[]),
+(1610613430,6,0x2d6ec5b10,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p36 : chunk9_3p36.all (routeTest 9) := by decide +kernel
+def chunk9_3p42 : List Item := [
 (1610615350,6,0x1d5b5ec7,[]),
 (1611137590,6,0x55bee7a1c7,[]),
 (1611203110,4,0x38dc72f8e73cec,[]),
 (38070,6,0x517bce25e96e71cdb10,[]),
 (39990,6,0x37df6212b5ec7,[]),
-(562230,6,0x11d6f384e6d887f388e710cfec7,[]),
+(562230,6,0x11d6f384e6d887f388e710cfec7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p42 : chunk9_3p42.all (routeTest 9) := by decide +kernel
+def chunk9_3p48 : List Item := [
 (627750,4,0x15f52dfb73bade3293f379be527e26c6,[]),
 (1053878,6,0x1bdeff19dbbd86f7f1cdb73,[]),
 (1055798,6,0x465676ff6beac7,[]),
 (1578038,6,0x3aefd9df7b6cdee7e7,[]),
 (1054118,4,0xb773b8e773,[]),
-(1119398,4,0x5b59df71ebb7bfce773,[]),
+(1119398,4,0x5b59df71ebb7bfce773,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p48 : chunk9_3p48.all (routeTest 9) := by decide +kernel
+def chunk9_3p54 : List Item := [
 (1056038,4,0xb9a4edfef3,[])]
-def chunk9_4 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_3p54 : chunk9_3p54.all (routeTest 9) := by decide +kernel
+def chunk9_3 := chunk9_3p0 ++ chunk9_3p6 ++ chunk9_3p12 ++ chunk9_3p18 ++ chunk9_3p24 ++ chunk9_3p30 ++ chunk9_3p36 ++ chunk9_3p42 ++ chunk9_3p48 ++ chunk9_3p54
+theorem pieceschunk9_3 : chunk9_3.all (routeTest 9) := by
+  simp only [chunk9_3,List.all_append,okchunk9_3p0,okchunk9_3p6,okchunk9_3p12,okchunk9_3p18,okchunk9_3p24,okchunk9_3p30,okchunk9_3p36,okchunk9_3p42,okchunk9_3p48,okchunk9_3p54,Bool.and_self]
+def chunk9_4p0 : List Item := [
 (1578278,4,0xf3bbdbfd9df7f8e6,[]),
 (1121318,4,0xcfee6ebb7fcd8dd37ef3,[]),
 (1643558,4,0x2ddcfde777b7fb77f97f8e6,[12413085820538505241]),
 (8393910,6,0xa2f79c6f315db10,[]),
 (8395830,6,0x8c738ce6d894614ce239c4252ff9c7,[6492468868888789449]),
-(8918070,6,0x3bcf6b79c2739b620e7a327,[]),
+(8918070,6,0x3bcf6b79c2739b620e7a327,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p0 : chunk9_4p0.all (routeTest 9) := by decide +kernel
+def chunk9_4p6 : List Item := [
 (8394150,4,0x2d9deb3397ad4,[]),
 (8459430,4,0x1cc6bdf6e7b9de939d676b,[]),
 (8396070,4,0x6759960f397ad4,[]),
 (8918310,4,0x33cf7b8e79f51efad4,[]),
 (8461350,4,0x7a92d6f7ca5bfe777f9e7bd6a71cf3f33fde9d994bd6c78e6,[11918215428194230809]),
-(8983590,4,0xe77facf3796a5e7e6f3feb7b6ca5d97f8e6,[]),
+(8983590,4,0xe77facf3796a5e7e6f3feb7b6ca5d97f8e6,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p6 : chunk9_4p6.all (routeTest 9) := by decide +kernel
+def chunk9_4p12 : List Item := [
 (536876214,6,0x33b5e3315db10,[]),
 (536878134,6,0x1884adfb5ec7,[]),
 (537400374,6,0x3d673ddecdbe7,[]),
 (536876454,4,0x19b6e7297ad4,[]),
 (536941734,4,0x16cee91cdb73,[]),
-(536878374,4,0xd73ded4,[]),
+(536878374,4,0xd73ded4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p12 : chunk9_4p12.all (routeTest 9) := by decide +kernel
+def chunk9_4p18 : List Item := [
 (537400614,4,0x6b65e73fad4,[]),
 (536943654,4,0x2d5a5ae6ddb5f35af3,[]),
 (537465894,4,0x14b67f9b3cfbcbbdf4d9d6cbce6,[]),
 (9438390,6,0x6af38de52bde708,[]),
 (9440310,6,0xedb7ace2516f239c23da8e5b84e708979c7,[]),
-(9962550,6,0x1df6b10665bddfed94a3cecbf0873727,[]),
+(9962550,6,0x1df6b10665bddfed94a3cecbf0873727,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p18 : chunk9_4p18.all (routeTest 9) := by decide +kernel
+def chunk9_4p24 : List Item := [
 (9440550,4,0x3d994b5163ad289edacf3dacc7d9938e6,[]),
 (9962790,4,0x79cc6e5bfff52d639e7ef9cd73ce6,[]),
 (10028070,4,0x1fceb9ab5e78dcb5e73bdcc,[]),
 (17826998,6,0xf5bceeff76ba3ee73773,[6675240686722007881]),
 (17828918,6,0x1dcf656fbae7,[6675232440384799561]),
-(18351158,6,0xdf759dbbf673d0dee7e7,[]),
+(18351158,6,0xdf759dbbf673d0dee7e7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p24 : chunk9_4p24.all (routeTest 9) := by decide +kernel
+def chunk9_4p30 : List Item := [
 (17892518,4,0x7db9de57fb7f7b9f9cc,[]),
 (18416678,4,0x6eb7eb737ed73cec,[]),
 (135267510,6,0x778b739baf5b194b57e6fb9ecbb08,[6098782133458616649]),
 (135269430,6,0x1d8b732fd9dfb5ec7,[6098773887121408329,5963665898331750729]),
 (135791670,6,0x1d4f7eeb36fc73db9c5907,[15169023534533232969]),
-(135267750,4,0xef92d765af9479acf6d5ef3319f2398adf3bdbf15bfadef9cc,[5828566155879301209]),
+(135267750,4,0xef92d765af9479acf6d5ef3319f2398adf3bdbf15bfadef9cc,[5828566155879301209])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p30 : chunk9_4p30.all (routeTest 9) := by decide +kernel
+def chunk9_4p36 : List Item := [
 (135333030,4,0xeb56dcf1f7e2d315bf375a7adef9cc,[3552461913069853209]),
 (135857190,4,0x3ae6af31e39b1c5dad73cec,[]),
 (537920694,6,0x19c236e45b73,[]),
 (537922614,6,0x1297eceb5ec7,[]),
 (538444854,6,0xdfdd673f2ec23e7,[]),
-(537920934,4,0x5b3bf6b3173773,[]),
+(537920934,4,0x5b3bf6b3173773,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p36 : chunk9_4p36.all (routeTest 9) := by decide +kernel
+def chunk9_4p42 : List Item := [
 (537986214,4,0x6bb2bcdb7b9f9cc,[]),
 (537922854,4,0xb5ae6b6ad98baf3,[]),
 (538445094,4,0x798efe5ac73cfe779ae7e4e6,[]),
 (537988134,4,0x3d975bf675cec,[]),
 (538510374,4,0x1bdf7657efb9ad73cec,[]),
-(1074791606,6,0xba319db519c5b73,[]),
+(1074791606,6,0xba319db519c5b73,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p42 : chunk9_4p42.all (routeTest 9) := by decide +kernel
+def chunk9_4p48 : List Item := [
 (1074793526,6,0x335fe5b843ad7cfec7,[]),
 (1075315766,6,0x9c42d9c21f8467e7,[]),
 (1074791846,4,0xfa73dcee31cb773,[]),
 (1074857126,4,0x1b5e539b677b9adcc,[]),
 (1074793766,4,0x5ab1fdcd2ebaf3,[]),
-(1075316006,4,0x1cc6ff1dcb1ccfbcfd73b2d7e4e6,[]),
+(1075316006,4,0x1cc6ff1dcb1ccfbcfd73b2d7e4e6,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p48 : chunk9_4p48.all (routeTest 9) := by decide +kernel
+def chunk9_4p54 : List Item := [
 (1074859046,4,0x3b977edd4ffad75cec,[])]
-def chunk9_5 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_4p54 : chunk9_4p54.all (routeTest 9) := by decide +kernel
+def chunk9_4 := chunk9_4p0 ++ chunk9_4p6 ++ chunk9_4p12 ++ chunk9_4p18 ++ chunk9_4p24 ++ chunk9_4p30 ++ chunk9_4p36 ++ chunk9_4p42 ++ chunk9_4p48 ++ chunk9_4p54
+theorem pieceschunk9_4 : chunk9_4.all (routeTest 9) := by
+  simp only [chunk9_4,List.all_append,okchunk9_4p0,okchunk9_4p6,okchunk9_4p12,okchunk9_4p18,okchunk9_4p24,okchunk9_4p30,okchunk9_4p36,okchunk9_4p42,okchunk9_4p48,okchunk9_4p54,Bool.and_self]
+def chunk9_5p0 : List Item := [
 (1075381286,4,0x7f7ed5e7bf6e5ad73cec,[]),
 (1610613942,6,0x1b5e3315db10,[]),
 (1610615862,6,0x15cda2dc21d5b5ec7,[]),
 (1611138102,6,0x62d4cbb087d188a23e7,[11278476405869037897,11137738917546477897]),
 (1611203622,4,0xa35e6737365b9b76bcec,[]),
-(1085622,6,0x19c6f198db73,[]),
+(1085622,6,0x19c6f198db73,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p0 : chunk9_5p0.all (routeTest 9) := by decide +kernel
+def chunk9_5p6 : List Item := [
 (1087542,6,0x1ec4256beac7,[]),
 (1609782,6,0x4e71676f59c292896f59d630857ac7,[]),
 (1085862,4,0x16d677d8e773,[]),
 (1151142,4,0x2dbf471ace773,[]),
 (1087782,4,0x6b6adacc6f3,[]),
-(1610022,4,0x15eb6ffe3f6fbd2afeb78e6,[]),
+(1610022,4,0x15eb6ffe3f6fbd2afeb78e6,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p6 : chunk9_5p6.all (routeTest 9) := by decide +kernel
+def chunk9_5p12 : List Item := [
 (1153062,4,0xdffc6ecbd6b1af3,[]),
 (1675302,4,0xb773ad652776757b79daca4e6,[12413085820538473497]),
 (16814262,6,0xddb73,[]),
 (16816182,6,0x1e8c256beac7,[]),
 (17338422,6,0x1e4a14ef5eda96b29ad21257ac7,[]),
-(16814502,4,0x19dda7297ad4,[]),
+(16814502,4,0x19dda7297ad4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p12 : chunk9_5p12.all (routeTest 9) := by decide +kernel
+def chunk9_5p18 : List Item := [
 (16879782,4,0x2dbedb73,[]),
 (16816422,4,0x63ded4,[]),
 (17338662,4,0x15aa9ad58d6e7bfad4,[]),
 (16881702,4,0x46b4b5cd2f5bf535af3,[]),
 (17403942,4,0xff95ea59493bb5e76527f2ac6,[]),
-(536907958,6,0x6b198db10,[]),
+(536907958,6,0x6b198db10,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p18 : chunk9_5p18.all (routeTest 9) := by decide +kernel
+def chunk9_5p24 : List Item := [
 (536909878,6,0xf6212b5ec7,[]),
 (537432118,6,0x3b79d6149b621896b1057ac7,[]),
 (536910118,4,0x6ab73ded4,[]),
 (537432358,4,0x34af56e7bfad4,[]),
 (537497638,4,0x3f9f2bd4b69ca49dd9d7b5949f99f2ac6,[]),
-(1073778870,6,0x19c6b798db10,[]),
+(1073778870,6,0x19c6b798db10,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p24 : chunk9_5p24.all (routeTest 9) := by decide +kernel
+def chunk9_5p30 : List Item := [
 (1073780790,6,0x7612b5ec7,[]),
 (1074303030,6,0xedeb38526d886239c42c7,[]),
 (1073781030,4,0x193ded4,[]),
 (1074303270,4,0xcc6b73ded4,[]),
 (1074368550,4,0x14b6b34b6b2972927bbadacdedaca4e6,[]),
-(17830070,6,0x6f6b,[]),
+(17830070,6,0x6f6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p30 : chunk9_5p30.all (routeTest 9) := by decide +kernel
+def chunk9_5p36 : List Item := [
 (17831990,6,0x97656fbae7,[]),
 (17830310,4,0x1dbcff6b,[]),
 (17832230,4,0x695bdbfbaf3,[]),
 (18354470,4,0x7994ef6ff6f38dd37deb,[]),
 (135270582,6,0x69cab632993b08,[]),
-(135272502,6,0x7632fd9dfb5ec7,[]),
+(135272502,6,0x7632fd9dfb5ec7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p36 : chunk9_5p36.all (routeTest 9) := by decide +kernel
+def chunk9_5p42 : List Item := [
 (135270822,4,0xdeb65da56b598f73e35b2e7ca2b,[]),
 (135272742,4,0xb9fb6f66d175ce6,[]),
 (135794982,4,0x3ceaff9d6967bfbfacd73ce6,[]),
 (537923766,6,0x16dbb6b,[]),
 (537925686,6,0x97eceb5ec7,[]),
-(537924006,4,0x3b76f6b6b,[]),
+(537924006,4,0x3b76f6b6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p42 : chunk9_5p42.all (routeTest 9) := by decide +kernel
+def chunk9_5p48 : List Item := [
 (537925926,4,0x5cd6d5b598baf3,[]),
 (538448166,4,0x79b7ff3ada719eb,[]),
 (1074794678,6,0x2adb93b6b,[]),
 (1074796598,6,0x663843ad7cfec7,[]),
 (1074794918,4,0x11ced39ee76b,[]),
-(1074796838,4,0x693af3,[]),
+(1074796838,4,0x693af3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p48 : chunk9_5p48.all (routeTest 9) := by decide +kernel
+def chunk9_5p54 : List Item := [
 (1075319078,4,0x79adf719eb,[])]
-def chunk9_6 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_5p54 : chunk9_5p54.all (routeTest 9) := by decide +kernel
+def chunk9_5 := chunk9_5p0 ++ chunk9_5p6 ++ chunk9_5p12 ++ chunk9_5p18 ++ chunk9_5p24 ++ chunk9_5p30 ++ chunk9_5p36 ++ chunk9_5p42 ++ chunk9_5p48 ++ chunk9_5p54
+theorem pieceschunk9_5 : chunk9_5.all (routeTest 9) := by
+  simp only [chunk9_5,List.all_append,okchunk9_5p0,okchunk9_5p6,okchunk9_5p12,okchunk9_5p18,okchunk9_5p24,okchunk9_5p30,okchunk9_5p36,okchunk9_5p42,okchunk9_5p48,okchunk9_5p54,Bool.and_self]
+def chunk9_6p0 : List Item := [
 (25170102,6,0x2adbca76b,[]),
 (25172022,6,0x795094256b7a4f75a598aadaf66d186a12d79c7,[6492468868872013257]),
 (25694262,6,0x3dfeb728539e7,[]),
 (25170342,4,0xad1adbce9d397ad4,[6492468868872014937]),
 (25235622,4,0x677aca76b,[]),
-(25172262,4,0x1bfaf48f397ad4,[]),
+(25172262,4,0x1bfaf48f397ad4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p0 : chunk9_6p0.all (routeTest 9) := by decide +kernel
+def chunk9_6p6 : List Item := [
 (25694502,4,0x1e6b6d3cffbce79df1efad4,[]),
 (25237542,4,0x1ea6f94b79bbcb7fbd29d6dff6af39e7ce9ca77b5297ad9e779bff8e6,[11846162232202813977]),
 (25759782,4,0x1cf33b5e725eb,[]),
 (545263798,6,0x1ad63794bb6b,[]),
 (545265718,6,0x4b58d5b128c358c4212d79c7,[]),
-(545787958,6,0xc214e7e9c7,[]),
+(545787958,6,0xc214e7e9c7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p6 : chunk9_6p6.all (routeTest 9) := by decide +kernel
+def chunk9_6p12 : List Item := [
 (545265958,4,0x6b52c1ed4,[]),
 (545788198,4,0xd73ce79ed4,[]),
 (545331238,4,0x533b97f7a53b0a73cfa729ded4a5eb6358e78e6,[]),
 (1082134710,6,0x6738de32993b6b,[]),
 (1082136630,6,0x8e719deb36c4a30a6718849c7,[]),
-(1082658870,6,0x754e7e5c7,[]),
+(1082658870,6,0x754e7e5c7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p12 : chunk9_6p12.all (routeTest 9) := by decide +kernel
+def chunk9_6p18 : List Item := [
 (1082136870,4,0x19b6b35b6b31ac4f4,[]),
 (1082659110,4,0xce5d2576dd73cf4,[]),
 (1082202150,4,0x9525baef52b514ecabae79faed6b3b54a56928e6,[]),
 (150999222,6,0x490f5ad5ff56179214b921ebfd64b53bd6,[6069905659569327177]),
 (151001142,6,0x1d9465fb3abeb5ec7,[]),
-(151523382,6,0x3adf59e7,[6067654409511455817]),
+(151523382,6,0x3adf59e7,[6067654409511455817])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p18 : chunk9_6p18.all (routeTest 9) := by decide +kernel
+def chunk9_6p24 : List Item := [
 (150999462,4,0x7df535ab397ad4,[]),
 (151064742,4,0x23df7549d52d5bfac6379d7ff8ceeb52b,[3484912041827895897,5816648549332814937]),
 (151001382,4,0x63ded4,[]),
 (151523622,4,0xfd4d6fb9e73fad4,[]),
 (151066662,4,0xb59deefeb4b5cf5bcbfebd8e6,[]),
-(151588902,4,0x1cf3ba2dff9c9b3ce6,[3770820799110466137]),
+(151588902,4,0x1cf3ba2dff9c9b3ce6,[3770820799110466137])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p24 : chunk9_6p24.all (routeTest 9) := by decide +kernel
+def chunk9_6p30 : List Item := [
 (553652406,6,0xb6f6b,[]),
 (553654326,6,0x12fd9dfb5ec7,[]),
 (554176566,6,0xaf59e7,[]),
 (553652646,4,0x6b769cad4,[]),
 (553717926,4,0x16ddb6b,[]),
-(553654566,4,0x31ed4,[]),
+(553654566,4,0x31ed4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p30 : chunk9_6p30.all (routeTest 9) := by decide +kernel
+def chunk9_6p36 : List Item := [
 (554176806,4,0x1ace79ed4,[]),
 (553719846,4,0xb5696b9b7ff5b5f35af3,[]),
 (554242086,4,0x39e677bee4d9eb,[]),
 (1090523318,6,0xab6f6b,[]),
 (1090525238,6,0x212b3ad7fd6c7,[]),
-(1091047478,6,0xeab2e559e7,[]),
+(1091047478,6,0xeab2e559e7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p36 : chunk9_6p36.all (routeTest 9) := by decide +kernel
+def chunk9_6p42 : List Item := [
 (1090523558,4,0x2d5ceeae9cad4,[]),
 (1090588838,4,0x33bb576b,[]),
 (1090525478,4,0x6b5cf4,[]),
 (1091047718,4,0xd6ad9d5b3cf4,[]),
 (1090590758,4,0x5b3befeb4b5cd6adbf5b1af3,[]),
-(1091112998,4,0x353f79bb5fb9df4d9eb,[]),
+(1091112998,4,0x353f79bb5fb9df4d9eb,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p42 : chunk9_6p42.all (routeTest 9) := by decide +kernel
+def chunk9_6p48 : List Item := [
 (671092918,6,0x93b1a75b10,[]),
 (671094838,6,0x111fd9d8b5ec7,[]),
 (671617078,6,0x7adf73dc7,[]),
 (671093158,4,0xd5bd397ad4,[]),
 (671158438,4,0x1bdaf19ca49bced652b,[]),
-(671095078,4,0xd73ded4,[]),
+(671095078,4,0xd73ded4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p48 : chunk9_6p48.all (routeTest 9) := by decide +kernel
+def chunk9_6p54 : List Item := [
 (671617318,4,0x68d6fb9e73fad4,[])]
-def chunk9_7 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_6p54 : chunk9_6p54.all (routeTest 9) := by decide +kernel
+def chunk9_6 := chunk9_6p0 ++ chunk9_6p6 ++ chunk9_6p12 ++ chunk9_6p18 ++ chunk9_6p24 ++ chunk9_6p30 ++ chunk9_6p36 ++ chunk9_6p42 ++ chunk9_6p48 ++ chunk9_6p54
+theorem pieceschunk9_6 : chunk9_6.all (routeTest 9) := by
+  simp only [chunk9_6,List.all_append,okchunk9_6p0,okchunk9_6p6,okchunk9_6p12,okchunk9_6p18,okchunk9_6p24,okchunk9_6p30,okchunk9_6p36,okchunk9_6p42,okchunk9_6p48,okchunk9_6p54,Bool.and_self]
+def chunk9_7p0 : List Item := [
 (671160358,4,0xb5ab4b5ceeadffebd8e6,[]),
 (671682598,4,0x7dce79ddcd79c9b3ce6,[]),
 (1207963830,6,0x19c4b3155b10,[]),
 (1207965750,6,0x563843ab6be6c7,[]),
 (1208487990,6,0xab39f5a61c7,[]),
-(1207964070,4,0xcd6729cad4,[]),
+(1207964070,4,0xcd6729cad4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p0 : chunk9_7p0.all (routeTest 9) := by decide +kernel
+def chunk9_7p6 : List Item := [
 (1208029350,4,0x1dcc6b9adf35cd6f6a293ad67adae52b,[]),
 (1207965990,4,0xd6b5cf4,[]),
 (1208488230,4,0x372b9b3bf5b3cf4,[12808602691738968729]),
 (1208031270,4,0xfd6d6efeb4b5cf6fe715b5ce6,[]),
 (1208553510,4,0xe6a5e7765c9b3ce6,[]),
-(1610617014,6,0x2db93b6b,[]),
+(1610617014,6,0x2db93b6b,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p6 : chunk9_7p6.all (routeTest 9) := by decide +kernel
+def chunk9_7p12 : List Item := [
 (1610618934,6,0xc21d5b5ec7,[]),
 (1611141174,6,0x2ace7fdc7,[]),
 (1610617254,4,0x199cad4,[]),
 (1610682534,4,0x5dd9ddb6b,[]),
 (1610619174,4,0xd6b5cf4,[]),
-(1611141414,4,0xcd9d8b3cf4,[]),
+(1611141414,4,0xcd9d8b3cf4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p12 : chunk9_7p12.all (routeTest 9) := by decide +kernel
+def chunk9_7p18 : List Item := [
 (1610684454,4,0x2d5a5ae6b56d5b1af3,[]),
 (1611206694,4,0xe7292f37f2ed3b594d9eb,[]),
 (687866038,6,0x2a7493548f354d5b148f2a9292d8a47ace,[]),
 (687867958,6,0x12f3abeb5ec7,[]),
 (687868198,4,0xe5ec63ded4,[]),
-(688390438,4,0x3cf39acf3fad4,[]),
+(688390438,4,0x3cf39acf3fad4,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p18 : chunk9_7p18.all (routeTest 9) := by decide +kernel
+def chunk9_7p24 : List Item := [
 (1224736950,6,0xab4a39ada2d7257272979ada2d72d28,[]),
 (1224738870,6,0xacab275aed656c7,[]),
 (1224739110,4,0x1635cf4,[]),
 (1225261350,4,0x76ed35aad73cf4,[]),
 (1627390134,6,0x2adb93b6b,[]),
-(1627392054,6,0x49d6bd6c7,[]),
+(1627392054,6,0x49d6bd6c7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p24 : chunk9_7p24.all (routeTest 9) := by decide +kernel
+def chunk9_7p30 : List Item := [
 (1627390374,4,0x56d9dbad4,[]),
 (1627392294,4,0x1635cf4,[]),
 (1627914534,4,0x35c769ad673cf4,[]),
 (9474198,5,0x198e7194e708,[]),
 (9476118,5,0x36bbd67128c738447384ef59ce107,[]),
-(9476358,4,0xb674ab73b5d66263f3d64b7b5ceabacc4e5,[12403833430185091641,14575093879191258201]),
+(9476358,4,0xb674ab73b5d66263f3d64b7b5ceabacc4e5,[12403833430185091641,14575093879191258201])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p30 : chunk9_7p30.all (routeTest 9) := by decide +kernel
+def chunk9_7p36 : List Item := [
 (9998598,4,0x166fb49ea73dd677bc78c76a5dd8a73dd677bc74e5,[]),
 (17862806,5,0x6f73,[]),
 (17864726,5,0x76568d6e7,[]),
 (18386966,5,0x7ece9365ed79486a13ad5bf14f6a7,[]),
 (17928326,4,0x577eee773,[]),
-(18452486,4,0x777fdcd53631fdff6acd4d4e5,[]),
+(18452486,4,0x777fdcd53631fdff6acd4d4e5,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p36 : chunk9_7p36.all (routeTest 9) := by decide +kernel
+def chunk9_7p42 : List Item := [
 (135303318,5,0x26b8ca708,[]),
 (135305238,5,0x373683b568d6d5bdaa7,[]),
 (135827478,5,0xae7556eb29c292882a164f6a7,[]),
 (135303558,4,0xb76beb58b5944deb68bdae633,[]),
 (135368838,4,0x2d639ce8d696b594f7deea933,[]),
-(135892998,4,0x3aed37b5ca6c63bbd6d79b94d4e5,[]),
+(135892998,4,0x3aed37b5ca6c63bbd6d79b94d4e5,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p42 : chunk9_7p42.all (routeTest 9) := by decide +kernel
+def chunk9_7p48 : List Item := [
 (537956502,5,0x1ac6f314d773,[]),
 (537958422,5,0x1ec4256adea7,[]),
 (538480662,5,0x56b0dde7585251ad5aa7,[]),
 (537956742,4,0x16f6b7e96b73,[]),
 (538022022,4,0x16de7d2d6b73,[]),
-(537958662,4,0x316f3,[]),
+(537958662,4,0x316f3,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p48 : chunk9_7p48.all (routeTest 9) := by decide +kernel
+def chunk9_7p54 : List Item := [
 (538480902,4,0x6651aab56ffbc63d4e5,[])]
-def chunk9_8 : List Item := [
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_7p54 : chunk9_7p54.all (routeTest 9) := by decide +kernel
+def chunk9_7 := chunk9_7p0 ++ chunk9_7p6 ++ chunk9_7p12 ++ chunk9_7p18 ++ chunk9_7p24 ++ chunk9_7p30 ++ chunk9_7p36 ++ chunk9_7p42 ++ chunk9_7p48 ++ chunk9_7p54
+theorem pieceschunk9_7 : chunk9_7.all (routeTest 9) := by
+  simp only [chunk9_7,List.all_append,okchunk9_7p0,okchunk9_7p6,okchunk9_7p12,okchunk9_7p18,okchunk9_7p24,okchunk9_7p30,okchunk9_7p36,okchunk9_7p42,okchunk9_7p48,okchunk9_7p54,Bool.and_self]
+def chunk9_8p0 : List Item := [
 (538023942,4,0x7fc62d6d6a96f3,[]),
 (538546182,4,0x7674ef6b29b18f5ceabaca4e5,[]),
 (1610649750,5,0xcef198d710,[]),
 (1610651670,5,0x4235adea7,[]),
 (1611173910,5,0x1bbd670a4d71055aa7,[]),
-(1611239430,4,0x1c8bb3a6eb29ad9aa498edceb926eb29b54e5,[]),
+(1611239430,4,0x1c8bb3a6eb29ad9aa498edceb926eb29b54e5,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_8p0 : chunk9_8p0.all (routeTest 9) := by decide +kernel
+def chunk9_8p6 : List Item := [
 (554700950,5,0x6f6b,[]),
 (554702870,5,0x1fb3ae7,[]),
 (672141462,5,0x198eb194eb08,[]),
 (672143382,5,0x11fd9d5bdaa7,[]),
 (672141702,4,0x1bd6d6b31b28de35b4e7ca2b,[]),
-(672143622,4,0xb98a7,[]),
+(672143622,4,0xb98a7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_8p6 : chunk9_8p6.all (routeTest 9) := by decide +kernel
+def chunk9_8p12 : List Item := [
 (672665862,4,0x166b9a5798a7,[]),
 (1611665558,5,0x26bb8b76b,[]),
 (1611667478,5,0xc21b5bdaa7,[]),
 (1611665798,4,0x1bbae76b,[]),
 (1611667718,4,0xb98a7,[]),
-(1612189958,4,0x39a5798a7,[]),
+(1612189958,4,0x39a5798a7,[])]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem okchunk9_8p12 : chunk9_8p12.all (routeTest 9) := by decide +kernel
+def chunk9_8p18 : List Item := [
 (1619005590,5,0x339c6f298b76b,[]),
 (1619007510,5,0x238cbeb894608745a7,[]),
 (1619529750,5,0x25ad7b9a7,[]),
@@ -4651,61 +4999,67 @@ def chunk9_8 : List Item := [
 (1619073030,4,0x6b92e6bdaa31dcd724e5,[])]
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
+theorem okchunk9_8p18 : chunk9_8p18.all (routeTest 9) := by decide +kernel
+def chunk9_8 := chunk9_8p0 ++ chunk9_8p6 ++ chunk9_8p12 ++ chunk9_8p18
+theorem pieceschunk9_8 : chunk9_8.all (routeTest 9) := by
+  simp only [chunk9_8,List.all_append,okchunk9_8p0,okchunk9_8p6,okchunk9_8p12,okchunk9_8p18,Bool.and_self]
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
 def rows9 := chunk9_0 ++ chunk9_1 ++ chunk9_2 ++ chunk9_3 ++ chunk9_4 ++ chunk9_5 ++ chunk9_6 ++ chunk9_7 ++ chunk9_8
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_0 : chunk9_0.all (routeTest 9) := by decide +kernel
+theorem ok9_0 : chunk9_0.all (routeTest 9) := pieceschunk9_0
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_1 : chunk9_1.all (routeTest 9) := by decide +kernel
+theorem ok9_1 : chunk9_1.all (routeTest 9) := pieceschunk9_1
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_2 : chunk9_2.all (routeTest 9) := by decide +kernel
+theorem ok9_2 : chunk9_2.all (routeTest 9) := pieceschunk9_2
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_3 : chunk9_3.all (routeTest 9) := by decide +kernel
+theorem ok9_3 : chunk9_3.all (routeTest 9) := pieceschunk9_3
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_4 : chunk9_4.all (routeTest 9) := by decide +kernel
+theorem ok9_4 : chunk9_4.all (routeTest 9) := pieceschunk9_4
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_5 : chunk9_5.all (routeTest 9) := by decide +kernel
+theorem ok9_5 : chunk9_5.all (routeTest 9) := pieceschunk9_5
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_6 : chunk9_6.all (routeTest 9) := by decide +kernel
+theorem ok9_6 : chunk9_6.all (routeTest 9) := pieceschunk9_6
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_7 : chunk9_7.all (routeTest 9) := by decide +kernel
+theorem ok9_7 : chunk9_7.all (routeTest 9) := pieceschunk9_7
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
 set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
-theorem ok9_8 : chunk9_8.all (routeTest 9) := by decide +kernel
+theorem ok9_8 : chunk9_8.all (routeTest 9) := pieceschunk9_8
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
