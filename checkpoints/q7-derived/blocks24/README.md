@@ -9,3 +9,5 @@ The archived H3 rows connect all 805 donors. Instead, the rank intervals 1–3, 
 Use sparse paths checkpoints/q7-terminal and checkpoints/q7-derived/blocks24. From the latter, python3 verify.py checks receipts. With arguments FAMILY_NUMBER NEW_DIRECTORY it exports only a complete five-file group. For replay, use the job revision and .github/workflows/q7-terminal.yml, with GROUP set to the job name, warm pinned dependencies and cap3.sh. The Linux cgroup covers checkout staging, the official client and Lean. Its limit is 12 GiB with no swap. GNU time maximum RSS is reported separately. Ancestors are staged for tests and must land before submission.
 
 * [c3_block4_2](https://github.com/patriciomvera/snake_box/actions/runs/51465966061/job/159042846339) accepted · [receipt](c3_block4_2.json)
+
+* [c3_block2_2](https://github.com/patriciomvera/snake_box/actions/runs/51465966061/job/159042846824) accepted · [receipt](c3_block2_2.json)
