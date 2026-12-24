@@ -6120,12 +6120,16 @@ def visit (p : Nat → Bool) : Nat → Nat → Bool
 | 0,m => m == 0
 | k+1,m => m == 0 || (p m.log2 && visit p k (m ^^^ oneBit m.log2))
 
-def freeAfter (x f : Nat) := f &&& (l6.all ^^^ l6.adj[x]!)
+def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
+set_option maxHeartbeats 800000000 in
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
+  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+def freeAfter (x f : Nat) := f &&& (l6.all ^^^ (packedAdj x))
 def cert (rows : List Nat) : Nat → Nat → Nat → Nat → Bool
 | 0,x,f,s => visit (fun z => rows.contains (s ||| oneBit z)) 64 (freeAfter x f)
 | k+1,x,f,s =>
   let g := freeAfter x f
-  visit (fun y => cert rows k y g (s ||| oneBit y)) 6 (f &&& l6.adj[x]!)
+  visit (fun y => cert rows k y g (s ||| oneBit y)) 6 (f &&& (packedAdj x))
 
 theorem visit_ok {p : Nat → Bool} {k m z : Nat}
     (h : visit p k m = true) (b : m.testBit z = true) : p z = true := by
@@ -6171,10 +6175,11 @@ theorem sound (rows : List Nat) (k : Nat) (s : State) (av m : Nat)
         have dim : i < 6 := Nat.lt_of_lt_of_le (List.mem_range.mp hi) (Nat.min_le_left _ _)
         let y := s.x ^^^ 2^i
         have hy : y < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) dim)
-        have adj : l6.adj[s.x]!.testBit y = true := by
+        have adj : (packedAdj s.x).testBit y = true := by
+          rw [exactAdj _ hx]
           rw [← configure6_exact]
           exact (neighbors_exact hx).trans (List.any_eq_true.mpr ⟨i,List.mem_range.mpr dim,by simp [y,Nat.shiftLeft_eq]⟩)
-        have fy : (s.free &&& l6.adj[s.x]!).testBit y = true := by
+        have fy : (s.free &&& (packedAdj s.x)).testBit y = true := by
           rw [Nat.testBit_and,adj,Bool.and_true]; exact free
         have fit' : Fits y (freeAfter s.x s.free) (xS l6 y av) := by
           intro z hz b
@@ -6186,9 +6191,11 @@ theorem sound (rows : List Nat) (k : Nat) (s : State) (av m : Nat)
           rw [Nat.testBit_and,Nat.testBit_xor,all]
           have hf := fit z hz b.1
           unfold freeAfter at hf
-          rw [hf,b.2.1]; rfl
+          rw [hf,exactAdj y hy,b.2.1]; rfl
         rw [cert] at h
         have child := visit_ok h fy
+        have same : freeAfter s.x s.free = s.free &&& (l6.all ^^^ l6.adj[s.x]!) := by rw [freeAfter,exactAdj s.x hx]
+        rw [same] at fit' child
         exact ih _ _ hy fit' child u
       · simp at eq
     · simp at hm
@@ -6322,7 +6329,7 @@ theorem assemble (p : bundle.all pass = true) : bundle.all (sheet) = true := by
   simpa using q
 def restBits (x : Nat) := if x == 0 then 0 else x ^^^ oneBit x.log2
 def slotBits (e : Row) : Nat → Nat
-| 0 => e.1.1.free &&& l6.adj[e.1.1.x]!
+| 0 => e.1.1.free &&& (packedAdj e.1.1.x)
 | i+1 => restBits (slotBits e i)
 def down (e : Row) (y : Nat) := cert e.2 14 y (freeAfter e.1.1.x e.1.1.free) (e.1.1.selected ||| oneBit y)
 def item (e : Row) (i : Nat) := slotBits e i == 0 || down e (slotBits e i).log2
