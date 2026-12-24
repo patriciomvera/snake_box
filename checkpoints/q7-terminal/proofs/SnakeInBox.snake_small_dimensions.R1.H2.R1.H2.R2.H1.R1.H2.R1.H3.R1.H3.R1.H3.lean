@@ -2571,8 +2571,8 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 4000000 in
 theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H3_R1_H3_R1.H3 := by
   intro z inj link b lo hi y hy ey meet ex
-  obtain ⟨h,u,f,b,j,l,e⟩ := ex
-  refine scene ?_ b (by omega) z ⟨inj,link⟩ y hy ey meet hi ⟨h,u,f,⟨b,j,l⟩,e⟩
+  obtain ⟨h,u,f,bound,j,l,e⟩ := ex
+  refine scene ?_ b (by omega) z ⟨inj,link⟩ y hy ey meet hi ⟨h,u,f,⟨bound,j,l⟩,e⟩
   intro p hp
   simp only [targets,List.mem_cons,List.not_mem_nil,or_false] at hp
   rcases hp with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
