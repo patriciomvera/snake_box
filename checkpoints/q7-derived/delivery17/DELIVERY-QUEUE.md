@@ -19,9 +19,9 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | quota25_delivery121 | verified | 5b400b3ce6255b727b933b37b38fa6631fddd5aadb8b6a8254898b3a7fecbb13 |
 | quota25_delivery122 | verified | 03592d5e0e2ea61a2ccefcbd5a6387eeffcce2c5cfc8b131fd35da7a81e05fc4 |
 | quota25_delivery1221 | verified | 7f7ca830bb98078e4bfb218a537d016d2042d91d35131dfedbca5afdbeb6cfd5 |
-| quota25_delivery1222 | pending | 7573aac0c65c60a3b9a55106317009c07f714d5622da9303b2dc14b6470b1ece |
+| quota25_delivery1222 | verified | 7573aac0c65c60a3b9a55106317009c07f714d5622da9303b2dc14b6470b1ece |
 | quota25_delivery1223 | verified | 617500d90498dc21557697f4f906667b95a036d5eea89abeb355f259a66a0ed3 |
-| quota25_delivery1224 | pending | 158c8473fcd38be576cdd4e18f59fb657bb5d63fe2a95215775abeee4b19b31a |
+| quota25_delivery1224 | verified | 158c8473fcd38be576cdd4e18f59fb657bb5d63fe2a95215775abeee4b19b31a |
 | quota25_delivery123 | verified | 4d203fd799fa032e48e6bc0233cdeb40bf32fdfcc10991ff3c251431db42aba5 |
 | quota25_delivery13 | verified | 97eb9a1e8534d04e59fac952cefae2f10d65831e8267f3874c74cee4e4f36c70 |
 | quota25_delivery131 | verified | 481e9aa02628bfbae4905fb68d27193b4391283bb461688ecd2015cf5a9fc0f4 |
@@ -38,7 +38,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | quota25_delivery1422 | verified | 7080fa5c1ecdeddea20a214054752c5f458ec998e77b8511e90bf9383e583b00 |
 | quota25_delivery14221 | pending | 2988f527dc8ae1989ca3f7d4b21a5d15a5e80eae2b22f6130c4a803686055571 |
 | quota25_delivery14222 | pending | 1e7fd0a32f52170f5963dc3c99cb2ec13689ce16d3226b0d0341a6fc390e27a4 |
-| quota25_delivery14223 | pending | b2a01a5bbf5f782783f1f66c502e4b49bfc5ed1a7d1ab63e03e801c7596d4edf |
+| quota25_delivery14223 | verified | b2a01a5bbf5f782783f1f66c502e4b49bfc5ed1a7d1ab63e03e801c7596d4edf |
 | quota25_delivery14224 | pending | 6aec1fed7950d6d436c2be0aa64ab5060940706f153581b25321f2e8f4602753 |
 | quota25_delivery143 | verified | 85b481328d29adc022db2f3f206135baf3e841e97fdb6d864681d2c00e1671a6 |
 | quota25_delivery144 | verified | 1c70b2236e7706c3f2de5afb4903d919016e66cff688bf35dc5aaada6935e6ec |
@@ -182,7 +182,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42244 | verified | a9c8c33b1192db3463ca58a94887705eab419633e57b069e3fd491bcfac6f913 |
 | even4_delivery423 | pending | 6c7108a4c6e27c981914e1e5518099c46c63f6b8aad7e5bb2d4a4a8f348b6bdc |
 | even4_delivery4231 | pending | fd48d9e95e46f3b80c81359194bc715c03124e15ce1d299e407363628ab82a64 |
-| even4_delivery42311 | pending | 1a62699902126ddb5235fb38369f5c0cfb6663fc832bd2fa18da2b722ff960f8 |
+| even4_delivery42311 | verified | 1a62699902126ddb5235fb38369f5c0cfb6663fc832bd2fa18da2b722ff960f8 |
 | even4_delivery42312 | pending | 7f4f46eaf099d54acd297a2ebcb3aa2e6535ae35ff9c09181e4fd1c73a7cd3d5 |
 | even4_delivery42313 | pending | c5042c1fd8af1c525c75784d0e94575262a23697b8779253d542580165bcaa84 |
 | even4_delivery423131 | pending | 4853bc0eb9bba296462bb7c6a18eec77361affd4ca10dcdb2dbe7ab243f1ca23 |
