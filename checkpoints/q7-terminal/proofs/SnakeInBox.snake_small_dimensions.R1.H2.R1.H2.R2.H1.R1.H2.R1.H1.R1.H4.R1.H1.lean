@@ -5989,75 +5989,6 @@ theorem oriented {a b : Nat} (w : Separate (@wordAdj 6) a b)
 end C3Geometry
 end
 section
-namespace RootPartition24
-open SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12
-  SnakeForestJointBudget SnakeInteriorFast SnakePairPrunedFirst SnakePairUnfoldedRight
-  SnakePairParity SnakePairSecond SnakePairTail
-abbrev Row := C3Rank12.Node × List Nat
-def covers (r : List Nat) (i : Nat) : Nat → State → Nat → Bool
-| 0,s,a =>
-  if jointBudget l6 24 (s.selected ||| s.free) && extraBudget l6 12 a && enoughFast l6 12 a then
-    (List.range 8).all fun j =>
-      let z := j*8 + i
-      if a.testBit z then
-        (SFE.sideMasks l6 12 z (a &&& (l6.all ^^^ oneBit z))).all (fun b => r.contains (s.selected ||| b))
-      else true
-  else true
-| k+1,s,a =>
-  if (extraBudget l6 12 a && enoughFast l6 12 a && permit l6 (k+1) s.x s.free) &&
-      jointBudget l6 24 (s.selected ||| s.free) then
-    (next l6 s).all (fun t => covers r i k t (xS l6 t.x a))
-  else true
-theorem sound (r : List Nat) (n : Nat) (s : State) (a m : Nat)
-    (ck : ∀ i < 8, covers r i n s a = true)
-    (hm : m ∈ eM l6 12 24 n s a) : m ∈ r := by
-  induction n generalizing s a with
-  | zero =>
-    rw [eM] at hm
-    split at hm
-    · rename_i g
-      obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hm
-      obtain ⟨z,hz,h⟩ := List.mem_flatMap.mp hb
-      split at h
-      · rename_i good
-        have bound : z < 64 := List.mem_range.mp hz
-        have one := ck (z%8) (by omega)
-        rw [covers,if_pos g] at one
-        have ok := List.all_eq_true.mp one (z/8) (List.mem_range.mpr (by omega))
-        dsimp only at ok
-        rw [show z/8*8 + z%8=z by omega,if_pos good] at ok
-        exact List.contains_iff_mem.mp (List.all_eq_true.mp ok b h)
-      · simp at h
-    · simp at hm
-  | succ n ih =>
-    rw [eM] at hm
-    split at hm
-    · rename_i g
-      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp hm
-      refine ih t _ (fun i hi => ?_) u
-      have one := ck i hi
-      rw [covers,if_pos g] at one
-      exact List.all_eq_true.mp one t ht
-    · simp at hm
-def win (e : Row) (i : Nat) := covers e.2 i 3 e.1.1 e.1.2
-theorem join (e : Row) (a : win e 0 = true) (b : win e 1 = true)
-    (c : win e 2 = true) (d : win e 3 = true) (f : win e 4 = true)
-    (g : win e 5 = true) (h : win e 6 = true) (j : win e 7 = true) :
-    (eM l6 12 24 3 e.1.1 e.1.2).all e.2.contains = true := by
-  refine List.all_eq_true.mpr fun m hm => List.contains_iff_mem.mpr (sound e.2 3 e.1.1 e.1.2 m ?_ hm)
-  intro i hi
-  change win e i = true
-  have : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=7 := by omega
-  rcases this with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · exact a
-  · exact b
-  · exact c
-  · exact d
-  · exact f
-  · exact g
-  · exact h
-  · exact j
-end RootPartition24
 namespace Dispatch3
 open SnakeCut SnakeOneCrossing SnakeTwoForest SnakeCross45 SnakeTwoCrossings
   SnakeCrossingCaps SnakeCross3Completion SnakeCross3PortColor SnakePairPacking
@@ -6174,8 +6105,209 @@ theorem applyCheck {lo m d x y z s : Nat} (cert : accepted lo m d = true)
   intro k hk mk hr
   exact small k hk mk (Nat.le_trans bound hr)
 end Pool
+section
+namespace QuickDonor
+open SFE SPL SPP SFS SnakeForestCert SnakePairTail SnakePairSecond LeftToSolvePilot
+open C3Joint C3Sat C3Extra C3Rows SnakeCross3PortColor
+def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
+set_option maxHeartbeats 800000000 in
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
+  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+
+def atMask (x : Nat) := if x < 64 then packedAdj x else l6.adj[x]!
+theorem maskEq (x : Nat) : atMask x = l6.adj[x]! := by
+  unfold atMask
+  split
+  · exact exactAdj x (by assumption)
+  · rfl
+def cut (x f : Nat) := f &&& (l6.all ^^^ atMask x)
+theorem cutEq (x f : Nat) : cut x f = clip l6 x f := by rw [cut,maskEq]; rfl
+def endCheck (c : Config) : Nat → Nat → Nat → Bool
+| 0,_,_ => true
+| n+1,x,f => decide (n+1 ≤ 1 + popBytes 8 (cut x f)) && (List.range 6).any fun i =>
+  let v := x ^^^ 2^i
+  f.testBit v && endCheck c n v (cut x f)
+
+def pair (lo : Nat) (c : Config) (y z : Nat) : Nat → Nat → Nat → Bool
+| 0,x,_ => x == y
+| n+1,x,f =>
+  if x == y then endCheck c (n+1) z (cut x f)
+  else decide (lo ≤ n) && f.testBit y && decide (n+1 ≤ 3 + popBytes 8 (cut z (cut y (cut x f)))) && (List.range 6).any fun i =>
+    let v := x ^^^ 2^i
+    f.testBit v && !(atMask z).testBit v && pair lo c y z n v (cut x f)
+
+theorem endEq (k x f : Nat) : endCheck l6 k x f = C24Far.finish l6 k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [endCheck,C24Far.finish,cutEq,ih]
+theorem pairEq (lo y z k x f : Nat) : pair lo l6 y z k x f = C24Far.joint lo l6 y z k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [pair,C24Far.joint,cutEq,maskEq,endEq,ih]
+def quickNbr (m p : Nat) :=
+  if p < 64 then (List.range 64).filter fun q => m.testBit q && (packedAdj p).testBit q
+  else nbr m p
+theorem nbrEq : quickNbr = nbr := by
+  funext m p
+  unfold quickNbr
+  split
+  · rename_i hp
+    rw [exactAdj p hp,← configure6_exact]
+    simp only [nbr,show configure 6 = cfg from rfl,neighbors_exact hp]
+  · rfl
+def checkedCut (m d : Nat) := (List.range 64).all fun p =>
+  !(m.testBit p) || (quickNbr m p).all fun q => d.testBit p == d.testBit q
+def proposed (m d : Nat) :=
+  let es := (List.range 64).filter fun p => m.testBit p && decide ((quickNbr m p).length ≤ 1)
+  let cs := es.flatMap fun x => es.flatMap fun y => es.filterMap fun z =>
+    if x ≠ y ∧ x ≠ z ∧ y ≠ z then some (m,x,y,z) else none
+  cs.filter fun (_,_,y,z) => d.testBit y == d.testBit z
+theorem correct (m d : Nat) : proposed m d = live m d := by
+  unfold proposed
+  rw [nbrEq]
+  rfl
+def ok (lo m d : Nat) := checkedCut m d && (proposed m d).all
+  (fun (_,x,y,z) => !Pool.room lo m x y z || !pair lo l6 y z 24 x ((l6.all ^^^ m) ||| oneBit y))
+theorem convertOK (lo m d : Nat) : ok lo m d = Pool.accepted lo m d := by
+  simp only [ok,checkedCut,correct,nbrEq,pairEq,Pool.accepted,cutOK,C24Far.possible]
+end QuickDonor
+end
+
 end
 section
+namespace RootPartition24
+open SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12
+  SnakeForestJointBudget SnakeInteriorFast SnakePairPrunedFirst SnakePairUnfoldedRight
+  SnakePairParity SnakePairSecond SnakePairTail
+open SnakePairTail SnakePairSecond LeftToSolvePilot
+def visit (p : Nat → Bool) : Nat → Nat → Bool
+| 0,m => m == 0
+| k+1,m => m == 0 || (p m.log2 && visit p k (m ^^^ oneBit m.log2))
+
+abbrev packedAdj := QuickDonor.packedAdj
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := QuickDonor.exactAdj x hx
+def freeAfter (x f : Nat) := f &&& (l6.all ^^^ packedAdj x)
+theorem visit_ok {p : Nat → Bool} {k m z : Nat}
+    (h : visit p k m = true) (b : m.testBit z = true) : p z = true := by
+  induction k generalizing m with
+  | zero => simp [visit] at h; simp [h] at b
+  | succ k ih =>
+    have nz : m ≠ 0 := by intro e; simp [e] at b
+    rw [visit,beq_eq_false_iff_ne.mpr nz,Bool.false_or,Bool.and_eq_true] at h
+    by_cases e : m.log2 = z
+    · exact e ▸ h.1
+    · exact ih h.2 (by simp [Nat.testBit_xor,oneBitTest,e,b])
+
+
+open SnakePairPrunedFirst SnakePairUnfoldedRight
+def light (rows : List Nat) : Nat → Nat → Nat → Nat → Bool
+| 0,x,_,v => rows.contains (v ||| oneBit x)
+| k+1,x,f,v =>
+  if permit l6 (k+1) x f then
+    visit (fun y => light rows k y (freeAfter x f) (v ||| oneBit x)) 6 (f &&& packedAdj x)
+  else true
+
+theorem light_ok {rows : List Nat} {x f k v m : Nat} (hx : x < 64)
+    (h : m ∈ SFE.sideMasks l6 k x f) (ck : light rows k x f v = true) :
+    v ||| m ∈ rows := by
+  induction k generalizing x f v m with
+  | zero =>
+    simp [SFE.sideMasks] at h
+    subst m
+    exact List.contains_iff_mem.mp ck
+  | succ k ih =>
+    rw [SFE.sideMasks] at h
+    split at h
+    · rename_i g
+      rw [light,if_pos g] at ck
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp h
+      obtain ⟨i,hi,eq⟩ := List.mem_filterMap.mp ht
+      dsimp only at eq
+      split at eq
+      · rename_i free
+        simp only [Option.some.injEq] at eq
+        subst t
+        obtain ⟨b,hb,rfl⟩ := List.mem_map.mp u
+        have dim : i < 6 := List.mem_range.mp hi
+        let y := x ^^^ 2^i
+        have hy : y < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) dim)
+        have adj : l6.adj[x]!.testBit y = true := by
+          rw [← configure6_exact]
+          exact (neighbors_exact hx).trans (List.any_eq_true.mpr ⟨i,List.mem_range.mpr dim,by simp [y,Nat.shiftLeft_eq]⟩)
+        have fy : (f &&& packedAdj x).testBit y = true := by
+          rw [exactAdj _ hx,Nat.testBit_and,adj,Bool.and_true]; exact free
+        have child := visit_ok ck fy
+        rw [freeAfter,exactAdj _ hx] at child
+        rw [← Nat.or_assoc]
+        exact ih hy hb child
+      · simp at eq
+    · simp at h
+
+abbrev Row := C3Rank12.Node × List Nat
+def covers (r : List Nat) (i : Nat) : Nat → State → Nat → Bool
+| 0,s,a =>
+  if jointBudget l6 24 (s.selected ||| s.free) && extraBudget l6 12 a && enoughFast l6 12 a then
+    (List.range 8).all fun j =>
+      let z := j*8 + i
+      if a.testBit z then
+        light r 12 z (a &&& (l6.all ^^^ oneBit z)) s.selected
+      else true
+  else true
+| k+1,s,a =>
+  if (extraBudget l6 12 a && enoughFast l6 12 a && permit l6 (k+1) s.x s.free) &&
+      jointBudget l6 24 (s.selected ||| s.free) then
+    (next l6 s).all (fun t => covers r i k t (xS l6 t.x a))
+  else true
+theorem sound (r : List Nat) (n : Nat) (s : State) (a m : Nat)
+    (ck : ∀ i < 8, covers r i n s a = true)
+    (hm : m ∈ eM l6 12 24 n s a) : m ∈ r := by
+  induction n generalizing s a with
+  | zero =>
+    rw [eM] at hm
+    split at hm
+    · rename_i g
+      obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hm
+      obtain ⟨z,hz,h⟩ := List.mem_flatMap.mp hb
+      split at h
+      · rename_i good
+        have bound : z < 64 := List.mem_range.mp hz
+        have one := ck (z%8) (by omega)
+        rw [covers,if_pos g] at one
+        have ok := List.all_eq_true.mp one (z/8) (List.mem_range.mpr (by omega))
+        dsimp only at ok
+        rw [show z/8*8 + z%8=z by omega,if_pos good] at ok
+        exact light_ok bound h ok
+      · simp at h
+    · simp at hm
+  | succ n ih =>
+    rw [eM] at hm
+    split at hm
+    · rename_i g
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp hm
+      refine ih t _ (fun i hi => ?_) u
+      have one := ck i hi
+      rw [covers,if_pos g] at one
+      exact List.all_eq_true.mp one t ht
+    · simp at hm
+def win (e : Row) (i : Nat) := covers e.2 i 3 e.1.1 e.1.2
+theorem join (e : Row) (a : win e 0 = true) (b : win e 1 = true)
+    (c : win e 2 = true) (d : win e 3 = true) (f : win e 4 = true)
+    (g : win e 5 = true) (h : win e 6 = true) (j : win e 7 = true) :
+    (eM l6 12 24 3 e.1.1 e.1.2).all e.2.contains = true := by
+  refine List.all_eq_true.mpr fun m hm => List.contains_iff_mem.mpr (sound e.2 3 e.1.1 e.1.2 m ?_ hm)
+  intro i hi
+  change win e i = true
+  have : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=7 := by omega
+  rcases this with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact a
+  · exact b
+  · exact c
+  · exact d
+  · exact f
+  · exact g
+  · exact h
+  · exact j
+end RootPartition24
 namespace Dispatch3
 open SnakeCross3PortColor SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12 C3Affine
 abbrev Row := C3Rank12.Node × List Nat
@@ -7726,7 +7858,7 @@ set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem coverAt0 : pass (e0) = true := RootPartition24.join e0 b0_0 b0_1 b0_2 b0_3 b0_4 b0_5 b0_6 b0_7
 def originals : List (Nat × Nat) := [(120835711268069515,1850777739),(120839009802952843,1850777739),(120856327111090315,1850777739),(129246974410281099,1040502923),(129246975218466955,1848688779),(129248022382301323,1040502923),(129248023190487179,1848688779),(129248073921908875,1040502923),(129248074730094731,1848688779),(129265477937578123,1848688779),(129265529477185675,1848688779),(129387437020696779,1040470219),(129387437828882635,1848656075),(129387439134625995,3154399435),(133609561671356619,1040470219),(133609563785285835,3154399435),(205666075491455179,3154399435),(205667157823213771,3154399435),(241695954842177739,3154399435),(255946998592610443,1819320459),(255964315900747915,1819320459),(259710353351659723,3154399435),(263757945032192139,475312267),(263757945032200331,475320459),(263757945569058955,1012179083),(263757947179667595,2622787723),(263828296596500619,475312267),(263828297133367435,1012179083),(263828298743976075,2622787723),(263845614441504907,1012179083),(265037487189017803,3155182795),(273221152233771211,3154399435),(275472952047456459,3154399435),(277161801907720395,3154399435),(277575235459633355,3154399435),(277584014372786379,3154399435),(277689567220625611,2885972171),(277689567489052875,3154399435),(277715955768119499,3154399435),(277720353814630603,3154399435),(277724614422188235,3154399435),(277724683141664971,3154399435),(280800085884814539,3155182795),(281115456743425227,3155182795),(399455273396256907,1785774219),(399464052309409931,1785774219),(399472728143347851,1785774219),(399481507056500875,1785774219),(587538763183333515,1733337227),(669693036102456459,18014693258985611),(678114331336167563,9042521873240203),(678139621865197707,9060115938316427),(696100210590659723,341095563),(696100211127526539,877962379),(696100211127534731,877970571),(696100213275001995,3025437835),(840326383305786507,3025437835),(1210129388389056651,1731248267),(1210129388506497163,1848688779),(1237960158111375499,1850777739),(1246158185525461131,1848688779),(1264137468319416459,1785774219),(1264137468382331019,1848688779),(1264172584034943115,1848688779),(1271455680339943563,1850777739),(1273426005176918155,1850777739),(1273758315386544267,1850777739),(1273777762998460555,1850777739),(1279935182730739851,1848688779),(1281905507567714443,1848688779),(1282151798172336267,1848688779),(1282165180216689803,774947979),(1282165181290430603,1848688779),(1282169390358380683,1848688779),(1282176124867100811,1848688779),(1282182583424173195,774947979),(1282182584497913995,1848688779),(1282184783521169547,1848688779),(1282186965364555915,1848688779),(1759248721662755979,18014690638873739),(1804582754008220811,611632267),(1804582756155688075,2759099531),(1822597084065612939,18014690638873739),(1822597084097070219,18014690638873739),(1829352483538125963,18014690638873739),(1829369938018878603,18014690638873739),(1831041333366932619,18014690638873739),(1831288723514639499,18014690638873739),(1831340262855853195,18014690638873739),(2417066805636157579,475320459),(2417066807783624843,2622787723),(2417137159347933323,2622787723),(2435080929803554955,2305878400549572747),(2435089708716707979,2305878400549572747),(3009298661206446219,2305878400549572747),(4640848572530574539,1041253579),(4640848574644503755,3155182795),(4642818897367549131,1041253579),(4711660643231781003,1040502923),(4722977969538371723,2622787723),(4741073386728607947,1040470219),(4741073388842537163,3154399435),(4851130173455880395,3154399435),(4856161536016928971,9007405684773067),(4884907101941682379,3154399435),(5263417621540537483,2759099531),(5263417621806875787,3025437835),(5270138933703128203,341095563),(5270138934239995019,877962379),(5270138936387470475,3025437835),(5272109258540102795,341095563),(5272109259076969611,877962379),(5272109261224445067,3025437835),(5281431745188627595,4629770788372775051),(5288153057468658827,4629770785954771083),(5288153058005525643,4629770786491637899),(5288716007419982987,9007405684797579),(5307575105605645451,341095563),(5307575106142512267,877962379),(5307575108289987723,3025437835),(5846532633413329035,777298059),(5857822401625113739,774947979),(5937441081556758731,2902487243),(5937448778138153163,2902487243),(5957144587311285387,144122886972540043),(5957152283892679819,144130583553934475),(5957165355308729483,144126183309624459),(5957165355426169995,144126183427064971),(5957451075237749899,144130581809112203),(6043846319318266059,2885972171),(6344281532109456523,2759099531),(6344281532157689995,2807333003),(6352128744547983499,576472847636013195),(6352956627361235083,2807333003),(6352973169427783819,659857547),(6352973171575259275,2807333003),(6362208878120191115,657507467),(6362225559773168779,657507467),(6362242962980652171,657507467),(6388422474426777739,2807333003),(6388439018640801931,2807333003),(6414087326333699211,2759099531),(6416338851269477515,2759099531),(6513338881761374411,9007405952168139),(7584955882614870155,2305878400549572747),(9234520209628349643,1041253579),(9236490534465324235,1041253579),(9267043763577180363,1040470219),(9267043763577213067,1040502923),(9267043901016166539,1040502923),(9267051460158574795,1040470219),(9267051460158607499,1040502923),(9267051597597560971,1040502923),(9267184363626582219,1040470219),(9270408406597944459,1041286283),(9270408407289995403,1733337227),(9270408407407435915,1850777739),(9270478707314696331,1733337227),(9270548869208360139,1041253579),(9279556188338406603,657474763),(9279556188455847115,774915275),(9279556188722185419,1041253579),(9279556189412147403,1731215563),(9279556189529587915,1848656075),(9279558388552843467,1848656075),(9334593634390295691,611632267),(9334593634656633995,877970571),(9334593634819166347,1040502923),(9334593635564437643,1785774219),(9334595833277239435,475320459),(9334595833842421899,1040502923),(9334736296452837579,1040470219),(9338676946126786763,1040470219),(9339492646033322187,4503668886892747),(9341885595935360139,1041286283),(9341885596744851595,1850777739),(9341937135767306379,9268408034209611915),(9341941258935910539,9268408034209611915),(9342041451708564683,1041253579),(9414009005517615243,9268408033400107147),(9414009142891557003,1407375157538955),(9414009143964250251,1407376230232203),(9414016839472951435,1407375157538955),(9448038755070136523,4538990427394251),(9448143086555263179,4503668886892747),(9448144168870506699,4503668886892747),(9452084955748520139,9007405684773067),(9452084957862449355,9007405684773067),(9478429546376384651,475320459),(9479336215316570251,1819320459),(9482941652182257867,4538990427394251),(9483470395155706059,4503668886892747),(9483504600021749963,4538990427394251),(9483504601229713611,9262778534735397067),(9483504601231802571,9262778534735397067),(9483504601231835275,9262778534735429771),(9483504602102124747,4538990427394251),(9484878182073282699,475312267),(9484878182073290891,475320459),(9484878182610149515,1012179083),(9484948533637591179,475312267),(9810840225135501451,1733337227),(9810888860069310603,9799832789611229323),(9827741985877053579,9851624992329867),(9845743258613096587,659857547),(9845743259686576267,1733337227),(9845813559711277195,1733337227),(9846095172126941323,1733337227),(9846354707119124619,1407375157538955),(9846354708191817867,1407376230232203),(9846869142413549707,1733337227),(9846939442438250635,1733337227),(9855878403250503819,1731248267),(9881754601103074443,877962379),(9881754601103082635,877970571),(9899234568377258123,9042521873240203),(9917220448168617099,877962379),(10487647768824266955,1848656075),(10487647889083351243,1848656075),(10488210839036772555,1848656075),(10502744269632094347,1848688779),(10503973437732569291,1848656075),(10999790320602882187,1733337227),(11568388945034399883,475320459),(11640447346526179467,475320459),(12116168919313854603,1407375157538955),(13862967389467234443,1040502923),(13862975086048628875,1040502923),(13864937714304209035,1040502923),(13864945410885603467,1040502923),(13917050218690683019,777298059),(13920146443249950859,72069689253077131),(13928265237557203083,1040502923),(13935416203202818251,9007405952168139),(13937667985836634315,9007405952168139),(13937670184859889867,9007405952168139),(13946246667332530315,475312267),(13946246667332538507,475320459),(13946246667603058827,745840779),(13946246667869397131,1012179083),(13946279636066685067,1040502923),(13989673786068480139,9007405684797579),(13991644110905454731,9007405684797579),(14018024985417003147,475312267),(14018024985953869963,1012179083),(14057464194770686155,4538990427394251),(14061379555679293643,9007405684773067),(14061518092030464203,9007405684773067),(14061731380072853643,9007405684797579),(14061799567006912715,9007405684773067),(14063972184803554443,9007405684797579),(14079532473360077003,9007405684773067),(14079673210848195723,9007405684797579),(14079675409837896843,9007405684797579),(14493509871046276235,341095563),(14493509871583143051,877962379),(15170971487004041355,745840779)]
-def goodPair (p : Nat × Nat) := Pool.accepted 12 p.1 p.2
+def goodPair (p : Nat × Nat) := QuickDonor.ok 12 p.1 p.2
 theorem donorAtStep {e : Nat × Nat} {ys : List (Nat × Nat)}
     (h : goodPair e = true) (t : ys.all goodPair = true) :
     (e::ys).all goodPair = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
@@ -8794,12 +8926,16 @@ def images72 : List C3Affine.Entry := [(16213844264085672075,1517097148700404135
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem transferred72 : images72.all (C3Affine.valid donors) = true := by decide +kernel
-def imgs := images0 ++ images1 ++ images2 ++ images3 ++ images4 ++ images5 ++ images6 ++ images7 ++ images8 ++ images9 ++ images10 ++ images11 ++ images12 ++ images13 ++ images14 ++ images15 ++ images16 ++ images17 ++ images18 ++ images19 ++ images20 ++ images21 ++ images22 ++ images23 ++ images24 ++ images25 ++ images26 ++ images27 ++ images28 ++ images29 ++ images30 ++ images31 ++ images32 ++ images33 ++ images34 ++ images35 ++ images36 ++ images37 ++ images38 ++ images39 ++ images40 ++ images41 ++ images42 ++ images43 ++ images44 ++ images45 ++ images46 ++ images47 ++ images48 ++ images49 ++ images50 ++ images51 ++ images52 ++ images53 ++ images54 ++ images55 ++ images56 ++ images57 ++ images58 ++ images59 ++ images60 ++ images61 ++ images62 ++ images63 ++ images64 ++ images65 ++ images66 ++ images67 ++ images68 ++ images69 ++ images70 ++ images71 ++ images72
+theorem appendImages {a b : List C3Affine.Entry}
+    (ha : a.all (C3Affine.valid donors) = true) (hb : b.all (C3Affine.valid donors) = true) :
+    (a ++ b).all (C3Affine.valid donors) = true := by
+  rw [List.all_append,ha,hb]; rfl
+def imgs := (images0 ++ (images1 ++ (images2 ++ (images3 ++ (images4 ++ (images5 ++ (images6 ++ (images7 ++ (images8 ++ (images9 ++ (images10 ++ (images11 ++ (images12 ++ (images13 ++ (images14 ++ (images15 ++ (images16 ++ (images17 ++ (images18 ++ (images19 ++ (images20 ++ (images21 ++ (images22 ++ (images23 ++ (images24 ++ (images25 ++ (images26 ++ (images27 ++ (images28 ++ (images29 ++ (images30 ++ (images31 ++ (images32 ++ (images33 ++ (images34 ++ (images35 ++ (images36 ++ (images37 ++ (images38 ++ (images39 ++ (images40 ++ (images41 ++ (images42 ++ (images43 ++ (images44 ++ (images45 ++ (images46 ++ (images47 ++ (images48 ++ (images49 ++ (images50 ++ (images51 ++ (images52 ++ (images53 ++ (images54 ++ (images55 ++ (images56 ++ (images57 ++ (images58 ++ (images59 ++ (images60 ++ (images61 ++ (images62 ++ (images63 ++ (images64 ++ (images65 ++ (images66 ++ (images67 ++ (images68 ++ (images69 ++ (images70 ++ (images71 ++ images72))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 def available := donors ++ imgs.map Prod.fst
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem imgsOK : imgs.all (C3Affine.valid donors) = true := by
-  simp only [imgs,List.all_append,Bool.and_self,transferred0,transferred1,transferred2,transferred3,transferred4,transferred5,transferred6,transferred7,transferred8,transferred9,transferred10,transferred11,transferred12,transferred13,transferred14,transferred15,transferred16,transferred17,transferred18,transferred19,transferred20,transferred21,transferred22,transferred23,transferred24,transferred25,transferred26,transferred27,transferred28,transferred29,transferred30,transferred31,transferred32,transferred33,transferred34,transferred35,transferred36,transferred37,transferred38,transferred39,transferred40,transferred41,transferred42,transferred43,transferred44,transferred45,transferred46,transferred47,transferred48,transferred49,transferred50,transferred51,transferred52,transferred53,transferred54,transferred55,transferred56,transferred57,transferred58,transferred59,transferred60,transferred61,transferred62,transferred63,transferred64,transferred65,transferred66,transferred67,transferred68,transferred69,transferred70,transferred71,transferred72]
+theorem imgsOK : imgs.all (C3Affine.valid donors) = true :=
+  (appendImages transferred0 (appendImages transferred1 (appendImages transferred2 (appendImages transferred3 (appendImages transferred4 (appendImages transferred5 (appendImages transferred6 (appendImages transferred7 (appendImages transferred8 (appendImages transferred9 (appendImages transferred10 (appendImages transferred11 (appendImages transferred12 (appendImages transferred13 (appendImages transferred14 (appendImages transferred15 (appendImages transferred16 (appendImages transferred17 (appendImages transferred18 (appendImages transferred19 (appendImages transferred20 (appendImages transferred21 (appendImages transferred22 (appendImages transferred23 (appendImages transferred24 (appendImages transferred25 (appendImages transferred26 (appendImages transferred27 (appendImages transferred28 (appendImages transferred29 (appendImages transferred30 (appendImages transferred31 (appendImages transferred32 (appendImages transferred33 (appendImages transferred34 (appendImages transferred35 (appendImages transferred36 (appendImages transferred37 (appendImages transferred38 (appendImages transferred39 (appendImages transferred40 (appendImages transferred41 (appendImages transferred42 (appendImages transferred43 (appendImages transferred44 (appendImages transferred45 (appendImages transferred46 (appendImages transferred47 (appendImages transferred48 (appendImages transferred49 (appendImages transferred50 (appendImages transferred51 (appendImages transferred52 (appendImages transferred53 (appendImages transferred54 (appendImages transferred55 (appendImages transferred56 (appendImages transferred57 (appendImages transferred58 (appendImages transferred59 (appendImages transferred60 (appendImages transferred61 (appendImages transferred62 (appendImages transferred63 (appendImages transferred64 (appendImages transferred65 (appendImages transferred66 (appendImages transferred67 (appendImages transferred68 (appendImages transferred69 (appendImages transferred70 (appendImages transferred71 transferred72))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 def hits := bundle.flatMap Prod.snd
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
@@ -8824,7 +8960,19 @@ set_option maxRecDepth 50000 in
 theorem route6 : ((hits.drop 420).take 70).all available.contains = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem route7 : (hits.drop 490).all available.contains = true := by decide +kernel
+theorem route7 : ((hits.drop 490).take 70).all available.contains = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem route8 : ((hits.drop 560).take 70).all available.contains = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem route9 : ((hits.drop 630).take 70).all available.contains = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem route10 : ((hits.drop 700).take 70).all available.contains = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+theorem route11 : (hits.drop 770).all available.contains = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem linked : (bundle.flatMap Prod.snd).all available.contains = true := by
@@ -8846,7 +8994,15 @@ theorem linked : (bundle.flatMap Prod.snd).all available.contains = true := by
   · simpa only [List.drop_drop,List.drop_zero] using route5
   apply cut 70
   · simpa only [List.drop_drop,List.drop_zero] using route6
-  simpa only [List.drop_drop] using route7
+  apply cut 70
+  · simpa only [List.drop_drop,List.drop_zero] using route7
+  apply cut 70
+  · simpa only [List.drop_drop,List.drop_zero] using route8
+  apply cut 70
+  · simpa only [List.drop_drop,List.drop_zero] using route9
+  apply cut 70
+  · simpa only [List.drop_drop,List.drop_zero] using route10
+  simpa only [List.drop_drop] using route11
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem checkedBlock  : Needs 0 := by
@@ -8865,7 +9021,7 @@ theorem checkedBlock  : Needs 0 := by
   have donor : ∀ u ∈ donors, ∀ x y z, Marked 24 12 u x y z → LightExcluded 12 24 u x y z := by
     intro u hu X Y Z h
     obtain ⟨⟨j,d⟩,hj,rfl⟩ := List.mem_map.mp hu
-    exact Pool.applyCheck (lo:=12) (d:=d) (List.all_eq_true.mp bank24OK (j,d) hj) (by decide) h
+    exact Pool.applyCheck (lo:=12) (d:=d) ((QuickDonor.convertOK _ j d).symm.trans (List.all_eq_true.mp bank24OK (j,d) hj)) (by decide) h
   rcases List.mem_append.mp hm' with h | h
   · exact donor _ h _ _ _ mark
   obtain ⟨⟨a,d,b,ps⟩,ha,rfl⟩ := List.mem_map.mp h
