@@ -8,6 +8,7 @@
 | [rows1](rows1.txt) | 87 | 191.5 | 3806 |
 | [rows2](rows2.txt) | 87 | 290.7 | 4110 |
 | [rows3](rows3.txt) | 87 | 256.7 | 4850 |
+| [bank](bank.txt) | 154 | 608.3 | 4980 |
 
 The four row runs total 969.3 seconds, including repeated startup and profiling. They partition the original 348 rows by index modulo four. The new standalone source uses the same rows and kernel checks in synchronous groups with balanced append proofs. For the donors it uses QuickDonor.convertOK, the packed-neighbor equivalence from the H4 proof. The previous bank measurement is a comparator and is not part of the new estimated cost.
 
