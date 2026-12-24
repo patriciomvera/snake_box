@@ -2,7 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-**[Fixed ledger](FIXED.md) · 23/40 complete.** There are 17 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
+**[Fixed ledger](FIXED.md) · 25/40 complete.** There are 15 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -69,7 +69,7 @@ The [C3.H2.H2 source](zero25/README.md) checks the full statement locally assumi
 
 The [single middle-run proof](middle26/README.md) checks C2.H3.H2 locally assuming the five-dimensional bound. The standalone candidate supplies hi5 and is above the default size limit.
 
-The [13+13 classifier](halves/README.md) maps every heavy support to 15 donors. [C2.H2.H3](halves/C2/README.md) has a complete local modular proof. Its single-file export exceeds the standard size cap. [C3.H3.H3](halves/C3/README.md) also has a complete local modular proof above the export limit. Neither is included in the official count.
+The [13+13 deliveries](delivery17/) for C2.H2.H3 and C3.H3.H3 passed under the standard cap. Both use the original certificate data and two-stage classification.
 
 The [C5/C6 fork lemmas](fork/README.md) exclude fourth ports 3, 15, 23, 29, 63 under the respective triangle-free hypotheses. Port 60 admits a checked normalization. The residual ports are 60 for C5.H2.H2 and 31, 60, 61 for C6.H2.H2. The [checked implications](fork/Redirect.lean) transfer C5.H2.H1 to C5.H2.H2 and C6.H2.H1 to C6.H2.H2. This saves two independent proofs once the antecedents close. Each target still requires a source file. No public subgoal was added.
 
@@ -77,12 +77,12 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 
 ## Remaining source proofs
 
-All 17 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
+All 15 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
-| Other C2 | 4 | 4 | See the pending C2 expressions in [the fixed ledger](FIXED.md). |
-| Other C3 | 7 | 7 | See the pending C3 expressions in [the fixed ledger](FIXED.md). |
+| Other C2 | 2 | 2 | See the pending C2 expressions in [the fixed ledger](FIXED.md). |
+| Other C3 | 1 | 1 | See the pending C3 expressions in [the fixed ledger](FIXED.md). |
 | C4.H2 | 2 | 2 | Exclude the complement of the three checked tuples for even and odd budgets. |
 | C5 and C6 | 8 | 8 | Close both triangle lists and the first fork list per crossing. The checked transfers then handle the second fork list once the complete donor proof is inlined. |
 | C7 | 2 | 2 | Supply the shared port certificates for both all-forks profiles. The missing-fork proofs are separate. |
@@ -99,7 +99,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C2.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.lean#L49) | C2.H1.H4 | [Proof accepted](accepted/C2.H1.H4/verdict.json) |
 | [C2.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L10) | C2.H2.H1 | [Proof accepted](accepted/C2.H2.H1/verdict.json) |
 | [C2.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L21) | C2.H2.H2 | [Proof accepted](accepted/C2.H2.H2/verdict.json) |
-| [C2.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L38) | C2.H2.H3 | Open |
+| [C2.H2.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L38) | C2.H2.H3 | [Accepted full tree](delivery17/) |
 | [C2.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.lean#L55) | C2.H2.H4 | [Accepted reduction and four complete proofs](center-split/) |
 | [C2.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L10) | C2.H3.H1 | Open |
 | [C2.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L27) | C2.H3.H2 | Open |
@@ -113,7 +113,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C3.H2.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L62) | C3.H2.H4 | [Proof accepted](accepted/C3.H2.H4/verdict.json) |
 | [C3.H3.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L10) | C2.H2.H1 | [Proof accepted](accepted/C3.H3.H1/verdict.json) |
 | [C3.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L21) | C3.H3.H2 | [Proof accepted](accepted/C3.H3.H2/verdict.json) |
-| [C3.H3.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L33) | C3.H3.H3 | Open |
+| [C3.H3.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.lean#L33) | C3.H3.H3 | [Accepted full tree](delivery17/) |
 | [C4.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L11) | C4.H2.H1 | Open |
 | [C4.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean#L29) | C4.H2.H2 | Open |
 | [PAIR.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.lean#L10) | PAIR.H1.H1 | [Proof accepted](accepted/PAIR.H1.H1/verdict.json) |

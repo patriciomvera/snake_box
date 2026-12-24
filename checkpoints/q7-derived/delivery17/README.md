@@ -1,6 +1,12 @@
 # Remaining delivery work at 9393170
 
-23/40. No new checker credits. Keep all C3 deliveries unchanged.
+25/40 after C2.H2.H3 and C3.H3.H3. See [the disjoint split](plan.md). Both trees passed the unchanged official client under staged ancestry. No upstream submission or merge is claimed.
+
+Run `python3 audit17.py /path/to/empty/output` from here with the adjacent q7-terminal checkout. The audit checks the exact two roots recursively against the receipts and extracts five deterministic source-only ZIPs. Check them with `sha256sum -c /absolute/path/to/exports.sha256` from the output directory.
+
+Hold all batches for the exact upstream ancestors. For each root submit stages in numerical order with an unchanged merge between stages. The [phase loop](https://github.com/lefttosolve2/open-math-agents/blob/ba84d107eed2626d38dc6e00a91608210fa292d9/tools/batch_pr.sh#L916-L970) builds proofs on accepted reductions. Two dependent reductions require separate stages. Recheck current upstream paths and ancestors before submission.
+
+## Initial inventory at 9393170
 
 The rows are the twelve C4–7 applications from batch18. Groups overlap. The inventory matches **37/37** C5–7 stored trace inputs by size and SHA-256, reading the seven ExactSix and F61 ZIP members directly, H5 as ZH5 and the FiveNew and Seven gzip inputs as stored. Compare expected hashes with batch18/sizes.json. Decoded hashes are over the uncompressed proof. The other 29 numeric keys are sampled C4 bank files, not a coverage claim. Archive log fingerprints are historical evidence only. No private data is included. V36a33 uses an external proof loader. Its small compressed size alone cannot establish an admissible standalone proof.
 
