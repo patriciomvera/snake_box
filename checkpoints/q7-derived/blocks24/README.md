@@ -11,3 +11,5 @@ Use sparse paths checkpoints/q7-terminal and checkpoints/q7-derived/blocks24. Fr
 * [c3_block4_2](https://github.com/patriciomvera/snake_box/actions/runs/51465966061/job/159042846339) accepted · [receipt](c3_block4_2.json)
 
 * [c3_block2_2](https://github.com/patriciomvera/snake_box/actions/runs/51465966061/job/159042846824) accepted · [receipt](c3_block2_2.json)
+
+[Rank-window kernel measurements and Lean lemmas](band-profile/METHOD.md) cover a diagnostic subset only.
