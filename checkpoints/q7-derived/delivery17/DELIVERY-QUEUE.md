@@ -277,7 +277,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery4241 | verified | 53a21252bf01e3b059031921f33d6a9e2aaebe0a8fffecd067911149c843ce42 |
 | even4_delivery42411 | verified | 649a0653f9dc1f3a9248b9d4a7a081201a6ff5edc0329a9b53a68214f7ad37be |
 | even4_delivery424111 | verified | 6ae1fb0072d33f01b15342890b77cd764a3ba31ea34e8594c79c8ce935ae5a52 |
-| even4_delivery4241111 | pending | aabec4269b07ba3761f99fc624930ffbcfce95908c46b067578e7ffc9f9ad4f9 |
+| even4_delivery4241111 | verified | aabec4269b07ba3761f99fc624930ffbcfce95908c46b067578e7ffc9f9ad4f9 |
 | even4_delivery4241112 | verified | 7d783a4223f97b8851f7afb6865f2852d0353c0e7c829f4f97bb98a63ffdcec0 |
 | even4_delivery42411121 | verified | fc0b408ae68c3d79355253fe41fa58392ec63541f9e7141232cadf91c510d512 |
 | even4_delivery424111211 | verified | f3577fed786ac9167ee5fda692bddadbe5d8dc163e44e155c28884b9f399e73b |
@@ -290,7 +290,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery424111223 | verified | e53cc81e7f6269288fdee38d0d6f52d59f22abb8bfaaab327a3b5f3cf025bb07 |
 | even4_delivery424111224 | verified | ecea69c354af13a21bdc395325f9d84d1b0cc3c606857fcb2984618de4821a88 |
 | even4_delivery42411123 | verified | 8c40326aa5c24992a7ace8cb17617b4e0b9f9e2b7a2ccf632a9bdebe2deed5b8 |
-| even4_delivery424111231 | pending | 9a5729cd6a79bec101570a02c02bf1d5656e44b20703f6b670614c244cd0dfe2 |
+| even4_delivery424111231 | verified | 9a5729cd6a79bec101570a02c02bf1d5656e44b20703f6b670614c244cd0dfe2 |
 | even4_delivery424111232 | verified | b05913f03d839fef7351bff556329d2ac7699fabd19b3e4be98d3c600396b4dd |
 | even4_delivery424111233 | verified | 5da454282b518897a734c0d5ad052db29439c5ba0500ee766baaa6b5ad400b19 |
 | even4_delivery424111234 | verified | 30e15fb30254b3189ac21c382e8d858651f8234fd15e3b75b51fa9daf4e54a1a |
@@ -305,7 +305,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42411142 | verified | f44d09589ae230d6ab39fa076e6a80f878535f0192137bc282f0f0f7f607352a |
 | even4_delivery42411143 | verified | 4cd59e791e285df762e1ef65c192cc5117ba3bb2b090ff733c24a567ba440339 |
 | even4_delivery42411144 | verified | c41431c51393f70047382bbb43fc1773f12d4623729551e4e24f79e7870c01a3 |
-| even4_delivery424112 | pending | 1729080f2391310a9233ec550a9e65077e29655c2563e3351714b0683983568e |
+| even4_delivery424112 | verified | 1729080f2391310a9233ec550a9e65077e29655c2563e3351714b0683983568e |
 | even4_delivery4241121 | verified | d81462ee047f0693b8f9403786e096d8c365539b3ebe75d36d7ddc4da12f1dec |
 | even4_delivery4241122 | verified | 5db249107f572b05b834cb6e8a85b7d9b2b0495e8cf1b79110b98ac82b77b35d |
 | even4_delivery42411221 | verified | 821dca0e39cc111de8a10c08afcafcc509b8b2377672a574e2666ca18f03a561 |
@@ -314,9 +314,9 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery424112213 | verified | bd52ab624879d57903cde510c6b61e994e5d7f548be175ed2ec6928353883583 |
 | even4_delivery424112214 | verified | 60c4351de07da9ad6fb07538415ca9e037dbfbef877d047a1c7f65ddf31f5720 |
 | even4_delivery42411222 | verified | da1f9d3c296b7f3eaef290a050c3f502d15adbb05b8d6e3c03395a1a49473583 |
-| even4_delivery424112221 | pending | 825b9d51367b2fa94ba7160654e20441a09b085f5fea13bfa8945fd32216a865 |
+| even4_delivery424112221 | verified | 825b9d51367b2fa94ba7160654e20441a09b085f5fea13bfa8945fd32216a865 |
 | even4_delivery424112222 | verified | 91513a423df419e067135b0f24d1b52d523664e75ebd36b25d9b5f2a1a80f1da |
-| even4_delivery424112223 | pending | 8c4d2674605d70a20e7d01ad880f61c6c760276369cdab680effd27a770f92c2 |
+| even4_delivery424112223 | verified | 8c4d2674605d70a20e7d01ad880f61c6c760276369cdab680effd27a770f92c2 |
 | even4_delivery424112224 | verified | 95b105d5ff8d70f54b0f290eac5e3cc453d27f537a69fbc0edc173116ff3b214 |
 | even4_delivery42411223 | verified | b5dca67d055c13603c64107439512e32f83747d697ac042cf196289308ec641a |
 | even4_delivery424112231 | pending | ceac16b2bed42f24dd1a3ed77d3464699994372faa94bc065e42fb58f1a5c47d |
@@ -334,7 +334,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42411242 | verified | 249265068d93f30076a88e740153ba652510623a1b42b37c9a06e350720abf53 |
 | even4_delivery42411243 | pending | 8e40d41304838fc7f1aeb8d2ce18bed76b2da79cf5d0f53c013de080496dfb8f |
 | even4_delivery42411244 | verified | 7c19c1d3563849c050dbe70b8dd45de8bef3c786f60e0778993d6706243f2774 |
-| even4_delivery424113 | pending | c613ae6bcdb1157f8e6ba7ee2acb2998f0efbef9260cfca3a5cdff46a8003b81 |
+| even4_delivery424113 | verified | c613ae6bcdb1157f8e6ba7ee2acb2998f0efbef9260cfca3a5cdff46a8003b81 |
 | even4_delivery4241131 | verified | cc55b1d2e64ee6df1e150b4f6267694a60fe68ab89d848e06aff66eec69ac135 |
 | even4_delivery42411311 | pending | 4c86c7a6762931a55fa9604cb5804780d3f0867f387e16e2617b7a5b2e34d64b |
 | even4_delivery42411312 | verified | 7d521dcf4b9551b8026e7a0297b109d1f6aa6a0bef04d7c7a9b5ab1261a67573 |
