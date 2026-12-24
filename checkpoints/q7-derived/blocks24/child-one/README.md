@@ -17,3 +17,6 @@ Compile with lean -j1 -s65536 in the same Mathlib environment with the parent, .
 On the same 81 H2 rows, the original Remaining20 took 199.889 s with peak RSS 6911208 KiB. SyncRemaining took 195.898 s and 3186052 KiB. Theorem groups use Lean's synchronous elaboration of mutual blocks. The proof obligations remain ordinary kernel-checked theorems. The other 16 rows are in SyncSample. SyncProbe is the H4 e172 control.
 
 CheckTerms and CheckTree test assembly assuming each individual result. The first version combines the proofs as a balanced tree against flat data. Both tests timed out at 80 s. Matching the data and proof trees (CheckTree) checked in 5.931 s and 6.600 s respectively. Both conditional assemblies use only propext. Full candidates include all the individual proofs without these diagnostic assumptions. The pinned checker, memory cap and time limit are unchanged.
+* [H4 rows](https://github.com/patriciomvera/snake_box/actions/runs/51483254036/job/159100763139) 970.9 s, 4922 MiB peak. [Samples](4_rows.txt)
+
+The H4 row peak sample ended at coverAt58. The isolated row and donor checks plus earlier join timings justified testing grouped proofs at the original 12 GiB cap. The changed children reuse the exact certificates and use balanced conjunctions over matching list append trees. The parent and siblings remain unchanged.
