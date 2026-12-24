@@ -3149,7 +3149,7 @@ theorem stop25 {v : Nat → Bool} {b z : Nat} (g : Valid 76561193665298432 v b z
 end Cert26.L
 open Q6TwoAxis Q6TwoAxis.Pair26 Cert26.L
 theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H3_R1_H2_R1.H2 := by
-  intro cl a b c sum hb ha
+  intro cl edge ord a b c sum hb ha
   subst b
   rintro ⟨l,m,r,_,_,hl,hm,hr,lm,mr,sep⟩
   have hz : ordered 27 m := by
