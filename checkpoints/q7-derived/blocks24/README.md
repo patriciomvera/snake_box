@@ -25,3 +25,5 @@ Use sparse paths checkpoints/q7-terminal and checkpoints/q7-derived/blocks24. Fr
 * [c3_block2_3](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279066) accepted · [receipt](c3_block2_3.json)
 
 * [c3_block2_4](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279181) accepted · [receipt](c3_block2_4.json)
+
+[Coverage, donor equivalence and routing checks](routing-checks/) contain diagnostic audits and the three later interrupted jobs.
