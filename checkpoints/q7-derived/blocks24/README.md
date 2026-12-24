@@ -35,7 +35,7 @@ Each original proposition needs its bridge and four complete children. Only acce
 | Original | Accepted files | Outstanding check |
 |---|---|---|
 | C3.H1.H2 | Bridge and all four children | None |
-| C3.H1.H3 | 7-9 | Bridge, 1-3, 4-6, 10-11 |
+| C3.H1.H3 | Bridge, 1-3, 4-6, 7-9, 10-11 | None |
 | C3.H1.H4 | Parent bridge, children 2-4, [child 1 bridge and both proofs](SPLIT4.md) | None |
 
 The initial failed attempts exited 137 within the 12 GiB, zero-swap scope. There is no definitive failing declaration in those logs. Neither the local component checks nor the separate conditional dispatch audits count as a complete proof. The revised files use synchronized theorem groups and matching balanced list and proof trees.
@@ -69,12 +69,8 @@ python3 checkpoints/q7-derived/blocks24/verify.py 2 out2
 
 | Rank | Verdict | Lean seconds | Peak GiB |
 |---|---|---:|---:|
+| [Bridge](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089208) | [accepted](c3_block3_0.json) | 6.39 | 8.91 |
+| [1-3](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089271) | [accepted](c3_block3_1.json) | 1130.48 | 8.91 |
+| [4-6](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089219) | [accepted](c3_block3_2.json) | 1432.39 | 8.90 |
 | [7-9](https://github.com/patriciomvera/snake_box/actions/runs/51497731862/job/159148586771) | [accepted](c3_block3_3.json) | 1182.82 | 8.87 |
-
-* [c3_block3_0](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089208) accepted · [receipt](c3_block3_0.json)
-
-* [c3_block3_1](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089271) accepted · [receipt](c3_block3_1.json)
-
-* [c3_block3_2](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089219) accepted · [receipt](c3_block3_2.json)
-
-* [c3_block3_4](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162088840) accepted · [receipt](c3_block3_4.json)
+| [10-11](https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162088840) | [accepted](c3_block3_4.json) | 1744.92 | 9.08 |
