@@ -5989,34 +5989,75 @@ theorem oriented {a b : Nat} (w : Separate (@wordAdj 6) a b)
 end C3Geometry
 end
 section
-namespace RankBand24
+namespace RootPartition24
 open SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12
+  SnakeForestJointBudget SnakeInteriorFast SnakePairPrunedFirst SnakePairUnfoldedRight
+  SnakePairParity SnakePairSecond SnakePairTail
 abbrev Row := C3Rank12.Node × List Nat
-def sub (e : Row) (i : Nat) :=
-  match (next l6 e.1.1)[i]? with
-  | none => true
-  | some t => (eM l6 12 24 2 t (xS l6 t.x e.1.2)).all e.2.contains
-theorem join (e : Row) (h : (next l6 e.1.1).length ≤ 6)
-    (p0 : sub e 0 = true) (p1 : sub e 1 = true) (p2 : sub e 2 = true)
-    (p3 : sub e 3 = true) (p4 : sub e 4 = true) (p5 : sub e 5 = true) :
+def covers (r : List Nat) (i : Nat) : Nat → State → Nat → Bool
+| 0,s,a =>
+  if jointBudget l6 24 (s.selected ||| s.free) && extraBudget l6 12 a && enoughFast l6 12 a then
+    (List.range 8).all fun j =>
+      let z := j*8 + i
+      if a.testBit z then
+        (SFE.sideMasks l6 12 z (a &&& (l6.all ^^^ oneBit z))).all (fun b => r.contains (s.selected ||| b))
+      else true
+  else true
+| k+1,s,a =>
+  if (extraBudget l6 12 a && enoughFast l6 12 a && permit l6 (k+1) s.x s.free) &&
+      jointBudget l6 24 (s.selected ||| s.free) then
+    (next l6 s).all (fun t => covers r i k t (xS l6 t.x a))
+  else true
+theorem sound (r : List Nat) (n : Nat) (s : State) (a m : Nat)
+    (ck : ∀ i < 8, covers r i n s a = true)
+    (hm : m ∈ eM l6 12 24 n s a) : m ∈ r := by
+  induction n generalizing s a with
+  | zero =>
+    rw [eM] at hm
+    split at hm
+    · rename_i g
+      obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hm
+      obtain ⟨z,hz,h⟩ := List.mem_flatMap.mp hb
+      split at h
+      · rename_i good
+        have bound : z < 64 := List.mem_range.mp hz
+        have one := ck (z%8) (by omega)
+        rw [covers,if_pos g] at one
+        have ok := List.all_eq_true.mp one (z/8) (List.mem_range.mpr (by omega))
+        dsimp only at ok
+        rw [show z/8*8 + z%8=z by omega,if_pos good] at ok
+        exact List.contains_iff_mem.mp (List.all_eq_true.mp ok b h)
+      · simp at h
+    · simp at hm
+  | succ n ih =>
+    rw [eM] at hm
+    split at hm
+    · rename_i g
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp hm
+      refine ih t _ (fun i hi => ?_) u
+      have one := ck i hi
+      rw [covers,if_pos g] at one
+      exact List.all_eq_true.mp one t ht
+    · simp at hm
+def win (e : Row) (i : Nat) := covers e.2 i 3 e.1.1 e.1.2
+theorem join (e : Row) (a : win e 0 = true) (b : win e 1 = true)
+    (c : win e 2 = true) (d : win e 3 = true) (f : win e 4 = true)
+    (g : win e 5 = true) (h : win e 6 = true) (j : win e 7 = true) :
     (eM l6 12 24 3 e.1.1 e.1.2).all e.2.contains = true := by
-  apply List.all_eq_true.mpr
-  intro m hm
-  rw [eM] at hm
-  split at hm
-  · obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp hm
-    obtain ⟨i,hi⟩ := List.mem_iff_getElem?.mp ht
-    have bound : i < (next l6 e.1.1).length := by
-      by_contra no
-      rw [List.getElem?_eq_none (by omega)] at hi
-      contradiction
-    have ok : sub e i = true := by
-      have : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 := by omega
-      rcases this with rfl|rfl|rfl|rfl|rfl|rfl <;> assumption
-    simp only [sub,hi] at ok
-    exact List.all_eq_true.mp ok m u
-  · simp at hm
-end RankBand24
+  refine List.all_eq_true.mpr fun m hm => List.contains_iff_mem.mpr (sound e.2 3 e.1.1 e.1.2 m ?_ hm)
+  intro i hi
+  change win e i = true
+  have : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 ∨ i=7 := by omega
+  rcases this with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact a
+  · exact b
+  · exact c
+  · exact d
+  · exact f
+  · exact g
+  · exact h
+  · exact j
+end RootPartition24
 namespace Dispatch3
 open SnakeCut SnakeOneCrossing SnakeTwoForest SnakeCross45 SnakeTwoCrossings
   SnakeCrossingCaps SnakeCross3Completion SnakeCross3PortColor SnakePairPacking
@@ -6234,1768 +6275,1456 @@ theorem coverAtStep {e : Row} {ys : List (Row)}
     (e::ys).all pass = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_0 : RankBand24.sub e345 0 = true := by decide +kernel
+theorem b345_0 : RootPartition24.win e345 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_1 : RankBand24.sub e345 1 = true := by decide +kernel
+theorem b345_1 : RootPartition24.win e345 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_2 : RankBand24.sub e345 2 = true := by decide +kernel
+theorem b345_2 : RootPartition24.win e345 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_3 : RankBand24.sub e345 3 = true := by decide +kernel
+theorem b345_3 : RootPartition24.win e345 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_4 : RankBand24.sub e345 4 = true := by decide +kernel
+theorem b345_4 : RootPartition24.win e345 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_5 : RankBand24.sub e345 5 = true := by decide +kernel
+theorem b345_5 : RootPartition24.win e345 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt83 : pass (e345) = true := RankBand24.join e345 (by decide +kernel) b345_0 b345_1 b345_2 b345_3 b345_4 b345_5
+theorem b345_6 : RootPartition24.win e345 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_0 : RankBand24.sub e342 0 = true := by decide +kernel
+theorem b345_7 : RootPartition24.win e345 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_1 : RankBand24.sub e342 1 = true := by decide +kernel
+theorem coverAt83 : pass (e345) = true := RootPartition24.join e345 b345_0 b345_1 b345_2 b345_3 b345_4 b345_5 b345_6 b345_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_2 : RankBand24.sub e342 2 = true := by decide +kernel
+theorem coverAt82 : pass (e342) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_3 : RankBand24.sub e342 3 = true := by decide +kernel
+theorem coverAt81 : pass (e336) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_4 : RankBand24.sub e342 4 = true := by decide +kernel
+theorem coverAt80 : pass (e329) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b342_5 : RankBand24.sub e342 5 = true := by decide +kernel
+theorem coverAt79 : pass (e326) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt82 : pass (e342) = true := RankBand24.join e342 (by decide +kernel) b342_0 b342_1 b342_2 b342_3 b342_4 b342_5
+theorem coverAt78 : pass (e323) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_0 : RankBand24.sub e336 0 = true := by decide +kernel
+theorem coverAt77 : pass (e317) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_1 : RankBand24.sub e336 1 = true := by decide +kernel
+theorem coverAt76 : pass (e311) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_2 : RankBand24.sub e336 2 = true := by decide +kernel
+theorem coverAt75 : pass (e307) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_3 : RankBand24.sub e336 3 = true := by decide +kernel
+theorem coverAt74 : pass (e302) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_4 : RankBand24.sub e336 4 = true := by decide +kernel
+theorem coverAt73 : pass (e300) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b336_5 : RankBand24.sub e336 5 = true := by decide +kernel
+theorem coverAt72 : pass (e294) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt81 : pass (e336) = true := RankBand24.join e336 (by decide +kernel) b336_0 b336_1 b336_2 b336_3 b336_4 b336_5
+theorem coverAt71 : pass (e288) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_0 : RankBand24.sub e329 0 = true := by decide +kernel
+theorem coverAt70 : pass (e283) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_1 : RankBand24.sub e329 1 = true := by decide +kernel
+theorem b282_0 : RootPartition24.win e282 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_2 : RankBand24.sub e329 2 = true := by decide +kernel
+theorem b282_1 : RootPartition24.win e282 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_3 : RankBand24.sub e329 3 = true := by decide +kernel
+theorem b282_2 : RootPartition24.win e282 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_4 : RankBand24.sub e329 4 = true := by decide +kernel
+theorem b282_3 : RootPartition24.win e282 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b329_5 : RankBand24.sub e329 5 = true := by decide +kernel
+theorem b282_4 : RootPartition24.win e282 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt80 : pass (e329) = true := RankBand24.join e329 (by decide +kernel) b329_0 b329_1 b329_2 b329_3 b329_4 b329_5
+theorem b282_5 : RootPartition24.win e282 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_0 : RankBand24.sub e326 0 = true := by decide +kernel
+theorem b282_6 : RootPartition24.win e282 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_1 : RankBand24.sub e326 1 = true := by decide +kernel
+theorem b282_7 : RootPartition24.win e282 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_2 : RankBand24.sub e326 2 = true := by decide +kernel
+theorem coverAt69 : pass (e282) = true := RootPartition24.join e282 b282_0 b282_1 b282_2 b282_3 b282_4 b282_5 b282_6 b282_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_3 : RankBand24.sub e326 3 = true := by decide +kernel
+theorem coverAt68 : pass (e277) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_4 : RankBand24.sub e326 4 = true := by decide +kernel
+theorem coverAt67 : pass (e273) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b326_5 : RankBand24.sub e326 5 = true := by decide +kernel
+theorem b270_0 : RootPartition24.win e270 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt79 : pass (e326) = true := RankBand24.join e326 (by decide +kernel) b326_0 b326_1 b326_2 b326_3 b326_4 b326_5
+theorem b270_1 : RootPartition24.win e270 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_0 : RankBand24.sub e323 0 = true := by decide +kernel
+theorem b270_2 : RootPartition24.win e270 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_1 : RankBand24.sub e323 1 = true := by decide +kernel
+theorem b270_3 : RootPartition24.win e270 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_2 : RankBand24.sub e323 2 = true := by decide +kernel
+theorem b270_4 : RootPartition24.win e270 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_3 : RankBand24.sub e323 3 = true := by decide +kernel
+theorem b270_5 : RootPartition24.win e270 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_4 : RankBand24.sub e323 4 = true := by decide +kernel
+theorem b270_6 : RootPartition24.win e270 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b323_5 : RankBand24.sub e323 5 = true := by decide +kernel
+theorem b270_7 : RootPartition24.win e270 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt78 : pass (e323) = true := RankBand24.join e323 (by decide +kernel) b323_0 b323_1 b323_2 b323_3 b323_4 b323_5
+theorem coverAt66 : pass (e270) = true := RootPartition24.join e270 b270_0 b270_1 b270_2 b270_3 b270_4 b270_5 b270_6 b270_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_0 : RankBand24.sub e317 0 = true := by decide +kernel
+theorem coverAt65 : pass (e267) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_1 : RankBand24.sub e317 1 = true := by decide +kernel
+theorem coverAt64 : pass (e262) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_2 : RankBand24.sub e317 2 = true := by decide +kernel
+theorem coverAt63 : pass (e258) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_3 : RankBand24.sub e317 3 = true := by decide +kernel
+theorem coverAt62 : pass (e253) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_4 : RankBand24.sub e317 4 = true := by decide +kernel
+theorem b252_0 : RootPartition24.win e252 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b317_5 : RankBand24.sub e317 5 = true := by decide +kernel
+theorem b252_1 : RootPartition24.win e252 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt77 : pass (e317) = true := RankBand24.join e317 (by decide +kernel) b317_0 b317_1 b317_2 b317_3 b317_4 b317_5
+theorem b252_2 : RootPartition24.win e252 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_0 : RankBand24.sub e311 0 = true := by decide +kernel
+theorem b252_3 : RootPartition24.win e252 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_1 : RankBand24.sub e311 1 = true := by decide +kernel
+theorem b252_4 : RootPartition24.win e252 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_2 : RankBand24.sub e311 2 = true := by decide +kernel
+theorem b252_5 : RootPartition24.win e252 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_3 : RankBand24.sub e311 3 = true := by decide +kernel
+theorem b252_6 : RootPartition24.win e252 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_4 : RankBand24.sub e311 4 = true := by decide +kernel
+theorem b252_7 : RootPartition24.win e252 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b311_5 : RankBand24.sub e311 5 = true := by decide +kernel
+theorem coverAt61 : pass (e252) = true := RootPartition24.join e252 b252_0 b252_1 b252_2 b252_3 b252_4 b252_5 b252_6 b252_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt76 : pass (e311) = true := RankBand24.join e311 (by decide +kernel) b311_0 b311_1 b311_2 b311_3 b311_4 b311_5
+theorem coverAt60 : pass (e248) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_0 : RankBand24.sub e307 0 = true := by decide +kernel
+theorem b247_0 : RootPartition24.win e247 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_1 : RankBand24.sub e307 1 = true := by decide +kernel
+theorem b247_1 : RootPartition24.win e247 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_2 : RankBand24.sub e307 2 = true := by decide +kernel
+theorem b247_2 : RootPartition24.win e247 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_3 : RankBand24.sub e307 3 = true := by decide +kernel
+theorem b247_3 : RootPartition24.win e247 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_4 : RankBand24.sub e307 4 = true := by decide +kernel
+theorem b247_4 : RootPartition24.win e247 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b307_5 : RankBand24.sub e307 5 = true := by decide +kernel
+theorem b247_5 : RootPartition24.win e247 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt75 : pass (e307) = true := RankBand24.join e307 (by decide +kernel) b307_0 b307_1 b307_2 b307_3 b307_4 b307_5
+theorem b247_6 : RootPartition24.win e247 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_0 : RankBand24.sub e302 0 = true := by decide +kernel
+theorem b247_7 : RootPartition24.win e247 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_1 : RankBand24.sub e302 1 = true := by decide +kernel
+theorem coverAt59 : pass (e247) = true := RootPartition24.join e247 b247_0 b247_1 b247_2 b247_3 b247_4 b247_5 b247_6 b247_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_2 : RankBand24.sub e302 2 = true := by decide +kernel
+theorem coverAt58 : pass (e242) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_3 : RankBand24.sub e302 3 = true := by decide +kernel
+theorem b241_0 : RootPartition24.win e241 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_4 : RankBand24.sub e302 4 = true := by decide +kernel
+theorem b241_1 : RootPartition24.win e241 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b302_5 : RankBand24.sub e302 5 = true := by decide +kernel
+theorem b241_2 : RootPartition24.win e241 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt74 : pass (e302) = true := RankBand24.join e302 (by decide +kernel) b302_0 b302_1 b302_2 b302_3 b302_4 b302_5
+theorem b241_3 : RootPartition24.win e241 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_0 : RankBand24.sub e300 0 = true := by decide +kernel
+theorem b241_4 : RootPartition24.win e241 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_1 : RankBand24.sub e300 1 = true := by decide +kernel
+theorem b241_5 : RootPartition24.win e241 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_2 : RankBand24.sub e300 2 = true := by decide +kernel
+theorem b241_6 : RootPartition24.win e241 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_3 : RankBand24.sub e300 3 = true := by decide +kernel
+theorem b241_7 : RootPartition24.win e241 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_4 : RankBand24.sub e300 4 = true := by decide +kernel
+theorem coverAt57 : pass (e241) = true := RootPartition24.join e241 b241_0 b241_1 b241_2 b241_3 b241_4 b241_5 b241_6 b241_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b300_5 : RankBand24.sub e300 5 = true := by decide +kernel
+theorem b234_0 : RootPartition24.win e234 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt73 : pass (e300) = true := RankBand24.join e300 (by decide +kernel) b300_0 b300_1 b300_2 b300_3 b300_4 b300_5
+theorem b234_1 : RootPartition24.win e234 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_0 : RankBand24.sub e294 0 = true := by decide +kernel
+theorem b234_2 : RootPartition24.win e234 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_1 : RankBand24.sub e294 1 = true := by decide +kernel
+theorem b234_3 : RootPartition24.win e234 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_2 : RankBand24.sub e294 2 = true := by decide +kernel
+theorem b234_4 : RootPartition24.win e234 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_3 : RankBand24.sub e294 3 = true := by decide +kernel
+theorem b234_5 : RootPartition24.win e234 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_4 : RankBand24.sub e294 4 = true := by decide +kernel
+theorem b234_6 : RootPartition24.win e234 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b294_5 : RankBand24.sub e294 5 = true := by decide +kernel
+theorem b234_7 : RootPartition24.win e234 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt72 : pass (e294) = true := RankBand24.join e294 (by decide +kernel) b294_0 b294_1 b294_2 b294_3 b294_4 b294_5
+theorem coverAt56 : pass (e234) = true := RootPartition24.join e234 b234_0 b234_1 b234_2 b234_3 b234_4 b234_5 b234_6 b234_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_0 : RankBand24.sub e288 0 = true := by decide +kernel
+theorem coverAt55 : pass (e233) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_1 : RankBand24.sub e288 1 = true := by decide +kernel
+theorem coverAt54 : pass (e229) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_2 : RankBand24.sub e288 2 = true := by decide +kernel
+theorem coverAt53 : pass (e225) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_3 : RankBand24.sub e288 3 = true := by decide +kernel
+theorem coverAt52 : pass (e220) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_4 : RankBand24.sub e288 4 = true := by decide +kernel
+theorem coverAt51 : pass (e215) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b288_5 : RankBand24.sub e288 5 = true := by decide +kernel
+theorem coverAt50 : pass (e210) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt71 : pass (e288) = true := RankBand24.join e288 (by decide +kernel) b288_0 b288_1 b288_2 b288_3 b288_4 b288_5
+theorem coverAt49 : pass (e205) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_0 : RankBand24.sub e283 0 = true := by decide +kernel
+theorem coverAt48 : pass (e200) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_1 : RankBand24.sub e283 1 = true := by decide +kernel
+theorem coverAt47 : pass (e191) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_2 : RankBand24.sub e283 2 = true := by decide +kernel
+theorem b172_0 : RootPartition24.win e172 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_3 : RankBand24.sub e283 3 = true := by decide +kernel
+theorem b172_1 : RootPartition24.win e172 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_4 : RankBand24.sub e283 4 = true := by decide +kernel
+theorem b172_2 : RootPartition24.win e172 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b283_5 : RankBand24.sub e283 5 = true := by decide +kernel
+theorem b172_3 : RootPartition24.win e172 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt70 : pass (e283) = true := RankBand24.join e283 (by decide +kernel) b283_0 b283_1 b283_2 b283_3 b283_4 b283_5
+theorem b172_4 : RootPartition24.win e172 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_0 : RankBand24.sub e282 0 = true := by decide +kernel
+theorem b172_5 : RootPartition24.win e172 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_1 : RankBand24.sub e282 1 = true := by decide +kernel
+theorem b172_6 : RootPartition24.win e172 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_2 : RankBand24.sub e282 2 = true := by decide +kernel
+theorem b172_7 : RootPartition24.win e172 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_3 : RankBand24.sub e282 3 = true := by decide +kernel
+theorem coverAt46 : pass (e172) = true := RootPartition24.join e172 b172_0 b172_1 b172_2 b172_3 b172_4 b172_5 b172_6 b172_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_4 : RankBand24.sub e282 4 = true := by decide +kernel
+theorem b171_0 : RootPartition24.win e171 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_5 : RankBand24.sub e282 5 = true := by decide +kernel
+theorem b171_1 : RootPartition24.win e171 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt69 : pass (e282) = true := RankBand24.join e282 (by decide +kernel) b282_0 b282_1 b282_2 b282_3 b282_4 b282_5
+theorem b171_2 : RootPartition24.win e171 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_0 : RankBand24.sub e277 0 = true := by decide +kernel
+theorem b171_3 : RootPartition24.win e171 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_1 : RankBand24.sub e277 1 = true := by decide +kernel
+theorem b171_4 : RootPartition24.win e171 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_2 : RankBand24.sub e277 2 = true := by decide +kernel
+theorem b171_5 : RootPartition24.win e171 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_3 : RankBand24.sub e277 3 = true := by decide +kernel
+theorem b171_6 : RootPartition24.win e171 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_4 : RankBand24.sub e277 4 = true := by decide +kernel
+theorem b171_7 : RootPartition24.win e171 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b277_5 : RankBand24.sub e277 5 = true := by decide +kernel
+theorem coverAt45 : pass (e171) = true := RootPartition24.join e171 b171_0 b171_1 b171_2 b171_3 b171_4 b171_5 b171_6 b171_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt68 : pass (e277) = true := RankBand24.join e277 (by decide +kernel) b277_0 b277_1 b277_2 b277_3 b277_4 b277_5
+theorem b167_0 : RootPartition24.win e167 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_0 : RankBand24.sub e273 0 = true := by decide +kernel
+theorem b167_1 : RootPartition24.win e167 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_1 : RankBand24.sub e273 1 = true := by decide +kernel
+theorem b167_2 : RootPartition24.win e167 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_2 : RankBand24.sub e273 2 = true := by decide +kernel
+theorem b167_3 : RootPartition24.win e167 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_3 : RankBand24.sub e273 3 = true := by decide +kernel
+theorem b167_4 : RootPartition24.win e167 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_4 : RankBand24.sub e273 4 = true := by decide +kernel
+theorem b167_5 : RootPartition24.win e167 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b273_5 : RankBand24.sub e273 5 = true := by decide +kernel
+theorem b167_6 : RootPartition24.win e167 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt67 : pass (e273) = true := RankBand24.join e273 (by decide +kernel) b273_0 b273_1 b273_2 b273_3 b273_4 b273_5
+theorem b167_7 : RootPartition24.win e167 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_0 : RankBand24.sub e270 0 = true := by decide +kernel
+theorem coverAt44 : pass (e167) = true := RootPartition24.join e167 b167_0 b167_1 b167_2 b167_3 b167_4 b167_5 b167_6 b167_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_1 : RankBand24.sub e270 1 = true := by decide +kernel
+theorem b166_0 : RootPartition24.win e166 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_2 : RankBand24.sub e270 2 = true := by decide +kernel
+theorem b166_1 : RootPartition24.win e166 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_3 : RankBand24.sub e270 3 = true := by decide +kernel
+theorem b166_2 : RootPartition24.win e166 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_4 : RankBand24.sub e270 4 = true := by decide +kernel
+theorem b166_3 : RootPartition24.win e166 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_5 : RankBand24.sub e270 5 = true := by decide +kernel
+theorem b166_4 : RootPartition24.win e166 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt66 : pass (e270) = true := RankBand24.join e270 (by decide +kernel) b270_0 b270_1 b270_2 b270_3 b270_4 b270_5
+theorem b166_5 : RootPartition24.win e166 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_0 : RankBand24.sub e267 0 = true := by decide +kernel
+theorem b166_6 : RootPartition24.win e166 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_1 : RankBand24.sub e267 1 = true := by decide +kernel
+theorem b166_7 : RootPartition24.win e166 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_2 : RankBand24.sub e267 2 = true := by decide +kernel
+theorem coverAt43 : pass (e166) = true := RootPartition24.join e166 b166_0 b166_1 b166_2 b166_3 b166_4 b166_5 b166_6 b166_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_3 : RankBand24.sub e267 3 = true := by decide +kernel
+theorem b165_0 : RootPartition24.win e165 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_4 : RankBand24.sub e267 4 = true := by decide +kernel
+theorem b165_1 : RootPartition24.win e165 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b267_5 : RankBand24.sub e267 5 = true := by decide +kernel
+theorem b165_2 : RootPartition24.win e165 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt65 : pass (e267) = true := RankBand24.join e267 (by decide +kernel) b267_0 b267_1 b267_2 b267_3 b267_4 b267_5
+theorem b165_3 : RootPartition24.win e165 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_0 : RankBand24.sub e262 0 = true := by decide +kernel
+theorem b165_4 : RootPartition24.win e165 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_1 : RankBand24.sub e262 1 = true := by decide +kernel
+theorem b165_5 : RootPartition24.win e165 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_2 : RankBand24.sub e262 2 = true := by decide +kernel
+theorem b165_6 : RootPartition24.win e165 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_3 : RankBand24.sub e262 3 = true := by decide +kernel
+theorem b165_7 : RootPartition24.win e165 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_4 : RankBand24.sub e262 4 = true := by decide +kernel
+theorem coverAt42 : pass (e165) = true := RootPartition24.join e165 b165_0 b165_1 b165_2 b165_3 b165_4 b165_5 b165_6 b165_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b262_5 : RankBand24.sub e262 5 = true := by decide +kernel
+theorem b164_0 : RootPartition24.win e164 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt64 : pass (e262) = true := RankBand24.join e262 (by decide +kernel) b262_0 b262_1 b262_2 b262_3 b262_4 b262_5
+theorem b164_1 : RootPartition24.win e164 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_0 : RankBand24.sub e258 0 = true := by decide +kernel
+theorem b164_2 : RootPartition24.win e164 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_1 : RankBand24.sub e258 1 = true := by decide +kernel
+theorem b164_3 : RootPartition24.win e164 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_2 : RankBand24.sub e258 2 = true := by decide +kernel
+theorem b164_4 : RootPartition24.win e164 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_3 : RankBand24.sub e258 3 = true := by decide +kernel
+theorem b164_5 : RootPartition24.win e164 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_4 : RankBand24.sub e258 4 = true := by decide +kernel
+theorem b164_6 : RootPartition24.win e164 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b258_5 : RankBand24.sub e258 5 = true := by decide +kernel
+theorem b164_7 : RootPartition24.win e164 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt63 : pass (e258) = true := RankBand24.join e258 (by decide +kernel) b258_0 b258_1 b258_2 b258_3 b258_4 b258_5
+theorem coverAt41 : pass (e164) = true := RootPartition24.join e164 b164_0 b164_1 b164_2 b164_3 b164_4 b164_5 b164_6 b164_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_0 : RankBand24.sub e253 0 = true := by decide +kernel
+theorem b158_0 : RootPartition24.win e158 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_1 : RankBand24.sub e253 1 = true := by decide +kernel
+theorem b158_1 : RootPartition24.win e158 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_2 : RankBand24.sub e253 2 = true := by decide +kernel
+theorem b158_2 : RootPartition24.win e158 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_3 : RankBand24.sub e253 3 = true := by decide +kernel
+theorem b158_3 : RootPartition24.win e158 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_4 : RankBand24.sub e253 4 = true := by decide +kernel
+theorem b158_4 : RootPartition24.win e158 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b253_5 : RankBand24.sub e253 5 = true := by decide +kernel
+theorem b158_5 : RootPartition24.win e158 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt62 : pass (e253) = true := RankBand24.join e253 (by decide +kernel) b253_0 b253_1 b253_2 b253_3 b253_4 b253_5
+theorem b158_6 : RootPartition24.win e158 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_0 : RankBand24.sub e252 0 = true := by decide +kernel
+theorem b158_7 : RootPartition24.win e158 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_1 : RankBand24.sub e252 1 = true := by decide +kernel
+theorem coverAt40 : pass (e158) = true := RootPartition24.join e158 b158_0 b158_1 b158_2 b158_3 b158_4 b158_5 b158_6 b158_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_2 : RankBand24.sub e252 2 = true := by decide +kernel
+theorem coverAt39 : pass (e152) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_3 : RankBand24.sub e252 3 = true := by decide +kernel
+theorem b147_0 : RootPartition24.win e147 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_4 : RankBand24.sub e252 4 = true := by decide +kernel
+theorem b147_1 : RootPartition24.win e147 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_5 : RankBand24.sub e252 5 = true := by decide +kernel
+theorem b147_2 : RootPartition24.win e147 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt61 : pass (e252) = true := RankBand24.join e252 (by decide +kernel) b252_0 b252_1 b252_2 b252_3 b252_4 b252_5
+theorem b147_3 : RootPartition24.win e147 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_0 : RankBand24.sub e248 0 = true := by decide +kernel
+theorem b147_4 : RootPartition24.win e147 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_1 : RankBand24.sub e248 1 = true := by decide +kernel
+theorem b147_5 : RootPartition24.win e147 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_2 : RankBand24.sub e248 2 = true := by decide +kernel
+theorem b147_6 : RootPartition24.win e147 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_3 : RankBand24.sub e248 3 = true := by decide +kernel
+theorem b147_7 : RootPartition24.win e147 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_4 : RankBand24.sub e248 4 = true := by decide +kernel
+theorem coverAt38 : pass (e147) = true := RootPartition24.join e147 b147_0 b147_1 b147_2 b147_3 b147_4 b147_5 b147_6 b147_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b248_5 : RankBand24.sub e248 5 = true := by decide +kernel
+theorem b146_0 : RootPartition24.win e146 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt60 : pass (e248) = true := RankBand24.join e248 (by decide +kernel) b248_0 b248_1 b248_2 b248_3 b248_4 b248_5
+theorem b146_1 : RootPartition24.win e146 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_0 : RankBand24.sub e247 0 = true := by decide +kernel
+theorem b146_2 : RootPartition24.win e146 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_1 : RankBand24.sub e247 1 = true := by decide +kernel
+theorem b146_3 : RootPartition24.win e146 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_2 : RankBand24.sub e247 2 = true := by decide +kernel
+theorem b146_4 : RootPartition24.win e146 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_3 : RankBand24.sub e247 3 = true := by decide +kernel
+theorem b146_5 : RootPartition24.win e146 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_4 : RankBand24.sub e247 4 = true := by decide +kernel
+theorem b146_6 : RootPartition24.win e146 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_5 : RankBand24.sub e247 5 = true := by decide +kernel
+theorem b146_7 : RootPartition24.win e146 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt59 : pass (e247) = true := RankBand24.join e247 (by decide +kernel) b247_0 b247_1 b247_2 b247_3 b247_4 b247_5
+theorem coverAt37 : pass (e146) = true := RootPartition24.join e146 b146_0 b146_1 b146_2 b146_3 b146_4 b146_5 b146_6 b146_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_0 : RankBand24.sub e242 0 = true := by decide +kernel
+theorem b143_0 : RootPartition24.win e143 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_1 : RankBand24.sub e242 1 = true := by decide +kernel
+theorem b143_1 : RootPartition24.win e143 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_2 : RankBand24.sub e242 2 = true := by decide +kernel
+theorem b143_2 : RootPartition24.win e143 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_3 : RankBand24.sub e242 3 = true := by decide +kernel
+theorem b143_3 : RootPartition24.win e143 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_4 : RankBand24.sub e242 4 = true := by decide +kernel
+theorem b143_4 : RootPartition24.win e143 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b242_5 : RankBand24.sub e242 5 = true := by decide +kernel
+theorem b143_5 : RootPartition24.win e143 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt58 : pass (e242) = true := RankBand24.join e242 (by decide +kernel) b242_0 b242_1 b242_2 b242_3 b242_4 b242_5
+theorem b143_6 : RootPartition24.win e143 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_0 : RankBand24.sub e241 0 = true := by decide +kernel
+theorem b143_7 : RootPartition24.win e143 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_1 : RankBand24.sub e241 1 = true := by decide +kernel
+theorem coverAt36 : pass (e143) = true := RootPartition24.join e143 b143_0 b143_1 b143_2 b143_3 b143_4 b143_5 b143_6 b143_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_2 : RankBand24.sub e241 2 = true := by decide +kernel
+theorem b141_0 : RootPartition24.win e141 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_3 : RankBand24.sub e241 3 = true := by decide +kernel
+theorem b141_1 : RootPartition24.win e141 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_4 : RankBand24.sub e241 4 = true := by decide +kernel
+theorem b141_2 : RootPartition24.win e141 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_5 : RankBand24.sub e241 5 = true := by decide +kernel
+theorem b141_3 : RootPartition24.win e141 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt57 : pass (e241) = true := RankBand24.join e241 (by decide +kernel) b241_0 b241_1 b241_2 b241_3 b241_4 b241_5
+theorem b141_4 : RootPartition24.win e141 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_0 : RankBand24.sub e234 0 = true := by decide +kernel
+theorem b141_5 : RootPartition24.win e141 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_1 : RankBand24.sub e234 1 = true := by decide +kernel
+theorem b141_6 : RootPartition24.win e141 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_2 : RankBand24.sub e234 2 = true := by decide +kernel
+theorem b141_7 : RootPartition24.win e141 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_3 : RankBand24.sub e234 3 = true := by decide +kernel
+theorem coverAt35 : pass (e141) = true := RootPartition24.join e141 b141_0 b141_1 b141_2 b141_3 b141_4 b141_5 b141_6 b141_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_4 : RankBand24.sub e234 4 = true := by decide +kernel
+theorem b127_0 : RootPartition24.win e127 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_5 : RankBand24.sub e234 5 = true := by decide +kernel
+theorem b127_1 : RootPartition24.win e127 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt56 : pass (e234) = true := RankBand24.join e234 (by decide +kernel) b234_0 b234_1 b234_2 b234_3 b234_4 b234_5
+theorem b127_2 : RootPartition24.win e127 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_0 : RankBand24.sub e233 0 = true := by decide +kernel
+theorem b127_3 : RootPartition24.win e127 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_1 : RankBand24.sub e233 1 = true := by decide +kernel
+theorem b127_4 : RootPartition24.win e127 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_2 : RankBand24.sub e233 2 = true := by decide +kernel
+theorem b127_5 : RootPartition24.win e127 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_3 : RankBand24.sub e233 3 = true := by decide +kernel
+theorem b127_6 : RootPartition24.win e127 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_4 : RankBand24.sub e233 4 = true := by decide +kernel
+theorem b127_7 : RootPartition24.win e127 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b233_5 : RankBand24.sub e233 5 = true := by decide +kernel
+theorem coverAt34 : pass (e127) = true := RootPartition24.join e127 b127_0 b127_1 b127_2 b127_3 b127_4 b127_5 b127_6 b127_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt55 : pass (e233) = true := RankBand24.join e233 (by decide +kernel) b233_0 b233_1 b233_2 b233_3 b233_4 b233_5
+theorem b120_0 : RootPartition24.win e120 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_0 : RankBand24.sub e229 0 = true := by decide +kernel
+theorem b120_1 : RootPartition24.win e120 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_1 : RankBand24.sub e229 1 = true := by decide +kernel
+theorem b120_2 : RootPartition24.win e120 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_2 : RankBand24.sub e229 2 = true := by decide +kernel
+theorem b120_3 : RootPartition24.win e120 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_3 : RankBand24.sub e229 3 = true := by decide +kernel
+theorem b120_4 : RootPartition24.win e120 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_4 : RankBand24.sub e229 4 = true := by decide +kernel
+theorem b120_5 : RootPartition24.win e120 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b229_5 : RankBand24.sub e229 5 = true := by decide +kernel
+theorem b120_6 : RootPartition24.win e120 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt54 : pass (e229) = true := RankBand24.join e229 (by decide +kernel) b229_0 b229_1 b229_2 b229_3 b229_4 b229_5
+theorem b120_7 : RootPartition24.win e120 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_0 : RankBand24.sub e225 0 = true := by decide +kernel
+theorem coverAt33 : pass (e120) = true := RootPartition24.join e120 b120_0 b120_1 b120_2 b120_3 b120_4 b120_5 b120_6 b120_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_1 : RankBand24.sub e225 1 = true := by decide +kernel
+theorem b118_0 : RootPartition24.win e118 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_2 : RankBand24.sub e225 2 = true := by decide +kernel
+theorem b118_1 : RootPartition24.win e118 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_3 : RankBand24.sub e225 3 = true := by decide +kernel
+theorem b118_2 : RootPartition24.win e118 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_4 : RankBand24.sub e225 4 = true := by decide +kernel
+theorem b118_3 : RootPartition24.win e118 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b225_5 : RankBand24.sub e225 5 = true := by decide +kernel
+theorem b118_4 : RootPartition24.win e118 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt53 : pass (e225) = true := RankBand24.join e225 (by decide +kernel) b225_0 b225_1 b225_2 b225_3 b225_4 b225_5
+theorem b118_5 : RootPartition24.win e118 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_0 : RankBand24.sub e220 0 = true := by decide +kernel
+theorem b118_6 : RootPartition24.win e118 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_1 : RankBand24.sub e220 1 = true := by decide +kernel
+theorem b118_7 : RootPartition24.win e118 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_2 : RankBand24.sub e220 2 = true := by decide +kernel
+theorem coverAt32 : pass (e118) = true := RootPartition24.join e118 b118_0 b118_1 b118_2 b118_3 b118_4 b118_5 b118_6 b118_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_3 : RankBand24.sub e220 3 = true := by decide +kernel
+theorem b113_0 : RootPartition24.win e113 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_4 : RankBand24.sub e220 4 = true := by decide +kernel
+theorem b113_1 : RootPartition24.win e113 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b220_5 : RankBand24.sub e220 5 = true := by decide +kernel
+theorem b113_2 : RootPartition24.win e113 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt52 : pass (e220) = true := RankBand24.join e220 (by decide +kernel) b220_0 b220_1 b220_2 b220_3 b220_4 b220_5
+theorem b113_3 : RootPartition24.win e113 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_0 : RankBand24.sub e215 0 = true := by decide +kernel
+theorem b113_4 : RootPartition24.win e113 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_1 : RankBand24.sub e215 1 = true := by decide +kernel
+theorem b113_5 : RootPartition24.win e113 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_2 : RankBand24.sub e215 2 = true := by decide +kernel
+theorem b113_6 : RootPartition24.win e113 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_3 : RankBand24.sub e215 3 = true := by decide +kernel
+theorem b113_7 : RootPartition24.win e113 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_4 : RankBand24.sub e215 4 = true := by decide +kernel
+theorem coverAt31 : pass (e113) = true := RootPartition24.join e113 b113_0 b113_1 b113_2 b113_3 b113_4 b113_5 b113_6 b113_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b215_5 : RankBand24.sub e215 5 = true := by decide +kernel
+theorem b111_0 : RootPartition24.win e111 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt51 : pass (e215) = true := RankBand24.join e215 (by decide +kernel) b215_0 b215_1 b215_2 b215_3 b215_4 b215_5
+theorem b111_1 : RootPartition24.win e111 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_0 : RankBand24.sub e210 0 = true := by decide +kernel
+theorem b111_2 : RootPartition24.win e111 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_1 : RankBand24.sub e210 1 = true := by decide +kernel
+theorem b111_3 : RootPartition24.win e111 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_2 : RankBand24.sub e210 2 = true := by decide +kernel
+theorem b111_4 : RootPartition24.win e111 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_3 : RankBand24.sub e210 3 = true := by decide +kernel
+theorem b111_5 : RootPartition24.win e111 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_4 : RankBand24.sub e210 4 = true := by decide +kernel
+theorem b111_6 : RootPartition24.win e111 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b210_5 : RankBand24.sub e210 5 = true := by decide +kernel
+theorem b111_7 : RootPartition24.win e111 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt50 : pass (e210) = true := RankBand24.join e210 (by decide +kernel) b210_0 b210_1 b210_2 b210_3 b210_4 b210_5
+theorem coverAt30 : pass (e111) = true := RootPartition24.join e111 b111_0 b111_1 b111_2 b111_3 b111_4 b111_5 b111_6 b111_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_0 : RankBand24.sub e205 0 = true := by decide +kernel
+theorem b109_0 : RootPartition24.win e109 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_1 : RankBand24.sub e205 1 = true := by decide +kernel
+theorem b109_1 : RootPartition24.win e109 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_2 : RankBand24.sub e205 2 = true := by decide +kernel
+theorem b109_2 : RootPartition24.win e109 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_3 : RankBand24.sub e205 3 = true := by decide +kernel
+theorem b109_3 : RootPartition24.win e109 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_4 : RankBand24.sub e205 4 = true := by decide +kernel
+theorem b109_4 : RootPartition24.win e109 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b205_5 : RankBand24.sub e205 5 = true := by decide +kernel
+theorem b109_5 : RootPartition24.win e109 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt49 : pass (e205) = true := RankBand24.join e205 (by decide +kernel) b205_0 b205_1 b205_2 b205_3 b205_4 b205_5
+theorem b109_6 : RootPartition24.win e109 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_0 : RankBand24.sub e200 0 = true := by decide +kernel
+theorem b109_7 : RootPartition24.win e109 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_1 : RankBand24.sub e200 1 = true := by decide +kernel
+theorem coverAt29 : pass (e109) = true := RootPartition24.join e109 b109_0 b109_1 b109_2 b109_3 b109_4 b109_5 b109_6 b109_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_2 : RankBand24.sub e200 2 = true := by decide +kernel
+theorem b93_0 : RootPartition24.win e93 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_3 : RankBand24.sub e200 3 = true := by decide +kernel
+theorem b93_1 : RootPartition24.win e93 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_4 : RankBand24.sub e200 4 = true := by decide +kernel
+theorem b93_2 : RootPartition24.win e93 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b200_5 : RankBand24.sub e200 5 = true := by decide +kernel
+theorem b93_3 : RootPartition24.win e93 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt48 : pass (e200) = true := RankBand24.join e200 (by decide +kernel) b200_0 b200_1 b200_2 b200_3 b200_4 b200_5
+theorem b93_4 : RootPartition24.win e93 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_0 : RankBand24.sub e191 0 = true := by decide +kernel
+theorem b93_5 : RootPartition24.win e93 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_1 : RankBand24.sub e191 1 = true := by decide +kernel
+theorem b93_6 : RootPartition24.win e93 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_2 : RankBand24.sub e191 2 = true := by decide +kernel
+theorem b93_7 : RootPartition24.win e93 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_3 : RankBand24.sub e191 3 = true := by decide +kernel
+theorem coverAt28 : pass (e93) = true := RootPartition24.join e93 b93_0 b93_1 b93_2 b93_3 b93_4 b93_5 b93_6 b93_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_4 : RankBand24.sub e191 4 = true := by decide +kernel
+theorem b92_0 : RootPartition24.win e92 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b191_5 : RankBand24.sub e191 5 = true := by decide +kernel
+theorem b92_1 : RootPartition24.win e92 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt47 : pass (e191) = true := RankBand24.join e191 (by decide +kernel) b191_0 b191_1 b191_2 b191_3 b191_4 b191_5
+theorem b92_2 : RootPartition24.win e92 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_0 : RankBand24.sub e172 0 = true := by decide +kernel
+theorem b92_3 : RootPartition24.win e92 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_1 : RankBand24.sub e172 1 = true := by decide +kernel
+theorem b92_4 : RootPartition24.win e92 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_2 : RankBand24.sub e172 2 = true := by decide +kernel
+theorem b92_5 : RootPartition24.win e92 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_3 : RankBand24.sub e172 3 = true := by decide +kernel
+theorem b92_6 : RootPartition24.win e92 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_4 : RankBand24.sub e172 4 = true := by decide +kernel
+theorem b92_7 : RootPartition24.win e92 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_5 : RankBand24.sub e172 5 = true := by decide +kernel
+theorem coverAt27 : pass (e92) = true := RootPartition24.join e92 b92_0 b92_1 b92_2 b92_3 b92_4 b92_5 b92_6 b92_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt46 : pass (e172) = true := RankBand24.join e172 (by decide +kernel) b172_0 b172_1 b172_2 b172_3 b172_4 b172_5
+theorem b89_0 : RootPartition24.win e89 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_0 : RankBand24.sub e171 0 = true := by decide +kernel
+theorem b89_1 : RootPartition24.win e89 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_1 : RankBand24.sub e171 1 = true := by decide +kernel
+theorem b89_2 : RootPartition24.win e89 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_2 : RankBand24.sub e171 2 = true := by decide +kernel
+theorem b89_3 : RootPartition24.win e89 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_3 : RankBand24.sub e171 3 = true := by decide +kernel
+theorem b89_4 : RootPartition24.win e89 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_4 : RankBand24.sub e171 4 = true := by decide +kernel
+theorem b89_5 : RootPartition24.win e89 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_5 : RankBand24.sub e171 5 = true := by decide +kernel
+theorem b89_6 : RootPartition24.win e89 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt45 : pass (e171) = true := RankBand24.join e171 (by decide +kernel) b171_0 b171_1 b171_2 b171_3 b171_4 b171_5
+theorem b89_7 : RootPartition24.win e89 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_0 : RankBand24.sub e167 0 = true := by decide +kernel
+theorem coverAt26 : pass (e89) = true := RootPartition24.join e89 b89_0 b89_1 b89_2 b89_3 b89_4 b89_5 b89_6 b89_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_1 : RankBand24.sub e167 1 = true := by decide +kernel
+theorem b87_0 : RootPartition24.win e87 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_2 : RankBand24.sub e167 2 = true := by decide +kernel
+theorem b87_1 : RootPartition24.win e87 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_3 : RankBand24.sub e167 3 = true := by decide +kernel
+theorem b87_2 : RootPartition24.win e87 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_4 : RankBand24.sub e167 4 = true := by decide +kernel
+theorem b87_3 : RootPartition24.win e87 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_5 : RankBand24.sub e167 5 = true := by decide +kernel
+theorem b87_4 : RootPartition24.win e87 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt44 : pass (e167) = true := RankBand24.join e167 (by decide +kernel) b167_0 b167_1 b167_2 b167_3 b167_4 b167_5
+theorem b87_5 : RootPartition24.win e87 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_0 : RankBand24.sub e166 0 = true := by decide +kernel
+theorem b87_6 : RootPartition24.win e87 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_1 : RankBand24.sub e166 1 = true := by decide +kernel
+theorem b87_7 : RootPartition24.win e87 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_2 : RankBand24.sub e166 2 = true := by decide +kernel
+theorem coverAt25 : pass (e87) = true := RootPartition24.join e87 b87_0 b87_1 b87_2 b87_3 b87_4 b87_5 b87_6 b87_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_3 : RankBand24.sub e166 3 = true := by decide +kernel
+theorem b82_0 : RootPartition24.win e82 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_4 : RankBand24.sub e166 4 = true := by decide +kernel
+theorem b82_1 : RootPartition24.win e82 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_5 : RankBand24.sub e166 5 = true := by decide +kernel
+theorem b82_2 : RootPartition24.win e82 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt43 : pass (e166) = true := RankBand24.join e166 (by decide +kernel) b166_0 b166_1 b166_2 b166_3 b166_4 b166_5
+theorem b82_3 : RootPartition24.win e82 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_0 : RankBand24.sub e165 0 = true := by decide +kernel
+theorem b82_4 : RootPartition24.win e82 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_1 : RankBand24.sub e165 1 = true := by decide +kernel
+theorem b82_5 : RootPartition24.win e82 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_2 : RankBand24.sub e165 2 = true := by decide +kernel
+theorem b82_6 : RootPartition24.win e82 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_3 : RankBand24.sub e165 3 = true := by decide +kernel
+theorem b82_7 : RootPartition24.win e82 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_4 : RankBand24.sub e165 4 = true := by decide +kernel
+theorem coverAt24 : pass (e82) = true := RootPartition24.join e82 b82_0 b82_1 b82_2 b82_3 b82_4 b82_5 b82_6 b82_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_5 : RankBand24.sub e165 5 = true := by decide +kernel
+theorem b81_0 : RootPartition24.win e81 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt42 : pass (e165) = true := RankBand24.join e165 (by decide +kernel) b165_0 b165_1 b165_2 b165_3 b165_4 b165_5
+theorem b81_1 : RootPartition24.win e81 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_0 : RankBand24.sub e164 0 = true := by decide +kernel
+theorem b81_2 : RootPartition24.win e81 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_1 : RankBand24.sub e164 1 = true := by decide +kernel
+theorem b81_3 : RootPartition24.win e81 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_2 : RankBand24.sub e164 2 = true := by decide +kernel
+theorem b81_4 : RootPartition24.win e81 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_3 : RankBand24.sub e164 3 = true := by decide +kernel
+theorem b81_5 : RootPartition24.win e81 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_4 : RankBand24.sub e164 4 = true := by decide +kernel
+theorem b81_6 : RootPartition24.win e81 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_5 : RankBand24.sub e164 5 = true := by decide +kernel
+theorem b81_7 : RootPartition24.win e81 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt41 : pass (e164) = true := RankBand24.join e164 (by decide +kernel) b164_0 b164_1 b164_2 b164_3 b164_4 b164_5
+theorem coverAt23 : pass (e81) = true := RootPartition24.join e81 b81_0 b81_1 b81_2 b81_3 b81_4 b81_5 b81_6 b81_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_0 : RankBand24.sub e158 0 = true := by decide +kernel
+theorem b80_0 : RootPartition24.win e80 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_1 : RankBand24.sub e158 1 = true := by decide +kernel
+theorem b80_1 : RootPartition24.win e80 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_2 : RankBand24.sub e158 2 = true := by decide +kernel
+theorem b80_2 : RootPartition24.win e80 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_3 : RankBand24.sub e158 3 = true := by decide +kernel
+theorem b80_3 : RootPartition24.win e80 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_4 : RankBand24.sub e158 4 = true := by decide +kernel
+theorem b80_4 : RootPartition24.win e80 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_5 : RankBand24.sub e158 5 = true := by decide +kernel
+theorem b80_5 : RootPartition24.win e80 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt40 : pass (e158) = true := RankBand24.join e158 (by decide +kernel) b158_0 b158_1 b158_2 b158_3 b158_4 b158_5
+theorem b80_6 : RootPartition24.win e80 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_0 : RankBand24.sub e152 0 = true := by decide +kernel
+theorem b80_7 : RootPartition24.win e80 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_1 : RankBand24.sub e152 1 = true := by decide +kernel
+theorem coverAt22 : pass (e80) = true := RootPartition24.join e80 b80_0 b80_1 b80_2 b80_3 b80_4 b80_5 b80_6 b80_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_2 : RankBand24.sub e152 2 = true := by decide +kernel
+theorem b77_0 : RootPartition24.win e77 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_3 : RankBand24.sub e152 3 = true := by decide +kernel
+theorem b77_1 : RootPartition24.win e77 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_4 : RankBand24.sub e152 4 = true := by decide +kernel
+theorem b77_2 : RootPartition24.win e77 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b152_5 : RankBand24.sub e152 5 = true := by decide +kernel
+theorem b77_3 : RootPartition24.win e77 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt39 : pass (e152) = true := RankBand24.join e152 (by decide +kernel) b152_0 b152_1 b152_2 b152_3 b152_4 b152_5
+theorem b77_4 : RootPartition24.win e77 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_0 : RankBand24.sub e147 0 = true := by decide +kernel
+theorem b77_5 : RootPartition24.win e77 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_1 : RankBand24.sub e147 1 = true := by decide +kernel
+theorem b77_6 : RootPartition24.win e77 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_2 : RankBand24.sub e147 2 = true := by decide +kernel
+theorem b77_7 : RootPartition24.win e77 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_3 : RankBand24.sub e147 3 = true := by decide +kernel
+theorem coverAt21 : pass (e77) = true := RootPartition24.join e77 b77_0 b77_1 b77_2 b77_3 b77_4 b77_5 b77_6 b77_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_4 : RankBand24.sub e147 4 = true := by decide +kernel
+theorem b76_0 : RootPartition24.win e76 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_5 : RankBand24.sub e147 5 = true := by decide +kernel
+theorem b76_1 : RootPartition24.win e76 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt38 : pass (e147) = true := RankBand24.join e147 (by decide +kernel) b147_0 b147_1 b147_2 b147_3 b147_4 b147_5
+theorem b76_2 : RootPartition24.win e76 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_0 : RankBand24.sub e146 0 = true := by decide +kernel
+theorem b76_3 : RootPartition24.win e76 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_1 : RankBand24.sub e146 1 = true := by decide +kernel
+theorem b76_4 : RootPartition24.win e76 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_2 : RankBand24.sub e146 2 = true := by decide +kernel
+theorem b76_5 : RootPartition24.win e76 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_3 : RankBand24.sub e146 3 = true := by decide +kernel
+theorem b76_6 : RootPartition24.win e76 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_4 : RankBand24.sub e146 4 = true := by decide +kernel
+theorem b76_7 : RootPartition24.win e76 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b146_5 : RankBand24.sub e146 5 = true := by decide +kernel
+theorem coverAt20 : pass (e76) = true := RootPartition24.join e76 b76_0 b76_1 b76_2 b76_3 b76_4 b76_5 b76_6 b76_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt37 : pass (e146) = true := RankBand24.join e146 (by decide +kernel) b146_0 b146_1 b146_2 b146_3 b146_4 b146_5
+theorem b75_0 : RootPartition24.win e75 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_0 : RankBand24.sub e143 0 = true := by decide +kernel
+theorem b75_1 : RootPartition24.win e75 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_1 : RankBand24.sub e143 1 = true := by decide +kernel
+theorem b75_2 : RootPartition24.win e75 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_2 : RankBand24.sub e143 2 = true := by decide +kernel
+theorem b75_3 : RootPartition24.win e75 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_3 : RankBand24.sub e143 3 = true := by decide +kernel
+theorem b75_4 : RootPartition24.win e75 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_4 : RankBand24.sub e143 4 = true := by decide +kernel
+theorem b75_5 : RootPartition24.win e75 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b143_5 : RankBand24.sub e143 5 = true := by decide +kernel
+theorem b75_6 : RootPartition24.win e75 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt36 : pass (e143) = true := RankBand24.join e143 (by decide +kernel) b143_0 b143_1 b143_2 b143_3 b143_4 b143_5
+theorem b75_7 : RootPartition24.win e75 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_0 : RankBand24.sub e141 0 = true := by decide +kernel
+theorem coverAt19 : pass (e75) = true := RootPartition24.join e75 b75_0 b75_1 b75_2 b75_3 b75_4 b75_5 b75_6 b75_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_1 : RankBand24.sub e141 1 = true := by decide +kernel
+theorem b74_0 : RootPartition24.win e74 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_2 : RankBand24.sub e141 2 = true := by decide +kernel
+theorem b74_1 : RootPartition24.win e74 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_3 : RankBand24.sub e141 3 = true := by decide +kernel
+theorem b74_2 : RootPartition24.win e74 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_4 : RankBand24.sub e141 4 = true := by decide +kernel
+theorem b74_3 : RootPartition24.win e74 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b141_5 : RankBand24.sub e141 5 = true := by decide +kernel
+theorem b74_4 : RootPartition24.win e74 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt35 : pass (e141) = true := RankBand24.join e141 (by decide +kernel) b141_0 b141_1 b141_2 b141_3 b141_4 b141_5
+theorem b74_5 : RootPartition24.win e74 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_0 : RankBand24.sub e127 0 = true := by decide +kernel
+theorem b74_6 : RootPartition24.win e74 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_1 : RankBand24.sub e127 1 = true := by decide +kernel
+theorem b74_7 : RootPartition24.win e74 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_2 : RankBand24.sub e127 2 = true := by decide +kernel
+theorem coverAt18 : pass (e74) = true := RootPartition24.join e74 b74_0 b74_1 b74_2 b74_3 b74_4 b74_5 b74_6 b74_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_3 : RankBand24.sub e127 3 = true := by decide +kernel
+theorem coverAt17 : pass (e71) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_4 : RankBand24.sub e127 4 = true := by decide +kernel
+theorem b61_0 : RootPartition24.win e61 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b127_5 : RankBand24.sub e127 5 = true := by decide +kernel
+theorem b61_1 : RootPartition24.win e61 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt34 : pass (e127) = true := RankBand24.join e127 (by decide +kernel) b127_0 b127_1 b127_2 b127_3 b127_4 b127_5
+theorem b61_2 : RootPartition24.win e61 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_0 : RankBand24.sub e120 0 = true := by decide +kernel
+theorem b61_3 : RootPartition24.win e61 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_1 : RankBand24.sub e120 1 = true := by decide +kernel
+theorem b61_4 : RootPartition24.win e61 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_2 : RankBand24.sub e120 2 = true := by decide +kernel
+theorem b61_5 : RootPartition24.win e61 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_3 : RankBand24.sub e120 3 = true := by decide +kernel
+theorem b61_6 : RootPartition24.win e61 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_4 : RankBand24.sub e120 4 = true := by decide +kernel
+theorem b61_7 : RootPartition24.win e61 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b120_5 : RankBand24.sub e120 5 = true := by decide +kernel
+theorem coverAt16 : pass (e61) = true := RootPartition24.join e61 b61_0 b61_1 b61_2 b61_3 b61_4 b61_5 b61_6 b61_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt33 : pass (e120) = true := RankBand24.join e120 (by decide +kernel) b120_0 b120_1 b120_2 b120_3 b120_4 b120_5
+theorem b54_0 : RootPartition24.win e54 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_0 : RankBand24.sub e118 0 = true := by decide +kernel
+theorem b54_1 : RootPartition24.win e54 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_1 : RankBand24.sub e118 1 = true := by decide +kernel
+theorem b54_2 : RootPartition24.win e54 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_2 : RankBand24.sub e118 2 = true := by decide +kernel
+theorem b54_3 : RootPartition24.win e54 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_3 : RankBand24.sub e118 3 = true := by decide +kernel
+theorem b54_4 : RootPartition24.win e54 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_4 : RankBand24.sub e118 4 = true := by decide +kernel
+theorem b54_5 : RootPartition24.win e54 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b118_5 : RankBand24.sub e118 5 = true := by decide +kernel
+theorem b54_6 : RootPartition24.win e54 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt32 : pass (e118) = true := RankBand24.join e118 (by decide +kernel) b118_0 b118_1 b118_2 b118_3 b118_4 b118_5
+theorem b54_7 : RootPartition24.win e54 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_0 : RankBand24.sub e113 0 = true := by decide +kernel
+theorem coverAt15 : pass (e54) = true := RootPartition24.join e54 b54_0 b54_1 b54_2 b54_3 b54_4 b54_5 b54_6 b54_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_1 : RankBand24.sub e113 1 = true := by decide +kernel
+theorem b52_0 : RootPartition24.win e52 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_2 : RankBand24.sub e113 2 = true := by decide +kernel
+theorem b52_1 : RootPartition24.win e52 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_3 : RankBand24.sub e113 3 = true := by decide +kernel
+theorem b52_2 : RootPartition24.win e52 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_4 : RankBand24.sub e113 4 = true := by decide +kernel
+theorem b52_3 : RootPartition24.win e52 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b113_5 : RankBand24.sub e113 5 = true := by decide +kernel
+theorem b52_4 : RootPartition24.win e52 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt31 : pass (e113) = true := RankBand24.join e113 (by decide +kernel) b113_0 b113_1 b113_2 b113_3 b113_4 b113_5
+theorem b52_5 : RootPartition24.win e52 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_0 : RankBand24.sub e111 0 = true := by decide +kernel
+theorem b52_6 : RootPartition24.win e52 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_1 : RankBand24.sub e111 1 = true := by decide +kernel
+theorem b52_7 : RootPartition24.win e52 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_2 : RankBand24.sub e111 2 = true := by decide +kernel
+theorem coverAt14 : pass (e52) = true := RootPartition24.join e52 b52_0 b52_1 b52_2 b52_3 b52_4 b52_5 b52_6 b52_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_3 : RankBand24.sub e111 3 = true := by decide +kernel
+theorem b50_0 : RootPartition24.win e50 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_4 : RankBand24.sub e111 4 = true := by decide +kernel
+theorem b50_1 : RootPartition24.win e50 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b111_5 : RankBand24.sub e111 5 = true := by decide +kernel
+theorem b50_2 : RootPartition24.win e50 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt30 : pass (e111) = true := RankBand24.join e111 (by decide +kernel) b111_0 b111_1 b111_2 b111_3 b111_4 b111_5
+theorem b50_3 : RootPartition24.win e50 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_0 : RankBand24.sub e109 0 = true := by decide +kernel
+theorem b50_4 : RootPartition24.win e50 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_1 : RankBand24.sub e109 1 = true := by decide +kernel
+theorem b50_5 : RootPartition24.win e50 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_2 : RankBand24.sub e109 2 = true := by decide +kernel
+theorem b50_6 : RootPartition24.win e50 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_3 : RankBand24.sub e109 3 = true := by decide +kernel
+theorem b50_7 : RootPartition24.win e50 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_4 : RankBand24.sub e109 4 = true := by decide +kernel
+theorem coverAt13 : pass (e50) = true := RootPartition24.join e50 b50_0 b50_1 b50_2 b50_3 b50_4 b50_5 b50_6 b50_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b109_5 : RankBand24.sub e109 5 = true := by decide +kernel
+theorem coverAt12 : pass (e46) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt29 : pass (e109) = true := RankBand24.join e109 (by decide +kernel) b109_0 b109_1 b109_2 b109_3 b109_4 b109_5
+theorem coverAt11 : pass (e24) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_0 : RankBand24.sub e93 0 = true := by decide +kernel
+theorem b20_0 : RootPartition24.win e20 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_1 : RankBand24.sub e93 1 = true := by decide +kernel
+theorem b20_1 : RootPartition24.win e20 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_2 : RankBand24.sub e93 2 = true := by decide +kernel
+theorem b20_2 : RootPartition24.win e20 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_3 : RankBand24.sub e93 3 = true := by decide +kernel
+theorem b20_3 : RootPartition24.win e20 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_4 : RankBand24.sub e93 4 = true := by decide +kernel
+theorem b20_4 : RootPartition24.win e20 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b93_5 : RankBand24.sub e93 5 = true := by decide +kernel
+theorem b20_5 : RootPartition24.win e20 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt28 : pass (e93) = true := RankBand24.join e93 (by decide +kernel) b93_0 b93_1 b93_2 b93_3 b93_4 b93_5
+theorem b20_6 : RootPartition24.win e20 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_0 : RankBand24.sub e92 0 = true := by decide +kernel
+theorem b20_7 : RootPartition24.win e20 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_1 : RankBand24.sub e92 1 = true := by decide +kernel
+theorem coverAt10 : pass (e20) = true := RootPartition24.join e20 b20_0 b20_1 b20_2 b20_3 b20_4 b20_5 b20_6 b20_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_2 : RankBand24.sub e92 2 = true := by decide +kernel
+theorem b18_0 : RootPartition24.win e18 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_3 : RankBand24.sub e92 3 = true := by decide +kernel
+theorem b18_1 : RootPartition24.win e18 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_4 : RankBand24.sub e92 4 = true := by decide +kernel
+theorem b18_2 : RootPartition24.win e18 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b92_5 : RankBand24.sub e92 5 = true := by decide +kernel
+theorem b18_3 : RootPartition24.win e18 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt27 : pass (e92) = true := RankBand24.join e92 (by decide +kernel) b92_0 b92_1 b92_2 b92_3 b92_4 b92_5
+theorem b18_4 : RootPartition24.win e18 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_0 : RankBand24.sub e89 0 = true := by decide +kernel
+theorem b18_5 : RootPartition24.win e18 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_1 : RankBand24.sub e89 1 = true := by decide +kernel
+theorem b18_6 : RootPartition24.win e18 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_2 : RankBand24.sub e89 2 = true := by decide +kernel
+theorem b18_7 : RootPartition24.win e18 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_3 : RankBand24.sub e89 3 = true := by decide +kernel
+theorem coverAt9 : pass (e18) = true := RootPartition24.join e18 b18_0 b18_1 b18_2 b18_3 b18_4 b18_5 b18_6 b18_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_4 : RankBand24.sub e89 4 = true := by decide +kernel
+theorem b17_0 : RootPartition24.win e17 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b89_5 : RankBand24.sub e89 5 = true := by decide +kernel
+theorem b17_1 : RootPartition24.win e17 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt26 : pass (e89) = true := RankBand24.join e89 (by decide +kernel) b89_0 b89_1 b89_2 b89_3 b89_4 b89_5
+theorem b17_2 : RootPartition24.win e17 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_0 : RankBand24.sub e87 0 = true := by decide +kernel
+theorem b17_3 : RootPartition24.win e17 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_1 : RankBand24.sub e87 1 = true := by decide +kernel
+theorem b17_4 : RootPartition24.win e17 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_2 : RankBand24.sub e87 2 = true := by decide +kernel
+theorem b17_5 : RootPartition24.win e17 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_3 : RankBand24.sub e87 3 = true := by decide +kernel
+theorem b17_6 : RootPartition24.win e17 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_4 : RankBand24.sub e87 4 = true := by decide +kernel
+theorem b17_7 : RootPartition24.win e17 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b87_5 : RankBand24.sub e87 5 = true := by decide +kernel
+theorem coverAt8 : pass (e17) = true := RootPartition24.join e17 b17_0 b17_1 b17_2 b17_3 b17_4 b17_5 b17_6 b17_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt25 : pass (e87) = true := RankBand24.join e87 (by decide +kernel) b87_0 b87_1 b87_2 b87_3 b87_4 b87_5
+theorem b12_0 : RootPartition24.win e12 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_0 : RankBand24.sub e82 0 = true := by decide +kernel
+theorem b12_1 : RootPartition24.win e12 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_1 : RankBand24.sub e82 1 = true := by decide +kernel
+theorem b12_2 : RootPartition24.win e12 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_2 : RankBand24.sub e82 2 = true := by decide +kernel
+theorem b12_3 : RootPartition24.win e12 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_3 : RankBand24.sub e82 3 = true := by decide +kernel
+theorem b12_4 : RootPartition24.win e12 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_4 : RankBand24.sub e82 4 = true := by decide +kernel
+theorem b12_5 : RootPartition24.win e12 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b82_5 : RankBand24.sub e82 5 = true := by decide +kernel
+theorem b12_6 : RootPartition24.win e12 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt24 : pass (e82) = true := RankBand24.join e82 (by decide +kernel) b82_0 b82_1 b82_2 b82_3 b82_4 b82_5
+theorem b12_7 : RootPartition24.win e12 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_0 : RankBand24.sub e81 0 = true := by decide +kernel
+theorem coverAt7 : pass (e12) = true := RootPartition24.join e12 b12_0 b12_1 b12_2 b12_3 b12_4 b12_5 b12_6 b12_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_1 : RankBand24.sub e81 1 = true := by decide +kernel
+theorem b11_0 : RootPartition24.win e11 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_2 : RankBand24.sub e81 2 = true := by decide +kernel
+theorem b11_1 : RootPartition24.win e11 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_3 : RankBand24.sub e81 3 = true := by decide +kernel
+theorem b11_2 : RootPartition24.win e11 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_4 : RankBand24.sub e81 4 = true := by decide +kernel
+theorem b11_3 : RootPartition24.win e11 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b81_5 : RankBand24.sub e81 5 = true := by decide +kernel
+theorem b11_4 : RootPartition24.win e11 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt23 : pass (e81) = true := RankBand24.join e81 (by decide +kernel) b81_0 b81_1 b81_2 b81_3 b81_4 b81_5
+theorem b11_5 : RootPartition24.win e11 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_0 : RankBand24.sub e80 0 = true := by decide +kernel
+theorem b11_6 : RootPartition24.win e11 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_1 : RankBand24.sub e80 1 = true := by decide +kernel
+theorem b11_7 : RootPartition24.win e11 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_2 : RankBand24.sub e80 2 = true := by decide +kernel
+theorem coverAt6 : pass (e11) = true := RootPartition24.join e11 b11_0 b11_1 b11_2 b11_3 b11_4 b11_5 b11_6 b11_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_3 : RankBand24.sub e80 3 = true := by decide +kernel
+theorem b6_0 : RootPartition24.win e6 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_4 : RankBand24.sub e80 4 = true := by decide +kernel
+theorem b6_1 : RootPartition24.win e6 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b80_5 : RankBand24.sub e80 5 = true := by decide +kernel
+theorem b6_2 : RootPartition24.win e6 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt22 : pass (e80) = true := RankBand24.join e80 (by decide +kernel) b80_0 b80_1 b80_2 b80_3 b80_4 b80_5
+theorem b6_3 : RootPartition24.win e6 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_0 : RankBand24.sub e77 0 = true := by decide +kernel
+theorem b6_4 : RootPartition24.win e6 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_1 : RankBand24.sub e77 1 = true := by decide +kernel
+theorem b6_5 : RootPartition24.win e6 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_2 : RankBand24.sub e77 2 = true := by decide +kernel
+theorem b6_6 : RootPartition24.win e6 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_3 : RankBand24.sub e77 3 = true := by decide +kernel
+theorem b6_7 : RootPartition24.win e6 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_4 : RankBand24.sub e77 4 = true := by decide +kernel
+theorem coverAt5 : pass (e6) = true := RootPartition24.join e6 b6_0 b6_1 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b77_5 : RankBand24.sub e77 5 = true := by decide +kernel
+theorem b5_0 : RootPartition24.win e5 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt21 : pass (e77) = true := RankBand24.join e77 (by decide +kernel) b77_0 b77_1 b77_2 b77_3 b77_4 b77_5
+theorem b5_1 : RootPartition24.win e5 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_0 : RankBand24.sub e76 0 = true := by decide +kernel
+theorem b5_2 : RootPartition24.win e5 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_1 : RankBand24.sub e76 1 = true := by decide +kernel
+theorem b5_3 : RootPartition24.win e5 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_2 : RankBand24.sub e76 2 = true := by decide +kernel
+theorem b5_4 : RootPartition24.win e5 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_3 : RankBand24.sub e76 3 = true := by decide +kernel
+theorem b5_5 : RootPartition24.win e5 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_4 : RankBand24.sub e76 4 = true := by decide +kernel
+theorem b5_6 : RootPartition24.win e5 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b76_5 : RankBand24.sub e76 5 = true := by decide +kernel
+theorem b5_7 : RootPartition24.win e5 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt20 : pass (e76) = true := RankBand24.join e76 (by decide +kernel) b76_0 b76_1 b76_2 b76_3 b76_4 b76_5
+theorem coverAt4 : pass (e5) = true := RootPartition24.join e5 b5_0 b5_1 b5_2 b5_3 b5_4 b5_5 b5_6 b5_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_0 : RankBand24.sub e75 0 = true := by decide +kernel
+theorem b4_0 : RootPartition24.win e4 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_1 : RankBand24.sub e75 1 = true := by decide +kernel
+theorem b4_1 : RootPartition24.win e4 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_2 : RankBand24.sub e75 2 = true := by decide +kernel
+theorem b4_2 : RootPartition24.win e4 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_3 : RankBand24.sub e75 3 = true := by decide +kernel
+theorem b4_3 : RootPartition24.win e4 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_4 : RankBand24.sub e75 4 = true := by decide +kernel
+theorem b4_4 : RootPartition24.win e4 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b75_5 : RankBand24.sub e75 5 = true := by decide +kernel
+theorem b4_5 : RootPartition24.win e4 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt19 : pass (e75) = true := RankBand24.join e75 (by decide +kernel) b75_0 b75_1 b75_2 b75_3 b75_4 b75_5
+theorem b4_6 : RootPartition24.win e4 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_0 : RankBand24.sub e74 0 = true := by decide +kernel
+theorem b4_7 : RootPartition24.win e4 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_1 : RankBand24.sub e74 1 = true := by decide +kernel
+theorem coverAt3 : pass (e4) = true := RootPartition24.join e4 b4_0 b4_1 b4_2 b4_3 b4_4 b4_5 b4_6 b4_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_2 : RankBand24.sub e74 2 = true := by decide +kernel
+theorem b2_0 : RootPartition24.win e2 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_3 : RankBand24.sub e74 3 = true := by decide +kernel
+theorem b2_1 : RootPartition24.win e2 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_4 : RankBand24.sub e74 4 = true := by decide +kernel
+theorem b2_2 : RootPartition24.win e2 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b74_5 : RankBand24.sub e74 5 = true := by decide +kernel
+theorem b2_3 : RootPartition24.win e2 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt18 : pass (e74) = true := RankBand24.join e74 (by decide +kernel) b74_0 b74_1 b74_2 b74_3 b74_4 b74_5
+theorem b2_4 : RootPartition24.win e2 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_0 : RankBand24.sub e71 0 = true := by decide +kernel
+theorem b2_5 : RootPartition24.win e2 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_1 : RankBand24.sub e71 1 = true := by decide +kernel
+theorem b2_6 : RootPartition24.win e2 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_2 : RankBand24.sub e71 2 = true := by decide +kernel
+theorem b2_7 : RootPartition24.win e2 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_3 : RankBand24.sub e71 3 = true := by decide +kernel
+theorem coverAt2 : pass (e2) = true := RootPartition24.join e2 b2_0 b2_1 b2_2 b2_3 b2_4 b2_5 b2_6 b2_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_4 : RankBand24.sub e71 4 = true := by decide +kernel
+theorem b1_0 : RootPartition24.win e1 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b71_5 : RankBand24.sub e71 5 = true := by decide +kernel
+theorem b1_1 : RootPartition24.win e1 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt17 : pass (e71) = true := RankBand24.join e71 (by decide +kernel) b71_0 b71_1 b71_2 b71_3 b71_4 b71_5
+theorem b1_2 : RootPartition24.win e1 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_0 : RankBand24.sub e61 0 = true := by decide +kernel
+theorem b1_3 : RootPartition24.win e1 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_1 : RankBand24.sub e61 1 = true := by decide +kernel
+theorem b1_4 : RootPartition24.win e1 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_2 : RankBand24.sub e61 2 = true := by decide +kernel
+theorem b1_5 : RootPartition24.win e1 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_3 : RankBand24.sub e61 3 = true := by decide +kernel
+theorem b1_6 : RootPartition24.win e1 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_4 : RankBand24.sub e61 4 = true := by decide +kernel
+theorem b1_7 : RootPartition24.win e1 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b61_5 : RankBand24.sub e61 5 = true := by decide +kernel
+theorem coverAt1 : pass (e1) = true := RootPartition24.join e1 b1_0 b1_1 b1_2 b1_3 b1_4 b1_5 b1_6 b1_7
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt16 : pass (e61) = true := RankBand24.join e61 (by decide +kernel) b61_0 b61_1 b61_2 b61_3 b61_4 b61_5
+theorem b0_0 : RootPartition24.win e0 0 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_0 : RankBand24.sub e54 0 = true := by decide +kernel
+theorem b0_1 : RootPartition24.win e0 1 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_1 : RankBand24.sub e54 1 = true := by decide +kernel
+theorem b0_2 : RootPartition24.win e0 2 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_2 : RankBand24.sub e54 2 = true := by decide +kernel
+theorem b0_3 : RootPartition24.win e0 3 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_3 : RankBand24.sub e54 3 = true := by decide +kernel
+theorem b0_4 : RootPartition24.win e0 4 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_4 : RankBand24.sub e54 4 = true := by decide +kernel
+theorem b0_5 : RootPartition24.win e0 5 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b54_5 : RankBand24.sub e54 5 = true := by decide +kernel
+theorem b0_6 : RootPartition24.win e0 6 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt15 : pass (e54) = true := RankBand24.join e54 (by decide +kernel) b54_0 b54_1 b54_2 b54_3 b54_4 b54_5
+theorem b0_7 : RootPartition24.win e0 7 = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b52_0 : RankBand24.sub e52 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_1 : RankBand24.sub e52 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_2 : RankBand24.sub e52 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_3 : RankBand24.sub e52 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_4 : RankBand24.sub e52 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_5 : RankBand24.sub e52 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt14 : pass (e52) = true := RankBand24.join e52 (by decide +kernel) b52_0 b52_1 b52_2 b52_3 b52_4 b52_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_0 : RankBand24.sub e50 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_1 : RankBand24.sub e50 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_2 : RankBand24.sub e50 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_3 : RankBand24.sub e50 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_4 : RankBand24.sub e50 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_5 : RankBand24.sub e50 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt13 : pass (e50) = true := RankBand24.join e50 (by decide +kernel) b50_0 b50_1 b50_2 b50_3 b50_4 b50_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_0 : RankBand24.sub e46 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_1 : RankBand24.sub e46 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_2 : RankBand24.sub e46 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_3 : RankBand24.sub e46 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_4 : RankBand24.sub e46 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b46_5 : RankBand24.sub e46 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt12 : pass (e46) = true := RankBand24.join e46 (by decide +kernel) b46_0 b46_1 b46_2 b46_3 b46_4 b46_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_0 : RankBand24.sub e24 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_1 : RankBand24.sub e24 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_2 : RankBand24.sub e24 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_3 : RankBand24.sub e24 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_4 : RankBand24.sub e24 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b24_5 : RankBand24.sub e24 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt11 : pass (e24) = true := RankBand24.join e24 (by decide +kernel) b24_0 b24_1 b24_2 b24_3 b24_4 b24_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_0 : RankBand24.sub e20 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_1 : RankBand24.sub e20 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_2 : RankBand24.sub e20 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_3 : RankBand24.sub e20 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_4 : RankBand24.sub e20 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_5 : RankBand24.sub e20 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt10 : pass (e20) = true := RankBand24.join e20 (by decide +kernel) b20_0 b20_1 b20_2 b20_3 b20_4 b20_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_0 : RankBand24.sub e18 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_1 : RankBand24.sub e18 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_2 : RankBand24.sub e18 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_3 : RankBand24.sub e18 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_4 : RankBand24.sub e18 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_5 : RankBand24.sub e18 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt9 : pass (e18) = true := RankBand24.join e18 (by decide +kernel) b18_0 b18_1 b18_2 b18_3 b18_4 b18_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_0 : RankBand24.sub e17 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_1 : RankBand24.sub e17 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_2 : RankBand24.sub e17 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_3 : RankBand24.sub e17 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_4 : RankBand24.sub e17 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_5 : RankBand24.sub e17 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt8 : pass (e17) = true := RankBand24.join e17 (by decide +kernel) b17_0 b17_1 b17_2 b17_3 b17_4 b17_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_0 : RankBand24.sub e12 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_1 : RankBand24.sub e12 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_2 : RankBand24.sub e12 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_3 : RankBand24.sub e12 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_4 : RankBand24.sub e12 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_5 : RankBand24.sub e12 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt7 : pass (e12) = true := RankBand24.join e12 (by decide +kernel) b12_0 b12_1 b12_2 b12_3 b12_4 b12_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_0 : RankBand24.sub e11 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_1 : RankBand24.sub e11 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_2 : RankBand24.sub e11 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_3 : RankBand24.sub e11 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_4 : RankBand24.sub e11 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_5 : RankBand24.sub e11 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt6 : pass (e11) = true := RankBand24.join e11 (by decide +kernel) b11_0 b11_1 b11_2 b11_3 b11_4 b11_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_0 : RankBand24.sub e6 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_1 : RankBand24.sub e6 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_2 : RankBand24.sub e6 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_3 : RankBand24.sub e6 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_4 : RankBand24.sub e6 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_5 : RankBand24.sub e6 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt5 : pass (e6) = true := RankBand24.join e6 (by decide +kernel) b6_0 b6_1 b6_2 b6_3 b6_4 b6_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_0 : RankBand24.sub e5 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_1 : RankBand24.sub e5 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_2 : RankBand24.sub e5 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_3 : RankBand24.sub e5 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_4 : RankBand24.sub e5 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_5 : RankBand24.sub e5 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt4 : pass (e5) = true := RankBand24.join e5 (by decide +kernel) b5_0 b5_1 b5_2 b5_3 b5_4 b5_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_0 : RankBand24.sub e4 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_1 : RankBand24.sub e4 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_2 : RankBand24.sub e4 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_3 : RankBand24.sub e4 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_4 : RankBand24.sub e4 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_5 : RankBand24.sub e4 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt3 : pass (e4) = true := RankBand24.join e4 (by decide +kernel) b4_0 b4_1 b4_2 b4_3 b4_4 b4_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_0 : RankBand24.sub e2 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_1 : RankBand24.sub e2 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_2 : RankBand24.sub e2 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_3 : RankBand24.sub e2 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_4 : RankBand24.sub e2 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_5 : RankBand24.sub e2 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt2 : pass (e2) = true := RankBand24.join e2 (by decide +kernel) b2_0 b2_1 b2_2 b2_3 b2_4 b2_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_0 : RankBand24.sub e1 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_1 : RankBand24.sub e1 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_2 : RankBand24.sub e1 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_3 : RankBand24.sub e1 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_4 : RankBand24.sub e1 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_5 : RankBand24.sub e1 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt1 : pass (e1) = true := RankBand24.join e1 (by decide +kernel) b1_0 b1_1 b1_2 b1_3 b1_4 b1_5
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_0 : RankBand24.sub e0 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_1 : RankBand24.sub e0 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_2 : RankBand24.sub e0 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_3 : RankBand24.sub e0 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_4 : RankBand24.sub e0 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_5 : RankBand24.sub e0 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt0 : pass (e0) = true := RankBand24.join e0 (by decide +kernel) b0_0 b0_1 b0_2 b0_3 b0_4 b0_5
+theorem coverAt0 : pass (e0) = true := RootPartition24.join e0 b0_0 b0_1 b0_2 b0_3 b0_4 b0_5 b0_6 b0_7
 def originals : List (Nat × Nat) := [(120835711268069515,1850777739),(120839009802952843,1850777739),(120856327111090315,1850777739),(129246974410281099,1040502923),(129246975218466955,1848688779),(129248022382301323,1040502923),(129248023190487179,1848688779),(129248073921908875,1040502923),(129248074730094731,1848688779),(129265477937578123,1848688779),(129265529477185675,1848688779),(129387437020696779,1040470219),(129387437828882635,1848656075),(129387439134625995,3154399435),(133609561671356619,1040470219),(133609563785285835,3154399435),(205666075491455179,3154399435),(205667157823213771,3154399435),(241695954842177739,3154399435),(255946998592610443,1819320459),(255964315900747915,1819320459),(259710353351659723,3154399435),(263757945032192139,475312267),(263757945032200331,475320459),(263757945569058955,1012179083),(263757947179667595,2622787723),(263828296596500619,475312267),(263828297133367435,1012179083),(263828298743976075,2622787723),(263845614441504907,1012179083),(265037487189017803,3155182795),(273221152233771211,3154399435),(275472952047456459,3154399435),(277161801907720395,3154399435),(277575235459633355,3154399435),(277584014372786379,3154399435),(277689567220625611,2885972171),(277689567489052875,3154399435),(277715955768119499,3154399435),(277720353814630603,3154399435),(277724614422188235,3154399435),(277724683141664971,3154399435),(280800085884814539,3155182795),(281115456743425227,3155182795),(399455273396256907,1785774219),(399464052309409931,1785774219),(399472728143347851,1785774219),(399481507056500875,1785774219),(587538763183333515,1733337227),(669693036102456459,18014693258985611),(678114331336167563,9042521873240203),(678139621865197707,9060115938316427),(696100210590659723,341095563),(696100211127526539,877962379),(696100211127534731,877970571),(696100213275001995,3025437835),(840326383305786507,3025437835),(1210129388389056651,1731248267),(1210129388506497163,1848688779),(1237960158111375499,1850777739),(1246158185525461131,1848688779),(1264137468319416459,1785774219),(1264137468382331019,1848688779),(1264172584034943115,1848688779),(1271455680339943563,1850777739),(1273426005176918155,1850777739),(1273758315386544267,1850777739),(1273777762998460555,1850777739),(1279935182730739851,1848688779),(1281905507567714443,1848688779),(1282151798172336267,1848688779),(1282165180216689803,774947979),(1282165181290430603,1848688779),(1282169390358380683,1848688779),(1282176124867100811,1848688779),(1282182583424173195,774947979),(1282182584497913995,1848688779),(1282184783521169547,1848688779),(1282186965364555915,1848688779),(1759248721662755979,18014690638873739),(1804582754008220811,611632267),(1804582756155688075,2759099531),(1822597084065612939,18014690638873739),(1822597084097070219,18014690638873739),(1829352483538125963,18014690638873739),(1829369938018878603,18014690638873739),(1831041333366932619,18014690638873739),(1831288723514639499,18014690638873739),(1831340262855853195,18014690638873739),(2417066805636157579,475320459),(2417066807783624843,2622787723),(2417137159347933323,2622787723),(2435080929803554955,2305878400549572747),(2435089708716707979,2305878400549572747),(3009298661206446219,2305878400549572747),(4640848572530574539,1041253579),(4640848574644503755,3155182795),(4642818897367549131,1041253579),(4711660643231781003,1040502923),(4722977969538371723,2622787723),(4741073386728607947,1040470219),(4741073388842537163,3154399435),(4851130173455880395,3154399435),(4856161536016928971,9007405684773067),(4884907101941682379,3154399435),(5263417621540537483,2759099531),(5263417621806875787,3025437835),(5270138933703128203,341095563),(5270138934239995019,877962379),(5270138936387470475,3025437835),(5272109258540102795,341095563),(5272109259076969611,877962379),(5272109261224445067,3025437835),(5281431745188627595,4629770788372775051),(5288153057468658827,4629770785954771083),(5288153058005525643,4629770786491637899),(5288716007419982987,9007405684797579),(5307575105605645451,341095563),(5307575106142512267,877962379),(5307575108289987723,3025437835),(5846532633413329035,777298059),(5857822401625113739,774947979),(5937441081556758731,2902487243),(5937448778138153163,2902487243),(5957144587311285387,144122886972540043),(5957152283892679819,144130583553934475),(5957165355308729483,144126183309624459),(5957165355426169995,144126183427064971),(5957451075237749899,144130581809112203),(6043846319318266059,2885972171),(6344281532109456523,2759099531),(6344281532157689995,2807333003),(6352128744547983499,576472847636013195),(6352956627361235083,2807333003),(6352973169427783819,659857547),(6352973171575259275,2807333003),(6362208878120191115,657507467),(6362225559773168779,657507467),(6362242962980652171,657507467),(6388422474426777739,2807333003),(6388439018640801931,2807333003),(6414087326333699211,2759099531),(6416338851269477515,2759099531),(6513338881761374411,9007405952168139),(7584955882614870155,2305878400549572747),(9234520209628349643,1041253579),(9236490534465324235,1041253579),(9267043763577180363,1040470219),(9267043763577213067,1040502923),(9267043901016166539,1040502923),(9267051460158574795,1040470219),(9267051460158607499,1040502923),(9267051597597560971,1040502923),(9267184363626582219,1040470219),(9270408406597944459,1041286283),(9270408407289995403,1733337227),(9270408407407435915,1850777739),(9270478707314696331,1733337227),(9270548869208360139,1041253579),(9279556188338406603,657474763),(9279556188455847115,774915275),(9279556188722185419,1041253579),(9279556189412147403,1731215563),(9279556189529587915,1848656075),(9279558388552843467,1848656075),(9334593634390295691,611632267),(9334593634656633995,877970571),(9334593634819166347,1040502923),(9334593635564437643,1785774219),(9334595833277239435,475320459),(9334595833842421899,1040502923),(9334736296452837579,1040470219),(9338676946126786763,1040470219),(9339492646033322187,4503668886892747),(9341885595935360139,1041286283),(9341885596744851595,1850777739),(9341937135767306379,9268408034209611915),(9341941258935910539,9268408034209611915),(9342041451708564683,1041253579),(9414009005517615243,9268408033400107147),(9414009142891557003,1407375157538955),(9414009143964250251,1407376230232203),(9414016839472951435,1407375157538955),(9448038755070136523,4538990427394251),(9448143086555263179,4503668886892747),(9448144168870506699,4503668886892747),(9452084955748520139,9007405684773067),(9452084957862449355,9007405684773067),(9478429546376384651,475320459),(9479336215316570251,1819320459),(9482941652182257867,4538990427394251),(9483470395155706059,4503668886892747),(9483504600021749963,4538990427394251),(9483504601229713611,9262778534735397067),(9483504601231802571,9262778534735397067),(9483504601231835275,9262778534735429771),(9483504602102124747,4538990427394251),(9484878182073282699,475312267),(9484878182073290891,475320459),(9484878182610149515,1012179083),(9484948533637591179,475312267),(9810840225135501451,1733337227),(9810888860069310603,9799832789611229323),(9827741985877053579,9851624992329867),(9845743258613096587,659857547),(9845743259686576267,1733337227),(9845813559711277195,1733337227),(9846095172126941323,1733337227),(9846354707119124619,1407375157538955),(9846354708191817867,1407376230232203),(9846869142413549707,1733337227),(9846939442438250635,1733337227),(9855878403250503819,1731248267),(9881754601103074443,877962379),(9881754601103082635,877970571),(9899234568377258123,9042521873240203),(9917220448168617099,877962379),(10487647768824266955,1848656075),(10487647889083351243,1848656075),(10488210839036772555,1848656075),(10502744269632094347,1848688779),(10503973437732569291,1848656075),(10999790320602882187,1733337227),(11568388945034399883,475320459),(11640447346526179467,475320459),(12116168919313854603,1407375157538955),(13862967389467234443,1040502923),(13862975086048628875,1040502923),(13864937714304209035,1040502923),(13864945410885603467,1040502923),(13917050218690683019,777298059),(13920146443249950859,72069689253077131),(13928265237557203083,1040502923),(13935416203202818251,9007405952168139),(13937667985836634315,9007405952168139),(13937670184859889867,9007405952168139),(13946246667332530315,475312267),(13946246667332538507,475320459),(13946246667603058827,745840779),(13946246667869397131,1012179083),(13946279636066685067,1040502923),(13989673786068480139,9007405684797579),(13991644110905454731,9007405684797579),(14018024985417003147,475312267),(14018024985953869963,1012179083),(14057464194770686155,4538990427394251),(14061379555679293643,9007405684773067),(14061518092030464203,9007405684773067),(14061731380072853643,9007405684797579),(14061799567006912715,9007405684773067),(14063972184803554443,9007405684797579),(14079532473360077003,9007405684773067),(14079673210848195723,9007405684797579),(14079675409837896843,9007405684797579),(14493509871046276235,341095563),(14493509871583143051,877962379),(15170971487004041355,745840779)]
 def goodPair (p : Nat × Nat) := Pool.accepted 12 p.1 p.2
 theorem donorAtStep {e : Nat × Nat} {ys : List (Nat × Nat)}
