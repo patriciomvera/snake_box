@@ -4637,8 +4637,14 @@ set_option maxHeartbeats 120000000 in
 set_option maxRecDepth 30000 in
 theorem okrows105p270 : rows105p270.all (routeTest 105) := by decide +kernel
 def rows105 := rows105p0 ++ rows105p6 ++ rows105p12 ++ rows105p18 ++ rows105p24 ++ rows105p30 ++ rows105p36 ++ rows105p42 ++ rows105p48 ++ rows105p54 ++ rows105p60 ++ rows105p66 ++ rows105p72 ++ rows105p78 ++ rows105p84 ++ rows105p90 ++ rows105p96 ++ rows105p102 ++ rows105p108 ++ rows105p114 ++ rows105p120 ++ rows105p126 ++ rows105p132 ++ rows105p138 ++ rows105p144 ++ rows105p150 ++ rows105p156 ++ rows105p162 ++ rows105p168 ++ rows105p174 ++ rows105p180 ++ rows105p186 ++ rows105p192 ++ rows105p198 ++ rows105p204 ++ rows105p210 ++ rows105p216 ++ rows105p222 ++ rows105p228 ++ rows105p234 ++ rows105p240 ++ rows105p246 ++ rows105p252 ++ rows105p258 ++ rows105p264 ++ rows105p270
-theorem piecesrows105 : rows105.all (routeTest 105) := by
-  simp only [rows105,List.all_append,okrows105p0,okrows105p6,okrows105p12,okrows105p18,okrows105p24,okrows105p30,okrows105p36,okrows105p42,okrows105p48,okrows105p54,okrows105p60,okrows105p66,okrows105p72,okrows105p78,okrows105p84,okrows105p90,okrows105p96,okrows105p102,okrows105p108,okrows105p114,okrows105p120,okrows105p126,okrows105p132,okrows105p138,okrows105p144,okrows105p150,okrows105p156,okrows105p162,okrows105p168,okrows105p174,okrows105p180,okrows105p186,okrows105p192,okrows105p198,okrows105p204,okrows105p210,okrows105p216,okrows105p222,okrows105p228,okrows105p234,okrows105p240,okrows105p246,okrows105p252,okrows105p258,okrows105p264,okrows105p270,Bool.and_self]
+private theorem cat105 {l r : List Item} (a : l.all (routeTest 105)) (b : r.all (routeTest 105)) :
+    (l ++ r).all (routeTest 105) := by
+  rw [List.all_append,a,b]
+  rfl
+set_option maxHeartbeats 120000000 in
+set_option maxRecDepth 30000 in
+theorem piecesrows105 : rows105.all (routeTest 105) :=
+  (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 (cat105 okrows105p0 okrows105p6) okrows105p12) okrows105p18) okrows105p24) okrows105p30) okrows105p36) okrows105p42) okrows105p48) okrows105p54) okrows105p60) okrows105p66) okrows105p72) okrows105p78) okrows105p84) okrows105p90) okrows105p96) okrows105p102) okrows105p108) okrows105p114) okrows105p120) okrows105p126) okrows105p132) okrows105p138) okrows105p144) okrows105p150) okrows105p156) okrows105p162) okrows105p168) okrows105p174) okrows105p180) okrows105p186) okrows105p192) okrows105p198) okrows105p204) okrows105p210) okrows105p216) okrows105p222) okrows105p228) okrows105p234) okrows105p240) okrows105p246) okrows105p252) okrows105p258) okrows105p264) okrows105p270)
 end Q6TwoAxis.Mid25
 namespace Q6TwoAxis.Mid25
 open Cert26.L.Pair25
