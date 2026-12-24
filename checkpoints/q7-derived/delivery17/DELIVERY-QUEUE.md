@@ -709,7 +709,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery4242113321 | verified | 7bf34dafa97846337addad4d64fc5649ff5e636593419f716acfe7739ec8bf7c |
 | even4_delivery42421133211 | verified | 10b93128f943c5c24bbcc8e86dc80d5e6f8f02fc12162e2c3eb4427cb0068004 |
 | even4_delivery42421133212 | verified | 6715d1aa869e09e55ac6b4900eb0488d753f000f141860855bab7aa36dda194e |
-| even4_delivery42421133213 | pending | 2c2471b10f35b42ceb8492de29b5bc5fcd064fc2bc825e23fe5cba90ef394a0c |
+| even4_delivery42421133213 | verified | 2c2471b10f35b42ceb8492de29b5bc5fcd064fc2bc825e23fe5cba90ef394a0c |
 | even4_delivery42421133214 | verified | e5abbdc04de271b80f43e24f9f91993ce36efa4a8629ee8fa28b4250e24f27b8 |
 | even4_delivery4242113322 | verified | 3dd471006054bcd1421d511f9ac5b6eb1d62dcc1498add35fea3ce6309af6e65 |
 | even4_delivery4242113323 | verified | add5c660f1c5848e9b6cb754896610fd8a3fad1e37d7e488c837b400c78358b1 |
@@ -739,7 +739,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery42421133342 | verified | ba5e743b8d3b5bec805a467f68563508c9e79da6618faa60a81e438bb13a5368 |
 | even4_delivery42421133343 | verified | 7174390824b62c3172ce6ce96d4a44c781c81bff1b8530fc8bf5832a318d2c5f |
 | even4_delivery42421133344 | pending | acf5c1616c5f6a3b4054eae0989e305dc556247e8f49401101939f38bae262e1 |
-| even4_delivery424211334 | pending | 0031b83d4465076191c2a735aced8f90529c19fa202238ce0040ce09e8cf068a |
+| even4_delivery424211334 | verified | 0031b83d4465076191c2a735aced8f90529c19fa202238ce0040ce09e8cf068a |
 | even4_delivery4242113341 | pending | b32072144d9bbda91bbcba95ff17a4747918901418e199609779308c56615543 |
 | even4_delivery42421133411 | pending | 6b87de7e7a199b32d02feceb320976edb3dddee4eaeda7200de3734283e5f4a7 |
 | even4_delivery42421133412 | pending | 2ac5452dd8cef3701bfd8ed3a1dd5dd365447bf00c8baddb06545bd52d19dbb0 |
