@@ -1,0 +1,7 @@
+# C3.H1.H4 child 1
+
+The single proof [timed out](attempt-159111750838.json) after 1800.37 seconds in Lean. Its 12 GiB cgroup recorded no OOM event. The two-way split uses only its 84 rows. Its secondary bit is computed from the original normalized mask modulo 373. The bridge uses the same isometry for both halves. Keys 0 and 4 exhaust old key 0. No other old key can map to those keys.
+
+[Allocation](split4.json) uses the measured declaration intervals in [child-one](child-one/) plus an allowance of 0.16 seconds per routed mask. The two estimates of 694 seconds are balancing weights. They are not official times. The archived 257 donor certificates are covered by 196 and 134 checks with 73 shared donors. Both independent proofs verify those shared donors. No search is repeated. The local measurements cover only the bridge and filtered tables with a conditional final application.
+
+Run `python3 checkpoints/q7-derived/blocks24/verify_split4.py` to check available receipts or append a fresh directory to export after acceptance. Batch 1 needs the original upstream ancestors unchanged. It includes the H4 bridge and children 2-4. Batch 2 requires that exact bridge to be merged first and contains only the new child-1 reduction and its two direct proofs. Never submit the timed-out proof. The pinned tools/batch_pr.sh at 26b4f6bc54ca49aa93a9f51111849daac01d9519 (SHA-256 17422e1972428f1cbf014aee2e7723a4656683f955424082e4ca5b0ded9ac352) processes reductions before proofs at lines 832 and 950. Check live ancestry and batch rules again before submission.
