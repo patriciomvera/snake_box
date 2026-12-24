@@ -19,7 +19,7 @@ for i in [1,2]:
  s=r(f'Leaf{i}').replace('R1_H1_R1_H2_R1_H3_R1','R1_H2_R1_H3_R1_H3_R1_H1_R1').replace(str(A+B),str(sum(G,[])))
  assert 'theorem OMA.solution : '+u+f'.H{i}' in s
  (out/f'Class{i}.lean').write_text(s)
-light=P('/workspace/p24/half17.py').read_text().split('for i,hosts in enumerate([A,B],3):')[1].split('target=c(')[0]
+light=P('half17.py').read_text().split('for i,hosts in enumerate([A,B],3):')[1].split('target=c(')[0]
 light=light.replace('Light2','Light3').replace('Scene2','Scene3').replace('Choices2','Choices3').replace('Lit2_','Lit3_').replace('Cert26.L2','Cert26.L3').replace('touch b i j) ','touch b i j) (bx : b < 23) ').replace('intro z inj link y','intro z inj link b lo hi y').replace('scene ?_ 23 (by decide) rfl z ⟨inj,link⟩ y hy ey meet','scene ?_ b (by omega) z ⟨inj,link⟩ y hy ey meet hi').replace("'import Hyp\\n'","'import Hyp3\\n'").replace("P(f'L","P(f'three/L")
 light=light.replace('h,u,f,b,j','h,u,f,bound,j').replace('⟨b,j,l⟩','⟨bound,j,l⟩')
 exec('for i,hosts in enumerate(G,2):'+light)
