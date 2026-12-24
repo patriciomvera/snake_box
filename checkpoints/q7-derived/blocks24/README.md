@@ -52,3 +52,5 @@ The bridge and children 2–4 match 44dbc1f byte for byte. Hold the batch until 
 python3 checkpoints/q7-derived/blocks24/verify.py 2 out2
 (cd out2 && sha256sum -c ../checkpoints/q7-derived/blocks24/H2.sha256)
 ```
+
+* [c3_block4_1](https://github.com/patriciomvera/snake_box/actions/runs/51486563521/job/159111750838) rejected · [receipt](attempt-159111750838.json)
