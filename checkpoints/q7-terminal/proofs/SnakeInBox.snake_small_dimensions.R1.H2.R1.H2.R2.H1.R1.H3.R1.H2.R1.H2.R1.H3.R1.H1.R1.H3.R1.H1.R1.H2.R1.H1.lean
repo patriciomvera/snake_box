@@ -1,0 +1,2286 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1_H2_R1_H3_R1_H1_R1_H3_R1_H1_R1_H2_R1
+import Mathlib
+namespace Q7.Orbit112446
+def adjacent (p x : Nat) : Bool := [1,2,4,8,16,32].contains (p ^^^ x)
+
+def odd6 (x : Nat) : Bool :=
+  ((List.range 6).countP x.testBit % 2 == 1)
+
+
+-- Only the disjoint successive pairs of the projected walk are needed.
+def paired : List Nat → Prop
+  | [] => True
+  | [_] => False
+  | x :: y :: xs => adjacent x y = true ∧ paired xs
+
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem flip (x y : Nat) (hx : x < 64) (a : adjacent x y) :
+    odd6 x != odd6 y := by
+  have all : ∀ i : Fin 64, [1,2,4,8,16,32].all
+      (fun k => odd6 i.val != odd6 (i.val ^^^ k)) = true := by decide
+  have t := List.all_eq_true.mp (all ⟨x,hx⟩) (x ^^^ y) (List.contains_iff_mem.mp a)
+  simp only [← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor] at t
+  exact t
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem balance (w : List Nat) (bounds : ∀ x ∈ w, x < 64)
+    (pairs : paired w) : 2 * w.countP odd6 = w.length := by
+  match w with
+  | [] => simp
+  | [_] => exact False.elim pairs
+  | x :: y :: xs =>
+    have ih := balance xs (fun z hz => bounds z (by simp [hz])) pairs.2
+    have f := flip x y (bounds x (by simp)) pairs.1
+    cases ex : odd6 x <;> cases ey : odd6 y <;>
+      simp [ex,ey] at f ⊢ <;> omega
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem partition (s w : List Nat) (p : Nat → Bool) :
+    (s.filter w.contains).countP p + (s.filter (fun x => !w.contains x)).countP p =
+      s.countP p := by
+  induction s with
+  | nil => simp
+  | cons x xs ih =>
+    cases e : w.contains x <;> simp only [List.filter_cons, e, Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte, List.countP_cons] <;> omega
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem subsetCount (s w : List Nat) (p : Nat → Bool) (ns : s.Nodup) :
+    (s.filter w.contains).countP p ≤ w.countP p := by
+  simp only [List.countP_eq_length_filter]
+  apply List.Nodup.length_le_of_subset
+    ((ns.sublist List.filter_sublist).sublist List.filter_sublist)
+  intro x hx
+  simp only [List.mem_filter, List.contains_iff_mem] at hx ⊢
+  exact ⟨hx.1.2,hx.2⟩
+
+
+def columns (b : Bool) := (List.range 64).filter (fun x => odd6 x == b)
+def missing (w l : List Nat) := (l.filter (fun x => !w.contains x)).length
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem balanceBoth (w : List Nat) (bounds : ∀ x ∈ w, x < 64) (nd : w.Nodup)
+    (size : w.length = 48) (pairs : paired w) (b : Bool) : missing w (columns b) = 8 := by
+  have no : (columns b).Nodup := List.nodup_range.sublist List.filter_sublist
+  have bal := balance w bounds pairs
+  have cnt : w.countP (fun x => odd6 x == b) = 24 := by
+    have splitCount (l : List Nat) :
+        l.countP odd6 + l.countP (fun x => !odd6 x) = l.length := by
+      induction l with
+      | nil => simp
+      | cons x xs ih => cases e : odd6 x <;> simp [e] <;> omega
+    have := splitCount w
+    cases b
+    · simp; change w.countP (fun x => !odd6 x) = 24; omega
+    · simp; change w.countP odd6 = 24; omega
+  have eq : ((columns b).filter w.contains).length = w.countP (fun x => odd6 x == b) := by
+    rw [List.countP_eq_length_filter]
+    apply Nat.le_antisymm
+    · apply List.Nodup.length_le_of_subset (no.sublist List.filter_sublist)
+      intro x hx
+      simp only [columns,List.mem_filter,List.contains_iff_mem] at hx ⊢
+      exact ⟨hx.2,hx.1.2⟩
+    · apply List.Nodup.length_le_of_subset (nd.sublist List.filter_sublist)
+      intro x hx
+      simp only [columns,List.mem_filter,List.contains_iff_mem,List.mem_range] at hx ⊢
+      exact ⟨⟨bounds x hx.1,hx.2⟩,hx.1⟩
+  have part := partition (columns b) w (fun _ => true)
+  have trivialFilter (l : List Nat) : l.filter (fun _ => true) = l := by
+    induction l with
+    | nil => rfl
+    | cons x xs ih => simp [ih]
+  simp only [List.countP_eq_length_filter, trivialFilter] at part
+  have total : (columns b).length = 32 := by cases b <;> decide
+  unfold missing
+  omega
+
+def mult (z : Nat) := (adjacent 0 z).toNat + (adjacent 3 z).toNat + (adjacent 36 z).toNat
+def bad (w : List Nat) (z : Nat) : Bool :=
+  if w.contains z then decide (2 ≤ mult z) else decide (mult z = 0)
+def costly (w : List Nat) (z : Nat) : Bool := w.contains z && decide (3 ≤ mult z)
+def allowance : Nat := 0
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem charge (w l : List Nat) :
+    l.countP (fun z => decide (0 < mult z)) + l.countP (bad w) + l.countP (costly w) ≤
+      missing w l + (l.filter w.contains).countP (adjacent 0) +
+      (l.filter w.contains).countP (adjacent 3) +
+      (l.filter w.contains).countP (adjacent 36) := by
+  unfold missing
+  induction l with
+  | nil => simp
+  | cons z l ih =>
+    cases hz : w.contains z <;>
+      simp only [List.filter_cons,hz,Bool.not_true,Bool.not_false,if_true,
+        Bool.false_eq_true,if_false,List.length_cons,List.countP_cons,bad,costly,mult,
+        Bool.true_and,Bool.false_and] at * <;>
+      rcases Bool.eq_false_or_eq_true (adjacent 0 z) with a|a <;>
+      rcases Bool.eq_false_or_eq_true (adjacent 3 z) with b|b <;>
+      rcases Bool.eq_false_or_eq_true (adjacent 36 z) with c|c <;>
+      simp only [a,b,c,decide_eq_true_eq,Bool.toNat_true,Bool.toNat_false,ite_true,
+        Bool.false_eq_true,ite_false] <;> (repeat' split) <;> omega
+
+def PoolCut (w : List Nat) (_ : Bool) :=
+  (columns true).countP (bad w) + (columns true).countP (costly w) ≤ allowance
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem geometry (w : List Nat) (bounds : ∀ x ∈ w, x < 64) (nd : w.Nodup)
+    (size : w.length = 48) (pairs : paired w)
+    (degree : ∀ p ∈ [0, 3, 36, 56], w.countP (adjacent p) ≤ 2) (b : Bool) : PoolCut w b := by
+  have eight := balanceBoth w bounds nd size pairs true
+  have paid := charge w (columns true)
+  have total : (columns true).countP (fun z => decide (0 < mult z)) + allowance = 14 := by decide +kernel
+  have bound (p : Nat) (hp : p ∈ [0, 3, 36, 56]) :
+      ((columns true).filter w.contains).countP (adjacent p) ≤ 2 :=
+    Nat.le_trans (subsetCount _ _ _ (by decide)) (degree p hp)
+  have h0 := bound 0 (by decide)
+  have h1 := bound 3 (by decide)
+  have h2 := bound 36 (by decide)
+  unfold PoolCut
+  omega
+end Q7.Orbit112446
+namespace Q7.Orbit112446
+abbrev Path := Fin 52 → Bool × Fin 64
+abbrev pack (x : Fin 64) := x.val
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pack_lt (x : Fin 64) : pack x < 64 := x.isLt
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pack_injective : Function.Injective pack := fun _ _ e => Fin.ext e
+abbrev col (p : Path) (i : Fin 52) := pack (p i).2
+abbrev Good (p : Path) := Function.Injective p ∧ ∀ i j,
+  ((p i).1=(p j).1 ∧ adjacent (col p i) (col p j)) ∨ ((p i).1≠(p j).1 ∧ (p i).2=(p j).2) ↔
+  i.val+1=j.val ∨ j.val+1=i.val
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem adj_pack (x y : Fin 64) : adjacent (pack x) (pack y) ↔ adjacent (pack x) (pack y) := Iff.rfl
+def Ports (p : Path) (a b c d e : Nat) (len : a+b+c+d+e=47) :=
+  [col p ⟨a,by omega⟩,col p ⟨a+1+b+1,by omega⟩,
+   col p ⟨a+1+b+1+c,by omega⟩,col p ⟨a+1+b+1+c+1+d+1,by omega⟩]
+
+def side (p : Path) (k l m n : Nat) (i : Nat) :=
+  if i ≤ k ∨ (l < i ∧ i ≤ m) ∨ n < i then (p 0).1 else !(p 0).1
+
+
+def Shape (p : Path) (a b c d e : Nat) :=
+    ∀ i, (p i).1 = side p a (a+b+1) (a+b+c+2) (a+b+c+d+3) i.val
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem sides (p : Path) (a b c d e : Nat) (_ : a+b+c+d+e=47) (sh : Shape p a b c d e) :
+    ∀ i, (p i).1 = side p a (a+b+1) (a+b+c+2) (a+b+c+d+3) i.val := sh
+structure Cuts where
+  k : Nat
+  l : Nat
+  m : Nat
+  n : Nat
+  kl : k+1 < l
+  lm : l+1 < m
+  mn : m+1 < n
+  hi : n < 51
+
+def Cuts.cross (t : Cuts) (i : Nat) := i=t.k ∨ i=t.l ∨ i=t.m ∨ i=t.n
+def Cuts.rank (t : Cuts) (i : Nat) :=
+  if i ≤ t.k then i else if i ≤ t.l then i-1 else if i ≤ t.m then i-2 else if i ≤ t.n then i-3 else i-4
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem step (t : Cuts) (p : Path) (ord : Good p)
+    (sh : ∀ i, (p i).1 = side p t.k t.l t.m t.n i.val)
+    (i j : Fin 52) (ij : i.val+1=j.val) :
+    (t.cross i.val ∧ t.rank i.val = t.rank j.val ∧ col p i = col p j ∧ (p i).1 ≠ (p j).1) ∨
+    (¬t.cross i.val ∧ t.rank i.val + 1 = t.rank j.val ∧ adjacent (col p i) (col p j)) := by
+  have a := t.kl
+  have b := t.lm
+  have c := t.mn
+  have dh : (p i).1 ≠ (p j).1 ↔ t.cross i.val := by
+    rw [sh,sh]
+    unfold side Cuts.cross
+    split <;> split <;> simp <;> omega
+  rcases (ord.2 i j).mpr (Or.inl ij) with h | h
+  · have nc := mt dh.mpr (fun z => z h.1)
+    refine Or.inr ⟨nc,?_,(adj_pack _ _).mpr h.2⟩
+    unfold Cuts.cross at nc
+    unfold Cuts.rank
+    repeat' first | omega | split
+  · have cr := dh.mp h.1
+    refine Or.inl ⟨cr,?_,congrArg pack h.2,h.1⟩
+    unfold Cuts.cross at cr
+    unfold Cuts.rank
+    repeat' first | omega | split
+
+def Cuts.pick (t : Cuts) (i : Fin 48) : Fin 52 :=
+  ⟨if i.val ≤ t.k then i.val else if i.val+1 ≤ t.l then i.val+1 else
+    if i.val+2 ≤ t.m then i.val+2 else if i.val+3 ≤ t.n then i.val+3 else i.val+4,
+    by repeat' first | omega | split⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Cuts.right (t : Cuts) (i : Fin 48) : t.rank (t.pick i) = i.val := by
+  unfold pick rank
+  simp only
+  repeat' first | omega | split
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Cuts.bound (t : Cuts) (i : Fin 52) : t.rank i.val < 48 := by
+  have := t.kl; have := t.lm; have := t.mn; have := t.hi
+  unfold rank
+  repeat' first | omega | split
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Cuts.fiber (t : Cuts) (i j : Fin 52) (le : i.val < j.val) :
+    t.rank i.val = t.rank j.val → i.val+1=j.val := by
+  have := t.kl; have := t.lm; have := t.mn
+  unfold rank
+  repeat' first | omega | split | intro
+
+structure Trace (t : Cuts) (p : Path) : Prop where
+  ord : Good p
+  sh : ∀ i, (p i).1 = side p t.k t.l t.m t.n i.val
+
+variable {t : Cuts} {p : Path}
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.same (h : Trace t p) (i j : Fin 52) :
+    col p i = col p j ↔ t.rank i.val = t.rank j.val := by
+  have f : ∀ u v : Fin 52, u.val + 1 = v.val →
+      (col p u = col p v ↔ t.rank u.val = t.rank v.val) := by
+    intro u v uv
+    rcases step t p h.ord h.sh u v uv with a|a
+    · exact iff_of_true a.2.2.1 a.2.1
+    · have ne : col p u ≠ col p v := by
+        intro eq
+        have ad := a.2.2
+        rw [eq, adjacent,Nat.xor_self] at ad
+        contradiction
+      exact iff_of_false ne (by have := a.2.1; omega)
+  constructor
+  · intro eq
+    by_cases s : (p i).1 = (p j).1
+    · rw [h.ord.1 (Prod.ext s (pack_injective eq))]
+    rcases (h.ord.2 i j).mp (Or.inr ⟨s,pack_injective eq⟩) with a|a
+    · exact (f i j a).mp eq
+    · exact ((f j i a).mp eq.symm).symm
+  · intro e
+    by_cases l : i.val < j.val
+    · exact (f i j (t.fiber i j l e)).mpr e
+    by_cases g : j.val < i.val
+    · exact ((f j i (t.fiber j i g e.symm)).mpr e.symm).symm
+    rw [show i=j from Fin.ext (by omega)]
+
+def walk (t : Cuts) (p : Path) := List.ofFn fun i : Fin 48 => col p (t.pick i)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.mem (h : Trace t p) (x : Nat) : x ∈ walk t p ↔ ∃ i, col p i = x := by
+  rw [walk,List.mem_ofFn]
+  constructor
+  · rintro ⟨i,rfl⟩; exact ⟨_,rfl⟩
+  · rintro ⟨i,rfl⟩
+    exact ⟨⟨_,t.bound i⟩,(h.same _ _).mpr (t.right _)⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.nd (h : Trace t p) : (walk t p).Nodup := by
+  apply List.pairwise_iff_getElem.mpr
+  intro i j hi hj lt eq
+  simp only [walk,List.getElem_ofFn] at eq
+  have e := (h.same _ _).mp eq
+  rw [t.right,t.right] at e
+  exact Nat.ne_of_lt lt e
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem paired_fn {n : Nat} (f : Fin n → Nat) (even : n%2 = 0)
+    (adj : ∀ i j, i.val+1=j.val → adjacent (f i) (f j)) : paired (List.ofFn f) := by
+  match n with
+  | 0 => simp [paired]
+  | 1 => omega
+  | n+2 =>
+    rw [List.ofFn_succ,List.ofFn_succ,paired]
+    exact ⟨adj 0 (Fin.succ 0) rfl,paired_fn _ (by omega) (fun i j e =>
+      adj i.succ.succ j.succ.succ (by simp; omega))⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.pairs (h : Trace t p) : paired (walk t p) := by
+  apply paired_fn _ (by decide)
+  intro i j ij
+  have r := t.right j
+  have pos : 0 < (t.pick j).val := by
+    apply Classical.byContradiction; intro e
+    rw [show (t.pick j).val=0 by omega] at r
+    simp [Cuts.rank] at r
+    omega
+  let v : Fin 52 := ⟨(t.pick j).val - 1,by omega⟩
+  have ev : v.val+1=(t.pick j).val := by simp [v]; omega
+  rcases step t p h.ord h.sh v (t.pick j) ev with a|a
+  · have ne : (t.pick j).val ≠ 0 := by omega
+    have pick_first : ∀ u : Fin 52, t.rank u.val = j.val → (t.pick j).val ≤ u.val := by
+      intro u
+      unfold Cuts.rank Cuts.pick
+      simp only
+      repeat' first | omega | split | intro
+    have := pick_first v (a.2.1.trans r)
+    omega
+  · have eq := (h.same v (t.pick i)).mpr (by rw [t.right]; have := a.2.1; omega)
+    rw [← eq]
+    exact a.2.2
+
+def Double (p : Path) (x : Nat) := ∃ i j : Fin 52, i.val+1=j.val ∧
+  col p i = x ∧ col p j = x ∧ (p i).1 ≠ (p j).1
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.doubled (h : Trace t p) (i : Fin 52) (cr : t.cross i.val) : Double p (col p i) := by
+  have b : i.val < 51 := by
+    have := t.kl; have := t.lm; have := t.mn; have := t.hi
+    unfold Cuts.cross at cr
+    omega
+  let j : Fin 52 := ⟨i.val+1,by omega⟩
+  rcases step t p h.ord h.sh i j rfl with a|a
+  · exact ⟨i,j,rfl,rfl,a.2.2.1.symm,a.2.2.2⟩
+  · exact (a.1 cr).elim
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Trace.degree (h : Trace t p) (x : Nat) (dbl : Double p x) :
+    (walk t p).countP (adjacent x) ≤ 2 := by
+  obtain ⟨i,j,ij,ci,cj,ne⟩ := dbl
+  let l : Fin 52 := ⟨i.val-1,by omega⟩
+  let r : Fin 52 := ⟨(j.val+1)%52,by omega⟩
+  rw [List.countP_eq_length_filter]
+  suffices sub : (walk t p).filter (adjacent x) ⊆ [col p l,col p r] from
+    (h.nd.sublist List.filter_sublist).length_le_of_subset sub
+  intro y mem
+  obtain ⟨m,a⟩ := List.mem_filter.mp mem
+  obtain ⟨v,rfl⟩ := (h.mem y).mp m
+  have sep : col p v ≠ x := by
+    intro eq
+    rw [eq,adjacent,Nat.xor_self] at a
+    contradiction
+  have vi : v ≠ i := fun e => sep (e ▸ ci)
+  have vj : v ≠ j := fun e => sep (e ▸ cj)
+  have close : ∀ u, col p u = x → (p u).1 = (p v).1 →
+      u.val+1=v.val ∨ v.val+1=u.val := by
+    intro u c s
+    rw [← c] at a
+    exact (h.ord.2 u v).mp (Or.inl ⟨s,(adj_pack _ _).mp a⟩)
+  by_cases si : (p i).1 = (p v).1
+  · have := close i ci si
+    have eq : v = l := Fin.ext (by simp [l]; omega)
+    exact List.mem_cons.mpr (Or.inl (congrArg (col p) eq))
+  · have sj : (p j).1 = (p v).1 := by
+      cases e : (p i).1 <;> cases f : (p j).1 <;> cases g : (p v).1 <;> simp_all
+    have := close j cj sj
+    have eq : v = r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show j.val+1<52 by omega)]; omega)
+    simp [eq]
+
+def cutsOf (a b c d e : Nat) (len : a+b+c+d+e=47) (hb : 2≤b) (hc : 2≤c) (hd : 2≤d) :
+    Cuts := ⟨a,a+b+1,a+b+c+2,a+b+c+d+3,by omega,by omega,by omega,by omega⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem port_double {a b c d e : Nat} {len : a+b+c+d+e=47} {hb : 2≤b} {hc : 2≤c} {hd : 2≤d}
+    (h : Trace (cutsOf a b c d e len hb hc hd) p) (x : Nat)
+    (hx : x ∈ Ports p a b c d e len) : Double p x := by
+  simp only [Ports,List.mem_cons,List.not_mem_nil,or_false] at hx
+  have after : ∀ i : Fin 52, i.val = a+1+b+1 ∨ i.val = a+1+b+1+c+1+d+1 → Double p (col p i) := by
+    intro i e1
+    let j : Fin 52 := ⟨i.val-1,by omega⟩
+    have cr : (cutsOf a b c d e len hb hc hd).cross j.val := by
+      simp only [Cuts.cross,cutsOf,j]
+      rcases e1 with e1|e1
+      · right; left; omega
+      · right; right; right; omega
+    rcases step _ _ h.ord h.sh j i (by simp [j]; omega) with g|g
+    · rw [← g.2.2.1]; exact h.doubled j cr
+    · exact (g.1 cr).elim
+  rcases hx with rfl|rfl|rfl|rfl
+  · exact h.doubled _ (Or.inl rfl)
+  · exact after _ (Or.inl rfl)
+  · apply h.doubled; right; right; left; simp [cutsOf]; omega
+  · exact after _ (Or.inr rfl)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem bridge (p : Path) (a b c d e : Nat) (len : a+b+c+d+e=47)
+    (ord : Good p) (sh : Shape p a b c d e) (hb : 2≤b) (hc : 2≤c) (hd : 2≤d)
+    (ports : Ports p a b c d e len = [0, 3, 36, 56]) :
+    let w := walk (cutsOf a b c d e len hb hc hd) p
+    (∀ x, x ∈ w ↔ ∃ i, col p i = x) ∧ ∀ color : Bool, PoolCut w color := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h.mem,geometry _ ?_ h.nd List.length_ofFn h.pairs ?_⟩
+  · intro x hx
+    obtain ⟨i,rfl⟩ := (h.mem x).mp hx
+    exact pack_lt (p i).2
+  · intro x hx
+    exact h.degree x (port_double h x (ports.symm ▸ hx))
+
+end Q7.Orbit112446
+namespace Cert112446
+def Valid (f : Nat → Bool) (c : Nat) : Prop :=
+  ∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)
+
+def pos (i : Nat) := 2^(2*i)
+def neg (i : Nat) := 2^(2*i+1)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem resolve (f : Nat → Bool) (a b i : Nat) (u : Valid f a) (v : Valid f b) :
+    Valid f ((a ^^^ pos i) ||| (b ^^^ neg i)) := by
+  obtain ⟨x,hx,ex⟩ := u
+  obtain ⟨y,hy,ey⟩ := v
+  by_cases h : 2*i=x
+  · by_cases g : 2*i+1=y
+    · subst x y
+      rw [show 2*i/2=i by omega,show 2*i%2=0 by omega] at ex
+      rw [show (2*i+1)/2=i by omega,show (2*i+1)%2=1 by omega] at ey
+      simp_all
+    · exact ⟨y,by simp [Nat.testBit_or,Nat.testBit_xor,neg,g,hy],ey⟩
+  · exact ⟨x,by simp [Nat.testBit_or,Nat.testBit_xor,pos,h,hx],ex⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem empty (f : Nat → Bool) (h : Valid f 0) : False := by
+  obtain ⟨k,hk,_⟩ := h
+  simp at hk
+end Cert112446
+namespace Replay
+def Sat (f : Nat → Bool) (m : Nat) := ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+def merge (x y k : Nat) := (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
+theorem correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k) := by
+  obtain ⟨i,h,e⟩ := a
+  obtain ⟨j,g,d⟩ := b
+  by_cases u : 2*k=i
+  · by_cases v : 2*k+1=j
+    · subst i j
+      rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
+      rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
+      simp_all
+    · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
+  · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
+def pivot (x y : Nat) := ((x &&& (y >>> 1)) &&& ((2^7130-1)/3)).log2 / 2
+def combine (x y : Nat) := merge x y (pivot x y)
+theorem sound {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) : Sat f (combine x y) :=
+  correct a b _
+theorem refute {f : Nat → Bool} (h : Sat f 0) : False := by
+  obtain ⟨i,a,_⟩ := h
+  simp at a
+end Replay
+namespace Replay
+inductive Store where
+ | tip : Nat → Store
+ | fork : Store → Store → Store
+def get : Store → Nat → Nat
+ | .tip v, _ => v
+ | .fork a b, i => if i%2 = 0 then get a (i/2) else get b (i/2)
+def put : Nat → Store → Nat → Nat → Store
+ | 0,_,_,x => .tip x
+ | n+1,.tip v,i,x => if i%2 = 0 then .fork (put n (.tip v) (i/2) x) (.tip v) else .fork (.tip v) (put n (.tip v) (i/2) x)
+ | n+1,.fork a b,i,x => if i%2 = 0 then .fork (put n a (i/2) x) b else .fork a (put n b (i/2) x)
+def Good (f : Nat → Bool) (s : Store) := ∀ i, Sat f (get s i)
+theorem insert {f : Nat → Bool} (n : Nat) {s : Store} (h : Good f s) (i : Nat) {x : Nat} (a : Sat f x) :
+    Good f (put n s i x) := by
+  induction n generalizing s i with
+  | zero => intro; exact a
+  | succ n ih =>
+    cases s with
+    | tip v =>
+      have t := ih h (i/2)
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact t (k/2) | exact h 0
+    | fork l r =>
+      have L : Good f l := by
+        intro j
+        simpa [get] using h (2*j)
+      have R : Good f r := by
+        intro j
+        have e := h (2*j+1)
+        simpa [get,show (2*j+1)%2=1 by omega, show (2*j+1)/2=j by omega] using e
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact ih L (i/2) (k/2) | exact ih R (i/2) (k/2) | exact L (k/2) | exact R (k/2)
+def run : Nat → Store → Nat → Nat → Store
+ | 0,s,_,_ => s
+ | n+1,s,i,code => run n (put 15 s i (combine (get s (code%32768)) (get s ((code/32768)%32768)))) (i+1) (code/1073741824)
+theorem safe {f : Nat → Bool} (n : Nat) {s : Store} (h : Good f s) (i code : Nat) :
+    Good f (run n s i code) := by
+  induction n generalizing s i code with
+  | zero => exact h
+  | succ n ih => exact ih (insert 15 h i (sound (h _) (h _))) _ _
+end Replay
+namespace Replay
+def Claims (f : Nat → Bool) : Store → Prop
+ | .tip n => Sat f n
+ | .fork a b => Claims f a ∧ Claims f b
+theorem init {s : Store} {f : Nat → Bool} (h : Claims f s) : Good f s := by
+  induction s with
+  | tip m => exact fun _ => h
+  | fork a b left right =>
+    rw [Claims] at h
+    intro i
+    rw [get]
+    split
+    · exact left h.1 _
+    · exact right h.2 _
+theorem finish {s : Store} {f : Nat → Bool} (h : Good f s) {i : Nat} (e : get s i = 0) : False := by
+  have v := h i
+  rw [e] at v
+  exact refute v
+end Replay
+namespace Replay
+def readBits : Nat → Nat → Nat
+ | 0,_ => 0
+ | n+1,v => if v=0 then 0 else (2^(v%8192)) ||| readBits n (v/8192)
+def val (a : Nat) := readBits 7128 (a/32768)
+def fits (s : Store) (a : List Nat) := a.all fun n => get s (n%32768) == val n
+def carry (s : Store) : List Nat → Store
+ | [] => s
+ | n::a => put 15 (carry s a) (n%32768) (val n)
+theorem splice {f : Nat → Bool} {s : Store} (h : Good f s) {idx code n : Nat} {a : List Nat}
+    (ok : fits (run n s idx code) a = true) : Good f (carry s a) := by
+  have r := safe n h idx code
+  unfold fits at ok
+  induction a with
+  | nil => exact h
+  | cons b t ih =>
+    simp only [List.all_cons,Bool.and_eq_true] at ok
+    obtain ⟨p,q⟩ := ok
+    apply insert 15 (ih q)
+    rw [←eq_of_beq p]
+    exact r _
+end Replay
+namespace Replay.Compact
+def word (i c : Nat) : Nat :=
+  if c%4 = 0 then i-1 + 32768*((c/4)%32768)
+  else if c%4 = 1 then (c/4)%32768 + 32768*(i-1)
+  else (c/4)%1073741824
+def tailCode (c : Nat) := if c%4 < 2 then c/131072 else c/4294967296
+def unpack : Nat → Nat → Nat → Nat
+ | 0,_,_ => 0
+ | n+1,i,c => word i c + 1073741824 * unpack n (i+1) (tailCode c)
+theorem sound {s : Store} {f : Nat → Bool} (h : Good f s) (n i c : Nat) :
+    Good f (run n s i (unpack n i c)) := safe n h i _
+def pack (i a b t : Nat) : Nat :=
+  if a=i-1 then 4*b+131072*t else if b=i-1 then 1+4*a+131072*t
+  else 2+4*(a+32768*b)+4294967296*t
+theorem round (i a b t : Nat) (ha : a < 32768) (hb : b < 32768) :
+    word i (pack i a b t) = a+32768*b ∧ tailCode (pack i a b t) = t := by
+  unfold pack
+  split
+  · unfold word tailCode
+    constructor <;> (repeat' split) <;> omega
+  · split <;> unfold word tailCode <;> constructor <;> (repeat' split) <;> omega
+end Replay.Compact
+namespace Cert112446
+def leaf (v : Nat) : Replay.Store := .tip (Replay.readBits 40 v)
+def trieLLLLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 2) (leaf 130)) (.fork (leaf 638797008801739530532833755139) (leaf 10939949187))) (.fork (.fork (leaf 58638879653990817760051331) (leaf 8)) (.fork (leaf 136) (leaf 1677860873)))) (.fork (.fork (.fork (leaf 2751602697) (leaf 4899086345)) (.fork (leaf 2751668233) (leaf 4899151881))) (.fork (.fork (leaf 653654102883281469556400373764) (leaf 10268844169)) (.fork (leaf 11342585993) (leaf 13490069641))))) (.fork (.fork (.fork (.fork (leaf 11342651529) (leaf 13490135177)) (.fork (leaf 13490266249) (leaf 60452489771366542537179268))) (.fork (.fork (leaf 1155085) (leaf 24740957921293)) (.fork (leaf 42334217805837) (leaf 81000833945388945089052676)))) (.fork (.fork (.fork (leaf 81000834017446539126980612) (leaf 81000834017453136196747268)) (.fork (leaf 95118293082253) (leaf 112710479126669))) (.fork (.fork (leaf 112711552868493) (leaf 112711552966797)) (.fork (leaf 6346382602072256233604) (leaf 7526974222789667537028))))))
+def RootsLLLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLLL
+def trieLLLLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 7527046280383705464964) (leaf 7527046286980775231620)) (.fork (leaf 1171471) (leaf 25840603766799))) (.fork (.fork (leaf 43432789811215) (leaf 43433863667727)) (.fork (leaf 81604190059559036492267526) (leaf 81605370651179753903570950)))) (.fork (.fork (.fork (leaf 81605370723237347941498886) (leaf 81605370723245044522893318)) (.fork (leaf 96217938927759) (leaf 113810124972175))) (.fork (.fork (leaf 113811198713999) (leaf 113811198828687)) (.fork (leaf 6420178585566483398790) (leaf 7600770206283894702214))))) (.fork (.fork (.fork (.fork (leaf 7600842263877932630150) (leaf 7600842271574514024582)) (.fork (leaf 1187857) (leaf 9346855575561))) (.fork (.fork (leaf 18143082831881) (leaf 26939175854089)) (.fork (leaf 44531361898505) (leaf 18143082815497)))) (.fork (.fork (.fork (leaf 26939175837705) (leaf 44531361882121)) (.fork (leaf 26940249612297) (leaf 44532435656713))) (.fork (.fork (leaf 44533509398537) (leaf 82209907429036952849072140)) (.fork (leaf 79724190736521) (leaf 88520417992841))))))
+def RootsLLLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLLR
+def trieLLLLL : Replay.Store := .fork trieLLLLLL trieLLLLLR
+def RootsLLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLL
+def trieLLLLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 97316511015049) (leaf 114908697059465)) (.fork (leaf 88520417976457) (leaf 97316510998665))) (.fork (.fork (leaf 114908697043081) (leaf 97317584773257)) (.fork (leaf 114909770817673) (leaf 114910844559497)))) (.fork (.fork (.fork (leaf 7674638256168252850316) (leaf 1204243)) (.fork (leaf 12645793161219) (leaf 14844816416771))) (.fork (.fork (leaf 45631141994499) (leaf 14844950634499)) (.fork (leaf 28039090167811) (leaf 45631276212227))))) (.fork (.fork (.fork (.fork (leaf 28039358603267) (leaf 45631544647683)) (.fork (leaf 82814444134824463330082835) (leaf 83023128322179))) (.fork (.fork (leaf 85222151577731) (leaf 98416291111043)) (.fork (leaf 116008477155459) (leaf 85222285795459)))) (.fork (.fork (.fork (leaf 98416425328771) (leaf 116008611373187)) (.fork (leaf 98416693764227) (leaf 116008879808643))) (.fork (.fork (leaf 7748434236364146507923) (leaf 1220629)) (.fork (leaf 29139004465171) (leaf 46731190509587))))))
+def RootsLLLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLRL
+def trieLLLLRR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 46732801122323) (leaf 29139004497941)) (.fork (leaf 46731190542357) (leaf 46732801155093))) (.fork (.fork (leaf 46732801187861) (leaf 83417800140907063963435012)) (.fork (leaf 83418980732527781374738436) (leaf 83418980840614172431630340)))) (.fork (.fork (.fork (leaf 86321931657363) (leaf 99516071190675)) (.fork (leaf 99516339626131) (leaf 117108525670547))) (.fork (.fork (leaf 117110136283283) (leaf 99516339658901)) (.fork (leaf 117108525703317) (leaf 117110136316053))))) (.fork (.fork (.fork (.fork (leaf 117110136348821) (leaf 6641530511650192507012)) (.fork (leaf 7822122132367603810436) (leaf 7822230218758660702340))) (.fork (.fork (leaf 7822230220957683957892) (leaf 7822230220957885309060)) (.fork (leaf 1237015) (leaf 30238650343447)))) (.fork (.fork (.fork (leaf 47830836387863) (leaf 47832447000599)) (.fork (leaf 30238650327059) (leaf 47830836371475))) (.fork (.fork (leaf 47832446984211) (leaf 47832447049751)) (.fork (leaf 84022336846697872777953286) (leaf 84023517438318590189256710))))))
+def RootsLLLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLRR
+def trieLLLLR : Replay.Store := .fork trieLLLLRL trieLLLLRR
+def RootsLLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLLR
+def trieLLLL : Replay.Store := .fork trieLLLLL trieLLLLR
+def RootsLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLL
+def trieLLLRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 84023517546404981246148614) (leaf 87421443301523)) (.fork (leaf 100615582834835) (leaf 118207768879251))) (.fork (.fork (leaf 100615985504407) (leaf 118208171548823)) (.fork (leaf 118209782161559) (leaf 100615985488019)))) (.fork (.fork (.fork (leaf 118208171532435) (leaf 118209782145171)) (.fork (leaf 118209782210711) (leaf 6715326495144419672198))) (.fork (.fork (leaf 7895918115861830975622) (leaf 7896026202252887867526)) (.fork (leaf 7896026205551489900678) (leaf 1253401))))) (.fork (.fork (.fork (.fork (leaf 13745439023113) (leaf 18143619768329)) (.fork (leaf 31337759301641) (leaf 48929945346057))) (.fork (.fork (leaf 18143619751945) (leaf 31337759285257)) (.fork (leaf 48929945329673) (leaf 31338296188937)))) (.fork (.fork (.fork (leaf 48930482233353) (leaf 48932092846089)) (.fork (leaf 84122774184073) (leaf 88520954929289))) (.fork (.fork (leaf 101715094462601) (leaf 119307280507017)) (.fork (leaf 88520954912905) (leaf 101715094446217))))))
+def RootsLLLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRLL
+def trieLLLRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 119307280490633) (leaf 101715631349897)) (.fork (leaf 119307817394313) (leaf 119309428007049))) (.fork (.fork (leaf 7969822190145161576596) (leaf 1269787)) (.fork (leaf 17044376608787) (leaf 32437673631771)))) (.fork (.fork (.fork (leaf 50029859676187) (leaf 32437539397651)) (.fork (leaf 50029725442067) (leaf 50031738724379))) (.fork (.fork (leaf 32437673615379) (leaf 50031738740763)) (.fork (leaf 50031738707987) (leaf 85232590831888008332066826))))) (.fork (.fork (.fork (.fork (leaf 85232590957988797898440714) (leaf 85232590957989897410068490)) (.fork (leaf 87421711769747) (leaf 102815008792731))) (.fork (.fork (leaf 120407194837147) (leaf 102814874558611)) (.fork (leaf 120407060603027) (leaf 120409073885339)))) (.fork (.fork (.fork (leaf 102815008776339) (leaf 120407194820755)) (.fork (leaf 120409073901723) (leaf 120409073868947))) (.fork (.fork (leaf 6862900449933387776138) (leaf 8043492070650799079562)) (.fork (leaf 8043618172539944263818) (leaf 8043618171440365453450))))))
+def RootsLLLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRLR
+def trieLLLRL : Replay.Store := .fork trieLLLRLL trieLLLRLR
+def RootsLLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRL
+def trieLLLRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 8043618172539877081226) (leaf 1286173)) (.fork (leaf 18143888236565) (leaf 18143888236557))) (.fork (.fork (leaf 33537319477275) (leaf 51129505521691)) (.fork (leaf 15944730714125) (leaf 51129237069845)))) (.fork (.fork (.fork (leaf 51129237069837) (leaf 51131384569883)) (.fork (leaf 18143888187405) (leaf 33537319477269))) (.fork (.fork (leaf 51129505521685) (leaf 51129505521677)) (.fork (leaf 51131384602653) (leaf 51129237020685))))) (.fork (.fork (.fork (.fork (leaf 85835946946058649289785356) (leaf 85837127537679366701088780)) (.fork (leaf 85837127663781805736280084) (leaf 85837127663781805736280076))) (.fork (.fork (leaf 85837127663780156267462668) (leaf 85837127663781805736230924)) (.fork (leaf 88521223397525) (leaf 88521223397517)))) (.fork (.fork (.fork (leaf 103914654638235) (leaf 121506840682651)) (.fork (leaf 86322065875085) (leaf 103914386186389))) (.fork (.fork (leaf 121506572230805) (leaf 103914386186381)) (.fork (leaf 121506572230797) (leaf 121508719730843))))))
+def RootsLLLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRRL
+def trieLLLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 88521223348365) (leaf 103914654638229)) (.fork (leaf 121506840682645) (leaf 121506840682637))) (.fork (.fork (leaf 121508719763613) (leaf 103914386137229)) (.fork (leaf 121506572181645) (leaf 121508719730837)))) (.fork (.fork (.fork (leaf 6936696433977169445004) (leaf 8117288054694580748428)) (.fork (leaf 8117414157133615939732) (leaf 8117414157133615939724))) (.fork (.fork (leaf 8117414155484147122316) (leaf 8117414157133615890572)) (.fork (leaf 1302559) (leaf 18144022454295)))))
+def trieLLLRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 18144022454287) (leaf 52229017165851)) (.fork (leaf 18144022421519) (leaf 34636831121431))) (.fork (.fork (leaf 52229017165847) (leaf 52229017165839)) (.fork (leaf 17044242358287) (leaf 52228882915351)))) (.fork (.fork (.fork (leaf 52228882915343) (leaf 52228882882575)) (.fork (leaf 86440483642843358226989070) (leaf 86441664234464075638292494))) (.fork (.fork (leaf 86441664369572614550798358) (leaf 86441664369572614550798350)) (.fork (leaf 86441664369572614550765582) (.fork (leaf 86441664369572064459407374) (leaf 88521357615255))))))
+def RootsLLLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRRRR
+def trieLLLRRR : Replay.Store := .fork trieLLLRRRL trieLLLRRRR
+def RootsLLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRRR
+def trieLLLRR : Replay.Store := .fork trieLLLRRL trieLLLRRR
+def RootsLLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLRR
+def trieLLLR : Replay.Store := .fork trieLLLRL trieLLLRR
+def RootsLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLLR
+def trieLLL : Replay.Store := .fork trieLLLL trieLLLR
+def RootsLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLL
+def trieLLRLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 88521357615247) (leaf 105014166282395)) (.fork (leaf 122606352326811) (leaf 88521357582479))) (.fork (.fork (leaf 105014166282391) (leaf 122606352326807)) (.fork (leaf 122606352326799) (leaf 87421577519247)))) (.fork (.fork (.fork (leaf 122606218076311) (leaf 105014032031887)) (.fork (leaf 122606218076303) (leaf 122608365592731))) (.fork (.fork (leaf 122606218043535) (leaf 122608365592727)) (.fork (leaf 122608365592719) (leaf 7010483411371519295630))))) (.fork (.fork (.fork (.fork (leaf 8191075032088930599054) (leaf 8191210140627843104918)) (.fork (leaf 8191210140627843104910) (leaf 8191210140627843072142))) (.fork (.fork (leaf 8191210140077751713934) (leaf 1318945)) (.fork (leaf 18144022470681) (leaf 18144022470673)))) (.fork (.fork (.fork (leaf 35736342749213) (leaf 53328528793629)) (.fork (leaf 35736342749209) (leaf 53328528793625))) (.fork (.fork (leaf 35736342749201) (leaf 53328528793617)) (.fork (leaf 53330676293663) (leaf 35736342732825))))))
+def RootsLLRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLLL
+def trieLLRLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 53328528777241) (leaf 35736342732817)) (.fork (leaf 53328528777233) (leaf 53330676293661))) (.fork (.fork (leaf 53330676293657) (leaf 53330676293649)) (.fork (leaf 87045020344130017658339344) (leaf 87046200935750735069642768)))) (.fork (.fork (.fork (leaf 87046201075363972919787536) (leaf 88521357631633)) (.fork (leaf 106113677910173) (leaf 123705863954589))) (.fork (.fork (leaf 106113677910169) (leaf 123705863954585)) (.fork (leaf 106113677910161) (leaf 123705863954577))))) (.fork (.fork (.fork (.fork (leaf 123708011454623) (leaf 106113677893785)) (.fork (leaf 123705863938201) (leaf 106113677893777))) (.fork (.fork (leaf 123705863938193) (leaf 123708011454621)) (.fork (leaf 123708011454617) (leaf 123708011454609)))) (.fork (.fork (.fork (leaf 7084274890716363292816) (leaf 8264866511433774596240)) (.fork (leaf 8265006124671624773784) (leaf 8265006124671624741008))) (.fork (.fork (leaf 8265006124671490523280) (leaf 1335331)) (.fork (leaf 21442960056323) (leaf 23641983311875))))))
+def RootsLLRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLLR
+def trieLLRLL : Replay.Store := .fork trieLLRLLL trieLLRLLR
+def RootsLLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLL
+def trieLLRLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 54428308889603) (leaf 23642117529603)) (.fork (leaf 28040164040707) (leaf 54428443107331))) (.fork (.fork (leaf 28040432476163) (leaf 54428711542787)) (.fork (leaf 87650737709102135901454371) (leaf 91820295217283)))) (.fork (.fork (.fork (leaf 94019318472835) (leaf 98417364983939)) (.fork (leaf 124805644050563) (leaf 94019452690563))) (.fork (.fork (leaf 98417499201667) (leaf 124805778268291)) (.fork (leaf 98417767637123) (leaf 124806046703747))))) (.fork (.fork (.fork (.fork (leaf 8338730055520019054755) (leaf 1351717)) (.fork (leaf 29140078338083) (leaf 55528357404707))) (.fork (.fork (leaf 55528894275619) (leaf 29140078370853)) (.fork (leaf 55528357437477) (leaf 55528894308389)))) (.fork (.fork (.fork (leaf 55528894341157) (leaf 88253503491431971867082756)) (.fork (leaf 88255274378863047984037892) (leaf 88255274414891845003001860))) (.fork (.fork (leaf 95119098552483) (leaf 99517145063587)) (.fork (leaf 125905424130211) (leaf 99517413499043))))))
+def RootsLLRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLRL
+def trieLLRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 125905692565667) (leaf 125906229436579)) (.fork (leaf 99517413531813) (leaf 125905692598437))) (.fork (.fork (leaf 125906229469349) (leaf 125906229502117)) (.fork (leaf 6641602578041397330052) (leaf 8412490009117514285188)))) (.fork (.fork (.fork (leaf 8412526037914533249156) (leaf 8412526040113757855876)) (.fork (leaf 1368103) (leaf 30239321546787))) (.fork (.fork (leaf 56627600613411) (leaf 30239724216359)) (.fork (leaf 56628003282983) (leaf 56628540153895)))))
+def trieLLRLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 30239724199971) (leaf 56628003266595)) (.fork (leaf 56628540137507) (leaf 56628540203047))) (.fork (.fork (leaf 88858040197222780681601030) (leaf 88859811084653856798556166)) (.fork (leaf 88859811120682653817520134) (leaf 96218610196643)))) (.fork (.fork (.fork (leaf 100616656707747) (leaf 127004935774371)) (.fork (leaf 100617059377319) (leaf 127005338443943))) (.fork (.fork (leaf 127005875314855) (leaf 100617059360931)) (.fork (leaf 127005338427555) (.fork (leaf 127005875298467) (leaf 127005875364007))))))
+def RootsLLRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLRRR
+def trieLLRLRR : Replay.Store := .fork trieLLRLRRL trieLLRLRRR
+def RootsLLRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLRR
+def trieLLRLR : Replay.Store := .fork trieLLRLRL trieLLRLRR
+def RootsLLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRLR
+def trieLLRL : Replay.Store := .fork trieLLRLL trieLLRLR
+def RootsLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRL
+def trieLLRRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 6715398561535624495238) (leaf 8486285992611741450374)) (.fork (leaf 8486322021408760414342) (leaf 8486322024707362447494))) (.fork (.fork (leaf 8486322024707295297670) (leaf 1384489)) (.fork (leaf 22542605918217) (leaf 26940786663433)))) (.fork (.fork (.fork (leaf 31338833174537) (leaf 57727112241161)) (.fork (leaf 26940786647049) (leaf 31338833158153))) (.fork (.fork (leaf 57727112224777) (leaf 31339370061833)) (.fork (leaf 57727649128457) (leaf 57728185999369))))) (.fork (.fork (.fork (.fork (leaf 89464347826477860678582308) (leaf 92919941079177)) (.fork (leaf 97318121824393) (leaf 101716168335497))) (.fork (.fork (leaf 128104447402121) (leaf 97318121808009)) (.fork (leaf 101716168319113) (leaf 128104447385737)))) (.fork (.fork (.fork (leaf 101716705222793) (leaf 128104984289417)) (.fork (leaf 128105521160329) (leaf 8560118009301034123428))) (.fork (.fork (leaf 1400875) (leaf 25841543503907)) (.fork (leaf 32438747504683) (leaf 32438613270563))))))
+def RootsLLRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRLL
+def trieLLRRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 58826892337187) (leaf 58827831877675)) (.fork (leaf 32438747488291) (leaf 58827831894059))) (.fork (.fork (leaf 58827831861283) (leaf 90068884478223274941366282)) (.fork (leaf 90068884532266470469812234) (leaf 90068884532267569981440010)))) (.fork (.fork (.fork (leaf 96218878664867) (leaf 102816082665643)) (.fork (leaf 129204361732267) (leaf 102815948431523))) (.fork (.fork (leaf 129204227498147) (leaf 129205167038635)) (.fork (leaf 102816082649251) (leaf 129204361715875))))) (.fork (.fork (.fork (.fork (leaf 129205167055019) (leaf 129205167022243)) (.fork (leaf 6862972516324592599178) (leaf 8633859947400709554314))) (.fork (.fork (leaf 8633913991695816810634) (leaf 8633913990596238000266)) (.fork (leaf 8633913991695749628042) (leaf 1417261)))) (.fork (.fork (.fork (leaf 26941055131685) (leaf 33538393350187)) (.fork (leaf 26941055131661) (leaf 59926672416811))) (.fork (.fork (leaf 24741897609229) (leaf 59926403964965)) (.fork (leaf 59927477723179) (leaf 59926403964941))))))
+def RootsLLRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRLR
+def trieLLRRL : Replay.Store := .fork trieLLRRLL trieLLRRLR
+def RootsLLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRL
+def trieLLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 33538393350181) (leaf 26941055082509)) (.fork (leaf 59926672416805) (leaf 59927477755949))) (.fork (.fork (leaf 59926672416781) (leaf 33538124849165)) (.fork (leaf 59926403915789) (leaf 90671650296583557193433100)))) (.fork (.fork (.fork (leaf 90673421238059478307651620) (leaf 90673421184014633310388236)) (.fork (leaf 90673421238059478307651596) (leaf 90673421238057828838834188))) (.fork (.fork (leaf 90673421238059478307602444) (leaf 97318390292645)) (.fork (leaf 103915728511147) (leaf 97318390292621))))) (.fork (.fork (.fork (.fork (leaf 130304007577771) (leaf 103915460059301)) (.fork (leaf 95119232770189) (leaf 130303739125925))) (.fork (.fork (leaf 130304812884139) (leaf 130303739125901)) (.fork (leaf 103915728511141) (leaf 97318390243469)))) (.fork (.fork (.fork (leaf 130304007577765) (leaf 130304812916909)) (.fork (leaf 130304007577741) (leaf 130304812884133))) (.fork (.fork (leaf 130303739076749) (leaf 6936768500368374268044)) (.fork (leaf 8707709976289488486564) (leaf 8707655931444491223180))))))
+def RootsLLRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRRL
+def trieLLRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 8707709976289488486540) (leaf 8707709974640019669132)) (.fork (leaf 8707709976289488437388) (leaf 1433647))) (.fork (.fork (leaf 26941189349415) (leaf 26941189349391)) (.fork (leaf 61026184060971) (leaf 34637904994343)))) (.fork (.fork (.fork (leaf 26941189316623) (leaf 61026184060967)) (.fork (leaf 61027123601455) (leaf 61026184060943))) (.fork (.fork (leaf 25841409253391) (leaf 61026049810471)) (.fork (leaf 61027123585067) (leaf 61026049810447)))))
+def trieLLRRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 61026049777679) (leaf 91276186993368266130636814)) (.fork (leaf 91277957943850287122169894) (leaf 91277957880799342247591950))) (.fork (.fork (leaf 91277957943850287122169870) (leaf 91277957943850287122137102)) (.fork (leaf 91277957943849737030778894) (leaf 97318524510375)))) (.fork (.fork (.fork (leaf 105015240155307) (leaf 97318524510351)) (.fork (leaf 131403519221931) (leaf 105015240155303))) (.fork (.fork (leaf 97318524477583) (leaf 131403519221927)) (.fork (leaf 105015240155279) (.fork (leaf 131404458762415) (leaf 131403519221903))))))
+def RootsLLRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRRRR
+def trieLLRRRR : Replay.Store := .fork trieLLRRRRL trieLLRRRRR
+def RootsLLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRRR
+def trieLLRRR : Replay.Store := .fork trieLLRRRL trieLLRRRR
+def RootsLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRRR
+def trieLLRR : Replay.Store := .fork trieLLRRL trieLLRRR
+def RootsLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLLRR
+def trieLLR : Replay.Store := .fork trieLLRL trieLLRR
+def RootsLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLLR
+def trieLL : Replay.Store := .fork trieLLL trieLLR
+def RootsLL (f : Nat → Bool) : Prop := Replay.Claims f trieLL
+def trieLRLLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 105015105904807) (leaf 96218744414351)) (.fork (leaf 131403384971431) (leaf 105015105904783))) (.fork (.fork (leaf 131404458746027) (leaf 131403384971407)) (.fork (leaf 105015105872015) (leaf 131404458746023)))) (.fork (.fork (.fork (leaf 131403384938639) (leaf 131404458745999)) (.fork (leaf 7010555477762724118670) (leaf 8781505959783715651750))) (.fork (.fork (leaf 8781442908838841073806) (leaf 8781505959783715651726)) (.fork (leaf 8781505959783715618958) (leaf 8781505959233624260750))))) (.fork (.fork (.fork (.fork (leaf 1450033) (leaf 26941189365801)) (.fork (leaf 35737416622125) (leaf 26941189365777))) (.fork (.fork (leaf 62125695688749) (leaf 35737416622121)) (.fork (leaf 62125695688745) (leaf 35737416622097)))) (.fork (.fork (.fork (leaf 62126769446959) (leaf 62125695688721)) (.fork (leaf 35737416605737) (leaf 62125695672361))) (.fork (.fork (leaf 35737416605713) (leaf 62126769446957)) (.fork (leaf 62125695672337) (leaf 62126769446953))))))
+def RootsLRLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLLL
+def trieLRLLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 62126769446929) (leaf 91880723694654925561987088)) (.fork (leaf 91882494582086001678942224) (leaf 91882494649641645491159056))) (.fork (.fork (leaf 91882494649641645356941328) (leaf 97318524526761)) (.fork (leaf 106114751783085) (leaf 97318524526737)))) (.fork (.fork (.fork (leaf 132503030849709) (leaf 106114751783081)) (.fork (leaf 132503030849705) (leaf 106114751783057))) (.fork (.fork (leaf 132504104607919) (leaf 132503030849681)) (.fork (leaf 106114751766697) (leaf 132503030833321))))) (.fork (.fork (.fork (.fork (leaf 106114751766673) (leaf 132504104607917)) (.fork (leaf 132503030833297) (leaf 132504104607913))) (.fork (.fork (leaf 132504104607889) (leaf 7084346957107568115856)) (.fork (leaf 8855301943827497320616) (leaf 8855234388183685070992)))) (.fork (.fork (.fork (leaf 8855301943827497287824) (leaf 8855301943827363070096)) (.fork (leaf 1466419) (leaf 63225610018867))) (.fork (.fork (leaf 63225878454323) (leaf 63225475784739)) (.fork (leaf 63225475784723) (leaf 63225878470707))))))
+def RootsLRLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLLR
+def trieLRLLL : Replay.Store := .fork trieLRLLLL trieLRLLLR
+def RootsLRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLL
+def trieLRLLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 63225610002467) (leaf 63225610002451)) (.fork (leaf 63225878437923) (leaf 63225878437907))) (.fork (.fork (leaf 133602810945699) (leaf 133602810945683)) (.fork (leaf 133602945163427) (leaf 133602945163411)))) (.fork (.fork (.fork (leaf 133603213598883) (leaf 133603213598867)) (.fork (leaf 1482805) (leaf 33538930286643))) (.fork (.fork (leaf 31339638579221) (leaf 29140480991253)) (.fork (leaf 33538930286629) (leaf 33538930286613))))) (.fork (.fork (.fork (.fork (leaf 31339638464533) (leaf 93089501971846011145191444)) (.fork (leaf 93091568025198314593337380) (leaf 93091568025198314593337364))) (.fork (.fork (leaf 93091568007182266614972436) (leaf 93091568025196665124454420)) (.fork (leaf 93091568025198314593222676) (leaf 103916265447589)))) (.fork (.fork (.fork (leaf 103916265447573) (leaf 134702859493557)) (.fork (leaf 101716973625493) (leaf 134702591025317))) (.fork (.fork (leaf 134702591025301) (leaf 103915996881045)) (.fork (leaf 134702322458773) (leaf 6936804533563976614036))))))
+def RootsLRLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLRL
+def trieLRLLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 9002857885867424759972) (leaf 9002857885867424759956)) (.fork (leaf 9002839869819446395028) (leaf 9002857884217955877012))) (.fork (.fork (leaf 1499191) (leaf 34638441930803)) (.fork (leaf 31339772796967) (leaf 31339772796951)))) (.fork (.fork (.fork (leaf 34638441930791) (leaf 34638441930775)) (.fork (leaf 65425170178103) (leaf 31339772698647))) (.fork (.fork (leaf 34638307680279) (leaf 30239992635415)) (.fork (leaf 34638307581975) (leaf 93694038668630720082395158)))))
+def trieLRLLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 93696104730989123407855654) (leaf 93696104730989123407855638)) (.fork (leaf 93696104703966975552176150) (leaf 93696104730989123407757334))) (.fork (.fork (leaf 93696104730988573316399126) (leaf 105015777091751)) (.fork (leaf 105015777091735) (leaf 135802505339063)))) (.fork (.fork (.fork (leaf 101717107859607) (leaf 135802102669479)) (.fork (leaf 135802102669463) (leaf 105015642742935))) (.fork (.fork (leaf 135801968320663) (leaf 7010591510958326464662)) (.fork (leaf 9076653869361651925158) (.fork (leaf 9076653869361651925142) (leaf 9076626847213796245654))))))
+def RootsLRLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLRRR
+def trieLRLLRR : Replay.Store := .fork trieLRLLRRL trieLRLLRRR
+def RootsLRLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLRR
+def trieLRLLR : Replay.Store := .fork trieLRLLRL trieLRLLRR
+def RootsLRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLLR
+def trieLRLL : Replay.Store := .fork trieLRLLL trieLRLLR
+def RootsLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLL
+def trieLRLRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 9076653868811560468630) (leaf 1515577)) (.fork (leaf 35737953558581) (leaf 31339772813353))) (.fork (.fork (leaf 31339772813337) (leaf 66524279136309)) (.fork (leaf 35737953558569) (leaf 35737953558553)))) (.fork (.fork (.fork (leaf 66524816023607) (leaf 66524279136297)) (.fork (leaf 66524279136281) (leaf 35737953542185))) (.fork (.fork (leaf 35737953542169) (leaf 66524816023605)) (.fork (leaf 66524279119913) (leaf 66524279119897))))) (.fork (.fork (.fork (.fork (leaf 66524816023593) (leaf 66524816023577)) (.fork (leaf 94298575369917379513745432) (leaf 94300641405253634983526424))) (.fork (.fork (leaf 94300641436780481776779288) (leaf 94300641436780481642561560)) (.fork (leaf 106115288719541) (leaf 101717107974313)))) (.fork (.fork (.fork (leaf 101717107974297) (leaf 136901614297269)) (.fork (leaf 106115288719529) (leaf 106115288719513))) (.fork (.fork (leaf 136902151184567) (leaf 136901614297257)) (.fork (leaf 136901614297241) (leaf 106115288703145))))))
+def RootsLRLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRLL
+def trieLRLRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 106115288703129) (leaf 136902151184565)) (.fork (leaf 136901614280873) (leaf 136901614280857))) (.fork (.fork (leaf 136902151184553) (leaf 136902151184537)) (.fork (leaf 7084382990303170461848) (leaf 9150449853405433594024)))) (.fork (.fork (.fork (leaf 9150449853405433594008) (leaf 9150418326558640242840)) (.fork (leaf 9150449853405433495704) (leaf 9150449853405299277976))) (.fork (.fork (leaf 1531963) (leaf 67624193466427)) (.fork (leaf 34638576115755) (leaf 34638576050203))))) (.fork (.fork (.fork (.fork (leaf 67624193450011) (leaf 94902964506261946789871642)) (.fork (leaf 94905178124558541550665770) (leaf 94905178124558541550665754))) (.fork (.fork (leaf 94905178124558541550600218) (leaf 94905178115550791936065562)) (.fork (leaf 94905178124557991190806554) (leaf 105016045559979)))) (.fork (.fork (.fork (leaf 138001528627387) (leaf 103916399583387)) (.fork (leaf 138001394393259) (leaf 138001394393243))) (.fork (.fork (leaf 105015911211163) (leaf 138001528610987)) (.fork (leaf 138001528610971) (leaf 138001260044443))))))
+def RootsLRLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRLR
+def trieLRLRL : Replay.Store := .fork trieLRLRLL trieLRLRLR
+def RootsLRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRL
+def trieLRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 7010609527555859234970) (leaf 9224227824150620029098)) (.fork (leaf 9224227824150620029082) (leaf 9224218816401005428890))) (.fork (.fork (leaf 9224227823600260169882) (leaf 1548349)) (.fork (leaf 35738222026805) (leaf 35738222026797)))) (.fork (.fork (.fork (leaf 35738222026781) (leaf 68723839311931)) (.fork (leaf 33539064504365) (leaf 33539064504349))) (.fork (.fork (leaf 68723570860085) (leaf 33539064438813)) (.fork (leaf 68723570860077) (leaf 68723570860061))))) (.fork (.fork (.fork (.fork (leaf 35738221977645) (leaf 35738221977629)) (.fork (leaf 68723839311925) (leaf 35738221912093))) (.fork (.fork (leaf 68723839311917) (leaf 68723839311901)) (.fork (leaf 33538661785629) (leaf 68723570810925)))) (.fork (.fork (.fork (leaf 68723570810909) (leaf 68723570745373)) (.fork (leaf 95507501207548606221221916) (leaf 95509714830349899516968988))) (.fork (.fork (leaf 106115557187765) (leaf 106115557187757)) (.fork (leaf 106115557187741) (leaf 139101174472891))))))
+def RootsLRLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRRL
+def trieLRLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 103916399665325) (leaf 103916399665309)) (.fork (leaf 139100906021045) (leaf 103916399599773))) (.fork (.fork (leaf 139100906021037) (leaf 139100906021021)) (.fork (leaf 106115557138605) (leaf 106115557138589)))) (.fork (.fork (.fork (leaf 139101174472885) (leaf 106115557073053)) (.fork (leaf 139101174472877) (leaf 139101174472861))) (.fork (.fork (leaf 103915996946589) (leaf 139100905971885)) (.fork (leaf 139100905971869) (leaf 139100905906333)))))
+def trieLRLRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 7084401006900703232156) (leaf 9298023808194401697964)) (.fork (leaf 9298023808194401697948) (leaf 9298023808194401632412))) (.fork (.fork (leaf 9298010295745849426076) (leaf 9298023808193998979228)) (.fork (leaf 1564735) (leaf 35738356244535)))) (.fork (.fork (.fork (leaf 35738356244527) (leaf 35738356244511)) (.fork (leaf 69823350956091) (leaf 35738356211759))) (.fork (.fork (leaf 35738356211743) (leaf 69823350956087)) (.fork (leaf 35738356146207) (.fork (leaf 69823350956079) (leaf 69823350956063))))))
+def RootsLRLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRRRR
+def trieLRLRRR : Replay.Store := .fork trieLRLRRRL trieLRLRRRR
+def RootsLRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRRR
+def trieLRLRR : Replay.Store := .fork trieLRLRRL trieLRLRRR
+def RootsLRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLRR
+def trieLRLR : Replay.Store := .fork trieLRLRL trieLRLRR
+def RootsLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRLR
+def trieLRL : Replay.Store := .fork trieLRLL trieLRLR
+def RootsLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRL
+def trieLRRLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 34638576148527) (leaf 34638576148511)) (.fork (leaf 69823216705591) (leaf 34638576082975))) (.fork (.fork (leaf 69823216705583) (leaf 69823216705567)) (.fork (leaf 34638307647519) (leaf 69823216672815)))) (.fork (.fork (.fork (leaf 69823216672799) (leaf 69823216607263)) (.fork (leaf 96111964126363120197550110) (leaf 96114251527134608856891438))) (.fork (.fork (leaf 96114251522628260181950494) (leaf 106115691405495)) (.fork (leaf 106115691405487) (leaf 106115691405471))))) (.fork (.fork (.fork (.fork (leaf 140200686117051) (leaf 106115691372719)) (.fork (leaf 106115691372703) (leaf 140200686117047))) (.fork (.fork (leaf 106115691307167) (leaf 140200686117039)) (.fork (leaf 140200686117023) (leaf 105015911309487)))) (.fork (.fork (.fork (leaf 105015911309471) (leaf 140200551866551)) (.fork (leaf 105015911243935) (leaf 140200551866543))) (.fork (.fork (leaf 140200551866527) (leaf 105015642808479)) (.fork (leaf 140200551833775) (leaf 140200551833759))))))
+def RootsLRRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLLL
+def trieLRRLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 140200551768223) (leaf 7084410014100092207262)) (.fork (leaf 9371810785588751548590) (leaf 9371810785588751548574))) (.fork (.fork (leaf 9371810785588751483038) (leaf 9371810785588483047582)) (.fork (leaf 9371806279240076607646) (leaf 1581121)))) (.fork (.fork (.fork (leaf 35738356260921) (leaf 35738356260913)) (.fork (leaf 35738356228129) (leaf 35737953509409))) (.fork (.fork (leaf 96716463925156082222497824) (leaf 96718788228421268288241712)) (.fork (leaf 96718788228421268288241696) (leaf 96718788228421268288176160))))) (.fork (.fork (.fork (.fork (leaf 96718788228421268019740704) (leaf 96718788228420168508112928)) (.fork (leaf 106115691421881) (leaf 106115691421873))) (.fork (.fork (leaf 106115691421857) (leaf 141300197744829)) (.fork (leaf 106115691389105) (leaf 106115691389089)))) (.fork (.fork (.fork (leaf 141300197744825) (leaf 106115691323553)) (.fork (leaf 141300197744817) (leaf 141300197744801))) (.fork (.fork (leaf 106115557171377) (leaf 106115557171361)) (.fork (leaf 141300197728441) (leaf 106115557105825))))))
+def RootsLRRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLLR
+def trieLRRLL : Replay.Store := .fork trieLRRLLL trieLRRLLR
+def RootsLRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLL
+def trieLRRLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 141300197728433) (leaf 141300197728417)) (.fork (leaf 106115288670369) (leaf 141300197695665))) (.fork (.fork (leaf 141300197695649) (leaf 141300197630113)) (.fork (leaf 7121298999747529801888) (leaf 9445602264933595545776)))) (.fork (.fork (.fork (leaf 9445602264933595545760) (leaf 9445602264933595480224)) (.fork (leaf 9445602264933327044768) (leaf 9445602263833815416992))) (.fork (.fork (leaf 1613893) (leaf 46734412161093)) (.fork (leaf 55530505183301) (leaf 55531042054213))))) (.fork (.fork (.fork (.fork (leaf 55531042086981) (leaf 97926090784102505085681668)) (.fork (leaf 97926681079912863791333380) (leaf 97926681115941660810297348))) (.fork (.fork (leaf 97926681115943859833552900) (leaf 117111747322053)) (.fork (leaf 125907840344261) (leaf 125908377215173)))) (.fork (.fork (.fork (leaf 125908377247941) (leaf 7822338331541218279556)) (.fork (leaf 8412634141899923931268) (leaf 8412670170696942895236))) (.fork (.fork (leaf 8412670172895966150788) (leaf 1630279)) (.fork (leaf 47834058006599) (leaf 56630151028807))))))
+def RootsLRRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLRL
+def trieLRRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 56630687899719) (leaf 56630687948871)) (.fork (leaf 98530627489893313900199942) (leaf 98531217785703672605851654))) (.fork (.fork (leaf 118211393167559) (leaf 127007486189767)) (.fork (leaf 127008023060679) (leaf 127008023109831)))) (.fork (.fork (.fork (leaf 7896134315035445444742) (leaf 8486430125394151096454)) (.fork (leaf 8486466154191170060422) (leaf 8486466157489704943750))) (.fork (.fork (leaf 1646665) (leaf 40136939708425)) (.fork (leaf 44535120453641) (leaf 48933166964745)))))
+def trieLRRLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 57729259986953) (leaf 44535120437257)) (.fork (leaf 48933166948361) (leaf 57729259970569))) (.fork (.fork (leaf 48933703852041) (leaf 57729796874249)) (.fork (leaf 57730333745161) (leaf 99135754527527676485877828)))) (.fork (.fork (.fork (leaf 110514274869385) (leaf 114912455614601)) (.fork (leaf 119310502125705) (leaf 128106595147913))) (.fork (.fork (leaf 114912455598217) (leaf 128107668906181)) (.fork (leaf 119310502109321) (.fork (leaf 128106595131529) (leaf 119311039013001))))))
+def RootsLRRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLRRR
+def trieLRRLRR : Replay.Store := .fork trieLRRLRRL trieLRRLRRR
+def RootsLRRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLRR
+def trieLRRLR : Replay.Store := .fork trieLRRLRL trieLRRLRR
+def RootsLRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRLR
+def trieLRRL : Replay.Store := .fork trieLRRLL trieLRRLR
+def RootsLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRL
+def trieLRRRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 128107132035209) (leaf 128107668906121)) (.fork (leaf 8560262142083443769540) (leaf 74))) (.fork (.fork (leaf 202) (leaf 5302231115)) (.fork (leaf 6107537483) (leaf 7181279307)))) (.fork (.fork (.fork (leaf 6107553867) (leaf 7181295691)) (.fork (leaf 7181393995) (leaf 817072465783336024931681452042))) (.fork (.fork (leaf 13893214411) (leaf 14698520779)) (.fork (leaf 15772262603) (leaf 14698537163))))) (.fork (.fork (.fork (.fork (leaf 15772278987) (leaf 15772377291)) (.fork (leaf 70730204155725631133859978) (leaf 1679437))) (.fork (.fork (leaf 44535388921925) (leaf 51132727140427)) (.fork (leaf 59928820162635) (leaf 44535388921869)))) (.fork (.fork (.fork (leaf 51132458688581) (leaf 42336231399437)) (.fork (leaf 59929625469003) (leaf 51132458688525))) (.fork (.fork (leaf 59928551710733) (leaf 100344827939109294114897932)) (.fork (leaf 114912724082885) (leaf 121510062301387))))))
+def RootsLRRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRLL
+def trieLRRRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 130306155323595) (leaf 114912724082829)) (.fork (leaf 121509793849541) (leaf 130305886871749))) (.fork (.fork (leaf 112713566560397) (leaf 130306960629963)) (.fork (leaf 121509793849485) (leaf 130305886871693)))) (.fork (.fork (.fork (leaf 8707854109071898083468) (leaf 1695823)) (.fork (leaf 44535523139655) (leaf 52232238784587))) (.fork (.fork (leaf 61028331806795) (leaf 44535523139599)) (.fork (leaf 52232104534087) (leaf 61028197556295))))) (.fork (.fork (.fork (.fork (leaf 43435743043599) (leaf 61029271330891)) (.fork (leaf 52232104534031) (leaf 61028197556239))) (.fork (.fork (leaf 100949364644900102929432590) (leaf 114912858300615)) (.fork (leaf 122609573945547) (leaf 131405666967755)))) (.fork (.fork (.fork (leaf 114912858300559) (leaf 122609439695047)) (.fork (leaf 131405532717255) (leaf 113813078204559))) (.fork (.fork (leaf 131406606491851) (leaf 122609439694991)) (.fork (leaf 131405532717199) (leaf 8781650092566125265038))))))
+def RootsLRRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRLR
+def trieLRRRL : Replay.Store := .fork trieLRRRLL trieLRRRLR
+def RootsLRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRL
+def trieLRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 1712209) (leaf 53331750412361)) (.fork (leaf 62127843434569) (leaf 62128917192783))) (.fork (.fork (leaf 53331750412305) (leaf 62127843434513)) (.fork (leaf 53331750395977) (leaf 62127843418185)))) (.fork (.fork (.fork (leaf 62128917192781) (leaf 53331750395921)) (.fork (leaf 62127843418129) (leaf 62128917192777))) (.fork (.fork (leaf 62128917192721) (leaf 101553901350691461298487368)) (.fork (leaf 101553310987325458780586000) (leaf 101553901283135817486237712))))) (.fork (.fork (.fork (.fork (leaf 101553901350691461298487312) (leaf 101553901350691461298454544)) (.fork (leaf 101553901350691461164236816) (leaf 123709085573321))) (.fork (.fork (leaf 132505178595529) (leaf 132506252353743)) (.fork (leaf 123709085573265) (leaf 132505178595473)))) (.fork (.fork (.fork (leaf 123709085556937) (leaf 132505178579145)) (.fork (leaf 132506252353741) (leaf 123709085556881))) (.fork (.fork (leaf 132505178579089) (leaf 132506252353737)) (.fork (leaf 132506252353681) (leaf 8855446076609906966728))))))
+def RootsLRRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRRL
+def trieLRRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 8265082710607389065360) (leaf 8855378520966094717072)) (.fork (leaf 8855446076609906966672) (leaf 1728595))) (.fork (.fork (leaf 63227757764691) (leaf 63228026200147)) (.fork (leaf 63227623530515) (leaf 63228026216531)))) (.fork (.fork (.fork (leaf 63227757748243) (leaf 102157552558725185994768402)) (.fork (leaf 133605092925651) (leaf 133605361361107))) (.fork (.fork (leaf 133604958691475) (leaf 133605361377491)) (.fork (leaf 133605092909203) (leaf 133605361344659)))))
+def trieLRRRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 8043744303020015894674) (leaf 1744981)) (.fork (leaf 51133264076883) (leaf 48933972369477))) (.fork (.fork (leaf 48933972369429) (leaf 51132995625029)) (.fork (leaf 51132995624981) (leaf 46734814781461)))) (.fork (.fork (.fork (leaf 51133264076869) (leaf 51133264076821)) (.fork (leaf 48933972254741) (leaf 51132995510293))) (.fork (.fork (leaf 102762974726248130400632900) (leaf 102762089264516544363790356)) (.fork (leaf 102762974726248130400632852) (.fork (leaf 102762974708232082422267924) (leaf 102762974726246480931749908))))))
+def RootsLRRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRRRR
+def trieLRRRRR : Replay.Store := .fork trieLRRRRRL trieLRRRRRR
+def RootsLRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRRR
+def trieLRRRR : Replay.Store := .fork trieLRRRRL trieLRRRRR
+def RootsLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRRR
+def trieLRRR : Replay.Store := .fork trieLRRRL trieLRRRR
+def RootsLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRRR
+def trieLRR : Replay.Store := .fork trieLRRL trieLRRR
+def RootsLRR (f : Nat → Bool) : Prop := Replay.Claims f trieLRR
+def trieLR : Replay.Store := .fork trieLRL trieLRR
+def RootsLR (f : Nat → Bool) : Prop := Replay.Claims f trieLR
+def trieL : Replay.Store := .fork trieLL trieLR
+def RootsL (f : Nat → Bool) : Prop := Replay.Claims f trieL
+def trieRLLLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 102762974726248130400518164) (leaf 121510599237843)) (.fork (leaf 119311307530437) (leaf 119311307530389))) (.fork (.fork (leaf 121510330785989) (leaf 121510330785941)) (.fork (leaf 117112149942421) (leaf 121510599237829)))) (.fork (.fork (.fork (leaf 121510599237781) (leaf 119311307415701)) (.fork (leaf 121510330671253) (leaf 9003002018649834406084))) (.fork (.fork (leaf 8117540287063797563540) (leaf 9003002018649834406036)) (.fork (leaf 9002984002601856041108) (leaf 9003002017000365523092))))) (.fork (.fork (.fork (.fork (leaf 9003002018649834291348) (leaf 1761367)) (.fork (leaf 52232775721043) (leaf 48934106587207))) (.fork (.fork (leaf 48934106587159) (leaf 52232775721031)) (.fork (leaf 65427317923927) (leaf 52232775720983)))) (.fork (.fork (.fork (leaf 48934106488855) (leaf 52232641470535)) (.fork (leaf 52232641470487) (leaf 47834326425623))) (.fork (.fork (leaf 52232641372183) (leaf 103367511432038939215151174)) (.fork (leaf 103366625961301253300994070) (leaf 103367511432038939215151126))))))
+def RootsRLLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLLL
+def trieRLLLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 103367511405016791359471638) (leaf 103367511432038939215052822)) (.fork (leaf 103367511432038389123694614) (leaf 122610110882003))) (.fork (.fork (leaf 119311441748167) (leaf 119311441748119)) (.fork (leaf 122610110881991) (leaf 135804653084887)))) (.fork (.fork (.fork (leaf 122610110881943) (leaf 119311441649815)) (.fork (leaf 135804250415255) (leaf 122609976631495))) (.fork (.fork (leaf 122609976631447) (leaf 118211661586583)) (.fork (leaf 122609976533143) (leaf 9076798002144061571270))))) (.fork (.fork (.fork (.fork (leaf 8191327264458147414166) (leaf 9076798002144061571222)) (.fork (leaf 9076770979996205891734) (leaf 9076798002144061472918))) (.fork (.fork (leaf 9076798001593970114710) (leaf 1777753)) (.fork (leaf 53332287348821) (leaf 48934106603593)))) (.fork (.fork (.fork (leaf 66526426882133) (leaf 48934106603545)) (.fork (leaf 53332287348809) (leaf 66526963769431))) (.fork (.fork (leaf 53332287348761) (leaf 66526426882121)) (.fork (leaf 66526426882073) (leaf 53332287332425))))))
+def RootsRLLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLLR
+def trieRLLLL : Replay.Store := .fork trieRLLLLL trieRLLLLR
+def RootsRLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLL
+def trieRLLLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 66526963769429) (leaf 53332287332377)) (.fork (leaf 66526426865737) (leaf 66526426865689))) (.fork (.fork (leaf 66526963769417) (leaf 66526963769369)) (.fork (leaf 103971162662587912732344344) (leaf 103972048106303450790821912)))) (.fork (.fork (.fork (leaf 103972048137830297584074776) (leaf 123709622509781)) (.fork (leaf 119311441764553) (leaf 136903762043093))) (.fork (.fork (leaf 123709622509769) (leaf 136904298930391)) (.fork (leaf 123709622509721) (leaf 136903762043081))))) (.fork (.fork (.fork (.fork (leaf 136903762043033) (leaf 123709622493385)) (.fork (leaf 136904298930389) (leaf 123709622493337))) (.fork (.fork (leaf 136903762026697) (leaf 136903762026649)) (.fork (leaf 136904298930377) (leaf 136904298930329)))) (.fork (.fork (.fork (leaf 9150593986187843240136) (leaf 8265118743802991411352)) (.fork (leaf 9150593986187843240088) (leaf 9150562459341049888920))) (.fork (.fork (leaf 9150593986187843141784) (leaf 9150593986187708924056)) (.fork (leaf 1794139) (leaf 52233044189259))))))
+def RootsRLLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLRL
+def trieRLLLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 51133398278219) (leaf 51133398212635)) (.fork (leaf 52232909905995) (leaf 67626341195851))) (.fork (.fork (leaf 52232909840411) (leaf 50033349713947)) (.fork (leaf 67626072629275) (leaf 104576584825608357357961242)))) (.fork (.fork (.fork (leaf 122610379350219) (leaf 121510733439179)) (.fork (leaf 138003542139083) (leaf 121510733373595))) (.fork (.fork (leaf 122610245066955) (leaf 138003676356811)) (.fork (leaf 122610245001371) (leaf 120410684874907)))))
+def trieRLLLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 138003407790235) (leaf 9224371956933029675162)) (.fork (leaf 1810525) (leaf 53332555817045))) (.fork (.fork (leaf 68725987057755) (leaf 53332555816989)) (.fork (leaf 68725718605909) (leaf 51133398294557)))) (.fork (.fork (.fork (leaf 68725718605853) (leaf 53332555767885)) (.fork (leaf 68725987057749) (leaf 53332555767837))) (.fork (.fork (leaf 68725987057741) (leaf 53332555702301)) (.fork (leaf 68725987057693) (.fork (leaf 68725718556749) (leaf 51132995575837))))))
+def RootsRLLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLRRR
+def trieRLLLRR : Replay.Store := .fork trieRLLLRRL trieRLLLRRR
+def RootsRLLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLRR
+def trieRLLLR : Replay.Store := .fork trieRLLLRL trieRLLLRR
+def RootsRLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLLR
+def trieRLLL : Replay.Store := .fork trieRLLLL trieRLLLR
+def RootsRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLL
+def trieRLLRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 68725718556701) (leaf 68725718491165)) (.fork (leaf 105181121531399715726983244) (leaf 105180088500219139439820828))) (.fork (.fork (leaf 123709890978005) (leaf 139103322218715)) (.fork (leaf 123709890977949) (leaf 139103053766869)))) (.fork (.fork (.fork (leaf 121510733455517) (leaf 139103053766813)) (.fork (leaf 123709890928845) (leaf 139103322218709))) (.fork (.fork (leaf 123709890928797) (leaf 139103322218701)) (.fork (leaf 123709890863261) (leaf 139103322218653))))) (.fork (.fork (.fork (.fork (leaf 139103053717709) (leaf 121510330736797)) (.fork (leaf 139103053717661) (leaf 139103053652125))) (.fork (.fork (leaf 9298167940976811344076) (leaf 8265136760400524181660)) (.fork (leaf 9298167940976811344028) (leaf 9298167940976811278492)))) (.fork (.fork (.fork (leaf 9298154428528259072156) (leaf 9298167940976408625308)) (.fork (leaf 1826911) (leaf 53332690034775))) (.fork (.fork (leaf 69825498701915) (leaf 53332690034719)) (.fork (leaf 53332690001999) (leaf 69825498701911))))))
+def RootsRLLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRLL
+def trieRLLRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 53332690001951) (leaf 69825498701903)) (.fork (leaf 53332689936415) (leaf 69825498701855))) (.fork (.fork (leaf 69825364451415) (leaf 69825364451359)) (.fork (leaf 69825364418639) (leaf 52232641437727)))) (.fork (.fork (.fork (leaf 69825364418591) (leaf 69825364353055)) (.fork (leaf 105784551419033653416149022) (leaf 105785658228184424664121374))) (.fork (.fork (leaf 105785658223678075989245982) (leaf 123710025195735)) (.fork (leaf 140202833862875) (leaf 123710025195679))))) (.fork (.fork (.fork (.fork (leaf 123710025162959) (leaf 140202833862871)) (.fork (leaf 123710025162911) (leaf 140202833862863))) (.fork (.fork (leaf 123710025097375) (leaf 140202833862815)) (.fork (leaf 140202699612375) (leaf 122610245099679)))) (.fork (.fork (.fork (leaf 140202699612319) (leaf 140202699579599)) (.fork (leaf 122609976598687) (leaf 140202699579551))) (.fork (.fork (leaf 140202699514015) (leaf 9371954918371161194702)) (.fork (leaf 8265145767599913156766) (leaf 9371954918371161194654))))))
+def RootsRLLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRLR
+def trieRLLRL : Replay.Store := .fork trieRLLRLL trieRLLRLR
+def RootsRLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRL
+def trieRLLRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 9371954918371161129118) (leaf 9371950412022486253726)) (.fork (leaf 1843297) (leaf 53332690051161))) (.fork (.fork (leaf 53332690051153) (leaf 53332690051105)) (.fork (leaf 53332690018385) (leaf 53332690018337)))) (.fork (.fork (.fork (leaf 53332689952801) (leaf 53332555800657)) (.fork (leaf 53332555800609) (leaf 53332555735073))) (.fork (.fork (leaf 53332287299617) (leaf 70925010214945)) (.fork (leaf 106390194929471084095537232) (leaf 106389051217826615441096736))))) (.fork (.fork (.fork (.fork (leaf 106390194929471084095537184) (leaf 106390194929471084095471648)) (.fork (leaf 106390194929471083827036192) (leaf 106390194929469984315408416))) (.fork (.fork (leaf 123710025212121) (leaf 123710025212113)) (.fork (leaf 141302345490653) (leaf 123710025212065)))) (.fork (.fork (.fork (leaf 123710025179345) (leaf 141302345490649)) (.fork (leaf 123710025179297) (leaf 141302345490641))) (.fork (.fork (leaf 123710025113761) (leaf 141302345490593)) (.fork (leaf 123709890961617) (leaf 141302345474265))))))
+def RootsRLLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRRL
+def trieRLLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 123709890961569) (leaf 141302345474257)) (.fork (leaf 123709890896033) (leaf 141302345474209))) (.fork (.fork (leaf 123709622460577) (leaf 141302345441441)) (.fork (leaf 141302345375905) (leaf 9445746397716005191888)))) (.fork (.fork (.fork (leaf 8302034753247350751392) (leaf 9445746397716005191840)) (.fork (leaf 9445746397716005126304) (leaf 9445746397715736690848))) (.fork (.fork (leaf 9445746396616225063072) (leaf 1859683)) (.fork (leaf 63228831637603) (leaf 63229100073059)))))
+def trieRLLRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 63228697403427) (leaf 63229100089443)) (.fork (leaf 63228831621155) (leaf 106993846205060452603936802))) (.fork (.fork (leaf 133606166798563) (leaf 133606435234019)) (.fork (leaf 133606032564387) (leaf 133606435250403)))) (.fork (.fork (.fork (leaf 133606166782115) (leaf 133606435217571)) (.fork (leaf 8634112179769926238370) (leaf 1876069))) (.fork (.fork (leaf 59930430972003) (leaf 57731139264581)) (.fork (leaf 57731139264549) (.fork (leaf 59930162520133) (leaf 59930162520101))))))
+def RootsRLLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRRRR
+def trieRLLRRR : Replay.Store := .fork trieRLLRRRL trieRLLRRRR
+def RootsRLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRRR
+def trieRLLRR : Replay.Store := .fork trieRLLRRL trieRLLRRR
+def RootsRLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLRR
+def trieRLLR : Replay.Store := .fork trieRLLRL trieRLLRR
+def RootsRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLLR
+def trieRLL : Replay.Store := .fork trieRLLL trieRLLR
+def RootsRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLL
+def trieRLRLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 59930430971973) (leaf 59930430971941)) (.fork (leaf 57731139018789) (leaf 59930162274341))) (.fork (.fork (leaf 107598678076773038304280644) (leaf 107598678076773038304280612)) (.fork (leaf 107598382910851810972958756) (leaf 107598678058756990325784612)))) (.fork (.fork (.fork (leaf 107598678076771388835266596) (leaf 107598678076773038304034852)) (.fork (leaf 130307766132963) (leaf 128108474425541))) (.fork (.fork (leaf 128108474425509) (leaf 130307497681093)) (.fork (leaf 130307497681061) (leaf 125909316706469))))) (.fork (.fork (.fork (.fork (leaf 130307766132933) (leaf 130307766132901)) (.fork (leaf 128108474179749) (leaf 130307497435301))) (.fork (.fork (leaf 9003074085041039229124) (leaf 9003074085041039229092)) (.fork (leaf 8707908163813707907236) (leaf 9003056068993060733092)))) (.fork (.fork (.fork (leaf 9003074083391570215076) (leaf 9003074085041038983332)) (.fork (leaf 1892455) (leaf 61029942616163))) (.fork (.fork (leaf 57731273482311) (leaf 57731273482279)) (.fork (leaf 61029942616135) (leaf 61029942616103))))))
+def RootsRLRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLLL
+def trieRLRLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 57731273252903) (leaf 61029808365639)) (.fork (leaf 61029808365607) (leaf 56631493189671))) (.fork (.fork (leaf 61029808136231) (leaf 108203214782563847118798918)) (.fork (leaf 108203214782563847118798886) (leaf 108202919607636519910162470)))) (.fork (.fork (.fork (leaf 108203214755541699262988326) (leaf 108203214782563847118569510)) (.fork (leaf 108203214782563297027211302) (leaf 131407277777123))) (.fork (.fork (leaf 128108608643271) (leaf 128108608643239)) (.fork (leaf 131407277777095) (leaf 131407277777063))))) (.fork (.fork (.fork (.fork (leaf 128108608413863) (leaf 131407143526599)) (.fork (leaf 131407143526567) (leaf 127008828350631))) (.fork (.fork (leaf 135805726941383) (leaf 135805726941351)) (.fork (leaf 131407143297191) (leaf 9076870068535266394310)))) (.fork (.fork (.fork (leaf 9076870068535266394278) (leaf 8781695141208057757862)) (.fork (leaf 9076843046387410583718) (leaf 9076870068535266164902))) (.fork (.fork (leaf 9076870067985174806694) (leaf 1908841)) (.fork (leaf 62129454243941) (leaf 66527500755045))))))
+def RootsRLRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLLR
+def trieRLRLL : Replay.Store := .fork trieRLRLLL trieRLRLLR
+def RootsRLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLL
+def trieRLRLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 57731273498697) (leaf 57731273498665)) (.fork (leaf 66528037642343) (leaf 62129454243913))) (.fork (.fork (leaf 62129454243881) (leaf 66527500755017)) (.fork (leaf 66527500754985) (leaf 66528037642341)))) (.fork (.fork (.fork (leaf 62129454227529) (leaf 62129454227497)) (.fork (leaf 66527500738633) (leaf 66527500738601))) (.fork (.fork (leaf 66528037642313) (leaf 66528037642281)) (.fork (leaf 108807456308923179341512744) (leaf 108807751488355205487591464))))) (.fork (.fork (.fork (.fork (leaf 108807751488355205353373736) (leaf 132506789404901)) (.fork (leaf 136904835916005) (leaf 128108608659657))) (.fork (.fork (leaf 128108608659625) (leaf 136905372803303)) (.fork (leaf 132506789404873) (leaf 132506789404841)))) (.fork (.fork (.fork (leaf 136904835915977) (leaf 136904835915945)) (.fork (leaf 136905372803301) (leaf 132506789388489))) (.fork (.fork (leaf 132506789388457) (leaf 136904835899593)) (.fork (leaf 136904835899561) (leaf 136905372803273))))))
+def RootsRLRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLRL
+def trieRLRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 136905372803241) (leaf 9150666052579048063144)) (.fork (leaf 8855486620552901755048) (leaf 9150634525732254580904))) (.fork (.fork (leaf 9150666052579047833768) (leaf 9150666052578913616040)) (.fork (leaf 1925227) (leaf 61030211084363)))) (.fork (.fork (.fork (leaf 59930565173323) (leaf 59930564976683)) (.fork (leaf 61030076801099) (leaf 61030076604459))) (.fork (.fork (leaf 58830516477995) (leaf 109412288176133265261609002)) (.fork (leaf 131407546245323) (leaf 130307900334283)))))
+def trieRLRLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 138004616011979) (leaf 130307900137643)) (.fork (leaf 131407411962059) (leaf 138004750229707))) (.fork (.fork (leaf 131407411765419) (leaf 129207851638955)) (.fork (leaf 138004481532075) (leaf 9224444023324234498218)))) (.fork (.fork (.fork (leaf 1941613) (leaf 62129722712165)) (.fork (leaf 68727060930667) (leaf 62129722712109))) (.fork (.fork (leaf 68726792478821) (leaf 59930565189677)) (.fork (leaf 68726792478765) (.fork (leaf 68727060930661) (leaf 62129722662989))))))
+def RootsRLRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLRRR
+def trieRLRLRR : Replay.Store := .fork trieRLRLRRL trieRLRLRRR
+def RootsRLRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLRR
+def trieRLRLR : Replay.Store := .fork trieRLRLRL trieRLRLRR
+def RootsRLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRLR
+def trieRLRL : Replay.Store := .fork trieRLRLL trieRLRLR
+def RootsRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRL
+def trieRLRRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 62129722662957) (leaf 68727060930637)) (.fork (leaf 68727060930605) (leaf 62129722466349))) (.fork (.fork (leaf 68726792429645) (leaf 68726792429613)) (.fork (leaf 59930162339885) (leaf 68726792233005)))) (.fork (.fork (.fork (leaf 110016382146554406048989228) (leaf 110016824881924623630434348)) (.fork (leaf 132507057873125) (leaf 139104396091627))) (.fork (.fork (leaf 132507057873069) (leaf 139104127639781)) (.fork (leaf 130307900350637) (leaf 139104127639725))))) (.fork (.fork (.fork (.fork (leaf 139104396091621) (leaf 132507057823949)) (.fork (leaf 132507057823917) (leaf 139104396091597))) (.fork (.fork (leaf 139104396091565) (leaf 132507057627309)) (.fork (leaf 139104127590605) (leaf 139104127590573)))) (.fork (.fork (.fork (leaf 130307497500845) (leaf 139104127393965)) (.fork (leaf 9298240007368016167116) (leaf 9298240007368016167084))) (.fork (.fork (leaf 8855504637150434525356) (leaf 9298240007368015970476)) (.fork (leaf 9298226494919463764140) (leaf 1957999))))))
+def RootsRLRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRLL
+def trieRLRRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 62129856929895) (leaf 69826572574827)) (.fork (leaf 69826572574823) (leaf 62129856897103))) (.fork (.fork (leaf 62129856897071) (leaf 69826572574799)) (.fork (leaf 69826572574767) (leaf 62129856700463)))) (.fork (.fork (.fork (leaf 69826438324327) (leaf 61030076833839)) (.fork (leaf 69826438324271) (leaf 69826438291535))) (.fork (.fork (leaf 69826438291503) (leaf 61029808201775)) (.fork (leaf 69826438094895) (leaf 110621361578709332567834702))))) (.fork (.fork (.fork (.fork (leaf 110620845065368920025317422) (leaf 110621361574202983892762670)) (.fork (leaf 132507192090855) (leaf 140203907735787))) (.fork (.fork (leaf 132507192090799) (leaf 140203907735783)) (.fork (leaf 132507192058063) (leaf 132507192058031)))) (.fork (.fork (.fork (leaf 140203907735759) (leaf 140203907735727)) (.fork (leaf 132507191861423) (leaf 140203773485287))) (.fork (.fork (leaf 131407411994799) (leaf 140203773485231)) (.fork (leaf 140203773452495) (leaf 140203773452463))))))
+def RootsRLRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRLR
+def trieRLRRL : Replay.Store := .fork trieRLRRLL trieRLRRLR
+def RootsRLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRL
+def trieRLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 131407143362735) (leaf 140203773255855)) (.fork (leaf 9372026984762366017742) (leaf 9372026984762366017710))) (.fork (.fork (leaf 8855513644349823500462) (leaf 9372026984762365821102)) (.fork (leaf 9372026984762097385646) (leaf 9372022478413690945710)))) (.fork (.fork (.fork (leaf 1974385) (leaf 62129856946281)) (.fork (leaf 62129856946257) (leaf 62129856946225))) (.fork (.fork (leaf 62129856913489) (leaf 62129856913457)) (.fork (leaf 62129856716849) (leaf 62129722695761))))) (.fork (.fork (.fork (.fork (leaf 62129722695729) (leaf 70926084186193)) (.fork (leaf 62129722499121) (leaf 62129454063665))) (.fork (.fork (leaf 111225898279995991999184976) (leaf 111225898279995991999184944)) (.fork (leaf 111225344864161882050265136) (leaf 111225898279995991998988336)))) (.fork (.fork (.fork (leaf 111225898279995991730552880) (leaf 111225898279994892218925104)) (.fork (leaf 132507192107241) (leaf 141303419363565))) (.fork (.fork (leaf 132507192107217) (leaf 132507192107185)) (.fork (leaf 141303419363561) (leaf 132507192074449))))))
+def RootsRLRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRRL
+def trieRLRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 132507192074417) (leaf 141303419363537)) (.fork (leaf 141303419363505) (leaf 132507191877809))) (.fork (.fork (leaf 141303419347177) (leaf 132507057856721)) (.fork (leaf 132507057856689) (leaf 141303419347121)))) (.fork (.fork (.fork (leaf 132507057660081) (leaf 141303419314385)) (.fork (leaf 141303419314353) (leaf 132506789224625))) (.fork (.fork (leaf 141303419117745) (leaf 9445818464107210014928)) (.fork (leaf 9445818464107210014896) (leaf 8892402629997261095088)))))
+def trieRLRRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 9445818464107209818288) (leaf 9445818464106941382832)) (.fork (leaf 9445818463007429755056) (leaf 114))) (.fork (.fork (leaf 242) (leaf 7986913395)) (.fork (leaf 8255348851) (leaf 7852679267)))) (.fork (.fork (.fork (leaf 7852679251) (leaf 7852679219)) (.fork (leaf 8255365235) (leaf 7986896995))) (.fork (.fork (leaf 7986896979) (leaf 7986896947)) (.fork (leaf 8255332451) (.fork (leaf 8255332435) (leaf 8255332403))))))
+def RootsRLRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRRRR
+def trieRLRRRR : Replay.Store := .fork trieRLRRRRL trieRLRRRRR
+def RootsRLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRRR
+def trieRLRRR : Replay.Store := .fork trieRLRRRL trieRLRRRR
+def RootsRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRRR
+def trieRLRR : Replay.Store := .fork trieRLRRL trieRLRRR
+def RootsRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRLRR
+def trieRLR : Replay.Store := .fork trieRLRL trieRLRR
+def RootsRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRLR
+def trieRL : Replay.Store := .fork trieRLL trieRLR
+def RootsRL (f : Nat → Bool) : Prop := Replay.Claims f trieRL
+def trieRRLLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 7718330451) (leaf 7718330419)) (.fork (leaf 7718199347) (leaf 916112505662633731795905560626))) (.fork (.fork (leaf 16577896691) (leaf 16846332147)) (.fork (leaf 16443662563) (leaf 16443662547)))) (.fork (.fork (.fork (leaf 16443662515) (leaf 16846348531)) (.fork (leaf 16577880291) (leaf 16577880275))) (.fork (.fork (leaf 16577880243) (leaf 16846315747)) (.fork (leaf 16846315731) (leaf 16846315699))))) (.fork (.fork (.fork (.fork (leaf 16309313747) (leaf 16309313715)) (.fork (leaf 16309182643) (leaf 75566940623010503428030642))) (.fork (.fork (leaf 2007157) (leaf 68727597867123)) (.fork (leaf 66528306159717) (leaf 66528306159701)))) (.fork (.fork (.fork (leaf 66528306159669) (leaf 68727329415269)) (.fork (leaf 68727329415253) (leaf 68727329415221))) (.fork (.fork (leaf 64329148571733) (leaf 64329148571701)) (.fork (leaf 64329148440629) (leaf 139104933028083))))))
+def RootsRRLLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLLL
+def trieRRLLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 136905641320677) (leaf 136905641320661)) (.fork (leaf 136905641320629) (leaf 139104664576229))) (.fork (.fork (leaf 139104664576213) (leaf 139104664576181)) (.fork (leaf 134706483732693) (leaf 134706483732661)))) (.fork (.fork (.fork (leaf 134706483601589) (leaf 9298276040562678857908)) (.fork (leaf 2023543) (leaf 69827109511283))) (.fork (.fork (leaf 66528440377447) (leaf 66528440377431)) (.fork (leaf 66528440377399) (leaf 69826975260775))))) (.fork (.fork (.fork (.fork (leaf 69826975260759) (leaf 69826975260727)) (.fork (leaf 65428660215895) (leaf 65428660215863))) (.fork (.fork (leaf 65428660084791) (leaf 113039213253971785714155574)) (.fork (leaf 140204444672243) (leaf 136905775538407)))) (.fork (.fork (.fork (leaf 136905775538391) (leaf 136905775538359)) (.fork (leaf 140204310421735) (leaf 140204310421719))) (.fork (.fork (leaf 140204310421687) (leaf 135805995376855)) (.fork (leaf 135805995376823) (leaf 135805995245751))))))
+def RootsRRLLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLLR
+def trieRRLLL : Replay.Store := .fork trieRRLLLL trieRRLLLR
+def RootsRRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLL
+def trieRRLLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 9372063017957162926262) (leaf 2039929)) (.fork (leaf 66528440295513) (leaf 66528440295481))) (.fork (.fork (leaf 70926621122617) (leaf 66528306077753)) (.fork (leaf 66528305946681) (leaf 70926621024345)))) (.fork (.fork (.fork (leaf 70926621024313) (leaf 70926620893241)) (.fork (leaf 66527500640313) (leaf 113643749955258445950943320))) (.fork (.fork (leaf 113643749955258445950943288) (leaf 113643749955258445950812216)) (.fork (leaf 113643491687329514818043960) (leaf 113643749955258445145505848))))) (.fork (.fork (.fork (.fork (leaf 113643749955257345633878072) (leaf 141303956300009)) (.fork (leaf 141303956299993) (leaf 141303956299961))) (.fork (.fork (leaf 136905775456473) (leaf 136905775456441)) (.fork (leaf 136905775325369) (leaf 141303956283625)))) (.fork (.fork (.fork (leaf 141303956283609) (leaf 141303956283577)) (.fork (leaf 136905641238745) (leaf 136905641238713))) (.fork (.fork (leaf 136905641107641) (leaf 141303956185305)) (.fork (leaf 141303956185273) (leaf 141303956054201))))))
+def RootsRRLLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLRL
+def trieRRLLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 136904835801273) (leaf 9445854497302812360920)) (.fork (leaf 9445854497302812360888) (leaf 9445854497302812229816))) (.fork (.fork (leaf 9187586568371679461560) (leaf 9445854497302006923448)) (.fork (leaf 9445854496202495295672) (leaf 2056315)))) (.fork (.fork (.fork (leaf 69827377979507) (leaf 68727732068459)) (.fork (leaf 68727732068443) (leaf 68727732068411))) (.fork (.fork (leaf 69827243696235) (leaf 69827243696219)) (.fork (leaf 69827243696187) (leaf 67627683504187)))))
+def trieRRLLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 67627683373115) (leaf 140204713140467)) (.fork (leaf 139105067229419) (leaf 139105067229403))) (.fork (.fork (leaf 139105067229371) (leaf 140204578857195)) (.fork (leaf 140204578857179) (leaf 140204578857147)))) (.fork (.fork (.fork (leaf 138005018665147) (leaf 138005018534075)) (.fork (leaf 9372081034554964132026) (leaf 2072701))) (.fork (.fork (leaf 70926889607277) (leaf 70926889607261)) (.fork (leaf 70926889492573) (.fork (leaf 70926889492541) (leaf 68727329366109))))))
+def RootsRRLLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLRRR
+def trieRRLLRR : Replay.Store := .fork trieRRLLRRL trieRRLLRRR
+def RootsRRLLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLRR
+def trieRRLLR : Replay.Store := .fork trieRRLLRL trieRRLLRR
+def RootsRRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLLR
+def trieRRLL : Replay.Store := .fork trieRRLLL trieRRLLR
+def RootsRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLL
+def trieRRLRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 68727329235005) (leaf 68726792364093)) (.fork (leaf 114852675792889672658419804) (leaf 114852675792889672658419772))) (.fork (.fork (leaf 114852675792889672658288700) (leaf 114852675792889672121417788)) (.fork (leaf 114852565098911132447113276) (leaf 114852675792886373586534460)))) (.fork (.fork (.fork (leaf 141304224768237) (leaf 141304224768221)) (.fork (leaf 141304224768189) (leaf 139105067180253))) (.fork (.fork (leaf 139105067180221) (leaf 139105067049149)) (.fork (leaf 141304224719085) (leaf 141304224719037))))) (.fork (.fork (.fork (.fork (leaf 141304224653533) (leaf 141304224653501)) (.fork (leaf 141304224522429) (leaf 139104664527069))) (.fork (.fork (leaf 139104664395965) (leaf 139104127525053)) (.fork (leaf 9445872513900345131228) (leaf 9445872513900345131196)))) (.fork (.fork (.fork (leaf 9445872513900345000124) (leaf 9445872513899808129212)) (.fork (leaf 9335178535360133824700) (leaf 9445872510601273245884))) (.fork (.fork (leaf 2089087) (leaf 70927023825007)) (.fork (leaf 70927023726687) (leaf 69827243663455))))))
+def RootsRRLRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRLL
+def trieRRLRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 69827243663423) (leaf 69827243532351)) (.fork (leaf 69826438225983) (leaf 115457138711704186634747998))) (.fork (.fork (leaf 115457138711704186634747966) (leaf 115457138711704186634616894)) (.fork (leaf 115457138711704186097745982) (leaf 115457138711701987074490430)))) (.fork (.fork (.fork (leaf 115457101795695841518534718) (leaf 141304358985967)) (.fork (leaf 141304358985951) (leaf 141304358985919))) (.fork (.fork (leaf 141304358953199) (leaf 141304358953183)) (.fork (leaf 141304358953151) (leaf 141304358887647))))) (.fork (.fork (.fork (.fork (leaf 141304358887615) (leaf 141304358756543)) (.fork (leaf 140204578824415) (leaf 140204578824383))) (.fork (.fork (leaf 140204578693311) (leaf 140204310388959)) (.fork (leaf 140204310257855) (leaf 140203773386943)))) (.fork (.fork (.fork (leaf 9445881521099734106334) (leaf 9445881521099734106302)) (.fork (leaf 9445881521099733975230) (leaf 9445881521099197104318))) (.fork (.fork (leaf 9445881518900173848766) (leaf 9408965512754617893054)) (.fork (leaf 2105473) (leaf 70927023841401))))))
+def RootsRRLRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRLR
+def trieRRLRL : Replay.Store := .fork trieRRLRLL trieRRLRLR
+def RootsRRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRL
+def trieRRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 70927023841393) (leaf 70927023841377)) (.fork (leaf 70927023841345) (leaf 70927023808625))) (.fork (.fork (leaf 70927023808609) (leaf 70927023808577)) (.fork (leaf 70927023743073) (leaf 70927023743041)))) (.fork (.fork (.fork (leaf 70927023611969) (leaf 70926889590897)) (.fork (leaf 70926889590881) (leaf 70926889590849))) (.fork (.fork (leaf 70926889525345) (leaf 70926889525313)) (.fork (leaf 70926889394241) (leaf 70926621089889))))) (.fork (.fork (.fork (.fork (leaf 70926621089857) (leaf 70926620958785)) (.fork (leaf 70926084087873) (leaf 116061638510497148659695680))) (.fork (.fork (leaf 116061638510497148122693696) (leaf 116061638510494949099438144)) (.fork (leaf 116061638501487749844697152) (leaf 141304359002361)))) (.fork (.fork (.fork (leaf 141304359002353) (leaf 141304359002337)) (.fork (leaf 141304359002305) (leaf 141304358969585))) (.fork (.fork (leaf 141304358969569) (leaf 141304358969537)) (.fork (leaf 141304358904033) (leaf 141304358904001))))))
+def RootsRRLRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRRL
+def trieRRLRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 141304358772929) (leaf 141304224751857)) (.fork (leaf 141304224751841) (leaf 141304224751809))) (.fork (.fork (leaf 141304224686305) (leaf 141304224686273)) (.fork (leaf 141304224555201) (leaf 141303956250849)))) (.fork (.fork (.fork (leaf 141303956250817) (leaf 141303956119745)) (.fork (leaf 141303419248833) (leaf 9482770506747171700960))) (.fork (.fork (leaf 9482770506747171700928) (leaf 9482770506747171569856)) (.fork (leaf 9482770506746634698944) (leaf 9482770504547611443392)))))
+def trieRRLRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 9482761497348356702400) (leaf 3162371)) (.fork (leaf 3187075) (leaf 3195139))) (.fork (.fork (leaf 3219847) (leaf 3227907)) (.fork (leaf 3252619) (leaf 3260675)))) (.fork (.fork (.fork (leaf 3285391) (leaf 3293443)) (.fork (leaf 3318163) (leaf 3326211))) (.fork (.fork (leaf 3350935) (leaf 3416479)) (.fork (leaf 3449251) (.fork (leaf 3482023) (leaf 3514795))))))
+def RootsRRLRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRRRR
+def trieRRLRRR : Replay.Store := .fork trieRRLRRRL trieRRLRRRR
+def RootsRRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRRR
+def trieRRLRR : Replay.Store := .fork trieRRLRRL trieRRLRRR
+def RootsRRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLRR
+def trieRRLR : Replay.Store := .fork trieRRLRL trieRRLRR
+def RootsRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRLR
+def trieRRL : Replay.Store := .fork trieRRLL trieRRLR
+def RootsRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRL
+def trieRRRLLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3547567) (leaf 3383707)) (.fork (leaf 3178761) (leaf 3211529))) (.fork (.fork (leaf 3227913) (leaf 3260681)) (.fork (leaf 3293449) (leaf 3326217)))) (.fork (.fork (.fork (leaf 3178765) (leaf 3195149)) (.fork (leaf 3244301) (leaf 3260685))) (.fork (.fork (leaf 3293453) (leaf 3326221)) (.fork (leaf 3162383) (leaf 3211535))))) (.fork (.fork (.fork (.fork (leaf 3375377) (leaf 3408145)) (.fork (leaf 3457297) (leaf 3391763))) (.fork (.fork (leaf 3424531) (leaf 3178773)) (.fork (leaf 3195157) (leaf 3227925)))) (.fork (.fork (.fork (leaf 3277077) (leaf 3162391)) (.fork (leaf 3211543) (leaf 3277079))) (.fork (.fork (leaf 3326231) (leaf 3162395)) (.fork (leaf 3195163) (leaf 3244315))))))
+def RootsRRRLLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLLL
+def trieRRRLLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3277083) (leaf 3375389)) (.fork (leaf 3391773) (leaf 3440925))) (.fork (.fork (leaf 3490077) (leaf 3522845)) (.fork (leaf 3359007) (leaf 3408159)))) (.fork (.fork (.fork (leaf 3440927) (leaf 3490079)) (.fork (leaf 3522847) (leaf 3178785))) (.fork (.fork (leaf 3244321) (leaf 3277089)) (.fork (leaf 3359011) (leaf 3391779))))) (.fork (.fork (.fork (.fork (leaf 3424547) (leaf 3178789)) (.fork (leaf 3195173) (leaf 3227941))) (.fork (.fork (leaf 3309861) (leaf 3326245)) (.fork (leaf 3162407) (leaf 3211559)))) (.fork (.fork (.fork (leaf 3227943) (leaf 3309863)) (.fork (leaf 3375401) (leaf 3424553))) (.fork (.fork (leaf 3162411) (leaf 3244331)) (.fork (leaf 3260715) (leaf 3309867))))))
+def RootsRRRLLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLLR
+def trieRRRLL : Replay.Store := .fork trieRRRLLL trieRRRLLR
+def RootsRRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLL
+def trieRRRLRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3326251) (leaf 3375405)) (.fork (leaf 3391789) (leaf 3440941))) (.fork (.fork (leaf 3457325) (leaf 3359023)) (.fork (leaf 3408175) (leaf 3440943)))) (.fork (.fork (.fork (leaf 3457327) (leaf 3522863)) (.fork (leaf 3178801) (leaf 3211569))) (.fork (.fork (leaf 3244337) (leaf 3309873)) (.fork (leaf 3375413) (leaf 3391797))))) (.fork (.fork (.fork (.fork (leaf 3424565) (leaf 3473717)) (.fork (leaf 3506485) (leaf 3522869))) (.fork (.fork (leaf 3359031) (leaf 3408183)) (.fork (leaf 3424567) (leaf 3473719)))) (.fork (.fork (.fork (leaf 3506487) (leaf 3522871)) (.fork (leaf 3178809) (leaf 3211577))) (.fork (.fork (leaf 3227961) (leaf 3277113)) (.fork (leaf 3309881) (leaf 3359035))))))
+def RootsRRRLRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLRL
+def trieRRRLRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 3391803) (leaf 3440955)) (.fork (leaf 3473723) (leaf 3506491))) (.fork (.fork (leaf 3522875) (leaf 3178813)) (.fork (leaf 3162431) (leaf 3211583)))) (.fork (.fork (.fork (leaf 3350935) (leaf 3375425)) (.fork (leaf 3408193) (leaf 3440961))) (.fork (.fork (leaf 3473729) (leaf 3506497)) (.fork (leaf 3522881) (leaf 3547567)))))
+def trieRRRLRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 3178821) (leaf 3195205)) (.fork (leaf 3227973) (leaf 3260741))) (.fork (.fork (leaf 3342661) (leaf 3162439)) (.fork (leaf 3211591) (leaf 3457353)))) (.fork (.fork (.fork (leaf 3162443) (leaf 3195211)) (.fork (leaf 3244363) (leaf 3260747))) (.fork (.fork (leaf 3293515) (leaf 3342667)) (.fork (leaf 3457357) (.fork (leaf 3408207) (leaf 3440975))))))
+def RootsRRRLRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLRRR
+def trieRRRLRR : Replay.Store := .fork trieRRRLRRL trieRRRLRRR
+def RootsRRRLRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLRR
+def trieRRRLR : Replay.Store := .fork trieRRRLRL trieRRRLRR
+def RootsRRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRLR
+def trieRRRL : Replay.Store := .fork trieRRRLL trieRRRLR
+def RootsRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRL
+def trieRRRRLL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3457359) (leaf 3178833)) (.fork (leaf 3211601) (leaf 3244369))) (.fork (.fork (leaf 3342673) (leaf 3195219)) (.fork (leaf 3227987) (leaf 3277139)))) (.fork (.fork (.fork (leaf 3375445) (leaf 3391829)) (.fork (leaf 3424597) (leaf 3473749))) (.fork (.fork (leaf 3490133) (leaf 3539285)) (.fork (leaf 3359063) (leaf 3408215))))) (.fork (.fork (.fork (.fork (leaf 3424599) (leaf 3473751)) (.fork (leaf 3490135) (leaf 3539287))) (.fork (.fork (leaf 3178841) (leaf 3277145)) (.fork (leaf 3359067) (leaf 3178845)))) (.fork (.fork (.fork (leaf 3277149) (leaf 3162463)) (.fork (leaf 3211615) (leaf 3244383))) (.fork (.fork (leaf 3277151) (leaf 3318163)) (.fork (leaf 3375457) (leaf 3408225))))))
+def RootsRRRRLL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRLL
+def trieRRRRLR : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3440993) (leaf 3473761)) (.fork (leaf 3490145) (leaf 3514795))) (.fork (.fork (leaf 3539297) (leaf 3195235)) (.fork (leaf 3309923) (leaf 3342691)))) (.fork (.fork (.fork (leaf 3375461) (leaf 3391845)) (.fork (leaf 3424613) (leaf 3457381))) (.fork (.fork (leaf 3539301) (leaf 3359079)) (.fork (leaf 3408231) (leaf 3424615))))) (.fork (.fork (.fork (.fork (leaf 3457383) (leaf 3178857)) (.fork (leaf 3309929) (leaf 3342697))) (.fork (.fork (leaf 3359083) (leaf 3391851)) (.fork (leaf 3178861) (leaf 3195245)))) (.fork (.fork (.fork (leaf 3244397) (leaf 3260781)) (.fork (leaf 3309933) (leaf 3162479))) (.fork (.fork (leaf 3211631) (leaf 3285391)) (.fork (leaf 3309935) (leaf 3375473))))))
+def RootsRRRRLR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRLR
+def trieRRRRL : Replay.Store := .fork trieRRRRLL trieRRRRLR
+def RootsRRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRL
+def trieRRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (.fork (leaf 3408241) (leaf 3441009)) (.fork (leaf 3457393) (leaf 3482023))) (.fork (.fork (leaf 3359091) (leaf 3391859)) (.fork (leaf 3424627) (leaf 3473779)))) (.fork (.fork (.fork (leaf 3506547) (leaf 3539315)) (.fork (leaf 3211639) (leaf 3252619))) (.fork (.fork (leaf 3375481) (leaf 3408249)) (.fork (leaf 3424633) (leaf 3449251))))) (.fork (.fork (.fork (.fork (leaf 3473785) (leaf 3506553)) (.fork (leaf 3539321) (leaf 3187075))) (.fork (.fork (leaf 3219847) (leaf 3375485)) (.fork (leaf 3391869) (leaf 3416479)))) (.fork (.fork (.fork (leaf 3441021) (leaf 3473789)) (.fork (leaf 3506557) (leaf 3539325))) (.fork (.fork (leaf 3359103) (leaf 3383707)) (.fork (leaf 3408255) (leaf 3441023))))))
+def RootsRRRRRL (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRRL
+def trieRRRRRRL : Replay.Store := (.fork (.fork (.fork (.fork (leaf 3473791) (leaf 3506559)) (.fork (leaf 3539327) (leaf 3178881))) (.fork (.fork (leaf 3211649) (leaf 3244417)) (.fork (leaf 3277185) (leaf 3342721)))) (.fork (.fork (.fork (leaf 5) (leaf 133)) (.fork (leaf 7) (leaf 135))) (.fork (.fork (leaf 11) (leaf 139)) (.fork (leaf 1277980) (leaf 1294366)))))
+def trieRRRRRRR : Replay.Store := (.fork (.fork (.fork (.fork (leaf 1409068) (leaf 1425454)) (.fork (leaf 1474612) (leaf 1490998))) (.fork (.fork (leaf 1523770) (leaf 1572928)) (.fork (leaf 67) (leaf 195)))) (.fork (.fork (.fork (leaf 1736788) (leaf 1753174)) (.fork (leaf 1835104) (leaf 1867876))) (.fork (.fork (leaf 1884262) (leaf 1966192)) (.fork (leaf 2031736) (.fork (leaf 2064508) (leaf 2080894))))))
+def RootsRRRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRRRR
+def trieRRRRRR : Replay.Store := .fork trieRRRRRRL trieRRRRRRR
+def RootsRRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRRR
+def trieRRRRR : Replay.Store := .fork trieRRRRRL trieRRRRRR
+def RootsRRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRRR
+def trieRRRR : Replay.Store := .fork trieRRRRL trieRRRRR
+def RootsRRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRRR
+def trieRRR : Replay.Store := .fork trieRRRL trieRRRR
+def RootsRRR (f : Nat → Bool) : Prop := Replay.Claims f trieRRR
+def trieRR : Replay.Store := .fork trieRRL trieRRR
+def RootsRR (f : Nat → Bool) : Prop := Replay.Claims f trieRR
+def trieR : Replay.Store := .fork trieRL trieRR
+def RootsR (f : Nat → Bool) : Prop := Replay.Claims f trieR
+def trie : Replay.Store := .fork trieL trieR
+def Roots (f : Nat → Bool) : Prop := Replay.Claims f trie
+end Cert112446
+namespace Cert112446
+open Q7.Orbit112446
+abbrev Assignment := Nat → Bool
+def slot (x s : Nat) := 1+x+64*s
+def endpoint (x : Nat) := 129+x
+def digit (x i : Nat) := 193+12*(odd6 x).toNat + 2*i + (x.testBit i).toNat
+def ports : List Nat := [0, 3, 36, 56]
+def pin (x : Nat) := ports.contains x
+def goodNs (x : Nat) (ns : List Nat) : Prop :=
+  ns.Nodup ∧ ∀ y ∈ ns, adjacent x y = true
+instance (x ns) : Decidable (goodNs x ns) := by unfold goodNs; infer_instance
+
+def present (f : Assignment) (x : Nat) := f (slot x 0) = true ∨ f (slot x 1) = true
+
+def project (x : Nat) := (x-1)%64
+def sheet (x : Nat) := (x-1)/64
+def near (x y : Nat) : Bool :=
+  if sheet x = sheet y then adjacent (project x) (project y) else project x == project y
+def cycleOK (xs : List Nat) := xs ≠ [] ∧ xs.Nodup ∧
+    ∀ x ∈ xs, 1 ≤ x ∧ x ≤ 128 ∧ 2 ≤ (xs.filter (near x)).length
+instance (xs) : Decidable (cycleOK xs) := by unfold cycleOK; infer_instance
+
+def eligible (x s : Nat) := x ∈ columns true ∧ s<2 ∧ mult x ≠ 1
+instance (x s) : Decidable (eligible x s) := by unfold eligible; infer_instance
+def satisfied (f : Assignment) (x s : Nat) :=
+  if mult x = 0 then present f x else f (slot x s) ≠ true
+
+structure Model (f : Assignment) : Prop where
+  port : ∀ x s, x ∈ ports → s < 2 → f (slot x s) = true
+  sep : ∀ x, x < 64 → x ∉ ports → f (slot x 0) = true → f (slot x 1) = true → False
+  upper : ∀ x s ns, x < 64 → s < 2 → goodNs x ns →
+    ns.length = (if pin x then 2 else 3) → f (slot x s) = true →
+    (∀ y ∈ ns, f (slot y s) = true) → False
+  lower : ∀ x s ns, x < 64 → s < 2 → goodNs x ns →
+    ns.length = (if pin x then 6 else 5) → f (slot x s) = true →
+    (s = 0 ∧ f (endpoint x) = true) ∨ ∃ y ∈ ns, f (slot y s) = true
+  bit : ∀ x i, x < 64 → i < 6 → f (endpoint x) = true → f (digit x i) = true
+  conflict : ∀ k, k < 12 → f (193+2*k) = true → f (194+2*k) = true → False
+  forest : ∀ xs, cycleOK xs → (∀ x ∈ xs, f x = true) → False
+  unit : ∀ x s, eligible x s → allowance = 0 ∨ 3 ≤ mult x → satisfied f x s
+  pair : ∀ x s y t, eligible x s → eligible y t → x ≠ y → satisfied f x s ∨ satisfied f y t
+
+def lits (g : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | x::xs => g x ||| lits g xs
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem left {f : Assignment} {a b} (h : Valid f a) : Valid f (a ||| b) := by
+  obtain ⟨k,t,e⟩ := h
+  exact ⟨k,by simp [Nat.testBit_or,t],e⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem right {f : Assignment} {a b} (h : Valid f b) : Valid f (a ||| b) := by
+  rw [Nat.or_comm]; exact left h
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem posOk {f : Assignment} {i} (h : f i = true) : Valid f (pos i) :=
+  ⟨2*i,by simp [pos],by rw [show 2*i/2=i by omega,show 2*i%2=0 by omega];exact h⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem negOk {f : Assignment} {i} (h : f i ≠ true) : Valid f (neg i) :=
+  ⟨2*i+1,by simp [neg],by rw [show (2*i+1)/2=i by omega,show (2*i+1)%2=1 by omega];exact Bool.eq_false_iff.mpr h⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem anyOk {f : Assignment} {g xs x} (mem : x ∈ xs) (h : Valid f (g x)) : Valid f (lits g xs) := by
+  induction xs with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [lits]
+    rcases List.mem_cons.mp mem with rfl|m
+    · exact left h
+    · exact right (ih m)
+
+namespace Model
+variable {f : Assignment} (m : Model f)
+include m
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pinC (x s : Nat) (h : x ∈ ports ∧ s < 2) : Valid f (pos (slot x s)) :=
+  posOk (m.port x s h.1 h.2)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem sepC (x : Nat) (h : x < 64 ∧ x ∉ ports) : Valid f (neg (slot x 0) ||| neg (slot x 1)) := by
+  by_cases a : f (slot x 0)
+  · exact right (negOk (m.sep x h.1 h.2 a))
+  exact left (negOk a)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem upC (x s : Nat) (ns : List Nat)
+    (h : x < 64 ∧ s < 2 ∧ goodNs x ns ∧ ns.length = (if pin x then 2 else 3)) :
+    Valid f (neg (slot x s) ||| lits (fun y => neg (slot y s)) ns) := by
+  by_cases a : f (slot x s)
+  · apply right
+    apply Classical.byContradiction
+    intro no
+    apply m.upper x s ns h.1 h.2.1 h.2.2.1 h.2.2.2 a
+    intro y hy
+    exact Classical.byContradiction (fun ne => no (anyOk (g:=fun z => neg (slot z s)) hy (negOk ne)))
+  exact left (negOk a)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem lowC (x s : Nat) (ns : List Nat)
+    (h : x < 64 ∧ s < 2 ∧ goodNs x ns ∧ ns.length = (if pin x then 6 else 5)) :
+    Valid f (neg (slot x s) ||| (if s = 0 then pos (endpoint x) else 0) |||
+      lits (fun y => pos (slot y s)) ns) := by
+  by_cases a : f (slot x s)
+  · rcases m.lower x s ns h.1 h.2.1 h.2.2.1 h.2.2.2 a with ⟨rfl,b⟩|⟨y,hy,b⟩
+    · exact left (right (posOk b))
+    · exact right (anyOk (g:=fun z => pos (slot z s)) hy (posOk b))
+  exact left (left (negOk a))
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem bitC (x i : Nat) (h : x < 64 ∧ i < 6) : Valid f (neg (endpoint x) ||| pos (digit x i)) := by
+  by_cases a : f (endpoint x)
+  · exact right (posOk (m.bit x i h.1 h.2 a))
+  exact left (negOk a)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem conC (k : Nat) (h : k < 12) : Valid f (neg (193+2*k) ||| neg (194+2*k)) := by
+  by_cases a : f (193+2*k)
+  · exact right (negOk (m.conflict k h a))
+  exact left (negOk a)
+def both (x : Nat) := pos (slot x 0) ||| pos (slot x 1)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem cycleC (xs : List Nat) (h : cycleOK xs) : Valid f (lits neg xs) := by
+  apply Classical.byContradiction
+  intro no
+  apply m.forest xs h
+  intro x hx
+  exact Classical.byContradiction (fun ne => no (anyOk (g:=neg) hx (negOk ne)))
+def atom (x s : Nat) := if mult x = 0 then both x else neg (slot x s)
+omit m in
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem atomOk (x s : Nat) (h : satisfied f x s) : Valid f (atom x s) := by
+  unfold satisfied at h
+  unfold atom
+  split
+  · rename_i z
+    rw [if_pos z] at h
+    exact h.elim (fun a => left (posOk a)) (fun a => right (posOk a))
+  · rename_i z
+    rw [if_neg z] at h
+    exact negOk h
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem unitC (x s : Nat) (h : eligible x s ∧ (allowance = 0 ∨ 3 ≤ mult x)) :
+    Valid f (atom x s) := atomOk _ _ (m.unit x s h.1 h.2)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pairC (x s y t : Nat) (h : eligible x s ∧ eligible y t ∧ x ≠ y) :
+    Valid f (atom x s ||| atom y t) := by
+  rcases m.pair x s y t h.1 h.2.1 h.2.2 with a|a
+  · exact left (atomOk _ _ a)
+  · exact right (atomOk _ _ a)
+end Model
+end Cert112446
+namespace Q7.Orbit112446
+open Cert112446
+def layer (p : Path) (i : Fin 52) : Nat := if (p i).1 = (p 0).1 then 0 else 1
+def Seen (p : Path) (x s : Nat) := ∃ i, col p i = x ∧ layer p i = s
+def EndAt (p : Path) (x : Nat) := col p 0 = x ∨ col p 51 = x
+
+structure Physical (t : Cuts) (p : Path) : Prop extends Trace t p where
+  dbl : ∀ x ∈ ports, Double p x
+  only : ∀ i : Fin 52, t.cross i.val → col p i ∈ ports
+
+variable {p : Path} {t : Cuts}
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem physical {a b c d e : Nat} (len : a+b+c+d+e=47) (ord : Good p) (sh : Shape p a b c d e)
+    (hb : 2≤b) (hc : 2≤c) (hd : 2≤d) (portsEq : Ports p a b c d e len = ports) :
+    Physical (cutsOf a b c d e len hb hc hd) p := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h, fun x hx => port_double h x (portsEq.symm ▸ hx), ?_⟩
+  intro i cr
+  have hit : ∀ j : Fin 52, i.val+1=j.val → col p i = col p j := by
+    intro j e1
+    rcases step _ _ ord h.sh i j e1 with g|g
+    · exact g.2.2.1
+    · exact (g.1 cr).elim
+  rw [←portsEq]
+  simp only [Ports,List.mem_cons,List.not_mem_nil,or_false]
+  simp only [Cuts.cross,cutsOf] at cr
+  rcases cr with f|f|f|f
+  · left; exact congrArg (col p) (Fin.ext f)
+  · right; left; apply hit; simp; omega
+  · right; right; left; apply congrArg (col p); apply Fin.ext; simp; omega
+  · right; right; right; apply hit; simp; omega
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem layer_eq (p : Path) (i j : Fin 52) : layer p i = layer p j ↔ (p i).1 = (p j).1 := by
+  unfold layer
+  cases (p i).1 <;> cases (p j).1 <;> cases (p 0).1 <;> decide
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem layer_lt (p : Path) (i : Fin 52) : layer p i < 2 := by unfold layer; split <;> decide
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem col_lt (p : Path) (i : Fin 52) : col p i < 64 := pack_lt (p i).2
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.endLayer (h : Physical t p) : layer p 51 = 0 := by
+  have e := h.sh 51
+  rw [side,if_pos (by right; right; exact t.hi)] at e
+  exact if_pos e
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.both (h : Physical t p) (x s : Nat) (hx : x ∈ ports) (hs : s < 2) :
+    Seen p x s := by
+  obtain ⟨i,j,_,a,b,c⟩ := h.dbl x hx
+  have ne := mt (layer_eq p i j).mp c
+  have := layer_lt p i
+  have := layer_lt p j
+  by_cases g : layer p i = s
+  · exact ⟨i,a,g⟩
+  exact ⟨j,b,by omega⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.sameCol (h : Physical t p) (i j : Fin 52) (eq : col p i = col p j) (ne : i ≠ j) :
+    col p i ∈ ports := by
+  have dif : (p i).1 ≠ (p j).1 := fun e => ne (h.ord.1 (Prod.ext e (pack_injective eq)))
+  have cross : ∀ u v : Fin 52, u.val+1=v.val → col p u = col p v → col p u ∈ ports := by
+    intro u v uv e
+    rcases step _ _ h.ord h.sh u v uv with g|g
+    · exact h.only u g.1
+    · have := (h.toTrace.same u v).mp e
+      have := g.2.1
+      omega
+  rcases (h.ord.2 i j).mp (Or.inr ⟨dif,pack_injective eq⟩) with a|a
+  · exact cross i j a eq
+  · rw [eq]; exact cross j i a eq.symm
+
+def color (p : Path) (i : Fin 52) : Bool := odd6 (col p i) != (p i).1
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem flipSix (x y : Nat) (hx : x < 64) (a : adjacent x y) :
+    odd6 x != odd6 y := by
+  have all : ∀ i : Fin 64, [1,2,4,8,16,32].all
+      (fun k => odd6 i.val != odd6 (i.val ^^^ k)) = true := by decide
+  have t := List.all_eq_true.mp (all ⟨x,hx⟩) (x ^^^ y) (List.contains_iff_mem.mp a)
+  simp only [← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor] at t
+  exact t
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.opp (h : Physical t p) : odd6 (col p 0) ≠ odd6 (col p 51) := by
+  have flip : ∀ i j : Fin 52, i.val+1=j.val → color p j = !(color p i) := by
+    intro i j ij
+    unfold color
+    rcases (h.ord.2 i j).mpr (Or.inl ij) with ⟨s,a⟩|⟨s,a⟩
+    · have e := flipSix _ _ (col_lt p i) ((adj_pack _ _).mpr a)
+      rw [s]
+      revert e
+      change (odd6 (col p i) != odd6 (col p j)) = true → _
+      cases odd6 (col p i) <;> cases odd6 (col p j) <;> cases (p j).1 <;> decide
+    · rw [show col p i = col p j from congrArg pack a,Bool.eq_not_of_ne s]
+      cases odd6 (col p j) <;> cases (p j).1 <;> decide
+  have parity : ∀ n (hn : n < 52), color p ⟨n,hn⟩ =
+      if n%2=0 then color p 0 else !(color p 0) := by
+    intro n
+    induction n with
+    | zero => intro; rfl
+    | succ n ih =>
+      intro hn
+      rw [flip ⟨n,by omega⟩ ⟨n+1,hn⟩ rfl,ih]
+      split <;> split <;> first | omega | simp
+  have e : color p 51 = !(color p 0) := parity 51 (by decide)
+  have s : (p 51).1 = (p 0).1 := (layer_eq p 51 0).mp (by rw [h.endLayer];simp [layer])
+  intro eq
+  unfold color at e
+  rw [eq,s] at e
+  exact (Bool.not_eq_self _).mp e.symm
+
+open scoped Classical
+noncomputable def assign (p : Path) (n : Nat) : Bool := by
+  classical
+  exact decide (if n ≤ 128 then Seen p ((n-1)%64) ((n-1)/64)
+                else if n ≤ 192 then EndAt p (n-129)
+                else ∃ x i, EndAt p x ∧ i < 6 ∧ digit x i = n)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem cell {x s : Nat} (hx : x < 64) (hs : s < 2) :
+    assign p (slot x s) = true ↔ Seen p x s := by
+  unfold assign slot
+  rw [decide_eq_true_eq,if_pos (by omega),show (1+x+64*s-1)%64 = x by omega,
+    show (1+x+64*s-1)/64 = s by omega]
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem atEnd {x : Nat} (hx : x < 64) : assign p (endpoint x) = true ↔ EndAt p x := by
+  unfold assign endpoint
+  rw [decide_eq_true_eq,if_neg (by omega),if_pos (by omega),show 129+x-129=x by omega]
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem bits {x i : Nat} (hx : x < 64) (hi : i < 6) (a : assign p (endpoint x) = true) :
+    assign p (digit x i) = true := by
+  have lo : 192 < digit x i := by unfold digit; omega
+  unfold assign
+  rw [decide_eq_true_eq,if_neg (by omega),if_neg (by omega)]
+  exact ⟨x,i,(atEnd hx).mp a,hi,rfl⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.conflict (h : Physical t p) (k : Nat) (_ : k < 12)
+    (a : assign p (193+2*k) = true) (b : assign p (194+2*k) = true) : False := by
+  unfold assign at a b
+  rw [decide_eq_true_eq,if_neg (by omega),if_neg (by omega)] at a b
+  obtain ⟨x,i,ex,hi,dx⟩ := a
+  obtain ⟨y,j,ey,hj,dy⟩ := b
+  unfold digit at dx dy
+  have eq : odd6 x = odd6 y ∧ i = j := by
+    cases px : odd6 x <;> cases py : odd6 y <;>
+      cases bx : x.testBit i <;> cases byy : y.testBit j <;>
+      simp only [px,py,bx,byy,Bool.toNat_false,Bool.toNat_true] at dx dy <;> simp <;> omega
+  have xy : x = y := by
+    have neq := h.opp
+    rcases ex with rfl|rfl <;> rcases ey with rfl|rfl <;> first | rfl | exact (neq eq.1).elim | exact (neq eq.1.symm).elim
+  rw [xy,eq.2] at dx
+  omega
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.present_iff (h : Physical t p) {x : Nat} (hx : x<64) :
+    present (assign p) x ↔ x ∈ walk t p := by
+  rw [present, cell hx (by decide),cell hx (by decide), h.toTrace.mem]
+  constructor
+  · rintro (⟨i,e,_⟩ | ⟨i,e,_⟩) <;> exact ⟨i,e⟩
+  · rintro ⟨i,e⟩
+    have := layer_lt p i
+    by_cases a : layer p i = 0
+    · exact Or.inl ⟨i,e,a⟩
+    · exact Or.inr ⟨i,e,by omega⟩
+end Q7.Orbit112446
+namespace Q7.Orbit112446
+open Cert112446
+variable {p : Path} {t : Cuts}
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem adjBound {x y : Nat} (bx : x < 64) (a : adjacent x y) : y < 64 := by
+  have all : ∀ i : Fin 64, [1,2,4,8,16,32].all
+      (fun k => decide ((i.val ^^^ k) < 64)) = true := by decide
+  have g := List.all_eq_true.mp (all ⟨x,bx⟩) (x ^^^ y) (List.contains_iff_mem.mp a)
+  simp [← Nat.xor_assoc] at g
+  exact g
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem sixCap {x : Nat} {ys : List Nat} (nd : ys.Nodup) (ad : ∀ y ∈ ys, adjacent x y) :
+    ys.length ≤ 6 := by
+  apply List.Nodup.length_le_of_subset nd (l₂:=[1,2,4,8,16,32].map (fun z => x ^^^ z))
+  intro y hy
+  exact List.mem_map.mpr ⟨x ^^^ y,List.contains_iff_mem.mp (ad y hy),
+    by rw [← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor]⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.upper (h : Physical t p) (x s : Nat) (ns : List Nat)
+    (bx : x<64) (bs : s<2) (n : goodNs x ns) (sz : ns.length = if pin x then 2 else 3)
+    (a : assign p (slot x s)) (all : ∀ y ∈ ns, assign p (slot y s) = true) : False := by
+  obtain ⟨i,ci,li⟩ := (cell bx bs).mp a
+  let l : Fin 52 := ⟨i.val-1,by omega⟩
+  let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
+  have close : ∀ j : Fin 52, (i.val+1=j.val ∨ j.val+1=i.val) →
+      col p j ∈ [col p l,col p r] := by
+    intro j e
+    rcases e with e|e
+    · have g : j=r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show i.val+1<52 by omega)]; omega)
+      simp [g]
+    · have g : j=l := Fin.ext (by simp [l]; omega)
+      simp [g]
+  have sub : ns ⊆ [col p l,col p r] := by
+    intro y hy
+    have adj := n.2 y hy
+    obtain ⟨j,cj,lj⟩ := (cell (adjBound bx adj) bs).mp (all y hy)
+    rw [← ci,← cj] at adj
+    rw [← cj]
+    exact close j ((h.ord.2 i j).mp (Or.inl ⟨(layer_eq p i j).mp (li.trans lj.symm),
+      (adj_pack _ _).mp adj⟩))
+  split at sz
+  · rename_i hit
+    have hp : x ∈ ports := List.contains_iff_mem.mp hit
+    have xx : x ∉ ns := by
+      intro hx
+      have ad := n.2 x hx
+      rw [adjacent,Nat.xor_self] at ad; contradiction
+    have ox : x ∈ [col p l,col p r] := by
+      obtain ⟨j,cj,lj⟩ := h.both x (1-s) hp (by omega)
+      have dif : (p i).1 ≠ (p j).1 := by
+        intro e
+        have := (layer_eq p i j).mpr e
+        omega
+      rw [← cj]
+      exact close j ((h.ord.2 i j).mp (Or.inr ⟨dif,pack_injective (ci.trans cj.symm)⟩))
+    have b := (List.nodup_cons.mpr ⟨xx,n.1⟩).length_le_of_subset (List.cons_subset.mpr ⟨ox,sub⟩)
+    simp [sz] at b
+  · have b := n.1.length_le_of_subset sub
+    simp [sz] at b
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.lower (h : Physical t p) (x s : Nat) (ns : List Nat)
+    (bx : x<64) (bs : s<2) (n : goodNs x ns) (sz : ns.length = if pin x then 6 else 5)
+    (a : assign p (slot x s)) :
+    (s = 0 ∧ assign p (endpoint x) = true) ∨ ∃ y ∈ ns, assign p (slot y s) = true := by
+  obtain ⟨i,ci,li⟩ := (cell bx bs).mp a
+  by_cases lo : i = 0
+  · subst i
+    exact Or.inl ⟨by simpa [layer] using li.symm,(atEnd bx).mpr (Or.inl ci)⟩
+  by_cases hi : i = 51
+  · subst i
+    exact Or.inl ⟨li.symm.trans h.endLayer,(atEnd bx).mpr (Or.inr ci)⟩
+  right
+  let l : Fin 52 := ⟨i.val-1,by omega⟩
+  let r : Fin 52 := ⟨i.val+1,by omega⟩
+  have le : l.val+1=i.val := by simp [l]; omega
+  have re : i.val+1=r.val := rfl
+  have lr : col p l ≠ col p r := by
+    intro eq
+    have := t.fiber l r (by omega) ((h.toTrace.same l r).mp eq)
+    omega
+  apply Classical.byContradiction
+  intro no
+  have near : ∀ j : Fin 52, i.val+1=j.val ∨ j.val+1=i.val →
+      (col p j = x ∧ x ∈ ports) ∨ (adjacent x (col p j) = true ∧ col p j ∉ ns) := by
+    intro j ij
+    rcases (h.ord.2 i j).mpr ij with ⟨sl,adj⟩|⟨dif,eq⟩
+    · right
+      refine ⟨ci ▸ (adj_pack _ _).mpr adj,?_⟩
+      intro mem
+      exact no ⟨_,mem,(cell (col_lt p j) bs).mpr ⟨j,rfl,((layer_eq p i j).mpr sl).symm.trans li⟩⟩
+    · have same : col p i = col p j := congrArg pack eq
+      exact Or.inl ⟨same.symm.trans ci,ci ▸ h.sameCol i j same (by omega)⟩
+  have six : ∀ y, adjacent x y → y ∉ ns → ns.length ≤ 5 := by
+    intro y ad ny
+    have b := sixCap (x:=x) (List.nodup_cons.mpr ⟨ny,n.1⟩) (by
+      intro z hz
+      rcases List.mem_cons.mp hz with rfl|m
+      · exact ad
+      exact n.2 _ m)
+    simp at b
+    omega
+  have u := near l (Or.inr le)
+  have v := near r (Or.inl re)
+  simp only [pin,List.contains_iff_mem] at sz
+  rcases u with ⟨u,hp⟩|⟨u,nu⟩ <;> rcases v with ⟨v,hq⟩|⟨v,nv⟩
+  · exact lr (u.trans v.symm)
+  · rw [if_pos hp] at sz; have := six _ v nv; omega
+  · rw [if_pos hq] at sz; have := six _ u nu; omega
+  · have nd : (col p l :: col p r :: ns).Nodup :=
+      List.nodup_cons.mpr ⟨by simp [lr,nu],List.nodup_cons.mpr ⟨nv,n.1⟩⟩
+    have b := sixCap (x:=x) nd (by
+      intro z hz
+      simp only [List.mem_cons] at hz
+      rcases hz with rfl|rfl|m
+      · exact u
+      · exact v
+      exact n.2 _ m)
+    simp at b
+    split at sz <;> omega
+end Q7.Orbit112446
+namespace Q7.Orbit112446
+open Cert112446
+variable {p : Path} {t : Cuts}
+
+-- Three nonzero words supply bits 1, 2 and 4 of each column mask.
+def encode (v x y : Nat) : List Nat :=
+  (List.range 6).map fun i => (v.testBit i).toNat + 2*(x.testBit i).toNat + 4*(y.testBit i).toNat
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem tuple_digits : encode 3 36 56 = [1, 1, 2, 4, 4, 6] := by decide
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.forest (h : Physical t p) (xs : List Nat) (ok : cycleOK xs)
+    (all : ∀ x ∈ xs, assign p x = true) : False := by
+  have slotEq (x : Nat) (hx : x ∈ xs) : slot (project x) (sheet x) = x := by
+    have := ok.2.2 x hx
+    unfold slot project sheet
+    omega
+  have seen (x : Nat) (hx : x ∈ xs) : Seen p (project x) (sheet x) := by
+    have := ok.2.2 x hx
+    apply (cell (by unfold project; omega) (by unfold sheet; omega)).mp
+    rw [slotEq x hx]; exact all x hx
+  have earlier (n : Nat) : ∀ i : Fin 52, i.val < n → ∀ x ∈ xs,
+      col p i = project x → layer p i = sheet x → False := by
+    induction n with
+    | zero => intros; omega
+    | succ n ih =>
+      intro i hi x hx ci li
+      let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
+      have sub : xs.filter (near x) ⊆ [slot (col p r) (layer p r)] := by
+        intro y hy
+        obtain ⟨mem,edge⟩ := List.mem_filter.mp hy
+        obtain ⟨j,cj,lj⟩ := seen y mem
+        have close : i.val+1=j.val ∨ j.val+1=i.val := by
+          apply (h.ord.2 i j).mp
+          unfold near at edge
+          rw [← ci,← cj,← li,← lj] at edge
+          split at edge
+          · rename_i eq
+            exact Or.inl ⟨(layer_eq p i j).mp eq,(adj_pack _ _).mp edge⟩
+          · rename_i ne
+            exact Or.inr ⟨mt (layer_eq p i j).mpr ne,pack_injective (beq_iff_eq.mp edge)⟩
+        rcases close with f|f
+        · have jr : j = r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show i.val+1<52 by omega)];omega)
+          subst j
+          rw [cj,lj,slotEq y mem]
+          exact List.mem_cons_self
+        · exact (ih j (by omega) y mem cj lj).elim
+      have b := List.Nodup.length_le_of_subset (ok.2.1.sublist List.filter_sublist) sub
+      have a := (ok.2.2 x hx).2.2
+      simp only [List.length_cons,List.length_nil] at b
+      omega
+  obtain ⟨x,hx⟩ := List.exists_mem_of_ne_nil xs ok.1
+  obtain ⟨i,ci,li⟩ := seen x hx
+  exact earlier 52 i i.isLt x hx ci li
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.failure (h : Physical t p) (x s : Nat) (hx : eligible x s)
+    (no : ¬satisfied (assign p) x s) : bad (walk t p) x := by
+  have bx := List.mem_range.mp (List.mem_filter.mp hx.1).1
+  have cond := hx.2.2
+  unfold satisfied at no
+  by_cases z : mult x = 0
+  · rw [if_pos z] at no
+    have nw := mt (h.present_iff bx).mpr no
+    simp [bad,nw,z]
+  · rw [if_neg z] at no
+    have yes := Classical.byContradiction no
+    have hit : present (assign p) x := by
+      have := hx.2.1
+      rcases (show s=0 ∨ s=1 by omega) with rfl|rfl
+      · exact Or.inl yes
+      · exact Or.inr yes
+    simp [bad,(h.present_iff bx).mp hit,show 2 ≤ mult x by omega]
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Physical.model (h : Physical t p) (cut : ∀ b, PoolCut (walk t p) b) :
+    Model (assign p) := by
+  refine ⟨?_,?_,h.upper,h.lower,fun _ _ => bits,h.conflict,h.forest,?_,?_⟩
+  · intro x s hx hs
+    have bx : x<64 := by
+      simp [ports] at hx;omega
+    exact (cell bx hs).mpr (h.both x s hx hs)
+  · intro x bx out a b
+    obtain ⟨i,ci,li⟩ := (cell bx (by decide)).mp a
+    obtain ⟨j,cj,lj⟩ := (cell bx (by decide)).mp b
+    apply out
+    rw [← ci]
+    exact h.sameCol i j (ci.trans cj.symm) (by intro e; subst j;omega)
+  · intro x s hx free
+    apply Classical.byContradiction
+    intro no
+    have cap := cut true
+    unfold PoolCut at cap
+    have b := h.failure x s hx no
+    have pay := List.countP_pos_iff.mpr ⟨x,hx.1,b⟩
+    have one : allowance ≤ 1 := by decide
+    have expensive : 3 ≤ mult x := by omega
+    have occ : (walk t p).contains x = true := by
+      unfold bad at b
+      split at b
+      · assumption
+      simp at b
+      omega
+    have e : costly (walk t p) x := by rw [costly,occ]; simp [expensive]
+    have more := List.countP_pos_iff.mpr ⟨x,hx.1,e⟩
+    omega
+  · intro x s y u hx hy ne
+    by_cases a : satisfied (assign p) x s
+    · exact Or.inl a
+    right
+    apply Classical.byContradiction
+    intro no
+    have cap := cut true
+    unfold PoolCut at cap
+    have one : allowance ≤ 1 := by decide
+    have sub : [x,y] ⊆ (columns true).filter (bad (walk t p)) := by
+      intro v hv
+      rcases List.mem_cons.mp hv with rfl | hv
+      · exact List.mem_filter.mpr ⟨hx.1,h.failure _ _ hx a⟩
+      rw [List.mem_singleton.mp hv]
+      exact List.mem_filter.mpr ⟨hy.1,h.failure _ _ hy no⟩
+    have m := List.Nodup.length_le_of_subset (by simp [ne]) sub
+    rw [List.countP_eq_length_filter] at cap
+    simp only [List.length_cons,List.length_nil] at m
+    omega
+end Q7.Orbit112446
+namespace Cert112446
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLLL {f : Assignment} (m : Model f) : RootsLLLLLL f :=
+  ⟨⟨⟨⟨⟨(m.pinC 0 0 (by decide)), (m.pinC 0 1 (by decide))⟩, ⟨(m.lowC 0 0 [1, 2, 4, 8, 16, 32] (by decide)), (m.upC 0 1 [8, 16] (by decide))⟩⟩, ⟨⟨(m.lowC 0 1 [1, 2, 4, 8, 16, 32] (by decide)), (m.pinC 3 0 (by decide))⟩, ⟨(m.pinC 3 1 (by decide)), (m.upC 3 0 [7, 11] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 3 0 [7, 19] (by decide)), (m.upC 3 0 [7, 35] (by decide))⟩, ⟨(m.upC 3 0 [11, 19] (by decide)), (m.upC 3 0 [11, 35] (by decide))⟩⟩, ⟨⟨(m.lowC 3 0 [2, 1, 7, 11, 19, 35] (by decide)), (m.upC 3 1 [7, 11] (by decide))⟩, ⟨(m.upC 3 1 [7, 19] (by decide)), (m.upC 3 1 [7, 35] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 3 1 [11, 19] (by decide)), (m.upC 3 1 [11, 35] (by decide))⟩, ⟨(m.upC 3 1 [19, 35] (by decide)), (m.lowC 3 1 [2, 1, 7, 11, 19, 35] (by decide))⟩⟩, ⟨⟨(m.sepC 5 (by decide)), (m.upC 5 0 [7, 13, 21] (by decide))⟩, ⟨(m.upC 5 0 [13, 21, 37] (by decide)), (m.lowC 5 0 [4, 7, 1, 13, 37] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 5 0 [4, 7, 1, 21, 37] (by decide)), (m.lowC 5 0 [4, 1, 13, 21, 37] (by decide))⟩, ⟨(m.upC 5 1 [7, 13, 21] (by decide)), (m.upC 5 1 [7, 13, 37] (by decide))⟩⟩, ⟨⟨(m.upC 5 1 [7, 21, 37] (by decide)), (m.upC 5 1 [13, 21, 37] (by decide))⟩, ⟨(m.lowC 5 1 [4, 7, 1, 13, 21] (by decide)), (m.lowC 5 1 [4, 7, 1, 13, 37] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLLR {f : Assignment} (m : Model f) : RootsLLLLLR f :=
+  ⟨⟨⟨⟨⟨(m.lowC 5 1 [4, 7, 1, 21, 37] (by decide)), (m.lowC 5 1 [4, 1, 13, 21, 37] (by decide))⟩, ⟨(m.sepC 6 (by decide)), (m.upC 6 0 [7, 14, 22] (by decide))⟩⟩, ⟨⟨(m.upC 6 0 [7, 14, 38] (by decide)), (m.upC 6 0 [14, 22, 38] (by decide))⟩, ⟨(m.lowC 6 0 [7, 4, 2, 14, 22] (by decide)), (m.lowC 6 0 [7, 4, 2, 14, 38] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 6 0 [7, 4, 2, 22, 38] (by decide)), (m.lowC 6 0 [4, 2, 14, 22, 38] (by decide))⟩, ⟨(m.upC 6 1 [7, 14, 22] (by decide)), (m.upC 6 1 [7, 14, 38] (by decide))⟩⟩, ⟨⟨(m.upC 6 1 [7, 22, 38] (by decide)), (m.upC 6 1 [14, 22, 38] (by decide))⟩, ⟨(m.lowC 6 1 [7, 4, 2, 14, 22] (by decide)), (m.lowC 6 1 [7, 4, 2, 14, 38] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 6 1 [7, 4, 2, 22, 38] (by decide)), (m.lowC 6 1 [4, 2, 14, 22, 38] (by decide))⟩, ⟨(m.sepC 7 (by decide)), (m.upC 7 0 [6, 5, 3] (by decide))⟩⟩, ⟨⟨(m.upC 7 0 [6, 3, 15] (by decide)), (m.upC 7 0 [6, 3, 23] (by decide))⟩, ⟨(m.upC 7 0 [6, 3, 39] (by decide)), (m.upC 7 0 [5, 3, 15] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 7 0 [5, 3, 23] (by decide)), (m.upC 7 0 [5, 3, 39] (by decide))⟩, ⟨(m.upC 7 0 [3, 15, 23] (by decide)), (m.upC 7 0 [3, 15, 39] (by decide))⟩⟩, ⟨⟨(m.upC 7 0 [3, 23, 39] (by decide)), (m.lowC 7 0 [6, 5, 15, 23, 39] (by decide))⟩, ⟨(m.upC 7 1 [6, 5, 3] (by decide)), (m.upC 7 1 [6, 3, 15] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLL {f : Assignment} (m : Model f) : RootsLLLLL f :=
+  ⟨linkRootsLLLLLL m, linkRootsLLLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLRL {f : Assignment} (m : Model f) : RootsLLLLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 7 1 [6, 3, 23] (by decide)), (m.upC 7 1 [6, 3, 39] (by decide))⟩, ⟨(m.upC 7 1 [5, 3, 15] (by decide)), (m.upC 7 1 [5, 3, 23] (by decide))⟩⟩, ⟨⟨(m.upC 7 1 [5, 3, 39] (by decide)), (m.upC 7 1 [3, 15, 23] (by decide))⟩, ⟨(m.upC 7 1 [3, 15, 39] (by decide)), (m.upC 7 1 [3, 23, 39] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 7 1 [6, 5, 15, 23, 39] (by decide)), (m.sepC 8 (by decide))⟩, ⟨(m.upC 8 0 [9, 10, 0] (by decide)), (m.upC 8 0 [9, 12, 0] (by decide))⟩⟩, ⟨⟨(m.upC 8 0 [9, 0, 40] (by decide)), (m.upC 8 0 [10, 12, 0] (by decide))⟩, ⟨(m.upC 8 0 [10, 0, 24] (by decide)), (m.upC 8 0 [10, 0, 40] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 8 0 [12, 0, 24] (by decide)), (m.upC 8 0 [12, 0, 40] (by decide))⟩, ⟨(m.lowC 8 0 [9, 10, 12, 24, 40] (by decide)), (m.upC 8 1 [9, 10, 0] (by decide))⟩⟩, ⟨⟨(m.upC 8 1 [9, 12, 0] (by decide)), (m.upC 8 1 [9, 0, 24] (by decide))⟩, ⟨(m.upC 8 1 [9, 0, 40] (by decide)), (m.upC 8 1 [10, 12, 0] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 8 1 [10, 0, 24] (by decide)), (m.upC 8 1 [10, 0, 40] (by decide))⟩, ⟨(m.upC 8 1 [12, 0, 24] (by decide)), (m.upC 8 1 [12, 0, 40] (by decide))⟩⟩, ⟨⟨(m.lowC 8 1 [9, 10, 12, 24, 40] (by decide)), (m.sepC 9 (by decide))⟩, ⟨(m.upC 9 0 [8, 13, 25] (by decide)), (m.upC 9 0 [8, 13, 41] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLRR {f : Assignment} (m : Model f) : RootsLLLLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 9 0 [8, 25, 41] (by decide)), (m.upC 9 0 [11, 13, 25] (by decide))⟩, ⟨(m.upC 9 0 [11, 13, 41] (by decide)), (m.upC 9 0 [11, 25, 41] (by decide))⟩⟩, ⟨⟨(m.upC 9 0 [13, 25, 41] (by decide)), (m.lowC 9 0 [8, 11, 13, 1, 25] (by decide))⟩, ⟨(m.lowC 9 0 [8, 11, 13, 1, 41] (by decide)), (m.lowC 9 0 [8, 11, 1, 25, 41] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 9 1 [8, 11, 13] (by decide)), (m.upC 9 1 [8, 11, 25] (by decide))⟩, ⟨(m.upC 9 1 [8, 13, 25] (by decide)), (m.upC 9 1 [8, 13, 41] (by decide))⟩⟩, ⟨⟨(m.upC 9 1 [8, 25, 41] (by decide)), (m.upC 9 1 [11, 13, 25] (by decide))⟩, ⟨(m.upC 9 1 [11, 13, 41] (by decide)), (m.upC 9 1 [11, 25, 41] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 9 1 [13, 25, 41] (by decide)), (m.lowC 9 1 [8, 11, 13, 1, 25] (by decide))⟩, ⟨(m.lowC 9 1 [8, 11, 13, 1, 41] (by decide)), (m.lowC 9 1 [8, 11, 1, 25, 41] (by decide))⟩⟩, ⟨⟨(m.lowC 9 1 [8, 13, 1, 25, 41] (by decide)), (m.lowC 9 1 [11, 13, 1, 25, 41] (by decide))⟩, ⟨(m.sepC 10 (by decide)), (m.upC 10 0 [11, 14, 26] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 10 0 [11, 14, 42] (by decide)), (m.upC 10 0 [11, 26, 42] (by decide))⟩, ⟨(m.upC 10 0 [8, 14, 26] (by decide)), (m.upC 10 0 [8, 14, 42] (by decide))⟩⟩, ⟨⟨(m.upC 10 0 [8, 26, 42] (by decide)), (m.upC 10 0 [14, 26, 42] (by decide))⟩, ⟨(m.lowC 10 0 [11, 8, 14, 2, 26] (by decide)), (m.lowC 10 0 [11, 8, 14, 2, 42] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLLR {f : Assignment} (m : Model f) : RootsLLLLR f :=
+  ⟨linkRootsLLLLRL m, linkRootsLLLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLL {f : Assignment} (m : Model f) : RootsLLLL f :=
+  ⟨linkRootsLLLLL m, linkRootsLLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRLL {f : Assignment} (m : Model f) : RootsLLLRLL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 10 0 [11, 8, 2, 26, 42] (by decide)), (m.upC 10 1 [11, 8, 14] (by decide))⟩, ⟨(m.upC 10 1 [11, 8, 26] (by decide)), (m.upC 10 1 [11, 8, 42] (by decide))⟩⟩, ⟨⟨(m.upC 10 1 [11, 14, 26] (by decide)), (m.upC 10 1 [11, 14, 42] (by decide))⟩, ⟨(m.upC 10 1 [11, 26, 42] (by decide)), (m.upC 10 1 [8, 14, 26] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 10 1 [8, 14, 42] (by decide)), (m.upC 10 1 [8, 26, 42] (by decide))⟩, ⟨(m.upC 10 1 [14, 26, 42] (by decide)), (m.lowC 10 1 [11, 8, 14, 2, 26] (by decide))⟩⟩, ⟨⟨(m.lowC 10 1 [11, 8, 14, 2, 42] (by decide)), (m.lowC 10 1 [11, 8, 2, 26, 42] (by decide))⟩, ⟨(m.lowC 10 1 [11, 14, 2, 26, 42] (by decide)), (m.sepC 11 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 11 0 [10, 9, 3] (by decide)), (m.upC 11 0 [10, 15, 3] (by decide))⟩, ⟨(m.upC 11 0 [10, 3, 27] (by decide)), (m.upC 11 0 [10, 3, 43] (by decide))⟩⟩, ⟨⟨(m.upC 11 0 [9, 15, 3] (by decide)), (m.upC 11 0 [9, 3, 27] (by decide))⟩, ⟨(m.upC 11 0 [9, 3, 43] (by decide)), (m.upC 11 0 [15, 3, 27] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 11 0 [15, 3, 43] (by decide)), (m.upC 11 0 [3, 27, 43] (by decide))⟩, ⟨(m.upC 11 1 [10, 9, 3] (by decide)), (m.upC 11 1 [10, 15, 3] (by decide))⟩⟩, ⟨⟨(m.upC 11 1 [10, 3, 27] (by decide)), (m.upC 11 1 [10, 3, 43] (by decide))⟩, ⟨(m.upC 11 1 [9, 15, 3] (by decide)), (m.upC 11 1 [9, 3, 27] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRLR {f : Assignment} (m : Model f) : RootsLLLRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 11 1 [9, 3, 43] (by decide)), (m.upC 11 1 [15, 3, 27] (by decide))⟩, ⟨(m.upC 11 1 [15, 3, 43] (by decide)), (m.upC 11 1 [3, 27, 43] (by decide))⟩⟩, ⟨⟨(m.lowC 11 1 [10, 9, 15, 27, 43] (by decide)), (m.sepC 12 (by decide))⟩, ⟨(m.upC 12 0 [13, 14, 8] (by decide)), (m.upC 12 0 [13, 14, 28] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 12 0 [13, 14, 44] (by decide)), (m.upC 12 0 [13, 8, 28] (by decide))⟩, ⟨(m.upC 12 0 [13, 8, 44] (by decide)), (m.upC 12 0 [13, 28, 44] (by decide))⟩⟩, ⟨⟨(m.upC 12 0 [14, 8, 28] (by decide)), (m.upC 12 0 [14, 28, 44] (by decide))⟩, ⟨(m.upC 12 0 [8, 28, 44] (by decide)), (m.lowC 12 0 [13, 14, 8, 4, 44] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 12 0 [13, 8, 4, 28, 44] (by decide)), (m.lowC 12 0 [14, 8, 4, 28, 44] (by decide))⟩, ⟨(m.upC 12 1 [13, 14, 8] (by decide)), (m.upC 12 1 [13, 14, 28] (by decide))⟩⟩, ⟨⟨(m.upC 12 1 [13, 14, 44] (by decide)), (m.upC 12 1 [13, 8, 28] (by decide))⟩, ⟨(m.upC 12 1 [13, 8, 44] (by decide)), (m.upC 12 1 [13, 28, 44] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 12 1 [14, 8, 28] (by decide)), (m.upC 12 1 [14, 8, 44] (by decide))⟩, ⟨(m.upC 12 1 [14, 28, 44] (by decide)), (m.upC 12 1 [8, 28, 44] (by decide))⟩⟩, ⟨⟨(m.lowC 12 1 [13, 14, 8, 4, 28] (by decide)), (m.lowC 12 1 [13, 14, 8, 4, 44] (by decide))⟩, ⟨(m.lowC 12 1 [13, 14, 4, 28, 44] (by decide)), (m.lowC 12 1 [13, 8, 4, 28, 44] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRL {f : Assignment} (m : Model f) : RootsLLLRL f :=
+  ⟨linkRootsLLLRLL m, linkRootsLLLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRRL {f : Assignment} (m : Model f) : RootsLLLRRL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 12 1 [14, 8, 4, 28, 44] (by decide)), (m.sepC 13 (by decide))⟩, ⟨(m.upC 13 0 [12, 15, 9] (by decide)), (m.upC 13 0 [12, 15, 5] (by decide))⟩⟩, ⟨⟨(m.upC 13 0 [12, 15, 29] (by decide)), (m.upC 13 0 [12, 15, 45] (by decide))⟩, ⟨(m.upC 13 0 [12, 9, 5] (by decide)), (m.upC 13 0 [12, 9, 45] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 13 0 [12, 5, 45] (by decide)), (m.upC 13 0 [12, 29, 45] (by decide))⟩, ⟨(m.upC 13 0 [15, 9, 5] (by decide)), (m.upC 13 0 [15, 9, 29] (by decide))⟩⟩, ⟨⟨(m.upC 13 0 [15, 9, 45] (by decide)), (m.upC 13 0 [15, 5, 45] (by decide))⟩, ⟨(m.upC 13 0 [15, 29, 45] (by decide)), (m.upC 13 0 [9, 5, 45] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 13 0 [12, 15, 9, 5, 29] (by decide)), (m.lowC 13 0 [12, 15, 9, 5, 45] (by decide))⟩, ⟨(m.lowC 13 0 [12, 15, 9, 29, 45] (by decide)), (m.lowC 13 0 [12, 15, 5, 29, 45] (by decide))⟩⟩, ⟨⟨(m.lowC 13 0 [12, 9, 5, 29, 45] (by decide)), (m.lowC 13 0 [15, 9, 5, 29, 45] (by decide))⟩, ⟨(m.upC 13 1 [12, 15, 9] (by decide)), (m.upC 13 1 [12, 15, 5] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 13 1 [12, 15, 29] (by decide)), (m.upC 13 1 [12, 15, 45] (by decide))⟩, ⟨(m.upC 13 1 [12, 9, 5] (by decide)), (m.upC 13 1 [12, 9, 29] (by decide))⟩⟩, ⟨⟨(m.upC 13 1 [12, 9, 45] (by decide)), (m.upC 13 1 [12, 5, 29] (by decide))⟩, ⟨(m.upC 13 1 [12, 5, 45] (by decide)), (m.upC 13 1 [12, 29, 45] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRRR {f : Assignment} (m : Model f) : RootsLLLRRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 13 1 [15, 9, 5] (by decide)), (m.upC 13 1 [15, 9, 29] (by decide))⟩, ⟨(m.upC 13 1 [15, 9, 45] (by decide)), (m.upC 13 1 [15, 5, 45] (by decide))⟩⟩, ⟨⟨(m.upC 13 1 [15, 29, 45] (by decide)), (m.upC 13 1 [9, 5, 29] (by decide))⟩, ⟨(m.upC 13 1 [9, 5, 45] (by decide)), (m.upC 13 1 [9, 29, 45] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 13 1 [12, 15, 9, 5, 29] (by decide)), (m.lowC 13 1 [12, 15, 9, 5, 45] (by decide))⟩, ⟨(m.lowC 13 1 [12, 15, 9, 29, 45] (by decide)), (m.lowC 13 1 [12, 15, 5, 29, 45] (by decide))⟩⟩, ⟨⟨(m.lowC 13 1 [12, 9, 5, 29, 45] (by decide)), (m.lowC 13 1 [15, 9, 5, 29, 45] (by decide))⟩, ⟨(m.sepC 14 (by decide)), (m.upC 14 0 [15, 12, 10] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 14 0 [15, 12, 6] (by decide)), (m.upC 14 0 [15, 12, 46] (by decide))⟩, ⟨(m.upC 14 0 [15, 10, 6] (by decide)), (m.upC 14 0 [15, 10, 30] (by decide))⟩⟩, ⟨⟨(m.upC 14 0 [15, 10, 46] (by decide)), (m.upC 14 0 [15, 6, 46] (by decide))⟩, ⟨(m.upC 14 0 [12, 10, 6] (by decide)), (m.upC 14 0 [12, 10, 46] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 14 0 [12, 6, 46] (by decide)), (m.upC 14 0 [10, 6, 46] (by decide))⟩, ⟨(m.lowC 14 0 [15, 12, 10, 6, 30] (by decide)), (m.lowC 14 0 [15, 12, 10, 6, 46] (by decide))⟩⟩, ⟨⟨(m.lowC 14 0 [15, 12, 10, 30, 46] (by decide)), (m.lowC 14 0 [15, 12, 6, 30, 46] (by decide))⟩, ⟨(m.lowC 14 0 [15, 10, 6, 30, 46] (by decide)), ⟨(m.lowC 14 0 [12, 10, 6, 30, 46] (by decide)), (m.upC 14 1 [15, 12, 10] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLRR {f : Assignment} (m : Model f) : RootsLLLRR f :=
+  ⟨linkRootsLLLRRL m, linkRootsLLLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLLR {f : Assignment} (m : Model f) : RootsLLLR f :=
+  ⟨linkRootsLLLRL m, linkRootsLLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLL {f : Assignment} (m : Model f) : RootsLLL f :=
+  ⟨linkRootsLLLL m, linkRootsLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLLL {f : Assignment} (m : Model f) : RootsLLRLLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 14 1 [15, 12, 6] (by decide)), (m.upC 14 1 [15, 12, 30] (by decide))⟩, ⟨(m.upC 14 1 [15, 12, 46] (by decide)), (m.upC 14 1 [15, 10, 6] (by decide))⟩⟩, ⟨⟨(m.upC 14 1 [15, 10, 30] (by decide)), (m.upC 14 1 [15, 10, 46] (by decide))⟩, ⟨(m.upC 14 1 [15, 6, 46] (by decide)), (m.upC 14 1 [12, 10, 6] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 14 1 [12, 10, 46] (by decide)), (m.upC 14 1 [12, 6, 30] (by decide))⟩, ⟨(m.upC 14 1 [12, 6, 46] (by decide)), (m.upC 14 1 [12, 30, 46] (by decide))⟩⟩, ⟨⟨(m.upC 14 1 [10, 6, 46] (by decide)), (m.upC 14 1 [10, 30, 46] (by decide))⟩, ⟨(m.upC 14 1 [6, 30, 46] (by decide)), (m.lowC 14 1 [15, 12, 10, 6, 30] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 14 1 [15, 12, 10, 6, 46] (by decide)), (m.lowC 14 1 [15, 12, 10, 30, 46] (by decide))⟩, ⟨(m.lowC 14 1 [15, 12, 6, 30, 46] (by decide)), (m.lowC 14 1 [15, 10, 6, 30, 46] (by decide))⟩⟩, ⟨⟨(m.lowC 14 1 [12, 10, 6, 30, 46] (by decide)), (m.sepC 15 (by decide))⟩, ⟨(m.upC 15 0 [14, 13, 11] (by decide)), (m.upC 15 0 [14, 13, 7] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 15 0 [14, 13, 31] (by decide)), (m.upC 15 0 [14, 13, 47] (by decide))⟩, ⟨(m.upC 15 0 [14, 11, 31] (by decide)), (m.upC 15 0 [14, 11, 47] (by decide))⟩⟩, ⟨⟨(m.upC 15 0 [14, 7, 31] (by decide)), (m.upC 15 0 [14, 7, 47] (by decide))⟩, ⟨(m.upC 15 0 [14, 31, 47] (by decide)), (m.upC 15 0 [13, 11, 31] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLLR {f : Assignment} (m : Model f) : RootsLLRLLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 15 0 [13, 11, 47] (by decide)), (m.upC 15 0 [13, 7, 31] (by decide))⟩, ⟨(m.upC 15 0 [13, 7, 47] (by decide)), (m.upC 15 0 [13, 31, 47] (by decide))⟩⟩, ⟨⟨(m.upC 15 0 [11, 31, 47] (by decide)), (m.upC 15 0 [7, 31, 47] (by decide))⟩, ⟨(m.lowC 15 0 [14, 13, 11, 7, 31] (by decide)), (m.lowC 15 0 [14, 13, 11, 7, 47] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 15 0 [14, 11, 7, 31, 47] (by decide)), (m.upC 15 1 [14, 13, 7] (by decide))⟩, ⟨(m.upC 15 1 [14, 13, 31] (by decide)), (m.upC 15 1 [14, 13, 47] (by decide))⟩⟩, ⟨⟨(m.upC 15 1 [14, 11, 31] (by decide)), (m.upC 15 1 [14, 11, 47] (by decide))⟩, ⟨(m.upC 15 1 [14, 7, 31] (by decide)), (m.upC 15 1 [14, 7, 47] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 15 1 [14, 31, 47] (by decide)), (m.upC 15 1 [13, 11, 31] (by decide))⟩, ⟨(m.upC 15 1 [13, 11, 47] (by decide)), (m.upC 15 1 [13, 7, 31] (by decide))⟩⟩, ⟨⟨(m.upC 15 1 [13, 7, 47] (by decide)), (m.upC 15 1 [13, 31, 47] (by decide))⟩, ⟨(m.upC 15 1 [11, 31, 47] (by decide)), (m.upC 15 1 [7, 31, 47] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 15 1 [14, 13, 11, 7, 31] (by decide)), (m.lowC 15 1 [14, 13, 11, 7, 47] (by decide))⟩, ⟨(m.lowC 15 1 [14, 13, 11, 31, 47] (by decide)), (m.lowC 15 1 [14, 11, 7, 31, 47] (by decide))⟩⟩, ⟨⟨(m.lowC 15 1 [13, 11, 7, 31, 47] (by decide)), (m.sepC 16 (by decide))⟩, ⟨(m.upC 16 0 [17, 18, 0] (by decide)), (m.upC 16 0 [17, 20, 0] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLL {f : Assignment} (m : Model f) : RootsLLRLL f :=
+  ⟨linkRootsLLRLLL m, linkRootsLLRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLRL {f : Assignment} (m : Model f) : RootsLLRLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 16 0 [17, 0, 48] (by decide)), (m.upC 16 0 [18, 20, 0] (by decide))⟩, ⟨(m.upC 16 0 [18, 24, 0] (by decide)), (m.upC 16 0 [18, 0, 48] (by decide))⟩⟩, ⟨⟨(m.upC 16 0 [20, 24, 0] (by decide)), (m.upC 16 0 [20, 0, 48] (by decide))⟩, ⟨(m.lowC 16 0 [17, 18, 20, 24, 48] (by decide)), (m.upC 16 1 [17, 18, 0] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 16 1 [17, 20, 0] (by decide)), (m.upC 16 1 [17, 24, 0] (by decide))⟩, ⟨(m.upC 16 1 [17, 0, 48] (by decide)), (m.upC 16 1 [18, 20, 0] (by decide))⟩⟩, ⟨⟨(m.upC 16 1 [18, 24, 0] (by decide)), (m.upC 16 1 [18, 0, 48] (by decide))⟩, ⟨(m.upC 16 1 [20, 24, 0] (by decide)), (m.upC 16 1 [20, 0, 48] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 16 1 [17, 18, 20, 24, 48] (by decide)), (m.sepC 17 (by decide))⟩, ⟨(m.upC 17 0 [16, 21, 25] (by decide)), (m.upC 17 0 [16, 21, 49] (by decide))⟩⟩, ⟨⟨(m.upC 17 0 [16, 25, 49] (by decide)), (m.upC 17 0 [19, 21, 25] (by decide))⟩, ⟨(m.upC 17 0 [19, 21, 49] (by decide)), (m.upC 17 0 [19, 25, 49] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 17 0 [21, 25, 49] (by decide)), (m.lowC 17 0 [16, 19, 21, 25, 1] (by decide))⟩, ⟨(m.lowC 17 0 [16, 19, 21, 1, 49] (by decide)), (m.lowC 17 0 [16, 19, 25, 1, 49] (by decide))⟩⟩, ⟨⟨(m.upC 17 1 [16, 19, 21] (by decide)), (m.upC 17 1 [16, 19, 25] (by decide))⟩, ⟨(m.upC 17 1 [16, 19, 49] (by decide)), (m.upC 17 1 [16, 21, 25] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLRR {f : Assignment} (m : Model f) : RootsLLRLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 17 1 [16, 21, 49] (by decide)), (m.upC 17 1 [16, 25, 49] (by decide))⟩, ⟨(m.upC 17 1 [19, 21, 25] (by decide)), (m.upC 17 1 [19, 21, 49] (by decide))⟩⟩, ⟨⟨(m.upC 17 1 [19, 25, 49] (by decide)), (m.upC 17 1 [21, 25, 49] (by decide))⟩, ⟨(m.lowC 17 1 [16, 19, 21, 25, 1] (by decide)), (m.lowC 17 1 [16, 19, 21, 1, 49] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 17 1 [16, 19, 25, 1, 49] (by decide)), (m.lowC 17 1 [19, 21, 25, 1, 49] (by decide))⟩, ⟨(m.sepC 18 (by decide)), (m.upC 18 0 [19, 16, 26] (by decide))⟩⟩, ⟨⟨(m.upC 18 0 [19, 16, 50] (by decide)), (m.upC 18 0 [19, 22, 26] (by decide))⟩, ⟨(m.upC 18 0 [19, 22, 50] (by decide)), (m.upC 18 0 [19, 26, 50] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 18 0 [16, 22, 26] (by decide)), (m.upC 18 0 [16, 22, 50] (by decide))⟩, ⟨(m.upC 18 0 [16, 26, 50] (by decide)), (m.upC 18 0 [22, 26, 50] (by decide))⟩⟩, ⟨⟨(m.lowC 18 0 [19, 16, 22, 26, 2] (by decide)), (m.lowC 18 0 [19, 16, 22, 2, 50] (by decide))⟩, ⟨(m.lowC 18 0 [19, 16, 26, 2, 50] (by decide)), (m.upC 18 1 [19, 16, 22] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 18 1 [19, 16, 26] (by decide)), (m.upC 18 1 [19, 16, 50] (by decide))⟩, ⟨(m.upC 18 1 [19, 22, 26] (by decide)), (m.upC 18 1 [19, 22, 50] (by decide))⟩⟩, ⟨⟨(m.upC 18 1 [19, 26, 50] (by decide)), (m.upC 18 1 [16, 22, 26] (by decide))⟩, ⟨(m.upC 18 1 [16, 22, 50] (by decide)), ⟨(m.upC 18 1 [16, 26, 50] (by decide)), (m.upC 18 1 [22, 26, 50] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRLR {f : Assignment} (m : Model f) : RootsLLRLR f :=
+  ⟨linkRootsLLRLRL m, linkRootsLLRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRL {f : Assignment} (m : Model f) : RootsLLRL f :=
+  ⟨linkRootsLLRLL m, linkRootsLLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRLL {f : Assignment} (m : Model f) : RootsLLRRLL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 18 1 [19, 16, 22, 26, 2] (by decide)), (m.lowC 18 1 [19, 16, 22, 2, 50] (by decide))⟩, ⟨(m.lowC 18 1 [19, 16, 26, 2, 50] (by decide)), (m.lowC 18 1 [19, 22, 26, 2, 50] (by decide))⟩⟩, ⟨⟨(m.lowC 18 1 [16, 22, 26, 2, 50] (by decide)), (m.sepC 19 (by decide))⟩, ⟨(m.upC 19 0 [18, 17, 3] (by decide)), (m.upC 19 0 [18, 23, 3] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 19 0 [18, 27, 3] (by decide)), (m.upC 19 0 [18, 3, 51] (by decide))⟩, ⟨(m.upC 19 0 [17, 23, 3] (by decide)), (m.upC 19 0 [17, 27, 3] (by decide))⟩⟩, ⟨⟨(m.upC 19 0 [17, 3, 51] (by decide)), (m.upC 19 0 [23, 27, 3] (by decide))⟩, ⟨(m.upC 19 0 [23, 3, 51] (by decide)), (m.upC 19 0 [27, 3, 51] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 19 0 [18, 17, 23, 27, 51] (by decide)), (m.upC 19 1 [18, 17, 3] (by decide))⟩, ⟨(m.upC 19 1 [18, 23, 3] (by decide)), (m.upC 19 1 [18, 27, 3] (by decide))⟩⟩, ⟨⟨(m.upC 19 1 [18, 3, 51] (by decide)), (m.upC 19 1 [17, 23, 3] (by decide))⟩, ⟨(m.upC 19 1 [17, 27, 3] (by decide)), (m.upC 19 1 [17, 3, 51] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 19 1 [23, 27, 3] (by decide)), (m.upC 19 1 [23, 3, 51] (by decide))⟩, ⟨(m.upC 19 1 [27, 3, 51] (by decide)), (m.lowC 19 1 [18, 17, 23, 27, 51] (by decide))⟩⟩, ⟨⟨(m.sepC 20 (by decide)), (m.upC 20 0 [21, 22, 16] (by decide))⟩, ⟨(m.upC 20 0 [21, 22, 28] (by decide)), (m.upC 20 0 [21, 16, 28] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRLR {f : Assignment} (m : Model f) : RootsLLRRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 20 0 [21, 16, 52] (by decide)), (m.upC 20 0 [21, 28, 52] (by decide))⟩, ⟨(m.upC 20 0 [22, 16, 28] (by decide)), (m.upC 20 0 [22, 28, 52] (by decide))⟩⟩, ⟨⟨(m.upC 20 0 [16, 28, 52] (by decide)), (m.lowC 20 0 [21, 22, 16, 4, 52] (by decide))⟩, ⟨(m.lowC 20 0 [21, 16, 28, 4, 52] (by decide)), (m.lowC 20 0 [22, 16, 28, 4, 52] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 20 1 [21, 22, 16] (by decide)), (m.upC 20 1 [21, 22, 28] (by decide))⟩, ⟨(m.upC 20 1 [21, 22, 52] (by decide)), (m.upC 20 1 [21, 16, 28] (by decide))⟩⟩, ⟨⟨(m.upC 20 1 [21, 16, 52] (by decide)), (m.upC 20 1 [21, 28, 52] (by decide))⟩, ⟨(m.upC 20 1 [22, 16, 28] (by decide)), (m.upC 20 1 [22, 16, 52] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 20 1 [22, 28, 52] (by decide)), (m.upC 20 1 [16, 28, 52] (by decide))⟩, ⟨(m.lowC 20 1 [21, 22, 16, 28, 4] (by decide)), (m.lowC 20 1 [21, 22, 16, 4, 52] (by decide))⟩⟩, ⟨⟨(m.lowC 20 1 [21, 22, 28, 4, 52] (by decide)), (m.lowC 20 1 [21, 16, 28, 4, 52] (by decide))⟩, ⟨(m.lowC 20 1 [22, 16, 28, 4, 52] (by decide)), (m.sepC 21 (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 21 0 [20, 23, 17] (by decide)), (m.upC 21 0 [20, 23, 29] (by decide))⟩, ⟨(m.upC 21 0 [20, 23, 5] (by decide)), (m.upC 21 0 [20, 23, 53] (by decide))⟩⟩, ⟨⟨(m.upC 21 0 [20, 17, 5] (by decide)), (m.upC 21 0 [20, 17, 53] (by decide))⟩, ⟨(m.upC 21 0 [20, 29, 53] (by decide)), (m.upC 21 0 [20, 5, 53] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRL {f : Assignment} (m : Model f) : RootsLLRRL f :=
+  ⟨linkRootsLLRRLL m, linkRootsLLRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRRL {f : Assignment} (m : Model f) : RootsLLRRRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 21 0 [23, 17, 29] (by decide)), (m.upC 21 0 [23, 17, 5] (by decide))⟩, ⟨(m.upC 21 0 [23, 17, 53] (by decide)), (m.upC 21 0 [23, 29, 53] (by decide))⟩⟩, ⟨⟨(m.upC 21 0 [23, 5, 53] (by decide)), (m.upC 21 0 [17, 29, 5] (by decide))⟩, ⟨(m.upC 21 0 [17, 5, 53] (by decide)), (m.lowC 21 0 [20, 23, 17, 29, 5] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 21 0 [20, 23, 17, 29, 53] (by decide)), (m.lowC 21 0 [20, 23, 17, 5, 53] (by decide))⟩, ⟨(m.lowC 21 0 [20, 23, 29, 5, 53] (by decide)), (m.lowC 21 0 [20, 17, 29, 5, 53] (by decide))⟩⟩, ⟨⟨(m.lowC 21 0 [23, 17, 29, 5, 53] (by decide)), (m.upC 21 1 [20, 23, 17] (by decide))⟩, ⟨(m.upC 21 1 [20, 23, 29] (by decide)), (m.upC 21 1 [20, 23, 5] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 21 1 [20, 23, 53] (by decide)), (m.upC 21 1 [20, 17, 29] (by decide))⟩, ⟨(m.upC 21 1 [20, 17, 5] (by decide)), (m.upC 21 1 [20, 17, 53] (by decide))⟩⟩, ⟨⟨(m.upC 21 1 [20, 29, 53] (by decide)), (m.upC 21 1 [20, 5, 53] (by decide))⟩, ⟨(m.upC 21 1 [23, 17, 29] (by decide)), (m.upC 21 1 [23, 17, 5] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 21 1 [23, 17, 53] (by decide)), (m.upC 21 1 [23, 29, 53] (by decide))⟩, ⟨(m.upC 21 1 [23, 5, 53] (by decide)), (m.upC 21 1 [17, 29, 53] (by decide))⟩⟩, ⟨⟨(m.upC 21 1 [17, 5, 53] (by decide)), (m.lowC 21 1 [20, 23, 17, 29, 5] (by decide))⟩, ⟨(m.lowC 21 1 [20, 23, 17, 29, 53] (by decide)), (m.lowC 21 1 [20, 23, 17, 5, 53] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRRR {f : Assignment} (m : Model f) : RootsLLRRRR f :=
+  ⟨⟨⟨⟨⟨(m.lowC 21 1 [20, 23, 29, 5, 53] (by decide)), (m.lowC 21 1 [20, 17, 29, 5, 53] (by decide))⟩, ⟨(m.lowC 21 1 [23, 17, 29, 5, 53] (by decide)), (m.sepC 22 (by decide))⟩⟩, ⟨⟨(m.upC 22 0 [23, 20, 18] (by decide)), (m.upC 22 0 [23, 20, 6] (by decide))⟩, ⟨(m.upC 22 0 [23, 20, 54] (by decide)), (m.upC 22 0 [23, 18, 30] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 22 0 [23, 18, 6] (by decide)), (m.upC 22 0 [23, 18, 54] (by decide))⟩, ⟨(m.upC 22 0 [23, 30, 54] (by decide)), (m.upC 22 0 [23, 6, 54] (by decide))⟩⟩, ⟨⟨(m.upC 22 0 [20, 18, 6] (by decide)), (m.upC 22 0 [20, 18, 54] (by decide))⟩, ⟨(m.upC 22 0 [20, 30, 54] (by decide)), (m.upC 22 0 [20, 6, 54] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 22 0 [18, 6, 54] (by decide)), (m.lowC 22 0 [23, 20, 18, 30, 6] (by decide))⟩, ⟨(m.lowC 22 0 [23, 20, 18, 30, 54] (by decide)), (m.lowC 22 0 [23, 20, 18, 6, 54] (by decide))⟩⟩, ⟨⟨(m.lowC 22 0 [23, 20, 30, 6, 54] (by decide)), (m.lowC 22 0 [23, 18, 30, 6, 54] (by decide))⟩, ⟨(m.lowC 22 0 [20, 18, 30, 6, 54] (by decide)), (m.upC 22 1 [23, 20, 18] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 22 1 [23, 20, 30] (by decide)), (m.upC 22 1 [23, 20, 6] (by decide))⟩, ⟨(m.upC 22 1 [23, 20, 54] (by decide)), (m.upC 22 1 [23, 18, 30] (by decide))⟩⟩, ⟨⟨(m.upC 22 1 [23, 18, 6] (by decide)), (m.upC 22 1 [23, 18, 54] (by decide))⟩, ⟨(m.upC 22 1 [23, 30, 6] (by decide)), ⟨(m.upC 22 1 [23, 30, 54] (by decide)), (m.upC 22 1 [23, 6, 54] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRRR {f : Assignment} (m : Model f) : RootsLLRRR f :=
+  ⟨linkRootsLLRRRL m, linkRootsLLRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLRR {f : Assignment} (m : Model f) : RootsLLRR f :=
+  ⟨linkRootsLLRRL m, linkRootsLLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLLR {f : Assignment} (m : Model f) : RootsLLR f :=
+  ⟨linkRootsLLRL m, linkRootsLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLL {f : Assignment} (m : Model f) : RootsLL f :=
+  ⟨linkRootsLLL m, linkRootsLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLLL {f : Assignment} (m : Model f) : RootsLRLLLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 22 1 [20, 18, 30] (by decide)), (m.upC 22 1 [20, 18, 6] (by decide))⟩, ⟨(m.upC 22 1 [20, 18, 54] (by decide)), (m.upC 22 1 [20, 30, 6] (by decide))⟩⟩, ⟨⟨(m.upC 22 1 [20, 30, 54] (by decide)), (m.upC 22 1 [20, 6, 54] (by decide))⟩, ⟨(m.upC 22 1 [18, 30, 6] (by decide)), (m.upC 22 1 [18, 30, 54] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 22 1 [18, 6, 54] (by decide)), (m.upC 22 1 [30, 6, 54] (by decide))⟩, ⟨(m.lowC 22 1 [23, 20, 18, 30, 6] (by decide)), (m.lowC 22 1 [23, 20, 18, 30, 54] (by decide))⟩⟩, ⟨⟨(m.lowC 22 1 [23, 20, 18, 6, 54] (by decide)), (m.lowC 22 1 [23, 20, 30, 6, 54] (by decide))⟩, ⟨(m.lowC 22 1 [23, 18, 30, 6, 54] (by decide)), (m.lowC 22 1 [20, 18, 30, 6, 54] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.sepC 23 (by decide)), (m.upC 23 0 [22, 21, 19] (by decide))⟩, ⟨(m.upC 23 0 [22, 21, 31] (by decide)), (m.upC 23 0 [22, 21, 7] (by decide))⟩⟩, ⟨⟨(m.upC 23 0 [22, 21, 55] (by decide)), (m.upC 23 0 [22, 19, 31] (by decide))⟩, ⟨(m.upC 23 0 [22, 19, 55] (by decide)), (m.upC 23 0 [22, 31, 7] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 23 0 [22, 31, 55] (by decide)), (m.upC 23 0 [22, 7, 55] (by decide))⟩, ⟨(m.upC 23 0 [21, 19, 31] (by decide)), (m.upC 23 0 [21, 19, 55] (by decide))⟩⟩, ⟨⟨(m.upC 23 0 [21, 31, 7] (by decide)), (m.upC 23 0 [21, 31, 55] (by decide))⟩, ⟨(m.upC 23 0 [21, 7, 55] (by decide)), (m.upC 23 0 [19, 31, 55] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLLR {f : Assignment} (m : Model f) : RootsLRLLLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 23 0 [31, 7, 55] (by decide)), (m.lowC 23 0 [22, 21, 19, 31, 7] (by decide))⟩, ⟨(m.lowC 23 0 [22, 21, 19, 7, 55] (by decide)), (m.lowC 23 0 [22, 19, 31, 7, 55] (by decide))⟩⟩, ⟨⟨(m.lowC 23 0 [21, 19, 31, 7, 55] (by decide)), (m.upC 23 1 [22, 21, 19] (by decide))⟩, ⟨(m.upC 23 1 [22, 21, 31] (by decide)), (m.upC 23 1 [22, 21, 7] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 23 1 [22, 21, 55] (by decide)), (m.upC 23 1 [22, 19, 31] (by decide))⟩, ⟨(m.upC 23 1 [22, 19, 55] (by decide)), (m.upC 23 1 [22, 31, 7] (by decide))⟩⟩, ⟨⟨(m.upC 23 1 [22, 31, 55] (by decide)), (m.upC 23 1 [22, 7, 55] (by decide))⟩, ⟨(m.upC 23 1 [21, 19, 31] (by decide)), (m.upC 23 1 [21, 19, 55] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 23 1 [21, 31, 7] (by decide)), (m.upC 23 1 [21, 31, 55] (by decide))⟩, ⟨(m.upC 23 1 [21, 7, 55] (by decide)), (m.upC 23 1 [19, 31, 55] (by decide))⟩⟩, ⟨⟨(m.upC 23 1 [31, 7, 55] (by decide)), (m.lowC 23 1 [22, 21, 19, 31, 7] (by decide))⟩, ⟨(m.lowC 23 1 [22, 21, 19, 31, 55] (by decide)), (m.lowC 23 1 [22, 21, 19, 7, 55] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 23 1 [22, 19, 31, 7, 55] (by decide)), (m.lowC 23 1 [21, 19, 31, 7, 55] (by decide))⟩, ⟨(m.sepC 24 (by decide)), (m.upC 24 0 [25, 26, 56] (by decide))⟩⟩, ⟨⟨(m.upC 24 0 [25, 28, 56] (by decide)), (m.upC 24 0 [25, 16, 56] (by decide))⟩, ⟨(m.upC 24 0 [25, 8, 56] (by decide)), (m.upC 24 0 [26, 28, 56] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLL {f : Assignment} (m : Model f) : RootsLRLLL f :=
+  ⟨linkRootsLRLLLL m, linkRootsLRLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLRL {f : Assignment} (m : Model f) : RootsLRLLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 24 0 [26, 16, 56] (by decide)), (m.upC 24 0 [26, 8, 56] (by decide))⟩, ⟨(m.upC 24 0 [28, 16, 56] (by decide)), (m.upC 24 0 [28, 8, 56] (by decide))⟩⟩, ⟨⟨(m.upC 24 1 [25, 16, 56] (by decide)), (m.upC 24 1 [25, 8, 56] (by decide))⟩, ⟨(m.upC 24 1 [26, 16, 56] (by decide)), (m.upC 24 1 [26, 8, 56] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 24 1 [28, 16, 56] (by decide)), (m.upC 24 1 [28, 8, 56] (by decide))⟩, ⟨(m.sepC 25 (by decide)), (m.upC 25 0 [24, 27, 29] (by decide))⟩⟩, ⟨⟨(m.upC 25 0 [24, 27, 9] (by decide)), (m.upC 25 0 [24, 17, 9] (by decide))⟩, ⟨(m.upC 25 0 [27, 29, 17] (by decide)), (m.upC 25 0 [27, 29, 9] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 25 0 [27, 17, 9] (by decide)), (m.lowC 25 0 [24, 27, 29, 17, 9] (by decide))⟩, ⟨(m.lowC 25 0 [24, 27, 29, 17, 57] (by decide)), (m.lowC 25 0 [24, 27, 29, 9, 57] (by decide))⟩⟩, ⟨⟨(m.lowC 25 0 [24, 27, 17, 9, 57] (by decide)), (m.lowC 25 0 [24, 29, 17, 9, 57] (by decide))⟩, ⟨(m.lowC 25 0 [27, 29, 17, 9, 57] (by decide)), (m.upC 25 1 [27, 29, 17] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 25 1 [27, 29, 9] (by decide)), (m.upC 25 1 [27, 29, 57] (by decide))⟩, ⟨(m.upC 25 1 [27, 17, 9] (by decide)), (m.upC 25 1 [27, 17, 57] (by decide))⟩⟩, ⟨⟨(m.upC 25 1 [27, 9, 57] (by decide)), (m.upC 25 1 [29, 17, 9] (by decide))⟩, ⟨(m.upC 25 1 [17, 9, 57] (by decide)), (m.lowC 25 1 [24, 27, 29, 17, 9] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLRR {f : Assignment} (m : Model f) : RootsLRLLRR f :=
+  ⟨⟨⟨⟨⟨(m.lowC 25 1 [24, 27, 29, 17, 57] (by decide)), (m.lowC 25 1 [24, 27, 29, 9, 57] (by decide))⟩, ⟨(m.lowC 25 1 [24, 27, 17, 9, 57] (by decide)), (m.lowC 25 1 [24, 29, 17, 9, 57] (by decide))⟩⟩, ⟨⟨(m.sepC 26 (by decide)), (m.upC 26 0 [27, 24, 30] (by decide))⟩, ⟨(m.upC 26 0 [27, 24, 18] (by decide)), (m.upC 26 0 [27, 24, 10] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 26 0 [27, 30, 18] (by decide)), (m.upC 26 0 [27, 30, 10] (by decide))⟩, ⟨(m.upC 26 0 [27, 30, 58] (by decide)), (m.upC 26 0 [27, 18, 10] (by decide))⟩⟩, ⟨⟨(m.upC 26 0 [24, 30, 10] (by decide)), (m.upC 26 0 [24, 18, 10] (by decide))⟩, ⟨(m.upC 26 0 [30, 18, 10] (by decide)), (m.lowC 26 0 [27, 24, 30, 18, 10] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 26 0 [27, 24, 30, 18, 58] (by decide)), (m.lowC 26 0 [27, 24, 30, 10, 58] (by decide))⟩, ⟨(m.lowC 26 0 [27, 24, 18, 10, 58] (by decide)), (m.lowC 26 0 [27, 30, 18, 10, 58] (by decide))⟩⟩, ⟨⟨(m.lowC 26 0 [24, 30, 18, 10, 58] (by decide)), (m.upC 26 1 [27, 30, 18] (by decide))⟩, ⟨(m.upC 26 1 [27, 30, 10] (by decide)), (m.upC 26 1 [27, 30, 58] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 26 1 [27, 18, 10] (by decide)), (m.upC 26 1 [27, 18, 58] (by decide))⟩, ⟨(m.upC 26 1 [27, 10, 58] (by decide)), (m.upC 26 1 [30, 18, 10] (by decide))⟩⟩, ⟨⟨(m.upC 26 1 [18, 10, 58] (by decide)), (m.lowC 26 1 [27, 24, 30, 18, 10] (by decide))⟩, ⟨(m.lowC 26 1 [27, 24, 30, 18, 58] (by decide)), ⟨(m.lowC 26 1 [27, 24, 30, 10, 58] (by decide)), (m.lowC 26 1 [27, 24, 18, 10, 58] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLLR {f : Assignment} (m : Model f) : RootsLRLLR f :=
+  ⟨linkRootsLRLLRL m, linkRootsLRLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLL {f : Assignment} (m : Model f) : RootsLRLL f :=
+  ⟨linkRootsLRLLL m, linkRootsLRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRLL {f : Assignment} (m : Model f) : RootsLRLRLL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 26 1 [24, 30, 18, 10, 58] (by decide)), (m.sepC 27 (by decide))⟩, ⟨(m.upC 27 0 [26, 25, 31] (by decide)), (m.upC 27 0 [26, 25, 19] (by decide))⟩⟩, ⟨⟨(m.upC 27 0 [26, 25, 11] (by decide)), (m.upC 27 0 [26, 25, 59] (by decide))⟩, ⟨(m.upC 27 0 [26, 31, 19] (by decide)), (m.upC 27 0 [26, 31, 11] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 27 0 [26, 31, 59] (by decide)), (m.upC 27 0 [26, 19, 59] (by decide))⟩, ⟨(m.upC 27 0 [26, 11, 59] (by decide)), (m.upC 27 0 [25, 31, 19] (by decide))⟩⟩, ⟨⟨(m.upC 27 0 [25, 31, 11] (by decide)), (m.upC 27 0 [25, 31, 59] (by decide))⟩, ⟨(m.upC 27 0 [25, 19, 59] (by decide)), (m.upC 27 0 [25, 11, 59] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 27 0 [31, 19, 59] (by decide)), (m.upC 27 0 [31, 11, 59] (by decide))⟩, ⟨(m.lowC 27 0 [26, 25, 31, 19, 11] (by decide)), (m.lowC 27 0 [26, 25, 19, 11, 59] (by decide))⟩⟩, ⟨⟨(m.lowC 27 0 [26, 31, 19, 11, 59] (by decide)), (m.lowC 27 0 [25, 31, 19, 11, 59] (by decide))⟩, ⟨(m.upC 27 1 [26, 25, 31] (by decide)), (m.upC 27 1 [26, 25, 19] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 27 1 [26, 25, 11] (by decide)), (m.upC 27 1 [26, 25, 59] (by decide))⟩, ⟨(m.upC 27 1 [26, 31, 19] (by decide)), (m.upC 27 1 [26, 31, 11] (by decide))⟩⟩, ⟨⟨(m.upC 27 1 [26, 31, 59] (by decide)), (m.upC 27 1 [26, 19, 59] (by decide))⟩, ⟨(m.upC 27 1 [26, 11, 59] (by decide)), (m.upC 27 1 [25, 31, 19] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRLR {f : Assignment} (m : Model f) : RootsLRLRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 27 1 [25, 31, 11] (by decide)), (m.upC 27 1 [25, 31, 59] (by decide))⟩, ⟨(m.upC 27 1 [25, 19, 59] (by decide)), (m.upC 27 1 [25, 11, 59] (by decide))⟩⟩, ⟨⟨(m.upC 27 1 [31, 19, 59] (by decide)), (m.upC 27 1 [31, 11, 59] (by decide))⟩, ⟨(m.lowC 27 1 [26, 25, 31, 19, 11] (by decide)), (m.lowC 27 1 [26, 25, 31, 19, 59] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 27 1 [26, 25, 31, 11, 59] (by decide)), (m.lowC 27 1 [26, 25, 19, 11, 59] (by decide))⟩, ⟨(m.lowC 27 1 [26, 31, 19, 11, 59] (by decide)), (m.lowC 27 1 [25, 31, 19, 11, 59] (by decide))⟩⟩, ⟨⟨(m.sepC 28 (by decide)), (m.upC 28 0 [29, 30, 60] (by decide))⟩, ⟨(m.upC 28 0 [30, 24, 20] (by decide)), (m.upC 28 0 [30, 20, 12] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 28 0 [30, 12, 60] (by decide)), (m.lowC 28 0 [29, 30, 24, 20, 12] (by decide))⟩, ⟨(m.lowC 28 0 [29, 30, 24, 20, 60] (by decide)), (m.lowC 28 0 [29, 30, 24, 12, 60] (by decide))⟩⟩, ⟨⟨(m.lowC 28 0 [29, 30, 20, 12, 60] (by decide)), (m.lowC 28 0 [29, 24, 20, 12, 60] (by decide))⟩, ⟨(m.lowC 28 0 [30, 24, 20, 12, 60] (by decide)), (m.upC 28 1 [29, 30, 20] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 28 1 [29, 30, 60] (by decide)), (m.upC 28 1 [29, 20, 12] (by decide))⟩, ⟨(m.upC 28 1 [29, 20, 60] (by decide)), (m.upC 28 1 [29, 12, 60] (by decide))⟩⟩, ⟨⟨(m.upC 28 1 [30, 20, 12] (by decide)), (m.upC 28 1 [30, 20, 60] (by decide))⟩, ⟨(m.upC 28 1 [30, 12, 60] (by decide)), (m.upC 28 1 [20, 12, 60] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRL {f : Assignment} (m : Model f) : RootsLRLRL f :=
+  ⟨linkRootsLRLRLL m, linkRootsLRLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRRL {f : Assignment} (m : Model f) : RootsLRLRRL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 28 1 [29, 30, 24, 20, 12] (by decide)), (m.lowC 28 1 [29, 30, 24, 20, 60] (by decide))⟩, ⟨(m.lowC 28 1 [29, 30, 24, 12, 60] (by decide)), (m.lowC 28 1 [29, 24, 20, 12, 60] (by decide))⟩⟩, ⟨⟨(m.lowC 28 1 [30, 24, 20, 12, 60] (by decide)), (m.sepC 29 (by decide))⟩, ⟨(m.upC 29 0 [28, 31, 25] (by decide)), (m.upC 29 0 [28, 31, 21] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 29 0 [28, 31, 13] (by decide)), (m.upC 29 0 [28, 31, 61] (by decide))⟩, ⟨(m.upC 29 0 [28, 25, 21] (by decide)), (m.upC 29 0 [28, 25, 13] (by decide))⟩⟩, ⟨⟨(m.upC 29 0 [28, 25, 61] (by decide)), (m.upC 29 0 [28, 21, 13] (by decide))⟩, ⟨(m.upC 29 0 [28, 21, 61] (by decide)), (m.upC 29 0 [28, 13, 61] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 29 0 [31, 25, 21] (by decide)), (m.upC 29 0 [31, 25, 13] (by decide))⟩, ⟨(m.upC 29 0 [31, 25, 61] (by decide)), (m.upC 29 0 [31, 21, 13] (by decide))⟩⟩, ⟨⟨(m.upC 29 0 [31, 21, 61] (by decide)), (m.upC 29 0 [31, 13, 61] (by decide))⟩, ⟨(m.upC 29 0 [25, 21, 13] (by decide)), (m.upC 29 0 [25, 21, 61] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 29 0 [25, 13, 61] (by decide)), (m.upC 29 0 [21, 13, 61] (by decide))⟩, ⟨(m.lowC 29 0 [28, 31, 25, 21, 13] (by decide)), (m.lowC 29 0 [31, 25, 21, 13, 61] (by decide))⟩⟩, ⟨⟨(m.upC 29 1 [28, 31, 25] (by decide)), (m.upC 29 1 [28, 31, 21] (by decide))⟩, ⟨(m.upC 29 1 [28, 31, 13] (by decide)), (m.upC 29 1 [28, 31, 61] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRRR {f : Assignment} (m : Model f) : RootsLRLRRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 29 1 [28, 25, 21] (by decide)), (m.upC 29 1 [28, 25, 13] (by decide))⟩, ⟨(m.upC 29 1 [28, 25, 61] (by decide)), (m.upC 29 1 [28, 21, 13] (by decide))⟩⟩, ⟨⟨(m.upC 29 1 [28, 21, 61] (by decide)), (m.upC 29 1 [28, 13, 61] (by decide))⟩, ⟨(m.upC 29 1 [31, 25, 21] (by decide)), (m.upC 29 1 [31, 25, 13] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 29 1 [31, 25, 61] (by decide)), (m.upC 29 1 [31, 21, 13] (by decide))⟩, ⟨(m.upC 29 1 [31, 21, 61] (by decide)), (m.upC 29 1 [31, 13, 61] (by decide))⟩⟩, ⟨⟨(m.upC 29 1 [25, 21, 13] (by decide)), (m.upC 29 1 [25, 21, 61] (by decide))⟩, ⟨(m.upC 29 1 [25, 13, 61] (by decide)), (m.upC 29 1 [21, 13, 61] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 29 1 [28, 31, 25, 21, 13] (by decide)), (m.lowC 29 1 [28, 31, 25, 21, 61] (by decide))⟩, ⟨(m.lowC 29 1 [28, 31, 25, 13, 61] (by decide)), (m.lowC 29 1 [28, 31, 21, 13, 61] (by decide))⟩⟩, ⟨⟨(m.lowC 29 1 [28, 25, 21, 13, 61] (by decide)), (m.lowC 29 1 [31, 25, 21, 13, 61] (by decide))⟩, ⟨(m.sepC 30 (by decide)), (m.upC 30 0 [31, 28, 26] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 30 0 [31, 28, 22] (by decide)), (m.upC 30 0 [31, 28, 14] (by decide))⟩, ⟨(m.upC 30 0 [31, 28, 62] (by decide)), (m.upC 30 0 [31, 26, 22] (by decide))⟩⟩, ⟨⟨(m.upC 30 0 [31, 26, 14] (by decide)), (m.upC 30 0 [31, 26, 62] (by decide))⟩, ⟨(m.upC 30 0 [31, 22, 14] (by decide)), ⟨(m.upC 30 0 [31, 22, 62] (by decide)), (m.upC 30 0 [31, 14, 62] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLRR {f : Assignment} (m : Model f) : RootsLRLRR f :=
+  ⟨linkRootsLRLRRL m, linkRootsLRLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRLR {f : Assignment} (m : Model f) : RootsLRLR f :=
+  ⟨linkRootsLRLRL m, linkRootsLRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRL {f : Assignment} (m : Model f) : RootsLRL f :=
+  ⟨linkRootsLRLL m, linkRootsLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLLL {f : Assignment} (m : Model f) : RootsLRRLLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 30 0 [28, 26, 22] (by decide)), (m.upC 30 0 [28, 26, 14] (by decide))⟩, ⟨(m.upC 30 0 [28, 26, 62] (by decide)), (m.upC 30 0 [28, 22, 14] (by decide))⟩⟩, ⟨⟨(m.upC 30 0 [28, 22, 62] (by decide)), (m.upC 30 0 [28, 14, 62] (by decide))⟩, ⟨(m.upC 30 0 [26, 22, 14] (by decide)), (m.upC 30 0 [26, 22, 62] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 30 0 [26, 14, 62] (by decide)), (m.upC 30 0 [22, 14, 62] (by decide))⟩, ⟨(m.lowC 30 0 [31, 28, 26, 22, 14] (by decide)), (m.lowC 30 0 [31, 28, 26, 22, 62] (by decide))⟩⟩, ⟨⟨(m.lowC 30 0 [28, 26, 22, 14, 62] (by decide)), (m.upC 30 1 [31, 28, 26] (by decide))⟩, ⟨(m.upC 30 1 [31, 28, 22] (by decide)), (m.upC 30 1 [31, 28, 14] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 30 1 [31, 28, 62] (by decide)), (m.upC 30 1 [31, 26, 22] (by decide))⟩, ⟨(m.upC 30 1 [31, 26, 14] (by decide)), (m.upC 30 1 [31, 26, 62] (by decide))⟩⟩, ⟨⟨(m.upC 30 1 [31, 22, 14] (by decide)), (m.upC 30 1 [31, 22, 62] (by decide))⟩, ⟨(m.upC 30 1 [31, 14, 62] (by decide)), (m.upC 30 1 [28, 26, 22] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 30 1 [28, 26, 14] (by decide)), (m.upC 30 1 [28, 26, 62] (by decide))⟩, ⟨(m.upC 30 1 [28, 22, 14] (by decide)), (m.upC 30 1 [28, 22, 62] (by decide))⟩⟩, ⟨⟨(m.upC 30 1 [28, 14, 62] (by decide)), (m.upC 30 1 [26, 22, 14] (by decide))⟩, ⟨(m.upC 30 1 [26, 22, 62] (by decide)), (m.upC 30 1 [26, 14, 62] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLLR {f : Assignment} (m : Model f) : RootsLRRLLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 30 1 [22, 14, 62] (by decide)), (m.lowC 30 1 [31, 28, 26, 22, 14] (by decide))⟩, ⟨(m.lowC 30 1 [31, 28, 26, 22, 62] (by decide)), (m.lowC 30 1 [31, 28, 26, 14, 62] (by decide))⟩⟩, ⟨⟨(m.lowC 30 1 [31, 28, 22, 14, 62] (by decide)), (m.lowC 30 1 [31, 26, 22, 14, 62] (by decide))⟩, ⟨(m.lowC 30 1 [28, 26, 22, 14, 62] (by decide)), (m.sepC 31 (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 31 0 [30, 29, 27] (by decide)), (m.upC 31 0 [30, 29, 23] (by decide))⟩, ⟨(m.upC 31 0 [30, 27, 15] (by decide)), (m.upC 31 0 [27, 23, 15] (by decide))⟩⟩, ⟨⟨(m.lowC 31 0 [30, 29, 27, 23, 15] (by decide)), (m.lowC 31 0 [30, 29, 27, 23, 63] (by decide))⟩, ⟨(m.lowC 31 0 [30, 29, 27, 15, 63] (by decide)), (m.lowC 31 0 [30, 29, 23, 15, 63] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 31 0 [30, 27, 23, 15, 63] (by decide)), (m.lowC 31 0 [29, 27, 23, 15, 63] (by decide))⟩, ⟨(m.upC 31 1 [30, 29, 27] (by decide)), (m.upC 31 1 [30, 29, 23] (by decide))⟩⟩, ⟨⟨(m.upC 31 1 [30, 29, 15] (by decide)), (m.upC 31 1 [30, 29, 63] (by decide))⟩, ⟨(m.upC 31 1 [30, 27, 23] (by decide)), (m.upC 31 1 [30, 27, 15] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 31 1 [30, 27, 63] (by decide)), (m.upC 31 1 [30, 23, 15] (by decide))⟩, ⟨(m.upC 31 1 [30, 23, 63] (by decide)), (m.upC 31 1 [30, 15, 63] (by decide))⟩⟩, ⟨⟨(m.upC 31 1 [29, 27, 23] (by decide)), (m.upC 31 1 [29, 27, 15] (by decide))⟩, ⟨(m.upC 31 1 [29, 27, 63] (by decide)), (m.upC 31 1 [29, 23, 15] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLL {f : Assignment} (m : Model f) : RootsLRRLL f :=
+  ⟨linkRootsLRRLLL m, linkRootsLRRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLRL {f : Assignment} (m : Model f) : RootsLRRLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 31 1 [29, 23, 63] (by decide)), (m.upC 31 1 [29, 15, 63] (by decide))⟩, ⟨(m.upC 31 1 [27, 23, 15] (by decide)), (m.upC 31 1 [27, 23, 63] (by decide))⟩⟩, ⟨⟨(m.upC 31 1 [27, 15, 63] (by decide)), (m.upC 31 1 [23, 15, 63] (by decide))⟩, ⟨(m.lowC 31 1 [30, 29, 27, 23, 15] (by decide)), (m.lowC 31 1 [30, 29, 27, 23, 63] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 31 1 [30, 29, 27, 15, 63] (by decide)), (m.lowC 31 1 [30, 29, 23, 15, 63] (by decide))⟩, ⟨(m.lowC 31 1 [30, 27, 23, 15, 63] (by decide)), (m.lowC 31 1 [29, 27, 23, 15, 63] (by decide))⟩⟩, ⟨⟨(m.sepC 33 (by decide)), (m.upC 33 0 [35, 37, 41] (by decide))⟩, ⟨(m.upC 33 0 [35, 37, 49] (by decide)), (m.upC 33 0 [35, 41, 49] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 33 0 [37, 41, 49] (by decide)), (m.lowC 33 0 [32, 35, 37, 41, 1] (by decide))⟩, ⟨(m.lowC 33 0 [32, 35, 37, 49, 1] (by decide)), (m.lowC 33 0 [32, 35, 41, 49, 1] (by decide))⟩⟩, ⟨⟨(m.lowC 33 0 [32, 37, 41, 49, 1] (by decide)), (m.upC 33 1 [35, 37, 41] (by decide))⟩, ⟨(m.upC 33 1 [35, 37, 49] (by decide)), (m.upC 33 1 [35, 41, 49] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 33 1 [37, 41, 49] (by decide)), (m.lowC 33 1 [32, 35, 37, 41, 1] (by decide))⟩, ⟨(m.lowC 33 1 [32, 35, 37, 49, 1] (by decide)), (m.lowC 33 1 [32, 35, 41, 49, 1] (by decide))⟩⟩, ⟨⟨(m.lowC 33 1 [32, 37, 41, 49, 1] (by decide)), (m.sepC 34 (by decide))⟩, ⟨(m.upC 34 0 [35, 38, 42] (by decide)), (m.upC 34 0 [35, 38, 50] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLRR {f : Assignment} (m : Model f) : RootsLRRLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 34 0 [35, 42, 50] (by decide)), (m.upC 34 0 [38, 42, 50] (by decide))⟩, ⟨(m.lowC 34 0 [35, 32, 38, 42, 2] (by decide)), (m.lowC 34 0 [35, 32, 38, 50, 2] (by decide))⟩⟩, ⟨⟨(m.upC 34 1 [35, 38, 42] (by decide)), (m.upC 34 1 [35, 38, 50] (by decide))⟩, ⟨(m.upC 34 1 [35, 42, 50] (by decide)), (m.upC 34 1 [38, 42, 50] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 34 1 [35, 32, 38, 42, 2] (by decide)), (m.lowC 34 1 [35, 32, 38, 50, 2] (by decide))⟩, ⟨(m.lowC 34 1 [35, 32, 42, 50, 2] (by decide)), (m.lowC 34 1 [32, 38, 42, 50, 2] (by decide))⟩⟩, ⟨⟨(m.sepC 35 (by decide)), (m.upC 35 0 [34, 33, 3] (by decide))⟩, ⟨(m.upC 35 0 [34, 39, 3] (by decide)), (m.upC 35 0 [34, 43, 3] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 35 0 [34, 51, 3] (by decide)), (m.upC 35 0 [33, 39, 3] (by decide))⟩, ⟨(m.upC 35 0 [33, 43, 3] (by decide)), (m.upC 35 0 [33, 51, 3] (by decide))⟩⟩, ⟨⟨(m.upC 35 0 [39, 43, 3] (by decide)), (m.upC 35 0 [39, 51, 3] (by decide))⟩, ⟨(m.upC 35 0 [43, 51, 3] (by decide)), (m.lowC 35 0 [34, 33, 39, 43, 51] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 35 1 [34, 33, 3] (by decide)), (m.upC 35 1 [34, 39, 3] (by decide))⟩, ⟨(m.upC 35 1 [34, 43, 3] (by decide)), (m.upC 35 1 [34, 51, 3] (by decide))⟩⟩, ⟨⟨(m.upC 35 1 [33, 39, 3] (by decide)), (m.upC 35 1 [33, 43, 51] (by decide))⟩, ⟨(m.upC 35 1 [33, 43, 3] (by decide)), ⟨(m.upC 35 1 [33, 51, 3] (by decide)), (m.upC 35 1 [39, 43, 3] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRLR {f : Assignment} (m : Model f) : RootsLRRLR f :=
+  ⟨linkRootsLRRLRL m, linkRootsLRRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRL {f : Assignment} (m : Model f) : RootsLRRL f :=
+  ⟨linkRootsLRRLL m, linkRootsLRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRLL {f : Assignment} (m : Model f) : RootsLRRRLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 35 1 [39, 51, 3] (by decide)), (m.upC 35 1 [43, 51, 3] (by decide))⟩, ⟨(m.lowC 35 1 [34, 33, 39, 43, 51] (by decide)), (m.pinC 36 0 (by decide))⟩⟩, ⟨⟨(m.pinC 36 1 (by decide)), (m.upC 36 0 [37, 38] (by decide))⟩, ⟨(m.upC 36 0 [37, 44] (by decide)), (m.upC 36 0 [37, 52] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 36 0 [38, 44] (by decide)), (m.upC 36 0 [38, 52] (by decide))⟩, ⟨(m.upC 36 0 [44, 52] (by decide)), (m.lowC 36 0 [37, 38, 32, 44, 52, 4] (by decide))⟩⟩, ⟨⟨(m.upC 36 1 [37, 38] (by decide)), (m.upC 36 1 [37, 44] (by decide))⟩, ⟨(m.upC 36 1 [37, 52] (by decide)), (m.upC 36 1 [38, 44] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 36 1 [38, 52] (by decide)), (m.upC 36 1 [44, 52] (by decide))⟩, ⟨(m.lowC 36 1 [37, 38, 32, 44, 52, 4] (by decide)), (m.sepC 37 (by decide))⟩⟩, ⟨⟨(m.upC 37 0 [36, 39, 33] (by decide)), (m.upC 37 0 [36, 39, 45] (by decide))⟩, ⟨(m.upC 37 0 [36, 39, 53] (by decide)), (m.upC 37 0 [36, 39, 5] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 37 0 [36, 33, 45] (by decide)), (m.upC 37 0 [36, 33, 5] (by decide))⟩, ⟨(m.upC 37 0 [36, 45, 53] (by decide)), (m.upC 37 0 [36, 45, 5] (by decide))⟩⟩, ⟨⟨(m.upC 37 0 [36, 53, 5] (by decide)), (m.lowC 37 0 [39, 33, 45, 53, 5] (by decide))⟩, ⟨(m.upC 37 1 [36, 39, 33] (by decide)), (m.upC 37 1 [36, 39, 45] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRLR {f : Assignment} (m : Model f) : RootsLRRRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 37 1 [36, 39, 53] (by decide)), (m.upC 37 1 [36, 39, 5] (by decide))⟩, ⟨(m.upC 37 1 [36, 33, 45] (by decide)), (m.upC 37 1 [36, 33, 53] (by decide))⟩⟩, ⟨⟨(m.upC 37 1 [36, 33, 5] (by decide)), (m.upC 37 1 [36, 45, 53] (by decide))⟩, ⟨(m.upC 37 1 [36, 45, 5] (by decide)), (m.upC 37 1 [36, 53, 5] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 37 1 [39, 33, 45, 53, 5] (by decide)), (m.sepC 38 (by decide))⟩, ⟨(m.upC 38 0 [39, 36, 34] (by decide)), (m.upC 38 0 [39, 36, 46] (by decide))⟩⟩, ⟨⟨(m.upC 38 0 [39, 36, 54] (by decide)), (m.upC 38 0 [39, 36, 6] (by decide))⟩, ⟨(m.upC 38 0 [36, 34, 46] (by decide)), (m.upC 38 0 [36, 34, 54] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 38 0 [36, 34, 6] (by decide)), (m.upC 38 0 [36, 46, 54] (by decide))⟩, ⟨(m.upC 38 0 [36, 46, 6] (by decide)), (m.upC 38 0 [36, 54, 6] (by decide))⟩⟩, ⟨⟨(m.lowC 38 0 [39, 34, 46, 54, 6] (by decide)), (m.upC 38 1 [39, 36, 34] (by decide))⟩, ⟨(m.upC 38 1 [39, 36, 46] (by decide)), (m.upC 38 1 [39, 36, 54] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 38 1 [39, 36, 6] (by decide)), (m.upC 38 1 [36, 34, 46] (by decide))⟩, ⟨(m.upC 38 1 [36, 34, 54] (by decide)), (m.upC 38 1 [36, 34, 6] (by decide))⟩⟩, ⟨⟨(m.upC 38 1 [36, 46, 54] (by decide)), (m.upC 38 1 [36, 46, 6] (by decide))⟩, ⟨(m.upC 38 1 [36, 54, 6] (by decide)), (m.lowC 38 1 [39, 34, 46, 54, 6] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRL {f : Assignment} (m : Model f) : RootsLRRRL f :=
+  ⟨linkRootsLRRRLL m, linkRootsLRRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRRL {f : Assignment} (m : Model f) : RootsLRRRRL f :=
+  ⟨⟨⟨⟨⟨(m.sepC 39 (by decide)), (m.upC 39 0 [38, 35, 47] (by decide))⟩, ⟨(m.upC 39 0 [38, 35, 55] (by decide)), (m.upC 39 0 [38, 47, 55] (by decide))⟩⟩, ⟨⟨(m.upC 39 0 [38, 47, 7] (by decide)), (m.upC 39 0 [38, 55, 7] (by decide))⟩, ⟨(m.upC 39 0 [37, 35, 47] (by decide)), (m.upC 39 0 [37, 35, 55] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 39 0 [37, 47, 55] (by decide)), (m.upC 39 0 [37, 47, 7] (by decide))⟩, ⟨(m.upC 39 0 [37, 55, 7] (by decide)), (m.upC 39 0 [35, 47, 55] (by decide))⟩⟩, ⟨⟨(m.upC 39 0 [47, 55, 7] (by decide)), (m.lowC 39 0 [38, 37, 35, 47, 55] (by decide))⟩, ⟨(m.lowC 39 0 [38, 37, 35, 47, 7] (by decide)), (m.lowC 39 0 [38, 37, 35, 55, 7] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 39 0 [38, 37, 47, 55, 7] (by decide)), (m.lowC 39 0 [38, 35, 47, 55, 7] (by decide))⟩, ⟨(m.lowC 39 0 [37, 35, 47, 55, 7] (by decide)), (m.upC 39 1 [38, 35, 47] (by decide))⟩⟩, ⟨⟨(m.upC 39 1 [38, 35, 55] (by decide)), (m.upC 39 1 [38, 47, 55] (by decide))⟩, ⟨(m.upC 39 1 [38, 47, 7] (by decide)), (m.upC 39 1 [38, 55, 7] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 39 1 [37, 35, 47] (by decide)), (m.upC 39 1 [37, 35, 55] (by decide))⟩, ⟨(m.upC 39 1 [37, 47, 55] (by decide)), (m.upC 39 1 [37, 47, 7] (by decide))⟩⟩, ⟨⟨(m.upC 39 1 [37, 55, 7] (by decide)), (m.upC 39 1 [35, 47, 55] (by decide))⟩, ⟨(m.upC 39 1 [47, 55, 7] (by decide)), (m.lowC 39 1 [38, 37, 35, 47, 55] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRRR {f : Assignment} (m : Model f) : RootsLRRRRR f :=
+  ⟨⟨⟨⟨⟨(m.lowC 39 1 [38, 37, 35, 47, 7] (by decide)), (m.lowC 39 1 [38, 37, 35, 55, 7] (by decide))⟩, ⟨(m.lowC 39 1 [38, 37, 47, 55, 7] (by decide)), (m.sepC 40 (by decide))⟩⟩, ⟨⟨(m.upC 40 0 [41, 42, 56] (by decide)), (m.upC 40 0 [41, 44, 56] (by decide))⟩, ⟨(m.upC 40 0 [41, 56, 8] (by decide)), (m.upC 40 0 [42, 44, 56] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 40 0 [42, 56, 8] (by decide)), (m.lowC 40 0 [41, 42, 44, 32, 8] (by decide))⟩, ⟨(m.upC 40 1 [41, 42, 56] (by decide)), (m.upC 40 1 [41, 44, 56] (by decide))⟩⟩, ⟨⟨(m.upC 40 1 [41, 56, 8] (by decide)), (m.upC 40 1 [42, 44, 56] (by decide))⟩, ⟨(m.upC 40 1 [42, 56, 8] (by decide)), (m.upC 40 1 [44, 56, 8] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 40 1 [41, 42, 44, 32, 8] (by decide)), (m.sepC 41 (by decide))⟩, ⟨(m.upC 41 0 [40, 43, 45] (by decide)), (m.upC 41 0 [40, 43, 33] (by decide))⟩⟩, ⟨⟨(m.upC 41 0 [40, 43, 9] (by decide)), (m.upC 41 0 [40, 45, 33] (by decide))⟩, ⟨(m.upC 41 0 [40, 45, 9] (by decide)), (m.upC 41 0 [40, 33, 9] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 41 0 [43, 45, 33] (by decide)), (m.upC 41 0 [43, 45, 9] (by decide))⟩, ⟨(m.upC 41 0 [43, 33, 9] (by decide)), (m.upC 41 0 [45, 33, 9] (by decide))⟩⟩, ⟨⟨(m.lowC 41 0 [40, 43, 45, 33, 57] (by decide)), (m.lowC 41 0 [40, 43, 45, 33, 9] (by decide))⟩, ⟨(m.lowC 41 0 [40, 43, 45, 57, 9] (by decide)), ⟨(m.lowC 41 0 [40, 43, 33, 57, 9] (by decide)), (m.lowC 41 0 [40, 45, 33, 57, 9] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRRR {f : Assignment} (m : Model f) : RootsLRRRR f :=
+  ⟨linkRootsLRRRRL m, linkRootsLRRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRRR {f : Assignment} (m : Model f) : RootsLRRR f :=
+  ⟨linkRootsLRRRL m, linkRootsLRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLRR {f : Assignment} (m : Model f) : RootsLRR f :=
+  ⟨linkRootsLRRL m, linkRootsLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsLR {f : Assignment} (m : Model f) : RootsLR f :=
+  ⟨linkRootsLRL m, linkRootsLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsL {f : Assignment} (m : Model f) : RootsL f :=
+  ⟨linkRootsLL m, linkRootsLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLLL {f : Assignment} (m : Model f) : RootsRLLLLL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 41 0 [43, 45, 33, 57, 9] (by decide)), (m.upC 41 1 [40, 43, 45] (by decide))⟩, ⟨(m.upC 41 1 [40, 43, 33] (by decide)), (m.upC 41 1 [40, 43, 9] (by decide))⟩⟩, ⟨⟨(m.upC 41 1 [40, 45, 33] (by decide)), (m.upC 41 1 [40, 45, 9] (by decide))⟩, ⟨(m.upC 41 1 [40, 33, 9] (by decide)), (m.upC 41 1 [43, 45, 33] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 41 1 [43, 45, 9] (by decide)), (m.upC 41 1 [43, 33, 9] (by decide))⟩, ⟨(m.upC 41 1 [45, 33, 9] (by decide)), (m.lowC 41 1 [40, 43, 45, 33, 57] (by decide))⟩⟩, ⟨⟨(m.lowC 41 1 [40, 43, 45, 33, 9] (by decide)), (m.lowC 41 1 [40, 43, 45, 57, 9] (by decide))⟩, ⟨(m.lowC 41 1 [40, 43, 33, 57, 9] (by decide)), (m.lowC 41 1 [40, 45, 33, 57, 9] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 41 1 [43, 45, 33, 57, 9] (by decide)), (m.sepC 42 (by decide))⟩, ⟨(m.upC 42 0 [43, 40, 46] (by decide)), (m.upC 42 0 [43, 40, 34] (by decide))⟩⟩, ⟨⟨(m.upC 42 0 [43, 40, 10] (by decide)), (m.upC 42 0 [43, 46, 34] (by decide))⟩, ⟨(m.upC 42 0 [43, 46, 58] (by decide)), (m.upC 42 0 [43, 46, 10] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 42 0 [43, 34, 10] (by decide)), (m.upC 42 0 [40, 46, 34] (by decide))⟩, ⟨(m.upC 42 0 [40, 46, 10] (by decide)), (m.upC 42 0 [40, 34, 10] (by decide))⟩⟩, ⟨⟨(m.upC 42 0 [46, 34, 10] (by decide)), (m.lowC 42 0 [43, 40, 46, 34, 58] (by decide))⟩, ⟨(m.lowC 42 0 [43, 40, 46, 34, 10] (by decide)), (m.lowC 42 0 [43, 40, 46, 58, 10] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLLR {f : Assignment} (m : Model f) : RootsRLLLLR f :=
+  ⟨⟨⟨⟨⟨(m.lowC 42 0 [43, 40, 34, 58, 10] (by decide)), (m.lowC 42 0 [43, 46, 34, 58, 10] (by decide))⟩, ⟨(m.lowC 42 0 [40, 46, 34, 58, 10] (by decide)), (m.upC 42 1 [43, 40, 46] (by decide))⟩⟩, ⟨⟨(m.upC 42 1 [43, 40, 34] (by decide)), (m.upC 42 1 [43, 40, 10] (by decide))⟩, ⟨(m.upC 42 1 [43, 46, 34] (by decide)), (m.upC 42 1 [43, 46, 58] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 42 1 [43, 46, 10] (by decide)), (m.upC 42 1 [43, 34, 10] (by decide))⟩, ⟨(m.upC 42 1 [43, 58, 10] (by decide)), (m.upC 42 1 [40, 46, 34] (by decide))⟩⟩, ⟨⟨(m.upC 42 1 [40, 46, 10] (by decide)), (m.upC 42 1 [40, 34, 10] (by decide))⟩, ⟨(m.upC 42 1 [46, 34, 10] (by decide)), (m.lowC 42 1 [43, 40, 46, 34, 58] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 42 1 [43, 40, 46, 34, 10] (by decide)), (m.lowC 42 1 [43, 40, 46, 58, 10] (by decide))⟩, ⟨(m.lowC 42 1 [43, 40, 34, 58, 10] (by decide)), (m.lowC 42 1 [43, 46, 34, 58, 10] (by decide))⟩⟩, ⟨⟨(m.lowC 42 1 [40, 46, 34, 58, 10] (by decide)), (m.sepC 43 (by decide))⟩, ⟨(m.upC 43 0 [42, 41, 47] (by decide)), (m.upC 43 0 [42, 41, 35] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 43 0 [42, 41, 59] (by decide)), (m.upC 43 0 [42, 41, 11] (by decide))⟩, ⟨(m.upC 43 0 [42, 47, 35] (by decide)), (m.upC 43 0 [42, 47, 59] (by decide))⟩⟩, ⟨⟨(m.upC 43 0 [42, 47, 11] (by decide)), (m.upC 43 0 [42, 35, 59] (by decide))⟩, ⟨(m.upC 43 0 [42, 59, 11] (by decide)), (m.upC 43 0 [41, 47, 35] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLL {f : Assignment} (m : Model f) : RootsRLLLL f :=
+  ⟨linkRootsRLLLLL m, linkRootsRLLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLRL {f : Assignment} (m : Model f) : RootsRLLLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 43 0 [41, 47, 59] (by decide)), (m.upC 43 0 [41, 47, 11] (by decide))⟩, ⟨(m.upC 43 0 [41, 35, 59] (by decide)), (m.upC 43 0 [41, 59, 11] (by decide))⟩⟩, ⟨⟨(m.upC 43 0 [47, 35, 59] (by decide)), (m.upC 43 0 [47, 59, 11] (by decide))⟩, ⟨(m.lowC 43 0 [42, 41, 47, 35, 11] (by decide)), (m.lowC 43 0 [42, 41, 35, 59, 11] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 43 0 [42, 47, 35, 59, 11] (by decide)), (m.upC 43 1 [42, 41, 47] (by decide))⟩, ⟨(m.upC 43 1 [42, 41, 35] (by decide)), (m.upC 43 1 [42, 41, 59] (by decide))⟩⟩, ⟨⟨(m.upC 43 1 [42, 47, 35] (by decide)), (m.upC 43 1 [42, 47, 59] (by decide))⟩, ⟨(m.upC 43 1 [42, 47, 11] (by decide)), (m.upC 43 1 [42, 35, 59] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 43 1 [42, 59, 11] (by decide)), (m.upC 43 1 [41, 47, 35] (by decide))⟩, ⟨(m.upC 43 1 [41, 47, 59] (by decide)), (m.upC 43 1 [41, 47, 11] (by decide))⟩⟩, ⟨⟨(m.upC 43 1 [41, 35, 59] (by decide)), (m.upC 43 1 [41, 59, 11] (by decide))⟩, ⟨(m.upC 43 1 [47, 35, 59] (by decide)), (m.upC 43 1 [47, 59, 11] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 43 1 [42, 41, 47, 35, 59] (by decide)), (m.lowC 43 1 [42, 41, 47, 35, 11] (by decide))⟩, ⟨(m.lowC 43 1 [42, 41, 47, 59, 11] (by decide)), (m.lowC 43 1 [42, 41, 35, 59, 11] (by decide))⟩⟩, ⟨⟨(m.lowC 43 1 [42, 47, 35, 59, 11] (by decide)), (m.lowC 43 1 [41, 47, 35, 59, 11] (by decide))⟩, ⟨(m.sepC 44 (by decide)), (m.upC 44 0 [45, 46, 36] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLRR {f : Assignment} (m : Model f) : RootsRLLLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 44 0 [45, 40, 36] (by decide)), (m.upC 44 0 [45, 36, 12] (by decide))⟩, ⟨(m.upC 44 0 [46, 40, 36] (by decide)), (m.upC 44 0 [46, 36, 60] (by decide))⟩⟩, ⟨⟨(m.upC 44 0 [46, 36, 12] (by decide)), (m.upC 44 0 [40, 36, 12] (by decide))⟩, ⟨(m.upC 44 0 [36, 60, 12] (by decide)), (m.lowC 44 0 [45, 46, 40, 60, 12] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 44 1 [45, 46, 36] (by decide)), (m.upC 44 1 [45, 40, 36] (by decide))⟩, ⟨(m.upC 44 1 [45, 36, 60] (by decide)), (m.upC 44 1 [45, 36, 12] (by decide))⟩⟩, ⟨⟨(m.upC 44 1 [46, 40, 36] (by decide)), (m.upC 44 1 [46, 36, 60] (by decide))⟩, ⟨(m.upC 44 1 [46, 36, 12] (by decide)), (m.upC 44 1 [40, 36, 12] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 44 1 [36, 60, 12] (by decide)), (m.lowC 44 1 [45, 46, 40, 60, 12] (by decide))⟩, ⟨(m.sepC 45 (by decide)), (m.upC 45 0 [44, 47, 41] (by decide))⟩⟩, ⟨⟨(m.upC 45 0 [44, 47, 61] (by decide)), (m.upC 45 0 [44, 47, 13] (by decide))⟩, ⟨(m.upC 45 0 [44, 41, 61] (by decide)), (m.upC 45 0 [44, 41, 13] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 45 0 [44, 61, 13] (by decide)), (m.upC 45 0 [47, 41, 37] (by decide))⟩, ⟨(m.upC 45 0 [47, 41, 61] (by decide)), (m.upC 45 0 [47, 41, 13] (by decide))⟩⟩, ⟨⟨(m.upC 45 0 [47, 37, 61] (by decide)), (m.upC 45 0 [47, 37, 13] (by decide))⟩, ⟨(m.upC 45 0 [47, 61, 13] (by decide)), ⟨(m.upC 45 0 [41, 37, 61] (by decide)), (m.upC 45 0 [41, 37, 13] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLLR {f : Assignment} (m : Model f) : RootsRLLLR f :=
+  ⟨linkRootsRLLLRL m, linkRootsRLLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLL {f : Assignment} (m : Model f) : RootsRLLL f :=
+  ⟨linkRootsRLLLL m, linkRootsRLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRLL {f : Assignment} (m : Model f) : RootsRLLRLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 45 0 [41, 61, 13] (by decide)), (m.upC 45 0 [37, 61, 13] (by decide))⟩, ⟨(m.lowC 45 0 [44, 47, 41, 37, 61] (by decide)), (m.lowC 45 0 [44, 47, 41, 37, 13] (by decide))⟩⟩, ⟨⟨(m.upC 45 1 [44, 47, 41] (by decide)), (m.upC 45 1 [44, 47, 61] (by decide))⟩, ⟨(m.upC 45 1 [44, 47, 13] (by decide)), (m.upC 45 1 [44, 41, 61] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 45 1 [44, 41, 13] (by decide)), (m.upC 45 1 [44, 61, 13] (by decide))⟩, ⟨(m.upC 45 1 [47, 41, 37] (by decide)), (m.upC 45 1 [47, 41, 61] (by decide))⟩⟩, ⟨⟨(m.upC 45 1 [47, 41, 13] (by decide)), (m.upC 45 1 [47, 37, 61] (by decide))⟩, ⟨(m.upC 45 1 [47, 37, 13] (by decide)), (m.upC 45 1 [47, 61, 13] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 45 1 [41, 37, 61] (by decide)), (m.upC 45 1 [41, 37, 13] (by decide))⟩, ⟨(m.upC 45 1 [41, 61, 13] (by decide)), (m.upC 45 1 [37, 61, 13] (by decide))⟩⟩, ⟨⟨(m.lowC 45 1 [44, 47, 41, 37, 61] (by decide)), (m.lowC 45 1 [44, 47, 41, 37, 13] (by decide))⟩, ⟨(m.lowC 45 1 [44, 47, 41, 61, 13] (by decide)), (m.lowC 45 1 [44, 47, 37, 61, 13] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 45 1 [44, 41, 37, 61, 13] (by decide)), (m.lowC 45 1 [47, 41, 37, 61, 13] (by decide))⟩, ⟨(m.sepC 46 (by decide)), (m.upC 46 0 [47, 44, 42] (by decide))⟩⟩, ⟨⟨(m.upC 46 0 [47, 44, 62] (by decide)), (m.upC 46 0 [47, 44, 14] (by decide))⟩, ⟨(m.upC 46 0 [47, 42, 38] (by decide)), (m.upC 46 0 [47, 42, 62] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRLR {f : Assignment} (m : Model f) : RootsRLLRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 46 0 [47, 42, 14] (by decide)), (m.upC 46 0 [47, 38, 62] (by decide))⟩, ⟨(m.upC 46 0 [47, 38, 14] (by decide)), (m.upC 46 0 [47, 62, 14] (by decide))⟩⟩, ⟨⟨(m.upC 46 0 [44, 42, 62] (by decide)), (m.upC 46 0 [44, 62, 14] (by decide))⟩, ⟨(m.upC 46 0 [42, 38, 62] (by decide)), (m.upC 46 0 [42, 38, 14] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 46 0 [42, 62, 14] (by decide)), (m.upC 46 0 [38, 62, 14] (by decide))⟩, ⟨(m.lowC 46 0 [47, 44, 42, 38, 14] (by decide)), (m.lowC 46 0 [47, 44, 38, 62, 14] (by decide))⟩⟩, ⟨⟨(m.lowC 46 0 [44, 42, 38, 62, 14] (by decide)), (m.upC 46 1 [47, 44, 42] (by decide))⟩, ⟨(m.upC 46 1 [47, 44, 62] (by decide)), (m.upC 46 1 [47, 44, 14] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 46 1 [47, 42, 38] (by decide)), (m.upC 46 1 [47, 42, 62] (by decide))⟩, ⟨(m.upC 46 1 [47, 42, 14] (by decide)), (m.upC 46 1 [47, 38, 62] (by decide))⟩⟩, ⟨⟨(m.upC 46 1 [47, 38, 14] (by decide)), (m.upC 46 1 [47, 62, 14] (by decide))⟩, ⟨(m.upC 46 1 [44, 42, 62] (by decide)), (m.upC 46 1 [44, 42, 14] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 46 1 [44, 62, 14] (by decide)), (m.upC 46 1 [42, 38, 62] (by decide))⟩, ⟨(m.upC 46 1 [42, 38, 14] (by decide)), (m.upC 46 1 [42, 62, 14] (by decide))⟩⟩, ⟨⟨(m.upC 46 1 [38, 62, 14] (by decide)), (m.lowC 46 1 [47, 44, 42, 38, 62] (by decide))⟩, ⟨(m.lowC 46 1 [47, 44, 42, 38, 14] (by decide)), (m.lowC 46 1 [47, 44, 42, 62, 14] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRL {f : Assignment} (m : Model f) : RootsRLLRL f :=
+  ⟨linkRootsRLLRLL m, linkRootsRLLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRRL {f : Assignment} (m : Model f) : RootsRLLRRL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 46 1 [47, 44, 38, 62, 14] (by decide)), (m.lowC 46 1 [44, 42, 38, 62, 14] (by decide))⟩, ⟨(m.sepC 47 (by decide)), (m.upC 47 0 [46, 45, 43] (by decide))⟩⟩, ⟨⟨(m.upC 47 0 [46, 45, 39] (by decide)), (m.upC 47 0 [46, 45, 15] (by decide))⟩, ⟨(m.upC 47 0 [46, 43, 39] (by decide)), (m.upC 47 0 [46, 43, 15] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 47 0 [46, 39, 15] (by decide)), (m.upC 47 0 [45, 43, 39] (by decide))⟩, ⟨(m.upC 47 0 [45, 43, 15] (by decide)), (m.upC 47 0 [45, 39, 15] (by decide))⟩⟩, ⟨⟨(m.upC 47 0 [43, 39, 15] (by decide)), (m.upC 47 0 [39, 63, 15] (by decide))⟩, ⟨(m.lowC 47 0 [46, 45, 43, 39, 63] (by decide)), (m.lowC 47 0 [46, 45, 43, 39, 15] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 47 0 [46, 45, 43, 63, 15] (by decide)), (m.lowC 47 0 [46, 45, 39, 63, 15] (by decide))⟩, ⟨(m.lowC 47 0 [46, 43, 39, 63, 15] (by decide)), (m.lowC 47 0 [45, 43, 39, 63, 15] (by decide))⟩⟩, ⟨⟨(m.upC 47 1 [46, 45, 43] (by decide)), (m.upC 47 1 [46, 45, 39] (by decide))⟩, ⟨(m.upC 47 1 [46, 45, 63] (by decide)), (m.upC 47 1 [46, 45, 15] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 47 1 [46, 43, 39] (by decide)), (m.upC 47 1 [46, 43, 63] (by decide))⟩, ⟨(m.upC 47 1 [46, 43, 15] (by decide)), (m.upC 47 1 [46, 39, 63] (by decide))⟩⟩, ⟨⟨(m.upC 47 1 [46, 39, 15] (by decide)), (m.upC 47 1 [46, 63, 15] (by decide))⟩, ⟨(m.upC 47 1 [45, 43, 39] (by decide)), (m.upC 47 1 [45, 43, 63] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRRR {f : Assignment} (m : Model f) : RootsRLLRRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 47 1 [45, 43, 15] (by decide)), (m.upC 47 1 [45, 39, 63] (by decide))⟩, ⟨(m.upC 47 1 [45, 39, 15] (by decide)), (m.upC 47 1 [45, 63, 15] (by decide))⟩⟩, ⟨⟨(m.upC 47 1 [43, 39, 15] (by decide)), (m.upC 47 1 [43, 63, 15] (by decide))⟩, ⟨(m.upC 47 1 [39, 63, 15] (by decide)), (m.lowC 47 1 [46, 45, 43, 39, 63] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 47 1 [46, 45, 43, 39, 15] (by decide)), (m.lowC 47 1 [46, 45, 43, 63, 15] (by decide))⟩, ⟨(m.lowC 47 1 [46, 45, 39, 63, 15] (by decide)), (m.lowC 47 1 [46, 43, 39, 63, 15] (by decide))⟩⟩, ⟨⟨(m.lowC 47 1 [45, 43, 39, 63, 15] (by decide)), (m.sepC 48 (by decide))⟩, ⟨(m.upC 48 0 [49, 50, 56] (by decide)), (m.upC 48 0 [49, 52, 56] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 48 0 [49, 56, 16] (by decide)), (m.upC 48 0 [50, 52, 56] (by decide))⟩, ⟨(m.upC 48 0 [50, 56, 16] (by decide)), (m.lowC 48 0 [49, 50, 52, 32, 16] (by decide))⟩⟩, ⟨⟨(m.upC 48 1 [49, 50, 56] (by decide)), (m.upC 48 1 [49, 52, 56] (by decide))⟩, ⟨(m.upC 48 1 [49, 56, 16] (by decide)), (m.upC 48 1 [50, 52, 56] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 48 1 [50, 56, 16] (by decide)), (m.upC 48 1 [52, 56, 16] (by decide))⟩, ⟨(m.lowC 48 1 [49, 50, 52, 32, 16] (by decide)), (m.sepC 49 (by decide))⟩⟩, ⟨⟨(m.upC 49 0 [48, 51, 53] (by decide)), (m.upC 49 0 [48, 51, 33] (by decide))⟩, ⟨(m.upC 49 0 [48, 51, 17] (by decide)), ⟨(m.upC 49 0 [48, 53, 33] (by decide)), (m.upC 49 0 [48, 53, 17] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLRR {f : Assignment} (m : Model f) : RootsRLLRR f :=
+  ⟨linkRootsRLLRRL m, linkRootsRLLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLLR {f : Assignment} (m : Model f) : RootsRLLR f :=
+  ⟨linkRootsRLLRL m, linkRootsRLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLL {f : Assignment} (m : Model f) : RootsRLL f :=
+  ⟨linkRootsRLLL m, linkRootsRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLLL {f : Assignment} (m : Model f) : RootsRLRLLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 49 0 [51, 53, 33] (by decide)), (m.upC 49 0 [51, 53, 17] (by decide))⟩, ⟨(m.upC 49 0 [51, 33, 17] (by decide)), (m.upC 49 0 [53, 33, 17] (by decide))⟩⟩, ⟨⟨(m.lowC 49 0 [48, 51, 53, 57, 33] (by decide)), (m.lowC 49 0 [48, 51, 53, 57, 17] (by decide))⟩, ⟨(m.lowC 49 0 [48, 51, 53, 33, 17] (by decide)), (m.lowC 49 0 [48, 51, 57, 33, 17] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 49 0 [48, 53, 57, 33, 17] (by decide)), (m.lowC 49 0 [51, 53, 57, 33, 17] (by decide))⟩, ⟨(m.upC 49 1 [48, 51, 53] (by decide)), (m.upC 49 1 [48, 51, 33] (by decide))⟩⟩, ⟨⟨(m.upC 49 1 [48, 51, 17] (by decide)), (m.upC 49 1 [48, 53, 33] (by decide))⟩, ⟨(m.upC 49 1 [48, 53, 17] (by decide)), (m.upC 49 1 [48, 33, 17] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 49 1 [51, 53, 33] (by decide)), (m.upC 49 1 [51, 53, 17] (by decide))⟩, ⟨(m.upC 49 1 [51, 33, 17] (by decide)), (m.upC 49 1 [53, 33, 17] (by decide))⟩⟩, ⟨⟨(m.lowC 49 1 [48, 51, 53, 57, 33] (by decide)), (m.lowC 49 1 [48, 51, 53, 57, 17] (by decide))⟩, ⟨(m.lowC 49 1 [48, 51, 53, 33, 17] (by decide)), (m.lowC 49 1 [48, 51, 57, 33, 17] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 49 1 [48, 53, 57, 33, 17] (by decide)), (m.lowC 49 1 [51, 53, 57, 33, 17] (by decide))⟩, ⟨(m.sepC 50 (by decide)), (m.upC 50 0 [51, 48, 54] (by decide))⟩⟩, ⟨⟨(m.upC 50 0 [51, 48, 34] (by decide)), (m.upC 50 0 [51, 48, 18] (by decide))⟩, ⟨(m.upC 50 0 [51, 54, 34] (by decide)), (m.upC 50 0 [51, 54, 18] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLLR {f : Assignment} (m : Model f) : RootsRLRLLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 50 0 [51, 34, 18] (by decide)), (m.upC 50 0 [48, 54, 34] (by decide))⟩, ⟨(m.upC 50 0 [48, 54, 18] (by decide)), (m.upC 50 0 [48, 34, 18] (by decide))⟩⟩, ⟨⟨(m.upC 50 0 [54, 34, 18] (by decide)), (m.lowC 50 0 [51, 48, 54, 58, 34] (by decide))⟩, ⟨(m.lowC 50 0 [51, 48, 54, 58, 18] (by decide)), (m.lowC 50 0 [51, 48, 54, 34, 18] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 50 0 [51, 48, 58, 34, 18] (by decide)), (m.lowC 50 0 [51, 54, 58, 34, 18] (by decide))⟩, ⟨(m.lowC 50 0 [48, 54, 58, 34, 18] (by decide)), (m.upC 50 1 [51, 48, 54] (by decide))⟩⟩, ⟨⟨(m.upC 50 1 [51, 48, 34] (by decide)), (m.upC 50 1 [51, 48, 18] (by decide))⟩, ⟨(m.upC 50 1 [51, 54, 34] (by decide)), (m.upC 50 1 [51, 54, 18] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 50 1 [51, 34, 18] (by decide)), (m.upC 50 1 [48, 54, 34] (by decide))⟩, ⟨(m.upC 50 1 [48, 54, 18] (by decide)), (m.upC 50 1 [48, 34, 18] (by decide))⟩⟩, ⟨⟨(m.upC 50 1 [54, 58, 34] (by decide)), (m.upC 50 1 [54, 58, 18] (by decide))⟩, ⟨(m.upC 50 1 [54, 34, 18] (by decide)), (m.lowC 50 1 [51, 48, 54, 58, 34] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 50 1 [51, 48, 54, 58, 18] (by decide)), (m.lowC 50 1 [51, 48, 54, 34, 18] (by decide))⟩, ⟨(m.lowC 50 1 [51, 48, 58, 34, 18] (by decide)), (m.lowC 50 1 [51, 54, 58, 34, 18] (by decide))⟩⟩, ⟨⟨(m.lowC 50 1 [48, 54, 58, 34, 18] (by decide)), (m.sepC 51 (by decide))⟩, ⟨(m.upC 51 0 [50, 49, 55] (by decide)), (m.upC 51 0 [50, 49, 59] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLL {f : Assignment} (m : Model f) : RootsRLRLL f :=
+  ⟨linkRootsRLRLLL m, linkRootsRLRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLRL {f : Assignment} (m : Model f) : RootsRLRLRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 51 0 [50, 49, 35] (by decide)), (m.upC 51 0 [50, 49, 19] (by decide))⟩, ⟨(m.upC 51 0 [50, 55, 59] (by decide)), (m.upC 51 0 [50, 55, 35] (by decide))⟩⟩, ⟨⟨(m.upC 51 0 [50, 55, 19] (by decide)), (m.upC 51 0 [50, 59, 35] (by decide))⟩, ⟨(m.upC 51 0 [50, 59, 19] (by decide)), (m.upC 51 0 [49, 55, 59] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 51 0 [49, 55, 35] (by decide)), (m.upC 51 0 [49, 55, 19] (by decide))⟩, ⟨(m.upC 51 0 [49, 59, 35] (by decide)), (m.upC 51 0 [49, 59, 19] (by decide))⟩⟩, ⟨⟨(m.upC 51 0 [55, 59, 35] (by decide)), (m.upC 51 0 [55, 59, 19] (by decide))⟩, ⟨(m.lowC 51 0 [50, 49, 55, 35, 19] (by decide)), (m.lowC 51 0 [50, 55, 59, 35, 19] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 51 0 [49, 55, 59, 35, 19] (by decide)), (m.upC 51 1 [50, 49, 55] (by decide))⟩, ⟨(m.upC 51 1 [50, 49, 59] (by decide)), (m.upC 51 1 [50, 49, 35] (by decide))⟩⟩, ⟨⟨(m.upC 51 1 [50, 49, 19] (by decide)), (m.upC 51 1 [50, 55, 59] (by decide))⟩, ⟨(m.upC 51 1 [50, 55, 35] (by decide)), (m.upC 51 1 [50, 55, 19] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 51 1 [50, 59, 35] (by decide)), (m.upC 51 1 [50, 59, 19] (by decide))⟩, ⟨(m.upC 51 1 [49, 55, 59] (by decide)), (m.upC 51 1 [49, 55, 35] (by decide))⟩⟩, ⟨⟨(m.upC 51 1 [49, 55, 19] (by decide)), (m.upC 51 1 [49, 59, 35] (by decide))⟩, ⟨(m.upC 51 1 [49, 59, 19] (by decide)), (m.upC 51 1 [55, 59, 35] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLRR {f : Assignment} (m : Model f) : RootsRLRLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 51 1 [55, 59, 19] (by decide)), (m.lowC 51 1 [50, 49, 55, 59, 19] (by decide))⟩, ⟨(m.lowC 51 1 [50, 49, 55, 35, 19] (by decide)), (m.lowC 51 1 [50, 49, 59, 35, 19] (by decide))⟩⟩, ⟨⟨(m.lowC 51 1 [50, 55, 59, 35, 19] (by decide)), (m.lowC 51 1 [49, 55, 59, 35, 19] (by decide))⟩, ⟨(m.sepC 52 (by decide)), (m.upC 52 0 [53, 54, 36] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 52 0 [53, 48, 36] (by decide)), (m.upC 52 0 [53, 36, 20] (by decide))⟩, ⟨(m.upC 52 0 [54, 48, 36] (by decide)), (m.upC 52 0 [54, 36, 20] (by decide))⟩⟩, ⟨⟨(m.upC 52 0 [48, 36, 20] (by decide)), (m.lowC 52 0 [53, 54, 48, 60, 20] (by decide))⟩, ⟨(m.upC 52 1 [53, 54, 36] (by decide)), (m.upC 52 1 [53, 48, 36] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 52 1 [53, 60, 36] (by decide)), (m.upC 52 1 [53, 36, 20] (by decide))⟩, ⟨(m.upC 52 1 [54, 48, 36] (by decide)), (m.upC 52 1 [54, 60, 36] (by decide))⟩⟩, ⟨⟨(m.upC 52 1 [54, 36, 20] (by decide)), (m.upC 52 1 [48, 36, 20] (by decide))⟩, ⟨(m.upC 52 1 [60, 36, 20] (by decide)), (m.lowC 52 1 [53, 54, 48, 60, 20] (by decide))⟩⟩⟩, ⟨⟨⟨(m.sepC 53 (by decide)), (m.upC 53 0 [52, 55, 49] (by decide))⟩, ⟨(m.upC 53 0 [52, 55, 61] (by decide)), (m.upC 53 0 [52, 55, 21] (by decide))⟩⟩, ⟨⟨(m.upC 53 0 [52, 49, 61] (by decide)), (m.upC 53 0 [52, 49, 21] (by decide))⟩, ⟨(m.upC 53 0 [52, 61, 21] (by decide)), ⟨(m.upC 53 0 [55, 49, 61] (by decide)), (m.upC 53 0 [55, 49, 37] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRLR {f : Assignment} (m : Model f) : RootsRLRLR f :=
+  ⟨linkRootsRLRLRL m, linkRootsRLRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRL {f : Assignment} (m : Model f) : RootsRLRL f :=
+  ⟨linkRootsRLRLL m, linkRootsRLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRLL {f : Assignment} (m : Model f) : RootsRLRRLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 53 0 [55, 49, 21] (by decide)), (m.upC 53 0 [55, 61, 37] (by decide))⟩, ⟨(m.upC 53 0 [55, 61, 21] (by decide)), (m.upC 53 0 [55, 37, 21] (by decide))⟩⟩, ⟨⟨(m.upC 53 0 [49, 61, 37] (by decide)), (m.upC 53 0 [49, 61, 21] (by decide))⟩, ⟨(m.upC 53 0 [49, 37, 21] (by decide)), (m.upC 53 0 [61, 37, 21] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 53 0 [52, 55, 49, 37, 21] (by decide)), (m.lowC 53 0 [52, 55, 61, 37, 21] (by decide))⟩, ⟨(m.upC 53 1 [52, 55, 49] (by decide)), (m.upC 53 1 [52, 55, 61] (by decide))⟩⟩, ⟨⟨(m.upC 53 1 [52, 55, 21] (by decide)), (m.upC 53 1 [52, 49, 61] (by decide))⟩, ⟨(m.upC 53 1 [52, 49, 21] (by decide)), (m.upC 53 1 [52, 61, 21] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 53 1 [55, 49, 61] (by decide)), (m.upC 53 1 [55, 49, 37] (by decide))⟩, ⟨(m.upC 53 1 [55, 49, 21] (by decide)), (m.upC 53 1 [55, 61, 37] (by decide))⟩⟩, ⟨⟨(m.upC 53 1 [55, 61, 21] (by decide)), (m.upC 53 1 [55, 37, 21] (by decide))⟩, ⟨(m.upC 53 1 [49, 61, 37] (by decide)), (m.upC 53 1 [49, 61, 21] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 53 1 [49, 37, 21] (by decide)), (m.upC 53 1 [61, 37, 21] (by decide))⟩, ⟨(m.lowC 53 1 [52, 55, 49, 61, 37] (by decide)), (m.lowC 53 1 [52, 55, 49, 61, 21] (by decide))⟩⟩, ⟨⟨(m.lowC 53 1 [52, 55, 49, 37, 21] (by decide)), (m.lowC 53 1 [52, 55, 61, 37, 21] (by decide))⟩, ⟨(m.lowC 53 1 [52, 49, 61, 37, 21] (by decide)), (m.sepC 54 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRLR {f : Assignment} (m : Model f) : RootsRLRRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 54 0 [55, 52, 50] (by decide)), (m.upC 54 0 [55, 52, 62] (by decide))⟩, ⟨(m.upC 54 0 [55, 50, 62] (by decide)), (m.upC 54 0 [55, 50, 38] (by decide))⟩⟩, ⟨⟨(m.upC 54 0 [55, 50, 22] (by decide)), (m.upC 54 0 [55, 62, 38] (by decide))⟩, ⟨(m.upC 54 0 [55, 62, 22] (by decide)), (m.upC 54 0 [55, 38, 22] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 54 0 [52, 50, 62] (by decide)), (m.upC 54 0 [52, 50, 22] (by decide))⟩, ⟨(m.upC 54 0 [52, 62, 22] (by decide)), (m.upC 54 0 [50, 62, 38] (by decide))⟩⟩, ⟨⟨(m.upC 54 0 [50, 62, 22] (by decide)), (m.upC 54 0 [50, 38, 22] (by decide))⟩, ⟨(m.upC 54 0 [62, 38, 22] (by decide)), (m.lowC 54 0 [55, 52, 50, 62, 38] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 54 0 [55, 52, 50, 38, 22] (by decide)), (m.lowC 54 0 [52, 50, 62, 38, 22] (by decide))⟩, ⟨(m.upC 54 1 [55, 52, 50] (by decide)), (m.upC 54 1 [55, 52, 62] (by decide))⟩⟩, ⟨⟨(m.upC 54 1 [55, 52, 22] (by decide)), (m.upC 54 1 [55, 50, 62] (by decide))⟩, ⟨(m.upC 54 1 [55, 50, 38] (by decide)), (m.upC 54 1 [55, 50, 22] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 54 1 [55, 62, 38] (by decide)), (m.upC 54 1 [55, 62, 22] (by decide))⟩, ⟨(m.upC 54 1 [55, 38, 22] (by decide)), (m.upC 54 1 [52, 50, 62] (by decide))⟩⟩, ⟨⟨(m.upC 54 1 [52, 50, 22] (by decide)), (m.upC 54 1 [52, 62, 22] (by decide))⟩, ⟨(m.upC 54 1 [50, 62, 38] (by decide)), (m.upC 54 1 [50, 62, 22] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRL {f : Assignment} (m : Model f) : RootsRLRRL f :=
+  ⟨linkRootsRLRRLL m, linkRootsRLRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRRL {f : Assignment} (m : Model f) : RootsRLRRRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 54 1 [50, 38, 22] (by decide)), (m.upC 54 1 [62, 38, 22] (by decide))⟩, ⟨(m.lowC 54 1 [55, 52, 50, 62, 38] (by decide)), (m.lowC 54 1 [55, 52, 50, 62, 22] (by decide))⟩⟩, ⟨⟨(m.lowC 54 1 [55, 52, 50, 38, 22] (by decide)), (m.lowC 54 1 [55, 52, 62, 38, 22] (by decide))⟩, ⟨(m.lowC 54 1 [55, 50, 62, 38, 22] (by decide)), (m.lowC 54 1 [52, 50, 62, 38, 22] (by decide))⟩⟩⟩, ⟨⟨⟨(m.sepC 55 (by decide)), (m.upC 55 0 [54, 53, 51] (by decide))⟩, ⟨(m.upC 55 0 [54, 53, 39] (by decide)), (m.upC 55 0 [54, 53, 23] (by decide))⟩⟩, ⟨⟨(m.upC 55 0 [54, 51, 39] (by decide)), (m.upC 55 0 [54, 51, 23] (by decide))⟩, ⟨(m.upC 55 0 [54, 39, 23] (by decide)), (m.upC 55 0 [53, 51, 39] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 55 0 [53, 51, 23] (by decide)), (m.upC 55 0 [53, 63, 39] (by decide))⟩, ⟨(m.upC 55 0 [53, 39, 23] (by decide)), (m.upC 55 0 [51, 39, 23] (by decide))⟩⟩, ⟨⟨(m.lowC 55 0 [54, 53, 51, 63, 39] (by decide)), (m.lowC 55 0 [54, 53, 51, 63, 23] (by decide))⟩, ⟨(m.lowC 55 0 [54, 53, 51, 39, 23] (by decide)), (m.lowC 55 0 [54, 53, 63, 39, 23] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 55 0 [54, 51, 63, 39, 23] (by decide)), (m.lowC 55 0 [53, 51, 63, 39, 23] (by decide))⟩, ⟨(m.upC 55 1 [54, 53, 51] (by decide)), (m.upC 55 1 [54, 53, 63] (by decide))⟩⟩, ⟨⟨(m.upC 55 1 [54, 53, 39] (by decide)), (m.upC 55 1 [54, 53, 23] (by decide))⟩, ⟨(m.upC 55 1 [54, 51, 63] (by decide)), (m.upC 55 1 [54, 51, 39] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRRR {f : Assignment} (m : Model f) : RootsRLRRRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 55 1 [54, 51, 23] (by decide)), (m.upC 55 1 [54, 63, 39] (by decide))⟩, ⟨(m.upC 55 1 [54, 63, 23] (by decide)), (m.upC 55 1 [54, 39, 23] (by decide))⟩⟩, ⟨⟨(m.upC 55 1 [53, 51, 63] (by decide)), (m.upC 55 1 [53, 51, 39] (by decide))⟩, ⟨(m.upC 55 1 [53, 51, 23] (by decide)), (m.upC 55 1 [53, 63, 23] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 55 1 [53, 39, 23] (by decide)), (m.upC 55 1 [51, 63, 39] (by decide))⟩, ⟨(m.upC 55 1 [51, 63, 23] (by decide)), (m.upC 55 1 [51, 39, 23] (by decide))⟩⟩, ⟨⟨(m.upC 55 1 [63, 39, 23] (by decide)), (m.lowC 55 1 [54, 53, 51, 63, 39] (by decide))⟩, ⟨(m.lowC 55 1 [54, 53, 51, 63, 23] (by decide)), (m.lowC 55 1 [54, 53, 51, 39, 23] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 55 1 [54, 53, 63, 39, 23] (by decide)), (m.lowC 55 1 [54, 51, 63, 39, 23] (by decide))⟩, ⟨(m.lowC 55 1 [53, 51, 63, 39, 23] (by decide)), (m.pinC 56 0 (by decide))⟩⟩, ⟨⟨(m.pinC 56 1 (by decide)), (m.upC 56 0 [57, 58] (by decide))⟩, ⟨(m.upC 56 0 [57, 60] (by decide)), (m.upC 56 0 [57, 48] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 56 0 [57, 40] (by decide)), (m.upC 56 0 [57, 24] (by decide))⟩, ⟨(m.upC 56 0 [58, 60] (by decide)), (m.upC 56 0 [58, 48] (by decide))⟩⟩, ⟨⟨(m.upC 56 0 [58, 40] (by decide)), (m.upC 56 0 [58, 24] (by decide))⟩, ⟨(m.upC 56 0 [60, 48] (by decide)), ⟨(m.upC 56 0 [60, 40] (by decide)), (m.upC 56 0 [60, 24] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRRR {f : Assignment} (m : Model f) : RootsRLRRR f :=
+  ⟨linkRootsRLRRRL m, linkRootsRLRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLRR {f : Assignment} (m : Model f) : RootsRLRR f :=
+  ⟨linkRootsRLRRL m, linkRootsRLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRLR {f : Assignment} (m : Model f) : RootsRLR f :=
+  ⟨linkRootsRLRL m, linkRootsRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRL {f : Assignment} (m : Model f) : RootsRL f :=
+  ⟨linkRootsRLL m, linkRootsRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLLL {f : Assignment} (m : Model f) : RootsRRLLLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 56 0 [48, 40] (by decide)), (m.upC 56 0 [48, 24] (by decide))⟩, ⟨(m.upC 56 0 [40, 24] (by decide)), (m.lowC 56 0 [57, 58, 60, 48, 40, 24] (by decide))⟩⟩, ⟨⟨(m.upC 56 1 [57, 58] (by decide)), (m.upC 56 1 [57, 60] (by decide))⟩, ⟨(m.upC 56 1 [57, 48] (by decide)), (m.upC 56 1 [57, 40] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 56 1 [57, 24] (by decide)), (m.upC 56 1 [58, 60] (by decide))⟩, ⟨(m.upC 56 1 [58, 48] (by decide)), (m.upC 56 1 [58, 40] (by decide))⟩⟩, ⟨⟨(m.upC 56 1 [58, 24] (by decide)), (m.upC 56 1 [60, 48] (by decide))⟩, ⟨(m.upC 56 1 [60, 40] (by decide)), (m.upC 56 1 [60, 24] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 56 1 [48, 40] (by decide)), (m.upC 56 1 [48, 24] (by decide))⟩, ⟨(m.upC 56 1 [40, 24] (by decide)), (m.lowC 56 1 [57, 58, 60, 48, 40, 24] (by decide))⟩⟩, ⟨⟨(m.sepC 57 (by decide)), (m.upC 57 0 [56, 59, 61] (by decide))⟩, ⟨(m.upC 57 0 [56, 59, 49] (by decide)), (m.upC 57 0 [56, 59, 41] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 57 0 [56, 59, 25] (by decide)), (m.upC 57 0 [56, 61, 49] (by decide))⟩, ⟨(m.upC 57 0 [56, 61, 41] (by decide)), (m.upC 57 0 [56, 61, 25] (by decide))⟩⟩, ⟨⟨(m.upC 57 0 [56, 49, 41] (by decide)), (m.upC 57 0 [56, 49, 25] (by decide))⟩, ⟨(m.upC 57 0 [56, 41, 25] (by decide)), (m.upC 57 1 [56, 59, 61] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLLR {f : Assignment} (m : Model f) : RootsRRLLLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 57 1 [56, 59, 49] (by decide)), (m.upC 57 1 [56, 59, 41] (by decide))⟩, ⟨(m.upC 57 1 [56, 59, 25] (by decide)), (m.upC 57 1 [56, 61, 49] (by decide))⟩⟩, ⟨⟨(m.upC 57 1 [56, 61, 41] (by decide)), (m.upC 57 1 [56, 61, 25] (by decide))⟩, ⟨(m.upC 57 1 [56, 49, 41] (by decide)), (m.upC 57 1 [56, 49, 25] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 57 1 [56, 41, 25] (by decide)), (m.lowC 57 1 [59, 61, 49, 41, 25] (by decide))⟩, ⟨(m.sepC 58 (by decide)), (m.upC 58 0 [59, 56, 62] (by decide))⟩⟩, ⟨⟨(m.upC 58 0 [59, 56, 50] (by decide)), (m.upC 58 0 [59, 56, 42] (by decide))⟩, ⟨(m.upC 58 0 [59, 56, 26] (by decide)), (m.upC 58 0 [56, 62, 50] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 58 0 [56, 62, 42] (by decide)), (m.upC 58 0 [56, 62, 26] (by decide))⟩, ⟨(m.upC 58 0 [56, 50, 42] (by decide)), (m.upC 58 0 [56, 50, 26] (by decide))⟩⟩, ⟨⟨(m.upC 58 0 [56, 42, 26] (by decide)), (m.lowC 58 0 [59, 62, 50, 42, 26] (by decide))⟩, ⟨(m.upC 58 1 [59, 56, 62] (by decide)), (m.upC 58 1 [59, 56, 50] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 58 1 [59, 56, 42] (by decide)), (m.upC 58 1 [59, 56, 26] (by decide))⟩, ⟨(m.upC 58 1 [56, 62, 50] (by decide)), (m.upC 58 1 [56, 62, 42] (by decide))⟩⟩, ⟨⟨(m.upC 58 1 [56, 62, 26] (by decide)), (m.upC 58 1 [56, 50, 42] (by decide))⟩, ⟨(m.upC 58 1 [56, 50, 26] (by decide)), (m.upC 58 1 [56, 42, 26] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLL {f : Assignment} (m : Model f) : RootsRRLLL f :=
+  ⟨linkRootsRRLLLL m, linkRootsRRLLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLRL {f : Assignment} (m : Model f) : RootsRRLLRL f :=
+  ⟨⟨⟨⟨⟨(m.lowC 58 1 [59, 62, 50, 42, 26] (by decide)), (m.sepC 59 (by decide))⟩, ⟨(m.upC 59 0 [58, 51, 43] (by decide)), (m.upC 59 0 [58, 51, 27] (by decide))⟩⟩, ⟨⟨(m.upC 59 0 [57, 63, 27] (by decide)), (m.upC 59 0 [57, 51, 27] (by decide))⟩, ⟨(m.upC 59 0 [57, 43, 27] (by decide)), (m.upC 59 0 [63, 51, 43] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 59 0 [63, 51, 27] (by decide)), (m.upC 59 0 [63, 43, 27] (by decide))⟩, ⟨(m.upC 59 0 [51, 43, 27] (by decide)), (m.lowC 59 0 [58, 57, 63, 51, 43] (by decide))⟩⟩, ⟨⟨(m.lowC 59 0 [58, 57, 63, 51, 27] (by decide)), (m.lowC 59 0 [58, 57, 63, 43, 27] (by decide))⟩, ⟨(m.lowC 59 0 [58, 57, 51, 43, 27] (by decide)), (m.lowC 59 0 [58, 63, 51, 43, 27] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 59 0 [57, 63, 51, 43, 27] (by decide)), (m.upC 59 1 [58, 63, 51] (by decide))⟩, ⟨(m.upC 59 1 [58, 63, 43] (by decide)), (m.upC 59 1 [58, 63, 27] (by decide))⟩⟩, ⟨⟨(m.upC 59 1 [58, 51, 43] (by decide)), (m.upC 59 1 [58, 51, 27] (by decide))⟩, ⟨(m.upC 59 1 [58, 43, 27] (by decide)), (m.upC 59 1 [57, 63, 51] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 59 1 [57, 63, 43] (by decide)), (m.upC 59 1 [57, 63, 27] (by decide))⟩, ⟨(m.upC 59 1 [57, 51, 43] (by decide)), (m.upC 59 1 [57, 51, 27] (by decide))⟩⟩, ⟨⟨(m.upC 59 1 [57, 43, 27] (by decide)), (m.upC 59 1 [63, 51, 43] (by decide))⟩, ⟨(m.upC 59 1 [63, 51, 27] (by decide)), (m.upC 59 1 [63, 43, 27] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLRR {f : Assignment} (m : Model f) : RootsRRLLRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 59 1 [51, 43, 27] (by decide)), (m.lowC 59 1 [58, 57, 63, 51, 43] (by decide))⟩, ⟨(m.lowC 59 1 [58, 57, 63, 51, 27] (by decide)), (m.lowC 59 1 [58, 57, 63, 43, 27] (by decide))⟩⟩, ⟨⟨(m.lowC 59 1 [58, 57, 51, 43, 27] (by decide)), (m.lowC 59 1 [58, 63, 51, 43, 27] (by decide))⟩, ⟨(m.lowC 59 1 [57, 63, 51, 43, 27] (by decide)), (m.sepC 60 (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 60 0 [61, 62, 56] (by decide)), (m.upC 60 0 [61, 56, 52] (by decide))⟩, ⟨(m.upC 60 0 [61, 56, 44] (by decide)), (m.upC 60 0 [61, 56, 28] (by decide))⟩⟩, ⟨⟨(m.upC 60 0 [62, 56, 52] (by decide)), (m.upC 60 0 [62, 56, 44] (by decide))⟩, ⟨(m.upC 60 0 [62, 56, 28] (by decide)), (m.upC 60 0 [56, 52, 28] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 60 0 [56, 44, 28] (by decide)), (m.upC 60 1 [61, 62, 56] (by decide))⟩, ⟨(m.upC 60 1 [61, 56, 52] (by decide)), (m.upC 60 1 [61, 56, 44] (by decide))⟩⟩, ⟨⟨(m.upC 60 1 [61, 56, 28] (by decide)), (m.upC 60 1 [62, 56, 52] (by decide))⟩, ⟨(m.upC 60 1 [62, 56, 44] (by decide)), (m.upC 60 1 [62, 56, 28] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 60 1 [56, 52, 28] (by decide)), (m.upC 60 1 [56, 44, 28] (by decide))⟩, ⟨(m.lowC 60 1 [61, 62, 52, 44, 28] (by decide)), (m.sepC 61 (by decide))⟩⟩, ⟨⟨(m.upC 61 0 [60, 63, 53] (by decide)), (m.upC 61 0 [60, 63, 45] (by decide))⟩, ⟨(m.upC 61 0 [63, 53, 45] (by decide)), ⟨(m.upC 61 0 [63, 53, 29] (by decide)), (m.upC 61 0 [57, 53, 45] (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLLR {f : Assignment} (m : Model f) : RootsRRLLR f :=
+  ⟨linkRootsRRLLRL m, linkRootsRRLLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLL {f : Assignment} (m : Model f) : RootsRRLL f :=
+  ⟨linkRootsRRLLL m, linkRootsRRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRLL {f : Assignment} (m : Model f) : RootsRRLRLL f :=
+  ⟨⟨⟨⟨⟨(m.upC 61 0 [57, 45, 29] (by decide)), (m.upC 61 0 [53, 45, 29] (by decide))⟩, ⟨(m.lowC 61 0 [60, 63, 57, 53, 45] (by decide)), (m.lowC 61 0 [60, 63, 57, 53, 29] (by decide))⟩⟩, ⟨⟨(m.lowC 61 0 [60, 63, 57, 45, 29] (by decide)), (m.lowC 61 0 [60, 63, 53, 45, 29] (by decide))⟩, ⟨(m.lowC 61 0 [60, 57, 53, 45, 29] (by decide)), (m.lowC 61 0 [63, 57, 53, 45, 29] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 61 1 [60, 63, 53] (by decide)), (m.upC 61 1 [60, 63, 45] (by decide))⟩, ⟨(m.upC 61 1 [60, 63, 29] (by decide)), (m.upC 61 1 [60, 53, 45] (by decide))⟩⟩, ⟨⟨(m.upC 61 1 [60, 53, 29] (by decide)), (m.upC 61 1 [60, 45, 29] (by decide))⟩, ⟨(m.upC 61 1 [63, 57, 53] (by decide)), (m.upC 61 1 [63, 57, 29] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 61 1 [63, 53, 45] (by decide)), (m.upC 61 1 [63, 53, 29] (by decide))⟩, ⟨(m.upC 61 1 [63, 45, 29] (by decide)), (m.upC 61 1 [57, 53, 45] (by decide))⟩⟩, ⟨⟨(m.upC 61 1 [57, 45, 29] (by decide)), (m.upC 61 1 [53, 45, 29] (by decide))⟩, ⟨(m.lowC 61 1 [60, 63, 57, 53, 45] (by decide)), (m.lowC 61 1 [60, 63, 57, 53, 29] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 61 1 [60, 63, 57, 45, 29] (by decide)), (m.lowC 61 1 [60, 63, 53, 45, 29] (by decide))⟩, ⟨(m.lowC 61 1 [60, 57, 53, 45, 29] (by decide)), (m.lowC 61 1 [63, 57, 53, 45, 29] (by decide))⟩⟩, ⟨⟨(m.sepC 62 (by decide)), (m.upC 62 0 [63, 60, 54] (by decide))⟩, ⟨(m.upC 62 0 [63, 54, 46] (by decide)), (m.upC 62 0 [60, 54, 46] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRLR {f : Assignment} (m : Model f) : RootsRRLRLR f :=
+  ⟨⟨⟨⟨⟨(m.upC 62 0 [60, 54, 30] (by decide)), (m.upC 62 0 [60, 46, 30] (by decide))⟩, ⟨(m.upC 62 0 [54, 46, 30] (by decide)), (m.lowC 62 0 [63, 60, 58, 54, 46] (by decide))⟩⟩, ⟨⟨(m.lowC 62 0 [63, 60, 58, 54, 30] (by decide)), (m.lowC 62 0 [63, 60, 58, 46, 30] (by decide))⟩, ⟨(m.lowC 62 0 [63, 60, 54, 46, 30] (by decide)), (m.lowC 62 0 [63, 58, 54, 46, 30] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 62 0 [60, 58, 54, 46, 30] (by decide)), (m.upC 62 1 [63, 60, 54] (by decide))⟩, ⟨(m.upC 62 1 [63, 60, 46] (by decide)), (m.upC 62 1 [63, 60, 30] (by decide))⟩⟩, ⟨⟨(m.upC 62 1 [63, 58, 54] (by decide)), (m.upC 62 1 [63, 58, 46] (by decide))⟩, ⟨(m.upC 62 1 [63, 58, 30] (by decide)), (m.upC 62 1 [63, 54, 46] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 62 1 [63, 54, 30] (by decide)), (m.upC 62 1 [63, 46, 30] (by decide))⟩, ⟨(m.upC 62 1 [60, 54, 46] (by decide)), (m.upC 62 1 [60, 54, 30] (by decide))⟩⟩, ⟨⟨(m.upC 62 1 [60, 46, 30] (by decide)), (m.upC 62 1 [58, 54, 46] (by decide))⟩, ⟨(m.upC 62 1 [58, 46, 30] (by decide)), (m.upC 62 1 [54, 46, 30] (by decide))⟩⟩⟩, ⟨⟨⟨(m.lowC 62 1 [63, 60, 58, 54, 46] (by decide)), (m.lowC 62 1 [63, 60, 58, 54, 30] (by decide))⟩, ⟨(m.lowC 62 1 [63, 60, 58, 46, 30] (by decide)), (m.lowC 62 1 [63, 60, 54, 46, 30] (by decide))⟩⟩, ⟨⟨(m.lowC 62 1 [63, 58, 54, 46, 30] (by decide)), (m.lowC 62 1 [60, 58, 54, 46, 30] (by decide))⟩, ⟨(m.sepC 63 (by decide)), (m.upC 63 0 [62, 61, 59] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRL {f : Assignment} (m : Model f) : RootsRRLRL f :=
+  ⟨linkRootsRRLRLL m, linkRootsRRLRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRRL {f : Assignment} (m : Model f) : RootsRRLRRL f :=
+  ⟨⟨⟨⟨⟨(m.upC 63 0 [62, 61, 55] (by decide)), (m.upC 63 0 [62, 61, 47] (by decide))⟩, ⟨(m.upC 63 0 [62, 61, 31] (by decide)), (m.upC 63 0 [62, 59, 55] (by decide))⟩⟩, ⟨⟨(m.upC 63 0 [62, 59, 47] (by decide)), (m.upC 63 0 [62, 59, 31] (by decide))⟩, ⟨(m.upC 63 0 [62, 55, 47] (by decide)), (m.upC 63 0 [62, 55, 31] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 63 0 [62, 47, 31] (by decide)), (m.upC 63 0 [61, 59, 55] (by decide))⟩, ⟨(m.upC 63 0 [61, 59, 47] (by decide)), (m.upC 63 0 [61, 59, 31] (by decide))⟩⟩, ⟨⟨(m.upC 63 0 [61, 55, 47] (by decide)), (m.upC 63 0 [61, 55, 31] (by decide))⟩, ⟨(m.upC 63 0 [61, 47, 31] (by decide)), (m.upC 63 0 [59, 55, 47] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.upC 63 0 [59, 55, 31] (by decide)), (m.upC 63 0 [59, 47, 31] (by decide))⟩, ⟨(m.upC 63 0 [55, 47, 31] (by decide)), (m.lowC 63 0 [62, 61, 59, 55, 31] (by decide))⟩⟩, ⟨⟨(m.lowC 63 0 [62, 61, 55, 47, 31] (by decide)), (m.lowC 63 0 [62, 59, 55, 47, 31] (by decide))⟩, ⟨(m.lowC 63 0 [61, 59, 55, 47, 31] (by decide)), (m.upC 63 1 [62, 61, 59] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 63 1 [62, 61, 55] (by decide)), (m.upC 63 1 [62, 61, 47] (by decide))⟩, ⟨(m.upC 63 1 [62, 61, 31] (by decide)), (m.upC 63 1 [62, 59, 55] (by decide))⟩⟩, ⟨⟨(m.upC 63 1 [62, 59, 47] (by decide)), (m.upC 63 1 [62, 59, 31] (by decide))⟩, ⟨(m.upC 63 1 [62, 55, 47] (by decide)), (m.upC 63 1 [62, 55, 31] (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRRR {f : Assignment} (m : Model f) : RootsRRLRRR f :=
+  ⟨⟨⟨⟨⟨(m.upC 63 1 [62, 47, 31] (by decide)), (m.upC 63 1 [61, 59, 55] (by decide))⟩, ⟨(m.upC 63 1 [61, 59, 47] (by decide)), (m.upC 63 1 [61, 59, 31] (by decide))⟩⟩, ⟨⟨(m.upC 63 1 [61, 55, 47] (by decide)), (m.upC 63 1 [61, 55, 31] (by decide))⟩, ⟨(m.upC 63 1 [61, 47, 31] (by decide)), (m.upC 63 1 [59, 55, 47] (by decide))⟩⟩⟩, ⟨⟨⟨(m.upC 63 1 [59, 55, 31] (by decide)), (m.upC 63 1 [59, 47, 31] (by decide))⟩, ⟨(m.upC 63 1 [55, 47, 31] (by decide)), (m.lowC 63 1 [62, 61, 59, 55, 47] (by decide))⟩⟩, ⟨⟨(m.lowC 63 1 [62, 61, 59, 55, 31] (by decide)), (m.lowC 63 1 [62, 61, 59, 47, 31] (by decide))⟩, ⟨(m.lowC 63 1 [62, 61, 55, 47, 31] (by decide)), (m.lowC 63 1 [62, 59, 55, 47, 31] (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.lowC 63 1 [61, 59, 55, 47, 31] (by decide)), (m.bitC 0 0 (by decide))⟩, ⟨(m.conC 0 (by decide)), (m.bitC 0 1 (by decide))⟩⟩, ⟨⟨(m.conC 1 (by decide)), (m.bitC 0 2 (by decide))⟩, ⟨(m.conC 2 (by decide)), (m.bitC 0 3 (by decide))⟩⟩⟩, ⟨⟨⟨(m.conC 3 (by decide)), (m.bitC 0 4 (by decide))⟩, ⟨(m.conC 4 (by decide)), (m.bitC 0 5 (by decide))⟩⟩, ⟨⟨(m.conC 5 (by decide)), (m.conC 7 (by decide))⟩, ⟨(m.conC 8 (by decide)), ⟨(m.conC 9 (by decide)), (m.conC 10 (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLRR {f : Assignment} (m : Model f) : RootsRRLRR f :=
+  ⟨linkRootsRRLRRL m, linkRootsRRLRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRLR {f : Assignment} (m : Model f) : RootsRRLR f :=
+  ⟨linkRootsRRLRL m, linkRootsRRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRL {f : Assignment} (m : Model f) : RootsRRL f :=
+  ⟨linkRootsRRLL m, linkRootsRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLLL {f : Assignment} (m : Model f) : RootsRRRLLL f :=
+  ⟨⟨⟨⟨⟨(m.conC 11 (by decide)), (m.conC 6 (by decide))⟩, ⟨(m.bitC 3 0 (by decide)), (m.bitC 3 1 (by decide))⟩⟩, ⟨⟨(m.bitC 3 2 (by decide)), (m.bitC 3 3 (by decide))⟩, ⟨(m.bitC 3 4 (by decide)), (m.bitC 3 5 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 5 0 (by decide)), (m.bitC 5 1 (by decide))⟩, ⟨(m.bitC 5 2 (by decide)), (m.bitC 5 3 (by decide))⟩⟩, ⟨⟨(m.bitC 5 4 (by decide)), (m.bitC 5 5 (by decide))⟩, ⟨(m.bitC 6 0 (by decide)), (m.bitC 6 1 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 7 0 (by decide)), (m.bitC 7 1 (by decide))⟩, ⟨(m.bitC 7 3 (by decide)), (m.bitC 8 1 (by decide))⟩⟩, ⟨⟨(m.bitC 8 2 (by decide)), (m.bitC 9 0 (by decide))⟩, ⟨(m.bitC 9 1 (by decide)), (m.bitC 9 2 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 9 3 (by decide)), (m.bitC 10 0 (by decide))⟩, ⟨(m.bitC 10 1 (by decide)), (m.bitC 10 3 (by decide))⟩⟩, ⟨⟨(m.bitC 10 5 (by decide)), (m.bitC 12 0 (by decide))⟩, ⟨(m.bitC 12 1 (by decide)), (m.bitC 12 2 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLLR {f : Assignment} (m : Model f) : RootsRRRLLR f :=
+  ⟨⟨⟨⟨⟨(m.bitC 12 3 (by decide)), (m.bitC 13 0 (by decide))⟩, ⟨(m.bitC 13 1 (by decide)), (m.bitC 13 2 (by decide))⟩⟩, ⟨⟨(m.bitC 13 4 (by decide)), (m.bitC 13 5 (by decide))⟩, ⟨(m.bitC 14 0 (by decide)), (m.bitC 14 1 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 14 2 (by decide)), (m.bitC 14 4 (by decide))⟩, ⟨(m.bitC 14 5 (by decide)), (m.bitC 15 0 (by decide))⟩⟩, ⟨⟨(m.bitC 15 2 (by decide)), (m.bitC 15 3 (by decide))⟩, ⟨(m.bitC 16 0 (by decide)), (m.bitC 16 1 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 16 2 (by decide)), (m.bitC 17 0 (by decide))⟩, ⟨(m.bitC 17 1 (by decide)), (m.bitC 17 2 (by decide))⟩⟩, ⟨⟨(m.bitC 17 4 (by decide)), (m.bitC 17 5 (by decide))⟩, ⟨(m.bitC 18 0 (by decide)), (m.bitC 18 1 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 18 2 (by decide)), (m.bitC 18 4 (by decide))⟩, ⟨(m.bitC 19 0 (by decide)), (m.bitC 19 2 (by decide))⟩⟩, ⟨⟨(m.bitC 20 0 (by decide)), (m.bitC 20 2 (by decide))⟩, ⟨(m.bitC 20 3 (by decide)), (m.bitC 20 4 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLL {f : Assignment} (m : Model f) : RootsRRRLL f :=
+  ⟨linkRootsRRRLLL m, linkRootsRRRLLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLRL {f : Assignment} (m : Model f) : RootsRRRLRL f :=
+  ⟨⟨⟨⟨⟨(m.bitC 20 5 (by decide)), (m.bitC 21 0 (by decide))⟩, ⟨(m.bitC 21 1 (by decide)), (m.bitC 21 2 (by decide))⟩⟩, ⟨⟨(m.bitC 21 3 (by decide)), (m.bitC 22 0 (by decide))⟩, ⟨(m.bitC 22 1 (by decide)), (m.bitC 22 2 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 22 3 (by decide)), (m.bitC 22 5 (by decide))⟩, ⟨(m.bitC 23 0 (by decide)), (m.bitC 23 1 (by decide))⟩⟩, ⟨⟨(m.bitC 23 2 (by decide)), (m.bitC 23 4 (by decide))⟩, ⟨(m.bitC 25 0 (by decide)), (m.bitC 25 1 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 25 2 (by decide)), (m.bitC 25 3 (by decide))⟩, ⟨(m.bitC 25 4 (by decide)), (m.bitC 25 5 (by decide))⟩⟩, ⟨⟨(m.bitC 26 0 (by decide)), (m.bitC 26 1 (by decide))⟩, ⟨(m.bitC 26 2 (by decide)), (m.bitC 26 3 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 26 4 (by decide)), (m.bitC 26 5 (by decide))⟩, ⟨(m.bitC 27 0 (by decide)), (m.bitC 27 1 (by decide))⟩⟩, ⟨⟨(m.bitC 27 2 (by decide)), (m.bitC 27 3 (by decide))⟩, ⟨(m.bitC 27 4 (by decide)), (m.bitC 28 0 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLRR {f : Assignment} (m : Model f) : RootsRRRLRR f :=
+  ⟨⟨⟨⟨⟨(m.bitC 28 1 (by decide)), (m.bitC 28 2 (by decide))⟩, ⟨(m.bitC 28 3 (by decide)), (m.bitC 28 4 (by decide))⟩⟩, ⟨⟨(m.bitC 28 5 (by decide)), (m.bitC 29 0 (by decide))⟩, ⟨(m.bitC 30 0 (by decide)), (m.bitC 30 1 (by decide))⟩⟩⟩, ⟨⟨⟨(m.conC 5 (by decide)), (m.bitC 31 0 (by decide))⟩, ⟨(m.bitC 31 1 (by decide)), (m.bitC 31 2 (by decide))⟩⟩, ⟨⟨(m.bitC 31 3 (by decide)), (m.bitC 31 4 (by decide))⟩, ⟨(m.bitC 31 5 (by decide)), (m.conC 11 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 33 0 (by decide)), (m.bitC 33 1 (by decide))⟩, ⟨(m.bitC 33 2 (by decide)), (m.bitC 33 3 (by decide))⟩⟩, ⟨⟨(m.bitC 33 5 (by decide)), (m.bitC 34 0 (by decide))⟩, ⟨(m.bitC 34 1 (by decide)), (m.bitC 35 3 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 36 0 (by decide)), (m.bitC 36 1 (by decide))⟩, ⟨(m.bitC 36 2 (by decide)), (m.bitC 36 3 (by decide))⟩⟩, ⟨⟨(m.bitC 36 4 (by decide)), (m.bitC 36 5 (by decide))⟩, ⟨(m.bitC 37 3 (by decide)), ⟨(m.bitC 38 1 (by decide)), (m.bitC 38 2 (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRLR {f : Assignment} (m : Model f) : RootsRRRLR f :=
+  ⟨linkRootsRRRLRL m, linkRootsRRRLRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRL {f : Assignment} (m : Model f) : RootsRRRL f :=
+  ⟨linkRootsRRRLL m, linkRootsRRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRLL {f : Assignment} (m : Model f) : RootsRRRRLL f :=
+  ⟨⟨⟨⟨⟨(m.bitC 38 3 (by decide)), (m.bitC 39 0 (by decide))⟩, ⟨(m.bitC 39 1 (by decide)), (m.bitC 39 2 (by decide))⟩⟩, ⟨⟨(m.bitC 39 5 (by decide)), (m.bitC 40 1 (by decide))⟩, ⟨(m.bitC 40 2 (by decide)), (m.bitC 40 3 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 41 0 (by decide)), (m.bitC 41 1 (by decide))⟩, ⟨(m.bitC 41 2 (by decide)), (m.bitC 41 3 (by decide))⟩⟩, ⟨⟨(m.bitC 41 4 (by decide)), (m.bitC 41 5 (by decide))⟩, ⟨(m.bitC 42 0 (by decide)), (m.bitC 42 1 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 42 2 (by decide)), (m.bitC 42 3 (by decide))⟩, ⟨(m.bitC 42 4 (by decide)), (m.bitC 42 5 (by decide))⟩⟩, ⟨⟨(m.bitC 43 0 (by decide)), (m.bitC 43 3 (by decide))⟩, ⟨(m.bitC 44 0 (by decide)), (m.bitC 45 0 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 45 3 (by decide)), (m.bitC 46 0 (by decide))⟩, ⟨(m.bitC 46 1 (by decide)), (m.bitC 46 2 (by decide))⟩⟩, ⟨⟨(m.bitC 46 3 (by decide)), (m.conC 4 (by decide))⟩, ⟨(m.bitC 47 0 (by decide)), (m.bitC 47 1 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRLR {f : Assignment} (m : Model f) : RootsRRRRLR f :=
+  ⟨⟨⟨⟨⟨(m.bitC 47 2 (by decide)), (m.bitC 47 3 (by decide))⟩, ⟨(m.bitC 47 4 (by decide)), (m.conC 10 (by decide))⟩⟩, ⟨⟨(m.bitC 47 5 (by decide)), (m.bitC 48 1 (by decide))⟩, ⟨(m.bitC 48 4 (by decide)), (m.bitC 48 5 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 49 0 (by decide)), (m.bitC 49 1 (by decide))⟩, ⟨(m.bitC 49 2 (by decide)), (m.bitC 49 3 (by decide))⟩⟩, ⟨⟨(m.bitC 49 5 (by decide)), (m.bitC 50 0 (by decide))⟩, ⟨(m.bitC 50 1 (by decide)), (m.bitC 50 2 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 50 3 (by decide)), (m.bitC 51 0 (by decide))⟩, ⟨(m.bitC 51 4 (by decide)), (m.bitC 51 5 (by decide))⟩⟩, ⟨⟨(m.bitC 52 0 (by decide)), (m.bitC 52 1 (by decide))⟩, ⟨(m.bitC 53 0 (by decide)), (m.bitC 53 1 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 53 2 (by decide)), (m.bitC 53 3 (by decide))⟩, ⟨(m.bitC 53 4 (by decide)), (m.bitC 54 0 (by decide))⟩⟩, ⟨⟨(m.bitC 54 1 (by decide)), (m.conC 3 (by decide))⟩, ⟨(m.bitC 54 4 (by decide)), (m.bitC 55 0 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRL {f : Assignment} (m : Model f) : RootsRRRRL f :=
+  ⟨linkRootsRRRRLL m, linkRootsRRRRLR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRRL {f : Assignment} (m : Model f) : RootsRRRRRL f :=
+  ⟨⟨⟨⟨⟨(m.bitC 55 1 (by decide)), (m.bitC 55 2 (by decide))⟩, ⟨(m.bitC 55 3 (by decide)), (m.conC 9 (by decide))⟩⟩, ⟨⟨(m.bitC 56 0 (by decide)), (m.bitC 56 1 (by decide))⟩, ⟨(m.bitC 56 2 (by decide)), (m.bitC 56 3 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 56 4 (by decide)), (m.bitC 56 5 (by decide))⟩, ⟨(m.bitC 58 1 (by decide)), (m.conC 2 (by decide))⟩⟩, ⟨⟨(m.bitC 59 0 (by decide)), (m.bitC 59 1 (by decide))⟩, ⟨(m.bitC 59 2 (by decide)), (m.conC 8 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.bitC 59 3 (by decide)), (m.bitC 59 4 (by decide))⟩, ⟨(m.bitC 59 5 (by decide)), (m.conC 0 (by decide))⟩⟩, ⟨⟨(m.conC 1 (by decide)), (m.bitC 61 0 (by decide))⟩, ⟨(m.bitC 61 1 (by decide)), (m.conC 7 (by decide))⟩⟩⟩, ⟨⟨⟨(m.bitC 61 2 (by decide)), (m.bitC 61 3 (by decide))⟩, ⟨(m.bitC 61 4 (by decide)), (m.bitC 61 5 (by decide))⟩⟩, ⟨⟨(m.bitC 62 0 (by decide)), (m.conC 6 (by decide))⟩, ⟨(m.bitC 62 1 (by decide)), (m.bitC 62 2 (by decide))⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRRR {f : Assignment} (m : Model f) : RootsRRRRRR f :=
+  ⟨⟨⟨⟨⟨(m.bitC 62 3 (by decide)), (m.bitC 62 4 (by decide))⟩, ⟨(m.bitC 62 5 (by decide)), (m.bitC 63 0 (by decide))⟩⟩, ⟨⟨(m.bitC 63 1 (by decide)), (m.bitC 63 2 (by decide))⟩, ⟨(m.bitC 63 3 (by decide)), (m.bitC 63 5 (by decide))⟩⟩⟩, ⟨⟨⟨(m.unitC 1 0 (by decide)), (m.unitC 1 1 (by decide))⟩, ⟨(m.unitC 2 0 (by decide)), (m.unitC 2 1 (by decide))⟩⟩, ⟨⟨(m.unitC 4 0 (by decide)), (m.unitC 4 1 (by decide))⟩, ⟨(m.unitC 13 0 (by decide)), (m.unitC 14 0 (by decide))⟩⟩⟩⟩, ⟨⟨⟨⟨(m.unitC 21 0 (by decide)), (m.unitC 22 0 (by decide))⟩, ⟨(m.unitC 25 0 (by decide)), (m.unitC 26 0 (by decide))⟩⟩, ⟨⟨(m.unitC 28 0 (by decide)), (m.unitC 31 0 (by decide))⟩, ⟨(m.unitC 32 0 (by decide)), (m.unitC 32 1 (by decide))⟩⟩⟩, ⟨⟨⟨(m.unitC 41 0 (by decide)), (m.unitC 42 0 (by decide))⟩, ⟨(m.unitC 47 0 (by decide)), (m.unitC 49 0 (by decide))⟩⟩, ⟨⟨(m.unitC 50 0 (by decide)), (m.unitC 55 0 (by decide))⟩, ⟨(m.unitC 59 0 (by decide)), ⟨(m.unitC 61 0 (by decide)), (m.unitC 62 0 (by decide))⟩⟩⟩⟩⟩⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRRR {f : Assignment} (m : Model f) : RootsRRRRR f :=
+  ⟨linkRootsRRRRRL m, linkRootsRRRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRRR {f : Assignment} (m : Model f) : RootsRRRR f :=
+  ⟨linkRootsRRRRL m, linkRootsRRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRRR {f : Assignment} (m : Model f) : RootsRRR f :=
+  ⟨linkRootsRRRL m, linkRootsRRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsRR {f : Assignment} (m : Model f) : RootsRR f :=
+  ⟨linkRootsRRL m, linkRootsRRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRootsR {f : Assignment} (m : Model f) : RootsR f :=
+  ⟨linkRootsRL m, linkRootsRR m⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem linkRoots {f : Assignment} (m : Model f) : Roots f :=
+  ⟨linkRootsL m, linkRootsR m⟩
+end Cert112446
+namespace Q7.Orbit112446
+open Cert112446
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem physicalSet {p : Path} {a b c d e : Nat} (len : a+b+c+d+e=47) (ord : Good p) (sh : Shape p a b c d e)
+    (hb : 2≤b) (hc : 2≤c) (hd : 2≤d) (portsEq : ∀ x, x ∈ Ports p a b c d e len ↔ x ∈ ports) :
+    Physical (cutsOf a b c d e len hb hc hd) p := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h, fun x hx => port_double h x ((portsEq x).mpr hx), ?_⟩
+  intro i cr
+  have hit : ∀ j : Fin 52, i.val+1=j.val → col p i = col p j := by
+    intro j e1
+    rcases step _ _ ord h.sh i j e1 with g|g
+    · exact g.2.2.1
+    · exact (g.1 cr).elim
+  apply (portsEq _).mp
+  simp only [Ports,List.mem_cons,List.not_mem_nil,or_false]
+  simp only [Cuts.cross,cutsOf] at cr
+  rcases cr with f|f|f|f
+  · left; exact congrArg (col p) (Fin.ext f)
+  · right; left; apply hit; simp; omega
+  · right; right; left; apply congrArg (col p); apply Fin.ext; simp; omega
+  · right; right; right; apply hit; simp; omega
+
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem bridgeSet (p : Path) (a b c d e : Nat) (len : a+b+c+d+e=47)
+    (ord : Good p) (sh : Shape p a b c d e) (hb : 2≤b) (hc : 2≤c) (hd : 2≤d)
+    (ports : ∀ x, x ∈ Ports p a b c d e len ↔ x ∈ [0, 3, 36, 56]) :
+    let w := walk (cutsOf a b c d e len hb hc hd) p
+    (∀ x, x ∈ w ↔ ∃ i, col p i = x) ∧ ∀ color : Bool, PoolCut w color := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h.mem,geometry _ ?_ h.nd List.length_ofFn h.pairs ?_⟩
+  · intro x hx
+    obtain ⟨i,rfl⟩ := (h.mem x).mp hx
+    exact pack_lt (p i).2
+  · intro x hx
+    exact h.degree x (port_double h x ((ports x).mpr hx))
+
+
+end Q7.Orbit112446
+namespace Packed112446
+open Replay
+def s0 := Cert112446.trie
+theorem start {f : Nat → Bool} (c : Cert112446.Roots f) : Good f s0 := init c
+end Packed112446
+namespace Packed112446
+open Replay
+def a0 : List Nat := [43759800321,11006676994,41075380228,45370347525,53960282118,45370609671,354081671909386,389270339096587,459639083274252,459643378241549,59379265671182,340889143185423,125351037145104,195719781322769,477229122031634,406862525403155,477231269580820,477237712031765,94567933251606,217713235562519,230908448903193,230912744001562,371679764320283,389272487301148,512417789612061,406866820894750,512419937161247,512422084644896,230921334984738,442057099481123,477242008506404,512426380595237,459649822396454,477242008440871,512426380529704,477244156055593,512428528144426,512430675628075,55572860972,63089119277,239715280654383,239718501879856,486040249208881,486039175204914,521223547293747,450852653797428,521227842523189,486039173369910,208928418009143,244117085327416,459651433074745,490438295785530,525622667874363,490437758652476,525622130741309,525626425970750,490437756817471,525622128906304,208932176760897,208931637792834,239722258862147,525630184984644,552019000922181,525629646016582,33021399111,33021464648,31947067465,31946543178,31945494603,33020809292,33020285005,26577834062,26576785487,22281818192,3664450022650534889795930886225,67385397330,66311000147,66309427284,67384741973,67383169110,302267762492004626020765783,274910391472216,266113224183897,266113223659610,266113222611035,274909317206108,274909316681821,274909315633246,257312834621536,257308539654241,279308438048866,266113761120355,266113760596068,279307900653669,279307900129382,547623100190823,560817239724138,543220759761003,543220758712428,543216463745133,279309511921774,274910926442607,279308974526576,279308974002289,279308972953714,560818852565107,556420268658804,556420267085941,560818315169910,560818313597047,552017925607544,3723878398533908750322635640954,402469310533755,393664624529532,27008753821368175267968,4089534573802983557,5122896731179576151309774553199792574221665836044577506745354661990539,411265403555980,2525657627678480807669109723279,3723878398533872721526152499345,2287973139692965937119448633491,939895361003846468067685514317195322670919913877409952,2535607095586705459667439325345,2476109802223759500187481804963,113022570660,35568925878272918294696,34388334222364423721132,245927382807899233248558364260268839091,75975725237,124232813446966944188149453422171183266167672803521,567357127332037,38960820608334628917447,3603249178610241737,39551188449896945848523,3675315566593609933,3675315569814835407,3711313577287061713,3711348761659150547,333675922930111125498958036,340930363327552033328271573,340930363831955191593767126,353021097515452191936155863,26566410312165589323992,33650104151658133000409,355439244482730615270084826,33945143970446965805275,360275538129065881879253212,34535439789602838221021,34535655966782998515935,129756600832224,116561923903713,116561923379426,129756062912739,3819501138447864037,4107731514599575783,3855534333513404649,4143764709665116395,4143782301851160813,48701314078768254816496,4215848693592887538,191337842970867,200134472863988,191337304002805,408630210234900743977505014,226526510551287,226525971583224,508035851194617,516831944216826,516832481087739,508035312226556,4305826106662457598,35273327472379380404480,113023684865,101212262658,3644649027093734715112788857093,114095001862,128159419940173982030434569,106041807114,104429883659,398962198239209832510427405,155537931874323529341201828037962338584,102821105946,110876397851,36749967911727208599837,19311171596153290128352630305919264,102823268642,35569376273417611514148,2535607095586705494856106381605,4341894499788001574,2535607095143983637087077142823,58441194949686898069800,20771554662043051476821303970763053,110874169646,33207904797208590684465,111947911474,295009779743183624014008627,88861413685,15879524546096338133801538844875281154643726647,2535607095586705459660727423288,170161224897888632321543846692398174524,30830530399284500837764649860337981,309521907705524744099860798,309521907705489559727771967,2535607095143983637076070797632,2535607095143983575503419117890,547623095963971,102822547781,37930991825216450236745,4630248025539219786,2476109802223759500190706929995,298633162604781393517580622,102823137616,3793203040733890052310565654865,101211738451,84415795587345972134682132478004564312,85080409585238431989793608843868180831,4449804951267807587,111950074212,295012731618618159744029030,2446464530358304831350636843369,3654553756333927461526158709098,30506011840789780536677430304969070,2535573241236033231813224665455,102286266737,82218076222093279770184800738198660456826944262525,673539249555000254979021396260738522033232054454751637,4449958882895696281,298632719882923624488341916,696982703330828670541330989334585740628382,696982703330828670541331043375582245818784,4449800537920475553,543186127360462,3724022260706406862396331921875,30993968198658629103663181039604182,1344880329867116339285798032751431144640991,3451289535668479850384542848537598523878539789960332181623582896296446,4558164021478560255]
+def s1 := carry s0 a0
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok0 : fits (run 512 s0 4096 (Replay.Compact.unpack 512 4096 13449381540196080781330132269445160588836020542362435553748022396596892879393099778749003432624775548422453988087148321522296618809129559122985621616288985616069535452088598907371643014898034861182642766433084038581743631718839883324132166645462290576477315622012781690337279877912424720726036653348968174392541583981626545623339478297830274921888762645137368836548793964698264876038546441467581728165875498738374544690148271017864773220220519295333501476033005944213855044032286340289233457268467117224201389642459416647422252876860710973221771366432451685853322818032045336242300036355322792235087447424382410418120838275956794464455943134060450467601135008338016150728286037222343449047726384376685771057029943887041231742734124250884994238725713738922614775373375965830195931253563408750919353634594853895781612770964638350461733669138449394487533259321666184991641664979532951987770661822252652437750148603793540080038569128480103327652524586883516888793847882936074164133403850567664212018175001785602676023183016079476682303925155412385521487793814086335051668779293054720532795362039594274891251489127991334436443475627986311684712968863343515384692790147059978978243451519182351077070575725492220489000680858243385069606333053340690188434069404905837032402027201257467986418710209696645922809864102451859304157525059083786943063322072511334167960796325658601065537109148694733512789699240572477565394671321609574904642292153819017254716748033057712193160633548816306803154228975785029497822424325202782179887166200604741719509673961639780975735288262512242116236516066518254203263269981727763267539403187611927687262051977602210715061869964698150559307017221207855445045935829608762790072185166445084049728838486130275979296544249222895436285098550572731599883524480195479223981394308838536211593202793623855178868032076563530584856318417708264148183365750857448774229444382447821675732317153687448849238260434992449914949258616830661785112278252647985473378279499552046395822801074439257650389642138992754402567485784633125975921247631492554830261572288857545110074361793517566222164491860902538820357386644530841120104567563504561053466940257483245126264121442705583840439229334058279342530292538384593569224538271861567779556591254735597226196098072309622993318695794209482707825489961584739346281424620755144395163249485461902595662616546043584571809485385626695084566948965432161044986148162526532889811470850204777356194663142934290716610675092298029986587089195138795321609724128207161784339831443621571376353583532845176395167990847994809698177949951962923487598405290017462877209837444031009422541887919066062059634445587009282047020944328538869834481700654165464759047282858884425129538124101780721384400662437470816462494507786691973246706064043901795835689075627697950469700888898558991108108895251328851826701867715579170885884437694981077217700140394871526532221334794027776268519118691216645018001438959306515244454422691974621034910519249478568804218524524194360060650041773146452180756791975679927357587098799371892669248182598372224946046780300963602616234429661184363636582819653501774975568237322506548753932142175580982336116855122413868358395665224172704263703813532451172341559043023134272305603117003802509822003958834796095587832754803862810604734261588735748284079043583972123401310692523296673707096227862028036158354366877335075257305445432753646575160841604863308338532047377384761335732006809507748563431203877548457962104953676609671953090972471518415620207676393590077298702294343007859866395637025437292608354441072688895373404169148952400196010639260525252088575008989733231302323707232888614409980038433030459460147687797280587665958882564466149896166001146020149190947204422459662699984284811266)) a0 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step0 {f : Nat → Bool} (h : Good f s0) : Good f s1 := splice h ok0
+def a1 : List Nat := [168166328030740151380266563952244789813,227301668694507496554762812,16994191516990281252667288580891761920011276866,543192568762948,36451901326513040495173,85080734143412216745472401551610253981,253902587483411487698116891462776361808,739398533577806795266815202565134340037715983963394898,110873252691,114096837460,113021457237,2535592580064145896618587558743,20041437419400591081671609008657247,3783443383625320961880615785317,406488642786324323337335683470054736561108263224181705688054895504,11463927977512620657378163017104175453170537374,82763587054603863516938471999044843153484189780953392929969068,30506011840789780536655439535543213,766340221429402348776740237949963161507745919120446390,3733781919733635501460937446327,1393956765705960696545839535877032889947067,27278991034771880818590817710469864775688957697105953167402536613943579634,189001529832225760312652007275754274572666122698609887450123801328337194605504672557437951]
+def s2 := carry s1 a1
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok1 : fits (run 512 s1 4608 (Replay.Compact.unpack 512 4608 151825929932115481251396558964515753482566480699029177607833562490959929393200953851116256553052353060488808821651431942550637527453930820678571854001902206829826359468195098217388146781941151070857187670024092226613086226260891165810562950828091178530881465102278673506199196676001212736028966580607636129927180480454361901294201383739830424582708897899402076176279608824539596932827191770006046741203312143124897775343821379863542984196845010241407971735949861935108428745837428068283420194097600210782011667087850456768523738940396588106498432270967462955607830877131397217849701044584369551514276296427686095843599042252119416079380309292625806782901346334763176765250599003830310551838308099565280376144184790269623269020463117339269631507581154646134467606909301599932948218419781183457274239254005968641040191545368856079727423401051739093349323295298482571375531520512656233239353499549741575198653441206437719567256188860348045659409155037008263193117129929648264253436538082903655740000391350914870537951272744394042402075225918122126142142060327068402484441013598052225700707065483791983840179372661273007702302035785182959012042172847040631601624751239363879093945995978131694787887396902070872265437008381533849405353258095444308103370391699077457554434231137272202123421406763430921456646388920346795285438168799841576322618023327142577394229439852473425596374247144761600951826568867495470813345716675023001139840060174719466573126287577281226150639157290853446402432451764491717189076531914736716276212901734728159807227366253344276851342451002364053766787431694015486604635494586042574395290129798005193081867804724200052205479482119284846922569803666757836863021116243968092427858979423778312221611243178562892450815317698808262333374929412208114815625986943160801675622641883456754314261464946116348004972112153022905004239935696493057994424804349357121687156323190713897067909641267555033651656204203157352679725896749327086770365044890392156029718511470978048101460630781869622692305550839000131097999658821986615869708676059509984903718460769432170512624193974591806930432274662131458493812875903321766062859931521605786450422759261143997508069319482783140841765004983237423190988751907197574435554905149131695254359111339998365417358629538450492147770687354968698597584641329043280710166745873727654943237271793075959405624985237564146342979950094540850121453184298794729323264093529343410593527332309127507842568058593898821364273935667038582652308360571971196689506042511700223125052299840887019850171233953767406113716835673730122822687550325834136867455194053347882248446130638998037404619315986693836360703168036979275860138140187348489754910689757055459177838707142926874570796669301913236327368195122233070781769888390325358242079398037205833128229066269897923892310127691770799315727972238532055418700)) a1 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step1 {f : Nat → Bool} (h : Good f s1) : Good f s2 := splice h ok1
+def a2 : List Nat := [3477198972749943939,2535573237251032055952574420106,2476109802223759500190170059915,170160738040834823332775934248253658366,3477185776999666943,302259497341747723753035088,302259497341747719458067793,4233768524702356818,112486946131,291385511383800743386158420,3837508939079095637,739398533577806795266815093625194430833055090168698201,30830530399284500837764638853993818,560817235498331,696982703330828670541331331641151360603487,372733066223646276704397185382858389244288638940921803867117220018017687967102,3369033409338676607,3464759635371471874486017453020698240951105878590855024074672631911887,543186126312913,25475914766627096899847914417198546,15543181799905242292776574275156651809115702973494327587500592073645756462008478930431]
+def s3 := carry s2 a2
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok2 : fits (run 512 s2 5120 (Replay.Compact.unpack 512 5120 12896497197437572229716937924440146773608965426518989292930219776810250580464212500535562128455280301496860848289932841505017170042378649648813266174863684926592836569261641109189717938841408127267335366366268490426679144355923093859218098681159598314632533544952025840904411938994950095576594040132974127958713566932416440973327854844969087950574176381248113913359392551655095961038195275029374297258575313790220288048812758475655628420163114775924979477487715339842411874656777536121835247696881305295541110510429426070831178167741174883722029263987127555940137727281795470958317469895300402051462361366887860344651788489657523981738752120696955398083885761859633923340528317823617594889182105559612702154231428988760950244416853967128538507206231712798601622311798385916308056826123592671058507048162033348885640678886446571167732738663732238971334162090815568090851199541040603166331498185872426716556621403977833686037992252369591214147960583999519791874465771549422096196651987525474544722117035262373997062565108757362618110765422740726876628644473174368135844307706546683967077382352154088296740237538971845405215625580100181585633850353243195879439938394083524008557814736822005217198562902906737733485143118823671480015306052512545879427269827237641890330486855384554256304755658373801122404680092365296655880037827559240095021786681217543983229507299528686892935708588019628599211216077189999136869587548999867792093978732162254372453648910414272983872493664509441644659952758069858098806392058081755466847822743308869550052434294015647747656046856590485485207430891564056540038991258721010241380473546583915192353203187672963096682590393883446992609091090383875612348201580399061418819918192254694557171279317736959281794995400455712375865971149159565328940584823942772359095223201137885592227282906886410085755348715088966488531592841356470032664085202315293200105284234889237760222430272431175776667988760089744399009880855765689176768794458143497070070357993690150286782440365615401287176093770088788060222565224351289569224666474528819304862328440301543379179340598801067950507340401517883111701406068716303226430471356357812826148417562452060192896686226681903344957842594432492094772796513466651518671459757775547264406458099998806357498416888013642896853406488894456573552349976273331736695077315548557523544452331106260356354831025810146517700080174586769538060211397080638336213259615563060494610324279188251049368818449787258335268647530037165828313405904856045127007640850755718598902254041687719602803016059567983801821956698408906268573625053158867760514920286324429577958820818301914357296775157505244330400401535188935471669404067283917546244081659011496457329448532979632252062430541608111853640569163954595411566010868090219596994397606564481997737883265195256509523100472620802202759625773871141885)) a2 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step2 {f : Nat → Bool} (h : Good f s2) : Good f s3 := splice h ok2
+def a3 : List Nat := [3477198975970776632,30993433484724132335349618262873662,38223563444901229500036,15968030544851175838658721770475794797763434120,17039114253883381155560270328447401755478562579,3387146614605051960193750603586,2505889280203440895351949498238,90258610055884618562843639358543485438112100652940,3733781919733707576651456386957,696982703330828670541331331641142769620879,2436553755751270367225032513425,1339505605391509749978352858814504863733684,3603249178606081973,42186763143839498599449903891923090000071627718659683866897416256895195120,205907180907990943272650108951456769177544000493484587331339332837364637419741745597257727]
+def s4 := carry s3 a3
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok3 : fits (run 512 s3 5632 (Replay.Compact.unpack 512 5632 112088234720518496433103257494919584584056366889968116061330565430030263540443319432868395057282682270352930323033131241665032781090290370890041764244311174255530237424981247185064256618569470255870906572325124134586529160016508624816952818495868056324032877912064557230080619352946470529379473962187325155095732762145532776134251843044982839184854145277678914120680896594286780055973772402711265885136211486954479847979339704857736734153829454677894408398959392980193413588418924092008307518922153603622108040251023143015155267171159007868113143769255705632402184767319260486369738421914078152261290726708422994942736806502344221566454663100484652149914967866378822466946070062344549985478602211591926769368170904227873037030916775198013359776413507461021240155393924468548303860197053197780684482054580901274246113360173941500635334576665690961503907920857108792691001549739224321538662897407119616219411238708193894581188425383160357480391153161743708925179692556431699384208382524237841041123876198628158646974967313892294916373406758773601842597679242317425746101355807993775225586419300916915255401214447671950551975357589458995363016542067543565170495523948566718483277951167733405905755554426852184616256232831904259392838900141701359719264519140055853537196791536031820806679147058044640878971606292194150920291088817963004899446459565923527357519595189875339179663168432322465073606891993840102160441718741145030275952652358629844271474888264915567712668828518939449800612061329810463699319297729058227305998929063522015277885412160718010670545210960775593034282075572643808506880079304972098451260881665431516622601480717964230712310873209562914413406500876576593745757405983477427456154195984850732950805584651738267070975270132945535281488013074758475720421470603875369228423062259364395563275651756378021840207193844152662880859475789723473132416939464234595396693595995421103658922250215859363434617719927634076964052557922650934191824518303467901580103604433034267760160229485811555990105412221039986382422189090286453240265509163137958670562285919495355638707978326058055158194994082482112477625505070370200268049742618693914045839759843438806877829927985424648198945306465313946416062209673126938402842741117536816402948413079612510417121563429528238454853453646640213208260076956445100707177528150897754848042923764485899722516735534614437581894424444526084295995420427972709143709838726171695805298338091870415116998502268303736674891455091252086483851339126688170959011909598082990345593124320260078762909627546292069644582741158407571814641274984161591188162336949574603376811175358306233227767859202378910026638809530888043855720705221132702902785449195567624109295591576076915603076391397831403616254267634290811105534762212742410224361684398173354018094827439549939210058)) a3 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step3 {f : Nat → Bool} (h : Good f s3) : Good f s4 := splice h ok3
+def a4 : List Nat := [3369033409338677319,168831915732862107413519435670656063561,454574852247070194982983772,268409573888082166668007517,30992789678531565876414271964289120,1372180688714140568184555177949721728784524,2505820363166608585006307186960,297423793991242605182687511,2436488461360096470617063889179,848832104044829,20528235012198014440638278843177253,866424290089258,10304672454430535894237585413511468,2436545287220325404173333535021,3109852876785516261938224765231,4558137662456600880,245917078204851665446804386282645035313,2505862676308218966950254975380,4053725705950599573,309517775130387494726539685,3441152579250166183,30830530399284500837764638585559464,166173459246060642724182800826098096598,20284846096954637783985406441363930,5983515176144661253224863835069646072174665516713950190050,2525695102902987069333284624872,295010370147111160102132201,137392305621217718678003742506512669858378324646379,25475914766627096899854511486966252,4594091676042729965,319173093982479522598754799,163513786309909755584467315408288717302,30507269711186178832010646824688122,4594091650541492732,3855347388884228605,88860826110,19797810808792142836257160755452415]
+def s5 := carry s4 a4
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok4 : fits (run 512 s4 6144 (Replay.Compact.unpack 512 6144 92622781617401847123709050567475211055876634295439403495813683302994072377992178445776208698355672725793953279283650749164949338059737716400513106817369297833335372571119725723435078970109771526542847397533031465106195386867980582221547374468024405528563180990973009968387131355497794824599145184007813393850780482133517532405779291893802876232374853617093517395971836035573251646320387275127444262799984599551873187668243655469859617393719495777825444598564941683993111538711330669901264682299427908661425862252550148957949659569267012606246451469895208354413750717180446126704801140489498122450301659873950994643321838993634897991790974690190588823801149229221948891195317938514536542413877541716690744971918547674320749802456776296703888476292476354931368247788195934035899068098699018077652610403170492044476144749683478802619139486886572335109767857437638938018110880953800751218028617483320396590345621277877714946808216604757113097845110042738661925870333324105952123568992949701827616876943944567582798939681478186077815228928182377747827860873819400080442809831403454217327610587885961269682420872590128597434123369390188390417287395754047763744783824257721503599503135881302295500202102280597592502917010758992210814290913093646785453309005612770348253969658818582938925011569059645892253557426442845817062251488005333352474082544661521235800621290415280830174088115467577272324142216381484803440352009103662067821362298533308072888464181951479420298172083971471855893801148796855043199197031654148287372103125462203901129949849702424724562909921668166973303348170501793145359979023374336014430740679511210689971031169910382991301287190013443810842988456198469046206263730725593281608017119372677576420541671317925615179707157661829934338041827925320642586078049455113860041204284342771845004255384523976724382118772022876752305827650755217634660866622795696258773216836436978633781880832528890453796160622006514341262592746191568228914673497113560088831398388182617765031747205671267842868101673770996554736784294275493661795704317058140887688901503391092864269499631505202176793740798665046606280466519607569545200230519665446445291232612407043410802220057258508790031704010029424987763792151859365728818691234335443475701909304012459096083490153760104487065430424023427751467793458718160059652286043763944378266811790633994097401087950521027285483951884316711506690330732654041537274575843186855130920968042684418178111366679039548389825644956554895362635522559251893630856038401442155302678345025364847037172390279011313743598440660763089398632046029904499635220658700838306116290859798844543926272817561745319388221093081668228667182475636782823392540376232137949947198287666713654085049243107403839206814848488780863049582284827085637741634103849144225609231337487801699313865725101345676192659355682345317760704582662547735002089985413175015068608235501558083858652180189190462937963726791536199948982148720358856684)) a4 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step4 {f : Nat → Bool} (h : Good f s4) : Good f s5 := splice h ok4
+def a5 : List Nat := [275159607235239617200023450577058011651,20771693327046291377819240342886920,5709671416650001301268791019521783254786415161,1125519594436804799038886264039046180509795159363033854,4594091650541361920,2535607095586705459660723198734,108189162333,4594096082679176030,114097167298,730409567400471344387800701686099631735765665242291147,3783414369257986177419018443724,3783299521305122776650426031054,2535602259293131190792034720719,19959772941322316965993508047920083,3783299521305122741461758974933,272507399047841650868401903094767983578,4486009690011671522,297430878405752606573140963,2436525944407211570102243269605,295012731510465797989473254,20771653708129330714904572409158634,36749823792141086235628,30993433484724132335358417040022514,4486097662754626547,3477198972749814772,3477198975971040245,1050918900711287239255330669269513594641407]
+def s6 := carry s5 a5
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok5 : fits (run 512 s5 6656 (Replay.Compact.unpack 512 6656 118136427205890274409196839311089110006737102677179608554594119857576459823096642832292869944211103174324604997525382372058284764168300930484231447029548241349641147385677089403778411456619515942981295000048262473156353728815712332224646968497208976557108313167613116894038528848069209755706399972385778751723140868356383084059829221764392235796158199127693513592529367437699032015512823527308524039823035650560163186333450648562056510547667237042860220585512741822952862744317712530326999007777663125565517644916978722730665101078962138046763978803273132680829401553061216667434463451380074723976827092325718550554407906127717959984003147207054088081019085973500570773150332553802797509492298128876819969232628726899051479949346738288071071262155921801645099219703361362535601541435498069988018442759328604735223175333122933088384426596797597162566087754558912786098675281149909538653711491981297969171033143928989272331254109515721038450986386752826633305849687218484618610701572619418910510392254702146842814244352015920464204330460610703212845950694118902763587279196076363227023874382574209445038274849625000236831183704604116620494739139438564559349754378882507992728717365051719931894584318925976282830077944494580242118125932618449162716337487606023293777576898795173165690427238508982928619379085071885623486076535920795884385458358030668534535599565794122804715166355659473800298819802655684001244280472734928029455707776849396335228399682446081520428637973094462631035459986613798395487814252282613421451780489186564890018232351893309711751646994315753502846171621008976945817379946025711980707366678368960204704546828107032646169837428427889305164332148423291653599163247740472043569716554750372190230467350071690817568607804942524972166252410102040210970275818635474953049310190087237796403339372833696719811047181697616879165906254582779754741491920626705017427330589565490804031799396623586053353468169564429013503246908745476849237836059240288400106011880907390523283716047700138957250519516295645734332432110703159051911155707161552663592983952307956081607936534365420604283618007723135183854165787237389108712455482825375334622356457941549613794056529436014065419389254168332787522264775648767559614478014621790716946319791946665760947821111483597515919095749191461327522454446559466598717681102605533620448272986276450785345342301590628101884743618382992388300445879854742734752525046410704368479071386381257172842479530058053053382232725974612762775977727884783542188162389911172264421295058685906428564587042021768841114021549860909638993835500567944956528602404357845842996469841882554804304114543921752361365016628999199962931042546535030327054949079068426997715827368406474867510595547654050156241267069357399077450896141908097989124124064778192292392869484691787803120715916249266925108239897452023302166016750216943678400104426536828115470210159352090861585862370292579855897622)) a5 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step5 {f : Nat → Bool} (h : Good f s5) : Good f s6 := splice h ok5
+def a6 : List Nat := [1881891328335399011481569401860,1881891328335399066466009160710,1881891329073827319744087923720,2535573237251068093545417579530,2535573237251068093537361271819,2079965362136947034016101014678,8600633083084024581014113005083800,393664624532633,229723061982451932447055002,265991427100934532141816990,102284041375,115170385056,108808341820198209905564837,308310620360366529175755942,3050406367162404153156858977448,2416724951359438706440229461162,4594197249559829675,107114831020,20771653708129330138457019615288496,763336099371789873331251655572545175770743908720581833,102285614282,2535573237251068093547833892043,4594091680337697996,664302963572076130396118206641637491350733,2436495720376259463441191378126,111947717839,89161324145565349656713943163903598212006024191188,2535602259293131225981238648021,1808406497124381681339903543755923627787358774936723924276556223266986962046557402,307100218765186205999897819,29518267666326742801629,11419293827322010605523841900147991065182084319,170161873954822339850827792395515403492,20771713123201273769947311000165608,20771713137713992640713695520759017,1393966071437904609267349888834054372465904,20771713129250330969517005964516595,20771713129250773691374776335932663,1393966071437904593549247964258858303397118,1393956765705960696545838959361300714233089,33207742636835680066819,305892768721132872779898116,20284846099372637051291845802958085,4522025277860912393,162181475368061670805993341916321553684,1393964742534427373173167217498737822539030,2476109802223759500195002752365,57850286539813209775525,4558164037853519270,298633162604781393517583783,2505889280203440816185769631152,2446464531096697159206458760625,2476113429001218344082526870993,739398533845459309080055651160629271038706102565740025,4450049047681244671]
+def s7 := carry s6 a6
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok6 : fits (run 512 s6 7168 (Replay.Compact.unpack 512 7168 48467569252542231442090762265146305707354674652297851141636286873828034038253152068494966520897781525213551499569878269752712277802670048252059602270987516859444976440621355723005014708542345251312531971110809206145988521899348518169502072287685249133837749322991732924114211683721363788157679338579302206361950722275488273384168866175848264932959591315642793159713630286858871935778569709285656798895627991575120864370130821115853555918570611549125086301339254869822620784596097038314171514978120361178520720395762411460493354145961614138420075004478187912266018143479816114655398409507667023115467352495382476353467822764642058006009828920665257295139096177653748946549905688718961219856263477094807216863803214527733672200706868996014863099032244188615993942188488637585339977346355367010150555244439304904401804848745296551859087132936510331389048545544548450789038380687393099185066408752497542626909586028593127928883574307872021704658745114232159897179747109838479306587155092795253547830191675166403489017640472115608527942984812785764493823659660188416574463864075746993805944474461072482355217123772253617230662102088607703417436004051042321701978058330567827127952701940351679342949322650149291846351485247561427496767871134818092745313809495423685708022218966207243367020592828592155898460122971898726675929475711906216664413346161901388889210838642274880761160414544003208152328073775246171753940830136481647854367757076867178118208852864743510276206696063974871081323837782566191951410225262306310553978467386690452793470899491476633688686160056799581404192493175401926284772427447856245349929187055328568445740904492882500007752081829722878368162102905630518681225248741002092781210609021141817701793789570375264442860983921547101948171261846543338849402460030814008560997096340847071844179421257881413777481723590691555847329922704518368738608892013539995957564094272374341779882909763905281319197175308821395934113952280107972891034508927370311857996908224851774423406506396813692553753420483713978484277245351057784751861750141411770995449411580315678204636762446934015247844973529104730467320352840209402528897853630928632642878774477173038991962852805201322968056890810111037313471966778946418977983690082015703526353483966471960173633297871571358606094627850882203344992715537572299253669855834255835604979679594663468486167473329534160478433816402644927780569061150885724535543006954116367251715779409717318535563118340045242653645627555364129460219586317595589720916304880811758150767442050891073141890238386750237204378666109538234293280168673723211684851316051035629798557308435537590109347252762301037138835711432768667053888523655871264768786695041806942851497994722446300458815985619629072308940219061898675115404579347255666275582584311453608554527393021265328347272878104476616459547559517040511843223455816868430593701496481876380064531948004016032855739802641856370815146790408903672720264223211121563737281924785020895574208721060736869308412805443367778762406359922418306149388940744070270060)) a6 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step6 {f : Nat → Bool} (h : Good f s6) : Good f s7 := splice h ok6
+def a7 : List Nat := [3369072998200319488,3329954960299301857738138488605211957762448924147943154997068695477786,85080896432399607639446655659763572355,89162305421924852723399095050198334978532255342213,90258610088557044078440724562832831954402323340934,3783299521305176830842949803657,20041437380714965646641427480616588,6277859093949664003082057310170067517618774845153939955342,298632719882923628246965905,78660083346,113023032979,113022508692,696982703574187865551030903098822479781526,2535592580064073812629827591846,560817235500711,2416720115655295435849331285673,17039114255877223446386777699723618579440672746,49821136524815767935040424699399353766659249528866183947624447]
+def s8 := carry s7 a7
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok7 : fits (run 512 s7 7680 (Replay.Compact.unpack 512 7680 50163428351851635603266214878444659526801927623807527245578064563717877474405083385516594470659902078509768088765098313454201879269360990631982427510220631179399597122506429103521888869425294912210971865955378082217495599767489802929149557619603406686145714079261235431622664917373195267802782451812404324765496807442532079287048833050859468847161552692283843201030947269786113920174319512104462520229037588256732571042125063032879500981952371631559901632698530583131815215186574338116897033362010701597828478378365585194561611526541977623295463905755515296579480773961990024430872492068615617061679300494412006498110509639596611055404854538975585715619227385308571507333635675717996949551420932053217124341460887174975220886931233084286006766868359692699986040079721188951141129297469254726836356582300123604659276740987627088132239150859317626179270309077852902359583060139731353667834447347102877283211939173136578615798495715838747643200670799647270123152975596538084385811350415205862755292230362794389501588693772435973966568943214974378385706146468507941804185812562411884004888413208420824656136966918369839174906603548534384114030650325768151091988972713219876601372588259486938319526611428046712295234899990889836232262108192456906988909492331856805548470833646285527392319882378873276998691417761921197954095317063015494094275111920264317365073155634227894788862641650554050190251031512273620199997971388981500584096589178823982642174673176044528559877807854359094030766915257457935874575196397059575432430384244868262758837100097011520324930390890665559845620726059559770622341101691443366887804731588793089945947719608402085603519043516048445677562568737565540879509098848922418013788362151397015561800288539242876150277670709073788179812229393088139734745478007429112645944275640578921473567515761341997008662241291898739875377692463493247788535644271439808772921267212817743387248089004230587457332263719633910784531271915073736248946364045742818874128565567528332362458746809360222988888323023374507820891578100178813137199606761293586803969261220621322107121792398357527768536550725825243672761043266248349174308443194132599233792133744949840480700281162363738211638768996736155881214214393083169804232072845634076037617007942625947157932262575448234960778613115194313465285456701524202131566333835348204377286821550625104901171672385093119509632811584838040784276287021180008454836202665304597912482642026223988620602136855457832010921553557548831719607251920385661687440686247837547649194875299038831939479685803206911416183473478462128268216709227974408662613542981462862919191162599564279583663621420501615888657154691508449104365787867555446250077276796587213217201952067060644519620564410131136067145953430957728653166651046057901543277055857062890181118)) a7 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step7 {f : Nat → Bool} (h : Good f s7) : Good f s8 := splice h ok7
+def a8 : List Nat := [2535607094258377719380438392835,35569520432581857255435,4630195248981483535,302267467199971058545205268,11017896735337477802343665191865758983352361233,120899075990083970003443988,4594091676043059477,2535592586705838553247386476827,2831105750420137349338674050680969495051701503871719450623701066940465781222023458,295012731510395413407605027,295012731618618168333967652,27747594227542962059704984366948647,3383874858253746224886768500103093717062477526094330223939711656665462,50423664653801964645803071615252497631223944590523136167780728,1366713569748270457921443322851337373098369,302259497341694941020889475,166168915966490288959224384538165518725,126334916677152750571261590531020931589345016738767070276623002651138088884600102410133979,4660935751033715000803132387414696468297266205084643617006628403876946495961221992584162465290396046740824544,5163237920906666622324349234651110425215541485627559215063895341244909,121361502158210698271116306044931829904246527799177514705009460466831729615758089378243071]
+def s9 := carry s8 a8
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok8 : fits (run 512 s8 8192 (Replay.Compact.unpack 512 8192 2077901293218520909691988070297242698141799676609029954002783408404921941788586587430090479999422838332762004092138810058175975991231975639553261855032403793497244361220701606644060657463931384191113853889395152072795635614856882948334306128260065827723310876993366158674055060747753308589359039300347680659109170123815393689223050347874629629169718599467790032052615720603294708932269294120737316644262790143870337449073147957117067039005821927006162320161847755389853542858040509293266044448717354553508489346162092915190765159681516190808005510441223687576189888340444393576683982894822643270037580186206265276056150712928223798008514650128438139637962344727654481604760067541849352967415836319386251291896174494656130700621721012095730073799623206923891098515346803754626323626144986807138399527016896719184249766100398475389720136004707803711499706150965732356776066517049396435330695860662656137953796226201664414969003626413660932033959722952133888040022301381685424379098668299118098207420079293595477917780074755930873742210062918970558331006074575023934260466735081973551092738850396444888083208429581108403804365047441622742068608735235352584605371719005370702805202163896052217499462508115336970856579585727544581745794960887883313293488950254239704519996239188508500691517401470075511500149762942435377415168537408743492998565217555633519643036135285540191656510502089632046190902939690337786389887662133143466982176115502635715482452624754521534943252858592129130425412402300824873452196848008930836521883422456397992060114144048558048371674230079779833492776896640859526297511399032338768315107779553112778579137942368626011655874513639939625908508848587692625216893174567709090776262946112334867062370668500940317555876547491902591238139680513012702699892622182427136282526551832904375032701972871988351000433045342843045495782276582603795481666391638392087355124675275857663441496604947708587476086336927956007051977406913144925055952703053151879270145742605416554110591483317950034167243763122646157137759776638664055160320200951597565243957129086215035295802790256343229763650320227394043534024820398094210901053919290901145891045827169556220958410015016833336180379178673161291776140763361560330510735384190046174103879425441412796104322681964432634106428698699055849652708281178966084928629475694486993381483300370836102236216916612575930604506758724895984164688069046190702035371055594145680881490333777287888548593242370849684966408761333439817312038865715269547921503273888651550983929960027025545292606173765070134664881898060415662819124712287336470928437208771079127996456376469890145517281379354804201324523020055593023926229134421178845095057317835051964827502121772646603152748619103229090626797371586188747061143991366833821332474879940808480060129153878051144970420636)) a8 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step8 {f : Nat → Bool} (h : Good f s8) : Good f s9 := splice h ok8
+def a9 : List Nat := [295010370038993982719664706,2387020432536822460557791502958,2525669716936785051348640899720,229723062631014259792519819,2525689059749898885415436722829,2387020432536786422964679516816,748377999994423353414152644903908878462915067249566371,5983515176144661449228173418180223661521578474692322140837,28051986661818345994388771948234476040908534784757560671544353344143106726,401550924057947082891066322604556236046532582308311266066158199463,51428123608932065919053081503742597498011391827929671679222440,51428123608934623903839237410034082368507146598036622287970985,308304569161698425573057196,1911606726310196729210108224175,2476113429001218337484919382704,309517479982376745077547698,309520579305700488205836981,4341982467162579638,11419293828651806142326854143336187789579133627,2386996253282308170458212508349,309520579431865049446621887,3723874771756449871246980293313,229719520333741153487626946,50021930211587829709719268610086640684782778438348514949735107,401549718731814245379088557464319218061974653949913620771190481606,309518217924302857793479367,418007174663052839171800054588010925852290945976040332528534299338,150546087851787397230952756506437988884651192099536,4053664119340802769,89161324145565349656713957671013559690546857779922,5983515176144750674010967642783653333963704729273197535956,5983515176144750674010967642942109658992233404460285436630,5983515176144661449248113379808009806535747489545105318616,3909388382436467418,3909566512446972636,3909460959330706142,3909566503320167136,5983515178337895214263098136706882130111295707330844173025,6277832144954348963928540309537145901594354219826851750626,51428000973370932676601640574823769118413463866293540153598691,310712679785004512639492840,288967805480879485017891564,37928667783088624902894,3044796213784617712,24795396734090349028083,24795396734103234192118,4522139652303299319,3441027209422119673,4629977526081430268,51428148128862181631816626120505344586481237204232324271448829,4305896475406312191,4305718350764516098,4017487970317312773,4017487970315477768,1822462948319612202672417612556,4629977519638979343,309513052259448694551618320,309513052259448690256651025,309513052187373504032678674,51428148128868027638365949732178159325812102336310948001620755,50222797458137083680307617091047986980490271814407400931074837,393664624665366,3441027209423037207,551988661920537,3440890868369662748,3440890868370187038,3440877673156911905,4233759698275738402,229723652836803212342010659,285334240503047353600975652,295010370147111172987036453,51428000991331326386964088660303858932381924059744495557550886,51428148128868027816815480755668982430579889505319709183976231,5983527151690326721968501559597941906265554121079368065832,309517775202462693835416361,6277832150069693930249223702624889184487066356337492239146,6277832150069693897567494645742608958974435382068639572779,4629964325499446062,4629973128035967793,4629964329795461940,2900529283439993655,3909388385120887610,3441027206738289468,3440890865148437311,3188689286016148290,155537607316069944116486389462314459975,3441027209422644042,3729294964137337676,3188794843964318543,4305718350762681168,35272498801250775016273,287752387290181791840150354,4305958048055632723,4305958048057467733,4305958048057795415,4305687561752748890,4305958044297536348,4305896475404477278,4305861303111983967,20771554662042018423106774143869792,4305896475406639970,4305896471646380900,4305953663701492581,309517775202445088764470118,309520136601859309996352359,309520136673969689182348136,309517479982482315373716329,24795432762900789830508,170160331798357776193913308014047142767,30845982844473566045041,281709233787411594732610420,49017299649879668625431480976519301755970055034097738724549493,49017446787413447230435944281420816198991972547968222410711926,4630107279459361655,4630089687273317240,4630120473598894969,4630177648204587898,2900637035579515772,2900458905568945023,3333052994590614400,2900529283439928195,2900637044170564485,2900654636356608903,3981536151189988232,4017696894975222665,4630107283754328970,3441156982128518027,3188794843964253069,3188920188289819535,3188867411731686289,3188920201175376787,3188867424617243541,4630212836872168342,29517979400753062618008,2792555040958522266,2792555033442263964,4197796888599274398,4197796888599602080,3909566506004587426,3909566512447038372,3765451322224026534,3765464540254839719,3621327334833529768,4197796886451725226,3693384928871457708,269622631183768794732405680,269622632606906276981482419,5983527151690059047685255520394874158259934238558202504116,19311171596151813776082063695717303,2594387858308441019,3711282790689383356,285334240503034159461442493,285334240503047360043426750,309521022117658833593443263,309520136673969680592413632,309520136673916904034280385,309519841453954130643526594,295012731618552189046367171,3675253993134007236,286549955228785299640722375,5983515176144750674006978985240637611064812958624294773705,5983527151690326721961852336692757571847130645795770868682,3332927624226481100,3333000207026627534,3333035391398716368,3675377153470014417,262366420385347144805688276,262366420385347147490108375,262366420385347147490042842,262366420385294368247555037,3909460959330771935,3909335605878334434,3909460952888320996,4017688096197518309,4629964329794413543,4269685155697140713,4197618765568091116,4197618765568025583,4629973125887435762,4629946733313401845,4629977523934995448,4629977523933946875,4197618762883671038,6204272367031982038811424062194949577102462459446951814143]
+def s10 := carry s9 a9
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok9 : fits (run 512 s9 8704 (Replay.Compact.unpack 512 8704 41632603139942297586241863167872881016595695014358453601477949682477809644824533895148461944905137164249275270995722063764349463184737138785915877233435351423298577773902708541345087689727681719893020151488608669646199761108958011028043245757428534444608343739771621627000150957141858937568494958874715467557870783919472417755195977787110825997543772692658855497519838910700233740880013117877885567403056136838692627413106505407309399355673455631554814755530940512195063828328923129016842350576257338837381237642464078347556079204004230498038663634832544273261024001684959158301481907647944030535543689966057287679970280463226417992405851599506409800536536469509561684968876920266240801852415653195390964891707908314773200583889736375902099502573195022325775307472315507568801156242597403414862713696999039282818605780601788328440649235862546255099801754693276203594675791798451002969670755529482573649381329327724728205479172703736534455069624013346743366475497710912792872350249949559124481112632553713990084936761109013435397293627429224015782757624147231955376497907255079849616187618983992783389903042841949453425942151787835295416427724905884637020821335837328399116631720798008769512234634420021310484623779576855765404560683016890674842078122758508254042870647355640444906103040102022633762979034614508744552619083217718884122002745694195235170105508310207474608575519449950776496902469623988296468260345268359777981118732951740713777323162517938089157137100903427255088610871547424007330572219728055939543451752562138698158459470064799700715631191663227000641223066002885209847285120905760359567249843186799813366745736500094859294603435271255596510247506807995130801872075461716475002009906829472527928888236504544626328872392455133286930233905208884562229145361080624049887627193093749240800081570024020723803204184374443405336537829145963469048715024743946704702049066104985914380755396879148748633332549770282912255372235434276891600374833512591522027296587037559204205060753375387725961988824061252009155204471574810054073344858567564207361332076270666510998454015029534262482887616380813725415027407933267374905035101323567684738748694874263946032775583958376510560286006941008611254919661751296158599740896921159681917986726685365235676045559558192689237862056039326077430434686545349647809424218916208571285145461475095083575065269720964195647492643342991725822787487765470599903878835485397857951453129403446573907563866012272955790497525478121484662170563138673414467359880867763273659412331873884885625424215304089835920541441123255401071869056675105677020759437767565976093310887752964890725967599447192837973218110703909562071503110363520598403636310055101979948870620732259578811277935558492049538922869894084830392629659716508722616892085908669593796932652010163979269414083129515334690659588054312723378092008031329442558880391432011963415486940529199314911669365822453707567429058536887885807863702640907333509834820849865965139448285839474919952534856738895091343795889628079521274713490042992055348362183783828216004335082862489452344333539914314953632347485656918088754591590845835961594909062960717542151118357895229786370871138757176946418048595584039753193232783963618157510052531755052259240266694330329277619968595496065542419191453733203162581557423916922486799264036943228892743292947002022991326241163915260566311250918513743167021899886094765592689326134763432696951875801966329065926454347540523012962636034803980417995668109476905206053968171954464521801777396564384777381111119006854747760899333436226042030850557)) a9 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step9 {f : Nat → Bool} (h : Good f s9) : Good f s10 := splice h ok9
+def a10 : List Nat := [730416509890180395330949612634329367279433306596058114,265991427100947728428835843,3440890867295921157,3440890867296445448,3441027209422906377,3440868874915881996,3440890868370449422,3440877673156387857,4630120480041346066,3441027206737765396,551988664083478,552017923548183,551988125049881,4630252431102321690,4630252431639258139,552017921385500,552017923613725,2900654627765494815,2900637044169384993,2900637035579450403,3981454775249937445,3981632903649829927,3693261768534926377,3693270590666187818,265991426992848141084927019,2792555040958456876,3981393199377556526,3981454772028711985,3981632892912411699,4305817321573131316,34535385691398438560823,34535385691401659851834,2720497445846852668,2720497454437573694,3333000207026299968,3333035391398388802,3008628865952588869,3333000191993914439,3333035376366003272,3044800599483163722,22286315170952791139403,499205662712909,3729418124473869391,4197601170697626706,4197796886451790931,3981632896133637205,3981632896135472215,3981632903651664985,4017421996933456988,4017666091199177822,4017666099254076512,4017564948745888865,4017666088514823267,4629977527155172454,4629973121592468584,4629973128034919531,4629973125888484462,3711282790689907823,2756535063924122736,2756535038958838898,3765464516363560052,3765460118317048950,3765464525222454391,3765460127175943288,30846685441210545349753,4197726519855031419,4197726519855096957,4197726519855424639,4197726517707547777,3044800612368327811,281709233787411594732545158,309512757039468324679853191,309513052259431098070606984,229723652944902799149245577,3711405951026439306,3711405951025915019,3603317335175963789,2720363305428264080,2720497454437573778,4305878894226121875,4269658764196848793,4269929247278507163,516831403189404,4269929250499732638,4269929250501960864,4269929247280342178,2612397857966007460,3729299388222612645,4269863279802066087,4269863273359615145,4269863276580840619,4269863279804294317,4269863276582675631,3333031001673376944,5983515176144661449228173418180296197218401362626518852786,49016956322977064986418083872276542780364357822774838217811126,5983515176144750674010965208864734711983884244934288352442,1881896159463470511780524860606,1881896164923706841170562720962,20771663609231055453000540010456259,748377999637567859472864025221450442425097258554762437,3441027209422906567,401546906197834117296110362046639463441035098318903146761270731978,26947572433432876295244459044716819971250124957849215386342440445552764110,401550923739164057108895074441918411010468347465460303049803048143,6277832144954081246095800527359139164695208061322952320209,51428000931463833478792015128335314218418542768973178043507924,3451274720301626907270435161031371014657627138669596665569553624736985,3289472255572608040039807420195891932803494836121124488487243430634858,421298183630551731531415610642327216320214235693779458882148377966,730409567400471368313986012885289281126413196287944051,3440890867296445813,2535530924108700968303055021431,282921554708838234358556025,421298184120974250217325915944315083902855020777638695618529338748,3451274724118153802242844773821663570306077981612550085347258940663169,19797493812714249221989584929170820,32026574447600938788230,32026574447600938460552,282921259560937452515370378,28272842541624232843091336732718119424540888787996577434608987661258335630,30993413601521029469508000234349967,272507236105151802271970951280308168080,220752746230995393477399946486568481676314638183948641358180148059618277205393,6277832144954081246095797606682227331688467873865610962324,667519686652966545288088527018457481931346057219941781,51428000931463833478792015128335314237764012213953859014239641,2535530924109403529844924229020,6130712573030955915693399212752709474803559674180390495647,49016956322977797521497826991020154407825613885147093549327777,5983515176144750674010967642763845072160500819112202479012,29517817290944800499110,20771247579154222137088989876889000,49016956322977066592077196641651817253151179906666065831011759,1881896163742899047671037568435,1862084287411054504755952756151,2535523666421118062492677776827,2720497454437574077,2535585328722621186348775056832,42186763143839498476838274482304116327609423543974642745870091261615941058,5149762884086616146475047370962767995455561402722285970492936690738634,34387469458657462330828,2535588959633159713592530445773,229723061982438738307524046,1881896164923742905151954232786,227300783124642770018182613,1862048015355956666083925435865,2476107378319372179825831060957,309515561250812290309236191,11419277493765071600002292843221486669621241314,2030448968458081464560428918245,309520136673901510871492070,29517817290953391613416,137392573159365415312520490496597586887562333529581,401546906345013552324784152222867959913974192510449923584544351729,150546087824524928441186374416051691823435850720754,2900529283439928820,625340748738381273083874707456995021039699927293734401957149156854,37045368020694919947767,19797969231254556551315487793751545,5983515176144661253224863267122563093983603916808758633981,2337458096429625962534498346495]
+def s11 := carry s10 a10
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok10 : fits (run 512 s10 9216 (Replay.Compact.unpack 512 9216 50347454411621967424464585238363480589065395603292340037553894888058019357722654972530782570978403228868210310773506959516351928253492836511653357409472559771100807430187376624972181113876314275448504943183214126595942221546811577589165731234909168038193414910225424366772085066339618943361933368265855389436497171767660995016889966622129622293855498136060608056893890826038255561518616528497993614497480462661797546100869009681476400743941632747514823750781678508886261763757052499935618818211783927383302387244198554510492197414729124523222266505346935832358451070081946193385410806533897764175493401863862718135733048588199965924324688691662660831543683224652329759267216841004100244103100720129665150854068206493149412565300268718825001847919417638513250932304964390962651261193034979805461705229089822513845758867600193545166070217715174405360633954128815040600900794379384066978415382854306200431572849429225272894324945711418914415767999503784429161021249102752615869790630550321776698868179986033074004544545997124840213494274629704556656039033565078429964490487067391948277503714126217704807183097686965372062772688083698472999442308560351132641052732739710016169182697970904362708413064361695130750263758563551468799787740533469539610417234246283953305107729280310950870064279035419394278424149915670272976902888394054749625990367456001416309253216252521863898901669354220276990339480382088046486358430653446616450333053977523621072986909468341771455501699882988961802646414688442525402476058521607286521224600458672860163939395956829138360441021725504948401040425583707543779175687575751970876610514659995879575539211561322492463396339716124390278934268989927560650129099667152242699405542317449180260057471522813089946445608474131672705193050442936481863977567584395489500989899630336015853388200028214647919499053603120225058048757830480080158653108500234500103672647393439721861876861487062038338960025604907716191735680035628526647621565155485361001986589136943925784241795082396478406072318393333492563048314597565128306636326833299884810721191274296830722962050962382476778330620970279811909884082338415619991753548295796250868486903483099613710012338258849083107911210754886497778091167861693759770557168052498712746475427760272385928631196058181623301979329036649754386849425403231890664729564218125299140974062510152544058611777135210964393910105309773215497363894076337747441383174691713349480557885543859543520058168563064475089420717695996086016715877209532509446264454830171912226621142906494146350402531633746127016157395536235622327701845196147552654229736052832002621213509984225512333071706965107732659172900762420158412497960017610681303315789870966864797457112289749951929551581870507590206542055366973651401821885335493925323805060112302577994536391553096048384644849182487626022012227750310753685667821299444300686226272849401912845694488118203224315964908629536328916824069509518439713661637303568146916018917957247010350999700247801839261493924689076217303332454750728770027721799542083171902854481333086737206976040286371416093758003824371115362694692880860446023852332694574649390368248378525763219718735386666676898663189890704369190680671690914668884762298222582994856234335345991487381063530134087378507053523459583794021524037293974111473011614567297648507322581122212484733613793300547670735569963374408349197856801599856907575230772)) a10 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step10 {f : Nat → Bool} (h : Good f s10) : Good f s11 := splice h ok10
+def a11 : List Nat := [2416720115655295442445059106304,625340748738381273083874707456995021039703550529418383692439365123,5983527151690058993214821318855556135309640633060625884678,2535528505667324441010491827844,34978954355660457256649,6277850113386318331695259366555973620408875694267600611041,730416510648449302848709828671855119617978909865158403,2535596210826101321869578086150,309512757039433114537469713,2535588959632727137108580509460,89161324145565349656713962515128607489870640588567,9244779436511348947555292360749444049354013621153892312867,23192470205818895262491021030537796769904043309103616720640682618794927689826523031345,267190907484909716280059698,158197117884052433775464976038967060275,252696047710892739140265780,3723878398533872699535383078710,295008893182348863132575544,3289505170083765941958502802370731256647430713460051979825191857301305,89161324145565352009483401811289517329478574810939,35274390524226546739005,2535530924109259344278977390398,625340748738381273083874707456995021039703548610776853836353906499,284984815310258791151972488192053795890586453280554830447107898012537035859789,108808341820198209905665870,34536232504494134929232,34387469458659610208082,2179001770810855698305116940115,1393954771863897634074092755591452001970011,3451274720301651427198358086033922226376650163206187650733425564723068,208709727993247201168622592194142775183,5983515176144661449228173418110957053221264999308931770265,1862084277966033238266397730714,2535523668783165995058103527323,28272842543267929595112751410813147469179682660653225801850001608422598629,302259497341679523966363622,34536232504485276035048,158861893953037905714242434320496469994,37044989691937402333163,262363025607921848188020717,2535528505667324375039793309678,1881896164923742869967581620213,89161324145565349656713962515718903300229346240506,5983515176144750674010965208864688771917295173483296073723,227299749728535932530731004,1882536957817565658259706904280286120473060708503623348127591439701595599181588479]
+def s12 := carry s11 a11
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok11 : fits (run 512 s11 9728 (Replay.Compact.unpack 512 9728 13724180453544644089508626721389657535977654780249056758084683996191990200749461952044984108878287954491820675317009525444699516050155814733268051083263828323946154303890922377725016546735390951836654575225549024562186787349069093540972754729233518889927901482084968709246193715272449011233558120913584958157743971149983025572504682318779146246816824583992213507435892171468872760708841262093145983000751538958877403810725979886417117029743126191022818746140449426651084243116466413104977718886090666583181773528819692019910627054914664748881393987178097612416823811661066246385708824020329972881561646438182824187516289740870508089224638711152556300889102158112169740277679346801604719266553642920158549909449623670292985354003592050619268247331264928822554019829592553138574763686623062979818814868923373028139181873791677467508100402832709553422805651565226074954945049611118288354133036975530214076397460442558530144145523492973014495881213446630365541676704972359591983071063478958927161639473355482952472108393374405206481297280474706433782532800976643742789538390589482958114540055833627291201286852971846924938017085269057398514964660187404664216065586801802800220152202754018932274889202615858242291533853859689988281038390741778925872195006675868565788834661946079841583260355087525163192010535727875767356333861027633748786872667876297507387296079670479404617175637183477561729378419744194672317659915508186459372514828009018279305436882922917336408752003165737469948062975339979041484373955045662031663427714311556461985267897880183545579527904657498835044145662815481441041152504808246643196014149277554512013343578617182497710737082236543150218643946353648282319257563313340022889099919144682325113757251010045293369492635996319967840796955497817862560046113211838705591808704193166794983491465452106469245672997585964377561312830799847003787324157181563090744856251545779780814193088280581878932527324115052335745731145458301125141879536433302868385716593670970253307712405161979780188965388787106466637531740873051377093347361152095852254938030445078211111067477440940310235558530531874903607207303225308237457260352725723394935259501325072709862862990301936820937632694250527299133164238224807977542312725192365733518827937968774704496746018456751171610493122693630223809065494293127109221770464418824876459069423016554511468638496872069781784934768724303880247482013234189231335077187651461206715674036370862247749693448054975300588122561031602321523741493318379211298900533749136992000392113525222924900814876872551163554120960615565042296515754188138844819901741670938086509777290405206206363972155736390063953597252473198791001490320615725660509519803776610228476884117024621828333542906812341136874590656191982267978261034834141238965614022877809920857988871423959160236593662509561697913759569562005779649266484472887992489255544818507091888499845466186155067036981633035719241442823429715617314497240555741234590159009954732339679431251533432690449626368144217761702)) a11 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step11 {f : Nat → Bool} (h : Good f s11) : Good f s12 := splice h ok11
+def a12 : List Nat := [421298183630551724589193608561672749410121921400754757443462768648,2535586537648440792181858510857,170161549357012704612460995600067209228,189992290885730585451629668287591857374761513723611350356067386111576850623257991168534546,32616077573839368628261,2535588959632709263450243606648,50423664653801964690404562674088085590971843932976347941316731,3109852876785516261938761738364,3050406367014830200567182567549,4159633293247806316026236184707,1328607261564712306546747816347931866179730,3451284598552058988624751250258215959298947327047786852767664134039699,6277832144954081235204104382786216543296730819241809160516,730409567400471344387800731395451648765277633646569956,20771168365507377988292199976937957,730409567400471344387800731405130139052065157777598968,49017054426644963718637611893765426202908603882390620197497338,20771524947856364240566531586009596,876652457597922720312757230531367047539199]
+def s13 := carry s12 a12
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok12 : fits (run 512 s12 10240 (Replay.Compact.unpack 512 10240 134608590530258765293441284944737333137964574883286956663890816222914017660176710050067645340226643293740973194263530038538150764229085844741880683582327046298583107075725088538378213297849436814381400881159753589292676952976776964626064792325322988528558442547862941020792753255797353870751487500768012364654819537209547458325183812744932071104160645223968531079108353754207356679723161520779884842495074166371244227172143866619640982649144997080332913817504885011574128435515601301449125010431735196912701301082080949737331592503383735778558579430040691845148353165163601255948222759992670608289240994187599132018011155437122882929800405905841484923514425634146781863511856178201294143958049613900140090796840639533480664149821334411491457614221261783118539517155873833634153353827040832238108066701728842570678436021221978253689642139775587842344566653687143855566510612860775623965304718553168381348944827099593863076162496986450937770971157268205034161465385106263208510922878403873582509924399490384905786639806230417465481526977862518835613755185366027037460078111844013891703176059436546130613415130202645857151972421402124484576480540261053418259500002653036389857082714516372748951362522895500836450813312894093956018088255007444628419668299478896455088231165210374523791176781358811283560958784436504204587475243871414115484476152406326527609073928184629580655865751540730917976003526572676629644056398574556807723874640958918309566010164297530635227477308568131545964915207539131945215788940871659488536617022364242842498174468820550002504114526033566507753755218898048621227277208445617663240906381257889824965343596491824494396751313050806696503011845032453469824019307769472294266055717893816969665858423915894741246353421479560032546966047477240677647765220727072420603249919619048337882604602053615094687628254759733596286048690180151801502252340150770716649718438800187485011868992078251395064245200750845575128499693319883644696301107702285326713830533040838603286162031467123877874364418832127412377554774675689553144134905742782400231581644363224138426781190580563959813428619776212533631931721211409357902659189290820376993974367689102367906574633195419618408584349067308471324774911404944800934959970354024609396442326196163280457978867897314393472565936595972072487644744401797756394330808533423869117315974868480571427977839836216793397676991912651595645495028103200361284699385136634243428954994878066065050660593125639262650498047353837953236597875126830768611908940664810912310380183151359522219841887785935286936607880618369612171328062196366750881742337153770905164888797847875640963892940427337526658930581796662813448372174757733573431745255304300154842641078365497079860926565990437710776465779459919103274682827023531835376432807846021364996266488446187820973367185807234929782982231067867952077755221702062584138239156390650441106036)) a12 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step12 {f : Nat → Bool} (h : Good f s12) : Good f s13 := splice h ok12
+def a13 : List Nat := [89161324145565349656713956469171343843417679342179,19797711760281665990636342759828070,49016956322977064986418083871546247277988479631432485090241132,30507051718885703715301507659999855,22828256841995127002848183888249129252688024412365944570435151509661370299905500654194,3289480484702872137738859323206636944680511338982449278883125913332351,285341175325743610146007683,5983515176144750674006978985220829349261609048463299717764,2794063140243796513225590350972093270412984666315664344261549903807822568352524945,401546906197828116368736948528866414200670238696665128074478496427,281708791065553825703373484,222464046450125795954993839,139580948199872560914983938863892671152,340166982837417291739261127099983548189576689416488853433031426511138001398462,262365977663489378460871365,162183666086133994531382759220786637511,2079920626715974274815047379657,49017054426644963272606375698850141275861806722804205115812681,413070660843945693647533954398635749063923813822690983650066836322,2030448964324785707397728316261,5983572049020357896579045541203850367717943146664617192295,281703477394408096768469865,1862039549481018454117144996718,1862084287411270677538066541423,49016956322977066592077196641895275507538996925984962409016181,16414742387655807838085023781487011831444679542,3289472255572608037046652066936762228407557332246706187292759995329414,42186763143839498525890117564985015466810341749194980922329987560760028046,11949570936150509234113967745870638427098352802018581579217704364134502766110577248729611874544639]
+def s14 := carry s13 a13
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok13 : fits (run 512 s13 10752 (Replay.Compact.unpack 512 10752 29583514609615012395298921296017397236460317174772253847240370837549888921128776044927396816446435753958571325579617176395373698425460118136248874101367125203481769852114476075240677329066696606880713188682425321643721818321874920278460115758439863642042493535923785875406543892237912472554550863369172562739839405835069122559348063580231732945057809925112730667310003139941045248128057004240161331476671607378832370431557058316989789730570944829784108354508868341741589841869959920655450361372007268391234596452561945566313373340480926431843215541864605665265914669308170163640591641151518089752227097581144813326549194558150971724920551385304769627379785023179146279080672298682945461881652379590820499850598396347139578862808270522563950225335131929930642418738880448971915767407209806477524718804657972864803707660754958671834749899745723392676405873167402063572193737421657668983935489864026116177296786214993428205028671068818834060627426034919261777018314241498253055225407319936304606677114102882067525026750685045778446175447587180232125257011622375259070155951597811870820125960299767908988399132524519893938935309595390643329641249484365762702821980095944266066603234164883222187484725355789455244412853698234427882994799285909805038671730872257107931702687414281056848211713747986288975354350600091987983809566320608174449774144272170323718078613731100318025391110237356219684339538879348716453940745598060533485181968143606765233562021635512043515558835973477719888687578462052424770707380221593907672360031652635061597780554852776317676903793925267481264874250329709922431756427289688599840302721717405240363860526414327575656905106049923629308065050492995564982733319453729815769738602185232760871090199994617754563525941108315591077843611800072686185696169786050669450784822095709752178161556452982853550321724437435464614973806130603168416691341833430565520852426285975317596026423784212803479631950119677557079949618379815911305565615211866388932621644265942158631434663849997338846393510713337113251318168215547200693955963111689993575148764420352542069819778862133230015026240750130633073832790245306956317691101850279012617324590316882761071608286169363739191832983552448281918221420072981365355611384276927127594198725553224696271232666617299740359432384871281084851974130544517676796071611962895908421847910875996222542666371574650275581759146618026059463004590792601094737847091192624350387133589466944301265052561183120050451258120149995542340498970138916156601502429486366708302996941551761759169949654776385393603706758016552479885726317847299996817334358564511647181675606626462434382165729638059418274481863200942356693583407365777089924711485578038348077975486458269639615382236791501696645767101601728922117203809899367982411354234762921607046822961828344022640764734829749934357371026129858979037118594494867587436)) a13 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step13 {f : Nat → Bool} (h : Good f s13) : Good f s14 := splice h ok13
+def a14 : List Nat := [114737691882038942499412016254171434413779380251666,51428148128860719773247564730826555719937248088900137439341693,1043083781081739665498288990662358027237661067290551393600296362141709909191535822702704995458,20771247559810670703081429056564357,127329563120329549011021605305463626371784798253241136914098677004744588063977451820035211,25475964284228668315065507451939980,2079954477524385418884112395405,5983515176144661253224861806482003257166797972495043275921,401546906197834117294504539594343280391553349362077840628108897428,89161324145565349656713956462087613972926945963157,302259201455001486794632399,5983515176144661253224863835059683314347737479289238334830,1709659700647402259153704159668426920406434,2832579700150223467455416315299,75109252228188723651690083224048446890,730409567400471344387800761120524571570361426909212079,730409567668200092747965652565234043323548288420818353,5983515176144661253224863835099366312493245146373718683132,766336931757089994528830227526780976216943766547607038,144236491737082980606537686809939160575]
+def s15 := carry s14 a14
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok14 : fits (run 512 s14 11264 (Replay.Compact.unpack 512 11264 33445407279787298805796826815428893907328585499600863336717337088492976903466763059148621180775412538041500477419156804786529162416911288053534801200013946584570058304959867032351448744537679260026019986448451966047235623576512849363610697829435172300637413717305480440908224834032964813321834927273467525149524388458673715792615192361863282172845186726736213641544893384655644071106165887538703436654967633128283441053851596251366208767717865139474271160240330392150377132011782817342757582318990031774162246952382257814509647225186092520347535763408074017383911022294024566174060518080862895221899508160883974676543034930739858131925120642211052624484441956669461157325930873493507185122802959893280975319721813710527075744750503406274864777691700422838529144531660876040411382966074163932058310812731436485766971060232618278409220982922167759939533350499301522031070714327026565763982971902937441203384594774366960590359648655594839750378545851800688629086207720284466354176224093459720012057331853215345490103438949155757530824579616410764954808607404452054304418224175613243649157048866299422943985833397952314403812756990963762324746138606730403479106297210405333192105283111927114850686907051024807244200513891954930966351426923803280739221916803511474550104756914398357492568795831274591188013449662107251723957524531710605725550514538099517014551559803619405621494510560708845223623953109325758649599831967784381583080050050664384668841016425554922747862423024025135185144074472083153708048718092120962629152100322794475398965079540735781951463627562546408274801471629341586060245847689534743831763634833489017661935280130619394142559160701066224142731555927903418560101710715802090353216207713837936324241965565169288629454319441613355577247205279986634782536485436005362448801153690910457621284475053197276492659572982701983349485197436501679519208024489355001105129817604935111528789008541833293617926724819722432848643443569360277090835419464999038995111822806356290703011492862890826746602481782670767047312608532259375092478690866461120745073070749749817340529012184754216035595710173574450749513967024146902649237762903107226356807093662068561157259632147774386829883051449638390740211343543337439459698853188935729712513544555727279758720240165109534064636879346482528359648929941111953401737161103969800747040602860185255992243018674930085077294619681964440985558639481176339280557697828625458978053218538262665401919834266026100348497148167606764596977274097718091278147162010975865996494329904771797288002211933814552367636218589956541348846614320222943811107924704124961648611460339149745378820301498100634504642511880442665877255347427197047317375735312250454849884408451803893846668489259686160408674377755940381280473741611694444057567050476057074121427051634390133082878734521875267874429074196793777708100736047683197837824157149086483341433642684)) a14 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step14 {f : Nat → Bool} (h : Good f s14) : Good f s15 := splice h ok14
+def a15 : List Nat := [35274102256442298281500,103893610013,2416724951358573955940830981662,2416720115656250432082638679628,286549955481165002611764813,89161324145565349656713952843131754762478537289302,89161324145565349656713960097572116165791644003927,730409567400471344387800463977436671783610870586551896,9318303298032004730163137725785473089618845574760288366174,730409567400471344387800582829348750503883724829896288,730409567400471344387800622453106874609361559292358241,89161324145565349656713955253161884432491489406563,730409567400471344387800463977435491191990153175248485,730409567400471344387800463977437557227326408645029478,605594694050526800578015077256336387928283838566371939355024305767,579266621133387503903535570324783657609966683520765477346773708392,10883950701362957721766839355420761312319123050,730409567400471344387800582836602305421571499878133356,730409567400471344387800622453107760053077097350835821,9318303298032004730163137725785473087257662333325465759345,61873098219147270269618765416859894674829054593077614673276531,76737275128542930318381914773125554202319647454791975979331189,9318303298032004730163137725785469461808369062745029357175,9318303299128487889890469201871772416462146177942112054910,9318303298032004730163137725785473085044053044480319565441,625340749204283870789974020304338565332109189244202632657926762118,51428000931463833568016797920126067969482413096222857783815815,2786652446532608276714866197296036285639288398318268923525762872193436691546910347,341072160674291566555858197140148104298460041706934086950618111030471095627404,401546906197828129522296394885086750738844150863584030310446018205,41524289897145665495515274304197210472360435680129843035009948098604445342,421298183728655391755033936423399004781054456090887275952724651679,730409567400482260011104171281002131735035807741652640,730409567400482260011104329737327160263710994829553313,730409567400482260009643837789539211464511605649059490,75532071595348687611725443203382904412690342012483321526628004,75532071595348687611725443203382904393343986979671914421563045,75532071595348687611725443203382765744059587017081125719649959,76737275128542930318381914773125554182976834340957909184032424,7552868434954500765334321949933840188343273173674315624105,7552868434954500765334321949933837770344005917842288029355,229723652692652838015020716,75532071595348687611725443203382854893876302858680356077186734,75532071595348687611725443203382904412686800093505981216861871,7552868434954500765334321949933840188343273173672167878321,76737275128542930318381914773125554202324074709398463290683058,76737275128542930318381914773125474954814320076620315640082100,63078301752341512976275236983113950201966408508430000684084918,63078301752341512976275236983113920485360688933216879840669368,63078301752341512976275236983113950201966408508430004442246841,76737275128542930318381914773125346200587753659769321908219578,49017446745503424940050668266835743531551311261898188287520443,49016956322984739743499907645487044633854091583013864904470204,229723061982396948007300797,75532071595348687611725443203382696418208461216171102193987262,75532071595348687611725443203382755856255308389029105797836480,34681896691124915351233,585848639362672328072155447062324625031866335691996261984875982530,585848639362672328072155447062324625031866335101520305437488852675,559520566445533031397675940130771894753172933310078885811089977028,748377999637567859469943348234662559111262497108012741,63078301752341512976275236983113950201966408508419009325969094,628631757853023685168184645821444540055113112449783136056234618568,63078301752341512976275236983113950201966408508423408177786569,401550722871908525466842683150844080523495527356807765996828765898,372364058473490014717521611,222464046450125795954994892,63078301752341512976275236988225137229127258021342513887850190,618758730876919332005937256639174061108907308989638842357314891472,401546906345013553057229892858288432072652584403387988291512839889,3289472255572607929292693082266794598632911095908446033770386333511380,2535552683002224381966991666901,401547910730331071501325600977371699998995435809114944975882038998,2535552680640950998165506436823,628631757853023685169790304933549625830471486630057243792628395736,3451274720301479721846900227533401133368707607144146331888803407343321,89161324145565352009691376959064099041419941785307,421298183728655391755658368204578244952375872132424721774349790942,875220383117023,884016476139232,58736342854866250903265,3951620676003615913322891587299,864225266839269,57998473091917868838631,58293620997097221664488,4169529558678970041954773577450,5983515176144661449228173417932635653664502419712497299180,401546906197828116368736948526207309171953195250244790701974761198,730409567400482260011104151472743575338228809919770351,49016956322977064986418080547908360211629762897862684224401136,4233113173648848275879090105343796935798494662271551769666791494528755,340166209693550035937637569010567800956655117312270843566404197983866558754550,41524195520878289280381451723075110668687954465094651266581722736775540474,15543159560587103150759473303889602828587011483741204681093442361522474202136008601340,49016956322977066592229643808350177385721208240290310984183550,579266621133387503904115395177694267889635800789976954615488196351,2079918208715662214657943154432,9318303298032004730163137725785450116634071987243411451653,75732938850881061396168188465412327556400457469843663661969158,3289472255572607929292693082326693599076700978954507361674706593656583,730409567400471368978600010853915890092175702484725559,730409567400471344387800761087878704320184789578428218,9318303298032004730163137725785454949238117295190640045884,2416724951358573953738854772541,76335540617478182749692427559623354393564585750243985775800127,730409567400471344387800761116897794111517539385094105,26947356717650805039486173732301327459469839049952736849049964850300465144,3289501876664048049775419554406591056215721315194337936041489239781374,3451274720301651427198358086115589994437675394437397556517049935474687]
+def s16 := carry s15 a15
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok15 : fits (run 512 s15 11776 (Replay.Compact.unpack 512 11776 757007972587260657284239354858647450552287277695995324034569756836039536680552082264925662887948312743977536226374585204012546571034891609249228947933354714014405748690635717489144151741436815362788343083226409647690528068296774602989837252309535966321806308857472190597009294947598852807218494715972379589687396399158342367747863291418476687139525159443610751578270348210264638243950850588345665546204553053001636583831350812402083320526342766614657558102389561634880467433189545304835528717663628293680187981696932923802456124753106807335158312885454876840711850466900945410699931311389402793828637300418442350216242433723792254883835593953379413782232567147917112454316611487444018936579057913309316008807346634981908409309015538720215748657185155854849324566111150840421654710643738476268494622794518402858711385732607497304853936260757314841868131191439777808544234676441324949908482607749122902097343668516438357849997127432574651745821436386224694642905211717208135303406254755817210031663481541919880472806378435815607425160990075551639535952329200596016196799911923339178163859819371571240500092054340253867710496273950758251571780883049443146449539834413023338486468923286395284131564418188509216242264824982748526281588873541612947257576609763549273569971230270491517066645449972128200323026772058522081041292582990175578917156716261180849941413811397900483294412241362756553947222756752654414025997191785916585886471620997526116658838529480947085964640460225989553781511696742579516123407420523021245669644327657994882243836061744391015326683546212356973656323848979819235339748017706367736853443237433816991466585691758798643177968743487932739881306059987180159417622395619213550515796542616817129887166374748913592078502689341655432042416038662729528631271726688397423931222177166212086819751776738339846830608485937427585362411340436900778145816478574513299232754505108255234444167001863079702093146304394690531575820517002871235853402067431947715948704347292439218949454482150685769487536265494096835620370829434758036981481058707259906913453560535452417795170313601975167769181807963418876058631853410483519227787379832121488387246559688611548751097955614271297456256756697011819780721803542181239112452378197614062916761121207446875199539016429559785633902939755870644205621849616118069493370560192678678699438168898856971824243521895422054063054026070671778397852508466535710229715592105189144315019483058197562791980878274975131945846107434880448798812637590597079803904144510882769785197317282669626093215500391731858614631677510375680818723068969354490573700948233688214501359186351736989261987667861656146110044381388412632414611186058982944338914775046430745731250404257000427808530006133103673387666036911657003313277549198460634144168542049595679112021627705620173644968916852195496218239683184782031808658786786728234370575648854479260734590000617665151111089362607445513002241254601694346399789052322849336178528607519144735736058143423188976918597345467238988395634949166195123519558941145717028623952329665748050214698569398067353783830971148669446877922284173982659249623648310877236811103752862987333039322479516955275108470397507633620231140848322176241721549967104097634359971018652092493665676440970250991726593509060322888548675008197)) a15 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step15 {f : Nat → Bool} (h : Good f s15) : Good f s16 := splice h ok15
+def a16 : List Nat := [89161324145565349656713960093735193398460057268293,89161324145565352658520509133013091477435934716236,5983515176144661253224863348054071858888751449421344813485,76536407873010556533939169511095923016979249142286892873429457,1808422781491547129953427088709040940524057160109534683974702689230375071991607770,49016956322977064986418080547258956671644167256329485963637243,2608814794603731097732170447388281244511515083997669383618842302524185241763852799]
+def s17 := carry s16 a16
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok16 : fits (run 512 s16 12288 (Replay.Compact.unpack 512 12288 2016622392441332960487024075389283900634183407176101344825895231814387182515156195340436029115691925486603656560506200805560730609779951295791497445037605843802548337150809015031038775882879048459992709220898376350735718462380233190173415334735563973611760736931863553793586879545330516622868674699271516217879322552593374998647960994701938282577775166653967763776950281564515284984943275740676330566995470803676539765367323433858720326558499390483707390935998789235957937224106646372383529862023681506695113144973285515688591581993567425247631625223655820121176167799331187693175281101950080369575192744967578057450226661222828442278079582919272404504004181940166705385163320206594658070249391580648009436727467944234811475832293148515397490918795267495051970711762592107696896717524445867269334203392091253139287422883126205005231890641250916108130871759116853985280508542778881209183166515773112311294129626951702916552693463633397499227631239375914924390703584061024530187382956988623710016522739154976793588697006847588104176077556571179350292742655459960886340229861682365223768234938411491950730732464062619720012995055197938383841361755467306629376317399959156858685102998081402092008191565270063670016327796495604898456284146059638865633120014548431583328399930563035200978639150740780317671006093079929305097986620335150505542994270669860929454361981176916062366086266751903401401947782722677465114841159160265338279742299697725905045343896532590458236856789953419193088366371234709138664975878943471206348345841288583104091686607910338201585145133038767712065547664050957354553591197087968686739259095731146385144250093068121362324788524065478447288648565330148182408299927804276647794936295364287866432694182642198076589494206088859279225010654385900088539086554125548268313700033408551281028879259115986366260053430482162521208368233679181010443598648162159239029910218259489118015489908735679697618225681342658943846743524884675223328936365792217162405780457659465492290091939417676089267612719422193278812313733496680042050519209485031423964820592225304614397709065520902332204159789341895395369447475784043577887251564223699626936620919166406405148959284073800355905656842377432654953384158147784236033896859810002076319362812135988309894021669079167673940554579105575955929153706777316129926284118270215713866319041660629477839077178478293156666772379654328325236604703986040019467649102557349569677681015615232342870606193510582453807879625729491002532402864826478564547611176551810461916829593475587259879075659102058313164071346537924405929760508335962592866794569239333771168286992717079660213540088141064899960624099822958614276180405199167614851072270517883162202221906738665865438009322348796969517217581787041898751873834728166750983316641019366281)) a16 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step16 {f : Nat → Bool} (h : Good f s16) : Good f s17 := splice h ok16
+def a17 : List Nat := [10883950701362957721766836403941709518790865491,5983515176144750673995014472915327810767234706502134411870,1393954771863937306192054685680561054298722,2823695056708949137514133891873671951496495317495701257451984729903700689187385968,49016956322977064986418084536890540667986591032250849580429937,3289472256979218276176274763923429394483982942562830313386598225293948,3289472255572607929292693082326672995312361880120737305414592214479487,730409567400471368313986012885289871440253346665869954,49016956322977066592077196641732699245523291884649722218951299,63078301752341512976275236983113950201966408508388219242001029,730409567400471368313986012960244157700075893556130439,730409567400585705850729246404054884823351188047934095,28272842538330411390706055873885744952295448133886797188884221790216139525,3289472255572608037046652066931311727144532782586425355609841928647592,6277832144954081235204105680860431177003637951861596500907,49016956322977064986418081212441228506778046292523509762372544,730409567400471344387800701684890706006225229785740287]
+def s18 := carry s17 a17
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok17 : fits (run 512 s17 12800 (Replay.Compact.unpack 512 12800 1115833484472038295112342881952846903927798020092776415324825062605392057530699795745479598265324632005318234748274029782495649044113818278672543726806529455456921944512494599739699496694534503269201819361859703804491316289485246746326759602771675887964001188412054866453650596332377754421837194641979710422637704653261918961197144565843457813968732301254345655165766854023171567754287334769995005814521809781201373841260504801981167990495081991590802482627531421825770002900588088815188270082825150373787282443352243153828837802113055228668881076266705300757208936304472839546914517587696607600713403202124735062899201628765063256726385406362612809854570785744549144084865916629276292762766903774135066576379944503843976047675125499629543377671807194155476742973218006323683652965662258852926597626334181458768401338592050617627878612275319965146144258333601214167481223531021754194719593635076292656453910284874265919285389272204480884304874915333906066933168253769505466385637901049905626859765477802583964981137335018940694194909454488410599681669291092366120964855174827864131886058018942681199187074704618384443153510324540898167306578346765982653459658846468763390383911488616457818872378630504471021676828864556975314278248911448904321074531371252364056099321870646138082514051756544119965780911755620173410080400015801810035882164774678291268175655424523539648896066584768113636928752645470185018366769449013020718326760031917422114495286491139764377327615097275300611439780443659093691913407249366518996330835975223236180023240864619452521044204519832129885638121185445006787526368801820443127103378481191530226803568263896038414373572720388024907621136303785676147161743746234722065371484782301564478824729777179538670880934496778829981555586482482818692867076639684679281914234932417517169724067214350595936345731367608392403942982340617330421022268791247603458084379062710999112109291182477216608736902999728880342545510140045438516414997503688524391761366002155180598320657770453894504262797893796583849393738643950106471422699528443533122207776678636840267012906303029002672849955514286402345908813371422549605215929501630426040157730444931203694014878286769764777275229686392047139812370217634442625250731938522225976298145457580466244169214563917608700094383624539177353666284452220141574693485501524698277270697367272282089845122486879579784896478506866008499598170897842159357525289359054339391629006797711894866205675750895431336716190461276805429090095188218690238453933443527533202123603652751951886482700007055586532091175981501903203857737056360530750075119803338474859598623932612410777281058420440478494734950453101678573510254339111184883563711512575891694123756639211576170602558358680133073465900576179017339939233519079780903630088511987233913218810322438472652141325740881873863569080512257589038749643250233975833248593)) a17 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step17 {f : Nat → Bool} (h : Good f s17) : Good f s18 := splice h ok17
+def a18 : List Nat := [89161324145565349656713952842393884999530155226377,89161324145565352577390870713536289200001610822925,5983515176144661253224863835069646077487507956128566621695]
+def s19 := carry s18 a18
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok18 : fits (run 512 s18 13312 (Replay.Compact.unpack 512 13312 554423674855151838109847176084362812567301403312481306730266027207575355042365388484998155448468939631452368484218132959321195435690654892066517730645745461727764204395404509797026139960306874933798549822268822355780437332821225452980851492918037286819002726578866999437331179209070791305243488616692042130750732716369490732312853028962297445061722894298479267381588022550891596539492204948045751252169526369730251469619624132821737428393587435724148985696934852413793309708101853978212182764438419478811707278119166595852843502316520590608291960994339707695708989504008971052875123232391245998801398278257825354032603235919447307467259200500728689361334363592364253520845542602805031728705981072454659375640918115656504198882504749301804033382882641953250332340684110141697339124278429552520413364836019070618350782546236036794744315822616631559461370547966641311551875359624940683817290940408220085656071712685701217958738936534181244091444499438837063327247000513216463999858705602006889929025500933873140154769236845293700111399695007564326892524477686045163040160774059016298173164193807551364400707424448312966323029417859447919250427370882694511597557553372336309578368243351845189330147427492530820594412471264385224100092917130559895018844958291794155914218113265842812650313756723806850206234700293376308058626204739000251809885002978641047424074882823089784144454190288717456491029825145087760015237566443484210335167531912732970675379381783842355549226506228441728244275353364482844054167580121509764549387206554997143974895724068782054711992423127040138185313240368293195056474697958588191112823064630731026046827569013478968864950963396432862929836550783693373120323347274622406627204981779613867571380542658399222718485210038115086796529377001879546961951119505917673184321958769911812351799807190970456004277098156632804876772577211261326890755211382800209292491739111646663953524614120467455974964362129980120674834112828914739229556905399234586628408366571567795957370853634676831239298895895979135311492046263885360900436481153565772860538971964188030851602897564454846412381819624474831336152615147457988419638867103735727680649674404332272023779772719168709574058859533830510669247698085073840197048292496479518911168354885463978313054480890546722042260261157900080265337443980675471514398444263752016993309716044882985171526571681997983261967659679408662143289252660752694728387255663638126822192703998100037253749838834298156919733447310053257950784024768308030192851904554177538128919954685485820665365744744469010413623178563133172821337470431488288973469604994726481951220978648335359344150986604444910213521606436052048736537466208207927201236454600561072005661444102836174670299320755589615129609411402732491426426957562418617119725829610858077941040856506487261138116615661067508106492230495792243314938)) a18 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step18 {f : Nat → Bool} (h : Good f s18) : Good f s19 := splice h ok18
+def a19 : List Nat := [1328607263349970425020365177468399398041264]
+def s20 := carry s19 a19
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok19 : fits (run 177 s19 13824 (Replay.Compact.unpack 177 13824 17917134306794428706301149603505776380963703741885255128606018658917601118400563682214598496789728705721987857919327564269946629170110803169299856596291908445309545998190134743745767395297493149841904995716285158635186981082818839625820428723987950150215703809260563917430299411367419959481114986564631072116663768235243303135072344367962695743637682866792481049446795935376044370867669893660778830717500869305207846050744755922381179134526946116307944628307422826302036888685712153457091014877906407420983026160796108940310387161872644181097819477327289557065509315287737983116479513152963491802618877623548502876888047261717468054873575279766726513241831957655096334918644143022910150738169775617812857752609988682511723360005063500723829904112727049221337469959640159327241432122002005612099869474620779228302571876377577160822784864362045089808779932044443213188461841952133991087835239032444718134514541925285313617589446564138569040465794987397018052552585144030272158517139437856977724491224101)) a19 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step19 {f : Nat → Bool} (h : Good f s19) : Good f s20 := splice h ok19
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem last (f : Nat → Bool) (c : Cert112446.Roots f) : Sat f 28269553459348820897201571307916541794980396036449029061190265728162332672 := by
+  have h := step19 (step18 (step17 (step16 (step15 (step14 (step13 (step12 (step11 (step10 (step9 (step8 (step7 (step6 (step5 (step4 (step3 (step2 (step1 (step0 (start c)))))))))))))))))))) 14000
+  rw [show get s20 14000 = 28269553459348820897201571307916541794980396036449029061190265728162332672 by decide +kernel] at h
+  exact h
+end Packed112446
+open Q7.Orbit112446
+set_option maxHeartbeats 2000000 in
+theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1_H2_R1_H3_R1_H1_R1_H3_R1_H1_R1_H2_R1.H1 := by
+  intro z inj adj a b c d e len hb hc hd sh he h0 h1 h2 h3 h4 h5 h6 h7 h8 h9
+  have ord : Good z := ⟨inj,adj⟩
+  have h := physicalSet len ord sh hb hc hd he
+  have cut := (bridgeSet z a b c d e len ord sh hb hc hd he).2
+  obtain ⟨i,hit,ok⟩ := Packed112446.last (assign z) (Cert112446.linkRoots (h.model cut))
+  have bit0 : assign z 105 = false := by
+    have eq : assign z 105 = true ↔ Seen z 40 1 := cell (x:=40) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h0.mp (eq.mp u))
+  have bit1 : assign z 109 = false := by
+    have eq : assign z 109 = true ↔ Seen z 44 1 := cell (x:=44) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h1.mp (eq.mp u))
+  have bit2 : assign z 73 = true := by
+    have eq : assign z 73 = true ↔ Seen z 8 1 := cell (x:=8) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact eq.mpr (h2.mpr trivial)
+  have bit3 : assign z 122 = false := by
+    have eq : assign z 122 = true ↔ Seen z 57 1 := cell (x:=57) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h3.mp (eq.mp u))
+  have bit4 : assign z 74 = false := by
+    have eq : assign z 74 = true ↔ Seen z 9 1 := cell (x:=9) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h4.mp (eq.mp u))
+  have bit5 : assign z 14 = false := by
+    have eq : assign z 14 = true ↔ Seen z 13 0 := cell (x:=13) (s:=0) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h5.mp (eq.mp u))
+  have bit6 : assign z 94 = false := by
+    have eq : assign z 94 = true ↔ Seen z 29 1 := cell (x:=29) (s:=1) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h6.mp (eq.mp u))
+  have bit7 : assign z 26 = true := by
+    have eq : assign z 26 = true ↔ Seen z 25 0 := cell (x:=25) (s:=0) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact eq.mpr (h7.mpr trivial)
+  have bit8 : assign z 32 = false := by
+    have eq : assign z 32 = true ↔ Seen z 31 0 := cell (x:=31) (s:=0) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h8.mp (eq.mp u))
+  have bit9 : assign z 27 = false := by
+    have eq : assign z 27 = true ↔ Seen z 26 0 := cell (x:=26) (s:=0) (by decide) (by decide)
+    simp only [Seen,col,pack,layer] at eq
+    simp at eq
+    exact Bool.eq_false_iff.mpr (fun u => h9.mp (eq.mp u))
+  have choices : ∀ i : Nat, (28269553459348820897201571307916541794980396036449029061190265728162332672 : Nat).testBit i → i=28 ∨ i=53 ∨ i=54 ∨ i=64 ∨ i=147 ∨ i=148 ∨ i=188 ∨ i=210 ∨ i=218 ∨ i=244 := by
+    intro k hk
+    have bound : k < 434 := by
+      by_contra! e
+      have lt : (28269553459348820897201571307916541794980396036449029061190265728162332672 : Nat) < 2^k := lt_of_lt_of_le (show (28269553459348820897201571307916541794980396036449029061190265728162332672 : Nat)<2^434 by decide +kernel) (Nat.pow_le_pow_right (by decide) e)
+      rw [Nat.testBit_lt_two_pow lt] at hk
+      contradiction
+    exact (show ∀ i : Fin 434, (28269553459348820897201571307916541794980396036449029061190265728162332672 : Nat).testBit i.val → i.val=28 ∨ i.val=53 ∨ i.val=54 ∨ i.val=64 ∨ i.val=147 ∨ i.val=148 ∨ i.val=188 ∨ i.val=210 ∨ i.val=218 ∨ i.val=244 by decide +kernel) ⟨k,bound⟩ hk
+  rcases choices i hit with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> simp [bit0,bit1,bit2,bit3,bit4,bit5,bit6,bit7,bit8,bit9] at ok
