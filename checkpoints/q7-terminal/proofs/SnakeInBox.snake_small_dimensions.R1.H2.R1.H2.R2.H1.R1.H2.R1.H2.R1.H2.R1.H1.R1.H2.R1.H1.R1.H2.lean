@@ -2143,6 +2143,16 @@ instance (d : Nat) (k : ℤ) (ids ts refs : List Nat) : Decidable (certified d k
   unfold certified
   infer_instance
 
+def Block (ids ts : List Nat) (l : List (List N)) (refs : List Nat) : Prop :=
+  l.length = refs.length ∧ (l.zip refs).all (fun a => rowM ids ts a.1 a.2)
+instance (ids ts : List Nat) (l : List (List N)) (refs : List Nat) : Decidable (Block ids ts l refs) := by
+  unfold Block; infer_instance
+theorem combine {ids ts : List Nat} {l k : List (List N)} {r s : List Nat}
+    (a : Block ids ts l r) (b : Block ids ts k s) : Block ids ts (l ++ k) (r ++ s) := by
+  unfold Block
+  rw [List.length_append,List.length_append,List.zip_append a.1,List.all_append,a.1,b.1,a.2,b.2]
+  exact ⟨rfl,rfl⟩
+
 theorem resolve (d : Nat) (k : ℤ) (ids ts refs : List Nat) (cert : certified d k ids ts refs)
     (l : List N) (hl : l ∈ extra d k) :
     ∃ H ∈ ids, ∃ F : N ≃ N, (∀ i j, near i j = near (F i) (F j)) ∧
