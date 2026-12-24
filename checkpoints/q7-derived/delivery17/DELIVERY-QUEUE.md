@@ -6,7 +6,7 @@ Each group in the adjacent q7-terminal/cases.json pins the source, exact target 
 
 C2.H3.H1 partitions the 16 chart IDs with the 51-host exclusion. Three high-memory grids are split at the witness using weighted counts of missing columns modulo four. The four residue classes retain all archived menu entries. The joins establish disjoint exhaustive cases. The original standalone exception remains separate.
 
-C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness is transported to a donor by an injective adjacency-preserving map. Each slice reads the original resolution DAG, selects the premise with a false pivot at fixed variables, then checks all remaining references in Lean. The endpoint of each replay is a clause contradicted by the membership assumptions. An unfilled sibling is a remaining obligation, even when all submitted files have passed.
+C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ordered witness is transported to a donor by an injective adjacency-preserving map. Each slice reads the original resolution DAG, selects the premise with a false pivot at fixed variables, then checks all remaining references in Lean. The endpoint of each replay is a clause contradicted by the membership assumptions. An unfilled sibling is a remaining obligation, even when all submitted files have passed.
 
 ## quota25_delivery
 
@@ -653,11 +653,11 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42421132112 | verified | 8782ef86468466c3bdee2d243a8d4f0586f37ee2efb877292b95c89be804187b |
 | even4_delivery42421132113 | verified | 0b7041903b51f0f2fe93bafef4ec5a41e81fc575183fd69d50861c24882ae220 |
 | even4_delivery42421132114 | verified | 9d72be6b98b19f71e513889b485e471c7defed8826b1113666e101a912308e1a |
-| even4_delivery4242113212 | pending | 388b333d457f45d2c9bad2547294ff94c4ae1b63139c098e902197593bac2887 |
+| even4_delivery4242113212 | verified | 388b333d457f45d2c9bad2547294ff94c4ae1b63139c098e902197593bac2887 |
 | even4_delivery42421132121 | verified | d9b2565aac7d3f401a717a62148c4c568771c17c43f758c1d021803f11c7ba40 |
 | even4_delivery42421132122 | verified | db51af1e3a39b3b21ca19406b0be0e89697f72ca4b0e5a4271bd9da21838871a |
 | even4_delivery42421132123 | verified | 77d0fd0bae1497e0e353ef64c21653dfbb002f136b5bf54804d417acf8db8820 |
-| even4_delivery42421132124 | pending | 2d95707fb7627e9ee2a91be8d6cbd8f2d46912f7b49f984124ca86029da0b563 |
+| even4_delivery42421132124 | verified | 2d95707fb7627e9ee2a91be8d6cbd8f2d46912f7b49f984124ca86029da0b563 |
 | even4_delivery4242113213 | verified | 25e7e09968814d5e77788ee2b53213829ceee2846b1c8b69dc11d82d7dcae5a3 |
 | even4_delivery42421132131 | verified | b08eac46687de9064e75178a37faef7f76845ea0b1a820cfe8a63556c421ca3f |
 | even4_delivery42421132132 | verified | 68387874cdc1069c698a40be66245b9ad67bff08371da976fe166daadb569865 |
@@ -674,10 +674,10 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42421132144 | verified | deba99e0d44fec86b02a089e5986b3eda4100b4eca6152339aea988ea484612a |
 | even4_delivery424211322 | verified | 8b74f83853f43c61f00de21a5d0b71eefdf4b96fe17824dcfadc3f4a46a17d56 |
 | even4_delivery4242113221 | verified | 1d8dfb9951ad69a3db1a6ef4a4d421564ca424b19a214fd33488e28c12dca131 |
-| even4_delivery42421132211 | pending | 2e93203d4f0935284835cf748e641c64b7e3083694dea156ff8c059126e40675 |
+| even4_delivery42421132211 | verified | 2e93203d4f0935284835cf748e641c64b7e3083694dea156ff8c059126e40675 |
 | even4_delivery42421132212 | verified | 62a2269dfa4d6a6a820df2172a25256c40f660daa0095ac455ed6878d3774c57 |
 | even4_delivery42421132213 | verified | f5c02d33ed330fc54c1aeb2f5eb8b141fb0c5947a788dbc3e5c6fd13b6cb0b0e |
-| even4_delivery42421132214 | pending | 5ecacb371ac9279f650bd990444cd46aefd19b8a7e53993cb6f18ebc5d6f4517 |
+| even4_delivery42421132214 | verified | 5ecacb371ac9279f650bd990444cd46aefd19b8a7e53993cb6f18ebc5d6f4517 |
 | even4_delivery4242113222 | verified | b87695a64ff89b994be9120cbe8c18a2ed0c5c5c1e168f53f547600d87ad5a71 |
 | even4_delivery4242113223 | verified | 265e9ad2ea489a485a0a936faa0c2a54de2d78ac46bd360c2819daf35a1272a5 |
 | even4_delivery42421132231 | verified | a4162e81d361e8907fc4ca364faa434216d0be02b4b27edef819dcf7cadebb9d |
@@ -687,7 +687,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery4242113224 | verified | ce80518bce9edd3476c0fc5e0b604504f3bb8600a7f88fcc896cca2871e6848c |
 | even4_delivery424211323 | verified | 635a7a61e0aa0fcfb0956df0f5bd3bfe7556da0c6bd13185a470df6abda1cc1b |
 | even4_delivery424211324 | verified | 3b1c08299b216bf0a82b8440ddf94ecf344d2bd613353069996def13f188f890 |
-| even4_delivery42421133 | pending | aa24e3b44cb950c560d5e7852d75b967fc98b12e02ebf449a45df5d647382aca |
+| even4_delivery42421133 | verified | aa24e3b44cb950c560d5e7852d75b967fc98b12e02ebf449a45df5d647382aca |
 | even4_delivery424211331 | pending | b57fdb78c709b3848b13f46971863dbac4216bf589cabb0cd971ee9568e28c93 |
 | even4_delivery4242113311 | pending | 2ba40f75001ee838ec70e24f636470858312b439c25167e3cc1f141dd2e15b17 |
 | even4_delivery4242113312 | pending | 1ce126638f9d2458041021d21da8284aeb1e05e7e6d5dfe05c785391682c1243 |
@@ -696,13 +696,13 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery424211331311 | pending | 7c8bdb6db9ad3c49849a224969679cc2cb28812cfbff6405362760ca1314ffb7 |
 | even4_delivery424211331312 | pending | c341bbc077fb806548012f68cd3e1fab5538a4356093ce9c0a6283053d4e4b27 |
 | even4_delivery424211331313 | pending | 2478e55f2e7559c4d4aaf97c1b70433114ee2658ee3a1812d96a80c5cbc335fd |
-| even4_delivery424211331314 | pending | 6e45f87d706bf5d5ce7aeeba30ec512df36add4351d5b731bb6a692831f9ca67 |
+| even4_delivery424211331314 | verified | 6e45f87d706bf5d5ce7aeeba30ec512df36add4351d5b731bb6a692831f9ca67 |
 | even4_delivery42421133132 | pending | a0e4e0e6080d72786cb5c5d8802db1b81c824f79d34dce576ffaa53ac1a2842f |
 | even4_delivery424211331321 | pending | 41c6b3db6a0d44fa6942941ab9e53e51172364cb93ef8dd0224fd221647f9eea |
 | even4_delivery424211331322 | pending | 7cf91c1cc2e1d672ec0f058cbc0df1b31308737010e0896f28a3e09b05a2e0bc |
-| even4_delivery424211331323 | pending | 9b8c5d49656483b323bdc12d1e7a2939475bb04f00106e010cec250319993e1a |
+| even4_delivery424211331323 | verified | 9b8c5d49656483b323bdc12d1e7a2939475bb04f00106e010cec250319993e1a |
 | even4_delivery424211331324 | pending | e4d45c840c1d4d28e9dcef84e18caa43a415e0871c1bf770beb5dbe855e4e68f |
-| even4_delivery42421133133 | pending | 499e45e48e82a7f1892ba7c42f4ad474d501f401117955cc574ed035e2696ce2 |
+| even4_delivery42421133133 | verified | 499e45e48e82a7f1892ba7c42f4ad474d501f401117955cc574ed035e2696ce2 |
 | even4_delivery42421133134 | pending | 74e5a9cf17cd63452938ece88be44eea3f05fd8c7bbf3ceab802302f5acb40ed |
 | even4_delivery4242113314 | pending | c5433ca6c899fb78ccb848bf9b194aba5ccfff320e1955a9ca07e2e15c3c2fea |
 | even4_delivery424211332 | pending | 281ff3d1d02a2025d98e527c8f937b809243c91e28230fe3e5dcb1d43edb7990 |
@@ -712,7 +712,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42421133213 | pending | 2c2471b10f35b42ceb8492de29b5bc5fcd064fc2bc825e23fe5cba90ef394a0c |
 | even4_delivery42421133214 | pending | e5abbdc04de271b80f43e24f9f91993ce36efa4a8629ee8fa28b4250e24f27b8 |
 | even4_delivery4242113322 | pending | 3dd471006054bcd1421d511f9ac5b6eb1d62dcc1498add35fea3ce6309af6e65 |
-| even4_delivery4242113323 | pending | add5c660f1c5848e9b6cb754896610fd8a3fad1e37d7e488c837b400c78358b1 |
+| even4_delivery4242113323 | verified | add5c660f1c5848e9b6cb754896610fd8a3fad1e37d7e488c837b400c78358b1 |
 | even4_delivery42421133231 | pending | 2a7a7d0b6e581a5032ba498fd1422f4b723b427755b4b57cf33df0f1dce634a6 |
 | even4_delivery42421133232 | pending | 1804ce52cfb9b874f97b76391f71f58bc6320293170b2e9204f4304ae0b60423 |
 | even4_delivery42421133233 | pending | be3de7b8a6430dc45dfe5caf414018abaa3c1174c3dec3bd5465677ec6a9a517 |
@@ -1914,3 +1914,104 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery4242233 | MISSING CHILD |  |
 | even4_delivery4242234 | MISSING CHILD |  |
 | even4_delivery424224 | MISSING CHILD |  |
+## odd4_delivery
+
+| Group | Receipt | Source SHA-256 |
+|---|---|---|
+| odd4_delivery0 | pending | cb8176e5491472fc66aae77122e5cdd4e8a3ee16178ed15177a3b0765fa9954f |
+| odd4_delivery1 | pending | 9264b289b0f6aa60fe093225c9d1b72745a56c7ffc7096800cc3e5000b286532 |
+| odd4_delivery11 | pending | ac0c706c4d50f4021cbf048b7188eb09b28c88ac43ec7f0efc6e2c65d20e4806 |
+| odd4_delivery111 | pending | 79ca8a96609898d3587e08877fee88982467654171c9091036372592e9d57357 |
+| odd4_delivery1111 | pending | cda40aaee343aa8bf2e4fa71d0c6c16c321519d6dd3c288b62bed8c32b62f58d |
+| odd4_delivery11111 | pending | 85f500c76047bd452ab79b490147de4eff42893deed9d4009a076f8b15e41929 |
+| odd4_delivery111111 | pending | c656b2cb8570edf0faa8487b079c00a036ad18229a9bb2649459e1b5ca6f29c4 |
+| odd4_delivery1111111 | pending | 76f674b435277f9bb21471a3e728f24be796ab0b4d78811e14729c8526c4e05b |
+| odd4_delivery1111112 | pending | a05bcab49a8d2603d10c65f869026d7d4ebac94db68f79e10055e043d762c15b |
+| odd4_delivery1111113 | pending | e7232741ea6ded9a2b5f944e577ca4ca06cdb0fe3d514c865f9ca972b0f82f0f |
+| odd4_delivery1111114 | pending | 1d18c860eb1eb18f74091306bf8cd03d8c3f03e8116e1c332ce9159a22ad0fc3 |
+| odd4_delivery111112 | pending | 20a77f797949d09e181ff640603b9385aa478b4e8018879ff0f57279445d454a |
+| odd4_delivery1111121 | pending | 4364dd4972258f7f615964bd7f1cb0fe8e6d716c7ce37c7db42d3300f236f4c3 |
+| odd4_delivery1111122 | pending | 232f4b21b4ebb813df9cc331c2a43097af767aa5906b02c69b6138ef8436c84e |
+| odd4_delivery1111123 | pending | 94bbe20255b74507a475eeefe1876a2aa1a82ef28b4f69a05666da740185f442 |
+| odd4_delivery11111231 | pending | 522fbba9100f37375c6eb21bda5ab1748f39002e215ce8dc33cef542dd0d426b |
+| odd4_delivery11111232 | pending | cbf89e5ad7d2b18fe027aab4cb4c861087ae1f48d44a3a2f20e9334aa47f7a71 |
+| odd4_delivery11111233 | pending | 03e8cebed2102216b79b678e0040773a99c0a1f7c156f6e0fe92fcb4e01cc832 |
+| odd4_delivery11111234 | pending | f02505c2ebfcc2665718cacf7e76df8d09ca308cd6ce980566297313d3c4ca91 |
+| odd4_delivery1111124 | pending | 9bbeece283be951699996776f3031dac10d3b7e771e18467093498b79eb06880 |
+| odd4_delivery111113 | pending | f177e7c68201abbafaf2727698f5fd259745f0bb1b94c1ee023a8e12e43e34b1 |
+| odd4_delivery1111131 | MISSING CHILD |  |
+| odd4_delivery1111132 | MISSING CHILD |  |
+| odd4_delivery1111133 | MISSING CHILD |  |
+| odd4_delivery1111134 | MISSING CHILD |  |
+| odd4_delivery111114 | MISSING CHILD |  |
+| odd4_delivery11112 | MISSING CHILD |  |
+| odd4_delivery11113 | MISSING CHILD |  |
+| odd4_delivery11114 | MISSING CHILD |  |
+| odd4_delivery1112 | MISSING CHILD |  |
+| odd4_delivery1113 | MISSING CHILD |  |
+| odd4_delivery1114 | MISSING CHILD |  |
+| odd4_delivery112 | MISSING CHILD |  |
+| odd4_delivery113 | MISSING CHILD |  |
+| odd4_delivery114 | MISSING CHILD |  |
+| odd4_delivery12 | MISSING CHILD |  |
+| odd4_delivery13 | MISSING CHILD |  |
+| odd4_delivery14 | MISSING CHILD |  |
+| odd4_delivery2 | pending | e52040c3617127ed03fba48763ab0029c46fc162d0380df9429c982cb2fe3756 |
+| odd4_delivery21 | pending | ac1e0683511ca14b55ed2db136f3c0bcc45b171fca68f1f29b76538f9d6b01ee |
+| odd4_delivery211 | pending | 74453c06b834a1b5cd51de835e6d7b4f8d80cbcd5da56c01c8c32a6a7652e564 |
+| odd4_delivery212 | pending | e4de48551e6e5f70e6a8258b7b7ce959453129fc33858050979456075f3a3a57 |
+| odd4_delivery2121 | pending | 351d9e9f689da46691f7a5daca94d2e5f6d9f1d019c53ba085d5f6fa1fb7e6f4 |
+| odd4_delivery2122 | pending | 5ab8bd6b095954fd70cf819f3ec31eb1e3c6e8472b3ce58f93acf31bf416adc7 |
+| odd4_delivery2123 | pending | e5d5ef57bccbe0375da11151e140d21171349ca666bd6561398430510c167e8f |
+| odd4_delivery2124 | pending | 011d00b7d62127e6b12d45dbc96523f055227bff16be55ed047b1e2df2e3844b |
+| odd4_delivery213 | pending | 4de92df3c68a2b9b2cbb27bd278f0c8b80f75916c69a1ea8413c0b933f2d82e4 |
+| odd4_delivery2131 | pending | 31b67be8c450aec1985c645fd5755e406081a35847116d6d4478f187a33fafc9 |
+| odd4_delivery2132 | pending | 5c5a2c35656f67dc7a14dcb94f8f3ac39d8ca048c05375b3219d49644c48a78a |
+| odd4_delivery2133 | pending | c55fb7cef005cf7fef6384dd5b48d712876cbc905588ee6f456bc2e5d26c0053 |
+| odd4_delivery2134 | pending | 081447309d78a840ea49ff1eed6c74d53052b42c9f6d14f42996adefa6b956ac |
+| odd4_delivery214 | pending | a79271eb7c786c8cc508fef17919385397baa805fbcda905aae56fd7267b37b2 |
+| odd4_delivery2141 | pending | 5b88a45fe3cacc5afeaec7b66bd33a865d0508cc4825a0b854eb1879ba7a9dbe |
+| odd4_delivery2142 | pending | a3882521e89fe4c575b35b95cfebc9f3bd3ef12c24b8555561ff04844995e6e5 |
+| odd4_delivery2143 | pending | 3cc77756e31eb8ef1ff359a3ba2d0f5f10a71ff86fc01de1c802c9a57b2d5136 |
+| odd4_delivery2144 | pending | 9ec95abcaf518cd1fb5d705fa3a9596041ba163f5d8db266b62f9a2fdb3ad0ce |
+| odd4_delivery22 | pending | 846b944dc3236eb972aff6c63c559ac7dc09e59132a528d6ee8abd112adf86f7 |
+| odd4_delivery221 | pending | 4d9fbce3625edf92425cf62722b92439abbb4ce01bb5b80ccb7f55e77d806e3a |
+| odd4_delivery2211 | MISSING CHILD |  |
+| odd4_delivery2212 | MISSING CHILD |  |
+| odd4_delivery2213 | MISSING CHILD |  |
+| odd4_delivery2214 | MISSING CHILD |  |
+| odd4_delivery222 | MISSING CHILD |  |
+| odd4_delivery223 | MISSING CHILD |  |
+| odd4_delivery224 | MISSING CHILD |  |
+| odd4_delivery23 | MISSING CHILD |  |
+| odd4_delivery24 | MISSING CHILD |  |
+| odd4_delivery3 | pending | 0efecff628d4a956a79cc14b46f4b2fbf730a9be348748b96ad51cb5a02f38f9 |
+| odd4_delivery31 | pending | 303a354c09e2ca309fae403bf184f1bbc0e5020ac9182df362809045ebdf4069 |
+| odd4_delivery311 | pending | 2ac4860085c98a590fe9857a6c0c28fade5163b3a0f386e4b626103a62d6ff1d |
+| odd4_delivery3111 | pending | eb9fd25f9ca139d9ae1936904346af7fa9ac087908e67b4150b8f03ec72d5be5 |
+| odd4_delivery31111 | pending | 177dce469043fa54baed2a9d890107333253b9e106bdf1476251bc99819c5775 |
+| odd4_delivery311111 | pending | b92dd792eceac82b5895ae090c854b843a5ad3c6b2d316aefc5437f9aff2d0ac |
+| odd4_delivery311112 | pending | 1bbc4478d8a084743fc8b38b4c5991bb3d595b3ec366f76c1dff7342e2c78229 |
+| odd4_delivery311113 | pending | 3b82e09d24f03f71c5551a144a7d82b7cf10c17fc8f00b0a21b77e0e5be8e08b |
+| odd4_delivery311114 | pending | fe5a13a13edc04d54d07ec459b2afa1c7353b28786772f420997045101af3543 |
+| odd4_delivery31112 | pending | 28dfc4f96968b6e634cac80029292af383c63ec8b1e99595a9df0ce33b27c99f |
+| odd4_delivery311121 | pending | 695b84dde59590c06f2bb7a0373ff28ca7308170d95a53b5e5bbfada838a6bf1 |
+| odd4_delivery311122 | pending | eb59bb15bbd2c9c1dc378b46adf871e48c3fcb662e640b2652a77b67c3832bbd |
+| odd4_delivery311123 | pending | 0c29a6222be3191c6f81da0f4b6dbc9579bd1db6945d2ed7c3dd4768b9ac44e0 |
+| odd4_delivery311124 | pending | 7f6a473cbef4bf6b0a09320630a865b89637543fc5f2b8389ad2771655f5ead8 |
+| odd4_delivery31113 | pending | 963d84e43516ed60fe6a06587fd69f1987c9d27d224dea44a0580c005f7f080c |
+| odd4_delivery31114 | pending | 7a91f3b82ca7e41d43c1505d2d3411ae10097c5fa7cbb7fbe6560a952b173561 |
+| odd4_delivery311141 | pending | 7b223c7b784a592d9b5bf8a8ed7c4089ae423d9ac9974d8408447204978e4a36 |
+| odd4_delivery311142 | pending | 5c9ee8ac6582a64fde6cf6289d79420cbe227cc7babd196d9602b6d3df864f1f |
+| odd4_delivery311143 | pending | 6cba5f73d91263d161068acd40a84f3622ef9a2c4cd5f87b201413d44685a1be |
+| odd4_delivery311144 | pending | beaebceaa6590a38e3d94927822faa93269da8b82f538e48a8fe18447d60cbf8 |
+| odd4_delivery3112 | MISSING CHILD |  |
+| odd4_delivery3113 | MISSING CHILD |  |
+| odd4_delivery3114 | MISSING CHILD |  |
+| odd4_delivery312 | MISSING CHILD |  |
+| odd4_delivery313 | MISSING CHILD |  |
+| odd4_delivery314 | MISSING CHILD |  |
+| odd4_delivery32 | MISSING CHILD |  |
+| odd4_delivery33 | MISSING CHILD |  |
+| odd4_delivery34 | MISSING CHILD |  |
+| odd4_delivery4 | MISSING CHILD |  |
