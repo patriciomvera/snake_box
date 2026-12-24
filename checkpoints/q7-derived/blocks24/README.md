@@ -35,12 +35,12 @@ Each original proposition needs its bridge and four complete children. Only acce
 | Original | Accepted files | Outstanding check |
 |---|---|---|
 | C3.H1.H2 | Bridge and all four children | None |
-| C3.H1.H3 | None | Representative child 3, [job 159075812602](https://github.com/patriciomvera/snake_box/actions/runs/51475740846/job/159075812602). Other children and bridge held |
+| C3.H1.H3 | 7-9 | Bridge, 1-3, 4-6, 10-11 |
 | C3.H1.H4 | Parent bridge, children 2-4, [child 1 bridge and both proofs](SPLIT4.md) | None |
 
-The initial failed attempts exited 137 within the 12 GiB, zero-swap scope. There is no definitive failing declaration in those logs. Neither the local component checks nor the separate conditional dispatch audits count as a complete proof. Preserve the accepted files. Isolate the peak during the full file before any further runner attempt.
+The initial failed attempts exited 137 within the 12 GiB, zero-swap scope. There is no definitive failing declaration in those logs. Neither the local component checks nor the separate conditional dispatch audits count as a complete proof. The revised files use synchronized theorem groups and matching balanced list and proof trees.
 
-From the checkpoint root, verify with `python3 checkpoints/q7-derived/blocks24/verify.py`. For H4 use [the two-stage exporter](SPLIT4.md). Export a complete unsplit family by passing its number and a fresh output directory as the two arguments. Only the four proofs and one reduction belong in a submission. No upstream submission has been made from this batch.
+From the checkpoint root, verify with `python3 checkpoints/q7-derived/blocks24/verify.py`. For H4 use [the two-stage exporter](SPLIT4.md). Export a complete unsplit family by passing its number and a fresh output directory as the two arguments. H2 and H3 each use four proofs and one reduction. H4 has two ordered batches. No upstream submission has been made from this batch.
 
 ### C3.H1.H2
 
@@ -62,3 +62,11 @@ python3 checkpoints/q7-derived/blocks24/verify.py 2 out2
 * [c3_split4_2](https://github.com/patriciomvera/snake_box/actions/runs/51493011430/job/159133177281) accepted · [receipt](c3_split4_2.json)
 
 * [c3_block3_3](https://github.com/patriciomvera/snake_box/actions/runs/51497731862/job/159148586771) accepted · [receipt](c3_block3_3.json)
+
+### H3 rank delivery
+
+[Profiles and diagnostic scopes](rank-seven-nine/) cover the third child. Each of the four standalone sources has the full 348-row frontier. The ranks are disjoint and use 230, 269, 154 and 152 distinct donor certificates, respectively. The proof of the parent needs all four. The rank checks in [audit_ranks.py](audit_ranks.py) use only the public sources. Run the script in this folder. The timings below are the Lean phase, and the peak is for the full no-swap scope.
+
+| Rank | Verdict | Lean seconds | Peak GiB |
+|---|---|---:|---:|
+| [7-9](https://github.com/patriciomvera/snake_box/actions/runs/51497731862/job/159148586771) | [accepted](c3_block3_3.json) | 1182.82 | 8.87 |

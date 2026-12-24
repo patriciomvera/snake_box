@@ -40,8 +40,13 @@ def verify(k):
  return files
 if __name__=='__main__':
  if len(sys.argv)==1:
-  for k in (2,3,4):verify(k)
+  for k in (2,3):verify(k)
+  import subprocess
+  subprocess.run([sys.executable,str(D/"verify_split4.py")],check=True)
  else:
+  if sys.argv[1]=="4":
+   import subprocess
+   raise SystemExit(subprocess.call([sys.executable,str(D/"verify_split4.py"),*sys.argv[2:]]))
   files=verify(int(sys.argv[1]))
   if len(files)!=5:raise SystemExit('Incomplete family, refusing export')
   out=Path(sys.argv[2]);out.mkdir(exist_ok=False)
