@@ -6112,6 +6112,74 @@ theorem applyCheck {lo m d x y z s : Nat} (cert : accepted lo m d = true)
   intro k hk mk hr
   exact small k hk mk (Nat.le_trans bound hr)
 end Pool
+section
+namespace QuickDonor
+open SFE SPL SPP SFS SnakeForestCert SnakePairTail SnakePairSecond LeftToSolvePilot
+open C3Joint C3Sat C3Extra C3Rows SnakeCross3PortColor
+def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
+set_option maxHeartbeats 800000000 in
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
+  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+
+def atMask (x : Nat) := if x < 64 then packedAdj x else l6.adj[x]!
+theorem maskEq (x : Nat) : atMask x = l6.adj[x]! := by
+  unfold atMask
+  split
+  · exact exactAdj x (by assumption)
+  · rfl
+def cut (x f : Nat) := f &&& (l6.all ^^^ atMask x)
+theorem cutEq (x f : Nat) : cut x f = clip l6 x f := by rw [cut,maskEq]; rfl
+def endCheck (c : Config) : Nat → Nat → Nat → Bool
+| 0,_,_ => true
+| n+1,x,f => decide (n+1 ≤ 1 + popBytes 8 (cut x f)) && (List.range 6).any fun i =>
+  let v := x ^^^ 2^i
+  f.testBit v && endCheck c n v (cut x f)
+
+def pair (lo : Nat) (c : Config) (y z : Nat) : Nat → Nat → Nat → Bool
+| 0,x,_ => x == y
+| n+1,x,f =>
+  if x == y then endCheck c (n+1) z (cut x f)
+  else decide (lo ≤ n) && f.testBit y && decide (n+1 ≤ 3 + popBytes 8 (cut z (cut y (cut x f)))) && (List.range 6).any fun i =>
+    let v := x ^^^ 2^i
+    f.testBit v && !(atMask z).testBit v && pair lo c y z n v (cut x f)
+
+theorem endEq (k x f : Nat) : endCheck l6 k x f = C24Far.finish l6 k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [endCheck,C24Far.finish,cutEq,ih]
+theorem pairEq (lo y z k x f : Nat) : pair lo l6 y z k x f = C24Far.joint lo l6 y z k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [pair,C24Far.joint,cutEq,maskEq,endEq,ih]
+def quickNbr (m p : Nat) :=
+  if p < 64 then (List.range 64).filter fun q => m.testBit q && (packedAdj p).testBit q
+  else nbr m p
+theorem nbrEq : quickNbr = nbr := by
+  funext m p
+  unfold quickNbr
+  split
+  · rename_i hp
+    rw [exactAdj p hp,← configure6_exact]
+    simp only [nbr,show configure 6 = cfg from rfl,neighbors_exact hp]
+  · rfl
+def checkedCut (m d : Nat) := (List.range 64).all fun p =>
+  !(m.testBit p) || (quickNbr m p).all fun q => d.testBit p == d.testBit q
+def proposed (m d : Nat) :=
+  let es := (List.range 64).filter fun p => m.testBit p && decide ((quickNbr m p).length ≤ 1)
+  let cs := es.flatMap fun x => es.flatMap fun y => es.filterMap fun z =>
+    if x ≠ y ∧ x ≠ z ∧ y ≠ z then some (m,x,y,z) else none
+  cs.filter fun (_,_,y,z) => d.testBit y == d.testBit z
+theorem correct (m d : Nat) : proposed m d = live m d := by
+  unfold proposed
+  rw [nbrEq]
+  rfl
+def ok (lo m d : Nat) := checkedCut m d && (proposed m d).all
+  (fun (_,x,y,z) => !Pool.room lo m x y z || !pair lo l6 y z 24 x ((l6.all ^^^ m) ||| oneBit y))
+theorem convertOK (lo m d : Nat) : ok lo m d = Pool.accepted lo m d := by
+  simp only [ok,checkedCut,correct,nbrEq,pairEq,Pool.accepted,cutOK,C24Far.possible]
+end QuickDonor
+end
+
 end
 section
 open SFE SPL SPP SFS SnakeForestCert C3Rank12 SnakePairTail SnakePairSecond LeftToSolvePilot
@@ -6120,10 +6188,8 @@ def visit (p : Nat → Bool) : Nat → Nat → Bool
 | 0,m => m == 0
 | k+1,m => m == 0 || (p m.log2 && visit p k (m ^^^ oneBit m.log2))
 
-def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
-set_option maxHeartbeats 800000000 in
-theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
-  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+abbrev packedAdj := QuickDonor.packedAdj
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := QuickDonor.exactAdj x hx
 def freeAfter (x f : Nat) := f &&& (l6.all ^^^ (packedAdj x))
 def cert (rows : List Nat) : Nat → Nat → Nat → Nat → Bool
 | 0,x,f,s => visit (fun z => rows.contains (s ||| oneBit z)) 64 (freeAfter x f)
@@ -6327,2068 +6393,302 @@ theorem assemble (p : bundle.all pass = true) : bundle.all (sheet) = true := by
   intro m hm
   have q := sound e.2 15 e.1.1 e.1.2 m good.1 fit (List.all_eq_true.mp p e he) hm
   simpa using q
-def restBits (x : Nat) := if x == 0 then 0 else x ^^^ oneBit x.log2
-def slotBits (e : Row) : Nat → Nat
-| 0 => e.1.1.free &&& (packedAdj e.1.1.x)
-| i+1 => restBits (slotBits e i)
-def down (e : Row) (y : Nat) := cert e.2 14 y (freeAfter e.1.1.x e.1.1.free) (e.1.1.selected ||| oneBit y)
-def item (e : Row) (i : Nat) := slotBits e i == 0 || down e (slotBits e i).log2
-theorem unroll {e : Row} {i k : Nat} (h : item e i = true)
-    (t : visit (down e) k (slotBits e (i+1)) = true) :
-    visit (down e) (k+1) (slotBits e i) = true := by
-  rw [visit]
-  by_cases z : (slotBits e i == 0) = true
-  · rw [z]; rfl
-  · rw [slotBits,restBits,if_neg z] at t
-    simpa only [item,t,Bool.and_true] using h
-theorem packet (e : Row)
-    (a : item e 0 = true) (b : item e 1 = true) (c : item e 2 = true)
-    (d : item e 3 = true) (j : item e 4 = true) (f : item e 5 = true)
-    (g : (slotBits e 6 == 0) = true) : pass e = true := by
-  have h : visit (down e) 0 (slotBits e 6) = true := g
-  exact unroll a (unroll b (unroll c (unroll d (unroll j (unroll f h)))))
 theorem coverAtStep {e : Row} {ys : List (Row)}
     (h : pass e = true) (t : ys.all pass = true) :
     (e::ys).all pass = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_0 : item e347 0 = true := by decide +kernel
+theorem coverAt96 : pass (e347) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_1 : item e347 1 = true := by decide +kernel
+theorem coverAt95 : pass (e345) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_2 : item e347 2 = true := by decide +kernel
+theorem coverAt94 : pass (e337) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_3 : item e347 3 = true := by decide +kernel
+theorem coverAt93 : pass (e336) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_4 : item e347 4 = true := by decide +kernel
+theorem coverAt92 : pass (e335) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z347_5 : item e347 5 = true := by decide +kernel
+theorem coverAt91 : pass (e333) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt96 : pass (e347) = true := packet e347 z347_0 z347_1 z347_2 z347_3 z347_4 z347_5 (by decide +kernel)
+theorem coverAt90 : pass (e324) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_0 : item e345 0 = true := by decide +kernel
+theorem coverAt89 : pass (e311) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_1 : item e345 1 = true := by decide +kernel
+theorem coverAt88 : pass (e299) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_2 : item e345 2 = true := by decide +kernel
+theorem coverAt87 : pass (e298) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_3 : item e345 3 = true := by decide +kernel
+theorem coverAt86 : pass (e295) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_4 : item e345 4 = true := by decide +kernel
+theorem coverAt85 : pass (e294) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z345_5 : item e345 5 = true := by decide +kernel
+theorem coverAt84 : pass (e278) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt95 : pass (e345) = true := packet e345 z345_0 z345_1 z345_2 z345_3 z345_4 z345_5 (by decide +kernel)
+theorem coverAt83 : pass (e272) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_0 : item e337 0 = true := by decide +kernel
+theorem coverAt82 : pass (e270) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_1 : item e337 1 = true := by decide +kernel
+theorem coverAt81 : pass (e267) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_2 : item e337 2 = true := by decide +kernel
+theorem coverAt80 : pass (e265) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_3 : item e337 3 = true := by decide +kernel
+theorem coverAt79 : pass (e252) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_4 : item e337 4 = true := by decide +kernel
+theorem coverAt78 : pass (e247) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z337_5 : item e337 5 = true := by decide +kernel
+theorem coverAt77 : pass (e242) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt94 : pass (e337) = true := packet e337 z337_0 z337_1 z337_2 z337_3 z337_4 z337_5 (by decide +kernel)
+theorem coverAt76 : pass (e241) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_0 : item e336 0 = true := by decide +kernel
+theorem coverAt75 : pass (e234) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_1 : item e336 1 = true := by decide +kernel
+theorem coverAt74 : pass (e229) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_2 : item e336 2 = true := by decide +kernel
+theorem coverAt73 : pass (e203) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_3 : item e336 3 = true := by decide +kernel
+theorem coverAt72 : pass (e192) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_4 : item e336 4 = true := by decide +kernel
+theorem coverAt71 : pass (e189) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z336_5 : item e336 5 = true := by decide +kernel
+theorem coverAt70 : pass (e183) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt93 : pass (e336) = true := packet e336 z336_0 z336_1 z336_2 z336_3 z336_4 z336_5 (by decide +kernel)
+theorem coverAt69 : pass (e178) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_0 : item e335 0 = true := by decide +kernel
+theorem coverAt68 : pass (e177) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_1 : item e335 1 = true := by decide +kernel
+theorem coverAt67 : pass (e174) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_2 : item e335 2 = true := by decide +kernel
+theorem coverAt66 : pass (e172) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_3 : item e335 3 = true := by decide +kernel
+theorem coverAt65 : pass (e171) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_4 : item e335 4 = true := by decide +kernel
+theorem coverAt64 : pass (e168) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z335_5 : item e335 5 = true := by decide +kernel
+theorem coverAt63 : pass (e167) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt92 : pass (e335) = true := packet e335 z335_0 z335_1 z335_2 z335_3 z335_4 z335_5 (by decide +kernel)
+theorem coverAt62 : pass (e166) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_0 : item e333 0 = true := by decide +kernel
+theorem coverAt61 : pass (e165) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_1 : item e333 1 = true := by decide +kernel
+theorem coverAt60 : pass (e164) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_2 : item e333 2 = true := by decide +kernel
+theorem coverAt59 : pass (e162) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_3 : item e333 3 = true := by decide +kernel
+theorem coverAt58 : pass (e158) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_4 : item e333 4 = true := by decide +kernel
+theorem coverAt57 : pass (e156) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z333_5 : item e333 5 = true := by decide +kernel
+theorem coverAt56 : pass (e154) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt91 : pass (e333) = true := packet e333 z333_0 z333_1 z333_2 z333_3 z333_4 z333_5 (by decide +kernel)
+theorem coverAt55 : pass (e151) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_0 : item e324 0 = true := by decide +kernel
+theorem coverAt54 : pass (e150) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_1 : item e324 1 = true := by decide +kernel
+theorem coverAt53 : pass (e148) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_2 : item e324 2 = true := by decide +kernel
+theorem coverAt52 : pass (e147) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_3 : item e324 3 = true := by decide +kernel
+theorem coverAt51 : pass (e146) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_4 : item e324 4 = true := by decide +kernel
+theorem coverAt50 : pass (e141) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z324_5 : item e324 5 = true := by decide +kernel
+theorem coverAt49 : pass (e140) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt90 : pass (e324) = true := packet e324 z324_0 z324_1 z324_2 z324_3 z324_4 z324_5 (by decide +kernel)
+theorem coverAt48 : pass (e139) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_0 : item e311 0 = true := by decide +kernel
+theorem coverAt47 : pass (e129) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_1 : item e311 1 = true := by decide +kernel
+theorem coverAt46 : pass (e127) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_2 : item e311 2 = true := by decide +kernel
+theorem coverAt45 : pass (e126) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_3 : item e311 3 = true := by decide +kernel
+theorem coverAt44 : pass (e124) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_4 : item e311 4 = true := by decide +kernel
+theorem coverAt43 : pass (e118) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z311_5 : item e311 5 = true := by decide +kernel
+theorem coverAt42 : pass (e113) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt89 : pass (e311) = true := packet e311 z311_0 z311_1 z311_2 z311_3 z311_4 z311_5 (by decide +kernel)
+theorem coverAt41 : pass (e111) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_0 : item e299 0 = true := by decide +kernel
+theorem coverAt40 : pass (e109) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_1 : item e299 1 = true := by decide +kernel
+theorem coverAt39 : pass (e92) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_2 : item e299 2 = true := by decide +kernel
+theorem coverAt38 : pass (e91) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_3 : item e299 3 = true := by decide +kernel
+theorem coverAt37 : pass (e90) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_4 : item e299 4 = true := by decide +kernel
+theorem coverAt36 : pass (e89) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z299_5 : item e299 5 = true := by decide +kernel
+theorem coverAt35 : pass (e88) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt88 : pass (e299) = true := packet e299 z299_0 z299_1 z299_2 z299_3 z299_4 z299_5 (by decide +kernel)
+theorem coverAt34 : pass (e87) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_0 : item e298 0 = true := by decide +kernel
+theorem coverAt33 : pass (e85) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_1 : item e298 1 = true := by decide +kernel
+theorem coverAt32 : pass (e84) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_2 : item e298 2 = true := by decide +kernel
+theorem coverAt31 : pass (e81) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_3 : item e298 3 = true := by decide +kernel
+theorem coverAt30 : pass (e80) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_4 : item e298 4 = true := by decide +kernel
+theorem coverAt29 : pass (e78) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z298_5 : item e298 5 = true := by decide +kernel
+theorem coverAt28 : pass (e77) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt87 : pass (e298) = true := packet e298 z298_0 z298_1 z298_2 z298_3 z298_4 z298_5 (by decide +kernel)
+theorem coverAt27 : pass (e76) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_0 : item e295 0 = true := by decide +kernel
+theorem coverAt26 : pass (e75) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_1 : item e295 1 = true := by decide +kernel
+theorem coverAt25 : pass (e74) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_2 : item e295 2 = true := by decide +kernel
+theorem coverAt24 : pass (e68) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_3 : item e295 3 = true := by decide +kernel
+theorem coverAt23 : pass (e67) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_4 : item e295 4 = true := by decide +kernel
+theorem coverAt22 : pass (e62) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z295_5 : item e295 5 = true := by decide +kernel
+theorem coverAt21 : pass (e61) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt86 : pass (e295) = true := packet e295 z295_0 z295_1 z295_2 z295_3 z295_4 z295_5 (by decide +kernel)
+theorem coverAt20 : pass (e60) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_0 : item e294 0 = true := by decide +kernel
+theorem coverAt19 : pass (e54) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_1 : item e294 1 = true := by decide +kernel
+theorem coverAt18 : pass (e52) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_2 : item e294 2 = true := by decide +kernel
+theorem coverAt17 : pass (e50) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_3 : item e294 3 = true := by decide +kernel
+theorem coverAt16 : pass (e29) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_4 : item e294 4 = true := by decide +kernel
+theorem coverAt15 : pass (e23) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z294_5 : item e294 5 = true := by decide +kernel
+theorem coverAt14 : pass (e21) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt85 : pass (e294) = true := packet e294 z294_0 z294_1 z294_2 z294_3 z294_4 z294_5 (by decide +kernel)
+theorem coverAt13 : pass (e20) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_0 : item e278 0 = true := by decide +kernel
+theorem coverAt12 : pass (e18) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_1 : item e278 1 = true := by decide +kernel
+theorem coverAt11 : pass (e17) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_2 : item e278 2 = true := by decide +kernel
+theorem coverAt10 : pass (e16) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_3 : item e278 3 = true := by decide +kernel
+theorem coverAt9 : pass (e12) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_4 : item e278 4 = true := by decide +kernel
+theorem coverAt8 : pass (e11) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z278_5 : item e278 5 = true := by decide +kernel
+theorem coverAt7 : pass (e9) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt84 : pass (e278) = true := packet e278 z278_0 z278_1 z278_2 z278_3 z278_4 z278_5 (by decide +kernel)
+theorem coverAt6 : pass (e8) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_0 : item e272 0 = true := by decide +kernel
+theorem coverAt5 : pass (e6) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_1 : item e272 1 = true := by decide +kernel
+theorem coverAt4 : pass (e5) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_2 : item e272 2 = true := by decide +kernel
+theorem coverAt3 : pass (e4) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_3 : item e272 3 = true := by decide +kernel
+theorem coverAt2 : pass (e2) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_4 : item e272 4 = true := by decide +kernel
+theorem coverAt1 : pass (e1) = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem z272_5 : item e272 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt83 : pass (e272) = true := packet e272 z272_0 z272_1 z272_2 z272_3 z272_4 z272_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_0 : item e270 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_1 : item e270 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_2 : item e270 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_3 : item e270 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_4 : item e270 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z270_5 : item e270 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt82 : pass (e270) = true := packet e270 z270_0 z270_1 z270_2 z270_3 z270_4 z270_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_0 : item e267 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_1 : item e267 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_2 : item e267 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_3 : item e267 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_4 : item e267 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z267_5 : item e267 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt81 : pass (e267) = true := packet e267 z267_0 z267_1 z267_2 z267_3 z267_4 z267_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_0 : item e265 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_1 : item e265 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_2 : item e265 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_3 : item e265 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_4 : item e265 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z265_5 : item e265 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt80 : pass (e265) = true := packet e265 z265_0 z265_1 z265_2 z265_3 z265_4 z265_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_0 : item e252 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_1 : item e252 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_2 : item e252 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_3 : item e252 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_4 : item e252 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z252_5 : item e252 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt79 : pass (e252) = true := packet e252 z252_0 z252_1 z252_2 z252_3 z252_4 z252_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_0 : item e247 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_1 : item e247 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_2 : item e247 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_3 : item e247 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_4 : item e247 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z247_5 : item e247 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt78 : pass (e247) = true := packet e247 z247_0 z247_1 z247_2 z247_3 z247_4 z247_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_0 : item e242 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_1 : item e242 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_2 : item e242 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_3 : item e242 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_4 : item e242 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z242_5 : item e242 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt77 : pass (e242) = true := packet e242 z242_0 z242_1 z242_2 z242_3 z242_4 z242_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_0 : item e241 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_1 : item e241 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_2 : item e241 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_3 : item e241 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_4 : item e241 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z241_5 : item e241 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt76 : pass (e241) = true := packet e241 z241_0 z241_1 z241_2 z241_3 z241_4 z241_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_0 : item e234 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_1 : item e234 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_2 : item e234 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_3 : item e234 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_4 : item e234 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z234_5 : item e234 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt75 : pass (e234) = true := packet e234 z234_0 z234_1 z234_2 z234_3 z234_4 z234_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_0 : item e229 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_1 : item e229 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_2 : item e229 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_3 : item e229 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_4 : item e229 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z229_5 : item e229 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt74 : pass (e229) = true := packet e229 z229_0 z229_1 z229_2 z229_3 z229_4 z229_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_0 : item e203 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_1 : item e203 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_2 : item e203 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_3 : item e203 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_4 : item e203 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z203_5 : item e203 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt73 : pass (e203) = true := packet e203 z203_0 z203_1 z203_2 z203_3 z203_4 z203_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_0 : item e192 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_1 : item e192 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_2 : item e192 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_3 : item e192 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_4 : item e192 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z192_5 : item e192 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt72 : pass (e192) = true := packet e192 z192_0 z192_1 z192_2 z192_3 z192_4 z192_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_0 : item e189 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_1 : item e189 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_2 : item e189 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_3 : item e189 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_4 : item e189 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z189_5 : item e189 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt71 : pass (e189) = true := packet e189 z189_0 z189_1 z189_2 z189_3 z189_4 z189_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_0 : item e183 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_1 : item e183 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_2 : item e183 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_3 : item e183 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_4 : item e183 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z183_5 : item e183 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt70 : pass (e183) = true := packet e183 z183_0 z183_1 z183_2 z183_3 z183_4 z183_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_0 : item e178 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_1 : item e178 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_2 : item e178 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_3 : item e178 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_4 : item e178 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z178_5 : item e178 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt69 : pass (e178) = true := packet e178 z178_0 z178_1 z178_2 z178_3 z178_4 z178_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_0 : item e177 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_1 : item e177 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_2 : item e177 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_3 : item e177 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_4 : item e177 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z177_5 : item e177 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt68 : pass (e177) = true := packet e177 z177_0 z177_1 z177_2 z177_3 z177_4 z177_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_0 : item e174 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_1 : item e174 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_2 : item e174 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_3 : item e174 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_4 : item e174 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z174_5 : item e174 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt67 : pass (e174) = true := packet e174 z174_0 z174_1 z174_2 z174_3 z174_4 z174_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_0 : item e172 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_1 : item e172 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_2 : item e172 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_3 : item e172 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_4 : item e172 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z172_5 : item e172 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt66 : pass (e172) = true := packet e172 z172_0 z172_1 z172_2 z172_3 z172_4 z172_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_0 : item e171 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_1 : item e171 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_2 : item e171 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_3 : item e171 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_4 : item e171 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z171_5 : item e171 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt65 : pass (e171) = true := packet e171 z171_0 z171_1 z171_2 z171_3 z171_4 z171_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_0 : item e168 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_1 : item e168 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_2 : item e168 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_3 : item e168 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_4 : item e168 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z168_5 : item e168 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt64 : pass (e168) = true := packet e168 z168_0 z168_1 z168_2 z168_3 z168_4 z168_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_0 : item e167 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_1 : item e167 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_2 : item e167 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_3 : item e167 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_4 : item e167 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z167_5 : item e167 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt63 : pass (e167) = true := packet e167 z167_0 z167_1 z167_2 z167_3 z167_4 z167_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_0 : item e166 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_1 : item e166 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_2 : item e166 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_3 : item e166 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_4 : item e166 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z166_5 : item e166 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt62 : pass (e166) = true := packet e166 z166_0 z166_1 z166_2 z166_3 z166_4 z166_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_0 : item e165 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_1 : item e165 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_2 : item e165 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_3 : item e165 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_4 : item e165 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z165_5 : item e165 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt61 : pass (e165) = true := packet e165 z165_0 z165_1 z165_2 z165_3 z165_4 z165_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_0 : item e164 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_1 : item e164 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_2 : item e164 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_3 : item e164 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_4 : item e164 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z164_5 : item e164 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt60 : pass (e164) = true := packet e164 z164_0 z164_1 z164_2 z164_3 z164_4 z164_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_0 : item e162 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_1 : item e162 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_2 : item e162 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_3 : item e162 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_4 : item e162 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z162_5 : item e162 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt59 : pass (e162) = true := packet e162 z162_0 z162_1 z162_2 z162_3 z162_4 z162_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_0 : item e158 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_1 : item e158 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_2 : item e158 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_3 : item e158 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_4 : item e158 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z158_5 : item e158 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt58 : pass (e158) = true := packet e158 z158_0 z158_1 z158_2 z158_3 z158_4 z158_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_0 : item e156 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_1 : item e156 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_2 : item e156 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_3 : item e156 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_4 : item e156 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z156_5 : item e156 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt57 : pass (e156) = true := packet e156 z156_0 z156_1 z156_2 z156_3 z156_4 z156_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_0 : item e154 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_1 : item e154 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_2 : item e154 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_3 : item e154 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_4 : item e154 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z154_5 : item e154 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt56 : pass (e154) = true := packet e154 z154_0 z154_1 z154_2 z154_3 z154_4 z154_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_0 : item e151 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_1 : item e151 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_2 : item e151 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_3 : item e151 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_4 : item e151 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z151_5 : item e151 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt55 : pass (e151) = true := packet e151 z151_0 z151_1 z151_2 z151_3 z151_4 z151_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_0 : item e150 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_1 : item e150 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_2 : item e150 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_3 : item e150 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_4 : item e150 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z150_5 : item e150 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt54 : pass (e150) = true := packet e150 z150_0 z150_1 z150_2 z150_3 z150_4 z150_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_0 : item e148 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_1 : item e148 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_2 : item e148 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_3 : item e148 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_4 : item e148 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z148_5 : item e148 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt53 : pass (e148) = true := packet e148 z148_0 z148_1 z148_2 z148_3 z148_4 z148_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_0 : item e147 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_1 : item e147 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_2 : item e147 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_3 : item e147 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_4 : item e147 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z147_5 : item e147 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt52 : pass (e147) = true := packet e147 z147_0 z147_1 z147_2 z147_3 z147_4 z147_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_0 : item e146 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_1 : item e146 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_2 : item e146 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_3 : item e146 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_4 : item e146 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z146_5 : item e146 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt51 : pass (e146) = true := packet e146 z146_0 z146_1 z146_2 z146_3 z146_4 z146_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_0 : item e141 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_1 : item e141 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_2 : item e141 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_3 : item e141 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_4 : item e141 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z141_5 : item e141 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt50 : pass (e141) = true := packet e141 z141_0 z141_1 z141_2 z141_3 z141_4 z141_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_0 : item e140 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_1 : item e140 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_2 : item e140 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_3 : item e140 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_4 : item e140 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z140_5 : item e140 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt49 : pass (e140) = true := packet e140 z140_0 z140_1 z140_2 z140_3 z140_4 z140_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_0 : item e139 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_1 : item e139 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_2 : item e139 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_3 : item e139 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_4 : item e139 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z139_5 : item e139 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt48 : pass (e139) = true := packet e139 z139_0 z139_1 z139_2 z139_3 z139_4 z139_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_0 : item e129 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_1 : item e129 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_2 : item e129 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_3 : item e129 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_4 : item e129 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z129_5 : item e129 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt47 : pass (e129) = true := packet e129 z129_0 z129_1 z129_2 z129_3 z129_4 z129_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_0 : item e127 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_1 : item e127 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_2 : item e127 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_3 : item e127 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_4 : item e127 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z127_5 : item e127 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt46 : pass (e127) = true := packet e127 z127_0 z127_1 z127_2 z127_3 z127_4 z127_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_0 : item e126 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_1 : item e126 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_2 : item e126 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_3 : item e126 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_4 : item e126 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z126_5 : item e126 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt45 : pass (e126) = true := packet e126 z126_0 z126_1 z126_2 z126_3 z126_4 z126_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_0 : item e124 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_1 : item e124 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_2 : item e124 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_3 : item e124 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_4 : item e124 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z124_5 : item e124 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt44 : pass (e124) = true := packet e124 z124_0 z124_1 z124_2 z124_3 z124_4 z124_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_0 : item e118 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_1 : item e118 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_2 : item e118 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_3 : item e118 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_4 : item e118 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z118_5 : item e118 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt43 : pass (e118) = true := packet e118 z118_0 z118_1 z118_2 z118_3 z118_4 z118_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_0 : item e113 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_1 : item e113 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_2 : item e113 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_3 : item e113 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_4 : item e113 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z113_5 : item e113 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt42 : pass (e113) = true := packet e113 z113_0 z113_1 z113_2 z113_3 z113_4 z113_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_0 : item e111 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_1 : item e111 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_2 : item e111 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_3 : item e111 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_4 : item e111 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z111_5 : item e111 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt41 : pass (e111) = true := packet e111 z111_0 z111_1 z111_2 z111_3 z111_4 z111_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_0 : item e109 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_1 : item e109 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_2 : item e109 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_3 : item e109 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_4 : item e109 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z109_5 : item e109 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt40 : pass (e109) = true := packet e109 z109_0 z109_1 z109_2 z109_3 z109_4 z109_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_0 : item e92 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_1 : item e92 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_2 : item e92 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_3 : item e92 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_4 : item e92 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z92_5 : item e92 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt39 : pass (e92) = true := packet e92 z92_0 z92_1 z92_2 z92_3 z92_4 z92_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_0 : item e91 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_1 : item e91 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_2 : item e91 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_3 : item e91 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_4 : item e91 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z91_5 : item e91 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt38 : pass (e91) = true := packet e91 z91_0 z91_1 z91_2 z91_3 z91_4 z91_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_0 : item e90 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_1 : item e90 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_2 : item e90 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_3 : item e90 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_4 : item e90 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z90_5 : item e90 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt37 : pass (e90) = true := packet e90 z90_0 z90_1 z90_2 z90_3 z90_4 z90_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_0 : item e89 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_1 : item e89 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_2 : item e89 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_3 : item e89 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_4 : item e89 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z89_5 : item e89 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt36 : pass (e89) = true := packet e89 z89_0 z89_1 z89_2 z89_3 z89_4 z89_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_0 : item e88 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_1 : item e88 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_2 : item e88 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_3 : item e88 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_4 : item e88 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z88_5 : item e88 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt35 : pass (e88) = true := packet e88 z88_0 z88_1 z88_2 z88_3 z88_4 z88_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_0 : item e87 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_1 : item e87 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_2 : item e87 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_3 : item e87 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_4 : item e87 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z87_5 : item e87 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt34 : pass (e87) = true := packet e87 z87_0 z87_1 z87_2 z87_3 z87_4 z87_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_0 : item e85 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_1 : item e85 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_2 : item e85 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_3 : item e85 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_4 : item e85 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z85_5 : item e85 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt33 : pass (e85) = true := packet e85 z85_0 z85_1 z85_2 z85_3 z85_4 z85_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_0 : item e84 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_1 : item e84 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_2 : item e84 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_3 : item e84 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_4 : item e84 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z84_5 : item e84 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt32 : pass (e84) = true := packet e84 z84_0 z84_1 z84_2 z84_3 z84_4 z84_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_0 : item e81 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_1 : item e81 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_2 : item e81 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_3 : item e81 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_4 : item e81 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z81_5 : item e81 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt31 : pass (e81) = true := packet e81 z81_0 z81_1 z81_2 z81_3 z81_4 z81_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_0 : item e80 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_1 : item e80 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_2 : item e80 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_3 : item e80 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_4 : item e80 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z80_5 : item e80 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt30 : pass (e80) = true := packet e80 z80_0 z80_1 z80_2 z80_3 z80_4 z80_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_0 : item e78 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_1 : item e78 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_2 : item e78 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_3 : item e78 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_4 : item e78 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z78_5 : item e78 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt29 : pass (e78) = true := packet e78 z78_0 z78_1 z78_2 z78_3 z78_4 z78_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_0 : item e77 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_1 : item e77 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_2 : item e77 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_3 : item e77 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_4 : item e77 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z77_5 : item e77 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt28 : pass (e77) = true := packet e77 z77_0 z77_1 z77_2 z77_3 z77_4 z77_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_0 : item e76 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_1 : item e76 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_2 : item e76 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_3 : item e76 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_4 : item e76 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z76_5 : item e76 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt27 : pass (e76) = true := packet e76 z76_0 z76_1 z76_2 z76_3 z76_4 z76_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_0 : item e75 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_1 : item e75 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_2 : item e75 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_3 : item e75 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_4 : item e75 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z75_5 : item e75 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt26 : pass (e75) = true := packet e75 z75_0 z75_1 z75_2 z75_3 z75_4 z75_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_0 : item e74 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_1 : item e74 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_2 : item e74 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_3 : item e74 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_4 : item e74 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z74_5 : item e74 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt25 : pass (e74) = true := packet e74 z74_0 z74_1 z74_2 z74_3 z74_4 z74_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_0 : item e68 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_1 : item e68 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_2 : item e68 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_3 : item e68 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_4 : item e68 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z68_5 : item e68 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt24 : pass (e68) = true := packet e68 z68_0 z68_1 z68_2 z68_3 z68_4 z68_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_0 : item e67 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_1 : item e67 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_2 : item e67 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_3 : item e67 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_4 : item e67 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z67_5 : item e67 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt23 : pass (e67) = true := packet e67 z67_0 z67_1 z67_2 z67_3 z67_4 z67_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_0 : item e62 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_1 : item e62 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_2 : item e62 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_3 : item e62 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_4 : item e62 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z62_5 : item e62 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt22 : pass (e62) = true := packet e62 z62_0 z62_1 z62_2 z62_3 z62_4 z62_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_0 : item e61 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_1 : item e61 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_2 : item e61 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_3 : item e61 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_4 : item e61 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z61_5 : item e61 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt21 : pass (e61) = true := packet e61 z61_0 z61_1 z61_2 z61_3 z61_4 z61_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_0 : item e60 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_1 : item e60 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_2 : item e60 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_3 : item e60 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_4 : item e60 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z60_5 : item e60 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt20 : pass (e60) = true := packet e60 z60_0 z60_1 z60_2 z60_3 z60_4 z60_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_0 : item e54 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_1 : item e54 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_2 : item e54 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_3 : item e54 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_4 : item e54 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z54_5 : item e54 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt19 : pass (e54) = true := packet e54 z54_0 z54_1 z54_2 z54_3 z54_4 z54_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_0 : item e52 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_1 : item e52 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_2 : item e52 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_3 : item e52 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_4 : item e52 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z52_5 : item e52 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt18 : pass (e52) = true := packet e52 z52_0 z52_1 z52_2 z52_3 z52_4 z52_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_0 : item e50 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_1 : item e50 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_2 : item e50 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_3 : item e50 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_4 : item e50 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z50_5 : item e50 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt17 : pass (e50) = true := packet e50 z50_0 z50_1 z50_2 z50_3 z50_4 z50_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_0 : item e29 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_1 : item e29 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_2 : item e29 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_3 : item e29 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_4 : item e29 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z29_5 : item e29 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt16 : pass (e29) = true := packet e29 z29_0 z29_1 z29_2 z29_3 z29_4 z29_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_0 : item e23 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_1 : item e23 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_2 : item e23 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_3 : item e23 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_4 : item e23 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z23_5 : item e23 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt15 : pass (e23) = true := packet e23 z23_0 z23_1 z23_2 z23_3 z23_4 z23_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_0 : item e21 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_1 : item e21 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_2 : item e21 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_3 : item e21 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_4 : item e21 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z21_5 : item e21 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt14 : pass (e21) = true := packet e21 z21_0 z21_1 z21_2 z21_3 z21_4 z21_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_0 : item e20 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_1 : item e20 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_2 : item e20 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_3 : item e20 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_4 : item e20 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z20_5 : item e20 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt13 : pass (e20) = true := packet e20 z20_0 z20_1 z20_2 z20_3 z20_4 z20_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_0 : item e18 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_1 : item e18 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_2 : item e18 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_3 : item e18 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_4 : item e18 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z18_5 : item e18 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt12 : pass (e18) = true := packet e18 z18_0 z18_1 z18_2 z18_3 z18_4 z18_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_0 : item e17 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_1 : item e17 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_2 : item e17 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_3 : item e17 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_4 : item e17 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z17_5 : item e17 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt11 : pass (e17) = true := packet e17 z17_0 z17_1 z17_2 z17_3 z17_4 z17_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_0 : item e16 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_1 : item e16 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_2 : item e16 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_3 : item e16 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_4 : item e16 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z16_5 : item e16 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt10 : pass (e16) = true := packet e16 z16_0 z16_1 z16_2 z16_3 z16_4 z16_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_0 : item e12 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_1 : item e12 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_2 : item e12 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_3 : item e12 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_4 : item e12 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z12_5 : item e12 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt9 : pass (e12) = true := packet e12 z12_0 z12_1 z12_2 z12_3 z12_4 z12_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_0 : item e11 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_1 : item e11 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_2 : item e11 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_3 : item e11 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_4 : item e11 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z11_5 : item e11 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt8 : pass (e11) = true := packet e11 z11_0 z11_1 z11_2 z11_3 z11_4 z11_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_0 : item e9 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_1 : item e9 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_2 : item e9 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_3 : item e9 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_4 : item e9 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z9_5 : item e9 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt7 : pass (e9) = true := packet e9 z9_0 z9_1 z9_2 z9_3 z9_4 z9_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_0 : item e8 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_1 : item e8 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_2 : item e8 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_3 : item e8 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_4 : item e8 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z8_5 : item e8 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt6 : pass (e8) = true := packet e8 z8_0 z8_1 z8_2 z8_3 z8_4 z8_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_0 : item e6 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_1 : item e6 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_2 : item e6 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_3 : item e6 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_4 : item e6 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z6_5 : item e6 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt5 : pass (e6) = true := packet e6 z6_0 z6_1 z6_2 z6_3 z6_4 z6_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_0 : item e5 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_1 : item e5 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_2 : item e5 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_3 : item e5 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_4 : item e5 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z5_5 : item e5 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt4 : pass (e5) = true := packet e5 z5_0 z5_1 z5_2 z5_3 z5_4 z5_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_0 : item e4 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_1 : item e4 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_2 : item e4 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_3 : item e4 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_4 : item e4 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z4_5 : item e4 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt3 : pass (e4) = true := packet e4 z4_0 z4_1 z4_2 z4_3 z4_4 z4_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_0 : item e2 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_1 : item e2 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_2 : item e2 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_3 : item e2 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_4 : item e2 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z2_5 : item e2 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt2 : pass (e2) = true := packet e2 z2_0 z2_1 z2_2 z2_3 z2_4 z2_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_0 : item e1 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_1 : item e1 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_2 : item e1 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_3 : item e1 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_4 : item e1 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z1_5 : item e1 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt1 : pass (e1) = true := packet e1 z1_0 z1_1 z1_2 z1_3 z1_4 z1_5 (by decide +kernel)
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_0 : item e0 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_1 : item e0 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_2 : item e0 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_3 : item e0 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_4 : item e0 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem z0_5 : item e0 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt0 : pass (e0) = true := packet e0 z0_0 z0_1 z0_2 z0_3 z0_4 z0_5 (by decide +kernel)
+theorem coverAt0 : pass (e0) = true := by decide +kernel
 def originals : List (Nat × Nat) := [(93219278638060683,93219278638056587),(101944949645561995,29887355607634059),(129235721334604939,129235704154735755),(129235721600159883,129235704420290699),(129235721600943243,129235704421074059),(129247800779117707,129247800779113611),(191692654446424203,191411179469713547),(191692654446432395,191411179469721739),(191700351027818635,191418876051107979),(191700351027826827,191418876051116171),(191763006010732683,191481531034022027),(191770702592127115,191489227615416459),(264602097512640715,264602097511592139),(264776762845843659,264776694126366923),(269188228044596363,269179431951574155),(277737756756559051,277737739576689867),(277737757022897355,277737739843028171),(280364696208437451,280364696207388875),(280539361541640395,280539292822163659),(281102314142716107,281102245423239371),(565949647634321611,565949630454452427),(584161062389325963,584160924950372491),(584161063462805643,584160926023852171),(584161064536801419,584160927097847947),(606058936321495179,605777461344784523),(651661251565621387,651661251565617291),(651663450588876939,651663450588872843),(651733802153185419,651733802153181323),(669675632894973067,669675632894968971),(676434191669579915,676399007297491083),(768204948873970827,767923473897260171),(1282169580107633803,1282169580105536651),(1282182308550460555,1282182291370591371),(1750539541349975179,597618036743128203),(1804582753771242635,1804582753737688203),(1813274393188811915,1813274393155257483),(1831288774517372043,1831288774483817611),(1838922702341062795,1802893905322098827),(1848740240254354571,1848740240220800139),(2388436469606027403,2388436469606023307),(2435089984430063755,2435089984429015179),(2497560817102524555,2497279342125813899),(2929903081050391691,2929621606073681035),(2929916274787274891,2929634799810564235),(2957506459800473739,2957506459800469643),(2957576811364782219,2957576811364778123),(4732521729691263115,4732521729690214539),(4803097197897101451,191411179469713547),(4803097197897109643,191411179469721739),(4803104894478495883,191418876051107979),(4803104894478504075,191418876051116171),(4831989875039555787,220303856612167883),(4835930522063753419,224244503636365515),(4836493471983620299,224807453556232395),(4840434052973744331,228748034546356427),(4844937652599017675,233251634171629771),(4875152592911773835,263466574484385931),(4875152592911782027,263466574484394123),(4876288115938980043,264602097511592139),(4876462712553754827,264776694126366923),(4876462852640362699,264776834212974795),(4876587028200854667,264901009773466763),(4876587165637710987,264901147210323083),(4880791509408968907,269105490981581003),(4880791578127397067,269105559700009163),(4880966312179028171,269280293751640267),(4880979506721211595,269293488293823691),(5263331739391266955,651645720963879051),(5263341770134311051,651655751706923147),(5263347269993005195,651661251565617291),(5263349469016260747,651663450588872843),(5263364724740096139,651678706312708235),(5263366923763351691,651680905335963787),(5270068582809903243,658382564382515339),(5270138935144916107,5270138935144915083),(5270138935145702539,5270138935145701515),(5270631532224099467,658945513796711563),(5270701885066880139,5270701885066879115),(5270701885098337419,5270701885098336395),(5272109259864450187,5272109259864449163),(5272109259865236619,5272109259865235595),(5272672209786414219,5272672209786413195),(5272672209817871499,5272672209817870475),(5276612670514046091,5276612670514045067),(5276612722052867211,5276612722052866187),(5277175620467467403,5277175620467466379),(5277175672006288523,5277175672006287499),(5281361650211143819,5281361650210881675),(5281379104958234763,5281379104957972619),(5288134503996637323,5288134503996375179),(5307575106929992843,5307575106929991819),(5307575106930779275,5307575106930778251),(5307779632082497675,696093613655109771),(5307779632082505867,696093613655117963),(5307779632619364491,696093614191976587),(5312078517579588747,5312078517579587723),(5379609492324648075,767923473897260171),(5451893720512509067,840207702085121163),(5451893721049375883,840207702621987979),(5451893723196851339,840207704769463435),(5846915196302689419,5846915196302688395),(5846915196302692491,5846915196302688395),(5849171102105112715,5849171102105108619),(5849695911182377099,5849695911181328523),(5849734052056436875,5849734052056432779),(5849734052459090059,5849734052459085963),(5885161758247919755,5885161758246871179),(5885199899121979531,5885199899121975435),(5885199899524632715,5885199899524628619),(5957451075300664459,5957451075299615883),(6362208603246478475,6362208586066609291),(6362208723505562763,6362208586066609291),(6362242688106939531,6362242670927070347),(6415494701234032779,6415494701234028683),(6416620601073763467,6416620601073762443),(6416620601073766539,6416620601073762443),(6416620601105220747,6416620601105219723),(6416620601105223819,6416620601105219723),(6423271563132707979,6423271563132706955),(6423271563164165259,6423271563164164235),(6425593715513136267,6425593715513132171),(6425627748850504843,6425627748850500747),(6425627748854695051,6425627748850500747),(6450608720764256395,6414579923745292427),(7108965360553201803,2497279342125813899),(7501632847053377675,2889946828625989771),(7504997352635155595,2893311334207767691),(7505841777435526283,2894155759008138379),(7505854971172409483,2894168952745021579),(7541307624501068939,2929621606073681035),(7541320818237952139,2929634799810564235),(7569184779879633035,2957498761452245131),(7569192478227857547,2957506459800469643),(7569209932974948491,2957523914547560587),(7575965332214677643,2964279313787289739),(7576474541972571275,2964788523545183371),(7576544894278476939,7576544894278475915),(9234520211389957323,9234520211388908747),(9236490536226931915,9236490536225883339),(9240923834760077451,17551797905301643),(9240923834877517963,17551798022742155),(9251281371044040843,27909334189265035),(9251289067625435275,27917030770659467),(9252393853473834123,29021816619058315),(9253251695881015435,29879659026239627),(9253259392462409867,29887355607634059),(9254364178310808715,30992141456032907),(9316579219134009483,93207182279233675),(9323308230296781963,99936193442006155),(9323336766058713227,99964729203937419),(9339390529981399243,9267332935943471307),(9339390529981431947,9267332935943504011),(9339407984728490187,9267350390690562251),(9339407984728522891,9267350390690594955),(9342026041097744587,9342026041096696011),(9342028240121000139,9342028240119951563),(9377980345937604747,154608309082828939),(9377988042518999179,154616005664223371),(9379950670774579339,156578633919803531),(9379958367355973771,156586330501197963),(9411757206776361099,9411757206774263947),(9411764903357755531,9411764903355658379),(9412812891487514763,9412531416510804107),(9412812891487522955,9412531416510812299),(9412820588068909195,9412539113092198539),(9412820588068917387,9412539113092206731),(9412883243051823243,9412601768075112587),(9412890939633217675,9412609464656507019),(9450045636523372683,226673599668596875),(9450422376022167755,9450422307302691019),(9452006065789251723,228634028934475915),(9452286441254073483,228914404399297675),(9467707091833893003,244335054979117195),(9467707091833901195,244335054979125387),(9467987467298714763,244615430443938955),(9467989666288415883,244617629433640075),(9468077353686048907,244705316831273099),(9555274122552987787,9555274122548793483),(9555281819134382219,9555281819130187915),(9611594544841801867,388222507987026059),(9805844250457317515,9805844113018364043),(9810840226205025483,9810840226203976907),(9827179173362585739,9826897698385875083),(9828919476929733771,9828917277906478219),(9846306208567313547,9846306208563119243),(9846306208802194571,9846306208798000267),(9846340293427774603,9846340293423580299),(9846340293662655627,9846340293658461323),(9918064872813536395,9918064872813535371),(9918397887432148107,9918397887427953803),(9922654028189443211,9922654028189442187),(9990412600785028235,9990412600780833931),(9990446685645489291,9990446685641294987),(10487516240419259531,10487516240385705099),(10487586591983568011,10487586591950013579),(10492414202194718923,10492414064755765451),(10492416401217974475,10492416263779021003),(10529025741318013131,10529025603879059659),(10620647031751876747,1397274994897100939),(10638799968620789963,10638799968619741387),(11027948195703719051,11027948195670164619),(11028018547268027531,11028018547234473099),(11034957582328693899,11034957582295139467),(11052971963658306699,11052971963624752267),(11070986377197040779,11070986377163486347),(11856610524992426123,11856610524958871691),(12126829594995380363,12126829594993283211),(13878786750070169739,13878786732890300555),(13878786750187610251,13878786733007741067),(13878786870329254027,13878786732890300555),(13878786870446694539,13878786733007741067),(14024568986601304203,14024287511624593547),(14024576683182698635,14024295208205987979),(14025694749067096203,14025694680347619467),(14025702445648490635,14025702376929013899),(14422526243558695051,14422526243557646475),(14439414740789806219,14439414723609937035)]
-def goodPair (p : Nat × Nat) := Pool.accepted 0 p.1 p.2
+def goodPair (p : Nat × Nat) := QuickDonor.ok 0 p.1 p.2
 theorem donorAtStep {e : Nat × Nat} {ys : List (Nat × Nat)}
     (h : goodPair e = true) (t : ys.all goodPair = true) :
     (e::ys).all goodPair = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
@@ -9152,12 +7452,16 @@ def images26 : List C3Affine.Entry := [(15177420414516514955,5849734052459090059
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem transferred26 : images26.all (C3Affine.valid donors) = true := by decide +kernel
-def imgs := images0 ++ images1 ++ images2 ++ images3 ++ images4 ++ images5 ++ images6 ++ images7 ++ images8 ++ images9 ++ images10 ++ images11 ++ images12 ++ images13 ++ images14 ++ images15 ++ images16 ++ images17 ++ images18 ++ images19 ++ images20 ++ images21 ++ images22 ++ images23 ++ images24 ++ images25 ++ images26
+theorem appendImages {a b : List C3Affine.Entry}
+    (ha : a.all (C3Affine.valid donors) = true) (hb : b.all (C3Affine.valid donors) = true) :
+    (a ++ b).all (C3Affine.valid donors) = true := by
+  rw [List.all_append,ha,hb]; rfl
+def imgs := (images0 ++ (images1 ++ (images2 ++ (images3 ++ (images4 ++ (images5 ++ (images6 ++ (images7 ++ (images8 ++ (images9 ++ (images10 ++ (images11 ++ (images12 ++ (images13 ++ (images14 ++ (images15 ++ (images16 ++ (images17 ++ (images18 ++ (images19 ++ (images20 ++ (images21 ++ (images22 ++ (images23 ++ (images24 ++ (images25 ++ images26))))))))))))))))))))))))))
 def available := donors ++ imgs.map Prod.fst
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem imgsOK : imgs.all (C3Affine.valid donors) = true := by
-  simp only [imgs,List.all_append,Bool.and_self,transferred0,transferred1,transferred2,transferred3,transferred4,transferred5,transferred6,transferred7,transferred8,transferred9,transferred10,transferred11,transferred12,transferred13,transferred14,transferred15,transferred16,transferred17,transferred18,transferred19,transferred20,transferred21,transferred22,transferred23,transferred24,transferred25,transferred26]
+theorem imgsOK : imgs.all (C3Affine.valid donors) = true :=
+  (appendImages transferred0 (appendImages transferred1 (appendImages transferred2 (appendImages transferred3 (appendImages transferred4 (appendImages transferred5 (appendImages transferred6 (appendImages transferred7 (appendImages transferred8 (appendImages transferred9 (appendImages transferred10 (appendImages transferred11 (appendImages transferred12 (appendImages transferred13 (appendImages transferred14 (appendImages transferred15 (appendImages transferred16 (appendImages transferred17 (appendImages transferred18 (appendImages transferred19 (appendImages transferred20 (appendImages transferred21 (appendImages transferred22 (appendImages transferred23 (appendImages transferred24 (appendImages transferred25 transferred26))))))))))))))))))))))))))
 def hits := bundle.flatMap Prod.snd
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
@@ -9223,7 +7527,7 @@ theorem checkedBlock  : Needs 0 := by
   have donor : ∀ u ∈ donors, ∀ x y z, Marked 24 0 u x y z → LightExcluded 0 24 u x y z := by
     intro u hu X Y Z h
     obtain ⟨⟨j,d⟩,hj,rfl⟩ := List.mem_map.mp hu
-    exact Pool.applyCheck (lo:=0) (d:=d) (List.all_eq_true.mp bank24OK (j,d) hj) (by decide) h
+    exact Pool.applyCheck (lo:=0) (d:=d) ((QuickDonor.convertOK _ j d).symm.trans (List.all_eq_true.mp bank24OK (j,d) hj)) (by decide) h
   rcases List.mem_append.mp hm' with h | h
   · exact donor _ h _ _ _ mark
   obtain ⟨⟨a,d,b,ps⟩,ha,rfl⟩ := List.mem_map.mp h
