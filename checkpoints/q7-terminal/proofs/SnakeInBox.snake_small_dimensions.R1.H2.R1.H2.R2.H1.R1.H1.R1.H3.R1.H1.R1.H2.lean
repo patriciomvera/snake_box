@@ -2777,7 +2777,7 @@ theorem markEnds (x : Fin 26 → Word)
 end Cert26.L.Pair25
 open Cert26.L.Pair25
 theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H1_R1_H3_R1_H1_R1.H2 := by
-  intro W edge o a c sum short l z r hz start hl hm hr lm mr sep cover
+  intro a c sum short l z r hz start hl hm hr lm mr sep cover
   obtain ⟨f,bd,inj,lk,v,mem,occ⟩ := cover
   change v ∈ hosts25.map Prod.fst at mem
   obtain ⟨t,ht,rfl⟩ := List.mem_map.mp mem
