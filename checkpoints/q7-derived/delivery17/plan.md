@@ -1,0 +1,9 @@
+# Delivery of the two 13+13 applications
+
+Run bash reproduce.sh in this directory from a checkout including q7-derived/halves and q7-terminal. This independent extraction uses only archived data. Its intermediate files are local drafts. Only the nineteen named files verified against cases.json are candidates. Replay each through q7-terminal/check-leaves.sh with the group printed by the script, the upstream pin in oma-main.txt and a separate clean working directory per group as in q7-terminal.yml. The workflow limits include MemoryMax=12G and zero swap. No permit for oversized files is used.
+
+The two applications share the zero-flip and positive-flip classification. On the zero side 21 rows yield 208 saved masks. Positive-axis chart coverage gives 16 possible chart IDs, grouped as 7, 5 and 4 with 176, 266 and 176 rows, respectively. Filtering the existing certificate trees gives 26, 20 and 9 saved masks. Every leaf checks its restricted lists and both directions of the donor map. The C2 endpoint proofs use 35 and 32 exclusions. The C3 endpoint proofs use 14, 11 and 12 exclusions. All children use their exact public parent names.
+
+Local measurements in components.json are separate Lean processes with reduced imports. Geometry2 stopped at the diagnostic limit. Rules and Regions isolate its cost. Local1 is normalization. Cut2 through Cut4 isolate the disjoint geometry groups. Tail3 checks the representative suffix after importing Cut3. Local records do not confer credit. The receipt files link official verdicts to exact sources and all staged ancestors. Only a complete tree can be credited. No PR is submitted here.
+
+quota25-dependencies.json counts stripped bodies reachable by module imports, excluding Spec25, in the pinned C2.H3.H1 source archive. It excludes public wrappers. The G8201_Start dependency closure alone exceeds 512 KiB. These figures do not assert that all declarations in each module are necessary.
