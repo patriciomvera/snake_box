@@ -26,7 +26,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | quota25_delivery13 | verified | 97eb9a1e8534d04e59fac952cefae2f10d65831e8267f3874c74cee4e4f36c70 |
 | quota25_delivery131 | verified | 481e9aa02628bfbae4905fb68d27193b4391283bb461688ecd2015cf5a9fc0f4 |
 | quota25_delivery132 | verified | f74053b001ec183f56a6865c4034e74587a8fd16c5f3bcf96e90f71efe351598 |
-| quota25_delivery133 | pending | 0d7205ea2f302e2dab93e52d5e73c542f32a8e826957b7bf64d56116acb29800 |
+| quota25_delivery133 | verified | 0d7205ea2f302e2dab93e52d5e73c542f32a8e826957b7bf64d56116acb29800 |
 | quota25_delivery1331 | pending | c273ca690c10ff7a8a3a0c06294a309bbc0d6c89c3cdbebafecd504169b2cacd |
 | quota25_delivery1332 | pending | 6c0d2763818423f6db2b2d557bd83ece6fe90ddd4afbe77b2fa18b64f50d5f32 |
 | quota25_delivery1333 | pending | 13e05b89beca7330456c3fabcad3af3291ac0470a1a47b9f317e5b7ceedbe335 |
@@ -92,7 +92,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery421223 | verified | a47d00a6dff17c0a2326b4f699f0083774022fa0710f0a83180ec6141ab75bf4 |
 | even4_delivery421224 | verified | c46a562b43bb0f31dc855284781ab439159ea2bbeb69bc534a0fa47ed9efacd8 |
 | even4_delivery42123 | verified | dd3f8da3ab7afb8eabff94b33764b9f1629b29526725eefcc2f0a65e6a16ea98 |
-| even4_delivery421231 | pending | 99f55c8fd0da01cd7e916ea9dad8c9da93ff82a4c0dd3e2c17d2d173a83bd207 |
+| even4_delivery421231 | verified | 99f55c8fd0da01cd7e916ea9dad8c9da93ff82a4c0dd3e2c17d2d173a83bd207 |
 | even4_delivery421232 | verified | cf4584dd2e86f4dcd61a8443fdadf13ecc6ac13ab4d5655e960c3e05bc3de308 |
 | even4_delivery421233 | pending | a489578add3ee7651f400d36f53c7d65beb7133d6fcab3f94f1bb92a2b61f2a3 |
 | even4_delivery421234 | verified | 7e6dbccc7b84a086ac10149f66995b7763475a15088850f5ad83e4a842b38a36 |
@@ -106,7 +106,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery421243 | verified | 652f88c341152ca29f7d75b5a2f20493256125260cd3172cdca8bbe57dcdbf4d |
 | even4_delivery421244 | verified | 60af2f58b5bddb1b48c3a09ee30522c2c4d6b86ec35a500c77873956914cb80f |
 | even4_delivery4213 | verified | 3ea7949002d0c49ad0df8990096c96cb58343eb3a3abbb035231ee2a378e9909 |
-| even4_delivery42131 | pending | b23a189319aae8fa03554756ffc32164e006943e7ef68fe2be029ba2aa83baf5 |
+| even4_delivery42131 | verified | b23a189319aae8fa03554756ffc32164e006943e7ef68fe2be029ba2aa83baf5 |
 | even4_delivery42132 | verified | c26b25668f973cc471024d8c4fb9db09467348c3349d85328c441f6f1889f5c3 |
 | even4_delivery42133 | pending | 41356213b14c9abd0f1ddd9c51ad45f8635f184f46856fe88391020c743fd97b |
 | even4_delivery42134 | verified | 3bf0af9078ee8422baf34308be728153c6e062705f521e00396e81ca6b0664a5 |
