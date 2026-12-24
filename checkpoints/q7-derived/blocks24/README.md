@@ -17,3 +17,7 @@ Use sparse paths checkpoints/q7-terminal and checkpoints/q7-derived/blocks24. Fr
 * [c3_block2_0](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054278837) accepted · [receipt](c3_block2_0.json)
 
 * [c3_block4_0](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279163) accepted · [receipt](c3_block4_0.json)
+
+* [c3_block4_3](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279172) accepted · [receipt](c3_block4_3.json)
+
+* [c3_block4_4](https://github.com/patriciomvera/snake_box/actions/runs/51469348672/job/159054279323) accepted · [receipt](c3_block4_4.json)
