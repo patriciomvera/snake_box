@@ -6396,2533 +6396,1999 @@ def e329 : Row := ((⟨26,1185418069308347392,10088063167524536459,6⟩,11854180
 def e336 : Row := ((⟨42,1258599364296971264,9799845985445249163,6⟩,1258527878861295616),[])
 def e342 : Row := ((⟨52,1658872036901262336,9272911634903367819,6⟩,505668988597179392),[])
 def e345 : Row := ((⟨21,1658872036901262336,9268408035278094475,6⟩,1658872036900213760),[9486100686395708555])
-def bundle : List Row := [e0,e1,e2,e4,e5,e6,e11,e12,e17,e18,e20,e24,e46,e50,e52,e54,e61,e71,e74,e75,e76,e77,e80,e81,e82,e87,e89,e92,e93,e109,e111,e113,e118,e120,e127,e141,e143,e146,e147,e152,e158,e164,e165,e166,e167,e171,e172,e191,e200,e205,e210,e215,e220,e225,e229,e233,e234,e241,e242,e247,e248,e252,e253,e258,e262,e267,e270,e273,e277,e282,e283,e288,e294,e300,e302,e307,e311,e317,e323,e326,e329,e336,e342,e345]
+def bundle : List Row := (((([e0,e1,e2,e4,e5] ++ [e6,e11,e12,e17,e18]) ++ ([e20,e24,e46,e50,e52] ++ [e54,e61,e71,e74,e75,e76])) ++ (([e77,e80,e81,e82,e87] ++ [e89,e92,e93,e109,e111]) ++ ([e113,e118,e120,e127,e141] ++ [e143,e146,e147,e152,e158,e164]))) ++ ((([e165,e166,e167,e171,e172] ++ [e191,e200,e205,e210,e215]) ++ ([e220,e225,e229,e233,e234] ++ [e241,e242,e247,e248,e252,e253])) ++ (([e258,e262,e267,e270,e273] ++ [e277,e282,e283,e288,e294]) ++ ([e300,e302,e307,e311,e317] ++ [e323,e326,e329,e336,e342,e345]))))
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem selected : (front 9 (starting l6,startAvailable l6)).filter
     (fun v => whichBlock v.1.selected == 0) = bundle.map Prod.fst := by decide +kernel
 def pass := sheet
+theorem coverAtPair {a b : List (Row)} (ha : a.all pass = true)
+    (hb : b.all pass = true) : (a ++ b).all pass = true := by
+  rw [List.all_append,ha,hb]; rfl
 theorem coverAtStep {e : Row} {ys : List (Row)}
     (h : pass e = true) (t : ys.all pass = true) :
     (e::ys).all pass = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_0 : RootPartition24.win e345 0 = true := by decide +kernel
+mutual
+  theorem b345_0 : RootPartition24.win e345 0 = true := by decide +kernel
+  theorem b345_1 : RootPartition24.win e345 1 = true := by decide +kernel
+  theorem b345_2 : RootPartition24.win e345 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_1 : RootPartition24.win e345 1 = true := by decide +kernel
+mutual
+  theorem b345_3 : RootPartition24.win e345 3 = true := by decide +kernel
+  theorem b345_4 : RootPartition24.win e345 4 = true := by decide +kernel
+  theorem b345_5 : RootPartition24.win e345 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_2 : RootPartition24.win e345 2 = true := by decide +kernel
+mutual
+  theorem b345_6 : RootPartition24.win e345 6 = true := by decide +kernel
+  theorem b345_7 : RootPartition24.win e345 7 = true := by decide +kernel
+  theorem coverAt83 : pass (e345) = true := RootPartition24.join e345 b345_0 b345_1 b345_2 b345_3 b345_4 b345_5 b345_6 b345_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_3 : RootPartition24.win e345 3 = true := by decide +kernel
+mutual
+  theorem coverAt82 : pass (e342) = true := by decide +kernel
+  theorem coverAt81 : pass (e336) = true := by decide +kernel
+  theorem coverAt80 : pass (e329) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_4 : RootPartition24.win e345 4 = true := by decide +kernel
+mutual
+  theorem coverAt79 : pass (e326) = true := by decide +kernel
+  theorem coverAt78 : pass (e323) = true := by decide +kernel
+  theorem coverAt77 : pass (e317) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_5 : RootPartition24.win e345 5 = true := by decide +kernel
+mutual
+  theorem coverAt76 : pass (e311) = true := by decide +kernel
+  theorem coverAt75 : pass (e307) = true := by decide +kernel
+  theorem coverAt74 : pass (e302) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_6 : RootPartition24.win e345 6 = true := by decide +kernel
+mutual
+  theorem coverAt73 : pass (e300) = true := by decide +kernel
+  theorem coverAt72 : pass (e294) = true := by decide +kernel
+  theorem coverAt71 : pass (e288) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b345_7 : RootPartition24.win e345 7 = true := by decide +kernel
+mutual
+  theorem coverAt70 : pass (e283) = true := by decide +kernel
+  theorem b282_0 : RootPartition24.win e282 0 = true := by decide +kernel
+  theorem b282_1 : RootPartition24.win e282 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt83 : pass (e345) = true := RootPartition24.join e345 b345_0 b345_1 b345_2 b345_3 b345_4 b345_5 b345_6 b345_7
+mutual
+  theorem b282_2 : RootPartition24.win e282 2 = true := by decide +kernel
+  theorem b282_3 : RootPartition24.win e282 3 = true := by decide +kernel
+  theorem b282_4 : RootPartition24.win e282 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt82 : pass (e342) = true := by decide +kernel
+mutual
+  theorem b282_5 : RootPartition24.win e282 5 = true := by decide +kernel
+  theorem b282_6 : RootPartition24.win e282 6 = true := by decide +kernel
+  theorem b282_7 : RootPartition24.win e282 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt81 : pass (e336) = true := by decide +kernel
+mutual
+  theorem coverAt69 : pass (e282) = true := RootPartition24.join e282 b282_0 b282_1 b282_2 b282_3 b282_4 b282_5 b282_6 b282_7
+  theorem coverAt68 : pass (e277) = true := by decide +kernel
+  theorem coverAt67 : pass (e273) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt80 : pass (e329) = true := by decide +kernel
+mutual
+  theorem b270_0 : RootPartition24.win e270 0 = true := by decide +kernel
+  theorem b270_1 : RootPartition24.win e270 1 = true := by decide +kernel
+  theorem b270_2 : RootPartition24.win e270 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt79 : pass (e326) = true := by decide +kernel
+mutual
+  theorem b270_3 : RootPartition24.win e270 3 = true := by decide +kernel
+  theorem b270_4 : RootPartition24.win e270 4 = true := by decide +kernel
+  theorem b270_5 : RootPartition24.win e270 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt78 : pass (e323) = true := by decide +kernel
+mutual
+  theorem b270_6 : RootPartition24.win e270 6 = true := by decide +kernel
+  theorem b270_7 : RootPartition24.win e270 7 = true := by decide +kernel
+  theorem coverAt66 : pass (e270) = true := RootPartition24.join e270 b270_0 b270_1 b270_2 b270_3 b270_4 b270_5 b270_6 b270_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt77 : pass (e317) = true := by decide +kernel
+mutual
+  theorem coverAt65 : pass (e267) = true := by decide +kernel
+  theorem coverAt64 : pass (e262) = true := by decide +kernel
+  theorem coverAt63 : pass (e258) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt76 : pass (e311) = true := by decide +kernel
+mutual
+  theorem coverAt62 : pass (e253) = true := by decide +kernel
+  theorem b252_0 : RootPartition24.win e252 0 = true := by decide +kernel
+  theorem b252_1 : RootPartition24.win e252 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt75 : pass (e307) = true := by decide +kernel
+mutual
+  theorem b252_2 : RootPartition24.win e252 2 = true := by decide +kernel
+  theorem b252_3 : RootPartition24.win e252 3 = true := by decide +kernel
+  theorem b252_4 : RootPartition24.win e252 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt74 : pass (e302) = true := by decide +kernel
+mutual
+  theorem b252_5 : RootPartition24.win e252 5 = true := by decide +kernel
+  theorem b252_6 : RootPartition24.win e252 6 = true := by decide +kernel
+  theorem b252_7 : RootPartition24.win e252 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt73 : pass (e300) = true := by decide +kernel
+mutual
+  theorem coverAt61 : pass (e252) = true := RootPartition24.join e252 b252_0 b252_1 b252_2 b252_3 b252_4 b252_5 b252_6 b252_7
+  theorem coverAt60 : pass (e248) = true := by decide +kernel
+  theorem b247_0 : RootPartition24.win e247 0 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt72 : pass (e294) = true := by decide +kernel
+mutual
+  theorem b247_1 : RootPartition24.win e247 1 = true := by decide +kernel
+  theorem b247_2 : RootPartition24.win e247 2 = true := by decide +kernel
+  theorem b247_3 : RootPartition24.win e247 3 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt71 : pass (e288) = true := by decide +kernel
+mutual
+  theorem b247_4 : RootPartition24.win e247 4 = true := by decide +kernel
+  theorem b247_5 : RootPartition24.win e247 5 = true := by decide +kernel
+  theorem b247_6 : RootPartition24.win e247 6 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt70 : pass (e283) = true := by decide +kernel
+mutual
+  theorem b247_7 : RootPartition24.win e247 7 = true := by decide +kernel
+  theorem coverAt59 : pass (e247) = true := RootPartition24.join e247 b247_0 b247_1 b247_2 b247_3 b247_4 b247_5 b247_6 b247_7
+  theorem coverAt58 : pass (e242) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_0 : RootPartition24.win e282 0 = true := by decide +kernel
+mutual
+  theorem b241_0 : RootPartition24.win e241 0 = true := by decide +kernel
+  theorem b241_1 : RootPartition24.win e241 1 = true := by decide +kernel
+  theorem b241_2 : RootPartition24.win e241 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_1 : RootPartition24.win e282 1 = true := by decide +kernel
+mutual
+  theorem b241_3 : RootPartition24.win e241 3 = true := by decide +kernel
+  theorem b241_4 : RootPartition24.win e241 4 = true := by decide +kernel
+  theorem b241_5 : RootPartition24.win e241 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_2 : RootPartition24.win e282 2 = true := by decide +kernel
+mutual
+  theorem b241_6 : RootPartition24.win e241 6 = true := by decide +kernel
+  theorem b241_7 : RootPartition24.win e241 7 = true := by decide +kernel
+  theorem coverAt57 : pass (e241) = true := RootPartition24.join e241 b241_0 b241_1 b241_2 b241_3 b241_4 b241_5 b241_6 b241_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_3 : RootPartition24.win e282 3 = true := by decide +kernel
+mutual
+  theorem b234_0 : RootPartition24.win e234 0 = true := by decide +kernel
+  theorem b234_1 : RootPartition24.win e234 1 = true := by decide +kernel
+  theorem b234_2 : RootPartition24.win e234 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_4 : RootPartition24.win e282 4 = true := by decide +kernel
+mutual
+  theorem b234_3 : RootPartition24.win e234 3 = true := by decide +kernel
+  theorem b234_4 : RootPartition24.win e234 4 = true := by decide +kernel
+  theorem b234_5 : RootPartition24.win e234 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_5 : RootPartition24.win e282 5 = true := by decide +kernel
+mutual
+  theorem b234_6 : RootPartition24.win e234 6 = true := by decide +kernel
+  theorem b234_7 : RootPartition24.win e234 7 = true := by decide +kernel
+  theorem coverAt56 : pass (e234) = true := RootPartition24.join e234 b234_0 b234_1 b234_2 b234_3 b234_4 b234_5 b234_6 b234_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_6 : RootPartition24.win e282 6 = true := by decide +kernel
+mutual
+  theorem coverAt55 : pass (e233) = true := by decide +kernel
+  theorem coverAt54 : pass (e229) = true := by decide +kernel
+  theorem coverAt53 : pass (e225) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b282_7 : RootPartition24.win e282 7 = true := by decide +kernel
+mutual
+  theorem coverAt52 : pass (e220) = true := by decide +kernel
+  theorem coverAt51 : pass (e215) = true := by decide +kernel
+  theorem coverAt50 : pass (e210) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt69 : pass (e282) = true := RootPartition24.join e282 b282_0 b282_1 b282_2 b282_3 b282_4 b282_5 b282_6 b282_7
+mutual
+  theorem coverAt49 : pass (e205) = true := by decide +kernel
+  theorem coverAt48 : pass (e200) = true := by decide +kernel
+  theorem coverAt47 : pass (e191) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt68 : pass (e277) = true := by decide +kernel
+mutual
+  theorem b172_0 : RootPartition24.win e172 0 = true := by decide +kernel
+  theorem b172_1 : RootPartition24.win e172 1 = true := by decide +kernel
+  theorem b172_2 : RootPartition24.win e172 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt67 : pass (e273) = true := by decide +kernel
+mutual
+  theorem b172_3 : RootPartition24.win e172 3 = true := by decide +kernel
+  theorem b172_4 : RootPartition24.win e172 4 = true := by decide +kernel
+  theorem b172_5 : RootPartition24.win e172 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_0 : RootPartition24.win e270 0 = true := by decide +kernel
+mutual
+  theorem b172_6 : RootPartition24.win e172 6 = true := by decide +kernel
+  theorem b172_7 : RootPartition24.win e172 7 = true := by decide +kernel
+  theorem coverAt46 : pass (e172) = true := RootPartition24.join e172 b172_0 b172_1 b172_2 b172_3 b172_4 b172_5 b172_6 b172_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_1 : RootPartition24.win e270 1 = true := by decide +kernel
+mutual
+  theorem b171_0 : RootPartition24.win e171 0 = true := by decide +kernel
+  theorem b171_1 : RootPartition24.win e171 1 = true := by decide +kernel
+  theorem b171_2 : RootPartition24.win e171 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_2 : RootPartition24.win e270 2 = true := by decide +kernel
+mutual
+  theorem b171_3 : RootPartition24.win e171 3 = true := by decide +kernel
+  theorem b171_4 : RootPartition24.win e171 4 = true := by decide +kernel
+  theorem b171_5 : RootPartition24.win e171 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_3 : RootPartition24.win e270 3 = true := by decide +kernel
+mutual
+  theorem b171_6 : RootPartition24.win e171 6 = true := by decide +kernel
+  theorem b171_7 : RootPartition24.win e171 7 = true := by decide +kernel
+  theorem coverAt45 : pass (e171) = true := RootPartition24.join e171 b171_0 b171_1 b171_2 b171_3 b171_4 b171_5 b171_6 b171_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_4 : RootPartition24.win e270 4 = true := by decide +kernel
+mutual
+  theorem b167_0 : RootPartition24.win e167 0 = true := by decide +kernel
+  theorem b167_1 : RootPartition24.win e167 1 = true := by decide +kernel
+  theorem b167_2 : RootPartition24.win e167 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_5 : RootPartition24.win e270 5 = true := by decide +kernel
+mutual
+  theorem b167_3 : RootPartition24.win e167 3 = true := by decide +kernel
+  theorem b167_4 : RootPartition24.win e167 4 = true := by decide +kernel
+  theorem b167_5 : RootPartition24.win e167 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_6 : RootPartition24.win e270 6 = true := by decide +kernel
+mutual
+  theorem b167_6 : RootPartition24.win e167 6 = true := by decide +kernel
+  theorem b167_7 : RootPartition24.win e167 7 = true := by decide +kernel
+  theorem coverAt44 : pass (e167) = true := RootPartition24.join e167 b167_0 b167_1 b167_2 b167_3 b167_4 b167_5 b167_6 b167_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b270_7 : RootPartition24.win e270 7 = true := by decide +kernel
+mutual
+  theorem b166_0 : RootPartition24.win e166 0 = true := by decide +kernel
+  theorem b166_1 : RootPartition24.win e166 1 = true := by decide +kernel
+  theorem b166_2 : RootPartition24.win e166 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt66 : pass (e270) = true := RootPartition24.join e270 b270_0 b270_1 b270_2 b270_3 b270_4 b270_5 b270_6 b270_7
+mutual
+  theorem b166_3 : RootPartition24.win e166 3 = true := by decide +kernel
+  theorem b166_4 : RootPartition24.win e166 4 = true := by decide +kernel
+  theorem b166_5 : RootPartition24.win e166 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt65 : pass (e267) = true := by decide +kernel
+mutual
+  theorem b166_6 : RootPartition24.win e166 6 = true := by decide +kernel
+  theorem b166_7 : RootPartition24.win e166 7 = true := by decide +kernel
+  theorem coverAt43 : pass (e166) = true := RootPartition24.join e166 b166_0 b166_1 b166_2 b166_3 b166_4 b166_5 b166_6 b166_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt64 : pass (e262) = true := by decide +kernel
+mutual
+  theorem b165_0 : RootPartition24.win e165 0 = true := by decide +kernel
+  theorem b165_1 : RootPartition24.win e165 1 = true := by decide +kernel
+  theorem b165_2 : RootPartition24.win e165 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt63 : pass (e258) = true := by decide +kernel
+mutual
+  theorem b165_3 : RootPartition24.win e165 3 = true := by decide +kernel
+  theorem b165_4 : RootPartition24.win e165 4 = true := by decide +kernel
+  theorem b165_5 : RootPartition24.win e165 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt62 : pass (e253) = true := by decide +kernel
+mutual
+  theorem b165_6 : RootPartition24.win e165 6 = true := by decide +kernel
+  theorem b165_7 : RootPartition24.win e165 7 = true := by decide +kernel
+  theorem coverAt42 : pass (e165) = true := RootPartition24.join e165 b165_0 b165_1 b165_2 b165_3 b165_4 b165_5 b165_6 b165_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_0 : RootPartition24.win e252 0 = true := by decide +kernel
+mutual
+  theorem b164_0 : RootPartition24.win e164 0 = true := by decide +kernel
+  theorem b164_1 : RootPartition24.win e164 1 = true := by decide +kernel
+  theorem b164_2 : RootPartition24.win e164 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_1 : RootPartition24.win e252 1 = true := by decide +kernel
+mutual
+  theorem b164_3 : RootPartition24.win e164 3 = true := by decide +kernel
+  theorem b164_4 : RootPartition24.win e164 4 = true := by decide +kernel
+  theorem b164_5 : RootPartition24.win e164 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_2 : RootPartition24.win e252 2 = true := by decide +kernel
+mutual
+  theorem b164_6 : RootPartition24.win e164 6 = true := by decide +kernel
+  theorem b164_7 : RootPartition24.win e164 7 = true := by decide +kernel
+  theorem coverAt41 : pass (e164) = true := RootPartition24.join e164 b164_0 b164_1 b164_2 b164_3 b164_4 b164_5 b164_6 b164_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_3 : RootPartition24.win e252 3 = true := by decide +kernel
+mutual
+  theorem b158_0 : RootPartition24.win e158 0 = true := by decide +kernel
+  theorem b158_1 : RootPartition24.win e158 1 = true := by decide +kernel
+  theorem b158_2 : RootPartition24.win e158 2 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_4 : RootPartition24.win e252 4 = true := by decide +kernel
+mutual
+  theorem b158_3 : RootPartition24.win e158 3 = true := by decide +kernel
+  theorem b158_4 : RootPartition24.win e158 4 = true := by decide +kernel
+  theorem b158_5 : RootPartition24.win e158 5 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_5 : RootPartition24.win e252 5 = true := by decide +kernel
+mutual
+  theorem b158_6 : RootPartition24.win e158 6 = true := by decide +kernel
+  theorem b158_7 : RootPartition24.win e158 7 = true := by decide +kernel
+  theorem coverAt40 : pass (e158) = true := RootPartition24.join e158 b158_0 b158_1 b158_2 b158_3 b158_4 b158_5 b158_6 b158_7
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_6 : RootPartition24.win e252 6 = true := by decide +kernel
+mutual
+  theorem coverAt39 : pass (e152) = true := by decide +kernel
+  theorem b147_0 : RootPartition24.win e147 0 = true := by decide +kernel
+  theorem b147_1 : RootPartition24.win e147 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b252_7 : RootPartition24.win e252 7 = true := by decide +kernel
+mutual
+  theorem b147_2 : RootPartition24.win e147 2 = true := by decide +kernel
+  theorem b147_3 : RootPartition24.win e147 3 = true := by decide +kernel
+  theorem b147_4 : RootPartition24.win e147 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt61 : pass (e252) = true := RootPartition24.join e252 b252_0 b252_1 b252_2 b252_3 b252_4 b252_5 b252_6 b252_7
+mutual
+  theorem b147_5 : RootPartition24.win e147 5 = true := by decide +kernel
+  theorem b147_6 : RootPartition24.win e147 6 = true := by decide +kernel
+  theorem b147_7 : RootPartition24.win e147 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt60 : pass (e248) = true := by decide +kernel
+mutual
+  theorem coverAt38 : pass (e147) = true := RootPartition24.join e147 b147_0 b147_1 b147_2 b147_3 b147_4 b147_5 b147_6 b147_7
+  theorem b146_0 : RootPartition24.win e146 0 = true := by decide +kernel
+  theorem b146_1 : RootPartition24.win e146 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_0 : RootPartition24.win e247 0 = true := by decide +kernel
+mutual
+  theorem b146_2 : RootPartition24.win e146 2 = true := by decide +kernel
+  theorem b146_3 : RootPartition24.win e146 3 = true := by decide +kernel
+  theorem b146_4 : RootPartition24.win e146 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_1 : RootPartition24.win e247 1 = true := by decide +kernel
+mutual
+  theorem b146_5 : RootPartition24.win e146 5 = true := by decide +kernel
+  theorem b146_6 : RootPartition24.win e146 6 = true := by decide +kernel
+  theorem b146_7 : RootPartition24.win e146 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_2 : RootPartition24.win e247 2 = true := by decide +kernel
+mutual
+  theorem coverAt37 : pass (e146) = true := RootPartition24.join e146 b146_0 b146_1 b146_2 b146_3 b146_4 b146_5 b146_6 b146_7
+  theorem b143_0 : RootPartition24.win e143 0 = true := by decide +kernel
+  theorem b143_1 : RootPartition24.win e143 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_3 : RootPartition24.win e247 3 = true := by decide +kernel
+mutual
+  theorem b143_2 : RootPartition24.win e143 2 = true := by decide +kernel
+  theorem b143_3 : RootPartition24.win e143 3 = true := by decide +kernel
+  theorem b143_4 : RootPartition24.win e143 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_4 : RootPartition24.win e247 4 = true := by decide +kernel
+mutual
+  theorem b143_5 : RootPartition24.win e143 5 = true := by decide +kernel
+  theorem b143_6 : RootPartition24.win e143 6 = true := by decide +kernel
+  theorem b143_7 : RootPartition24.win e143 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_5 : RootPartition24.win e247 5 = true := by decide +kernel
+mutual
+  theorem coverAt36 : pass (e143) = true := RootPartition24.join e143 b143_0 b143_1 b143_2 b143_3 b143_4 b143_5 b143_6 b143_7
+  theorem b141_0 : RootPartition24.win e141 0 = true := by decide +kernel
+  theorem b141_1 : RootPartition24.win e141 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_6 : RootPartition24.win e247 6 = true := by decide +kernel
+mutual
+  theorem b141_2 : RootPartition24.win e141 2 = true := by decide +kernel
+  theorem b141_3 : RootPartition24.win e141 3 = true := by decide +kernel
+  theorem b141_4 : RootPartition24.win e141 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b247_7 : RootPartition24.win e247 7 = true := by decide +kernel
+mutual
+  theorem b141_5 : RootPartition24.win e141 5 = true := by decide +kernel
+  theorem b141_6 : RootPartition24.win e141 6 = true := by decide +kernel
+  theorem b141_7 : RootPartition24.win e141 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt59 : pass (e247) = true := RootPartition24.join e247 b247_0 b247_1 b247_2 b247_3 b247_4 b247_5 b247_6 b247_7
+mutual
+  theorem coverAt35 : pass (e141) = true := RootPartition24.join e141 b141_0 b141_1 b141_2 b141_3 b141_4 b141_5 b141_6 b141_7
+  theorem b127_0 : RootPartition24.win e127 0 = true := by decide +kernel
+  theorem b127_1 : RootPartition24.win e127 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt58 : pass (e242) = true := by decide +kernel
+mutual
+  theorem b127_2 : RootPartition24.win e127 2 = true := by decide +kernel
+  theorem b127_3 : RootPartition24.win e127 3 = true := by decide +kernel
+  theorem b127_4 : RootPartition24.win e127 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_0 : RootPartition24.win e241 0 = true := by decide +kernel
+mutual
+  theorem b127_5 : RootPartition24.win e127 5 = true := by decide +kernel
+  theorem b127_6 : RootPartition24.win e127 6 = true := by decide +kernel
+  theorem b127_7 : RootPartition24.win e127 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_1 : RootPartition24.win e241 1 = true := by decide +kernel
+mutual
+  theorem coverAt34 : pass (e127) = true := RootPartition24.join e127 b127_0 b127_1 b127_2 b127_3 b127_4 b127_5 b127_6 b127_7
+  theorem b120_0 : RootPartition24.win e120 0 = true := by decide +kernel
+  theorem b120_1 : RootPartition24.win e120 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_2 : RootPartition24.win e241 2 = true := by decide +kernel
+mutual
+  theorem b120_2 : RootPartition24.win e120 2 = true := by decide +kernel
+  theorem b120_3 : RootPartition24.win e120 3 = true := by decide +kernel
+  theorem b120_4 : RootPartition24.win e120 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_3 : RootPartition24.win e241 3 = true := by decide +kernel
+mutual
+  theorem b120_5 : RootPartition24.win e120 5 = true := by decide +kernel
+  theorem b120_6 : RootPartition24.win e120 6 = true := by decide +kernel
+  theorem b120_7 : RootPartition24.win e120 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_4 : RootPartition24.win e241 4 = true := by decide +kernel
+mutual
+  theorem coverAt33 : pass (e120) = true := RootPartition24.join e120 b120_0 b120_1 b120_2 b120_3 b120_4 b120_5 b120_6 b120_7
+  theorem b118_0 : RootPartition24.win e118 0 = true := by decide +kernel
+  theorem b118_1 : RootPartition24.win e118 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_5 : RootPartition24.win e241 5 = true := by decide +kernel
+mutual
+  theorem b118_2 : RootPartition24.win e118 2 = true := by decide +kernel
+  theorem b118_3 : RootPartition24.win e118 3 = true := by decide +kernel
+  theorem b118_4 : RootPartition24.win e118 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_6 : RootPartition24.win e241 6 = true := by decide +kernel
+mutual
+  theorem b118_5 : RootPartition24.win e118 5 = true := by decide +kernel
+  theorem b118_6 : RootPartition24.win e118 6 = true := by decide +kernel
+  theorem b118_7 : RootPartition24.win e118 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b241_7 : RootPartition24.win e241 7 = true := by decide +kernel
+mutual
+  theorem coverAt32 : pass (e118) = true := RootPartition24.join e118 b118_0 b118_1 b118_2 b118_3 b118_4 b118_5 b118_6 b118_7
+  theorem b113_0 : RootPartition24.win e113 0 = true := by decide +kernel
+  theorem b113_1 : RootPartition24.win e113 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt57 : pass (e241) = true := RootPartition24.join e241 b241_0 b241_1 b241_2 b241_3 b241_4 b241_5 b241_6 b241_7
+mutual
+  theorem b113_2 : RootPartition24.win e113 2 = true := by decide +kernel
+  theorem b113_3 : RootPartition24.win e113 3 = true := by decide +kernel
+  theorem b113_4 : RootPartition24.win e113 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_0 : RootPartition24.win e234 0 = true := by decide +kernel
+mutual
+  theorem b113_5 : RootPartition24.win e113 5 = true := by decide +kernel
+  theorem b113_6 : RootPartition24.win e113 6 = true := by decide +kernel
+  theorem b113_7 : RootPartition24.win e113 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_1 : RootPartition24.win e234 1 = true := by decide +kernel
+mutual
+  theorem coverAt31 : pass (e113) = true := RootPartition24.join e113 b113_0 b113_1 b113_2 b113_3 b113_4 b113_5 b113_6 b113_7
+  theorem b111_0 : RootPartition24.win e111 0 = true := by decide +kernel
+  theorem b111_1 : RootPartition24.win e111 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_2 : RootPartition24.win e234 2 = true := by decide +kernel
+mutual
+  theorem b111_2 : RootPartition24.win e111 2 = true := by decide +kernel
+  theorem b111_3 : RootPartition24.win e111 3 = true := by decide +kernel
+  theorem b111_4 : RootPartition24.win e111 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_3 : RootPartition24.win e234 3 = true := by decide +kernel
+mutual
+  theorem b111_5 : RootPartition24.win e111 5 = true := by decide +kernel
+  theorem b111_6 : RootPartition24.win e111 6 = true := by decide +kernel
+  theorem b111_7 : RootPartition24.win e111 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_4 : RootPartition24.win e234 4 = true := by decide +kernel
+mutual
+  theorem coverAt30 : pass (e111) = true := RootPartition24.join e111 b111_0 b111_1 b111_2 b111_3 b111_4 b111_5 b111_6 b111_7
+  theorem b109_0 : RootPartition24.win e109 0 = true := by decide +kernel
+  theorem b109_1 : RootPartition24.win e109 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_5 : RootPartition24.win e234 5 = true := by decide +kernel
+mutual
+  theorem b109_2 : RootPartition24.win e109 2 = true := by decide +kernel
+  theorem b109_3 : RootPartition24.win e109 3 = true := by decide +kernel
+  theorem b109_4 : RootPartition24.win e109 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_6 : RootPartition24.win e234 6 = true := by decide +kernel
+mutual
+  theorem b109_5 : RootPartition24.win e109 5 = true := by decide +kernel
+  theorem b109_6 : RootPartition24.win e109 6 = true := by decide +kernel
+  theorem b109_7 : RootPartition24.win e109 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b234_7 : RootPartition24.win e234 7 = true := by decide +kernel
+mutual
+  theorem coverAt29 : pass (e109) = true := RootPartition24.join e109 b109_0 b109_1 b109_2 b109_3 b109_4 b109_5 b109_6 b109_7
+  theorem b93_0 : RootPartition24.win e93 0 = true := by decide +kernel
+  theorem b93_1 : RootPartition24.win e93 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt56 : pass (e234) = true := RootPartition24.join e234 b234_0 b234_1 b234_2 b234_3 b234_4 b234_5 b234_6 b234_7
+mutual
+  theorem b93_2 : RootPartition24.win e93 2 = true := by decide +kernel
+  theorem b93_3 : RootPartition24.win e93 3 = true := by decide +kernel
+  theorem b93_4 : RootPartition24.win e93 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt55 : pass (e233) = true := by decide +kernel
+mutual
+  theorem b93_5 : RootPartition24.win e93 5 = true := by decide +kernel
+  theorem b93_6 : RootPartition24.win e93 6 = true := by decide +kernel
+  theorem b93_7 : RootPartition24.win e93 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt54 : pass (e229) = true := by decide +kernel
+mutual
+  theorem coverAt28 : pass (e93) = true := RootPartition24.join e93 b93_0 b93_1 b93_2 b93_3 b93_4 b93_5 b93_6 b93_7
+  theorem b92_0 : RootPartition24.win e92 0 = true := by decide +kernel
+  theorem b92_1 : RootPartition24.win e92 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt53 : pass (e225) = true := by decide +kernel
+mutual
+  theorem b92_2 : RootPartition24.win e92 2 = true := by decide +kernel
+  theorem b92_3 : RootPartition24.win e92 3 = true := by decide +kernel
+  theorem b92_4 : RootPartition24.win e92 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt52 : pass (e220) = true := by decide +kernel
+mutual
+  theorem b92_5 : RootPartition24.win e92 5 = true := by decide +kernel
+  theorem b92_6 : RootPartition24.win e92 6 = true := by decide +kernel
+  theorem b92_7 : RootPartition24.win e92 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt51 : pass (e215) = true := by decide +kernel
+mutual
+  theorem coverAt27 : pass (e92) = true := RootPartition24.join e92 b92_0 b92_1 b92_2 b92_3 b92_4 b92_5 b92_6 b92_7
+  theorem b89_0 : RootPartition24.win e89 0 = true := by decide +kernel
+  theorem b89_1 : RootPartition24.win e89 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt50 : pass (e210) = true := by decide +kernel
+mutual
+  theorem b89_2 : RootPartition24.win e89 2 = true := by decide +kernel
+  theorem b89_3 : RootPartition24.win e89 3 = true := by decide +kernel
+  theorem b89_4 : RootPartition24.win e89 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt49 : pass (e205) = true := by decide +kernel
+mutual
+  theorem b89_5 : RootPartition24.win e89 5 = true := by decide +kernel
+  theorem b89_6 : RootPartition24.win e89 6 = true := by decide +kernel
+  theorem b89_7 : RootPartition24.win e89 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt48 : pass (e200) = true := by decide +kernel
+mutual
+  theorem coverAt26 : pass (e89) = true := RootPartition24.join e89 b89_0 b89_1 b89_2 b89_3 b89_4 b89_5 b89_6 b89_7
+  theorem b87_0 : RootPartition24.win e87 0 = true := by decide +kernel
+  theorem b87_1 : RootPartition24.win e87 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt47 : pass (e191) = true := by decide +kernel
+mutual
+  theorem b87_2 : RootPartition24.win e87 2 = true := by decide +kernel
+  theorem b87_3 : RootPartition24.win e87 3 = true := by decide +kernel
+  theorem b87_4 : RootPartition24.win e87 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_0 : RootPartition24.win e172 0 = true := by decide +kernel
+mutual
+  theorem b87_5 : RootPartition24.win e87 5 = true := by decide +kernel
+  theorem b87_6 : RootPartition24.win e87 6 = true := by decide +kernel
+  theorem b87_7 : RootPartition24.win e87 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_1 : RootPartition24.win e172 1 = true := by decide +kernel
+mutual
+  theorem coverAt25 : pass (e87) = true := RootPartition24.join e87 b87_0 b87_1 b87_2 b87_3 b87_4 b87_5 b87_6 b87_7
+  theorem b82_0 : RootPartition24.win e82 0 = true := by decide +kernel
+  theorem b82_1 : RootPartition24.win e82 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_2 : RootPartition24.win e172 2 = true := by decide +kernel
+mutual
+  theorem b82_2 : RootPartition24.win e82 2 = true := by decide +kernel
+  theorem b82_3 : RootPartition24.win e82 3 = true := by decide +kernel
+  theorem b82_4 : RootPartition24.win e82 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_3 : RootPartition24.win e172 3 = true := by decide +kernel
+mutual
+  theorem b82_5 : RootPartition24.win e82 5 = true := by decide +kernel
+  theorem b82_6 : RootPartition24.win e82 6 = true := by decide +kernel
+  theorem b82_7 : RootPartition24.win e82 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_4 : RootPartition24.win e172 4 = true := by decide +kernel
+mutual
+  theorem coverAt24 : pass (e82) = true := RootPartition24.join e82 b82_0 b82_1 b82_2 b82_3 b82_4 b82_5 b82_6 b82_7
+  theorem b81_0 : RootPartition24.win e81 0 = true := by decide +kernel
+  theorem b81_1 : RootPartition24.win e81 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_5 : RootPartition24.win e172 5 = true := by decide +kernel
+mutual
+  theorem b81_2 : RootPartition24.win e81 2 = true := by decide +kernel
+  theorem b81_3 : RootPartition24.win e81 3 = true := by decide +kernel
+  theorem b81_4 : RootPartition24.win e81 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_6 : RootPartition24.win e172 6 = true := by decide +kernel
+mutual
+  theorem b81_5 : RootPartition24.win e81 5 = true := by decide +kernel
+  theorem b81_6 : RootPartition24.win e81 6 = true := by decide +kernel
+  theorem b81_7 : RootPartition24.win e81 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b172_7 : RootPartition24.win e172 7 = true := by decide +kernel
+mutual
+  theorem coverAt23 : pass (e81) = true := RootPartition24.join e81 b81_0 b81_1 b81_2 b81_3 b81_4 b81_5 b81_6 b81_7
+  theorem b80_0 : RootPartition24.win e80 0 = true := by decide +kernel
+  theorem b80_1 : RootPartition24.win e80 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt46 : pass (e172) = true := RootPartition24.join e172 b172_0 b172_1 b172_2 b172_3 b172_4 b172_5 b172_6 b172_7
+mutual
+  theorem b80_2 : RootPartition24.win e80 2 = true := by decide +kernel
+  theorem b80_3 : RootPartition24.win e80 3 = true := by decide +kernel
+  theorem b80_4 : RootPartition24.win e80 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_0 : RootPartition24.win e171 0 = true := by decide +kernel
+mutual
+  theorem b80_5 : RootPartition24.win e80 5 = true := by decide +kernel
+  theorem b80_6 : RootPartition24.win e80 6 = true := by decide +kernel
+  theorem b80_7 : RootPartition24.win e80 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_1 : RootPartition24.win e171 1 = true := by decide +kernel
+mutual
+  theorem coverAt22 : pass (e80) = true := RootPartition24.join e80 b80_0 b80_1 b80_2 b80_3 b80_4 b80_5 b80_6 b80_7
+  theorem b77_0 : RootPartition24.win e77 0 = true := by decide +kernel
+  theorem b77_1 : RootPartition24.win e77 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_2 : RootPartition24.win e171 2 = true := by decide +kernel
+mutual
+  theorem b77_2 : RootPartition24.win e77 2 = true := by decide +kernel
+  theorem b77_3 : RootPartition24.win e77 3 = true := by decide +kernel
+  theorem b77_4 : RootPartition24.win e77 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_3 : RootPartition24.win e171 3 = true := by decide +kernel
+mutual
+  theorem b77_5 : RootPartition24.win e77 5 = true := by decide +kernel
+  theorem b77_6 : RootPartition24.win e77 6 = true := by decide +kernel
+  theorem b77_7 : RootPartition24.win e77 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_4 : RootPartition24.win e171 4 = true := by decide +kernel
+mutual
+  theorem coverAt21 : pass (e77) = true := RootPartition24.join e77 b77_0 b77_1 b77_2 b77_3 b77_4 b77_5 b77_6 b77_7
+  theorem b76_0 : RootPartition24.win e76 0 = true := by decide +kernel
+  theorem b76_1 : RootPartition24.win e76 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_5 : RootPartition24.win e171 5 = true := by decide +kernel
+mutual
+  theorem b76_2 : RootPartition24.win e76 2 = true := by decide +kernel
+  theorem b76_3 : RootPartition24.win e76 3 = true := by decide +kernel
+  theorem b76_4 : RootPartition24.win e76 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_6 : RootPartition24.win e171 6 = true := by decide +kernel
+mutual
+  theorem b76_5 : RootPartition24.win e76 5 = true := by decide +kernel
+  theorem b76_6 : RootPartition24.win e76 6 = true := by decide +kernel
+  theorem b76_7 : RootPartition24.win e76 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b171_7 : RootPartition24.win e171 7 = true := by decide +kernel
+mutual
+  theorem coverAt20 : pass (e76) = true := RootPartition24.join e76 b76_0 b76_1 b76_2 b76_3 b76_4 b76_5 b76_6 b76_7
+  theorem b75_0 : RootPartition24.win e75 0 = true := by decide +kernel
+  theorem b75_1 : RootPartition24.win e75 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt45 : pass (e171) = true := RootPartition24.join e171 b171_0 b171_1 b171_2 b171_3 b171_4 b171_5 b171_6 b171_7
+mutual
+  theorem b75_2 : RootPartition24.win e75 2 = true := by decide +kernel
+  theorem b75_3 : RootPartition24.win e75 3 = true := by decide +kernel
+  theorem b75_4 : RootPartition24.win e75 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_0 : RootPartition24.win e167 0 = true := by decide +kernel
+mutual
+  theorem b75_5 : RootPartition24.win e75 5 = true := by decide +kernel
+  theorem b75_6 : RootPartition24.win e75 6 = true := by decide +kernel
+  theorem b75_7 : RootPartition24.win e75 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_1 : RootPartition24.win e167 1 = true := by decide +kernel
+mutual
+  theorem coverAt19 : pass (e75) = true := RootPartition24.join e75 b75_0 b75_1 b75_2 b75_3 b75_4 b75_5 b75_6 b75_7
+  theorem b74_0 : RootPartition24.win e74 0 = true := by decide +kernel
+  theorem b74_1 : RootPartition24.win e74 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_2 : RootPartition24.win e167 2 = true := by decide +kernel
+mutual
+  theorem b74_2 : RootPartition24.win e74 2 = true := by decide +kernel
+  theorem b74_3 : RootPartition24.win e74 3 = true := by decide +kernel
+  theorem b74_4 : RootPartition24.win e74 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_3 : RootPartition24.win e167 3 = true := by decide +kernel
+mutual
+  theorem b74_5 : RootPartition24.win e74 5 = true := by decide +kernel
+  theorem b74_6 : RootPartition24.win e74 6 = true := by decide +kernel
+  theorem b74_7 : RootPartition24.win e74 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_4 : RootPartition24.win e167 4 = true := by decide +kernel
+mutual
+  theorem coverAt18 : pass (e74) = true := RootPartition24.join e74 b74_0 b74_1 b74_2 b74_3 b74_4 b74_5 b74_6 b74_7
+  theorem coverAt17 : pass (e71) = true := by decide +kernel
+  theorem b61_0 : RootPartition24.win e61 0 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_5 : RootPartition24.win e167 5 = true := by decide +kernel
+mutual
+  theorem b61_1 : RootPartition24.win e61 1 = true := by decide +kernel
+  theorem b61_2 : RootPartition24.win e61 2 = true := by decide +kernel
+  theorem b61_3 : RootPartition24.win e61 3 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_6 : RootPartition24.win e167 6 = true := by decide +kernel
+mutual
+  theorem b61_4 : RootPartition24.win e61 4 = true := by decide +kernel
+  theorem b61_5 : RootPartition24.win e61 5 = true := by decide +kernel
+  theorem b61_6 : RootPartition24.win e61 6 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b167_7 : RootPartition24.win e167 7 = true := by decide +kernel
+mutual
+  theorem b61_7 : RootPartition24.win e61 7 = true := by decide +kernel
+  theorem coverAt16 : pass (e61) = true := RootPartition24.join e61 b61_0 b61_1 b61_2 b61_3 b61_4 b61_5 b61_6 b61_7
+  theorem b54_0 : RootPartition24.win e54 0 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt44 : pass (e167) = true := RootPartition24.join e167 b167_0 b167_1 b167_2 b167_3 b167_4 b167_5 b167_6 b167_7
+mutual
+  theorem b54_1 : RootPartition24.win e54 1 = true := by decide +kernel
+  theorem b54_2 : RootPartition24.win e54 2 = true := by decide +kernel
+  theorem b54_3 : RootPartition24.win e54 3 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_0 : RootPartition24.win e166 0 = true := by decide +kernel
+mutual
+  theorem b54_4 : RootPartition24.win e54 4 = true := by decide +kernel
+  theorem b54_5 : RootPartition24.win e54 5 = true := by decide +kernel
+  theorem b54_6 : RootPartition24.win e54 6 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_1 : RootPartition24.win e166 1 = true := by decide +kernel
+mutual
+  theorem b54_7 : RootPartition24.win e54 7 = true := by decide +kernel
+  theorem coverAt15 : pass (e54) = true := RootPartition24.join e54 b54_0 b54_1 b54_2 b54_3 b54_4 b54_5 b54_6 b54_7
+  theorem b52_0 : RootPartition24.win e52 0 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_2 : RootPartition24.win e166 2 = true := by decide +kernel
+mutual
+  theorem b52_1 : RootPartition24.win e52 1 = true := by decide +kernel
+  theorem b52_2 : RootPartition24.win e52 2 = true := by decide +kernel
+  theorem b52_3 : RootPartition24.win e52 3 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_3 : RootPartition24.win e166 3 = true := by decide +kernel
+mutual
+  theorem b52_4 : RootPartition24.win e52 4 = true := by decide +kernel
+  theorem b52_5 : RootPartition24.win e52 5 = true := by decide +kernel
+  theorem b52_6 : RootPartition24.win e52 6 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_4 : RootPartition24.win e166 4 = true := by decide +kernel
+mutual
+  theorem b52_7 : RootPartition24.win e52 7 = true := by decide +kernel
+  theorem coverAt14 : pass (e52) = true := RootPartition24.join e52 b52_0 b52_1 b52_2 b52_3 b52_4 b52_5 b52_6 b52_7
+  theorem b50_0 : RootPartition24.win e50 0 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_5 : RootPartition24.win e166 5 = true := by decide +kernel
+mutual
+  theorem b50_1 : RootPartition24.win e50 1 = true := by decide +kernel
+  theorem b50_2 : RootPartition24.win e50 2 = true := by decide +kernel
+  theorem b50_3 : RootPartition24.win e50 3 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_6 : RootPartition24.win e166 6 = true := by decide +kernel
+mutual
+  theorem b50_4 : RootPartition24.win e50 4 = true := by decide +kernel
+  theorem b50_5 : RootPartition24.win e50 5 = true := by decide +kernel
+  theorem b50_6 : RootPartition24.win e50 6 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b166_7 : RootPartition24.win e166 7 = true := by decide +kernel
+mutual
+  theorem b50_7 : RootPartition24.win e50 7 = true := by decide +kernel
+  theorem coverAt13 : pass (e50) = true := RootPartition24.join e50 b50_0 b50_1 b50_2 b50_3 b50_4 b50_5 b50_6 b50_7
+  theorem coverAt12 : pass (e46) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt43 : pass (e166) = true := RootPartition24.join e166 b166_0 b166_1 b166_2 b166_3 b166_4 b166_5 b166_6 b166_7
+mutual
+  theorem coverAt11 : pass (e24) = true := by decide +kernel
+  theorem b20_0 : RootPartition24.win e20 0 = true := by decide +kernel
+  theorem b20_1 : RootPartition24.win e20 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_0 : RootPartition24.win e165 0 = true := by decide +kernel
+mutual
+  theorem b20_2 : RootPartition24.win e20 2 = true := by decide +kernel
+  theorem b20_3 : RootPartition24.win e20 3 = true := by decide +kernel
+  theorem b20_4 : RootPartition24.win e20 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_1 : RootPartition24.win e165 1 = true := by decide +kernel
+mutual
+  theorem b20_5 : RootPartition24.win e20 5 = true := by decide +kernel
+  theorem b20_6 : RootPartition24.win e20 6 = true := by decide +kernel
+  theorem b20_7 : RootPartition24.win e20 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_2 : RootPartition24.win e165 2 = true := by decide +kernel
+mutual
+  theorem coverAt10 : pass (e20) = true := RootPartition24.join e20 b20_0 b20_1 b20_2 b20_3 b20_4 b20_5 b20_6 b20_7
+  theorem b18_0 : RootPartition24.win e18 0 = true := by decide +kernel
+  theorem b18_1 : RootPartition24.win e18 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_3 : RootPartition24.win e165 3 = true := by decide +kernel
+mutual
+  theorem b18_2 : RootPartition24.win e18 2 = true := by decide +kernel
+  theorem b18_3 : RootPartition24.win e18 3 = true := by decide +kernel
+  theorem b18_4 : RootPartition24.win e18 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_4 : RootPartition24.win e165 4 = true := by decide +kernel
+mutual
+  theorem b18_5 : RootPartition24.win e18 5 = true := by decide +kernel
+  theorem b18_6 : RootPartition24.win e18 6 = true := by decide +kernel
+  theorem b18_7 : RootPartition24.win e18 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_5 : RootPartition24.win e165 5 = true := by decide +kernel
+mutual
+  theorem coverAt9 : pass (e18) = true := RootPartition24.join e18 b18_0 b18_1 b18_2 b18_3 b18_4 b18_5 b18_6 b18_7
+  theorem b17_0 : RootPartition24.win e17 0 = true := by decide +kernel
+  theorem b17_1 : RootPartition24.win e17 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_6 : RootPartition24.win e165 6 = true := by decide +kernel
+mutual
+  theorem b17_2 : RootPartition24.win e17 2 = true := by decide +kernel
+  theorem b17_3 : RootPartition24.win e17 3 = true := by decide +kernel
+  theorem b17_4 : RootPartition24.win e17 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b165_7 : RootPartition24.win e165 7 = true := by decide +kernel
+mutual
+  theorem b17_5 : RootPartition24.win e17 5 = true := by decide +kernel
+  theorem b17_6 : RootPartition24.win e17 6 = true := by decide +kernel
+  theorem b17_7 : RootPartition24.win e17 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt42 : pass (e165) = true := RootPartition24.join e165 b165_0 b165_1 b165_2 b165_3 b165_4 b165_5 b165_6 b165_7
+mutual
+  theorem coverAt8 : pass (e17) = true := RootPartition24.join e17 b17_0 b17_1 b17_2 b17_3 b17_4 b17_5 b17_6 b17_7
+  theorem b12_0 : RootPartition24.win e12 0 = true := by decide +kernel
+  theorem b12_1 : RootPartition24.win e12 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_0 : RootPartition24.win e164 0 = true := by decide +kernel
+mutual
+  theorem b12_2 : RootPartition24.win e12 2 = true := by decide +kernel
+  theorem b12_3 : RootPartition24.win e12 3 = true := by decide +kernel
+  theorem b12_4 : RootPartition24.win e12 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_1 : RootPartition24.win e164 1 = true := by decide +kernel
+mutual
+  theorem b12_5 : RootPartition24.win e12 5 = true := by decide +kernel
+  theorem b12_6 : RootPartition24.win e12 6 = true := by decide +kernel
+  theorem b12_7 : RootPartition24.win e12 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_2 : RootPartition24.win e164 2 = true := by decide +kernel
+mutual
+  theorem coverAt7 : pass (e12) = true := RootPartition24.join e12 b12_0 b12_1 b12_2 b12_3 b12_4 b12_5 b12_6 b12_7
+  theorem b11_0 : RootPartition24.win e11 0 = true := by decide +kernel
+  theorem b11_1 : RootPartition24.win e11 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_3 : RootPartition24.win e164 3 = true := by decide +kernel
+mutual
+  theorem b11_2 : RootPartition24.win e11 2 = true := by decide +kernel
+  theorem b11_3 : RootPartition24.win e11 3 = true := by decide +kernel
+  theorem b11_4 : RootPartition24.win e11 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_4 : RootPartition24.win e164 4 = true := by decide +kernel
+mutual
+  theorem b11_5 : RootPartition24.win e11 5 = true := by decide +kernel
+  theorem b11_6 : RootPartition24.win e11 6 = true := by decide +kernel
+  theorem b11_7 : RootPartition24.win e11 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_5 : RootPartition24.win e164 5 = true := by decide +kernel
+mutual
+  theorem coverAt6 : pass (e11) = true := RootPartition24.join e11 b11_0 b11_1 b11_2 b11_3 b11_4 b11_5 b11_6 b11_7
+  theorem b6_0 : RootPartition24.win e6 0 = true := by decide +kernel
+  theorem b6_1 : RootPartition24.win e6 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_6 : RootPartition24.win e164 6 = true := by decide +kernel
+mutual
+  theorem b6_2 : RootPartition24.win e6 2 = true := by decide +kernel
+  theorem b6_3 : RootPartition24.win e6 3 = true := by decide +kernel
+  theorem b6_4 : RootPartition24.win e6 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b164_7 : RootPartition24.win e164 7 = true := by decide +kernel
+mutual
+  theorem b6_5 : RootPartition24.win e6 5 = true := by decide +kernel
+  theorem b6_6 : RootPartition24.win e6 6 = true := by decide +kernel
+  theorem b6_7 : RootPartition24.win e6 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt41 : pass (e164) = true := RootPartition24.join e164 b164_0 b164_1 b164_2 b164_3 b164_4 b164_5 b164_6 b164_7
+mutual
+  theorem coverAt5 : pass (e6) = true := RootPartition24.join e6 b6_0 b6_1 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7
+  theorem b5_0 : RootPartition24.win e5 0 = true := by decide +kernel
+  theorem b5_1 : RootPartition24.win e5 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_0 : RootPartition24.win e158 0 = true := by decide +kernel
+mutual
+  theorem b5_2 : RootPartition24.win e5 2 = true := by decide +kernel
+  theorem b5_3 : RootPartition24.win e5 3 = true := by decide +kernel
+  theorem b5_4 : RootPartition24.win e5 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_1 : RootPartition24.win e158 1 = true := by decide +kernel
+mutual
+  theorem b5_5 : RootPartition24.win e5 5 = true := by decide +kernel
+  theorem b5_6 : RootPartition24.win e5 6 = true := by decide +kernel
+  theorem b5_7 : RootPartition24.win e5 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_2 : RootPartition24.win e158 2 = true := by decide +kernel
+mutual
+  theorem coverAt4 : pass (e5) = true := RootPartition24.join e5 b5_0 b5_1 b5_2 b5_3 b5_4 b5_5 b5_6 b5_7
+  theorem b4_0 : RootPartition24.win e4 0 = true := by decide +kernel
+  theorem b4_1 : RootPartition24.win e4 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_3 : RootPartition24.win e158 3 = true := by decide +kernel
+mutual
+  theorem b4_2 : RootPartition24.win e4 2 = true := by decide +kernel
+  theorem b4_3 : RootPartition24.win e4 3 = true := by decide +kernel
+  theorem b4_4 : RootPartition24.win e4 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_4 : RootPartition24.win e158 4 = true := by decide +kernel
+mutual
+  theorem b4_5 : RootPartition24.win e4 5 = true := by decide +kernel
+  theorem b4_6 : RootPartition24.win e4 6 = true := by decide +kernel
+  theorem b4_7 : RootPartition24.win e4 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_5 : RootPartition24.win e158 5 = true := by decide +kernel
+mutual
+  theorem coverAt3 : pass (e4) = true := RootPartition24.join e4 b4_0 b4_1 b4_2 b4_3 b4_4 b4_5 b4_6 b4_7
+  theorem b2_0 : RootPartition24.win e2 0 = true := by decide +kernel
+  theorem b2_1 : RootPartition24.win e2 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_6 : RootPartition24.win e158 6 = true := by decide +kernel
+mutual
+  theorem b2_2 : RootPartition24.win e2 2 = true := by decide +kernel
+  theorem b2_3 : RootPartition24.win e2 3 = true := by decide +kernel
+  theorem b2_4 : RootPartition24.win e2 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b158_7 : RootPartition24.win e158 7 = true := by decide +kernel
+mutual
+  theorem b2_5 : RootPartition24.win e2 5 = true := by decide +kernel
+  theorem b2_6 : RootPartition24.win e2 6 = true := by decide +kernel
+  theorem b2_7 : RootPartition24.win e2 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt40 : pass (e158) = true := RootPartition24.join e158 b158_0 b158_1 b158_2 b158_3 b158_4 b158_5 b158_6 b158_7
+mutual
+  theorem coverAt2 : pass (e2) = true := RootPartition24.join e2 b2_0 b2_1 b2_2 b2_3 b2_4 b2_5 b2_6 b2_7
+  theorem b1_0 : RootPartition24.win e1 0 = true := by decide +kernel
+  theorem b1_1 : RootPartition24.win e1 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt39 : pass (e152) = true := by decide +kernel
+mutual
+  theorem b1_2 : RootPartition24.win e1 2 = true := by decide +kernel
+  theorem b1_3 : RootPartition24.win e1 3 = true := by decide +kernel
+  theorem b1_4 : RootPartition24.win e1 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_0 : RootPartition24.win e147 0 = true := by decide +kernel
+mutual
+  theorem b1_5 : RootPartition24.win e1 5 = true := by decide +kernel
+  theorem b1_6 : RootPartition24.win e1 6 = true := by decide +kernel
+  theorem b1_7 : RootPartition24.win e1 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_1 : RootPartition24.win e147 1 = true := by decide +kernel
+mutual
+  theorem coverAt1 : pass (e1) = true := RootPartition24.join e1 b1_0 b1_1 b1_2 b1_3 b1_4 b1_5 b1_6 b1_7
+  theorem b0_0 : RootPartition24.win e0 0 = true := by decide +kernel
+  theorem b0_1 : RootPartition24.win e0 1 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_2 : RootPartition24.win e147 2 = true := by decide +kernel
+mutual
+  theorem b0_2 : RootPartition24.win e0 2 = true := by decide +kernel
+  theorem b0_3 : RootPartition24.win e0 3 = true := by decide +kernel
+  theorem b0_4 : RootPartition24.win e0 4 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem b147_3 : RootPartition24.win e147 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b147_4 : RootPartition24.win e147 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b147_5 : RootPartition24.win e147 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b147_6 : RootPartition24.win e147 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b147_7 : RootPartition24.win e147 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt38 : pass (e147) = true := RootPartition24.join e147 b147_0 b147_1 b147_2 b147_3 b147_4 b147_5 b147_6 b147_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_0 : RootPartition24.win e146 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_1 : RootPartition24.win e146 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_2 : RootPartition24.win e146 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_3 : RootPartition24.win e146 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_4 : RootPartition24.win e146 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_5 : RootPartition24.win e146 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_6 : RootPartition24.win e146 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b146_7 : RootPartition24.win e146 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt37 : pass (e146) = true := RootPartition24.join e146 b146_0 b146_1 b146_2 b146_3 b146_4 b146_5 b146_6 b146_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_0 : RootPartition24.win e143 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_1 : RootPartition24.win e143 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_2 : RootPartition24.win e143 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_3 : RootPartition24.win e143 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_4 : RootPartition24.win e143 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_5 : RootPartition24.win e143 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_6 : RootPartition24.win e143 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b143_7 : RootPartition24.win e143 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt36 : pass (e143) = true := RootPartition24.join e143 b143_0 b143_1 b143_2 b143_3 b143_4 b143_5 b143_6 b143_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_0 : RootPartition24.win e141 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_1 : RootPartition24.win e141 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_2 : RootPartition24.win e141 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_3 : RootPartition24.win e141 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_4 : RootPartition24.win e141 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_5 : RootPartition24.win e141 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_6 : RootPartition24.win e141 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b141_7 : RootPartition24.win e141 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt35 : pass (e141) = true := RootPartition24.join e141 b141_0 b141_1 b141_2 b141_3 b141_4 b141_5 b141_6 b141_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_0 : RootPartition24.win e127 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_1 : RootPartition24.win e127 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_2 : RootPartition24.win e127 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_3 : RootPartition24.win e127 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_4 : RootPartition24.win e127 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_5 : RootPartition24.win e127 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_6 : RootPartition24.win e127 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b127_7 : RootPartition24.win e127 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt34 : pass (e127) = true := RootPartition24.join e127 b127_0 b127_1 b127_2 b127_3 b127_4 b127_5 b127_6 b127_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_0 : RootPartition24.win e120 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_1 : RootPartition24.win e120 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_2 : RootPartition24.win e120 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_3 : RootPartition24.win e120 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_4 : RootPartition24.win e120 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_5 : RootPartition24.win e120 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_6 : RootPartition24.win e120 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b120_7 : RootPartition24.win e120 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt33 : pass (e120) = true := RootPartition24.join e120 b120_0 b120_1 b120_2 b120_3 b120_4 b120_5 b120_6 b120_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_0 : RootPartition24.win e118 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_1 : RootPartition24.win e118 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_2 : RootPartition24.win e118 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_3 : RootPartition24.win e118 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_4 : RootPartition24.win e118 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_5 : RootPartition24.win e118 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_6 : RootPartition24.win e118 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b118_7 : RootPartition24.win e118 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt32 : pass (e118) = true := RootPartition24.join e118 b118_0 b118_1 b118_2 b118_3 b118_4 b118_5 b118_6 b118_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_0 : RootPartition24.win e113 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_1 : RootPartition24.win e113 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_2 : RootPartition24.win e113 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_3 : RootPartition24.win e113 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_4 : RootPartition24.win e113 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_5 : RootPartition24.win e113 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_6 : RootPartition24.win e113 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b113_7 : RootPartition24.win e113 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt31 : pass (e113) = true := RootPartition24.join e113 b113_0 b113_1 b113_2 b113_3 b113_4 b113_5 b113_6 b113_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_0 : RootPartition24.win e111 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_1 : RootPartition24.win e111 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_2 : RootPartition24.win e111 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_3 : RootPartition24.win e111 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_4 : RootPartition24.win e111 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_5 : RootPartition24.win e111 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_6 : RootPartition24.win e111 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b111_7 : RootPartition24.win e111 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt30 : pass (e111) = true := RootPartition24.join e111 b111_0 b111_1 b111_2 b111_3 b111_4 b111_5 b111_6 b111_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_0 : RootPartition24.win e109 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_1 : RootPartition24.win e109 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_2 : RootPartition24.win e109 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_3 : RootPartition24.win e109 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_4 : RootPartition24.win e109 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_5 : RootPartition24.win e109 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_6 : RootPartition24.win e109 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b109_7 : RootPartition24.win e109 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt29 : pass (e109) = true := RootPartition24.join e109 b109_0 b109_1 b109_2 b109_3 b109_4 b109_5 b109_6 b109_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_0 : RootPartition24.win e93 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_1 : RootPartition24.win e93 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_2 : RootPartition24.win e93 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_3 : RootPartition24.win e93 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_4 : RootPartition24.win e93 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_5 : RootPartition24.win e93 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_6 : RootPartition24.win e93 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b93_7 : RootPartition24.win e93 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt28 : pass (e93) = true := RootPartition24.join e93 b93_0 b93_1 b93_2 b93_3 b93_4 b93_5 b93_6 b93_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_0 : RootPartition24.win e92 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_1 : RootPartition24.win e92 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_2 : RootPartition24.win e92 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_3 : RootPartition24.win e92 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_4 : RootPartition24.win e92 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_5 : RootPartition24.win e92 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_6 : RootPartition24.win e92 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b92_7 : RootPartition24.win e92 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt27 : pass (e92) = true := RootPartition24.join e92 b92_0 b92_1 b92_2 b92_3 b92_4 b92_5 b92_6 b92_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_0 : RootPartition24.win e89 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_1 : RootPartition24.win e89 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_2 : RootPartition24.win e89 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_3 : RootPartition24.win e89 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_4 : RootPartition24.win e89 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_5 : RootPartition24.win e89 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_6 : RootPartition24.win e89 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b89_7 : RootPartition24.win e89 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt26 : pass (e89) = true := RootPartition24.join e89 b89_0 b89_1 b89_2 b89_3 b89_4 b89_5 b89_6 b89_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_0 : RootPartition24.win e87 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_1 : RootPartition24.win e87 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_2 : RootPartition24.win e87 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_3 : RootPartition24.win e87 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_4 : RootPartition24.win e87 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_5 : RootPartition24.win e87 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_6 : RootPartition24.win e87 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b87_7 : RootPartition24.win e87 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt25 : pass (e87) = true := RootPartition24.join e87 b87_0 b87_1 b87_2 b87_3 b87_4 b87_5 b87_6 b87_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_0 : RootPartition24.win e82 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_1 : RootPartition24.win e82 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_2 : RootPartition24.win e82 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_3 : RootPartition24.win e82 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_4 : RootPartition24.win e82 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_5 : RootPartition24.win e82 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_6 : RootPartition24.win e82 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b82_7 : RootPartition24.win e82 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt24 : pass (e82) = true := RootPartition24.join e82 b82_0 b82_1 b82_2 b82_3 b82_4 b82_5 b82_6 b82_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_0 : RootPartition24.win e81 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_1 : RootPartition24.win e81 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_2 : RootPartition24.win e81 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_3 : RootPartition24.win e81 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_4 : RootPartition24.win e81 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_5 : RootPartition24.win e81 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_6 : RootPartition24.win e81 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b81_7 : RootPartition24.win e81 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt23 : pass (e81) = true := RootPartition24.join e81 b81_0 b81_1 b81_2 b81_3 b81_4 b81_5 b81_6 b81_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_0 : RootPartition24.win e80 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_1 : RootPartition24.win e80 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_2 : RootPartition24.win e80 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_3 : RootPartition24.win e80 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_4 : RootPartition24.win e80 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_5 : RootPartition24.win e80 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_6 : RootPartition24.win e80 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b80_7 : RootPartition24.win e80 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt22 : pass (e80) = true := RootPartition24.join e80 b80_0 b80_1 b80_2 b80_3 b80_4 b80_5 b80_6 b80_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_0 : RootPartition24.win e77 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_1 : RootPartition24.win e77 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_2 : RootPartition24.win e77 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_3 : RootPartition24.win e77 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_4 : RootPartition24.win e77 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_5 : RootPartition24.win e77 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_6 : RootPartition24.win e77 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b77_7 : RootPartition24.win e77 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt21 : pass (e77) = true := RootPartition24.join e77 b77_0 b77_1 b77_2 b77_3 b77_4 b77_5 b77_6 b77_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_0 : RootPartition24.win e76 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_1 : RootPartition24.win e76 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_2 : RootPartition24.win e76 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_3 : RootPartition24.win e76 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_4 : RootPartition24.win e76 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_5 : RootPartition24.win e76 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_6 : RootPartition24.win e76 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b76_7 : RootPartition24.win e76 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt20 : pass (e76) = true := RootPartition24.join e76 b76_0 b76_1 b76_2 b76_3 b76_4 b76_5 b76_6 b76_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_0 : RootPartition24.win e75 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_1 : RootPartition24.win e75 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_2 : RootPartition24.win e75 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_3 : RootPartition24.win e75 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_4 : RootPartition24.win e75 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_5 : RootPartition24.win e75 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_6 : RootPartition24.win e75 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b75_7 : RootPartition24.win e75 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt19 : pass (e75) = true := RootPartition24.join e75 b75_0 b75_1 b75_2 b75_3 b75_4 b75_5 b75_6 b75_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_0 : RootPartition24.win e74 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_1 : RootPartition24.win e74 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_2 : RootPartition24.win e74 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_3 : RootPartition24.win e74 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_4 : RootPartition24.win e74 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_5 : RootPartition24.win e74 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_6 : RootPartition24.win e74 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b74_7 : RootPartition24.win e74 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt18 : pass (e74) = true := RootPartition24.join e74 b74_0 b74_1 b74_2 b74_3 b74_4 b74_5 b74_6 b74_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt17 : pass (e71) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_0 : RootPartition24.win e61 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_1 : RootPartition24.win e61 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_2 : RootPartition24.win e61 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_3 : RootPartition24.win e61 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_4 : RootPartition24.win e61 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_5 : RootPartition24.win e61 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_6 : RootPartition24.win e61 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b61_7 : RootPartition24.win e61 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt16 : pass (e61) = true := RootPartition24.join e61 b61_0 b61_1 b61_2 b61_3 b61_4 b61_5 b61_6 b61_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_0 : RootPartition24.win e54 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_1 : RootPartition24.win e54 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_2 : RootPartition24.win e54 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_3 : RootPartition24.win e54 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_4 : RootPartition24.win e54 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_5 : RootPartition24.win e54 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_6 : RootPartition24.win e54 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b54_7 : RootPartition24.win e54 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt15 : pass (e54) = true := RootPartition24.join e54 b54_0 b54_1 b54_2 b54_3 b54_4 b54_5 b54_6 b54_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_0 : RootPartition24.win e52 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_1 : RootPartition24.win e52 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_2 : RootPartition24.win e52 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_3 : RootPartition24.win e52 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_4 : RootPartition24.win e52 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_5 : RootPartition24.win e52 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_6 : RootPartition24.win e52 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b52_7 : RootPartition24.win e52 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt14 : pass (e52) = true := RootPartition24.join e52 b52_0 b52_1 b52_2 b52_3 b52_4 b52_5 b52_6 b52_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_0 : RootPartition24.win e50 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_1 : RootPartition24.win e50 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_2 : RootPartition24.win e50 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_3 : RootPartition24.win e50 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_4 : RootPartition24.win e50 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_5 : RootPartition24.win e50 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_6 : RootPartition24.win e50 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b50_7 : RootPartition24.win e50 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt13 : pass (e50) = true := RootPartition24.join e50 b50_0 b50_1 b50_2 b50_3 b50_4 b50_5 b50_6 b50_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt12 : pass (e46) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt11 : pass (e24) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_0 : RootPartition24.win e20 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_1 : RootPartition24.win e20 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_2 : RootPartition24.win e20 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_3 : RootPartition24.win e20 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_4 : RootPartition24.win e20 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_5 : RootPartition24.win e20 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_6 : RootPartition24.win e20 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b20_7 : RootPartition24.win e20 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt10 : pass (e20) = true := RootPartition24.join e20 b20_0 b20_1 b20_2 b20_3 b20_4 b20_5 b20_6 b20_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_0 : RootPartition24.win e18 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_1 : RootPartition24.win e18 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_2 : RootPartition24.win e18 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_3 : RootPartition24.win e18 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_4 : RootPartition24.win e18 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_5 : RootPartition24.win e18 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_6 : RootPartition24.win e18 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b18_7 : RootPartition24.win e18 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt9 : pass (e18) = true := RootPartition24.join e18 b18_0 b18_1 b18_2 b18_3 b18_4 b18_5 b18_6 b18_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_0 : RootPartition24.win e17 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_1 : RootPartition24.win e17 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_2 : RootPartition24.win e17 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_3 : RootPartition24.win e17 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_4 : RootPartition24.win e17 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_5 : RootPartition24.win e17 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_6 : RootPartition24.win e17 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b17_7 : RootPartition24.win e17 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt8 : pass (e17) = true := RootPartition24.join e17 b17_0 b17_1 b17_2 b17_3 b17_4 b17_5 b17_6 b17_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_0 : RootPartition24.win e12 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_1 : RootPartition24.win e12 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_2 : RootPartition24.win e12 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_3 : RootPartition24.win e12 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_4 : RootPartition24.win e12 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_5 : RootPartition24.win e12 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_6 : RootPartition24.win e12 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b12_7 : RootPartition24.win e12 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt7 : pass (e12) = true := RootPartition24.join e12 b12_0 b12_1 b12_2 b12_3 b12_4 b12_5 b12_6 b12_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_0 : RootPartition24.win e11 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_1 : RootPartition24.win e11 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_2 : RootPartition24.win e11 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_3 : RootPartition24.win e11 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_4 : RootPartition24.win e11 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_5 : RootPartition24.win e11 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_6 : RootPartition24.win e11 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b11_7 : RootPartition24.win e11 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt6 : pass (e11) = true := RootPartition24.join e11 b11_0 b11_1 b11_2 b11_3 b11_4 b11_5 b11_6 b11_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_0 : RootPartition24.win e6 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_1 : RootPartition24.win e6 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_2 : RootPartition24.win e6 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_3 : RootPartition24.win e6 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_4 : RootPartition24.win e6 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_5 : RootPartition24.win e6 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_6 : RootPartition24.win e6 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b6_7 : RootPartition24.win e6 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt5 : pass (e6) = true := RootPartition24.join e6 b6_0 b6_1 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_0 : RootPartition24.win e5 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_1 : RootPartition24.win e5 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_2 : RootPartition24.win e5 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_3 : RootPartition24.win e5 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_4 : RootPartition24.win e5 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_5 : RootPartition24.win e5 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_6 : RootPartition24.win e5 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b5_7 : RootPartition24.win e5 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt4 : pass (e5) = true := RootPartition24.join e5 b5_0 b5_1 b5_2 b5_3 b5_4 b5_5 b5_6 b5_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_0 : RootPartition24.win e4 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_1 : RootPartition24.win e4 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_2 : RootPartition24.win e4 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_3 : RootPartition24.win e4 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_4 : RootPartition24.win e4 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_5 : RootPartition24.win e4 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_6 : RootPartition24.win e4 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b4_7 : RootPartition24.win e4 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt3 : pass (e4) = true := RootPartition24.join e4 b4_0 b4_1 b4_2 b4_3 b4_4 b4_5 b4_6 b4_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_0 : RootPartition24.win e2 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_1 : RootPartition24.win e2 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_2 : RootPartition24.win e2 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_3 : RootPartition24.win e2 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_4 : RootPartition24.win e2 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_5 : RootPartition24.win e2 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_6 : RootPartition24.win e2 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b2_7 : RootPartition24.win e2 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt2 : pass (e2) = true := RootPartition24.join e2 b2_0 b2_1 b2_2 b2_3 b2_4 b2_5 b2_6 b2_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_0 : RootPartition24.win e1 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_1 : RootPartition24.win e1 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_2 : RootPartition24.win e1 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_3 : RootPartition24.win e1 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_4 : RootPartition24.win e1 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_5 : RootPartition24.win e1 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_6 : RootPartition24.win e1 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b1_7 : RootPartition24.win e1 7 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt1 : pass (e1) = true := RootPartition24.join e1 b1_0 b1_1 b1_2 b1_3 b1_4 b1_5 b1_6 b1_7
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_0 : RootPartition24.win e0 0 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_1 : RootPartition24.win e0 1 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_2 : RootPartition24.win e0 2 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_3 : RootPartition24.win e0 3 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_4 : RootPartition24.win e0 4 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_5 : RootPartition24.win e0 5 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_6 : RootPartition24.win e0 6 = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem b0_7 : RootPartition24.win e0 7 = true := by decide +kernel
+mutual
+  theorem b0_5 : RootPartition24.win e0 5 = true := by decide +kernel
+  theorem b0_6 : RootPartition24.win e0 6 = true := by decide +kernel
+  theorem b0_7 : RootPartition24.win e0 7 = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem coverAt0 : pass (e0) = true := RootPartition24.join e0 b0_0 b0_1 b0_2 b0_3 b0_4 b0_5 b0_6 b0_7
-def originals : List (Nat × Nat) := [(120835711268069515,1850777739),(120839009802952843,1850777739),(120856327111090315,1850777739),(129246974410281099,1040502923),(129246975218466955,1848688779),(129248022382301323,1040502923),(129248023190487179,1848688779),(129248073921908875,1040502923),(129248074730094731,1848688779),(129265477937578123,1848688779),(129265529477185675,1848688779),(129387437020696779,1040470219),(129387437828882635,1848656075),(129387439134625995,3154399435),(133609561671356619,1040470219),(133609563785285835,3154399435),(205666075491455179,3154399435),(205667157823213771,3154399435),(241695954842177739,3154399435),(255946998592610443,1819320459),(255964315900747915,1819320459),(259710353351659723,3154399435),(263757945032192139,475312267),(263757945032200331,475320459),(263757945569058955,1012179083),(263757947179667595,2622787723),(263828296596500619,475312267),(263828297133367435,1012179083),(263828298743976075,2622787723),(263845614441504907,1012179083),(265037487189017803,3155182795),(273221152233771211,3154399435),(275472952047456459,3154399435),(277161801907720395,3154399435),(277575235459633355,3154399435),(277584014372786379,3154399435),(277689567220625611,2885972171),(277689567489052875,3154399435),(277715955768119499,3154399435),(277720353814630603,3154399435),(277724614422188235,3154399435),(277724683141664971,3154399435),(280800085884814539,3155182795),(281115456743425227,3155182795),(399455273396256907,1785774219),(399464052309409931,1785774219),(399472728143347851,1785774219),(399481507056500875,1785774219),(587538763183333515,1733337227),(669693036102456459,18014693258985611),(678114331336167563,9042521873240203),(678139621865197707,9060115938316427),(696100210590659723,341095563),(696100211127526539,877962379),(696100211127534731,877970571),(696100213275001995,3025437835),(840326383305786507,3025437835),(1210129388389056651,1731248267),(1210129388506497163,1848688779),(1237960158111375499,1850777739),(1246158185525461131,1848688779),(1264137468319416459,1785774219),(1264137468382331019,1848688779),(1264172584034943115,1848688779),(1271455680339943563,1850777739),(1273426005176918155,1850777739),(1273758315386544267,1850777739),(1273777762998460555,1850777739),(1279935182730739851,1848688779),(1281905507567714443,1848688779),(1282151798172336267,1848688779),(1282165180216689803,774947979),(1282165181290430603,1848688779),(1282169390358380683,1848688779),(1282176124867100811,1848688779),(1282182583424173195,774947979),(1282182584497913995,1848688779),(1282184783521169547,1848688779),(1282186965364555915,1848688779),(1759248721662755979,18014690638873739),(1804582754008220811,611632267),(1804582756155688075,2759099531),(1822597084065612939,18014690638873739),(1822597084097070219,18014690638873739),(1829352483538125963,18014690638873739),(1829369938018878603,18014690638873739),(1831041333366932619,18014690638873739),(1831288723514639499,18014690638873739),(1831340262855853195,18014690638873739),(2417066805636157579,475320459),(2417066807783624843,2622787723),(2417137159347933323,2622787723),(2435080929803554955,2305878400549572747),(2435089708716707979,2305878400549572747),(3009298661206446219,2305878400549572747),(4640848572530574539,1041253579),(4640848574644503755,3155182795),(4642818897367549131,1041253579),(4711660643231781003,1040502923),(4722977969538371723,2622787723),(4741073386728607947,1040470219),(4741073388842537163,3154399435),(4851130173455880395,3154399435),(4856161536016928971,9007405684773067),(4884907101941682379,3154399435),(5263417621540537483,2759099531),(5263417621806875787,3025437835),(5270138933703128203,341095563),(5270138934239995019,877962379),(5270138936387470475,3025437835),(5272109258540102795,341095563),(5272109259076969611,877962379),(5272109261224445067,3025437835),(5281431745188627595,4629770788372775051),(5288153057468658827,4629770785954771083),(5288153058005525643,4629770786491637899),(5288716007419982987,9007405684797579),(5307575105605645451,341095563),(5307575106142512267,877962379),(5307575108289987723,3025437835),(5846532633413329035,777298059),(5857822401625113739,774947979),(5937441081556758731,2902487243),(5937448778138153163,2902487243),(5957144587311285387,144122886972540043),(5957152283892679819,144130583553934475),(5957165355308729483,144126183309624459),(5957165355426169995,144126183427064971),(5957451075237749899,144130581809112203),(6043846319318266059,2885972171),(6344281532109456523,2759099531),(6344281532157689995,2807333003),(6352128744547983499,576472847636013195),(6352956627361235083,2807333003),(6352973169427783819,659857547),(6352973171575259275,2807333003),(6362208878120191115,657507467),(6362225559773168779,657507467),(6362242962980652171,657507467),(6388422474426777739,2807333003),(6388439018640801931,2807333003),(6414087326333699211,2759099531),(6416338851269477515,2759099531),(6513338881761374411,9007405952168139),(7584955882614870155,2305878400549572747),(9234520209628349643,1041253579),(9236490534465324235,1041253579),(9267043763577180363,1040470219),(9267043763577213067,1040502923),(9267043901016166539,1040502923),(9267051460158574795,1040470219),(9267051460158607499,1040502923),(9267051597597560971,1040502923),(9267184363626582219,1040470219),(9270408406597944459,1041286283),(9270408407289995403,1733337227),(9270408407407435915,1850777739),(9270478707314696331,1733337227),(9270548869208360139,1041253579),(9279556188338406603,657474763),(9279556188455847115,774915275),(9279556188722185419,1041253579),(9279556189412147403,1731215563),(9279556189529587915,1848656075),(9279558388552843467,1848656075),(9334593634390295691,611632267),(9334593634656633995,877970571),(9334593634819166347,1040502923),(9334593635564437643,1785774219),(9334595833277239435,475320459),(9334595833842421899,1040502923),(9334736296452837579,1040470219),(9338676946126786763,1040470219),(9339492646033322187,4503668886892747),(9341885595935360139,1041286283),(9341885596744851595,1850777739),(9341937135767306379,9268408034209611915),(9341941258935910539,9268408034209611915),(9342041451708564683,1041253579),(9414009005517615243,9268408033400107147),(9414009142891557003,1407375157538955),(9414009143964250251,1407376230232203),(9414016839472951435,1407375157538955),(9448038755070136523,4538990427394251),(9448143086555263179,4503668886892747),(9448144168870506699,4503668886892747),(9452084955748520139,9007405684773067),(9452084957862449355,9007405684773067),(9478429546376384651,475320459),(9479336215316570251,1819320459),(9482941652182257867,4538990427394251),(9483470395155706059,4503668886892747),(9483504600021749963,4538990427394251),(9483504601229713611,9262778534735397067),(9483504601231802571,9262778534735397067),(9483504601231835275,9262778534735429771),(9483504602102124747,4538990427394251),(9484878182073282699,475312267),(9484878182073290891,475320459),(9484878182610149515,1012179083),(9484948533637591179,475312267),(9810840225135501451,1733337227),(9810888860069310603,9799832789611229323),(9827741985877053579,9851624992329867),(9845743258613096587,659857547),(9845743259686576267,1733337227),(9845813559711277195,1733337227),(9846095172126941323,1733337227),(9846354707119124619,1407375157538955),(9846354708191817867,1407376230232203),(9846869142413549707,1733337227),(9846939442438250635,1733337227),(9855878403250503819,1731248267),(9881754601103074443,877962379),(9881754601103082635,877970571),(9899234568377258123,9042521873240203),(9917220448168617099,877962379),(10487647768824266955,1848656075),(10487647889083351243,1848656075),(10488210839036772555,1848656075),(10502744269632094347,1848688779),(10503973437732569291,1848656075),(10999790320602882187,1733337227),(11568388945034399883,475320459),(11640447346526179467,475320459),(12116168919313854603,1407375157538955),(13862967389467234443,1040502923),(13862975086048628875,1040502923),(13864937714304209035,1040502923),(13864945410885603467,1040502923),(13917050218690683019,777298059),(13920146443249950859,72069689253077131),(13928265237557203083,1040502923),(13935416203202818251,9007405952168139),(13937667985836634315,9007405952168139),(13937670184859889867,9007405952168139),(13946246667332530315,475312267),(13946246667332538507,475320459),(13946246667603058827,745840779),(13946246667869397131,1012179083),(13946279636066685067,1040502923),(13989673786068480139,9007405684797579),(13991644110905454731,9007405684797579),(14018024985417003147,475312267),(14018024985953869963,1012179083),(14057464194770686155,4538990427394251),(14061379555679293643,9007405684773067),(14061518092030464203,9007405684773067),(14061731380072853643,9007405684797579),(14061799567006912715,9007405684773067),(14063972184803554443,9007405684797579),(14079532473360077003,9007405684773067),(14079673210848195723,9007405684797579),(14079675409837896843,9007405684797579),(14493509871046276235,341095563),(14493509871583143051,877962379),(15170971487004041355,745840779)]
+def originals : List (Nat × Nat) := (((((([(120835711268069515,1850777739),(120839009802952843,1850777739),(120856327111090315,1850777739),(129246974410281099,1040502923)] ++ [(129246975218466955,1848688779),(129248022382301323,1040502923),(129248023190487179,1848688779),(129248073921908875,1040502923)]) ++ ([(129248074730094731,1848688779),(129265477937578123,1848688779),(129265529477185675,1848688779),(129387437020696779,1040470219)] ++ [(129387437828882635,1848656075),(129387439134625995,3154399435),(133609561671356619,1040470219),(133609563785285835,3154399435)])) ++ (([(205666075491455179,3154399435),(205667157823213771,3154399435),(241695954842177739,3154399435),(255946998592610443,1819320459)] ++ [(255964315900747915,1819320459),(259710353351659723,3154399435),(263757945032192139,475312267),(263757945032200331,475320459)]) ++ ([(263757945569058955,1012179083),(263757947179667595,2622787723),(263828296596500619,475312267),(263828297133367435,1012179083)] ++ [(263828298743976075,2622787723),(263845614441504907,1012179083),(265037487189017803,3155182795),(273221152233771211,3154399435)]))) ++ ((([(275472952047456459,3154399435),(277161801907720395,3154399435),(277575235459633355,3154399435),(277584014372786379,3154399435)] ++ [(277689567220625611,2885972171),(277689567489052875,3154399435),(277715955768119499,3154399435),(277720353814630603,3154399435)]) ++ ([(277724614422188235,3154399435),(277724683141664971,3154399435),(280800085884814539,3155182795),(281115456743425227,3155182795)] ++ [(399455273396256907,1785774219),(399464052309409931,1785774219),(399472728143347851,1785774219),(399481507056500875,1785774219)])) ++ (([(587538763183333515,1733337227),(669693036102456459,18014693258985611),(678114331336167563,9042521873240203),(678139621865197707,9060115938316427)] ++ [(696100210590659723,341095563),(696100211127526539,877962379),(696100211127534731,877970571),(696100213275001995,3025437835)]) ++ ([(840326383305786507,3025437835),(1210129388389056651,1731248267),(1210129388506497163,1848688779),(1237960158111375499,1850777739)] ++ [(1246158185525461131,1848688779),(1264137468319416459,1785774219),(1264137468382331019,1848688779),(1264172584034943115,1848688779)])))) ++ (((([(1271455680339943563,1850777739),(1273426005176918155,1850777739),(1273758315386544267,1850777739),(1273777762998460555,1850777739)] ++ [(1279935182730739851,1848688779),(1281905507567714443,1848688779),(1282151798172336267,1848688779),(1282165180216689803,774947979)]) ++ ([(1282165181290430603,1848688779),(1282169390358380683,1848688779),(1282176124867100811,1848688779),(1282182583424173195,774947979)] ++ [(1282182584497913995,1848688779),(1282184783521169547,1848688779),(1282186965364555915,1848688779),(1759248721662755979,18014690638873739)])) ++ (([(1804582754008220811,611632267),(1804582756155688075,2759099531),(1822597084065612939,18014690638873739),(1822597084097070219,18014690638873739)] ++ [(1829352483538125963,18014690638873739),(1829369938018878603,18014690638873739),(1831041333366932619,18014690638873739),(1831288723514639499,18014690638873739)]) ++ ([(1831340262855853195,18014690638873739),(2417066805636157579,475320459),(2417066807783624843,2622787723),(2417137159347933323,2622787723)] ++ [(2435080929803554955,2305878400549572747),(2435089708716707979,2305878400549572747),(3009298661206446219,2305878400549572747),(4640848572530574539,1041253579)]))) ++ ((([(4640848574644503755,3155182795),(4642818897367549131,1041253579),(4711660643231781003,1040502923),(4722977969538371723,2622787723)] ++ [(4741073386728607947,1040470219),(4741073388842537163,3154399435),(4851130173455880395,3154399435),(4856161536016928971,9007405684773067)]) ++ ([(4884907101941682379,3154399435),(5263417621540537483,2759099531),(5263417621806875787,3025437835),(5270138933703128203,341095563)] ++ [(5270138934239995019,877962379),(5270138936387470475,3025437835),(5272109258540102795,341095563),(5272109259076969611,877962379)])) ++ (([(5272109261224445067,3025437835),(5281431745188627595,4629770788372775051),(5288153057468658827,4629770785954771083),(5288153058005525643,4629770786491637899)] ++ [(5288716007419982987,9007405684797579),(5307575105605645451,341095563),(5307575106142512267,877962379),(5307575108289987723,3025437835)]) ++ ([(5846532633413329035,777298059),(5857822401625113739,774947979),(5937441081556758731,2902487243),(5937448778138153163,2902487243)] ++ [(5957144587311285387,144122886972540043),(5957152283892679819,144130583553934475),(5957165355308729483,144126183309624459),(5957165355426169995,144126183427064971)]))))) ++ ((((([(5957451075237749899,144130581809112203),(6043846319318266059,2885972171),(6344281532109456523,2759099531),(6344281532157689995,2807333003)] ++ [(6352128744547983499,576472847636013195),(6352956627361235083,2807333003),(6352973169427783819,659857547),(6352973171575259275,2807333003)]) ++ ([(6362208878120191115,657507467),(6362225559773168779,657507467),(6362242962980652171,657507467),(6388422474426777739,2807333003)] ++ [(6388439018640801931,2807333003),(6414087326333699211,2759099531),(6416338851269477515,2759099531),(6513338881761374411,9007405952168139)])) ++ (([(7584955882614870155,2305878400549572747),(9234520209628349643,1041253579),(9236490534465324235,1041253579),(9267043763577180363,1040470219)] ++ [(9267043763577213067,1040502923),(9267043901016166539,1040502923),(9267051460158574795,1040470219),(9267051460158607499,1040502923)]) ++ ([(9267051597597560971,1040502923),(9267184363626582219,1040470219),(9270408406597944459,1041286283),(9270408407289995403,1733337227)] ++ [(9270408407407435915,1850777739),(9270478707314696331,1733337227),(9270548869208360139,1041253579),(9279556188338406603,657474763)]))) ++ ((([(9279556188455847115,774915275),(9279556188722185419,1041253579),(9279556189412147403,1731215563),(9279556189529587915,1848656075)] ++ [(9279558388552843467,1848656075),(9334593634390295691,611632267),(9334593634656633995,877970571),(9334593634819166347,1040502923)]) ++ ([(9334593635564437643,1785774219),(9334595833277239435,475320459),(9334595833842421899,1040502923),(9334736296452837579,1040470219)] ++ [(9338676946126786763,1040470219),(9339492646033322187,4503668886892747),(9341885595935360139,1041286283),(9341885596744851595,1850777739)])) ++ (([(9341937135767306379,9268408034209611915),(9341941258935910539,9268408034209611915),(9342041451708564683,1041253579),(9414009005517615243,9268408033400107147)] ++ [(9414009142891557003,1407375157538955),(9414009143964250251,1407376230232203),(9414016839472951435,1407375157538955),(9448038755070136523,4538990427394251)]) ++ ([(9448143086555263179,4503668886892747),(9448144168870506699,4503668886892747),(9452084955748520139,9007405684773067),(9452084957862449355,9007405684773067)] ++ [(9478429546376384651,475320459),(9479336215316570251,1819320459),(9482941652182257867,4538990427394251),(9483470395155706059,4503668886892747)])))) ++ (((([(9483504600021749963,4538990427394251),(9483504601229713611,9262778534735397067),(9483504601231802571,9262778534735397067),(9483504601231835275,9262778534735429771)] ++ [(9483504602102124747,4538990427394251),(9484878182073282699,475312267),(9484878182073290891,475320459),(9484878182610149515,1012179083)]) ++ ([(9484948533637591179,475312267),(9810840225135501451,1733337227),(9810888860069310603,9799832789611229323),(9827741985877053579,9851624992329867)] ++ [(9845743258613096587,659857547),(9845743259686576267,1733337227),(9845813559711277195,1733337227),(9846095172126941323,1733337227)])) ++ (([(9846354707119124619,1407375157538955),(9846354708191817867,1407376230232203),(9846869142413549707,1733337227),(9846939442438250635,1733337227)] ++ [(9855878403250503819,1731248267),(9881754601103074443,877962379),(9881754601103082635,877970571),(9899234568377258123,9042521873240203)]) ++ ([(9917220448168617099,877962379),(10487647768824266955,1848656075),(10487647889083351243,1848656075),(10488210839036772555,1848656075)] ++ [(10502744269632094347,1848688779),(10503973437732569291,1848656075),(10999790320602882187,1733337227),(11568388945034399883,475320459)]))) ++ ((([(11640447346526179467,475320459),(12116168919313854603,1407375157538955),(13862967389467234443,1040502923),(13862975086048628875,1040502923)] ++ [(13864937714304209035,1040502923),(13864945410885603467,1040502923),(13917050218690683019,777298059),(13920146443249950859,72069689253077131)]) ++ ([(13928265237557203083,1040502923),(13935416203202818251,9007405952168139),(13937667985836634315,9007405952168139),(13937670184859889867,9007405952168139)] ++ [(13946246667332530315,475312267),(13946246667332538507,475320459),(13946246667603058827,745840779),(13946246667869397131,1012179083)])) ++ (([(13946279636066685067,1040502923),(13989673786068480139,9007405684797579),(13991644110905454731,9007405684797579),(14018024985417003147,475312267)] ++ [(14018024985953869963,1012179083),(14057464194770686155,4538990427394251),(14061379555679293643,9007405684773067),(14061518092030464203,9007405684773067)]) ++ ([(14061731380072853643,9007405684797579),(14061799567006912715,9007405684773067),(14063972184803554443,9007405684797579),(14079532473360077003,9007405684773067)] ++ [(14079673210848195723,9007405684797579),(14079675409837896843,9007405684797579),(14493509871046276235,341095563),(14493509871583143051,877962379),(15170971487004041355,745840779)]))))))
 def goodPair (p : Nat × Nat) := QuickDonor.ok 12 p.1 p.2
+theorem donorAtPair {a b : List (Nat × Nat)} (ha : a.all goodPair = true)
+    (hb : b.all goodPair = true) : (a ++ b).all goodPair = true := by
+  rw [List.all_append,ha,hb]; rfl
 theorem donorAtStep {e : Nat × Nat} {ys : List (Nat × Nat)}
     (h : goodPair e = true) (t : ys.all goodPair = true) :
     (e::ys).all goodPair = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt256 : goodPair ((15170971487004041355, 745840779)) = true := by decide +kernel
+mutual
+  theorem donorAt256 : goodPair ((15170971487004041355, 745840779)) = true := by decide +kernel
+  theorem donorAt255 : goodPair ((14493509871583143051, 877962379)) = true := by decide +kernel
+  theorem donorAt254 : goodPair ((14493509871046276235, 341095563)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt255 : goodPair ((14493509871583143051, 877962379)) = true := by decide +kernel
+mutual
+  theorem donorAt253 : goodPair ((14079675409837896843, 9007405684797579)) = true := by decide +kernel
+  theorem donorAt252 : goodPair ((14079673210848195723, 9007405684797579)) = true := by decide +kernel
+  theorem donorAt251 : goodPair ((14079532473360077003, 9007405684773067)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt254 : goodPair ((14493509871046276235, 341095563)) = true := by decide +kernel
+mutual
+  theorem donorAt250 : goodPair ((14063972184803554443, 9007405684797579)) = true := by decide +kernel
+  theorem donorAt249 : goodPair ((14061799567006912715, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt248 : goodPair ((14061731380072853643, 9007405684797579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt253 : goodPair ((14079675409837896843, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt247 : goodPair ((14061518092030464203, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt246 : goodPair ((14061379555679293643, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt245 : goodPair ((14057464194770686155, 4538990427394251)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt252 : goodPair ((14079673210848195723, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt244 : goodPair ((14018024985953869963, 1012179083)) = true := by decide +kernel
+  theorem donorAt243 : goodPair ((14018024985417003147, 475312267)) = true := by decide +kernel
+  theorem donorAt242 : goodPair ((13991644110905454731, 9007405684797579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt251 : goodPair ((14079532473360077003, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt241 : goodPair ((13989673786068480139, 9007405684797579)) = true := by decide +kernel
+  theorem donorAt240 : goodPair ((13946279636066685067, 1040502923)) = true := by decide +kernel
+  theorem donorAt239 : goodPair ((13946246667869397131, 1012179083)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt250 : goodPair ((14063972184803554443, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt238 : goodPair ((13946246667603058827, 745840779)) = true := by decide +kernel
+  theorem donorAt237 : goodPair ((13946246667332538507, 475320459)) = true := by decide +kernel
+  theorem donorAt236 : goodPair ((13946246667332530315, 475312267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt249 : goodPair ((14061799567006912715, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt235 : goodPair ((13937670184859889867, 9007405952168139)) = true := by decide +kernel
+  theorem donorAt234 : goodPair ((13937667985836634315, 9007405952168139)) = true := by decide +kernel
+  theorem donorAt233 : goodPair ((13935416203202818251, 9007405952168139)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt248 : goodPair ((14061731380072853643, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt232 : goodPair ((13928265237557203083, 1040502923)) = true := by decide +kernel
+  theorem donorAt231 : goodPair ((13920146443249950859, 72069689253077131)) = true := by decide +kernel
+  theorem donorAt230 : goodPair ((13917050218690683019, 777298059)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt247 : goodPair ((14061518092030464203, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt229 : goodPair ((13864945410885603467, 1040502923)) = true := by decide +kernel
+  theorem donorAt228 : goodPair ((13864937714304209035, 1040502923)) = true := by decide +kernel
+  theorem donorAt227 : goodPair ((13862975086048628875, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt246 : goodPair ((14061379555679293643, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt226 : goodPair ((13862967389467234443, 1040502923)) = true := by decide +kernel
+  theorem donorAt225 : goodPair ((12116168919313854603, 1407375157538955)) = true := by decide +kernel
+  theorem donorAt224 : goodPair ((11640447346526179467, 475320459)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt245 : goodPair ((14057464194770686155, 4538990427394251)) = true := by decide +kernel
+mutual
+  theorem donorAt223 : goodPair ((11568388945034399883, 475320459)) = true := by decide +kernel
+  theorem donorAt222 : goodPair ((10999790320602882187, 1733337227)) = true := by decide +kernel
+  theorem donorAt221 : goodPair ((10503973437732569291, 1848656075)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt244 : goodPair ((14018024985953869963, 1012179083)) = true := by decide +kernel
+mutual
+  theorem donorAt220 : goodPair ((10502744269632094347, 1848688779)) = true := by decide +kernel
+  theorem donorAt219 : goodPair ((10488210839036772555, 1848656075)) = true := by decide +kernel
+  theorem donorAt218 : goodPair ((10487647889083351243, 1848656075)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt243 : goodPair ((14018024985417003147, 475312267)) = true := by decide +kernel
+mutual
+  theorem donorAt217 : goodPair ((10487647768824266955, 1848656075)) = true := by decide +kernel
+  theorem donorAt216 : goodPair ((9917220448168617099, 877962379)) = true := by decide +kernel
+  theorem donorAt215 : goodPair ((9899234568377258123, 9042521873240203)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt242 : goodPair ((13991644110905454731, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt214 : goodPair ((9881754601103082635, 877970571)) = true := by decide +kernel
+  theorem donorAt213 : goodPair ((9881754601103074443, 877962379)) = true := by decide +kernel
+  theorem donorAt212 : goodPair ((9855878403250503819, 1731248267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt241 : goodPair ((13989673786068480139, 9007405684797579)) = true := by decide +kernel
+mutual
+  theorem donorAt211 : goodPair ((9846939442438250635, 1733337227)) = true := by decide +kernel
+  theorem donorAt210 : goodPair ((9846869142413549707, 1733337227)) = true := by decide +kernel
+  theorem donorAt209 : goodPair ((9846354708191817867, 1407376230232203)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt240 : goodPair ((13946279636066685067, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt208 : goodPair ((9846354707119124619, 1407375157538955)) = true := by decide +kernel
+  theorem donorAt207 : goodPair ((9846095172126941323, 1733337227)) = true := by decide +kernel
+  theorem donorAt206 : goodPair ((9845813559711277195, 1733337227)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt239 : goodPair ((13946246667869397131, 1012179083)) = true := by decide +kernel
+mutual
+  theorem donorAt205 : goodPair ((9845743259686576267, 1733337227)) = true := by decide +kernel
+  theorem donorAt204 : goodPair ((9845743258613096587, 659857547)) = true := by decide +kernel
+  theorem donorAt203 : goodPair ((9827741985877053579, 9851624992329867)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt238 : goodPair ((13946246667603058827, 745840779)) = true := by decide +kernel
+mutual
+  theorem donorAt202 : goodPair ((9810888860069310603, 9799832789611229323)) = true := by decide +kernel
+  theorem donorAt201 : goodPair ((9810840225135501451, 1733337227)) = true := by decide +kernel
+  theorem donorAt200 : goodPair ((9484948533637591179, 475312267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt237 : goodPair ((13946246667332538507, 475320459)) = true := by decide +kernel
+mutual
+  theorem donorAt199 : goodPair ((9484878182610149515, 1012179083)) = true := by decide +kernel
+  theorem donorAt198 : goodPair ((9484878182073290891, 475320459)) = true := by decide +kernel
+  theorem donorAt197 : goodPair ((9484878182073282699, 475312267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt236 : goodPair ((13946246667332530315, 475312267)) = true := by decide +kernel
+mutual
+  theorem donorAt196 : goodPair ((9483504602102124747, 4538990427394251)) = true := by decide +kernel
+  theorem donorAt195 : goodPair ((9483504601231835275, 9262778534735429771)) = true := by decide +kernel
+  theorem donorAt194 : goodPair ((9483504601231802571, 9262778534735397067)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt235 : goodPair ((13937670184859889867, 9007405952168139)) = true := by decide +kernel
+mutual
+  theorem donorAt193 : goodPair ((9483504601229713611, 9262778534735397067)) = true := by decide +kernel
+  theorem donorAt192 : goodPair ((9483504600021749963, 4538990427394251)) = true := by decide +kernel
+  theorem donorAt191 : goodPair ((9483470395155706059, 4503668886892747)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt234 : goodPair ((13937667985836634315, 9007405952168139)) = true := by decide +kernel
+mutual
+  theorem donorAt190 : goodPair ((9482941652182257867, 4538990427394251)) = true := by decide +kernel
+  theorem donorAt189 : goodPair ((9479336215316570251, 1819320459)) = true := by decide +kernel
+  theorem donorAt188 : goodPair ((9478429546376384651, 475320459)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt233 : goodPair ((13935416203202818251, 9007405952168139)) = true := by decide +kernel
+mutual
+  theorem donorAt187 : goodPair ((9452084957862449355, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt186 : goodPair ((9452084955748520139, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt185 : goodPair ((9448144168870506699, 4503668886892747)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt232 : goodPair ((13928265237557203083, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt184 : goodPair ((9448143086555263179, 4503668886892747)) = true := by decide +kernel
+  theorem donorAt183 : goodPair ((9448038755070136523, 4538990427394251)) = true := by decide +kernel
+  theorem donorAt182 : goodPair ((9414016839472951435, 1407375157538955)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt231 : goodPair ((13920146443249950859, 72069689253077131)) = true := by decide +kernel
+mutual
+  theorem donorAt181 : goodPair ((9414009143964250251, 1407376230232203)) = true := by decide +kernel
+  theorem donorAt180 : goodPair ((9414009142891557003, 1407375157538955)) = true := by decide +kernel
+  theorem donorAt179 : goodPair ((9414009005517615243, 9268408033400107147)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt230 : goodPair ((13917050218690683019, 777298059)) = true := by decide +kernel
+mutual
+  theorem donorAt178 : goodPair ((9342041451708564683, 1041253579)) = true := by decide +kernel
+  theorem donorAt177 : goodPair ((9341941258935910539, 9268408034209611915)) = true := by decide +kernel
+  theorem donorAt176 : goodPair ((9341937135767306379, 9268408034209611915)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt229 : goodPair ((13864945410885603467, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt175 : goodPair ((9341885596744851595, 1850777739)) = true := by decide +kernel
+  theorem donorAt174 : goodPair ((9341885595935360139, 1041286283)) = true := by decide +kernel
+  theorem donorAt173 : goodPair ((9339492646033322187, 4503668886892747)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt228 : goodPair ((13864937714304209035, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt172 : goodPair ((9338676946126786763, 1040470219)) = true := by decide +kernel
+  theorem donorAt171 : goodPair ((9334736296452837579, 1040470219)) = true := by decide +kernel
+  theorem donorAt170 : goodPair ((9334595833842421899, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt227 : goodPair ((13862975086048628875, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt169 : goodPair ((9334595833277239435, 475320459)) = true := by decide +kernel
+  theorem donorAt168 : goodPair ((9334593635564437643, 1785774219)) = true := by decide +kernel
+  theorem donorAt167 : goodPair ((9334593634819166347, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt226 : goodPair ((13862967389467234443, 1040502923)) = true := by decide +kernel
+mutual
+  theorem donorAt166 : goodPair ((9334593634656633995, 877970571)) = true := by decide +kernel
+  theorem donorAt165 : goodPair ((9334593634390295691, 611632267)) = true := by decide +kernel
+  theorem donorAt164 : goodPair ((9279558388552843467, 1848656075)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt225 : goodPair ((12116168919313854603, 1407375157538955)) = true := by decide +kernel
+mutual
+  theorem donorAt163 : goodPair ((9279556189529587915, 1848656075)) = true := by decide +kernel
+  theorem donorAt162 : goodPair ((9279556189412147403, 1731215563)) = true := by decide +kernel
+  theorem donorAt161 : goodPair ((9279556188722185419, 1041253579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt224 : goodPair ((11640447346526179467, 475320459)) = true := by decide +kernel
+mutual
+  theorem donorAt160 : goodPair ((9279556188455847115, 774915275)) = true := by decide +kernel
+  theorem donorAt159 : goodPair ((9279556188338406603, 657474763)) = true := by decide +kernel
+  theorem donorAt158 : goodPair ((9270548869208360139, 1041253579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt223 : goodPair ((11568388945034399883, 475320459)) = true := by decide +kernel
+mutual
+  theorem donorAt157 : goodPair ((9270478707314696331, 1733337227)) = true := by decide +kernel
+  theorem donorAt156 : goodPair ((9270408407407435915, 1850777739)) = true := by decide +kernel
+  theorem donorAt155 : goodPair ((9270408407289995403, 1733337227)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt222 : goodPair ((10999790320602882187, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt154 : goodPair ((9270408406597944459, 1041286283)) = true := by decide +kernel
+  theorem donorAt153 : goodPair ((9267184363626582219, 1040470219)) = true := by decide +kernel
+  theorem donorAt152 : goodPair ((9267051597597560971, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt221 : goodPair ((10503973437732569291, 1848656075)) = true := by decide +kernel
+mutual
+  theorem donorAt151 : goodPair ((9267051460158607499, 1040502923)) = true := by decide +kernel
+  theorem donorAt150 : goodPair ((9267051460158574795, 1040470219)) = true := by decide +kernel
+  theorem donorAt149 : goodPair ((9267043901016166539, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt220 : goodPair ((10502744269632094347, 1848688779)) = true := by decide +kernel
+mutual
+  theorem donorAt148 : goodPair ((9267043763577213067, 1040502923)) = true := by decide +kernel
+  theorem donorAt147 : goodPair ((9267043763577180363, 1040470219)) = true := by decide +kernel
+  theorem donorAt146 : goodPair ((9236490534465324235, 1041253579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt219 : goodPair ((10488210839036772555, 1848656075)) = true := by decide +kernel
+mutual
+  theorem donorAt145 : goodPair ((9234520209628349643, 1041253579)) = true := by decide +kernel
+  theorem donorAt144 : goodPair ((7584955882614870155, 2305878400549572747)) = true := by decide +kernel
+  theorem donorAt143 : goodPair ((6513338881761374411, 9007405952168139)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt218 : goodPair ((10487647889083351243, 1848656075)) = true := by decide +kernel
+mutual
+  theorem donorAt142 : goodPair ((6416338851269477515, 2759099531)) = true := by decide +kernel
+  theorem donorAt141 : goodPair ((6414087326333699211, 2759099531)) = true := by decide +kernel
+  theorem donorAt140 : goodPair ((6388439018640801931, 2807333003)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt217 : goodPair ((10487647768824266955, 1848656075)) = true := by decide +kernel
+mutual
+  theorem donorAt139 : goodPair ((6388422474426777739, 2807333003)) = true := by decide +kernel
+  theorem donorAt138 : goodPair ((6362242962980652171, 657507467)) = true := by decide +kernel
+  theorem donorAt137 : goodPair ((6362225559773168779, 657507467)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt216 : goodPair ((9917220448168617099, 877962379)) = true := by decide +kernel
+mutual
+  theorem donorAt136 : goodPair ((6362208878120191115, 657507467)) = true := by decide +kernel
+  theorem donorAt135 : goodPair ((6352973171575259275, 2807333003)) = true := by decide +kernel
+  theorem donorAt134 : goodPair ((6352973169427783819, 659857547)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt215 : goodPair ((9899234568377258123, 9042521873240203)) = true := by decide +kernel
+mutual
+  theorem donorAt133 : goodPair ((6352956627361235083, 2807333003)) = true := by decide +kernel
+  theorem donorAt132 : goodPair ((6352128744547983499, 576472847636013195)) = true := by decide +kernel
+  theorem donorAt131 : goodPair ((6344281532157689995, 2807333003)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt214 : goodPair ((9881754601103082635, 877970571)) = true := by decide +kernel
+mutual
+  theorem donorAt130 : goodPair ((6344281532109456523, 2759099531)) = true := by decide +kernel
+  theorem donorAt129 : goodPair ((6043846319318266059, 2885972171)) = true := by decide +kernel
+  theorem donorAt128 : goodPair ((5957451075237749899, 144130581809112203)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt213 : goodPair ((9881754601103074443, 877962379)) = true := by decide +kernel
+mutual
+  theorem donorAt127 : goodPair ((5957165355426169995, 144126183427064971)) = true := by decide +kernel
+  theorem donorAt126 : goodPair ((5957165355308729483, 144126183309624459)) = true := by decide +kernel
+  theorem donorAt125 : goodPair ((5957152283892679819, 144130583553934475)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt212 : goodPair ((9855878403250503819, 1731248267)) = true := by decide +kernel
+mutual
+  theorem donorAt124 : goodPair ((5957144587311285387, 144122886972540043)) = true := by decide +kernel
+  theorem donorAt123 : goodPair ((5937448778138153163, 2902487243)) = true := by decide +kernel
+  theorem donorAt122 : goodPair ((5937441081556758731, 2902487243)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt211 : goodPair ((9846939442438250635, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt121 : goodPair ((5857822401625113739, 774947979)) = true := by decide +kernel
+  theorem donorAt120 : goodPair ((5846532633413329035, 777298059)) = true := by decide +kernel
+  theorem donorAt119 : goodPair ((5307575108289987723, 3025437835)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt210 : goodPair ((9846869142413549707, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt118 : goodPair ((5307575106142512267, 877962379)) = true := by decide +kernel
+  theorem donorAt117 : goodPair ((5307575105605645451, 341095563)) = true := by decide +kernel
+  theorem donorAt116 : goodPair ((5288716007419982987, 9007405684797579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt209 : goodPair ((9846354708191817867, 1407376230232203)) = true := by decide +kernel
+mutual
+  theorem donorAt115 : goodPair ((5288153058005525643, 4629770786491637899)) = true := by decide +kernel
+  theorem donorAt114 : goodPair ((5288153057468658827, 4629770785954771083)) = true := by decide +kernel
+  theorem donorAt113 : goodPair ((5281431745188627595, 4629770788372775051)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt208 : goodPair ((9846354707119124619, 1407375157538955)) = true := by decide +kernel
+mutual
+  theorem donorAt112 : goodPair ((5272109261224445067, 3025437835)) = true := by decide +kernel
+  theorem donorAt111 : goodPair ((5272109259076969611, 877962379)) = true := by decide +kernel
+  theorem donorAt110 : goodPair ((5272109258540102795, 341095563)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt207 : goodPair ((9846095172126941323, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt109 : goodPair ((5270138936387470475, 3025437835)) = true := by decide +kernel
+  theorem donorAt108 : goodPair ((5270138934239995019, 877962379)) = true := by decide +kernel
+  theorem donorAt107 : goodPair ((5270138933703128203, 341095563)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt206 : goodPair ((9845813559711277195, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt106 : goodPair ((5263417621806875787, 3025437835)) = true := by decide +kernel
+  theorem donorAt105 : goodPair ((5263417621540537483, 2759099531)) = true := by decide +kernel
+  theorem donorAt104 : goodPair ((4884907101941682379, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt205 : goodPair ((9845743259686576267, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt103 : goodPair ((4856161536016928971, 9007405684773067)) = true := by decide +kernel
+  theorem donorAt102 : goodPair ((4851130173455880395, 3154399435)) = true := by decide +kernel
+  theorem donorAt101 : goodPair ((4741073388842537163, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt204 : goodPair ((9845743258613096587, 659857547)) = true := by decide +kernel
+mutual
+  theorem donorAt100 : goodPair ((4741073386728607947, 1040470219)) = true := by decide +kernel
+  theorem donorAt99 : goodPair ((4722977969538371723, 2622787723)) = true := by decide +kernel
+  theorem donorAt98 : goodPair ((4711660643231781003, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt203 : goodPair ((9827741985877053579, 9851624992329867)) = true := by decide +kernel
+mutual
+  theorem donorAt97 : goodPair ((4642818897367549131, 1041253579)) = true := by decide +kernel
+  theorem donorAt96 : goodPair ((4640848574644503755, 3155182795)) = true := by decide +kernel
+  theorem donorAt95 : goodPair ((4640848572530574539, 1041253579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt202 : goodPair ((9810888860069310603, 9799832789611229323)) = true := by decide +kernel
+mutual
+  theorem donorAt94 : goodPair ((3009298661206446219, 2305878400549572747)) = true := by decide +kernel
+  theorem donorAt93 : goodPair ((2435089708716707979, 2305878400549572747)) = true := by decide +kernel
+  theorem donorAt92 : goodPair ((2435080929803554955, 2305878400549572747)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt201 : goodPair ((9810840225135501451, 1733337227)) = true := by decide +kernel
+mutual
+  theorem donorAt91 : goodPair ((2417137159347933323, 2622787723)) = true := by decide +kernel
+  theorem donorAt90 : goodPair ((2417066807783624843, 2622787723)) = true := by decide +kernel
+  theorem donorAt89 : goodPair ((2417066805636157579, 475320459)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt200 : goodPair ((9484948533637591179, 475312267)) = true := by decide +kernel
+mutual
+  theorem donorAt88 : goodPair ((1831340262855853195, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt87 : goodPair ((1831288723514639499, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt86 : goodPair ((1831041333366932619, 18014690638873739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt199 : goodPair ((9484878182610149515, 1012179083)) = true := by decide +kernel
+mutual
+  theorem donorAt85 : goodPair ((1829369938018878603, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt84 : goodPair ((1829352483538125963, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt83 : goodPair ((1822597084097070219, 18014690638873739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt198 : goodPair ((9484878182073290891, 475320459)) = true := by decide +kernel
+mutual
+  theorem donorAt82 : goodPair ((1822597084065612939, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt81 : goodPair ((1804582756155688075, 2759099531)) = true := by decide +kernel
+  theorem donorAt80 : goodPair ((1804582754008220811, 611632267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt197 : goodPair ((9484878182073282699, 475312267)) = true := by decide +kernel
+mutual
+  theorem donorAt79 : goodPair ((1759248721662755979, 18014690638873739)) = true := by decide +kernel
+  theorem donorAt78 : goodPair ((1282186965364555915, 1848688779)) = true := by decide +kernel
+  theorem donorAt77 : goodPair ((1282184783521169547, 1848688779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt196 : goodPair ((9483504602102124747, 4538990427394251)) = true := by decide +kernel
+mutual
+  theorem donorAt76 : goodPair ((1282182584497913995, 1848688779)) = true := by decide +kernel
+  theorem donorAt75 : goodPair ((1282182583424173195, 774947979)) = true := by decide +kernel
+  theorem donorAt74 : goodPair ((1282176124867100811, 1848688779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt195 : goodPair ((9483504601231835275, 9262778534735429771)) = true := by decide +kernel
+mutual
+  theorem donorAt73 : goodPair ((1282169390358380683, 1848688779)) = true := by decide +kernel
+  theorem donorAt72 : goodPair ((1282165181290430603, 1848688779)) = true := by decide +kernel
+  theorem donorAt71 : goodPair ((1282165180216689803, 774947979)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt194 : goodPair ((9483504601231802571, 9262778534735397067)) = true := by decide +kernel
+mutual
+  theorem donorAt70 : goodPair ((1282151798172336267, 1848688779)) = true := by decide +kernel
+  theorem donorAt69 : goodPair ((1281905507567714443, 1848688779)) = true := by decide +kernel
+  theorem donorAt68 : goodPair ((1279935182730739851, 1848688779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt193 : goodPair ((9483504601229713611, 9262778534735397067)) = true := by decide +kernel
+mutual
+  theorem donorAt67 : goodPair ((1273777762998460555, 1850777739)) = true := by decide +kernel
+  theorem donorAt66 : goodPair ((1273758315386544267, 1850777739)) = true := by decide +kernel
+  theorem donorAt65 : goodPair ((1273426005176918155, 1850777739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt192 : goodPair ((9483504600021749963, 4538990427394251)) = true := by decide +kernel
+mutual
+  theorem donorAt64 : goodPair ((1271455680339943563, 1850777739)) = true := by decide +kernel
+  theorem donorAt63 : goodPair ((1264172584034943115, 1848688779)) = true := by decide +kernel
+  theorem donorAt62 : goodPair ((1264137468382331019, 1848688779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt191 : goodPair ((9483470395155706059, 4503668886892747)) = true := by decide +kernel
+mutual
+  theorem donorAt61 : goodPair ((1264137468319416459, 1785774219)) = true := by decide +kernel
+  theorem donorAt60 : goodPair ((1246158185525461131, 1848688779)) = true := by decide +kernel
+  theorem donorAt59 : goodPair ((1237960158111375499, 1850777739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt190 : goodPair ((9482941652182257867, 4538990427394251)) = true := by decide +kernel
+mutual
+  theorem donorAt58 : goodPair ((1210129388506497163, 1848688779)) = true := by decide +kernel
+  theorem donorAt57 : goodPair ((1210129388389056651, 1731248267)) = true := by decide +kernel
+  theorem donorAt56 : goodPair ((840326383305786507, 3025437835)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt189 : goodPair ((9479336215316570251, 1819320459)) = true := by decide +kernel
+mutual
+  theorem donorAt55 : goodPair ((696100213275001995, 3025437835)) = true := by decide +kernel
+  theorem donorAt54 : goodPair ((696100211127534731, 877970571)) = true := by decide +kernel
+  theorem donorAt53 : goodPair ((696100211127526539, 877962379)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt188 : goodPair ((9478429546376384651, 475320459)) = true := by decide +kernel
+mutual
+  theorem donorAt52 : goodPair ((696100210590659723, 341095563)) = true := by decide +kernel
+  theorem donorAt51 : goodPair ((678139621865197707, 9060115938316427)) = true := by decide +kernel
+  theorem donorAt50 : goodPair ((678114331336167563, 9042521873240203)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt187 : goodPair ((9452084957862449355, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt49 : goodPair ((669693036102456459, 18014693258985611)) = true := by decide +kernel
+  theorem donorAt48 : goodPair ((587538763183333515, 1733337227)) = true := by decide +kernel
+  theorem donorAt47 : goodPair ((399481507056500875, 1785774219)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt186 : goodPair ((9452084955748520139, 9007405684773067)) = true := by decide +kernel
+mutual
+  theorem donorAt46 : goodPair ((399472728143347851, 1785774219)) = true := by decide +kernel
+  theorem donorAt45 : goodPair ((399464052309409931, 1785774219)) = true := by decide +kernel
+  theorem donorAt44 : goodPair ((399455273396256907, 1785774219)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt185 : goodPair ((9448144168870506699, 4503668886892747)) = true := by decide +kernel
+mutual
+  theorem donorAt43 : goodPair ((281115456743425227, 3155182795)) = true := by decide +kernel
+  theorem donorAt42 : goodPair ((280800085884814539, 3155182795)) = true := by decide +kernel
+  theorem donorAt41 : goodPair ((277724683141664971, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt184 : goodPair ((9448143086555263179, 4503668886892747)) = true := by decide +kernel
+mutual
+  theorem donorAt40 : goodPair ((277724614422188235, 3154399435)) = true := by decide +kernel
+  theorem donorAt39 : goodPair ((277720353814630603, 3154399435)) = true := by decide +kernel
+  theorem donorAt38 : goodPair ((277715955768119499, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt183 : goodPair ((9448038755070136523, 4538990427394251)) = true := by decide +kernel
+mutual
+  theorem donorAt37 : goodPair ((277689567489052875, 3154399435)) = true := by decide +kernel
+  theorem donorAt36 : goodPair ((277689567220625611, 2885972171)) = true := by decide +kernel
+  theorem donorAt35 : goodPair ((277584014372786379, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt182 : goodPair ((9414016839472951435, 1407375157538955)) = true := by decide +kernel
+mutual
+  theorem donorAt34 : goodPair ((277575235459633355, 3154399435)) = true := by decide +kernel
+  theorem donorAt33 : goodPair ((277161801907720395, 3154399435)) = true := by decide +kernel
+  theorem donorAt32 : goodPair ((275472952047456459, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt181 : goodPair ((9414009143964250251, 1407376230232203)) = true := by decide +kernel
+mutual
+  theorem donorAt31 : goodPair ((273221152233771211, 3154399435)) = true := by decide +kernel
+  theorem donorAt30 : goodPair ((265037487189017803, 3155182795)) = true := by decide +kernel
+  theorem donorAt29 : goodPair ((263845614441504907, 1012179083)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt180 : goodPair ((9414009142891557003, 1407375157538955)) = true := by decide +kernel
+mutual
+  theorem donorAt28 : goodPair ((263828298743976075, 2622787723)) = true := by decide +kernel
+  theorem donorAt27 : goodPair ((263828297133367435, 1012179083)) = true := by decide +kernel
+  theorem donorAt26 : goodPair ((263828296596500619, 475312267)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt179 : goodPair ((9414009005517615243, 9268408033400107147)) = true := by decide +kernel
+mutual
+  theorem donorAt25 : goodPair ((263757947179667595, 2622787723)) = true := by decide +kernel
+  theorem donorAt24 : goodPair ((263757945569058955, 1012179083)) = true := by decide +kernel
+  theorem donorAt23 : goodPair ((263757945032200331, 475320459)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt178 : goodPair ((9342041451708564683, 1041253579)) = true := by decide +kernel
+mutual
+  theorem donorAt22 : goodPair ((263757945032192139, 475312267)) = true := by decide +kernel
+  theorem donorAt21 : goodPair ((259710353351659723, 3154399435)) = true := by decide +kernel
+  theorem donorAt20 : goodPair ((255964315900747915, 1819320459)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt177 : goodPair ((9341941258935910539, 9268408034209611915)) = true := by decide +kernel
+mutual
+  theorem donorAt19 : goodPair ((255946998592610443, 1819320459)) = true := by decide +kernel
+  theorem donorAt18 : goodPair ((241695954842177739, 3154399435)) = true := by decide +kernel
+  theorem donorAt17 : goodPair ((205667157823213771, 3154399435)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt176 : goodPair ((9341937135767306379, 9268408034209611915)) = true := by decide +kernel
+mutual
+  theorem donorAt16 : goodPair ((205666075491455179, 3154399435)) = true := by decide +kernel
+  theorem donorAt15 : goodPair ((133609563785285835, 3154399435)) = true := by decide +kernel
+  theorem donorAt14 : goodPair ((133609561671356619, 1040470219)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt175 : goodPair ((9341885596744851595, 1850777739)) = true := by decide +kernel
+mutual
+  theorem donorAt13 : goodPair ((129387439134625995, 3154399435)) = true := by decide +kernel
+  theorem donorAt12 : goodPair ((129387437828882635, 1848656075)) = true := by decide +kernel
+  theorem donorAt11 : goodPair ((129387437020696779, 1040470219)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt174 : goodPair ((9341885595935360139, 1041286283)) = true := by decide +kernel
+mutual
+  theorem donorAt10 : goodPair ((129265529477185675, 1848688779)) = true := by decide +kernel
+  theorem donorAt9 : goodPair ((129265477937578123, 1848688779)) = true := by decide +kernel
+  theorem donorAt8 : goodPair ((129248074730094731, 1848688779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt173 : goodPair ((9339492646033322187, 4503668886892747)) = true := by decide +kernel
+mutual
+  theorem donorAt7 : goodPair ((129248073921908875, 1040502923)) = true := by decide +kernel
+  theorem donorAt6 : goodPair ((129248023190487179, 1848688779)) = true := by decide +kernel
+  theorem donorAt5 : goodPair ((129248022382301323, 1040502923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt172 : goodPair ((9338676946126786763, 1040470219)) = true := by decide +kernel
+mutual
+  theorem donorAt4 : goodPair ((129246975218466955, 1848688779)) = true := by decide +kernel
+  theorem donorAt3 : goodPair ((129246974410281099, 1040502923)) = true := by decide +kernel
+  theorem donorAt2 : goodPair ((120856327111090315, 1850777739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt171 : goodPair ((9334736296452837579, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt170 : goodPair ((9334595833842421899, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt169 : goodPair ((9334595833277239435, 475320459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt168 : goodPair ((9334593635564437643, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt167 : goodPair ((9334593634819166347, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt166 : goodPair ((9334593634656633995, 877970571)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt165 : goodPair ((9334593634390295691, 611632267)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt164 : goodPair ((9279558388552843467, 1848656075)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt163 : goodPair ((9279556189529587915, 1848656075)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt162 : goodPair ((9279556189412147403, 1731215563)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt161 : goodPair ((9279556188722185419, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt160 : goodPair ((9279556188455847115, 774915275)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt159 : goodPair ((9279556188338406603, 657474763)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt158 : goodPair ((9270548869208360139, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt157 : goodPair ((9270478707314696331, 1733337227)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt156 : goodPair ((9270408407407435915, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt155 : goodPair ((9270408407289995403, 1733337227)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt154 : goodPair ((9270408406597944459, 1041286283)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt153 : goodPair ((9267184363626582219, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt152 : goodPair ((9267051597597560971, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt151 : goodPair ((9267051460158607499, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt150 : goodPair ((9267051460158574795, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt149 : goodPair ((9267043901016166539, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt148 : goodPair ((9267043763577213067, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt147 : goodPair ((9267043763577180363, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt146 : goodPair ((9236490534465324235, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt145 : goodPair ((9234520209628349643, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt144 : goodPair ((7584955882614870155, 2305878400549572747)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt143 : goodPair ((6513338881761374411, 9007405952168139)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt142 : goodPair ((6416338851269477515, 2759099531)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt141 : goodPair ((6414087326333699211, 2759099531)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt140 : goodPair ((6388439018640801931, 2807333003)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt139 : goodPair ((6388422474426777739, 2807333003)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt138 : goodPair ((6362242962980652171, 657507467)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt137 : goodPair ((6362225559773168779, 657507467)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt136 : goodPair ((6362208878120191115, 657507467)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt135 : goodPair ((6352973171575259275, 2807333003)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt134 : goodPair ((6352973169427783819, 659857547)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt133 : goodPair ((6352956627361235083, 2807333003)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt132 : goodPair ((6352128744547983499, 576472847636013195)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt131 : goodPair ((6344281532157689995, 2807333003)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt130 : goodPair ((6344281532109456523, 2759099531)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt129 : goodPair ((6043846319318266059, 2885972171)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt128 : goodPair ((5957451075237749899, 144130581809112203)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt127 : goodPair ((5957165355426169995, 144126183427064971)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt126 : goodPair ((5957165355308729483, 144126183309624459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt125 : goodPair ((5957152283892679819, 144130583553934475)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt124 : goodPair ((5957144587311285387, 144122886972540043)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt123 : goodPair ((5937448778138153163, 2902487243)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt122 : goodPair ((5937441081556758731, 2902487243)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt121 : goodPair ((5857822401625113739, 774947979)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt120 : goodPair ((5846532633413329035, 777298059)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt119 : goodPair ((5307575108289987723, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt118 : goodPair ((5307575106142512267, 877962379)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt117 : goodPair ((5307575105605645451, 341095563)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt116 : goodPair ((5288716007419982987, 9007405684797579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt115 : goodPair ((5288153058005525643, 4629770786491637899)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt114 : goodPair ((5288153057468658827, 4629770785954771083)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt113 : goodPair ((5281431745188627595, 4629770788372775051)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt112 : goodPair ((5272109261224445067, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt111 : goodPair ((5272109259076969611, 877962379)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt110 : goodPair ((5272109258540102795, 341095563)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt109 : goodPair ((5270138936387470475, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt108 : goodPair ((5270138934239995019, 877962379)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt107 : goodPair ((5270138933703128203, 341095563)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt106 : goodPair ((5263417621806875787, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt105 : goodPair ((5263417621540537483, 2759099531)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt104 : goodPair ((4884907101941682379, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt103 : goodPair ((4856161536016928971, 9007405684773067)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt102 : goodPair ((4851130173455880395, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt101 : goodPair ((4741073388842537163, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt100 : goodPair ((4741073386728607947, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt99 : goodPair ((4722977969538371723, 2622787723)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt98 : goodPair ((4711660643231781003, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt97 : goodPair ((4642818897367549131, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt96 : goodPair ((4640848574644503755, 3155182795)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt95 : goodPair ((4640848572530574539, 1041253579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt94 : goodPair ((3009298661206446219, 2305878400549572747)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt93 : goodPair ((2435089708716707979, 2305878400549572747)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt92 : goodPair ((2435080929803554955, 2305878400549572747)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt91 : goodPair ((2417137159347933323, 2622787723)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt90 : goodPair ((2417066807783624843, 2622787723)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt89 : goodPair ((2417066805636157579, 475320459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt88 : goodPair ((1831340262855853195, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt87 : goodPair ((1831288723514639499, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt86 : goodPair ((1831041333366932619, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt85 : goodPair ((1829369938018878603, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt84 : goodPair ((1829352483538125963, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt83 : goodPair ((1822597084097070219, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt82 : goodPair ((1822597084065612939, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt81 : goodPair ((1804582756155688075, 2759099531)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt80 : goodPair ((1804582754008220811, 611632267)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt79 : goodPair ((1759248721662755979, 18014690638873739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt78 : goodPair ((1282186965364555915, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt77 : goodPair ((1282184783521169547, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt76 : goodPair ((1282182584497913995, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt75 : goodPair ((1282182583424173195, 774947979)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt74 : goodPair ((1282176124867100811, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt73 : goodPair ((1282169390358380683, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt72 : goodPair ((1282165181290430603, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt71 : goodPair ((1282165180216689803, 774947979)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt70 : goodPair ((1282151798172336267, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt69 : goodPair ((1281905507567714443, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt68 : goodPair ((1279935182730739851, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt67 : goodPair ((1273777762998460555, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt66 : goodPair ((1273758315386544267, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt65 : goodPair ((1273426005176918155, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt64 : goodPair ((1271455680339943563, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt63 : goodPair ((1264172584034943115, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt62 : goodPair ((1264137468382331019, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt61 : goodPair ((1264137468319416459, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt60 : goodPair ((1246158185525461131, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt59 : goodPair ((1237960158111375499, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt58 : goodPair ((1210129388506497163, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt57 : goodPair ((1210129388389056651, 1731248267)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt56 : goodPair ((840326383305786507, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt55 : goodPair ((696100213275001995, 3025437835)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt54 : goodPair ((696100211127534731, 877970571)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt53 : goodPair ((696100211127526539, 877962379)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt52 : goodPair ((696100210590659723, 341095563)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt51 : goodPair ((678139621865197707, 9060115938316427)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt50 : goodPair ((678114331336167563, 9042521873240203)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt49 : goodPair ((669693036102456459, 18014693258985611)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt48 : goodPair ((587538763183333515, 1733337227)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt47 : goodPair ((399481507056500875, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt46 : goodPair ((399472728143347851, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt45 : goodPair ((399464052309409931, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt44 : goodPair ((399455273396256907, 1785774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt43 : goodPair ((281115456743425227, 3155182795)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt42 : goodPair ((280800085884814539, 3155182795)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt41 : goodPair ((277724683141664971, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt40 : goodPair ((277724614422188235, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt39 : goodPair ((277720353814630603, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt38 : goodPair ((277715955768119499, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt37 : goodPair ((277689567489052875, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt36 : goodPair ((277689567220625611, 2885972171)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt35 : goodPair ((277584014372786379, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt34 : goodPair ((277575235459633355, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt33 : goodPair ((277161801907720395, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt32 : goodPair ((275472952047456459, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt31 : goodPair ((273221152233771211, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt30 : goodPair ((265037487189017803, 3155182795)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt29 : goodPair ((263845614441504907, 1012179083)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt28 : goodPair ((263828298743976075, 2622787723)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt27 : goodPair ((263828297133367435, 1012179083)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt26 : goodPair ((263828296596500619, 475312267)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt25 : goodPair ((263757947179667595, 2622787723)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt24 : goodPair ((263757945569058955, 1012179083)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt23 : goodPair ((263757945032200331, 475320459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt22 : goodPair ((263757945032192139, 475312267)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt21 : goodPair ((259710353351659723, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt20 : goodPair ((255964315900747915, 1819320459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt19 : goodPair ((255946998592610443, 1819320459)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt18 : goodPair ((241695954842177739, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt17 : goodPair ((205667157823213771, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt16 : goodPair ((205666075491455179, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt15 : goodPair ((133609563785285835, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt14 : goodPair ((133609561671356619, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt13 : goodPair ((129387439134625995, 3154399435)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt12 : goodPair ((129387437828882635, 1848656075)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt11 : goodPair ((129387437020696779, 1040470219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt10 : goodPair ((129265529477185675, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt9 : goodPair ((129265477937578123, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt8 : goodPair ((129248074730094731, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt7 : goodPair ((129248073921908875, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt6 : goodPair ((129248023190487179, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt5 : goodPair ((129248022382301323, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt4 : goodPair ((129246975218466955, 1848688779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt3 : goodPair ((129246974410281099, 1040502923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt2 : goodPair ((120856327111090315, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt1 : goodPair ((120839009802952843, 1850777739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt0 : goodPair ((120835711268069515, 1850777739)) = true := by decide +kernel
+mutual
+  theorem donorAt1 : goodPair ((120839009802952843, 1850777739)) = true := by decide +kernel
+  theorem donorAt0 : goodPair ((120835711268069515, 1850777739)) = true := by decide +kernel
+end
 def donors := originals.map Prod.fst
 def images0 : List C3Affine.Entry := [(277723652349513931,129265477937578123,44,[(1,2)]),(623497122738643083,277689567220625611,47,[(0,1),(1,2),(3,4)]),(623567422763344011,277689567489052875,47,[(0,1),(1,2),(3,4)]),(696170562154968203,263757945569058955,51,[(0,3),(2,3),(3,4)]),(696170562691835019,263828297133367435,51,[(0,3),(2,3),(3,4)]),(696170564839310475,263845614441504907,51,[(0,3),(2,3),(3,4)]),(1264137467279483019,399455273396256907,55,[(0,2)]),(1264137467310940299,399464052309409931,55,[(0,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred0 : images0.all (C3Affine.valid donors) = true := by decide +kernel
 def images1 : List C3Affine.Entry := [(1264137468352962699,399472728143347851,55,[(0,2)]),(1264137468384419979,399481507056500875,55,[(0,2)]),(1264172583972028555,1264137468382331019,55,[(0,2)]),(1270892866751996043,255946998592610443,55,[(0,1),(1,2)]),(1270892867825475723,255964315900747915,55,[(0,1),(1,2)]),(1281624032591003787,241695954842177739,54,[(0,2),(1,2),(2,4)]),(1282178186451402891,277715955768119499,42,[(0,2),(1,2),(2,4)]),(1282186707666485451,129387439134625995,54,[(1,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred1 : images1.all (C3Affine.valid donors) = true := by decide +kernel
 def images2 : List C3Affine.Entry := [(1282186707666518155,273221152233771211,54,[(1,2)]),(1282325246131585227,129387437020696779,54,[(1,2)]),(1408533993966575755,1271455680339943563,55,[(0,2),(1,2),(2,4)]),(1804653107719996555,277720353814630603,43,[(0,3),(2,3)]),(1831315111793706123,1829369938018878603,59,[(0,3),(3,4)]),(2975512885088014475,1831041333366932619,51,[(0,5),(1,2),(2,3),(3,5),(4,5)]),(4642818899481478347,4640848572530574539,47,[(0,2)]),(4722977969674683531,2417066807783624843,55,[(0,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred2 : images2.all (C3Affine.valid donors) = true := by decide +kernel
 def images3 : List C3Affine.Entry := [(4722977969941021835,2417137159347933323,55,[(0,2)]),(5263409924959143051,265037487189017803,47,[(0,3),(2,3),(3,4)]),(5263409925225481355,280800085884814539,47,[(0,3),(2,3),(3,4)]),(5839878373843960971,1246158185525461131,51,[(0,1),(2,3)]),(5840644748644238475,1282176124867100811,20,[(1,3)]),(5848570011279728779,129246975218466955,45,[(0,1),(1,2),(2,4),(3,4)]),(5875898374769902731,2417066805636157579,55,[(0,2)]),(5876110595709781131,277715955768119499,47,[(0,2),(1,2),(2,4),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred3 : images3.all (C3Affine.valid donors) = true := by decide +kernel
 def images4 : List C3Affine.Entry := [(5884035858345271435,120835711268069515,46,[(0,2),(2,4),(3,4)]),(5928876968294499531,5270138936387470475,59,[(0,2),(2,4)]),(5930847293131474123,5270138934239995019,59,[(0,2),(2,4)]),(5947599604650647691,277689567489052875,18,[(0,1),(1,3)]),(5947599604768088203,587538763183333515,59,[(0,2),(2,3),(3,4)]),(5947599606798123147,277689567220625611,18,[(0,1),(1,3)]),(5965750190243595467,5270138933703128203,59,[(0,2),(2,4)]),(6344281532126232715,6043846319318266059,18,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred4 : images4.all (C3Affine.valid donors) = true := by decide +kernel
 def images5 : List C3Affine.Entry := [(6388105728154182795,4856161536016928971,47,[(0,1),(1,2),(3,5),(4,5)]),(6388439016493326475,6352973171575259275,40,[(2,4)]),(6415776176193963147,1246158185525461131,54,[(0,3),(1,4),(2,4),(3,4)]),(6416023564162737291,280800085884814539,44,[(0,1),(1,3),(2,4)]),(6416023566310212747,265037487189017803,44,[(0,1),(1,3),(2,4)]),(6416057651170673803,259710353351659723,52,[(0,1),(1,3),(2,4),(3,4)]),(6416268755255739531,1264137468382331019,41,[(0,1),(2,3)]),(6416268757403206795,1282151798172336267,41,[(0,1),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred5 : images5.all (C3Affine.valid donors) = true := by decide +kernel
 def images6 : List C3Affine.Entry := [(6416303939627820171,5263417621806875787,10,[(0,4),(1,3)]),(6416303941775295627,5263417621540537483,10,[(0,4),(1,3)]),(6416330330054362251,259710353351659723,55,[(0,3),(2,3)]),(6416336927124128907,6344281532109456523,10,[(0,4),(1,3)]),(6416338937168823435,1804582756155688075,10,[(0,4),(1,3)]),(6416338988708430987,277720353814630603,40,[(0,1),(1,3),(2,4),(3,4)]),(6416339057427907723,1282151798172336267,44,[(0,3),(1,4),(2,4),(3,4)]),(6451489411228279947,2417137159347933323,61,[(0,2),(1,3),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred6 : images6.all (C3Affine.valid donors) = true := by decide +kernel
 def images7 : List C3Affine.Entry := [(6451489413375755403,2417066807783624843,61,[(0,2),(1,3),(2,4)]),(6451523498236216459,2417066805636157579,61,[(0,2),(1,3),(2,4)]),(7587198886335533195,1822597084065612939,21,[(0,1),(1,4),(2,3),(3,4),(4,5)]),(9252534590957962443,281115456743425227,43,[(0,2),(3,4)]),(9254504915794937035,277724614422188235,45,[(0,2),(1,2),(3,4)]),(9270442491458405515,9267043901016166539,45,[(0,1),(1,2)]),(9270478707432136843,9270408407289995403,63,[(0,3)]),(9279558388435402955,9279556189529587915,49,[])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred7 : images7.all (C3Affine.valid donors) = true := by decide +kernel
 def images8 : List C3Affine.Entry := [(9334593634253983883,1804582754008220811,34,[(0,2)]),(9334593634553611403,1282165181290430603,20,[(1,3)]),(9334593634819949707,1273758315386544267,20,[(0,3),(1,3)]),(9334593635627352203,1282165180216689803,20,[(1,3)]),(9334595834587693195,1282165180216689803,43,[(0,3),(1,3),(2,3)]),(9334595834650607755,5857822401625113739,20,[(1,3)]),(9334736297261023435,6362225559773168779,20,[(1,3)]),(9342026058545775819,9338676946126786763,34,[(0,4),(2,3),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred8 : images8.all (C3Affine.valid donors) = true := by decide +kernel
 def images9 : List C3Affine.Entry := [(9409890115908813003,4856161536016928971,62,[(0,3),(1,4),(2,4),(4,5)]),(9414016702099009675,9341937135767306379,63,[(0,3),(2,5)]),(9414016840545644683,9414009142891557003,63,[(0,3),(2,4)]),(9467847554444316875,678139621865197707,51,[(0,2),(1,5),(2,3),(4,5)]),(9467847556558246091,678114331336167563,51,[(0,2),(1,5),(2,3)]),(9479318898008432779,9334593634656633995,29,[(1,2),(2,3)]),(9481806973362262219,7584955882614870155,62,[(0,3),(1,5)]),(9481920083626586315,1822597084065612939,34,[(0,4),(1,5),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred9 : images9.all (C3Affine.valid donors) = true := by decide +kernel
 def images10 : List C3Affine.Entry := [(9482932873269104843,2435080929803554955,34,[(0,3),(2,4)]),(9483045983533428939,1831041333366932619,34,[(0,4),(1,5),(2,4),(4,5)]),(9483045983667384523,9448038755070136523,43,[(2,5),(4,5)]),(9483504600021782667,9339492646033322187,27,[(2,4),(3,5),(4,5)]),(9483606734597550283,9483504600021749963,43,[(2,5),(3,4),(4,5)]),(9483610015936049355,9452084955748520139,51,[(1,3),(2,5),(3,5)]),(9484948534174457995,9484878182073282699,63,[(0,3),(2,4)]),(9484965851482595467,9484878182073290891,63,[(0,3),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred10 : images10.all (C3Affine.valid donors) = true := by decide +kernel
 def images11 : List C3Affine.Entry := [(9486074296103383179,9341941258935910539,36,[(0,1),(1,3)]),(9486100686395708555,669693036102456459,12,[(0,1),(1,3),(3,5)]),(9622825111227777163,1282165181290430603,43,[(0,3),(1,3),(2,3)]),(9622835814286278795,9334593634390295691,29,[(0,1),(1,2),(2,3)]),(9622842565974868107,1273758315386544267,43,[(1,3),(2,3)]),(9622853269033369739,9334593634656633995,63,[(0,3),(1,2)]),(9629886036942307467,9414009005517615243,63,[(0,3),(2,5)]),(9810840362574454923,1282182583424173195,43,[(0,2),(1,2),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred11 : images11.all (C3Affine.valid donors) = true := by decide +kernel
 def images12 : List C3Affine.Entry := [(9810910662599155851,1282182584497913995,43,[(0,2),(1,2),(3,4)]),(9827742122760261771,9483504601231835275,63,[(0,2),(1,5),(2,5),(3,5)]),(9827742123280355467,9483504601231802571,63,[(0,2),(1,5),(2,5),(3,5)]),(9837861959262848139,5307575108289987723,62,[(0,3),(1,2),(2,4),(3,4)]),(9837861960273674379,5270138936387470475,62,[(0,3),(1,2),(2,4),(3,4)]),(9837861960290444427,2417137159347933323,12,[(0,4),(1,2),(2,3)]),(9837861960307220619,280800085884814539,20,[(0,1),(1,2),(2,3)]),(9837861960336588939,5272109261224445067,62,[(0,3),(1,2),(2,4),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred12 : images12.all (C3Affine.valid donors) = true := by decide +kernel
 def images13 : List C3Affine.Entry := [(9837861960338677899,5263417621806875787,62,[(0,3),(1,2),(2,4),(3,4)]),(9837878589376218251,5307575105605645451,62,[(0,3),(1,2),(2,4),(3,4)]),(9837878590387044491,5270138933703128203,62,[(0,3),(1,2),(2,4),(3,4)]),(9837878590449959051,5272109258540102795,62,[(0,3),(1,2),(2,4),(3,4)]),(9837896044123309195,5307575106142512267,62,[(0,3),(1,2),(2,4),(3,4)]),(9837896045134135435,5270138934239995019,62,[(0,3),(1,2),(2,4),(3,4)]),(9837896045197049995,5272109259076969611,62,[(0,3),(1,2),(2,4),(3,4)]),(9837932260315145355,2417066807783624843,12,[(0,4),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred13 : images13.all (C3Affine.valid donors) = true := by decide +kernel
 def images14 : List C3Affine.Entry := [(9837932260331921547,265037487189017803,20,[(0,1),(1,2),(2,3)]),(9837932260363378827,5263417621540537483,62,[(0,3),(1,2),(2,4),(3,4)]),(9845743258831201419,9267184363626582219,34,[(0,2),(2,3)]),(9845743258831209611,9267043763577180363,34,[(0,2),(2,3)]),(9845777343691670667,9267043763577213067,34,[(0,2),(2,3)]),(9845813558637797515,9845743259686576267,48,[(1,2)]),(9845813558855902347,9270548869208360139,36,[(0,2),(1,3),(2,3)]),(9846288754892906635,6344281532157689995,48,[(2,4),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred14 : images14.all (C3Affine.valid donors) = true := by decide +kernel
 def images15 : List C3Affine.Entry := [(9846306209639997579,1210129388389056651,60,[(0,1),(1,3),(3,4)]),(9846376509664698507,1210129388506497163,60,[(0,1),(1,3),(3,4)]),(9846587684616708235,133609561671356619,56,[(0,2),(2,3),(3,4)]),(9846657984641409163,133609563785285835,56,[(0,2),(2,3),(3,4)]),(9846851567407374475,6043846319318266059,34,[(0,1),(1,2),(2,4),(3,4)]),(9846860363500396683,4640848572530574539,20,[(0,1),(1,3)]),(9846866960570163339,281115456743425227,34,[(0,2),(1,3),(2,3),(3,4)]),(9846868060081791115,1273777762998460555,37,[(0,3),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred15 : images15.all (C3Affine.valid donors) = true := by decide +kernel
 def images16 : List C3Affine.Entry := [(9846868884715511947,840326383305786507,34,[(0,3),(1,2),(2,3)]),(9846869090873942155,1281905507567714443,49,[(0,2),(1,2),(3,4)]),(9846871341436805259,9279556188722185419,20,[(0,1),(1,3)]),(9846921867432075403,6344281532109456523,48,[(2,4),(3,4)]),(9846930663525097611,4642818897367549131,20,[(0,1),(1,3)]),(9846937260594864267,277724614422188235,36,[(0,2),(2,3),(3,4)]),(9846938360106492043,1282186965364555915,38,[(0,1),(1,3),(3,4)]),(9846939184740212875,277161801907720395,51,[(0,1),(1,2),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred16 : images16.all (C3Affine.valid donors) = true := by decide +kernel
 def images17 : List C3Affine.Entry := [(9855876203153474763,9279556189412147403,20,[(1,3)]),(9855876203153507467,9279556189529587915,20,[(1,3)]),(9855876204227215563,9279556188338406603,20,[(1,3)]),(9855876204227248267,9279556188455847115,20,[(1,3)]),(9855878403250471115,9279556188455847115,49,[]),(9855913518903083211,9279556188722185419,49,[]),(9855913518903115915,9846869142413549707,38,[(0,3),(1,3)]),(9875025589674755211,9334593634656633995,34,[(0,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred17 : images17.all (C3Affine.valid donors) = true := by decide +kernel
 def images18 : List C3Affine.Entry := [(9875025589941093515,9479336215316570251,27,[(1,3),(2,3)]),(9881754600566207627,696100211127534731,34,[(0,2),(3,4)]),(9881824952130516107,263757947179667595,51,[(0,3),(2,3),(3,4)]),(9881824952667382923,263828298743976075,51,[(0,3),(2,3),(3,4)]),(9899797518295027851,9483504601229713611,20,[(0,2),(1,5),(2,4),(4,5)]),(9909339149627860107,4722977969538371723,12,[(0,4),(1,2),(2,3)]),(9917220447631750283,696100211127526539,34,[(0,2),(3,4)]),(9917220448168625291,9881754601103074443,34,[(0,2),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred18 : images18.all (C3Affine.valid donors) = true := by decide +kernel
 def images19 : List C3Affine.Entry := [(9917290799196058763,263757945032192139,51,[(0,3),(2,3),(3,4)]),(9917290799732925579,263828296596500619,51,[(0,3),(2,3),(3,4)]),(9917798653845873803,9270548869208360139,34,[(0,2),(2,3),(3,4)]),(9917798653845881995,9234520209628349643,34,[(0,2),(2,3),(3,4)]),(9917834920549729419,399472728143347851,41,[(0,1),(1,3),(2,3)]),(9917868953870574731,9267184363626582219,36,[(0,2),(1,3),(2,3),(3,4)]),(9981970413874356363,4640848574644503755,20,[(0,1),(1,2),(2,3)]),(9982039683106906251,4640848572530574539,62,[(0,3),(1,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred19 : images19.all (C3Affine.valid donors) = true := by decide +kernel
 def images20 : List C3Affine.Entry := [(10485959056402956491,4711660643231781003,62,[(0,3),(1,4)]),(10487507305111003275,9267051460158607499,63,[(0,3),(1,2)]),(10487507305142460555,9267051597597560971,18,[(0,1),(1,2),(2,3)]),(10487507306150936715,9334593634819166347,63,[(0,3),(1,2)]),(10487507306184482955,9267043763577213067,63,[(0,3),(1,2)]),(10487507306213851275,9334595833842421899,63,[(0,3),(1,2)]),(10487507306215940235,9267043901016166539,63,[(0,3),(1,2)]),(10487544345948897419,1804582754008220811,29,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred20 : images20.all (C3Affine.valid donors) = true := by decide +kernel
 def images21 : List C3Affine.Entry := [(10487544346011779275,9478429546376384651,63,[(0,3),(1,2)]),(10487544346011811979,9334595833277239435,63,[(0,3),(1,2)]),(10487645688986354891,5272109258540102795,56,[(0,1),(1,2),(2,4)]),(10487645690060095691,5307575105605645451,56,[(0,1),(1,2),(2,4)]),(10487796614137169035,1282182584497913995,20,[(1,3)]),(10487796615147995275,9810840225135501451,63,[(0,3),(1,2),(2,3),(3,4)]),(10487796615210909835,1282182583424173195,20,[(1,3)]),(10487939276844581067,6362242962980652171,20,[(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred21 : images21.all (C3Affine.valid donors) = true := by decide +kernel
 def images22 : List C3Affine.Entry := [(10488208638939776203,5272109259076969611,56,[(0,1),(1,2),(2,4)]),(10488208640013517003,5307575106142512267,56,[(0,1),(1,2),(2,4)]),(10491851320959725771,6388422474426777739,20,[(0,3),(1,3),(2,3)]),(10491853519982981323,6352956627361235083,20,[(0,3),(1,3),(2,3)]),(10492312017227268235,9810888860069310603,22,[(0,3),(1,2),(2,3),(3,5)]),(10494262704583516299,9267043901016166539,18,[(0,1),(1,2),(2,3)]),(10494262705656995979,9270408406597944459,20,[(0,1),(1,3)]),(10494825518171463819,9341885595935360139,20,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred22 : images22.all (C3Affine.valid donors) = true := by decide +kernel
 def images23 : List C3Affine.Entry := [(10503701875540377803,6362208878120191115,20,[(1,3)]),(10503971237635572939,5272109261224445067,56,[(0,1),(1,2),(2,4)]),(10503971238709313739,5307575108289987723,56,[(0,1),(1,2),(2,4)]),(10559285623078035595,277724614422188235,18,[(0,1),(1,3)]),(10559285623195476107,9236490534465324235,63,[(0,3),(1,2),(3,4)]),(10559285624151515275,281115456743425227,20,[(0,1),(1,2),(2,3)]),(10559285624268955787,9234520209628349643,63,[(0,3),(1,2),(3,4)]),(10566881049280824459,9483504602102124747,18,[(0,1),(1,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred23 : images23.all (C3Affine.valid donors) = true := by decide +kernel
 def images24 : List C3Affine.Entry := [(10631341018210148491,9267051460158574795,63,[(0,3),(1,2)]),(10631341019283628171,9267043763577180363,63,[(0,3),(1,2)]),(10631901770079577227,263828298743976075,12,[(0,4),(1,2),(2,3)]),(10631901770213793931,9881754601103074443,63,[(0,3),(1,2),(2,3),(3,4)]),(10631905893382398091,9881754601103082635,29,[(1,2),(2,3)]),(10631972070104278155,263757947179667595,12,[(0,4),(1,2),(2,3)]),(10631972070238494859,696100211127534731,29,[(1,2),(2,3)]),(10963762829253976203,9342041451708564683,20,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred24 : images24.all (C3Affine.valid donors) = true := by decide +kernel
 def images25 : List C3Affine.Entry := [(10980650296210146443,9339492646033322187,36,[(0,2),(1,4),(2,5),(4,5)]),(10980684381070607499,9483504600021749963,63,[(0,2),(1,4),(2,4),(3,4),(4,5)]),(10998665862731571339,9267184363626582219,18,[(0,1),(1,2),(2,3)]),(10998665863805051019,9270548869208360139,20,[(0,1),(1,3)]),(10999228676319518859,9338676946126786763,51,[(0,4),(1,3),(2,4)]),(10999787365665382539,9234520209628349643,20,[(0,1),(1,3)]),(10999857665690083467,9236490534465324235,20,[(0,1),(1,3)]),(11052161570408023179,9448038755070136523,63,[(0,2),(1,4),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred25 : images25.all (C3Affine.valid donors) = true := by decide +kernel
 def images26 : List C3Affine.Entry := [(11052724520359347339,9448143086555263179,36,[(0,2),(1,4),(2,5),(4,5)]),(11052741974840099979,9483470395155706059,36,[(0,2),(1,4),(2,5),(4,5)]),(11054687011178071179,9452084955748520139,63,[(0,2),(1,3),(2,3),(3,5),(4,5)]),(11054687062717678731,678139621865197707,12,[(0,1),(1,4),(2,5),(3,5),(4,5)]),(11054687148614927499,9448144168870506699,36,[(0,2),(1,4),(2,5),(4,5)]),(11071020325916688523,5957451075237749899,10,[(0,1),(1,2),(2,4),(3,5),(4,5)]),(11071549190248383627,5957152283892679819,10,[(0,1),(1,2),(2,4),(3,5),(4,5)]),(11568381248453005451,205666075491455179,34,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred26 : images26.all (C3Affine.valid donors) = true := by decide +kernel
 def images27 : List C3Affine.Entry := [(11568383310037307531,9267051460158574795,34,[(0,1),(1,2),(2,3)]),(11568391006618701963,9267051460158607499,34,[(0,1),(1,2),(2,3)]),(11604410045471969419,10502744269632094347,63,[(0,1),(1,4),(2,3),(3,4)]),(11638187042677248139,4851130173455880395,62,[(0,3),(2,4)]),(11639875892537512075,10999790320602882187,60,[(0,2),(1,3),(2,3),(3,4)]),(11640157367514222731,9846095172126941323,37,[(0,4),(2,3)]),(11640403658118836363,4741073388842537163,62,[(0,1),(1,3)]),(11640403658118844555,4884907101941682379,62,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred27 : images27.all (C3Affine.valid donors) = true := by decide +kernel
 def images28 : List C3Affine.Entry := [(11640434444444422283,1804582756155688075,34,[(0,2)]),(11640437742979305611,129248023190487179,37,[(0,3),(1,2)]),(11640438567613026443,277575235459633355,34,[(0,3),(2,4)]),(11640438705051979915,9236490534465324235,34,[(0,1),(1,2),(2,3),(3,4)]),(11640438773771456651,587538763183333515,37,[(0,2),(1,3),(2,3),(3,4)]),(11640438825311064203,1282176124867100811,37,[(0,1),(1,4),(2,3),(3,4)]),(11640448531937153163,399455273396256907,41,[(0,2),(1,3)]),(11640474009683144843,4741073386728607947,62,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred28 : images28.all (C3Affine.valid donors) = true := by decide +kernel
 def images29 : List C3Affine.Entry := [(11932889006860193931,5957144587311285387,10,[(0,2),(2,4),(3,5),(4,5)]),(12116168920386547851,9846354707119124619,41,[]),(12187034659826480267,696100213275001995,34,[(0,2),(3,4)]),(12187105011390788747,263757945032200331,51,[(0,3),(2,3),(3,4)]),(13846206210875868363,1273777762998460555,41,[(0,1),(3,4)]),(13848176535712842955,1282186965364555915,42,[(3,4)]),(13855213409746830539,9279556188455847115,37,[(1,3)]),(13855213409864271051,9855878403250503819,20,[(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred29 : images29.all (C3Affine.valid donors) = true := by decide +kernel
 def images30 : List C3Affine.Entry := [(13855213410130609355,9846869142413549707,20,[(0,3),(1,3)]),(13857183734583805131,9279556188722185419,37,[(1,3)]),(13857183734701245643,9846869142413549707,50,[(0,1)]),(13857183734967583947,9846939442438250635,20,[(0,3),(1,3)]),(13860855914825011403,9845743258613096587,20,[(0,3),(1,3),(2,3)]),(13863094709478507723,6043846319318266059,36,[(1,2),(2,4)]),(13863376201635087563,10999790320602882187,20,[(0,3),(1,3)]),(13863657659431929035,840326383305786507,48,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred30 : images30.all (C3Affine.valid donors) = true := by decide +kernel
 def images31 : List C3Affine.Entry := [(13863939134408639691,1281905507567714443,56,[(0,2),(1,3),(3,4)]),(13864079871896995019,9270408407289995403,20,[(0,3),(1,3)]),(13864079871897027723,9270408407407435915,20,[(0,3),(1,3)]),(13864203017199305931,1210129388389056651,48,[(3,4)]),(13864211813292328139,277689567220625611,37,[(1,2),(2,3),(3,4)]),(13864218410362094795,1282182583424173195,34,[(0,2),(1,3),(3,4)]),(13864219509873722571,5263417621806875787,56,[(0,1),(1,2),(2,4),(3,4)]),(13864220471946396875,9845743259686576267,20,[(0,3),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred31 : images31.all (C3Affine.valid donors) = true := by decide +kernel
 def images32 : List C3Affine.Entry := [(13864220540665873611,133609561671356619,49,[(0,2),(1,2),(3,4)]),(13865065034315482315,6344281532109456523,60,[(0,3),(1,3),(2,4),(3,4)]),(13865627984268903627,277161801907720395,57,[(1,2),(2,3),(3,4)]),(13866050196733969611,9270478707314696331,20,[(0,3),(1,3)]),(13866050196734002315,9270408407289995403,43,[(0,1)]),(13866173342036280523,1210129388506497163,48,[(3,4)]),(13866182138129302731,277689567489052875,37,[(1,2),(2,3),(3,4)]),(13866188735199069387,1282182584497913995,34,[(0,2),(1,3),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred32 : images32.all (C3Affine.valid donors) = true := by decide +kernel
 def images33 : List C3Affine.Entry := [(13866189834710697163,5263417621540537483,56,[(0,1),(1,2),(2,4),(3,4)]),(13866190796783371467,9845813559711277195,20,[(0,3),(1,3)]),(13866190865502848203,133609563785285835,49,[(0,2),(1,2),(3,4)]),(13869581639103041739,9845743259686576267,34,[(0,3),(2,3)]),(13878694735071465611,255946998592610443,37,[(2,3)]),(13878702431652860043,399464052309409931,38,[(0,1),(2,3)]),(13878729764824699083,120856327111090315,41,[(0,1)]),(13878729764824731787,120839009802952843,41,[(0,1)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred33 : images33.all (C3Affine.valid donors) = true := by decide +kernel
 def images34 : List C3Affine.Entry := [(13878737461406093515,129265529477185675,42,[]),(13878737461406126219,129248074730094731,42,[]),(13882085628932310155,255964315900747915,37,[(1,2),(2,3)]),(13882119713792771211,399481507056500875,38,[(0,2),(1,2),(2,3)]),(13915712800081342667,1759248721662755979,34,[(0,4),(1,5),(2,4),(4,5)]),(13915714999104598219,1831288723514639499,34,[(0,4),(1,5),(2,4),(4,5)]),(13917050218254480523,13864945410885603467,63,[(1,4),(2,3),(3,4)]),(13917050218388697227,13862975086048628875,63,[(1,4),(2,3),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred34 : images34.all (C3Affine.valid donors) = true := by decide +kernel
 def images35 : List C3Affine.Entry := [(13917050218791347339,13864937714304209035,63,[(1,4),(2,3),(3,4)]),(13917050218925564043,13862967389467234443,63,[(1,4),(2,3),(3,4)]),(13917683262239822027,5957165355308729483,22,[(0,1),(2,3),(3,5)]),(13917685461263077579,5957165355426169995,22,[(0,1),(2,3),(3,5)]),(13928265237291648139,129246975218466955,20,[(1,3)]),(13928265237557986443,120835711268069515,20,[(0,3),(1,3)]),(13934994248719192203,120835711268069515,43,[(0,1),(2,4)]),(13934994248719975563,9341885596744851595,20,[(0,3),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred35 : images35.all (C3Affine.valid donors) = true := by decide +kernel
 def images36 : List C3Affine.Entry := [(13934996447742447755,129246975218466955,43,[(2,4)]),(13935022784481906827,13917050218690683019,20,[(0,3),(1,3),(2,3)]),(13935134711061180619,6388439018640801931,20,[(0,3),(1,3),(2,3)]),(13935134711329607883,6352973171575259275,60,[(0,3),(1,3),(2,4),(3,4)]),(13935134711330391243,6344281532157689995,60,[(0,3),(1,3),(2,4),(3,4)]),(13935136910084436171,6352973171575259275,20,[(0,3),(1,3),(2,3)]),(13935136910352863435,6352973169427783819,20,[(0,3),(1,3),(2,3)]),(13935163247092322507,6362225559773168779,60,[(0,3),(1,3),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred36 : images36.all (C3Affine.valid donors) = true := by decide +kernel
 def images37 : List C3Affine.Entry := [(13935416185772593355,5957144587311285387,38,[(0,1),(2,3),(3,5),(4,5)]),(13935418384795848907,5957152283892679819,38,[(0,1),(2,3),(3,5),(4,5)]),(13935713054446601419,9810840225135501451,20,[(0,3),(1,3)]),(13938230867354731723,9846095172126941323,20,[(0,3),(1,3)]),(13938237533143975115,587538763183333515,20,[(0,3),(1,3)]),(13946246667634516107,129248022382301323,18,[(0,1),(1,2),(2,3)]),(13946246667897720971,5846532633413329035,20,[(0,3),(1,3),(2,3)]),(13946279635501502603,5846532633413329035,41,[(0,1),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred37 : images37.all (C3Affine.valid donors) = true := by decide +kernel
 def images38 : List C3Affine.Entry := [(13946279635637814411,399464052309409931,27,[(0,3),(1,3),(2,3)]),(13946279635801130123,129248074730094731,20,[(1,3)]),(13946279635904152715,255946998592610443,27,[(1,3),(2,3)]),(13946279636067468427,120839009802952843,20,[(0,3),(1,3)]),(13946314819739366539,5307575105605645451,10,[(0,4),(1,3)]),(13946314819873583243,10487647889083351243,37,[(1,4),(2,3),(3,4)]),(13946314820009895051,5307575108289987723,10,[(0,4),(1,3)]),(13946314820144111755,10503973437732569291,37,[(1,4),(2,3),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred38 : images38.all (C3Affine.valid donors) = true := by decide +kernel
 def images39 : List C3Affine.Entry := [(13946314820175569035,4711660643231781003,18,[(0,1),(1,2),(2,3)]),(13946314820276233355,5307575106142512267,10,[(0,4),(1,3)]),(13946314820410450059,10488210839036772555,37,[(1,4),(2,3),(3,4)]),(13946323426853827723,696100210590659723,10,[(0,4),(1,3)]),(13946323426988044427,263757945569058955,27,[(1,3)]),(13946323427124356235,696100213275001995,10,[(0,4),(1,3)]),(13946323427258572939,263757945032200331,27,[(1,3)]),(13946323427290030219,13864945410885603467,18,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred39 : images39.all (C3Affine.valid donors) = true := by decide +kernel
 def images40 : List C3Affine.Entry := [(13946323427390694539,696100211127526539,10,[(0,4),(1,3)]),(13946323427524911243,263757945032192139,27,[(1,3)]),(13946323478393435275,263757945569058955,48,[(0,1),(1,3),(2,4)]),(13946323478527651979,9484878182610149515,27,[(1,3)]),(13946323478663963787,263845614441504907,48,[(0,1),(1,3),(2,4)]),(13946323478798180491,9484878182073290891,27,[(1,3)]),(13946323478829637771,13862975086048628875,18,[(0,1),(1,2),(2,3)]),(13946323478930302091,263828297133367435,48,[(0,1),(1,3),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred40 : images40.all (C3Affine.valid donors) = true := by decide +kernel
 def images41 : List C3Affine.Entry := [(13946323479064518795,9484878182073282699,27,[(1,3)]),(13946561127957709963,1282186965364555915,20,[(1,3)]),(13946561128224048267,1273777762998460555,20,[(0,3),(1,3)]),(13946842585754551435,129265529477185675,20,[(1,3)]),(13946842586020889739,120856327111090315,20,[(0,3),(1,3)]),(13951075431530913995,9483504601231835275,43,[(2,4),(3,5)]),(13951075431533002955,9414009142891557003,48,[(0,5),(1,5)]),(13951075431533035659,9414009143964250251,27,[(0,3),(1,3),(2,4),(3,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred41 : images41.all (C3Affine.valid donors) = true := by decide +kernel
 def images42 : List C3Affine.Entry := [(13951076531044630731,9846354707119124619,48,[(0,5),(1,5)]),(13951076531044663435,9846354708191817867,25,[(0,5),(1,5)]),(13951093985791721675,12116168919313854603,25,[(0,5),(1,5)]),(13951093985791754379,9846354707119124619,25,[(0,5),(1,5)]),(13953078826294883467,696100211127526539,48,[(0,2),(1,3),(2,4),(3,4)]),(13953078826429100171,263828297133367435,27,[(1,3)]),(13953078826731085963,13864937714304209035,18,[(0,1),(1,2),(2,3)]),(13953078826831750283,9917220448168617099,10,[(0,4),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred42 : images42.all (C3Affine.valid donors) = true := by decide +kernel
 def images43 : List C3Affine.Entry := [(13953078826965966987,263828296596500619,27,[(1,3)]),(13953078877834491019,263757945032192139,48,[(0,1),(1,3),(2,4)]),(13953078877968707723,9484878182073282699,48,[(0,1),(1,3),(2,4)]),(13953078878270693515,13862967389467234443,18,[(0,1),(1,2),(2,3)]),(13953078878371357835,263828296596500619,48,[(0,1),(1,3),(2,4)]),(13953078878505574539,9484948533637591179,27,[(1,3)]),(13953562818269725835,1271455680339943563,20,[(0,3),(1,3)]),(13953597933922337931,1273426005176918155,20,[(0,3),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred43 : images43.all (C3Affine.valid donors) = true := by decide +kernel
 def images44 : List C3Affine.Entry := [(13953613327085126795,1237960158111375499,20,[(0,3),(1,3)]),(13953623154190499979,9827741985877053579,45,[(0,1),(1,2)]),(13953627277359071435,9414009005517615243,36,[(0,3),(1,3)]),(13953627277359104139,9341937135767306379,27,[(0,1),(2,5)]),(13989666089487085707,13935416203202818251,36,[(1,4),(2,5)]),(13991636414324060299,13937667985836634315,36,[(1,4),(2,5)]),(14007469381764010187,5957144587311285387,62,[(0,4),(1,4),(2,3),(4,5)]),(14007469398943617227,5957165355308729483,62,[(0,4),(1,4),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred44 : images44.all (C3Affine.valid donors) = true := by decide +kernel
 def images45 : List C3Affine.Entry := [(14007475978833776843,5957451075237749899,48,[(0,1),(3,4)]),(14018024985417011339,13946246667869397131,62,[(1,3)]),(14018024985570091147,4741073388842537163,18,[(0,1),(1,3)]),(14018024985687531659,13946246667332530315,37,[]),(14018032681998397579,13946246667869397131,27,[(1,3)]),(14018032681998405771,13946246667603058827,27,[(1,3)]),(14018032682151485579,4884907101941682379,18,[(0,1),(1,3)]),(14018032682268926091,13946246667332538507,27,[(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred45 : images45.all (C3Affine.valid donors) = true := by decide +kernel
 def images46 : List C3Affine.Entry := [(14018032682535264395,13946246667332530315,27,[(1,3)]),(14018050136898576523,277724683141664971,18,[(0,1),(1,3)]),(14018050137016017035,4884907101941682379,37,[(0,3)]),(14018050137282355339,4741073388842537163,37,[(0,3)]),(14018059070277472395,129248022382301323,37,[(0,3),(1,2)]),(14024805536723411083,4741073386728607947,37,[(0,3)]),(14025694886441037963,9483504601231835275,45,[(0,1),(1,5),(2,4),(3,5)]),(14025702583022432395,9483504601231802571,45,[(0,1),(1,5),(2,4),(3,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred46 : images46.all (C3Affine.valid donors) = true := by decide +kernel
 def images47 : List C3Affine.Entry := [(14057577305035010251,1822597084097070219,34,[(0,4),(1,5),(2,4),(4,5)]),(14059715977404502219,1822597084097070219,25,[(0,1),(1,4),(2,4),(4,5)]),(14059829104848433355,1829352483538125963,25,[(0,1),(1,5),(2,5)]),(14059830187163676875,1829369938018878603,25,[(0,3),(1,5),(2,3),(3,5)]),(14061519174362222795,1831340262855853195,25,[(0,5),(1,3),(2,5)]),(14061661013476135115,14061518092030464203,62,[(1,5),(4,5)]),(14063691809338732683,13937670184859889867,36,[(1,4),(2,5)]),(14078293547093905547,13920146443249950859,20,[(0,3),(1,3),(2,3),(3,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred47 : images47.all (C3Affine.valid donors) = true := by decide +kernel
 def images48 : List C3Affine.Entry := [(14078407672964862155,6352128744547983499,20,[(0,3),(1,3),(2,3),(3,5)]),(14079392835383349451,13991644110905454731,63,[(1,3),(3,5),(4,5)]),(14079392835383373963,13937670184859889867,27,[(2,4),(3,5),(4,5)]),(14079392835383382155,13937667985836634315,27,[(2,4),(3,5),(4,5)]),(14079392837463724235,678114331336167563,48,[(0,5),(1,2),(2,3),(3,5),(4,5)]),(14079393952325202123,14061731380072853643,36,[(1,4),(2,5)]),(14079393954188513483,14061518092030464203,56,[(1,2),(2,5)]),(14079427951035961547,13989673786068480139,63,[(1,3),(3,5),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred48 : images48.all (C3Affine.valid donors) = true := by decide +kernel
 def images49 : List C3Affine.Entry := [(14079427951035994251,13935416203202818251,27,[(2,4),(3,5),(4,5)]),(14079427953116336331,9899234568377258123,45,[(0,3),(1,4),(2,5)]),(14079524776778682571,5957152283892679819,62,[(0,4),(1,4),(2,3),(4,5)]),(14079524793958289611,5957165355426169995,62,[(0,4),(1,4),(2,3)]),(14079529174825193675,5957451075237749899,20,[(0,4),(1,4),(2,5),(3,4)]),(14079530291767046347,13989673786068480139,36,[(1,4),(2,5)]),(14079533572737487051,4856161536016928971,36,[(1,4),(2,5)]),(14079533572804595915,678139621865197707,48,[(0,5),(1,2),(2,3),(3,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred49 : images49.all (C3Affine.valid donors) = true := by decide +kernel
 def images50 : List C3Affine.Entry := [(14079533572838150347,13991644110905454731,51,[(1,3),(2,5),(3,5)]),(14079533572871442635,1831340262855853195,56,[(0,2),(1,3),(3,4)]),(14079533573105545419,13937670184859889867,51,[(1,4),(2,4),(3,4)]),(14079533573373972683,13937667985836634315,51,[(1,4),(2,4),(3,4)]),(14079675411985354955,14061379555679293643,36,[(1,4),(2,5)]),(14079813948336525515,14061518092030464203,36,[(1,4),(2,5)]),(14081644637277147339,9452084957862449355,36,[(1,4),(2,5)]),(14081679752929759435,678114331336167563,45,[(0,3),(1,4),(2,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred50 : images50.all (C3Affine.valid donors) = true := by decide +kernel
 def images51 : List C3Affine.Entry := [(14081782074400862411,13991644110905454731,36,[(1,4),(2,5)]),(14081785372618019019,9452084955748520139,36,[(1,4),(2,5)]),(14090080380431675531,14018024985953869963,27,[(1,3)]),(14090080380431683723,13946246667332530315,62,[(1,3)]),(14090080380702204043,13946246667869397131,37,[]),(14090080380968542347,14018024985417003147,27,[(1,3)]),(14095156396269269195,1831340262855853195,34,[(0,4),(1,5),(2,4),(4,5)]),(14095156413448876235,1829369938018878603,34,[(0,4),(1,5),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred51 : images51.all (C3Affine.valid donors) = true := by decide +kernel
 def images52 : List C3Affine.Entry := [(14095181822356115659,1831288723514639499,25,[(0,1),(1,4),(2,4),(3,5),(4,5)]),(14095181822356148363,1759248721662755979,25,[(0,1),(1,4),(2,4),(3,5),(4,5)]),(14095181839535722699,5957165355426169995,43,[(0,3),(1,3),(2,4),(3,5),(4,5)]),(14095181839535755403,5957165355308729483,43,[(0,3),(1,3),(2,4),(3,5),(4,5)]),(14095190619589992651,9483504601231802571,43,[(2,4),(3,5)]),(14095190619592081611,9414016839472951435,27,[(0,3),(1,3),(2,4),(3,5)]),(14095190619592114315,9414009142891557003,27,[(0,3),(1,3),(2,4),(3,5)]),(14096282725523959947,10488210839036772555,42,[(1,4),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred52 : images52.all (C3Affine.valid donors) = true := by decide +kernel
 def images53 : List C3Affine.Entry := [(14096282725523968139,10503973437732569291,42,[(1,4),(2,4)]),(14096282726060826763,10487647889083351243,42,[(1,4),(2,4)]),(14096634277187072139,13862967389467234443,48,[(1,4),(2,4)]),(14096634277723938955,13862975086048628875,48,[(1,4),(2,4)]),(14413519180671272075,10503973437732569291,20,[(1,3)]),(14413535810784642187,10487647889083351243,20,[(1,3)]),(14413553265531733131,10488210839036772555,20,[(1,3)]),(14421453376519976075,6362208878120191115,48,[(2,4),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred53 : images53.all (C3Affine.valid donors) = true := by decide +kernel
 def images54 : List C3Affine.Entry := [(14421453376838738059,6362225559773168779,48,[(2,4),(3,4)]),(14421453377056842891,6362242962980652171,48,[(2,4),(3,4)]),(14423348952064893067,4741073386728607947,18,[(0,1),(1,2),(2,3)]),(14431533424561898699,9279556189529587915,37,[(1,3)]),(14431533424561931403,9279558388552843467,20,[(1,3)]),(14432668395439703179,129387437828882635,20,[(1,3)]),(14439428003764424843,9414009005517615243,48,[(0,3),(1,3),(2,5),(3,5)]),(14439428004300247179,9341937135767306379,43,[(0,2),(1,2)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred54 : images54.all (C3Affine.valid donors) = true := by decide +kernel
 def images55 : List C3Affine.Entry := [(14484503771303163019,5270138933703128203,10,[(0,4),(1,3)]),(14484503771573691531,5270138936387470475,10,[(0,4),(1,3)]),(14484503771840029835,5270138934239995019,10,[(0,4),(1,3)]),(14486711590922273931,399481507056500875,27,[(0,3),(1,3),(2,3)]),(14486711591188612235,255964315900747915,27,[(1,3),(2,3)]),(14486746775023826059,5272109258540102795,10,[(0,4),(1,3)]),(14486746775294354571,5272109261224445067,10,[(0,4),(1,3)]),(14486746775560692875,5272109259076969611,10,[(0,4),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred55 : images55.all (C3Affine.valid donors) = true := by decide +kernel
 def images56 : List C3Affine.Entry := [(14492948020604482699,13864945410885603467,51,[(0,4),(1,4),(2,4)]),(14492948021141349515,13864937714304209035,51,[(0,4),(1,4),(2,4)]),(14493229495581193355,6388422474426777739,38,[(0,2),(1,4),(3,4)]),(14493229496118060171,6352956627361235083,38,[(0,2),(1,4),(3,4)]),(14493440601813726347,1237960158111375499,41,[(0,1),(2,4),(3,4)]),(14493440602350593163,1273426005176918155,41,[(0,1),(2,4),(3,4)]),(14493440602350601355,1271455680339943563,41,[(0,1),(2,4),(3,4)]),(14493502174464881803,6388422474426777739,62,[(0,2),(1,2),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred56 : images56.all (C3Affine.valid donors) = true := by decide +kernel
 def images57 : List C3Affine.Entry := [(14493502175001748619,6352956627361235083,62,[(0,2),(1,2),(2,4)]),(14493508771534648459,6362208878120191115,34,[(0,4),(1,3),(2,4),(3,4)]),(14493508772071515275,6362242962980652171,34,[(0,4),(1,3),(2,4),(3,4)]),(14493510695679997067,5937441081556758731,36,[(1,4)]),(14493510696216863883,5937448778138153163,36,[(1,4)]),(14493510781579342987,696100211127534731,48,[(0,2),(1,3),(2,4),(3,4)]),(14493510782116209803,9881754601103074443,10,[(0,4),(1,3)]),(14493510833118950539,263757947179667595,48,[(0,1),(1,3),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred57 : images57.all (C3Affine.valid donors) = true := by decide +kernel
 def images58 : List C3Affine.Entry := [(14493510833655817355,263828298743976075,48,[(0,1),(1,3),(2,4)]),(14493510901838427275,1237960158111375499,56,[(0,3),(1,4),(2,3)]),(14493510902375294091,1273426005176918155,56,[(0,3),(1,4),(2,3)]),(14493527188891280523,14493509871046276235,41,[(0,3),(1,3),(3,4)]),(14494073645631321227,6513338881761374411,36,[(1,4),(2,5)]),(14510920586264629387,13935416203202818251,34,[(0,3),(1,4),(2,4),(3,4)]),(14510920586800451723,13989673786068480139,48,[(0,3),(1,3),(2,5),(3,5)]),(15026856453429567627,129265477937578123,56,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred58 : images58.all (C3Affine.valid donors) = true := by decide +kernel
 def images59 : List C3Affine.Entry := [(15026856453461024907,129265529477185675,56,[(0,1),(1,2),(2,3)]),(15026856453547008139,129248023190487179,56,[(0,1),(1,2),(2,3)]),(15026856453578465419,129248074730094731,56,[(0,1),(1,2),(2,3)]),(15027135729383022731,205666075491455179,18,[(0,1),(1,3)]),(15027135729414480011,9267051460158574795,18,[(0,1),(1,2),(2,3)]),(15027135729500463243,11568388945034399883,27,[(1,3)]),(15027135729531920523,9267051460158607499,18,[(0,1),(1,2),(2,3)]),(15027425038409188491,129387439134625995,36,[(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred59 : images59.all (C3Affine.valid donors) = true := by decide +kernel
 def images60 : List C3Affine.Entry := [(15027425038526629003,273221152233771211,36,[(1,2),(2,3)]),(15027432734990582923,9478429546376384651,45,[(0,1),(1,2),(2,3)]),(15027432735108023435,9334595833277239435,45,[(0,1),(1,2),(2,3)]),(15033611852902080651,120856327111090315,56,[(0,2),(2,3)]),(15033611853019521163,120839009802952843,56,[(0,2),(2,3)]),(15033891128855535755,9267043763577180363,18,[(0,1),(1,2),(2,3)]),(15033891128972976267,9267043763577213067,18,[(0,1),(1,2),(2,3)]),(15061491207290012811,9334595833842421899,45,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred60 : images60.all (C3Affine.valid donors) = true := by decide +kernel
 def images61 : List C3Affine.Entry := [(15063453835545592971,1282184783521169547,20,[(1,3)]),(15069902471244849291,9334595833842421899,18,[(0,1),(1,2),(2,3)]),(15070042933850042571,6344281532157689995,20,[(0,3),(1,3),(2,3)]),(15071865099500429451,129246974410281099,18,[(0,1),(1,2),(2,3)]),(15072576208625496267,14063972184803554443,36,[(1,4),(2,5)]),(15097230832750871691,1282151798172336267,20,[(1,3)]),(15097511208215954571,1264137468382331019,20,[(1,3)]),(15098356732494398603,1282165181290430603,60,[(0,2),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred61 : images61.all (C3Affine.valid donors) = true := by decide +kernel
 def images62 : List C3Affine.Entry := [(15098356732657714315,1282169390358380683,20,[(1,3)]),(15098886697233195147,129248022382301323,56,[(0,1),(1,2),(2,3)]),(15098886697264652427,129248073921908875,18,[(0,1),(1,2),(2,3)]),(15098919665267950731,399455273396256907,27,[(0,3),(1,3),(2,3)]),(15098919665431266443,129248023190487179,20,[(1,3)]),(15099447448192468107,1279935182730739851,20,[(1,3)]),(15099456106846536843,10502744269632094347,20,[(1,3)]),(15099480433541301387,1246158185525461131,20,[(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred62 : images62.all (C3Affine.valid donors) = true := by decide +kernel
 def images63 : List C3Affine.Entry := [(15099481533052929163,1264172584034943115,20,[(1,3)]),(15099482357686617291,1210129388389056651,20,[(1,3)]),(15099482357686649995,1210129388506497163,20,[(1,3)]),(15099482495125603467,241695954842177739,51,[(0,2),(1,2),(2,4),(3,4)]),(15099482563845080203,1281905507567714443,20,[(1,3)]),(15099482615384687755,129265477937578123,20,[(1,3)]),(15105085743822053515,13928265237557203083,18,[(0,1),(1,2),(2,3)]),(15105089042356936843,13946279636066685067,18,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred63 : images63.all (C3Affine.valid donors) = true := by decide +kernel
 def images64 : List C3Affine.Entry := [(15105368318310391947,9334593634819166347,18,[(0,1),(1,2),(2,3)]),(15132972519649484939,277575235459633355,18,[(0,1),(1,3)]),(15132972519766925451,11640447346526179467,27,[(1,3)]),(15134942844486459531,277584014372786379,18,[(0,1),(1,3)]),(15134942844603900043,277575235459633355,45,[(0,1),(1,3),(2,4)]),(15142513119360763019,2435080929803554955,36,[(1,4),(2,5),(3,4),(4,5)]),(15142520815942157451,9482941652182257867,18,[(0,1),(1,4),(3,4),(4,5)]),(15142798719768096971,5288153057468658827,10,[(0,1),(1,3),(2,5),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred64 : images64.all (C3Affine.valid donors) = true := by decide +kernel
 def images65 : List C3Affine.Entry := [(15142806416349491403,5288153058005525643,10,[(0,1),(1,3),(2,5),(3,4)]),(15144483444197737611,2435089708716707979,27,[(1,4),(3,4),(4,5)]),(15144491140779132043,2435080929803554955,27,[(1,4),(3,4),(4,5)]),(15168719841691738251,277715955768119499,18,[(0,1),(1,3)]),(15168719841809178763,1282176124867100811,42,[(0,3),(1,4),(2,4)]),(15170408691552002187,277720353814630603,18,[(0,1),(1,3)]),(15170408691669442699,1804582756155688075,60,[(0,2),(1,3)]),(15170946352737984651,129387439134625995,18,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred65 : images65.all (C3Affine.valid donors) = true := by decide +kernel
 def images66 : List C3Affine.Entry := [(15170946352855425163,9478429546376384651,27,[(1,3)]),(15170954049319379083,273221152233771211,18,[(0,1),(1,3)]),(15170954049436819595,9334595833277239435,27,[(1,3)]),(15170962845412401291,133609563785285835,18,[(0,1),(1,3)]),(15170962845529841803,9846095172126941323,50,[(0,4),(1,3),(2,3)]),(15170967243442136203,840326383305786507,10,[(0,4),(1,3)]),(15170967243442144395,9810840225135501451,34,[(0,2),(2,3),(3,4)]),(15170967243458912395,277161801907720395,18,[(0,1),(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred66 : images66.all (C3Affine.valid donors) = true := by decide +kernel
 def images67 : List C3Affine.Entry := [(15170967243576352907,10999790320602882187,34,[(0,2),(2,3),(3,4)]),(15170969442482167947,205667157823213771,18,[(0,1),(1,3)]),(15170969442599608459,205666075491455179,57,[(0,3)]),(15170971366627516555,241695954842177739,18,[(0,1),(1,3)]),(15170971366744957067,10502744269632094347,48,[(0,3),(1,4),(2,4)]),(15170971486886600843,4851130173455880395,18,[(0,1),(1,3)]),(15170971572785946763,259710353351659723,18,[(0,1),(1,3)]),(15170971572903387275,2417066805636157579,27,[(1,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred67 : images67.all (C3Affine.valid donors) = true := by decide +kernel
 def images68 : List C3Affine.Entry := [(15170971624325554315,275472952047456459,18,[(0,1),(1,3)]),(15170971624442994827,4851130173455880395,49,[(0,1),(1,3),(2,4)]),(15170976176974120075,9334593635564437643,27,[(0,3),(1,3),(2,3)]),(15171505041961960587,3009298661206446219,36,[(1,4),(2,5),(3,4),(4,5)]),(15171505041964057739,7584955882614870155,36,[(1,4),(2,5),(3,4),(4,5)]),(15171512738543355019,7584955882614870155,49,[(1,3),(2,5),(4,5)]),(15171512738545452171,14057464194770686155,45,[(0,1),(1,4),(2,5),(3,4),(4,5)]),(15178260441405113483,1822597084065612939,37,[(0,4),(1,2),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred68 : images68.all (C3Affine.valid donors) = true := by decide +kernel
 def images69 : List C3Affine.Entry := [(15178268137986507915,1822597084097070219,37,[(0,4),(1,2),(3,4)]),(15178285592349820043,1759248721662755979,37,[(0,4),(1,2)]),(15178285592467260555,1831288723514639499,37,[(0,4),(1,2)]),(15178541916377629835,1831041333366932619,48,[(0,3),(1,5),(2,5)]),(15178549612959024267,9448038755070136523,45,[(0,1),(1,4),(2,5),(3,4),(4,5)]),(15178567067322336395,9339492646033322187,34,[(0,1),(1,4)]),(15178567067439776907,9483504600021749963,45,[(0,1),(1,4),(2,5),(3,4),(4,5)]),(15214301058406052043,14079675409837896843,27,[(1,3),(2,5),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred69 : images69.all (C3Affine.valid donors) = true := by decide +kernel
 def images70 : List C3Affine.Entry := [(15214439596871151819,14079673210848195723,36,[(1,4),(2,5)]),(15240197031146594443,5846532633413329035,62,[(0,3),(1,3),(2,3)]),(15242448693521326219,1804582754008220811,60,[(0,2),(1,3)]),(15242470821058626699,1282165180216689803,60,[(0,2),(1,3)]),(15565894365438067851,10487647768824266955,20,[(1,3)]),(15566439585766491275,4711660643231781003,56,[(0,1),(1,4),(3,4)]),(15567856993693648011,129387437020696779,36,[(1,2),(2,3)]),(15574305629392904331,9334736296452837579,18,[(0,1),(1,2),(2,3)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred70 : images70.all (C3Affine.valid donors) = true := by decide +kernel
 def images71 : List C3Affine.Entry := [(15574322946701041803,9338676946126786763,18,[(0,1),(1,2),(2,3)]),(15576268257648484491,129387437020696779,18,[(0,1),(1,2),(2,3)]),(15576285781115052171,133609561671356619,18,[(0,1),(1,2),(2,3)]),(15636826059523277963,9334593634819166347,34,[(0,2)]),(15637388992296830091,1264137468319416459,27,[(0,3),(1,3),(2,3)]),(15638788687778858123,1273758315386544267,60,[(0,3),(1,2),(2,3)]),(15639351620552410251,399472728143347851,27,[(0,3),(1,3),(2,3)]),(15718696519972712651,5288716007419982987,10,[(0,1),(1,3),(2,5),(3,4)])]
+def images72 : List C3Affine.Entry := [(16213844264085672075,15170971487004041355,27,[(1,3)]),(16222893038489613451,696100213275001995,48,[(0,2),(1,3),(2,4),(3,4)]),(16222893038623830155,263845614441504907,27,[(1,3)]),(16222893090029221003,263757945032200331,48,[(0,1),(1,3),(2,4)]),(16222893090163437707,9484878182073290891,48,[(0,1),(1,3),(2,4)])]
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem transferred71 : images71.all (C3Affine.valid donors) = true := by decide +kernel
-def images72 : List C3Affine.Entry := [(16213844264085672075,15170971487004041355,27,[(1,3)]),(16222893038489613451,696100213275001995,48,[(0,2),(1,3),(2,4),(3,4)]),(16222893038623830155,263845614441504907,27,[(1,3)]),(16222893090029221003,263757945032200331,48,[(0,1),(1,3),(2,4)]),(16222893090163437707,9484878182073290891,48,[(0,1),(1,3),(2,4)])]
+mutual
+  theorem transferred0 : images0.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred1 : images1.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred2 : images2.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred3 : images3.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred4 : images4.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred5 : images5.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred6 : images6.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred7 : images7.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred8 : images8.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred9 : images9.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred10 : images10.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred11 : images11.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred12 : images12.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred13 : images13.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred14 : images14.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred15 : images15.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred16 : images16.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred17 : images17.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred18 : images18.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred19 : images19.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred20 : images20.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred21 : images21.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred22 : images22.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred23 : images23.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred24 : images24.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred25 : images25.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred26 : images26.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred27 : images27.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred28 : images28.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred29 : images29.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred30 : images30.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred31 : images31.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred32 : images32.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred33 : images33.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred34 : images34.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred35 : images35.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred36 : images36.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred37 : images37.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred38 : images38.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred39 : images39.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred40 : images40.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred41 : images41.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred42 : images42.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred43 : images43.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred44 : images44.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred45 : images45.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred46 : images46.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred47 : images47.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred48 : images48.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred49 : images49.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred50 : images50.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred51 : images51.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred52 : images52.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred53 : images53.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred54 : images54.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred55 : images55.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred56 : images56.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred57 : images57.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred58 : images58.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred59 : images59.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred60 : images60.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred61 : images61.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred62 : images62.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred63 : images63.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred64 : images64.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred65 : images65.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred66 : images66.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred67 : images67.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred68 : images68.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred69 : images69.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred70 : images70.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred71 : images71.all (C3Affine.valid donors) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem transferred72 : images72.all (C3Affine.valid donors) = true := by decide +kernel
@@ -8939,40 +8405,32 @@ theorem imgsOK : imgs.all (C3Affine.valid donors) = true :=
 def hits := bundle.flatMap Prod.snd
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem route0 : ((hits.drop 0).take 70).all available.contains = true := by decide +kernel
+mutual
+  theorem route0 : ((hits.drop 0).take 70).all available.contains = true := by decide +kernel
+  theorem route1 : ((hits.drop 70).take 70).all available.contains = true := by decide +kernel
+  theorem route2 : ((hits.drop 140).take 70).all available.contains = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem route1 : ((hits.drop 70).take 70).all available.contains = true := by decide +kernel
+mutual
+  theorem route3 : ((hits.drop 210).take 70).all available.contains = true := by decide +kernel
+  theorem route4 : ((hits.drop 280).take 70).all available.contains = true := by decide +kernel
+  theorem route5 : ((hits.drop 350).take 70).all available.contains = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem route2 : ((hits.drop 140).take 70).all available.contains = true := by decide +kernel
+mutual
+  theorem route6 : ((hits.drop 420).take 70).all available.contains = true := by decide +kernel
+  theorem route7 : ((hits.drop 490).take 70).all available.contains = true := by decide +kernel
+  theorem route8 : ((hits.drop 560).take 70).all available.contains = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem route3 : ((hits.drop 210).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route4 : ((hits.drop 280).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route5 : ((hits.drop 350).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route6 : ((hits.drop 420).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route7 : ((hits.drop 490).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route8 : ((hits.drop 560).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route9 : ((hits.drop 630).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route10 : ((hits.drop 700).take 70).all available.contains = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem route11 : (hits.drop 770).all available.contains = true := by decide +kernel
+mutual
+  theorem route9 : ((hits.drop 630).take 70).all available.contains = true := by decide +kernel
+  theorem route10 : ((hits.drop 700).take 70).all available.contains = true := by decide +kernel
+  theorem route11 : (hits.drop 770).all available.contains = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem linked : (bundle.flatMap Prod.snd).all available.contains = true := by
@@ -9007,9 +8465,9 @@ set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem checkedBlock  : Needs 0 := by
   have cert : bundle.all pass = true :=
-    (coverAtStep coverAt0 (coverAtStep coverAt1 (coverAtStep coverAt2 (coverAtStep coverAt3 (coverAtStep coverAt4 (coverAtStep coverAt5 (coverAtStep coverAt6 (coverAtStep coverAt7 (coverAtStep coverAt8 (coverAtStep coverAt9 (coverAtStep coverAt10 (coverAtStep coverAt11 (coverAtStep coverAt12 (coverAtStep coverAt13 (coverAtStep coverAt14 (coverAtStep coverAt15 (coverAtStep coverAt16 (coverAtStep coverAt17 (coverAtStep coverAt18 (coverAtStep coverAt19 (coverAtStep coverAt20 (coverAtStep coverAt21 (coverAtStep coverAt22 (coverAtStep coverAt23 (coverAtStep coverAt24 (coverAtStep coverAt25 (coverAtStep coverAt26 (coverAtStep coverAt27 (coverAtStep coverAt28 (coverAtStep coverAt29 (coverAtStep coverAt30 (coverAtStep coverAt31 (coverAtStep coverAt32 (coverAtStep coverAt33 (coverAtStep coverAt34 (coverAtStep coverAt35 (coverAtStep coverAt36 (coverAtStep coverAt37 (coverAtStep coverAt38 (coverAtStep coverAt39 (coverAtStep coverAt40 (coverAtStep coverAt41 (coverAtStep coverAt42 (coverAtStep coverAt43 (coverAtStep coverAt44 (coverAtStep coverAt45 (coverAtStep coverAt46 (coverAtStep coverAt47 (coverAtStep coverAt48 (coverAtStep coverAt49 (coverAtStep coverAt50 (coverAtStep coverAt51 (coverAtStep coverAt52 (coverAtStep coverAt53 (coverAtStep coverAt54 (coverAtStep coverAt55 (coverAtStep coverAt56 (coverAtStep coverAt57 (coverAtStep coverAt58 (coverAtStep coverAt59 (coverAtStep coverAt60 (coverAtStep coverAt61 (coverAtStep coverAt62 (coverAtStep coverAt63 (coverAtStep coverAt64 (coverAtStep coverAt65 (coverAtStep coverAt66 (coverAtStep coverAt67 (coverAtStep coverAt68 (coverAtStep coverAt69 (coverAtStep coverAt70 (coverAtStep coverAt71 (coverAtStep coverAt72 (coverAtStep coverAt73 (coverAtStep coverAt74 (coverAtStep coverAt75 (coverAtStep coverAt76 (coverAtStep coverAt77 (coverAtStep coverAt78 (coverAtStep coverAt79 (coverAtStep coverAt80 (coverAtStep coverAt81 (coverAtStep coverAt82 (coverAtStep coverAt83 (show ([] : List (Row)).all pass = true from rfl)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt0 (coverAtStep coverAt1 (coverAtStep coverAt2 (coverAtStep coverAt3 (coverAtStep coverAt4 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt5 (coverAtStep coverAt6 (coverAtStep coverAt7 (coverAtStep coverAt8 (coverAtStep coverAt9 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt10 (coverAtStep coverAt11 (coverAtStep coverAt12 (coverAtStep coverAt13 (coverAtStep coverAt14 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt15 (coverAtStep coverAt16 (coverAtStep coverAt17 (coverAtStep coverAt18 (coverAtStep coverAt19 (coverAtStep coverAt20 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt21 (coverAtStep coverAt22 (coverAtStep coverAt23 (coverAtStep coverAt24 (coverAtStep coverAt25 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt26 (coverAtStep coverAt27 (coverAtStep coverAt28 (coverAtStep coverAt29 (coverAtStep coverAt30 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt31 (coverAtStep coverAt32 (coverAtStep coverAt33 (coverAtStep coverAt34 (coverAtStep coverAt35 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt36 (coverAtStep coverAt37 (coverAtStep coverAt38 (coverAtStep coverAt39 (coverAtStep coverAt40 (coverAtStep coverAt41 (show ([] : List (Row)).all pass = true from rfl)))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt42 (coverAtStep coverAt43 (coverAtStep coverAt44 (coverAtStep coverAt45 (coverAtStep coverAt46 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt47 (coverAtStep coverAt48 (coverAtStep coverAt49 (coverAtStep coverAt50 (coverAtStep coverAt51 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt52 (coverAtStep coverAt53 (coverAtStep coverAt54 (coverAtStep coverAt55 (coverAtStep coverAt56 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt57 (coverAtStep coverAt58 (coverAtStep coverAt59 (coverAtStep coverAt60 (coverAtStep coverAt61 (coverAtStep coverAt62 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt63 (coverAtStep coverAt64 (coverAtStep coverAt65 (coverAtStep coverAt66 (coverAtStep coverAt67 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt68 (coverAtStep coverAt69 (coverAtStep coverAt70 (coverAtStep coverAt71 (coverAtStep coverAt72 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt73 (coverAtStep coverAt74 (coverAtStep coverAt75 (coverAtStep coverAt76 (coverAtStep coverAt77 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt78 (coverAtStep coverAt79 (coverAtStep coverAt80 (coverAtStep coverAt81 (coverAtStep coverAt82 (coverAtStep coverAt83 (show ([] : List (Row)).all pass = true from rfl)))))))))))
   have bank24OK : originals.all goodPair = true :=
-    (donorAtStep donorAt0 (donorAtStep donorAt1 (donorAtStep donorAt2 (donorAtStep donorAt3 (donorAtStep donorAt4 (donorAtStep donorAt5 (donorAtStep donorAt6 (donorAtStep donorAt7 (donorAtStep donorAt8 (donorAtStep donorAt9 (donorAtStep donorAt10 (donorAtStep donorAt11 (donorAtStep donorAt12 (donorAtStep donorAt13 (donorAtStep donorAt14 (donorAtStep donorAt15 (donorAtStep donorAt16 (donorAtStep donorAt17 (donorAtStep donorAt18 (donorAtStep donorAt19 (donorAtStep donorAt20 (donorAtStep donorAt21 (donorAtStep donorAt22 (donorAtStep donorAt23 (donorAtStep donorAt24 (donorAtStep donorAt25 (donorAtStep donorAt26 (donorAtStep donorAt27 (donorAtStep donorAt28 (donorAtStep donorAt29 (donorAtStep donorAt30 (donorAtStep donorAt31 (donorAtStep donorAt32 (donorAtStep donorAt33 (donorAtStep donorAt34 (donorAtStep donorAt35 (donorAtStep donorAt36 (donorAtStep donorAt37 (donorAtStep donorAt38 (donorAtStep donorAt39 (donorAtStep donorAt40 (donorAtStep donorAt41 (donorAtStep donorAt42 (donorAtStep donorAt43 (donorAtStep donorAt44 (donorAtStep donorAt45 (donorAtStep donorAt46 (donorAtStep donorAt47 (donorAtStep donorAt48 (donorAtStep donorAt49 (donorAtStep donorAt50 (donorAtStep donorAt51 (donorAtStep donorAt52 (donorAtStep donorAt53 (donorAtStep donorAt54 (donorAtStep donorAt55 (donorAtStep donorAt56 (donorAtStep donorAt57 (donorAtStep donorAt58 (donorAtStep donorAt59 (donorAtStep donorAt60 (donorAtStep donorAt61 (donorAtStep donorAt62 (donorAtStep donorAt63 (donorAtStep donorAt64 (donorAtStep donorAt65 (donorAtStep donorAt66 (donorAtStep donorAt67 (donorAtStep donorAt68 (donorAtStep donorAt69 (donorAtStep donorAt70 (donorAtStep donorAt71 (donorAtStep donorAt72 (donorAtStep donorAt73 (donorAtStep donorAt74 (donorAtStep donorAt75 (donorAtStep donorAt76 (donorAtStep donorAt77 (donorAtStep donorAt78 (donorAtStep donorAt79 (donorAtStep donorAt80 (donorAtStep donorAt81 (donorAtStep donorAt82 (donorAtStep donorAt83 (donorAtStep donorAt84 (donorAtStep donorAt85 (donorAtStep donorAt86 (donorAtStep donorAt87 (donorAtStep donorAt88 (donorAtStep donorAt89 (donorAtStep donorAt90 (donorAtStep donorAt91 (donorAtStep donorAt92 (donorAtStep donorAt93 (donorAtStep donorAt94 (donorAtStep donorAt95 (donorAtStep donorAt96 (donorAtStep donorAt97 (donorAtStep donorAt98 (donorAtStep donorAt99 (donorAtStep donorAt100 (donorAtStep donorAt101 (donorAtStep donorAt102 (donorAtStep donorAt103 (donorAtStep donorAt104 (donorAtStep donorAt105 (donorAtStep donorAt106 (donorAtStep donorAt107 (donorAtStep donorAt108 (donorAtStep donorAt109 (donorAtStep donorAt110 (donorAtStep donorAt111 (donorAtStep donorAt112 (donorAtStep donorAt113 (donorAtStep donorAt114 (donorAtStep donorAt115 (donorAtStep donorAt116 (donorAtStep donorAt117 (donorAtStep donorAt118 (donorAtStep donorAt119 (donorAtStep donorAt120 (donorAtStep donorAt121 (donorAtStep donorAt122 (donorAtStep donorAt123 (donorAtStep donorAt124 (donorAtStep donorAt125 (donorAtStep donorAt126 (donorAtStep donorAt127 (donorAtStep donorAt128 (donorAtStep donorAt129 (donorAtStep donorAt130 (donorAtStep donorAt131 (donorAtStep donorAt132 (donorAtStep donorAt133 (donorAtStep donorAt134 (donorAtStep donorAt135 (donorAtStep donorAt136 (donorAtStep donorAt137 (donorAtStep donorAt138 (donorAtStep donorAt139 (donorAtStep donorAt140 (donorAtStep donorAt141 (donorAtStep donorAt142 (donorAtStep donorAt143 (donorAtStep donorAt144 (donorAtStep donorAt145 (donorAtStep donorAt146 (donorAtStep donorAt147 (donorAtStep donorAt148 (donorAtStep donorAt149 (donorAtStep donorAt150 (donorAtStep donorAt151 (donorAtStep donorAt152 (donorAtStep donorAt153 (donorAtStep donorAt154 (donorAtStep donorAt155 (donorAtStep donorAt156 (donorAtStep donorAt157 (donorAtStep donorAt158 (donorAtStep donorAt159 (donorAtStep donorAt160 (donorAtStep donorAt161 (donorAtStep donorAt162 (donorAtStep donorAt163 (donorAtStep donorAt164 (donorAtStep donorAt165 (donorAtStep donorAt166 (donorAtStep donorAt167 (donorAtStep donorAt168 (donorAtStep donorAt169 (donorAtStep donorAt170 (donorAtStep donorAt171 (donorAtStep donorAt172 (donorAtStep donorAt173 (donorAtStep donorAt174 (donorAtStep donorAt175 (donorAtStep donorAt176 (donorAtStep donorAt177 (donorAtStep donorAt178 (donorAtStep donorAt179 (donorAtStep donorAt180 (donorAtStep donorAt181 (donorAtStep donorAt182 (donorAtStep donorAt183 (donorAtStep donorAt184 (donorAtStep donorAt185 (donorAtStep donorAt186 (donorAtStep donorAt187 (donorAtStep donorAt188 (donorAtStep donorAt189 (donorAtStep donorAt190 (donorAtStep donorAt191 (donorAtStep donorAt192 (donorAtStep donorAt193 (donorAtStep donorAt194 (donorAtStep donorAt195 (donorAtStep donorAt196 (donorAtStep donorAt197 (donorAtStep donorAt198 (donorAtStep donorAt199 (donorAtStep donorAt200 (donorAtStep donorAt201 (donorAtStep donorAt202 (donorAtStep donorAt203 (donorAtStep donorAt204 (donorAtStep donorAt205 (donorAtStep donorAt206 (donorAtStep donorAt207 (donorAtStep donorAt208 (donorAtStep donorAt209 (donorAtStep donorAt210 (donorAtStep donorAt211 (donorAtStep donorAt212 (donorAtStep donorAt213 (donorAtStep donorAt214 (donorAtStep donorAt215 (donorAtStep donorAt216 (donorAtStep donorAt217 (donorAtStep donorAt218 (donorAtStep donorAt219 (donorAtStep donorAt220 (donorAtStep donorAt221 (donorAtStep donorAt222 (donorAtStep donorAt223 (donorAtStep donorAt224 (donorAtStep donorAt225 (donorAtStep donorAt226 (donorAtStep donorAt227 (donorAtStep donorAt228 (donorAtStep donorAt229 (donorAtStep donorAt230 (donorAtStep donorAt231 (donorAtStep donorAt232 (donorAtStep donorAt233 (donorAtStep donorAt234 (donorAtStep donorAt235 (donorAtStep donorAt236 (donorAtStep donorAt237 (donorAtStep donorAt238 (donorAtStep donorAt239 (donorAtStep donorAt240 (donorAtStep donorAt241 (donorAtStep donorAt242 (donorAtStep donorAt243 (donorAtStep donorAt244 (donorAtStep donorAt245 (donorAtStep donorAt246 (donorAtStep donorAt247 (donorAtStep donorAt248 (donorAtStep donorAt249 (donorAtStep donorAt250 (donorAtStep donorAt251 (donorAtStep donorAt252 (donorAtStep donorAt253 (donorAtStep donorAt254 (donorAtStep donorAt255 (donorAtStep donorAt256 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt0 (donorAtStep donorAt1 (donorAtStep donorAt2 (donorAtStep donorAt3 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt4 (donorAtStep donorAt5 (donorAtStep donorAt6 (donorAtStep donorAt7 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt8 (donorAtStep donorAt9 (donorAtStep donorAt10 (donorAtStep donorAt11 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt12 (donorAtStep donorAt13 (donorAtStep donorAt14 (donorAtStep donorAt15 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt16 (donorAtStep donorAt17 (donorAtStep donorAt18 (donorAtStep donorAt19 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt20 (donorAtStep donorAt21 (donorAtStep donorAt22 (donorAtStep donorAt23 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt24 (donorAtStep donorAt25 (donorAtStep donorAt26 (donorAtStep donorAt27 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt28 (donorAtStep donorAt29 (donorAtStep donorAt30 (donorAtStep donorAt31 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt32 (donorAtStep donorAt33 (donorAtStep donorAt34 (donorAtStep donorAt35 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt36 (donorAtStep donorAt37 (donorAtStep donorAt38 (donorAtStep donorAt39 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt40 (donorAtStep donorAt41 (donorAtStep donorAt42 (donorAtStep donorAt43 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt44 (donorAtStep donorAt45 (donorAtStep donorAt46 (donorAtStep donorAt47 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt48 (donorAtStep donorAt49 (donorAtStep donorAt50 (donorAtStep donorAt51 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt52 (donorAtStep donorAt53 (donorAtStep donorAt54 (donorAtStep donorAt55 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt56 (donorAtStep donorAt57 (donorAtStep donorAt58 (donorAtStep donorAt59 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt60 (donorAtStep donorAt61 (donorAtStep donorAt62 (donorAtStep donorAt63 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt64 (donorAtStep donorAt65 (donorAtStep donorAt66 (donorAtStep donorAt67 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt68 (donorAtStep donorAt69 (donorAtStep donorAt70 (donorAtStep donorAt71 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt72 (donorAtStep donorAt73 (donorAtStep donorAt74 (donorAtStep donorAt75 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt76 (donorAtStep donorAt77 (donorAtStep donorAt78 (donorAtStep donorAt79 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt80 (donorAtStep donorAt81 (donorAtStep donorAt82 (donorAtStep donorAt83 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt84 (donorAtStep donorAt85 (donorAtStep donorAt86 (donorAtStep donorAt87 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt88 (donorAtStep donorAt89 (donorAtStep donorAt90 (donorAtStep donorAt91 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt92 (donorAtStep donorAt93 (donorAtStep donorAt94 (donorAtStep donorAt95 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt96 (donorAtStep donorAt97 (donorAtStep donorAt98 (donorAtStep donorAt99 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt100 (donorAtStep donorAt101 (donorAtStep donorAt102 (donorAtStep donorAt103 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt104 (donorAtStep donorAt105 (donorAtStep donorAt106 (donorAtStep donorAt107 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt108 (donorAtStep donorAt109 (donorAtStep donorAt110 (donorAtStep donorAt111 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt112 (donorAtStep donorAt113 (donorAtStep donorAt114 (donorAtStep donorAt115 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt116 (donorAtStep donorAt117 (donorAtStep donorAt118 (donorAtStep donorAt119 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt120 (donorAtStep donorAt121 (donorAtStep donorAt122 (donorAtStep donorAt123 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt124 (donorAtStep donorAt125 (donorAtStep donorAt126 (donorAtStep donorAt127 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt128 (donorAtStep donorAt129 (donorAtStep donorAt130 (donorAtStep donorAt131 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt132 (donorAtStep donorAt133 (donorAtStep donorAt134 (donorAtStep donorAt135 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt136 (donorAtStep donorAt137 (donorAtStep donorAt138 (donorAtStep donorAt139 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt140 (donorAtStep donorAt141 (donorAtStep donorAt142 (donorAtStep donorAt143 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt144 (donorAtStep donorAt145 (donorAtStep donorAt146 (donorAtStep donorAt147 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt148 (donorAtStep donorAt149 (donorAtStep donorAt150 (donorAtStep donorAt151 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt152 (donorAtStep donorAt153 (donorAtStep donorAt154 (donorAtStep donorAt155 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt156 (donorAtStep donorAt157 (donorAtStep donorAt158 (donorAtStep donorAt159 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt160 (donorAtStep donorAt161 (donorAtStep donorAt162 (donorAtStep donorAt163 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt164 (donorAtStep donorAt165 (donorAtStep donorAt166 (donorAtStep donorAt167 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt168 (donorAtStep donorAt169 (donorAtStep donorAt170 (donorAtStep donorAt171 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt172 (donorAtStep donorAt173 (donorAtStep donorAt174 (donorAtStep donorAt175 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt176 (donorAtStep donorAt177 (donorAtStep donorAt178 (donorAtStep donorAt179 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt180 (donorAtStep donorAt181 (donorAtStep donorAt182 (donorAtStep donorAt183 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt184 (donorAtStep donorAt185 (donorAtStep donorAt186 (donorAtStep donorAt187 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt188 (donorAtStep donorAt189 (donorAtStep donorAt190 (donorAtStep donorAt191 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt192 (donorAtStep donorAt193 (donorAtStep donorAt194 (donorAtStep donorAt195 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt196 (donorAtStep donorAt197 (donorAtStep donorAt198 (donorAtStep donorAt199 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt200 (donorAtStep donorAt201 (donorAtStep donorAt202 (donorAtStep donorAt203 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt204 (donorAtStep donorAt205 (donorAtStep donorAt206 (donorAtStep donorAt207 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt208 (donorAtStep donorAt209 (donorAtStep donorAt210 (donorAtStep donorAt211 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt212 (donorAtStep donorAt213 (donorAtStep donorAt214 (donorAtStep donorAt215 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt216 (donorAtStep donorAt217 (donorAtStep donorAt218 (donorAtStep donorAt219 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt220 (donorAtStep donorAt221 (donorAtStep donorAt222 (donorAtStep donorAt223 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt224 (donorAtStep donorAt225 (donorAtStep donorAt226 (donorAtStep donorAt227 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt228 (donorAtStep donorAt229 (donorAtStep donorAt230 (donorAtStep donorAt231 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt232 (donorAtStep donorAt233 (donorAtStep donorAt234 (donorAtStep donorAt235 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt236 (donorAtStep donorAt237 (donorAtStep donorAt238 (donorAtStep donorAt239 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtPair (donorAtStep donorAt240 (donorAtStep donorAt241 (donorAtStep donorAt242 (donorAtStep donorAt243 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt244 (donorAtStep donorAt245 (donorAtStep donorAt246 (donorAtStep donorAt247 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtPair (donorAtStep donorAt248 (donorAtStep donorAt249 (donorAtStep donorAt250 (donorAtStep donorAt251 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt252 (donorAtStep donorAt253 (donorAtStep donorAt254 (donorAtStep donorAt255 (donorAtStep donorAt256 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))))))
   intro v hv hit m hm x y z mark
   have mem : v ∈ (front 9 (starting l6,startAvailable l6)).filter
       (fun t => whichBlock t.1.selected == 0) := List.mem_filter.mpr ⟨hv,beq_iff_eq.mpr hit⟩
