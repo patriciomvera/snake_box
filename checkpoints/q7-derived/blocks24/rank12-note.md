@@ -1,0 +1,3 @@
+# Internal rank-12 check
+
+The standalone first child at d8a60b138accd965b0b4b2c292e17b33648a56f4 applies the checked six-neighbor join to bound peak kernel work. No external hypotheses were added. To reproduce the local check for the row with the longest mask list, copy rank12-Small.lean and rank12-Piece.lean without the rank12- prefix into band-profile alongside Region.lean. With the pinned Mathlib environment and this directory on LEAN_PATH, run lean -j1 -s65536 -o Region.olean Region.lean if needed, then lean -j1 -s65536 -o Small.olean Small.lean and lean -j1 -s65536 Piece.lean. The row test is not a full-block verdict.
