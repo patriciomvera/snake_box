@@ -60,3 +60,5 @@ python3 checkpoints/q7-derived/blocks24/verify.py 2 out2
 * [c3_split4_1](https://github.com/patriciomvera/snake_box/actions/runs/51493011430/job/159133177742) accepted · [receipt](c3_split4_1.json)
 
 * [c3_split4_2](https://github.com/patriciomvera/snake_box/actions/runs/51493011430/job/159133177281) accepted · [receipt](c3_split4_2.json)
+
+* [c3_block3_3](https://github.com/patriciomvera/snake_box/actions/runs/51497731862/job/159148586771) accepted · [receipt](c3_block3_3.json)
