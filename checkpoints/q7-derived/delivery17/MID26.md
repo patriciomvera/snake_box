@@ -9,3 +9,7 @@ Local diagnostics used Lean 4.33.1 with narrow imports. Times are seconds and me
 ## Third chart group
 
 [Job 159503115666](https://github.com/patriciomvera/snake_box/actions/runs/51605085922/job/159503115666) exited 137 under MemoryMax=12G. Its last reported peak was 10956918784 bytes. The original Axis4 source remains reproducible as failed_mid26_delivery6. Exclude it from submissions. The replacement uses an exact three-way membership split with 719, 771 and 679 rows. The join passed locally in 1.671 seconds at 1790452 KiB RSS with propext, Classical.choice and Quot.sound. Use only verified receipt paths for submission.
+
+Job 159509580522 also exited 137 on the 771-row group. The replacement uses the existing Block composition proof from Chop.lean to check the two saved reference lists in segments. The only changes to the data are partitions. The equalities for the left pools and concatenation proof preserve coverage. The two geometry results passed a Lean 4.33.1 diagnostic in 119.139 seconds, peak 3845196 KiB, with propext and Quot.sound.
+
+The endpoint job 159503115825 had a binder mismatch at line 3161. Two leading let expressions are now explicitly bound before the lengths. The application with stop25 supplied as a parameter checked in 2.383 seconds, peak 1812976 KiB. The archived stop25 certificates are unchanged.

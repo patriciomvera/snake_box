@@ -27,7 +27,7 @@ cls=ns+'.H1'
 s=pack('Common13 QDefs QBase Kernel Sound Light Side')+clean(r('Frame').split('def embed')[0]+'end Q6TwoAxis.Pair26\nend')+pack('Pins')
 s+=clean(r('Scene')).replace('(cap : Cap)','(cl : '+cls+')').replace('  obtain ⟨f,hf,hm⟩ := classify26 cap z hz','  obtain ⟨f,bd,inj,lk,hm⟩ := cl z hz.1 hz.2\n  have hf : Iso f := ⟨bd,inj,lk⟩')
 ending=clean(r('Close')[r('Close').index('open Q6TwoAxis Q6TwoAxis.Pair26 Cert26.L'):])
-ending=ending[:ending.index('private def')]+f'theorem OMA.solution : {ns}.H2 := by\n  intro cl a b c'+ending.split('  intro a b c')[1].replace('scene (from_cap hc)','scene cl')
+ending=ending[:ending.index('private def')]+f'theorem OMA.solution : {ns}.H2 := by\n  intro cl edge ord a b c'+ending.split('  intro a b c')[1].replace('scene (from_cap hc)','scene cl')
 lit=pack(' '.join(m for m in rorder if m.startswith('LitM'))) if False else pack(' '.join(m for m in P('order.txt').read_text().split() if m.startswith('LitM')))
 write('End',head(ns)+s+lit+ending)
 write('LocalScene','import Base\n'+s+'#print axioms Q6TwoAxis.Pair26.scene\n')
