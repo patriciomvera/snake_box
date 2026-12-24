@@ -3124,8 +3124,6 @@ theorem Graph.reject (g : Graph u w v) (avoid : ¬ Supported v)
   exact g.noSmall m fit _ h
 end Cert26.I
 namespace Cert26.I
-abbrev Entry := Nat × Nat × Nat × Nat
-def test (x : Entry) := result x.1 x.2.1 x.2.2.1 x.2.2.2
 end Cert26.I
 noncomputable section
 open scoped Classical
@@ -3844,10 +3842,10 @@ theorem get (d h : Nat) (lab : (d,h) ∈ (labels26)) :
   exact ⟨a,b,c,i,code,List.all_eq_true.mp ok _ mem⟩
 end Cert26.I
 open Cert26 Cert26.I
-set_option maxRecDepth 30000 in
 open Q6TwoAxis Q6TwoAxis.Pair26 Q6TwoAxis.Pair26.Solo
+set_option maxRecDepth 30000 in
 theorem validate : ValidRows labels26 := by
-  intro adj p hp S U
+  intro p hp S U
   obtain ⟨d,h,dis,i,code,yes⟩ := Cert26.I.get p.1 p.2 hp
   obtain ⟨hit,proof⟩ := Bool.and_eq_true_iff.mp yes
   refine ⟨d,h,dis,i,hit,?_⟩
