@@ -5767,7 +5767,7 @@ def stems := front 7 (starting l6,startAvailable l6)
 end C3Rank12
 end
 section
-namespace Slice3
+namespace FastBand
 open SFE SPL SPP SFS SnakeForestCert SnakeForestJointBudget SnakeInteriorFast
   SnakePairPrunedFirst SnakePairUnfoldedRight C3Rank12 C3Rows SnakePairParity
 theorem relax {a b v : Nat} (h : a ≤ b)
@@ -5782,42 +5782,142 @@ theorem relax {a b v : Nat} (h : a ≤ b)
     · rw [if_neg (by omega)] at hi
       simp only [Bool.and_eq_true,decide_eq_true_eq] at hi ⊢
       omega
-def slice (lo hi : Nat) : Nat → State → Nat → List Nat
-| 0,_,_ => []
-| k+1,s,av =>
-  if lo ≤ k+1 && jointBudget l6 24 (s.selected ||| s.free) &&
-      extraBudget l6 lo av && enoughFast l6 lo av then
-    let hit := if k+1 ≤ hi then eM l6 (k+1) 24 0 s av else []
-    hit ++ (next l6 s).flatMap (fun t => slice lo hi k t (xS l6 t.x av))
-  else []
+open SnakePairTail SnakePairSecond LeftToSolvePilot
+def visit (p : Nat → Bool) : Nat → Nat → Bool
+| 0,m => m == 0
+| k+1,m => m == 0 || (p m.log2 && visit p k (m ^^^ oneBit m.log2))
+
+def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
+set_option maxHeartbeats 800000000 in
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
+  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+def freeAfter (x f : Nat) := f &&& (l6.all ^^^ packedAdj x)
+theorem visit_ok {p : Nat → Bool} {k m z : Nat}
+    (h : visit p k m = true) (b : m.testBit z = true) : p z = true := by
+  induction k generalizing m with
+  | zero => simp [visit] at h; simp [h] at b
+  | succ k ih =>
+    have nz : m ≠ 0 := by intro e; simp [e] at b
+    rw [visit,beq_eq_false_iff_ne.mpr nz,Bool.false_or,Bool.and_eq_true] at h
+    by_cases e : m.log2 = z
+    · exact e ▸ h.1
+    · exact ih h.2 (by simp [Nat.testBit_xor,oneBitTest,e,b])
+
+
+open SnakePairPrunedFirst SnakePairUnfoldedRight
+def light (rows : List Nat) : Nat → Nat → Nat → Nat → Bool
+| 0,x,_,v => rows.contains (v ||| oneBit x)
+| k+1,x,f,v =>
+  if permit l6 (k+1) x f then
+    visit (fun y => light rows k y (freeAfter x f) (v ||| oneBit x)) 6 (f &&& packedAdj x)
+  else true
+
+theorem light_ok {rows : List Nat} {x f k v m : Nat} (hx : x < 64)
+    (h : m ∈ SFE.sideMasks l6 k x f) (ck : light rows k x f v = true) :
+    v ||| m ∈ rows := by
+  induction k generalizing x f v m with
+  | zero =>
+    simp [SFE.sideMasks] at h
+    subst m
+    exact List.contains_iff_mem.mp ck
+  | succ k ih =>
+    rw [SFE.sideMasks] at h
+    split at h
+    · rename_i g
+      rw [light,if_pos g] at ck
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp h
+      obtain ⟨i,hi,eq⟩ := List.mem_filterMap.mp ht
+      dsimp only at eq
+      split at eq
+      · rename_i free
+        simp only [Option.some.injEq] at eq
+        subst t
+        obtain ⟨b,hb,rfl⟩ := List.mem_map.mp u
+        have dim : i < 6 := List.mem_range.mp hi
+        let y := x ^^^ 2^i
+        have hy : y < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) dim)
+        have adj : l6.adj[x]!.testBit y = true := by
+          rw [← configure6_exact]
+          exact (neighbors_exact hx).trans (List.any_eq_true.mpr ⟨i,List.mem_range.mpr dim,by simp [y,Nat.shiftLeft_eq]⟩)
+        have fy : (f &&& packedAdj x).testBit y = true := by
+          rw [exactAdj _ hx,Nat.testBit_and,adj,Bool.and_true]; exact free
+        have child := visit_ok ck fy
+        rw [freeAfter,exactAdj _ hx] at child
+        rw [← Nat.or_assoc]
+        exact ih hy hb child
+      · simp at eq
+    · simp at h
+
+def lights (rows : List Nat) (r a v : Nat) :=
+  visit (fun z => light rows r z (a &&& (l6.all ^^^ oneBit z)) v) 64 a
+theorem lights_ok {rows : List Nat} {r a v b : Nat} (h : b ∈ SFE.companions l6 r a)
+    (ck : lights rows r a v = true) : v ||| b ∈ rows := by
+  obtain ⟨z,hz,g⟩ := List.mem_flatMap.mp h
+  split at g
+  · rename_i bit
+    exact light_ok (List.mem_range.mp hz) g (visit_ok (p:=fun z => light rows r z (a &&& (l6.all ^^^ oneBit z)) v) ck bit)
+  · simp at g
+
+def avail (y a : Nat) := a &&& (l6.all ^^^ (packedAdj y ||| oneBit y))
+def band (lo hi : Nat) (rows : List Nat) : Nat → Nat → Nat → Nat → Nat → Bool
+| 0,_,_,_,_ => true
+| k+1,x,f,v,a =>
+  if jointBudget l6 24 (v ||| f) && extraBudget l6 lo a && enoughFast l6 lo a then
+    (if k+1 ≤ hi ∧ extraBudget l6 (k+1) a && enoughFast l6 (k+1) a then
+       lights rows (k+1) a v
+     else true) &&
+    (if lo ≤ k then visit (fun y => band lo hi rows k y (freeAfter x f)
+      (v ||| oneBit y) (avail y a)) 6 (f &&& packedAdj x) else true)
+  else true
 set_option maxHeartbeats 600000000 in
-theorem collects {r n lo hi : Nat} (hr : lo ≤ r ∧ r ≤ hi) (pos : 0 < r) (s : State) (a m : Nat)
-    (h : m ∈ eM l6 r 24 n s a) : m ∈ slice lo hi (r+n) s a := by
+theorem sound {r n lo hi : Nat} {rows : List Nat} (hr : lo ≤ r ∧ r ≤ hi) (pos : 0 < r) (s : State) (a m : Nat)
+    (hx : s.x < 64) (h : m ∈ eM l6 r 24 n s a)
+    (ck : band lo hi rows (r+n) s.x s.free s.selected a = true) : m ∈ rows := by
   induction n generalizing s a with
   | zero =>
-    rw [Nat.add_zero]
     cases r with
     | zero => omega
     | succ r =>
-      have gate : jointBudget l6 24 (s.selected ||| s.free) = true ∧ extraBudget l6 (r+1) a = true ∧ enoughFast l6 (r+1) a = true := by
-        rw [eM] at h
-        split at h
-        · rename_i g; simp only [Bool.and_eq_true] at g; exact ⟨g.1.1,g.1.2,g.2⟩
-        · simp at h
-      have ok := relax hr.1 gate.2.1 gate.2.2
-      rw [slice,if_pos (by simp [hr.1,gate.1,ok]),if_pos hr.2]
-      exact List.mem_append_left _ h
+      rw [eM] at h
+      split at h
+      · rename_i g
+        simp only [Bool.and_eq_true] at g
+        have ok := relax hr.1 g.1.2 g.2
+        rw [Nat.add_zero,band,if_pos (by simp [g.1.1,ok]),if_pos (by simp [hr.2,g.1.2,g.2])] at ck
+        obtain ⟨b,hb,rfl⟩ := List.mem_map.mp h
+        exact lights_ok hb (Bool.and_eq_true_iff.mp ck).1
+      · simp at h
   | succ n ih =>
     rw [eM] at h
     split at h
     · rename_i g
       simp only [Bool.and_eq_true] at g
       have ok := relax hr.1 g.1.1.1 g.1.1.2
-      obtain ⟨t,ht,hm⟩ := List.mem_flatMap.mp h
-      rw [Nat.add_succ,slice,if_pos (by simp [show lo ≤ r+n+1 by omega,g.2,ok])]
-      exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨t,ht,ih t _ hm⟩)
+      rw [Nat.add_succ,band,if_pos (by simp [g.2,ok]),if_pos (show lo ≤ r+n by omega)] at ck
+      obtain ⟨t,ht,u⟩ := List.mem_flatMap.mp h
+      obtain ⟨i,hi0,eq⟩ := List.mem_filterMap.mp ht
+      dsimp only at eq
+      split at eq
+      · rename_i free
+        simp only [Option.some.injEq] at eq
+        subst t
+        have dim : i < 6 := Nat.lt_of_lt_of_le (List.mem_range.mp hi0) (Nat.min_le_left _ _)
+        let y := s.x ^^^ 2^i
+        have hy : y < 64 := Nat.xor_lt_two_pow (n:=6) hx (Nat.pow_lt_pow_right (by decide) dim)
+        have adj : l6.adj[s.x]!.testBit y = true := by
+          rw [← configure6_exact]
+          exact (neighbors_exact hx).trans (List.any_eq_true.mpr ⟨i,List.mem_range.mpr dim,by simp [y,Nat.shiftLeft_eq]⟩)
+        have fy : (s.free &&& packedAdj s.x).testBit y = true := by
+          rw [exactAdj _ hx,Nat.testBit_and,adj,Bool.and_true]; exact free
+
+        have child := visit_ok (Bool.and_eq_true_iff.mp ck).2 fy
+        rw [freeAfter,exactAdj _ hx] at child
+        rw [avail,exactAdj _ hy] at child
+        exact ih _ _ hy u child
+      · simp at eq
     · simp at h
-end Slice3
+end FastBand
+
 end
 section
 open SPP SPL SnakePairTail SnakePairSecond SnakePairParity SnakePairCounts SnakeCross3PortColor
@@ -5899,7 +5999,7 @@ section
 namespace Dispatch3
 open SnakeCross3PortColor SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12 C3Affine DepthNine
 abbrev Row := DepthNine.Entry
-def pass (e : Row) := (Slice3.slice 7 9 15 e.1.1 e.1.2).all e.2.contains
+def pass (e : Row) := FastBand.band 7 9 e.2 15 e.1.1.x e.1.1.free e.1.1.selected e.1.2
 def e0 : Row := ((⟨31,16140777043239632896,2684383435,5⟩,6917405006250639360),[4856724488349577419,5849628585404428491,5849767123869528267,5885094432469971147,5885232970935070923,4714858901080666315,4714861100103921867,5991630512115183819,15073000622124986571,15138295120140726475,15138302816722120907,15140546902774542539,15140554599355936971])
 def e1 : Row := ((⟨25,16140777043239632896,570454219,5⟩,15996661855012782080),[10456948423847604427,10456950622870859979,14996576848119623883,14996576848237064395,14996579047142879435,14996579047260319947,15106214667380617419,15140694235201958091])
 def e2 : Row := ((⟨21,16140777043239632896,538996939,5⟩,16131769843983843328),[10634841519631397067,15138435649326313675,15138435649443754187,15140687431960129739,15140687432077570251,15174323708856922315,15174323708974362827,15174331405438316747,15174331405555757259])
@@ -7858,6 +7958,9 @@ set_option maxRecDepth 50000 in
 theorem linked : (bundle.flatMap Prod.snd).all available.contains = true := by decide +kernel
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
+theorem xsSmall : bundle.all (fun e => decide (e.1.1.x < 64)) = true := by decide +kernel
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
 theorem checkedBlock  {s : Nat} (hs : 7 ≤ s ∧ s ≤ 9) : C3Banks.Ranked 24 s := by
   have cert : bundle.all pass = true :=
     (coverAtStep coverAt0 (coverAtStep coverAt1 (coverAtStep coverAt2 (coverAtStep coverAt3 (coverAtStep coverAt4 (coverAtStep coverAt5 (coverAtStep coverAt6 (coverAtStep coverAt7 (coverAtStep coverAt8 (coverAtStep coverAt9 (coverAtStep coverAt10 (coverAtStep coverAt11 (coverAtStep coverAt12 (coverAtStep coverAt13 (coverAtStep coverAt14 (coverAtStep coverAt15 (coverAtStep coverAt16 (coverAtStep coverAt17 (coverAtStep coverAt18 (coverAtStep coverAt19 (coverAtStep coverAt20 (coverAtStep coverAt21 (coverAtStep coverAt22 (coverAtStep coverAt23 (coverAtStep coverAt24 (coverAtStep coverAt25 (coverAtStep coverAt26 (coverAtStep coverAt27 (coverAtStep coverAt28 (coverAtStep coverAt29 (coverAtStep coverAt30 (coverAtStep coverAt31 (coverAtStep coverAt32 (coverAtStep coverAt33 (coverAtStep coverAt34 (coverAtStep coverAt35 (coverAtStep coverAt36 (coverAtStep coverAt37 (coverAtStep coverAt38 (coverAtStep coverAt39 (coverAtStep coverAt40 (coverAtStep coverAt41 (coverAtStep coverAt42 (coverAtStep coverAt43 (coverAtStep coverAt44 (coverAtStep coverAt45 (coverAtStep coverAt46 (coverAtStep coverAt47 (coverAtStep coverAt48 (coverAtStep coverAt49 (coverAtStep coverAt50 (coverAtStep coverAt51 (coverAtStep coverAt52 (coverAtStep coverAt53 (coverAtStep coverAt54 (coverAtStep coverAt55 (coverAtStep coverAt56 (coverAtStep coverAt57 (coverAtStep coverAt58 (coverAtStep coverAt59 (coverAtStep coverAt60 (coverAtStep coverAt61 (coverAtStep coverAt62 (coverAtStep coverAt63 (coverAtStep coverAt64 (coverAtStep coverAt65 (coverAtStep coverAt66 (coverAtStep coverAt67 (coverAtStep coverAt68 (coverAtStep coverAt69 (coverAtStep coverAt70 (coverAtStep coverAt71 (coverAtStep coverAt72 (coverAtStep coverAt73 (coverAtStep coverAt74 (coverAtStep coverAt75 (coverAtStep coverAt76 (coverAtStep coverAt77 (coverAtStep coverAt78 (coverAtStep coverAt79 (coverAtStep coverAt80 (coverAtStep coverAt81 (coverAtStep coverAt82 (coverAtStep coverAt83 (coverAtStep coverAt84 (coverAtStep coverAt85 (coverAtStep coverAt86 (coverAtStep coverAt87 (coverAtStep coverAt88 (coverAtStep coverAt89 (coverAtStep coverAt90 (coverAtStep coverAt91 (coverAtStep coverAt92 (coverAtStep coverAt93 (coverAtStep coverAt94 (coverAtStep coverAt95 (coverAtStep coverAt96 (coverAtStep coverAt97 (coverAtStep coverAt98 (coverAtStep coverAt99 (coverAtStep coverAt100 (coverAtStep coverAt101 (coverAtStep coverAt102 (coverAtStep coverAt103 (coverAtStep coverAt104 (coverAtStep coverAt105 (coverAtStep coverAt106 (coverAtStep coverAt107 (coverAtStep coverAt108 (coverAtStep coverAt109 (coverAtStep coverAt110 (coverAtStep coverAt111 (coverAtStep coverAt112 (coverAtStep coverAt113 (coverAtStep coverAt114 (coverAtStep coverAt115 (coverAtStep coverAt116 (coverAtStep coverAt117 (coverAtStep coverAt118 (coverAtStep coverAt119 (coverAtStep coverAt120 (coverAtStep coverAt121 (coverAtStep coverAt122 (coverAtStep coverAt123 (coverAtStep coverAt124 (coverAtStep coverAt125 (coverAtStep coverAt126 (coverAtStep coverAt127 (coverAtStep coverAt128 (coverAtStep coverAt129 (coverAtStep coverAt130 (coverAtStep coverAt131 (coverAtStep coverAt132 (coverAtStep coverAt133 (coverAtStep coverAt134 (coverAtStep coverAt135 (coverAtStep coverAt136 (coverAtStep coverAt137 (coverAtStep coverAt138 (coverAtStep coverAt139 (coverAtStep coverAt140 (coverAtStep coverAt141 (coverAtStep coverAt142 (coverAtStep coverAt143 (coverAtStep coverAt144 (coverAtStep coverAt145 (coverAtStep coverAt146 (coverAtStep coverAt147 (coverAtStep coverAt148 (coverAtStep coverAt149 (coverAtStep coverAt150 (coverAtStep coverAt151 (coverAtStep coverAt152 (coverAtStep coverAt153 (coverAtStep coverAt154 (coverAtStep coverAt155 (coverAtStep coverAt156 (coverAtStep coverAt157 (coverAtStep coverAt158 (coverAtStep coverAt159 (coverAtStep coverAt160 (coverAtStep coverAt161 (coverAtStep coverAt162 (coverAtStep coverAt163 (coverAtStep coverAt164 (coverAtStep coverAt165 (coverAtStep coverAt166 (coverAtStep coverAt167 (coverAtStep coverAt168 (coverAtStep coverAt169 (coverAtStep coverAt170 (coverAtStep coverAt171 (coverAtStep coverAt172 (coverAtStep coverAt173 (coverAtStep coverAt174 (coverAtStep coverAt175 (coverAtStep coverAt176 (coverAtStep coverAt177 (coverAtStep coverAt178 (coverAtStep coverAt179 (coverAtStep coverAt180 (coverAtStep coverAt181 (coverAtStep coverAt182 (coverAtStep coverAt183 (coverAtStep coverAt184 (coverAtStep coverAt185 (coverAtStep coverAt186 (coverAtStep coverAt187 (coverAtStep coverAt188 (coverAtStep coverAt189 (coverAtStep coverAt190 (coverAtStep coverAt191 (coverAtStep coverAt192 (coverAtStep coverAt193 (coverAtStep coverAt194 (coverAtStep coverAt195 (coverAtStep coverAt196 (coverAtStep coverAt197 (coverAtStep coverAt198 (coverAtStep coverAt199 (coverAtStep coverAt200 (coverAtStep coverAt201 (coverAtStep coverAt202 (coverAtStep coverAt203 (coverAtStep coverAt204 (coverAtStep coverAt205 (coverAtStep coverAt206 (coverAtStep coverAt207 (coverAtStep coverAt208 (coverAtStep coverAt209 (coverAtStep coverAt210 (coverAtStep coverAt211 (coverAtStep coverAt212 (coverAtStep coverAt213 (coverAtStep coverAt214 (coverAtStep coverAt215 (coverAtStep coverAt216 (coverAtStep coverAt217 (coverAtStep coverAt218 (coverAtStep coverAt219 (coverAtStep coverAt220 (coverAtStep coverAt221 (coverAtStep coverAt222 (coverAtStep coverAt223 (coverAtStep coverAt224 (coverAtStep coverAt225 (coverAtStep coverAt226 (coverAtStep coverAt227 (coverAtStep coverAt228 (coverAtStep coverAt229 (coverAtStep coverAt230 (coverAtStep coverAt231 (coverAtStep coverAt232 (coverAtStep coverAt233 (coverAtStep coverAt234 (coverAtStep coverAt235 (coverAtStep coverAt236 (coverAtStep coverAt237 (coverAtStep coverAt238 (coverAtStep coverAt239 (coverAtStep coverAt240 (coverAtStep coverAt241 (coverAtStep coverAt242 (coverAtStep coverAt243 (coverAtStep coverAt244 (coverAtStep coverAt245 (coverAtStep coverAt246 (coverAtStep coverAt247 (coverAtStep coverAt248 (coverAtStep coverAt249 (coverAtStep coverAt250 (coverAtStep coverAt251 (coverAtStep coverAt252 (coverAtStep coverAt253 (coverAtStep coverAt254 (coverAtStep coverAt255 (coverAtStep coverAt256 (coverAtStep coverAt257 (coverAtStep coverAt258 (coverAtStep coverAt259 (coverAtStep coverAt260 (coverAtStep coverAt261 (coverAtStep coverAt262 (coverAtStep coverAt263 (coverAtStep coverAt264 (coverAtStep coverAt265 (coverAtStep coverAt266 (coverAtStep coverAt267 (coverAtStep coverAt268 (coverAtStep coverAt269 (coverAtStep coverAt270 (coverAtStep coverAt271 (coverAtStep coverAt272 (coverAtStep coverAt273 (coverAtStep coverAt274 (coverAtStep coverAt275 (coverAtStep coverAt276 (coverAtStep coverAt277 (coverAtStep coverAt278 (coverAtStep coverAt279 (coverAtStep coverAt280 (coverAtStep coverAt281 (coverAtStep coverAt282 (coverAtStep coverAt283 (coverAtStep coverAt284 (coverAtStep coverAt285 (coverAtStep coverAt286 (coverAtStep coverAt287 (coverAtStep coverAt288 (coverAtStep coverAt289 (coverAtStep coverAt290 (coverAtStep coverAt291 (coverAtStep coverAt292 (coverAtStep coverAt293 (coverAtStep coverAt294 (coverAtStep coverAt295 (coverAtStep coverAt296 (coverAtStep coverAt297 (coverAtStep coverAt298 (coverAtStep coverAt299 (coverAtStep coverAt300 (coverAtStep coverAt301 (coverAtStep coverAt302 (coverAtStep coverAt303 (coverAtStep coverAt304 (coverAtStep coverAt305 (coverAtStep coverAt306 (coverAtStep coverAt307 (coverAtStep coverAt308 (coverAtStep coverAt309 (coverAtStep coverAt310 (coverAtStep coverAt311 (coverAtStep coverAt312 (coverAtStep coverAt313 (coverAtStep coverAt314 (coverAtStep coverAt315 (coverAtStep coverAt316 (coverAtStep coverAt317 (coverAtStep coverAt318 (coverAtStep coverAt319 (coverAtStep coverAt320 (coverAtStep coverAt321 (coverAtStep coverAt322 (coverAtStep coverAt323 (coverAtStep coverAt324 (coverAtStep coverAt325 (coverAtStep coverAt326 (coverAtStep coverAt327 (coverAtStep coverAt328 (coverAtStep coverAt329 (coverAtStep coverAt330 (coverAtStep coverAt331 (coverAtStep coverAt332 (coverAtStep coverAt333 (coverAtStep coverAt334 (coverAtStep coverAt335 (coverAtStep coverAt336 (coverAtStep coverAt337 (coverAtStep coverAt338 (coverAtStep coverAt339 (coverAtStep coverAt340 (coverAtStep coverAt341 (coverAtStep coverAt342 (coverAtStep coverAt343 (coverAtStep coverAt344 (coverAtStep coverAt345 (coverAtStep coverAt346 (coverAtStep coverAt347 (show ([] : List (Row)).all pass = true from rfl)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
@@ -7870,9 +7973,10 @@ theorem checkedBlock  {s : Nat} (hs : 7 ≤ s ∧ s ≤ 9) : C3Banks.Ranked 24 s
   obtain ⟨w,hw,u⟩ := DepthNine.reach s 9 start m hm
   rw [selected] at hw
   obtain ⟨e,he,rfl⟩ := List.mem_map.mp hw
-  have check := Slice3.collects hs (by omega) _ _ _ u
-  rw [show s+(15-s)=15 by omega] at check
-  have found : m ∈ e.2 := List.contains_iff_mem.mp (List.all_eq_true.mp (List.all_eq_true.mp cert e he) m check)
+  have hx : e.1.1.x < 64 := of_decide_eq_true (List.all_eq_true.mp xsSmall e he)
+  have found : m ∈ e.2 := FastBand.sound hs (by omega) _ _ _ hx u (by
+    rw [show s+(15-s)=15 by omega]
+    exact List.all_eq_true.mp cert e he)
   have hm' : m ∈ available := List.contains_iff_mem.mp (List.all_eq_true.mp linked m (List.mem_flatMap.mpr ⟨e,he,found⟩))
   have donor : ∀ v ∈ donors, ∀ X Y Z, Marked 24 s v X Y Z → LightExcluded s 24 v X Y Z := by
     intro v hv X Y Z h
