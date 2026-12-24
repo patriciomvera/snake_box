@@ -1219,16 +1219,16 @@ theorem drops {a b i : Nat} (hi : i < 64) :
   change ((a &&& (2^64-1)) &&& ((2^64-1) ^^^ b)).testBit i = true ↔ _
   rw [Nat.testBit_and,Nat.testBit_and,Nat.testBit_xor,Nat.testBit_two_pow_sub_one]; simp [hi]
 def reached (m : Nat) (c : Nat × Nat × Nat) := (m &&& c.1) ||| c.2.1
-def over (m : Nat) (c : Nat × Nat × Nat) := (m &&& c.2.1) ||| c.2.2
+def overCap25 (m : Nat) (c : Nat × Nat × Nat) := (m &&& c.2.1) ||| c.2.2
 theorem reached_ok (m x i : Nat) (hi : i < 64) :
     (reached m (counts x)).testBit i ↔ budget m i ≤ deg x i := by
   obtain ⟨a,b,_⟩ := counts_ok x i hi
   simp only [reached,Nat.testBit_or,Nat.testBit_and,Bool.or_eq_true,Bool.and_eq_true,a,b,budget]
   cases m.testBit i <;> simp ; omega
 theorem over_ok (m x i : Nat) (hi : i < 64) :
-    (over m (counts x)).testBit i ↔ budget m i < deg x i := by
+    (overCap25 m (counts x)).testBit i ↔ budget m i < deg x i := by
   obtain ⟨_,a,b⟩ := counts_ok x i hi
-  simp only [over,Nat.testBit_or,Nat.testBit_and,Bool.or_eq_true,Bool.and_eq_true,a,b,budget]
+  simp only [overCap25,Nat.testBit_or,Nat.testBit_and,Bool.or_eq_true,Bool.and_eq_true,a,b,budget]
   cases m.testBit i <;> simp <;> omega
 
 def shrink (m l h : Nat) :=
@@ -1267,7 +1267,7 @@ theorem tint_ok (i : Nat) (hi : i < 64) (c : Bool) : (tint c).testBit i ↔ shad
   exact t ⟨i,hi⟩ c
 
 def owing (m l h : Nat) := dropBits l (reached m (counts h))
-def needy (m l h : Nat) := dropBits l (over m (counts h))
+def needy (m l h : Nat) := dropBits l (overCap25 m (counts h))
 def bill (q : Nat) (c : Bool) := q &&& tint c
 def once (q : Nat) := q &&& (q-1) == 0
 def urgent (m l h : Nat) :=
@@ -1486,7 +1486,7 @@ theorem quotaRound (p : ValidPair m v b z) (fit : Fits v l h) (c : Bool) :
 def safe (m l h : Nat) : Bool :=
   let q := owing m l h
   once (bill q true) && once (bill q false) &&
-    (l &&& over m (counts l)) == 0 &&
+    (l &&& overCap25 m (counts l)) == 0 &&
     dropBits (dropBits l m) (counts h).1 == 0
 
 theorem safe_ok (p : ValidPair m v b z) (fit : Fits v l h) : safe m l h := by
