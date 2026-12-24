@@ -111,9 +111,9 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42133 | verified | 41356213b14c9abd0f1ddd9c51ad45f8635f184f46856fe88391020c743fd97b |
 | even4_delivery42134 | verified | 3bf0af9078ee8422baf34308be728153c6e062705f521e00396e81ca6b0664a5 |
 | even4_delivery4214 | verified | 467b4b4542464369f164ced3174a25e10aeeade04bb46e2d9b26e295ef41495e |
-| even4_delivery422 | pending | ca0f0b5d2d253dc84e322e3e4b6f61e0cf492ab3599cf17bf81331ca9985f6a3 |
+| even4_delivery422 | verified | ca0f0b5d2d253dc84e322e3e4b6f61e0cf492ab3599cf17bf81331ca9985f6a3 |
 | even4_delivery4221 | pending | c47dc4550d93034d3d63808ceb5bbf886ce40892b0d2420c12deacc55a3ee952 |
-| even4_delivery42211 | pending | 4915d3cd7d1bb27cf500a1707c1f4c4066fb5576c9042e58214deff687ee8988 |
+| even4_delivery42211 | verified | 4915d3cd7d1bb27cf500a1707c1f4c4066fb5576c9042e58214deff687ee8988 |
 | even4_delivery422111 | pending | bc3db51734deb52c6122ec9743ae5ae522e198ee4b908d829aee5c09a32492df |
 | even4_delivery422112 | pending | 44b4cab777e192ffb698eeb908b90b84ed6bbc590f1451b61de662695b435a34 |
 | even4_delivery422113 | pending | b459bdb66fb396e6248e7f20c1961c6a18881adb9ff3491780550a949ae4cd56 |
@@ -124,8 +124,8 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery422114 | pending | 9d5062205f3714c243a50f7d6c578f823ec1486ce59bad53a0064e03fd2eb96e |
 | even4_delivery42212 | verified | 9a970eab04d6cdd9317a8cbe8574f959055edb993db7f7eb9bae87ff7abc7e66 |
 | even4_delivery42213 | pending | 0748d0a1d83c06e48709fc615412b10349719c98ad6c69c624aebcfd543e9040 |
-| even4_delivery422131 | pending | 3e075b349ef216ca3c3361b186e90131362f111dc4c680851482d23e86347d12 |
-| even4_delivery422132 | pending | b40dd45ca480f42cfa826271ca0762fcfca1c91358f6557c16491bd0f69b4b12 |
+| even4_delivery422131 | verified | 3e075b349ef216ca3c3361b186e90131362f111dc4c680851482d23e86347d12 |
+| even4_delivery422132 | verified | b40dd45ca480f42cfa826271ca0762fcfca1c91358f6557c16491bd0f69b4b12 |
 | even4_delivery422133 | verified | ae79c02d169667f30440b5e9a1044c00def1c11426a74974d31872f8bb95ed47 |
 | even4_delivery422134 | pending | 133aa11369b053f69c3c0955bff5fc280cda6fdbe6665c5b10c26bcda3dc467b |
 | even4_delivery42214 | pending | f480eacb5fb3b597afafc16537ee2f3c8a03c105668724a39f27c4e998bf38b1 |
@@ -133,7 +133,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery42221 | pending | c4840f9a1a0df56d77a8870e3d4f848d5d6af751e8a6548d0f1fcd7ccac5e293 |
 | even4_delivery422211 | pending | 223ab33fa4d046b4d58d7d2f37c8cd18e378ba2e9146770bf0cba5df24a36144 |
 | even4_delivery422212 | pending | cad6cd3e8da9468fe82a026b268f90ce5b3733f5434af410a365c3f793756021 |
-| even4_delivery422213 | pending | 248b63cdd629af7618cf6ea1c963dff28b22d058581543496424b1808b8f3976 |
+| even4_delivery422213 | verified | 248b63cdd629af7618cf6ea1c963dff28b22d058581543496424b1808b8f3976 |
 | even4_delivery422214 | pending | 69e8cffe59a1ee975864c5ece425817120485a784c7e9cedff8b2d3ae3f75573 |
 | even4_delivery42222 | pending | be55cda90abb5c0d5989ae0907ebd335736299eaa705cc1fd09dc0d5b7a71933 |
 | even4_delivery42223 | pending | 2b0fbce746671e557918b97f03bbac8fb165ae7d3dc18c03b87e66d2058111db |
