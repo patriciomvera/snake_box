@@ -772,7 +772,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery424211341314 | verified | 1af1e2266ae6be1e38ed17608115556dc8b3c606e4f995463c1c6e49a56501ad |
 | even4_delivery42421134132 | verified | f2ae77843d582db35ea4bc5b26be738720700095b8eba9bc1c71587d0ac039a4 |
 | even4_delivery424211341321 | verified | 4b6d53c4a0a93538a23a584bb55d7f777e82b6c6fb988c74ec074cfa08ebc730 |
-| even4_delivery424211341322 | pending | 3dc663d24afddf9fc968e7cea331811ff157981c69ddad8c3cf6612f1d9dbf57 |
+| even4_delivery424211341322 | verified | 3dc663d24afddf9fc968e7cea331811ff157981c69ddad8c3cf6612f1d9dbf57 |
 | even4_delivery424211341323 | verified | 30f06933d329ab76176d1965d317e0e35c1fcacff49a58e49ad38243ed82768a |
 | even4_delivery424211341324 | verified | 5154ef89339ebe541447baa07a807236edeb166f76015417edc15c3cf7f8e34f |
 | even4_delivery42421134133 | verified | cb2dc8d3ee2baaf1b979726487f6c721d4533dac59824a2300227d25332c31d4 |
@@ -781,7 +781,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery424211342 | verified | 7f85dbfeae60415d032ef7d9fe0dcb773b89fe59daaad42a3748c0d0e444fd16 |
 | even4_delivery4242113421 | verified | 32971009ebb7bbdf7e26a612bed157cc3afdba7b4406b3878c5737c6bb2eedfa |
 | even4_delivery42421134211 | verified | 3698098fe6f2ad603d963cecbb18eabc212eb38653bf2646b6c02e67a747bb86 |
-| even4_delivery42421134212 | pending | 81e6e17ccceed2e74c0867350731459fa502eeec37c4fc03739cdbd99bd611e5 |
+| even4_delivery42421134212 | verified | 81e6e17ccceed2e74c0867350731459fa502eeec37c4fc03739cdbd99bd611e5 |
 | even4_delivery42421134213 | verified | 1367f31afd299aa2a6ead1650760f39d4735fc9f492fd010ce2c3bc605f88a13 |
 | even4_delivery42421134214 | verified | 12272ca46fdd59b4e39678f0184f4def96e314c8991583a9fed2865db7bb8089 |
 | even4_delivery4242113422 | verified | 9c28d40f0debb3c674a13ba49c21b0b4dd0fc8619a33bee7447a78414bfbe466 |
@@ -790,7 +790,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery42421134232 | verified | ffb8d617a9afddc3827613c00d8738deffdf83fdfd5706ea7f6c69102d7562a2 |
 | even4_delivery42421134233 | verified | d6e69aab5732fbd86d811c5f8cd751772c4f581d3f34983f44a883f04c40cf33 |
 | even4_delivery42421134234 | verified | 24e44823f15c5bb234559b6c8cde3bd1293d1d2df667c4f9bd089639f607bff0 |
-| even4_delivery4242113424 | pending | 02edd0072114db384fa20194e1d7ddf1406cbb7b0992693088e8d61780afd7a7 |
+| even4_delivery4242113424 | verified | 02edd0072114db384fa20194e1d7ddf1406cbb7b0992693088e8d61780afd7a7 |
 | even4_delivery424211343 | verified | 4cd3ed1f9645df12041bf300888fd3d73f3f33eb4637ad2bd2e065a770a92c98 |
 | even4_delivery4242113431 | verified | ec994cdd548a3759ab809c2bc12f213b1d45df573921975226638fadf2301623 |
 | even4_delivery42421134311 | verified | 3feb881aaf4b1b50c0115e4b89d5053f4b0c6178be6e53013d5483b7a9ebf3a9 |
@@ -827,10 +827,10 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery42421134422 | pending | 4bffb98e7e4991202a3b1921af9c672b834c807a87a6bedff95d70bc0abbd535 |
 | even4_delivery42421134423 | pending | a03fe53430c547339b7a3ed821d32bb2025c52dfb445a531da67921a89405b29 |
 | even4_delivery42421134424 | pending | 0b1ec4305316d0cfc36407d3adbd35f249dd3aedbe3375b2eccbd387adf0832d |
-| even4_delivery4242113443 | pending | 45b9ce95344bd39e981fba02ef8a11d5bd68b6944d0c217734a0dc571c2bf77c |
+| even4_delivery4242113443 | verified | 45b9ce95344bd39e981fba02ef8a11d5bd68b6944d0c217734a0dc571c2bf77c |
 | even4_delivery42421134431 | pending | 84faadb266d47e8b62353040e21575685daffa468ae586a57a868e537ffdb240 |
 | even4_delivery42421134432 | pending | 323357dea579146b2f167d097bdf489479cc2b78145c890773219b003572b8bf |
-| even4_delivery42421134433 | pending | 3defdd6cafe30e83c572453b50ff279dc1a4353a094c64afc694b1f867897a66 |
+| even4_delivery42421134433 | verified | 3defdd6cafe30e83c572453b50ff279dc1a4353a094c64afc694b1f867897a66 |
 | even4_delivery42421134434 | pending | c89e5b0744c56b389ad56331c1923ada8060295abf833950e55d2b863583f1e7 |
 | even4_delivery4242113444 | pending | 1f8e83a91306f822b569ff27ade15a17123ec90ff72883989e7a8b9b3f640339 |
 | even4_delivery4242114 | verified | d77a53781cb7fb3ec4889201572729959cee7562cd4ab81ff63b8c4216f0c4f1 |
