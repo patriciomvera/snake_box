@@ -17,10 +17,10 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | quota25_delivery11 | verified | 80412ffa4baf7dc41cc811ad38b73cc9c9dfe52d16f7867073d56b25a317a7be |
 | quota25_delivery12 | verified | 3384c638e8099ea43a18639b35b823d12b1729dc596e5de1e6e6129c98b80fa7 |
 | quota25_delivery121 | verified | 5b400b3ce6255b727b933b37b38fa6631fddd5aadb8b6a8254898b3a7fecbb13 |
-| quota25_delivery122 | pending | 03592d5e0e2ea61a2ccefcbd5a6387eeffcce2c5cfc8b131fd35da7a81e05fc4 |
-| quota25_delivery1221 | pending | 7f7ca830bb98078e4bfb218a537d016d2042d91d35131dfedbca5afdbeb6cfd5 |
+| quota25_delivery122 | verified | 03592d5e0e2ea61a2ccefcbd5a6387eeffcce2c5cfc8b131fd35da7a81e05fc4 |
+| quota25_delivery1221 | verified | 7f7ca830bb98078e4bfb218a537d016d2042d91d35131dfedbca5afdbeb6cfd5 |
 | quota25_delivery1222 | pending | 7573aac0c65c60a3b9a55106317009c07f714d5622da9303b2dc14b6470b1ece |
-| quota25_delivery1223 | pending | 617500d90498dc21557697f4f906667b95a036d5eea89abeb355f259a66a0ed3 |
+| quota25_delivery1223 | verified | 617500d90498dc21557697f4f906667b95a036d5eea89abeb355f259a66a0ed3 |
 | quota25_delivery1224 | pending | 158c8473fcd38be576cdd4e18f59fb657bb5d63fe2a95215775abeee4b19b31a |
 | quota25_delivery123 | verified | 4d203fd799fa032e48e6bc0233cdeb40bf32fdfcc10991ff3c251431db42aba5 |
 | quota25_delivery13 | verified | 97eb9a1e8534d04e59fac952cefae2f10d65831e8267f3874c74cee4e4f36c70 |
@@ -35,7 +35,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | quota25_delivery141 | verified | 99e5a58e5b39ab24e72bc96c83d3aaf2df2e30113de441f557893af4a767cf91 |
 | quota25_delivery142 | verified | 770ca862225375be3546e3daff3a07a0f955313924d3d8688e094ecce362188a |
 | quota25_delivery1421 | pending | 6b1ba314e4c6a8ab81356e47773799a9adcef0245c1402b7c8d9a98e51ad0179 |
-| quota25_delivery1422 | pending | 7080fa5c1ecdeddea20a214054752c5f458ec998e77b8511e90bf9383e583b00 |
+| quota25_delivery1422 | verified | 7080fa5c1ecdeddea20a214054752c5f458ec998e77b8511e90bf9383e583b00 |
 | quota25_delivery14221 | pending | 2988f527dc8ae1989ca3f7d4b21a5d15a5e80eae2b22f6130c4a803686055571 |
 | quota25_delivery14222 | pending | 1e7fd0a32f52170f5963dc3c99cb2ec13689ce16d3226b0d0341a6fc390e27a4 |
 | quota25_delivery14223 | pending | b2a01a5bbf5f782783f1f66c502e4b49bfc5ed1a7d1ab63e03e801c7596d4edf |
