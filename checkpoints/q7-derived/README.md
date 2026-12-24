@@ -2,7 +2,7 @@
 
 Base [96f3984](https://github.com/patriciomvera/snake_box/commit/96f3984c6f29315d685b85b17b41e3e50313b993) · [prior verdicts](../q7-twenty-ledger/ACTIONS.md) · [exact declarations and source hashes](obligations.json)
 
-**[Fixed ledger](FIXED.md) · 22/40 complete.** There are 18 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
+**[Fixed ledger](FIXED.md) · 23/40 complete.** There are 17 outstanding public IDs. Direct parent receipts replace their descendants without adding any credit.
 
 The previous run already discharged C7.H1.H1 and C7.H2.H1. Each is the missing-fork case under its own profile. Both all-forks cases remain separate. Counts track checks against pinned proposed parents. Upstream submission and merge are separate steps.
 
@@ -77,7 +77,7 @@ The [26-edge pair conditions](pair26/README.md) reuse the shared 27-edge proof. 
 
 ## Remaining source proofs
 
-All 18 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
+All 17 pending IDs have earlier local applications of private interfaces. Those imports cannot stand in for source-only proofs. A successful direct parent above does not change these totals.
 
 | Work | Distinct | IDs | First missing public proof |
 |---|---:|---:|---|
@@ -105,7 +105,7 @@ The [public ledger](#ledger) links each ID to its exact statement. The original 
 | [C2.H3.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.lean#L27) | C2.H3.H2 | Open |
 | [C3.H1.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L11) | C2.H2.H1 | [Proof accepted](accepted/C3.H1.H1/verdict.json) |
 | [C3.H1.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L22) | C3.H1.H2 | [Accepted bridge and four complete proofs](blocks24/) |
-| [C3.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L54) | C3.H1.H3 | Open |
+| [C3.H1.H3](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L54) | C3.H1.H3 | [Accepted bridge and four complete proofs](blocks24/) |
 | [C3.H1.H4](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean#L86) | C3.H1.H4 | [Accepted two-stage assembly](blocks24/SPLIT4.md) |
 | [C3.H2.H1](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L11) | C2.H2.H1 | [Proof accepted](accepted/C3.H2.H1/verdict.json) |
 | [C3.H2.H2](../q7-twenty/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean#L22) | C3.H2.H2 | Open |
