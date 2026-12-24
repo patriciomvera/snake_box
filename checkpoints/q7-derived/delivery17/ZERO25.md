@@ -1,3 +1,9 @@
+# Complete staged proof of C3.H2.H2
+
+Use audit17.py as in README.md to verify the 21 official receipts and generate the four ordered phases. All proofs use the standard limits. No exception or external Q5 bound is needed.
+
+The join uses classification, endpoint checks and transport. Endpoint groups contain 8, 7 and 7 targets. Normalization excludes zero flips by incidence counting. The one through four flip classes cover 224, 312, 1519 and 2473 archived rows, respectively. These rows serve one original proposition. Ancestors must land unchanged before submission.
+
 # Local checks for C3.H2.H2
 
 These five diagnostic sources use Linux Lean 4.33.1 with the pinned Mathlib cache. In an empty directory with just the five sources, run
