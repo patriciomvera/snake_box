@@ -1,0 +1,37 @@
+{
+  "revision": "8d255a3567ffe4bcf9c8c98b89d4d0f14e3f6d27",
+  "url": "https://github.com/patriciomvera/snake_box/actions/runs/51501851186/job/159162089208",
+  "inputs": {
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean": "14b955ff627b2d6afeeef3ed63c020e92c9d60987df919a12fee2bdec19b8478",
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean": "de4e3517b62b71352fd963d2e40dc7028b43b81212c6129d947ccaa4524c6aed"
+  },
+  "sha256": "26fb3200449404ee6c7127d22adf50df9d334ae534e7981169bad278d742d13b",
+  "artifact": 17733514348,
+  "digest": "sha256:21c34a807460db0a98da0cf7189b70606facb8a4ebec90a20ab3bc0ffc51caa6",
+  "peak_bytes": 9563947008,
+  "log": "Scope limit 12884901888\nScope sample 2387968 282443776\nOfficial repository base 26b4f6bc54ca49aa93a9f51111849daac01d9519\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean 14b955ff627b2d6afeeef3ed63c020e92c9d60987df919a12fee2bdec19b8478\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean de4e3517b62b71352fd963d2e40dc7028b43b81212c6129d947ccaa4524c6aed\ncheck times: lint=0.17 total=0.17\nScope sample 3395436544 3395878912\nScope sample 9563414528 9563947008\nScope sample 2942918656 9563947008\ncheck times: lint=0.16 prepare=0.15 stage=0.77 build=140.76 lean=6.39 audit=0.09 total=148.33\nClient exit 0\nUser time (seconds): 142.27\nElapsed (wall clock) time (h:mm:ss or m:ss): 3:31.77\nMaximum resident set size (kbytes): 13852608\nExit status: 0\nScope peak 9563947008\noom 0\noom_kill 0\noom_group_kill 0",
+  "verdict": {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+    "type": "reduction",
+    "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1",
+    "hypotheses": [
+      "let edge := fun x y : Fin 6 \u2192 Bool =>\n    \u2203 i : Fin 6, x i \u2260 y i \u2227 \u2200 j, j \u2260 i \u2192 x j = y j\n  \u2200 (s : Fin 52 \u2192 Bool) (q : Fin 52 \u2192 Fin 6 \u2192 Bool),\n    (\u2200 i j, s i = s j \u2192 q i = q j \u2192 i = j) \u2192\n    (\u2200 i j, ((s i = s j \u2227 edge (q i) (q j)) \u2228 (s i \u2260 s j \u2227 q i = q j)) \u2194\n       i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n    (\u2200 k, q 0 k = false) \u2192\n    \u2200 a b c d : Nat, (total : a+b+c+d = 48) \u2192 2 \u2264 b \u2192 2 \u2264 c \u2192\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true \u2192\n    a+c = 24 \u2192 min a c \u2264 min b d \u2192\n    1 \u2264 min a c \u2227 min a c \u2264 3 \u2192 False",
+      "let edge := fun x y : Fin 6 \u2192 Bool =>\n    \u2203 i : Fin 6, x i \u2260 y i \u2227 \u2200 j, j \u2260 i \u2192 x j = y j\n  \u2200 (s : Fin 52 \u2192 Bool) (q : Fin 52 \u2192 Fin 6 \u2192 Bool),\n    (\u2200 i j, s i = s j \u2192 q i = q j \u2192 i = j) \u2192\n    (\u2200 i j, ((s i = s j \u2227 edge (q i) (q j)) \u2228 (s i \u2260 s j \u2227 q i = q j)) \u2194\n       i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n    (\u2200 k, q 0 k = false) \u2192\n    \u2200 a b c d : Nat, (total : a+b+c+d = 48) \u2192 2 \u2264 b \u2192 2 \u2264 c \u2192\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true \u2192\n    a+c = 24 \u2192 min a c \u2264 min b d \u2192\n    4 \u2264 min a c \u2227 min a c \u2264 6 \u2192 False",
+      "let edge := fun x y : Fin 6 \u2192 Bool =>\n    \u2203 i : Fin 6, x i \u2260 y i \u2227 \u2200 j, j \u2260 i \u2192 x j = y j\n  \u2200 (s : Fin 52 \u2192 Bool) (q : Fin 52 \u2192 Fin 6 \u2192 Bool),\n    (\u2200 i j, s i = s j \u2192 q i = q j \u2192 i = j) \u2192\n    (\u2200 i j, ((s i = s j \u2227 edge (q i) (q j)) \u2228 (s i \u2260 s j \u2227 q i = q j)) \u2194\n       i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n    (\u2200 k, q 0 k = false) \u2192\n    \u2200 a b c d : Nat, (total : a+b+c+d = 48) \u2192 2 \u2264 b \u2192 2 \u2264 c \u2192\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true \u2192\n    a+c = 24 \u2192 min a c \u2264 min b d \u2192\n    7 \u2264 min a c \u2227 min a c \u2264 9 \u2192 False",
+      "let edge := fun x y : Fin 6 \u2192 Bool =>\n    \u2203 i : Fin 6, x i \u2260 y i \u2227 \u2200 j, j \u2260 i \u2192 x j = y j\n  \u2200 (s : Fin 52 \u2192 Bool) (q : Fin 52 \u2192 Fin 6 \u2192 Bool),\n    (\u2200 i j, s i = s j \u2192 q i = q j \u2192 i = j) \u2192\n    (\u2200 i j, ((s i = s j \u2227 edge (q i) (q j)) \u2228 (s i \u2260 s j \u2227 q i = q j)) \u2194\n       i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n    (\u2200 k, q 0 k = false) \u2192\n    \u2200 a b c d : Nat, (total : a+b+c+d = 48) \u2192 2 \u2264 b \u2192 2 \u2264 c \u2192\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true \u2192\n    a+c = 24 \u2192 min a c \u2264 min b d \u2192\n    10 \u2264 min a c \u2227 min a c \u2264 11 \u2192 False"
+    ],
+    "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1_H3_R1",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1_H3_R1.main",
+    "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1",
+    "errors": [],
+    "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1.H3",
+    "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+    "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA guard: ok\nOMA_AUDIT_5b79804cf0495dfaba7875b385a8c1bb\n'OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H2_R1_H1_R1_H3_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  }
+}
