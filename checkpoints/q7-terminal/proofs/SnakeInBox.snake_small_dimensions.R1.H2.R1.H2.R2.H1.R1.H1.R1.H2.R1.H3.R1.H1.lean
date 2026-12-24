@@ -2840,6 +2840,8 @@ theorem Graph.reject (g : Graph u w v) (avoid : ¬ Supported v)
   exact g.noSmall m fit _ h
 end Cert26
 namespace Cert26
+abbrev Entry := Nat × Nat × Nat × Nat
+def test (x : Entry) := result x.1 x.2.1 x.2.2.1 x.2.2.2
 end Cert26
 namespace Cert26
 end Cert26
@@ -2938,7 +2940,7 @@ set_option maxHeartbeats 30000000 in
 theorem p71 : b71.all test = true := by decide +kernel
 end Cert26
 namespace Cert26
-def data := b51 ++ b52 ++ b53 ++ b54 ++ b55 ++ b56 ++ b57 ++ b58 ++ b59 ++ b60 ++ b61 ++ b62 ++ b63 ++ b64 ++ b65 ++ b66 ++ b67 ++ b68 ++ b69 ++ b70 ++ b71
+def data : List Entry := b51 ++ b52 ++ b53 ++ b54 ++ b55 ++ b56 ++ b57 ++ b58 ++ b59 ++ b60 ++ b61 ++ b62 ++ b63 ++ b64 ++ b65 ++ b66 ++ b67 ++ b68 ++ b69 ++ b70 ++ b71
 theorem combine {a b : List Entry} (x : a.all test = true) (y : b.all test = true) :
     (a ++ b).all test = true := by rw [List.all_append,x,y]; rfl
 set_option maxHeartbeats 20000000 in
@@ -3196,7 +3198,7 @@ theorem okrm192 : rm192.all route := by decide +kernel
 def rm204 : List (Nat × Nat × Nat × Nat) := [(16243370291677607044,13946281851738181771,0x8aa9aecbadbe82892cc38d3c8eb9efcfbdff86996dc79d7d08a18e49a59e00810c41851c0cb1cf4db5df04914d45955d,0xa38830aba8b2a79871afb8f3b3c934bbe9b6b7d975bff9f721801029a0922590512db0d331c11439e19635d1553df1d7),(16381849400297077440,15099456244289684619,0x38f28b79f69b18708359749330d20971d619105001515411bafaabfbfebb9a78a3db7cb3b2da29f3de39925821d35c31,0x69b28b61920949308341100179f38f71d30d597187515105ebbaabe39a29cb38a3c31821fbfbaff3db2ddb79a7d35925),(16516955327502433440,15099456244289684619,0xcf2df68e29e6efaffeaeabeec70d74860964e78f7ca68b6c4d25d60c21c66da7de2ca3ce45055404014465875c24834c,0xd74964df69e6f7cb6cffebeec70860cf28e2e78a68efaaea5541445d61c675c34c7de3ce4500404d20c26582486da2ca),(16581132017314511940,15099456244289684619,0xcb38a3db79a7ebbaabfbfbafc31821d35925e39a29f3db2d49308359718769b28b79f38f41100151510561920971d30d,0xcb38a3db79a7ebbaabfbfbafc31821d35925e39a29f3db2d49308359718769b28b79f38f41100151510561920971d30d)]
 set_option maxHeartbeats 20000000 in
 theorem okrm204 : rm204.all route := by decide +kernel
-def mapped := rm0 ++ rm12 ++ rm24 ++ rm36 ++ rm48 ++ rm60 ++ rm72 ++ rm84 ++ rm96 ++ rm108 ++ rm120 ++ rm132 ++ rm144 ++ rm156 ++ rm168 ++ rm180 ++ rm192 ++ rm204
+def mapped : List (Nat × Nat × Nat × Nat) := rm0 ++ rm12 ++ rm24 ++ rm36 ++ rm48 ++ rm60 ++ rm72 ++ rm84 ++ rm96 ++ rm108 ++ rm120 ++ rm132 ++ rm144 ++ rm156 ++ rm168 ++ rm180 ++ rm192 ++ rm204
 theorem mergeR {a b : List (Nat × Nat × Nat × Nat)} (x : a.all route) (y : b.all route) :
     (a ++ b).all route := by rw [List.all_append,x,y]; rfl
 theorem routeAll : mapped.all route := (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR (mergeR okrm0 okrm12) okrm24) okrm36) okrm48) okrm60) okrm72) okrm84) okrm96) okrm108) okrm120) okrm132) okrm144) okrm156) okrm168) okrm180) okrm192) okrm204)
