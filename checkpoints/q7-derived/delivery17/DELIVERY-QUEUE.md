@@ -434,7 +434,7 @@ C4.H2.H1 uses membership of physical vertices on each layer. The ordered witness
 | even4_delivery424132224 | verified | 3cfc88f89f5eaaa8cb8823f7eb115a015e27115adbd50b6c0ce1e97d1fa72510 |
 | even4_delivery42413223 | verified | f515ac1ef0af73ce93c545e149d3c59a925ea1fbc0664df17df7b8c7475291e2 |
 | even4_delivery424132231 | verified | 1450771e0e3714838230500883a449a1ce72ac7c95f7f192c2e852b1e72b5140 |
-| even4_delivery424132232 | pending | 0ce14a62bc61b0dcbe40d2b1a340b48196d6b813ef66b82327d3fdf06a66f87c |
+| even4_delivery424132232 | verified | 0ce14a62bc61b0dcbe40d2b1a340b48196d6b813ef66b82327d3fdf06a66f87c |
 | even4_delivery424132233 | verified | c19231ddd6a45038dc534075bc582f1a56ff54af5bcb7989f4613e803408524c |
 | even4_delivery424132234 | verified | 004a214a6afed3b773913cd867fc6d53a9a10a2471c29d30efdca261a63d787a |
 | even4_delivery42413224 | verified | a357ef72fa220993b5def69fae679ba5f01793ff58f9d8cc4f3d0569c0f41694 |
