@@ -5973,6 +5973,73 @@ theorem applyCheck {lo m d x y z s : Nat} (cert : accepted lo m d = true)
   intro k hk mk hr
   exact small k hk mk (Nat.le_trans bound hr)
 end Pool
+section
+namespace QuickDonor
+open SFE SPL SPP SFS SnakeForestCert SnakePairTail SnakePairSecond LeftToSolvePilot
+open C3Joint C3Sat C3Extra C3Rows SnakeCross3PortColor
+def packedAdj (x : Nat) : Nat := (426330773284506488918634734865759041919956843959533319933690768247529558188799395712215446423075008058591366298704228052382156035290705594805355797326008656345430976382884644704793815838747426479646427610678507924554229761217219227470873068998288136471101733055146437055591054200049489396547818542127638584078729984152123059286362563567564461701218389382825275571923027468257894398406386537450007469620559809790444332966965101712836129760203217607202553686523550484118794498888998087405724741434040120926560135219397307574002437217860019320176154290286982859306143571386395302492049075037862488404582194490395200617034630435370849810881764417871098062828471680512013766342500009882083287831864769598280796427782079253352467753414067084099529009749310841716158019483591570426310985975244360481910644650705334099521468011318423160985507943967440420335063304346970852155833601505006094802527630580485975440894441077533686879443347828349415299434860114778542645481417844030011732317840312124857577317624806403294574388054782407793941193395139576232216820471248926353033028753066607315177945805410490322510890417889986155290813751020615454150372673790818813879164226820716569511273513116613734799963972530877463950648401174889762511716630 >>> (64*x)) % 18446744073709551616
+set_option maxHeartbeats 800000000 in
+theorem exactAdj (x : Nat) (hx : x < 64) : packedAdj x = l6.adj[x]! := by
+  exact (show ∀ i : Fin 64, packedAdj i.val = l6.adj[i.val]! from by decide +kernel) ⟨x,hx⟩
+
+def atMask (x : Nat) := if x < 64 then packedAdj x else l6.adj[x]!
+theorem maskEq (x : Nat) : atMask x = l6.adj[x]! := by
+  unfold atMask
+  split
+  · exact exactAdj x (by assumption)
+  · rfl
+def cut (x f : Nat) := f &&& (l6.all ^^^ atMask x)
+theorem cutEq (x f : Nat) : cut x f = clip l6 x f := by rw [cut,maskEq]; rfl
+def endCheck (c : Config) : Nat → Nat → Nat → Bool
+| 0,_,_ => true
+| n+1,x,f => decide (n+1 ≤ 1 + popBytes 8 (cut x f)) && (List.range 6).any fun i =>
+  let v := x ^^^ 2^i
+  f.testBit v && endCheck c n v (cut x f)
+
+def pair (lo : Nat) (c : Config) (y z : Nat) : Nat → Nat → Nat → Bool
+| 0,x,_ => x == y
+| n+1,x,f =>
+  if x == y then endCheck c (n+1) z (cut x f)
+  else decide (lo ≤ n) && f.testBit y && decide (n+1 ≤ 3 + popBytes 8 (cut z (cut y (cut x f)))) && (List.range 6).any fun i =>
+    let v := x ^^^ 2^i
+    f.testBit v && !(atMask z).testBit v && pair lo c y z n v (cut x f)
+
+theorem endEq (k x f : Nat) : endCheck l6 k x f = C24Far.finish l6 k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [endCheck,C24Far.finish,cutEq,ih]
+theorem pairEq (lo y z k x f : Nat) : pair lo l6 y z k x f = C24Far.joint lo l6 y z k x f := by
+  induction k generalizing x f with
+  | zero => rfl
+  | succ n ih => simp only [pair,C24Far.joint,cutEq,maskEq,endEq,ih]
+def quickNbr (m p : Nat) :=
+  if p < 64 then (List.range 64).filter fun q => m.testBit q && (packedAdj p).testBit q
+  else nbr m p
+theorem nbrEq : quickNbr = nbr := by
+  funext m p
+  unfold quickNbr
+  split
+  · rename_i hp
+    rw [exactAdj p hp,← configure6_exact]
+    simp only [nbr,show configure 6 = cfg from rfl,neighbors_exact hp]
+  · rfl
+def checkedCut (m d : Nat) := (List.range 64).all fun p =>
+  !(m.testBit p) || (quickNbr m p).all fun q => d.testBit p == d.testBit q
+def proposed (m d : Nat) :=
+  let es := (List.range 64).filter fun p => m.testBit p && decide ((quickNbr m p).length ≤ 1)
+  let cs := es.flatMap fun x => es.flatMap fun y => es.filterMap fun z =>
+    if x ≠ y ∧ x ≠ z ∧ y ≠ z then some (m,x,y,z) else none
+  cs.filter fun (_,_,y,z) => d.testBit y == d.testBit z
+theorem correct (m d : Nat) : proposed m d = live m d := by
+  unfold proposed
+  rw [nbrEq]
+  rfl
+def ok (lo m d : Nat) := checkedCut m d && (proposed m d).all
+  (fun (_,x,y,z) => !Pool.room lo m x y z || !pair lo l6 y z 24 x ((l6.all ^^^ m) ||| oneBit y))
+theorem convertOK (lo m d : Nat) : ok lo m d = Pool.accepted lo m d := by
+  simp only [ok,checkedCut,correct,nbrEq,pairEq,Pool.accepted,cutOK,C24Far.possible]
+end QuickDonor
+end
 end
 section
 open SFE SPL SPP SFS SnakeForestCert C3Rows C3Rank12
@@ -6348,1611 +6415,1275 @@ def e344 : Row := ((⟨37,1658872036901262336,9268408172714950795,6⟩,165883678
 def e345 : Row := ((⟨21,1658872036901262336,9268408035278094475,6⟩,1658872036900213760),[9341941517573719179,9413963927554135179,9486019322568807563,10566885432160978059])
 def e346 : Row := ((⟨50,1662249874062840832,9262778535741784203,6⟩,1373738005754287104),[])
 def e347 : Row := ((⟨49,1662249874062840832,9262215585788362891,6⟩,1517853211010274304),[9267069122294091915,10487518439406863499,10487527218320016523,9334588001020579979,9334623116673192075,10487588790971171979])
-def bundle : List Row := [e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29,e30,e31,e32,e33,e34,e35,e36,e37,e38,e39,e40,e41,e42,e43,e44,e45,e46,e47,e48,e49,e50,e51,e52,e53,e54,e55,e56,e57,e58,e59,e60,e61,e62,e63,e64,e65,e66,e67,e68,e69,e70,e71,e72,e73,e74,e75,e76,e77,e78,e79,e80,e81,e82,e83,e84,e85,e86,e87,e88,e89,e90,e91,e92,e93,e94,e95,e96,e97,e98,e99,e100,e101,e102,e103,e104,e105,e106,e107,e108,e109,e110,e111,e112,e113,e114,e115,e116,e117,e118,e119,e120,e121,e122,e123,e124,e125,e126,e127,e128,e129,e130,e131,e132,e133,e134,e135,e136,e137,e138,e139,e140,e141,e142,e143,e144,e145,e146,e147,e148,e149,e150,e151,e152,e153,e154,e155,e156,e157,e158,e159,e160,e161,e162,e163,e164,e165,e166,e167,e168,e169,e170,e171,e172,e173,e174,e175,e176,e177,e178,e179,e180,e181,e182,e183,e184,e185,e186,e187,e188,e189,e190,e191,e192,e193,e194,e195,e196,e197,e198,e199,e200,e201,e202,e203,e204,e205,e206,e207,e208,e209,e210,e211,e212,e213,e214,e215,e216,e217,e218,e219,e220,e221,e222,e223,e224,e225,e226,e227,e228,e229,e230,e231,e232,e233,e234,e235,e236,e237,e238,e239,e240,e241,e242,e243,e244,e245,e246,e247,e248,e249,e250,e251,e252,e253,e254,e255,e256,e257,e258,e259,e260,e261,e262,e263,e264,e265,e266,e267,e268,e269,e270,e271,e272,e273,e274,e275,e276,e277,e278,e279,e280,e281,e282,e283,e284,e285,e286,e287,e288,e289,e290,e291,e292,e293,e294,e295,e296,e297,e298,e299,e300,e301,e302,e303,e304,e305,e306,e307,e308,e309,e310,e311,e312,e313,e314,e315,e316,e317,e318,e319,e320,e321,e322,e323,e324,e325,e326,e327,e328,e329,e330,e331,e332,e333,e334,e335,e336,e337,e338,e339,e340,e341,e342,e343,e344,e345,e346,e347]
+def bundle : List Row := (((((([e0,e1,e2,e3,e4] ++ [e5,e6,e7,e8,e9]) ++ ([e10,e11,e12,e13,e14] ++ [e15,e16,e17,e18,e19,e20])) ++ (([e21,e22,e23,e24,e25] ++ [e26,e27,e28,e29,e30,e31]) ++ ([e32,e33,e34,e35,e36] ++ [e37,e38,e39,e40,e41,e42]))) ++ ((([e43,e44,e45,e46,e47] ++ [e48,e49,e50,e51,e52,e53]) ++ ([e54,e55,e56,e57,e58] ++ [e59,e60,e61,e62,e63,e64])) ++ (([e65,e66,e67,e68,e69] ++ [e70,e71,e72,e73,e74,e75]) ++ ([e76,e77,e78,e79,e80] ++ [e81,e82,e83,e84,e85,e86])))) ++ (((([e87,e88,e89,e90,e91] ++ [e92,e93,e94,e95,e96]) ++ ([e97,e98,e99,e100,e101] ++ [e102,e103,e104,e105,e106,e107])) ++ (([e108,e109,e110,e111,e112] ++ [e113,e114,e115,e116,e117,e118]) ++ ([e119,e120,e121,e122,e123] ++ [e124,e125,e126,e127,e128,e129]))) ++ ((([e130,e131,e132,e133,e134] ++ [e135,e136,e137,e138,e139,e140]) ++ ([e141,e142,e143,e144,e145] ++ [e146,e147,e148,e149,e150,e151])) ++ (([e152,e153,e154,e155,e156] ++ [e157,e158,e159,e160,e161,e162]) ++ ([e163,e164,e165,e166,e167] ++ [e168,e169,e170,e171,e172,e173]))))) ++ ((((([e174,e175,e176,e177,e178] ++ [e179,e180,e181,e182,e183]) ++ ([e184,e185,e186,e187,e188] ++ [e189,e190,e191,e192,e193,e194])) ++ (([e195,e196,e197,e198,e199] ++ [e200,e201,e202,e203,e204,e205]) ++ ([e206,e207,e208,e209,e210] ++ [e211,e212,e213,e214,e215,e216]))) ++ ((([e217,e218,e219,e220,e221] ++ [e222,e223,e224,e225,e226,e227]) ++ ([e228,e229,e230,e231,e232] ++ [e233,e234,e235,e236,e237,e238])) ++ (([e239,e240,e241,e242,e243] ++ [e244,e245,e246,e247,e248,e249]) ++ ([e250,e251,e252,e253,e254] ++ [e255,e256,e257,e258,e259,e260])))) ++ (((([e261,e262,e263,e264,e265] ++ [e266,e267,e268,e269,e270]) ++ ([e271,e272,e273,e274,e275] ++ [e276,e277,e278,e279,e280,e281])) ++ (([e282,e283,e284,e285,e286] ++ [e287,e288,e289,e290,e291,e292]) ++ ([e293,e294,e295,e296,e297] ++ [e298,e299,e300,e301,e302,e303]))) ++ ((([e304,e305,e306,e307,e308] ++ [e309,e310,e311,e312,e313,e314]) ++ ([e315,e316,e317,e318,e319] ++ [e320,e321,e322,e323,e324,e325])) ++ (([e326,e327,e328,e329,e330] ++ [e331,e332,e333,e334,e335,e336]) ++ ([e337,e338,e339,e340,e341] ++ [e342,e343,e344,e345,e346,e347]))))))
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem selected : front 9 start = bundle.map Prod.fst := by decide +kernel
+theorem coverAtPair {a b : List (Row)} (ha : a.all pass = true)
+    (hb : b.all pass = true) : (a ++ b).all pass = true := by
+  rw [List.all_append,ha,hb]; rfl
 theorem coverAtStep {e : Row} {ys : List (Row)}
     (h : pass e = true) (t : ys.all pass = true) :
     (e::ys).all pass = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt347 : pass (e347) = true := by decide +kernel
+mutual
+  theorem coverAt347 : pass (e347) = true := by decide +kernel
+  theorem coverAt346 : pass (e346) = true := by decide +kernel
+  theorem coverAt345 : pass (e345) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt346 : pass (e346) = true := by decide +kernel
+mutual
+  theorem coverAt344 : pass (e344) = true := by decide +kernel
+  theorem coverAt343 : pass (e343) = true := by decide +kernel
+  theorem coverAt342 : pass (e342) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt345 : pass (e345) = true := by decide +kernel
+mutual
+  theorem coverAt341 : pass (e341) = true := by decide +kernel
+  theorem coverAt340 : pass (e340) = true := by decide +kernel
+  theorem coverAt339 : pass (e339) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt344 : pass (e344) = true := by decide +kernel
+mutual
+  theorem coverAt338 : pass (e338) = true := by decide +kernel
+  theorem coverAt337 : pass (e337) = true := by decide +kernel
+  theorem coverAt336 : pass (e336) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt343 : pass (e343) = true := by decide +kernel
+mutual
+  theorem coverAt335 : pass (e335) = true := by decide +kernel
+  theorem coverAt334 : pass (e334) = true := by decide +kernel
+  theorem coverAt333 : pass (e333) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt342 : pass (e342) = true := by decide +kernel
+mutual
+  theorem coverAt332 : pass (e332) = true := by decide +kernel
+  theorem coverAt331 : pass (e331) = true := by decide +kernel
+  theorem coverAt330 : pass (e330) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt341 : pass (e341) = true := by decide +kernel
+mutual
+  theorem coverAt329 : pass (e329) = true := by decide +kernel
+  theorem coverAt328 : pass (e328) = true := by decide +kernel
+  theorem coverAt327 : pass (e327) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt340 : pass (e340) = true := by decide +kernel
+mutual
+  theorem coverAt326 : pass (e326) = true := by decide +kernel
+  theorem coverAt325 : pass (e325) = true := by decide +kernel
+  theorem coverAt324 : pass (e324) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt339 : pass (e339) = true := by decide +kernel
+mutual
+  theorem coverAt323 : pass (e323) = true := by decide +kernel
+  theorem coverAt322 : pass (e322) = true := by decide +kernel
+  theorem coverAt321 : pass (e321) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt338 : pass (e338) = true := by decide +kernel
+mutual
+  theorem coverAt320 : pass (e320) = true := by decide +kernel
+  theorem coverAt319 : pass (e319) = true := by decide +kernel
+  theorem coverAt318 : pass (e318) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt337 : pass (e337) = true := by decide +kernel
+mutual
+  theorem coverAt317 : pass (e317) = true := by decide +kernel
+  theorem coverAt316 : pass (e316) = true := by decide +kernel
+  theorem coverAt315 : pass (e315) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt336 : pass (e336) = true := by decide +kernel
+mutual
+  theorem coverAt314 : pass (e314) = true := by decide +kernel
+  theorem coverAt313 : pass (e313) = true := by decide +kernel
+  theorem coverAt312 : pass (e312) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt335 : pass (e335) = true := by decide +kernel
+mutual
+  theorem coverAt311 : pass (e311) = true := by decide +kernel
+  theorem coverAt310 : pass (e310) = true := by decide +kernel
+  theorem coverAt309 : pass (e309) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt334 : pass (e334) = true := by decide +kernel
+mutual
+  theorem coverAt308 : pass (e308) = true := by decide +kernel
+  theorem coverAt307 : pass (e307) = true := by decide +kernel
+  theorem coverAt306 : pass (e306) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt333 : pass (e333) = true := by decide +kernel
+mutual
+  theorem coverAt305 : pass (e305) = true := by decide +kernel
+  theorem coverAt304 : pass (e304) = true := by decide +kernel
+  theorem coverAt303 : pass (e303) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt332 : pass (e332) = true := by decide +kernel
+mutual
+  theorem coverAt302 : pass (e302) = true := by decide +kernel
+  theorem coverAt301 : pass (e301) = true := by decide +kernel
+  theorem coverAt300 : pass (e300) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt331 : pass (e331) = true := by decide +kernel
+mutual
+  theorem coverAt299 : pass (e299) = true := by decide +kernel
+  theorem coverAt298 : pass (e298) = true := by decide +kernel
+  theorem coverAt297 : pass (e297) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt330 : pass (e330) = true := by decide +kernel
+mutual
+  theorem coverAt296 : pass (e296) = true := by decide +kernel
+  theorem coverAt295 : pass (e295) = true := by decide +kernel
+  theorem coverAt294 : pass (e294) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt329 : pass (e329) = true := by decide +kernel
+mutual
+  theorem coverAt293 : pass (e293) = true := by decide +kernel
+  theorem coverAt292 : pass (e292) = true := by decide +kernel
+  theorem coverAt291 : pass (e291) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt328 : pass (e328) = true := by decide +kernel
+mutual
+  theorem coverAt290 : pass (e290) = true := by decide +kernel
+  theorem coverAt289 : pass (e289) = true := by decide +kernel
+  theorem coverAt288 : pass (e288) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt327 : pass (e327) = true := by decide +kernel
+mutual
+  theorem coverAt287 : pass (e287) = true := by decide +kernel
+  theorem coverAt286 : pass (e286) = true := by decide +kernel
+  theorem coverAt285 : pass (e285) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt326 : pass (e326) = true := by decide +kernel
+mutual
+  theorem coverAt284 : pass (e284) = true := by decide +kernel
+  theorem coverAt283 : pass (e283) = true := by decide +kernel
+  theorem coverAt282 : pass (e282) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt325 : pass (e325) = true := by decide +kernel
+mutual
+  theorem coverAt281 : pass (e281) = true := by decide +kernel
+  theorem coverAt280 : pass (e280) = true := by decide +kernel
+  theorem coverAt279 : pass (e279) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt324 : pass (e324) = true := by decide +kernel
+mutual
+  theorem coverAt278 : pass (e278) = true := by decide +kernel
+  theorem coverAt277 : pass (e277) = true := by decide +kernel
+  theorem coverAt276 : pass (e276) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt323 : pass (e323) = true := by decide +kernel
+mutual
+  theorem coverAt275 : pass (e275) = true := by decide +kernel
+  theorem coverAt274 : pass (e274) = true := by decide +kernel
+  theorem coverAt273 : pass (e273) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt322 : pass (e322) = true := by decide +kernel
+mutual
+  theorem coverAt272 : pass (e272) = true := by decide +kernel
+  theorem coverAt271 : pass (e271) = true := by decide +kernel
+  theorem coverAt270 : pass (e270) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt321 : pass (e321) = true := by decide +kernel
+mutual
+  theorem coverAt269 : pass (e269) = true := by decide +kernel
+  theorem coverAt268 : pass (e268) = true := by decide +kernel
+  theorem coverAt267 : pass (e267) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt320 : pass (e320) = true := by decide +kernel
+mutual
+  theorem coverAt266 : pass (e266) = true := by decide +kernel
+  theorem coverAt265 : pass (e265) = true := by decide +kernel
+  theorem coverAt264 : pass (e264) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt319 : pass (e319) = true := by decide +kernel
+mutual
+  theorem coverAt263 : pass (e263) = true := by decide +kernel
+  theorem coverAt262 : pass (e262) = true := by decide +kernel
+  theorem coverAt261 : pass (e261) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt318 : pass (e318) = true := by decide +kernel
+mutual
+  theorem coverAt260 : pass (e260) = true := by decide +kernel
+  theorem coverAt259 : pass (e259) = true := by decide +kernel
+  theorem coverAt258 : pass (e258) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt317 : pass (e317) = true := by decide +kernel
+mutual
+  theorem coverAt257 : pass (e257) = true := by decide +kernel
+  theorem coverAt256 : pass (e256) = true := by decide +kernel
+  theorem coverAt255 : pass (e255) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt316 : pass (e316) = true := by decide +kernel
+mutual
+  theorem coverAt254 : pass (e254) = true := by decide +kernel
+  theorem coverAt253 : pass (e253) = true := by decide +kernel
+  theorem coverAt252 : pass (e252) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt315 : pass (e315) = true := by decide +kernel
+mutual
+  theorem coverAt251 : pass (e251) = true := by decide +kernel
+  theorem coverAt250 : pass (e250) = true := by decide +kernel
+  theorem coverAt249 : pass (e249) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt314 : pass (e314) = true := by decide +kernel
+mutual
+  theorem coverAt248 : pass (e248) = true := by decide +kernel
+  theorem coverAt247 : pass (e247) = true := by decide +kernel
+  theorem coverAt246 : pass (e246) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt313 : pass (e313) = true := by decide +kernel
+mutual
+  theorem coverAt245 : pass (e245) = true := by decide +kernel
+  theorem coverAt244 : pass (e244) = true := by decide +kernel
+  theorem coverAt243 : pass (e243) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt312 : pass (e312) = true := by decide +kernel
+mutual
+  theorem coverAt242 : pass (e242) = true := by decide +kernel
+  theorem coverAt241 : pass (e241) = true := by decide +kernel
+  theorem coverAt240 : pass (e240) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt311 : pass (e311) = true := by decide +kernel
+mutual
+  theorem coverAt239 : pass (e239) = true := by decide +kernel
+  theorem coverAt238 : pass (e238) = true := by decide +kernel
+  theorem coverAt237 : pass (e237) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt310 : pass (e310) = true := by decide +kernel
+mutual
+  theorem coverAt236 : pass (e236) = true := by decide +kernel
+  theorem coverAt235 : pass (e235) = true := by decide +kernel
+  theorem coverAt234 : pass (e234) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt309 : pass (e309) = true := by decide +kernel
+mutual
+  theorem coverAt233 : pass (e233) = true := by decide +kernel
+  theorem coverAt232 : pass (e232) = true := by decide +kernel
+  theorem coverAt231 : pass (e231) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt308 : pass (e308) = true := by decide +kernel
+mutual
+  theorem coverAt230 : pass (e230) = true := by decide +kernel
+  theorem coverAt229 : pass (e229) = true := by decide +kernel
+  theorem coverAt228 : pass (e228) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt307 : pass (e307) = true := by decide +kernel
+mutual
+  theorem coverAt227 : pass (e227) = true := by decide +kernel
+  theorem coverAt226 : pass (e226) = true := by decide +kernel
+  theorem coverAt225 : pass (e225) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt306 : pass (e306) = true := by decide +kernel
+mutual
+  theorem coverAt224 : pass (e224) = true := by decide +kernel
+  theorem coverAt223 : pass (e223) = true := by decide +kernel
+  theorem coverAt222 : pass (e222) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt305 : pass (e305) = true := by decide +kernel
+mutual
+  theorem coverAt221 : pass (e221) = true := by decide +kernel
+  theorem coverAt220 : pass (e220) = true := by decide +kernel
+  theorem coverAt219 : pass (e219) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt304 : pass (e304) = true := by decide +kernel
+mutual
+  theorem coverAt218 : pass (e218) = true := by decide +kernel
+  theorem coverAt217 : pass (e217) = true := by decide +kernel
+  theorem coverAt216 : pass (e216) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt303 : pass (e303) = true := by decide +kernel
+mutual
+  theorem coverAt215 : pass (e215) = true := by decide +kernel
+  theorem coverAt214 : pass (e214) = true := by decide +kernel
+  theorem coverAt213 : pass (e213) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt302 : pass (e302) = true := by decide +kernel
+mutual
+  theorem coverAt212 : pass (e212) = true := by decide +kernel
+  theorem coverAt211 : pass (e211) = true := by decide +kernel
+  theorem coverAt210 : pass (e210) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt301 : pass (e301) = true := by decide +kernel
+mutual
+  theorem coverAt209 : pass (e209) = true := by decide +kernel
+  theorem coverAt208 : pass (e208) = true := by decide +kernel
+  theorem coverAt207 : pass (e207) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt300 : pass (e300) = true := by decide +kernel
+mutual
+  theorem coverAt206 : pass (e206) = true := by decide +kernel
+  theorem coverAt205 : pass (e205) = true := by decide +kernel
+  theorem coverAt204 : pass (e204) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt299 : pass (e299) = true := by decide +kernel
+mutual
+  theorem coverAt203 : pass (e203) = true := by decide +kernel
+  theorem coverAt202 : pass (e202) = true := by decide +kernel
+  theorem coverAt201 : pass (e201) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt298 : pass (e298) = true := by decide +kernel
+mutual
+  theorem coverAt200 : pass (e200) = true := by decide +kernel
+  theorem coverAt199 : pass (e199) = true := by decide +kernel
+  theorem coverAt198 : pass (e198) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt297 : pass (e297) = true := by decide +kernel
+mutual
+  theorem coverAt197 : pass (e197) = true := by decide +kernel
+  theorem coverAt196 : pass (e196) = true := by decide +kernel
+  theorem coverAt195 : pass (e195) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt296 : pass (e296) = true := by decide +kernel
+mutual
+  theorem coverAt194 : pass (e194) = true := by decide +kernel
+  theorem coverAt193 : pass (e193) = true := by decide +kernel
+  theorem coverAt192 : pass (e192) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt295 : pass (e295) = true := by decide +kernel
+mutual
+  theorem coverAt191 : pass (e191) = true := by decide +kernel
+  theorem coverAt190 : pass (e190) = true := by decide +kernel
+  theorem coverAt189 : pass (e189) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt294 : pass (e294) = true := by decide +kernel
+mutual
+  theorem coverAt188 : pass (e188) = true := by decide +kernel
+  theorem coverAt187 : pass (e187) = true := by decide +kernel
+  theorem coverAt186 : pass (e186) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt293 : pass (e293) = true := by decide +kernel
+mutual
+  theorem coverAt185 : pass (e185) = true := by decide +kernel
+  theorem coverAt184 : pass (e184) = true := by decide +kernel
+  theorem coverAt183 : pass (e183) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt292 : pass (e292) = true := by decide +kernel
+mutual
+  theorem coverAt182 : pass (e182) = true := by decide +kernel
+  theorem coverAt181 : pass (e181) = true := by decide +kernel
+  theorem coverAt180 : pass (e180) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt291 : pass (e291) = true := by decide +kernel
+mutual
+  theorem coverAt179 : pass (e179) = true := by decide +kernel
+  theorem coverAt178 : pass (e178) = true := by decide +kernel
+  theorem coverAt177 : pass (e177) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt290 : pass (e290) = true := by decide +kernel
+mutual
+  theorem coverAt176 : pass (e176) = true := by decide +kernel
+  theorem coverAt175 : pass (e175) = true := by decide +kernel
+  theorem coverAt174 : pass (e174) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt289 : pass (e289) = true := by decide +kernel
+mutual
+  theorem coverAt173 : pass (e173) = true := by decide +kernel
+  theorem coverAt172 : pass (e172) = true := by decide +kernel
+  theorem coverAt171 : pass (e171) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt288 : pass (e288) = true := by decide +kernel
+mutual
+  theorem coverAt170 : pass (e170) = true := by decide +kernel
+  theorem coverAt169 : pass (e169) = true := by decide +kernel
+  theorem coverAt168 : pass (e168) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt287 : pass (e287) = true := by decide +kernel
+mutual
+  theorem coverAt167 : pass (e167) = true := by decide +kernel
+  theorem coverAt166 : pass (e166) = true := by decide +kernel
+  theorem coverAt165 : pass (e165) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt286 : pass (e286) = true := by decide +kernel
+mutual
+  theorem coverAt164 : pass (e164) = true := by decide +kernel
+  theorem coverAt163 : pass (e163) = true := by decide +kernel
+  theorem coverAt162 : pass (e162) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt285 : pass (e285) = true := by decide +kernel
+mutual
+  theorem coverAt161 : pass (e161) = true := by decide +kernel
+  theorem coverAt160 : pass (e160) = true := by decide +kernel
+  theorem coverAt159 : pass (e159) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt284 : pass (e284) = true := by decide +kernel
+mutual
+  theorem coverAt158 : pass (e158) = true := by decide +kernel
+  theorem coverAt157 : pass (e157) = true := by decide +kernel
+  theorem coverAt156 : pass (e156) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt283 : pass (e283) = true := by decide +kernel
+mutual
+  theorem coverAt155 : pass (e155) = true := by decide +kernel
+  theorem coverAt154 : pass (e154) = true := by decide +kernel
+  theorem coverAt153 : pass (e153) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt282 : pass (e282) = true := by decide +kernel
+mutual
+  theorem coverAt152 : pass (e152) = true := by decide +kernel
+  theorem coverAt151 : pass (e151) = true := by decide +kernel
+  theorem coverAt150 : pass (e150) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt281 : pass (e281) = true := by decide +kernel
+mutual
+  theorem coverAt149 : pass (e149) = true := by decide +kernel
+  theorem coverAt148 : pass (e148) = true := by decide +kernel
+  theorem coverAt147 : pass (e147) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt280 : pass (e280) = true := by decide +kernel
+mutual
+  theorem coverAt146 : pass (e146) = true := by decide +kernel
+  theorem coverAt145 : pass (e145) = true := by decide +kernel
+  theorem coverAt144 : pass (e144) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt279 : pass (e279) = true := by decide +kernel
+mutual
+  theorem coverAt143 : pass (e143) = true := by decide +kernel
+  theorem coverAt142 : pass (e142) = true := by decide +kernel
+  theorem coverAt141 : pass (e141) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt278 : pass (e278) = true := by decide +kernel
+mutual
+  theorem coverAt140 : pass (e140) = true := by decide +kernel
+  theorem coverAt139 : pass (e139) = true := by decide +kernel
+  theorem coverAt138 : pass (e138) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt277 : pass (e277) = true := by decide +kernel
+mutual
+  theorem coverAt137 : pass (e137) = true := by decide +kernel
+  theorem coverAt136 : pass (e136) = true := by decide +kernel
+  theorem coverAt135 : pass (e135) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt276 : pass (e276) = true := by decide +kernel
+mutual
+  theorem coverAt134 : pass (e134) = true := by decide +kernel
+  theorem coverAt133 : pass (e133) = true := by decide +kernel
+  theorem coverAt132 : pass (e132) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt275 : pass (e275) = true := by decide +kernel
+mutual
+  theorem coverAt131 : pass (e131) = true := by decide +kernel
+  theorem coverAt130 : pass (e130) = true := by decide +kernel
+  theorem coverAt129 : pass (e129) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt274 : pass (e274) = true := by decide +kernel
+mutual
+  theorem coverAt128 : pass (e128) = true := by decide +kernel
+  theorem coverAt127 : pass (e127) = true := by decide +kernel
+  theorem coverAt126 : pass (e126) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt273 : pass (e273) = true := by decide +kernel
+mutual
+  theorem coverAt125 : pass (e125) = true := by decide +kernel
+  theorem coverAt124 : pass (e124) = true := by decide +kernel
+  theorem coverAt123 : pass (e123) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt272 : pass (e272) = true := by decide +kernel
+mutual
+  theorem coverAt122 : pass (e122) = true := by decide +kernel
+  theorem coverAt121 : pass (e121) = true := by decide +kernel
+  theorem coverAt120 : pass (e120) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt271 : pass (e271) = true := by decide +kernel
+mutual
+  theorem coverAt119 : pass (e119) = true := by decide +kernel
+  theorem coverAt118 : pass (e118) = true := by decide +kernel
+  theorem coverAt117 : pass (e117) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt270 : pass (e270) = true := by decide +kernel
+mutual
+  theorem coverAt116 : pass (e116) = true := by decide +kernel
+  theorem coverAt115 : pass (e115) = true := by decide +kernel
+  theorem coverAt114 : pass (e114) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt269 : pass (e269) = true := by decide +kernel
+mutual
+  theorem coverAt113 : pass (e113) = true := by decide +kernel
+  theorem coverAt112 : pass (e112) = true := by decide +kernel
+  theorem coverAt111 : pass (e111) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt268 : pass (e268) = true := by decide +kernel
+mutual
+  theorem coverAt110 : pass (e110) = true := by decide +kernel
+  theorem coverAt109 : pass (e109) = true := by decide +kernel
+  theorem coverAt108 : pass (e108) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt267 : pass (e267) = true := by decide +kernel
+mutual
+  theorem coverAt107 : pass (e107) = true := by decide +kernel
+  theorem coverAt106 : pass (e106) = true := by decide +kernel
+  theorem coverAt105 : pass (e105) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt266 : pass (e266) = true := by decide +kernel
+mutual
+  theorem coverAt104 : pass (e104) = true := by decide +kernel
+  theorem coverAt103 : pass (e103) = true := by decide +kernel
+  theorem coverAt102 : pass (e102) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt265 : pass (e265) = true := by decide +kernel
+mutual
+  theorem coverAt101 : pass (e101) = true := by decide +kernel
+  theorem coverAt100 : pass (e100) = true := by decide +kernel
+  theorem coverAt99 : pass (e99) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt264 : pass (e264) = true := by decide +kernel
+mutual
+  theorem coverAt98 : pass (e98) = true := by decide +kernel
+  theorem coverAt97 : pass (e97) = true := by decide +kernel
+  theorem coverAt96 : pass (e96) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt263 : pass (e263) = true := by decide +kernel
+mutual
+  theorem coverAt95 : pass (e95) = true := by decide +kernel
+  theorem coverAt94 : pass (e94) = true := by decide +kernel
+  theorem coverAt93 : pass (e93) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt262 : pass (e262) = true := by decide +kernel
+mutual
+  theorem coverAt92 : pass (e92) = true := by decide +kernel
+  theorem coverAt91 : pass (e91) = true := by decide +kernel
+  theorem coverAt90 : pass (e90) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt261 : pass (e261) = true := by decide +kernel
+mutual
+  theorem coverAt89 : pass (e89) = true := by decide +kernel
+  theorem coverAt88 : pass (e88) = true := by decide +kernel
+  theorem coverAt87 : pass (e87) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt260 : pass (e260) = true := by decide +kernel
+mutual
+  theorem coverAt86 : pass (e86) = true := by decide +kernel
+  theorem coverAt85 : pass (e85) = true := by decide +kernel
+  theorem coverAt84 : pass (e84) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt259 : pass (e259) = true := by decide +kernel
+mutual
+  theorem coverAt83 : pass (e83) = true := by decide +kernel
+  theorem coverAt82 : pass (e82) = true := by decide +kernel
+  theorem coverAt81 : pass (e81) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt258 : pass (e258) = true := by decide +kernel
+mutual
+  theorem coverAt80 : pass (e80) = true := by decide +kernel
+  theorem coverAt79 : pass (e79) = true := by decide +kernel
+  theorem coverAt78 : pass (e78) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt257 : pass (e257) = true := by decide +kernel
+mutual
+  theorem coverAt77 : pass (e77) = true := by decide +kernel
+  theorem coverAt76 : pass (e76) = true := by decide +kernel
+  theorem coverAt75 : pass (e75) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt256 : pass (e256) = true := by decide +kernel
+mutual
+  theorem coverAt74 : pass (e74) = true := by decide +kernel
+  theorem coverAt73 : pass (e73) = true := by decide +kernel
+  theorem coverAt72 : pass (e72) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt255 : pass (e255) = true := by decide +kernel
+mutual
+  theorem coverAt71 : pass (e71) = true := by decide +kernel
+  theorem coverAt70 : pass (e70) = true := by decide +kernel
+  theorem coverAt69 : pass (e69) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt254 : pass (e254) = true := by decide +kernel
+mutual
+  theorem coverAt68 : pass (e68) = true := by decide +kernel
+  theorem coverAt67 : pass (e67) = true := by decide +kernel
+  theorem coverAt66 : pass (e66) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt253 : pass (e253) = true := by decide +kernel
+mutual
+  theorem coverAt65 : pass (e65) = true := by decide +kernel
+  theorem coverAt64 : pass (e64) = true := by decide +kernel
+  theorem coverAt63 : pass (e63) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt252 : pass (e252) = true := by decide +kernel
+mutual
+  theorem coverAt62 : pass (e62) = true := by decide +kernel
+  theorem coverAt61 : pass (e61) = true := by decide +kernel
+  theorem coverAt60 : pass (e60) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt251 : pass (e251) = true := by decide +kernel
+mutual
+  theorem coverAt59 : pass (e59) = true := by decide +kernel
+  theorem coverAt58 : pass (e58) = true := by decide +kernel
+  theorem coverAt57 : pass (e57) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt250 : pass (e250) = true := by decide +kernel
+mutual
+  theorem coverAt56 : pass (e56) = true := by decide +kernel
+  theorem coverAt55 : pass (e55) = true := by decide +kernel
+  theorem coverAt54 : pass (e54) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt249 : pass (e249) = true := by decide +kernel
+mutual
+  theorem coverAt53 : pass (e53) = true := by decide +kernel
+  theorem coverAt52 : pass (e52) = true := by decide +kernel
+  theorem coverAt51 : pass (e51) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt248 : pass (e248) = true := by decide +kernel
+mutual
+  theorem coverAt50 : pass (e50) = true := by decide +kernel
+  theorem coverAt49 : pass (e49) = true := by decide +kernel
+  theorem coverAt48 : pass (e48) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt247 : pass (e247) = true := by decide +kernel
+mutual
+  theorem coverAt47 : pass (e47) = true := by decide +kernel
+  theorem coverAt46 : pass (e46) = true := by decide +kernel
+  theorem coverAt45 : pass (e45) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt246 : pass (e246) = true := by decide +kernel
+mutual
+  theorem coverAt44 : pass (e44) = true := by decide +kernel
+  theorem coverAt43 : pass (e43) = true := by decide +kernel
+  theorem coverAt42 : pass (e42) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt245 : pass (e245) = true := by decide +kernel
+mutual
+  theorem coverAt41 : pass (e41) = true := by decide +kernel
+  theorem coverAt40 : pass (e40) = true := by decide +kernel
+  theorem coverAt39 : pass (e39) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt244 : pass (e244) = true := by decide +kernel
+mutual
+  theorem coverAt38 : pass (e38) = true := by decide +kernel
+  theorem coverAt37 : pass (e37) = true := by decide +kernel
+  theorem coverAt36 : pass (e36) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt243 : pass (e243) = true := by decide +kernel
+mutual
+  theorem coverAt35 : pass (e35) = true := by decide +kernel
+  theorem coverAt34 : pass (e34) = true := by decide +kernel
+  theorem coverAt33 : pass (e33) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt242 : pass (e242) = true := by decide +kernel
+mutual
+  theorem coverAt32 : pass (e32) = true := by decide +kernel
+  theorem coverAt31 : pass (e31) = true := by decide +kernel
+  theorem coverAt30 : pass (e30) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt241 : pass (e241) = true := by decide +kernel
+mutual
+  theorem coverAt29 : pass (e29) = true := by decide +kernel
+  theorem coverAt28 : pass (e28) = true := by decide +kernel
+  theorem coverAt27 : pass (e27) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt240 : pass (e240) = true := by decide +kernel
+mutual
+  theorem coverAt26 : pass (e26) = true := by decide +kernel
+  theorem coverAt25 : pass (e25) = true := by decide +kernel
+  theorem coverAt24 : pass (e24) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt239 : pass (e239) = true := by decide +kernel
+mutual
+  theorem coverAt23 : pass (e23) = true := by decide +kernel
+  theorem coverAt22 : pass (e22) = true := by decide +kernel
+  theorem coverAt21 : pass (e21) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt238 : pass (e238) = true := by decide +kernel
+mutual
+  theorem coverAt20 : pass (e20) = true := by decide +kernel
+  theorem coverAt19 : pass (e19) = true := by decide +kernel
+  theorem coverAt18 : pass (e18) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt237 : pass (e237) = true := by decide +kernel
+mutual
+  theorem coverAt17 : pass (e17) = true := by decide +kernel
+  theorem coverAt16 : pass (e16) = true := by decide +kernel
+  theorem coverAt15 : pass (e15) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt236 : pass (e236) = true := by decide +kernel
+mutual
+  theorem coverAt14 : pass (e14) = true := by decide +kernel
+  theorem coverAt13 : pass (e13) = true := by decide +kernel
+  theorem coverAt12 : pass (e12) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt235 : pass (e235) = true := by decide +kernel
+mutual
+  theorem coverAt11 : pass (e11) = true := by decide +kernel
+  theorem coverAt10 : pass (e10) = true := by decide +kernel
+  theorem coverAt9 : pass (e9) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt234 : pass (e234) = true := by decide +kernel
+mutual
+  theorem coverAt8 : pass (e8) = true := by decide +kernel
+  theorem coverAt7 : pass (e7) = true := by decide +kernel
+  theorem coverAt6 : pass (e6) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt233 : pass (e233) = true := by decide +kernel
+mutual
+  theorem coverAt5 : pass (e5) = true := by decide +kernel
+  theorem coverAt4 : pass (e4) = true := by decide +kernel
+  theorem coverAt3 : pass (e3) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem coverAt232 : pass (e232) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt231 : pass (e231) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt230 : pass (e230) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt229 : pass (e229) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt228 : pass (e228) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt227 : pass (e227) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt226 : pass (e226) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt225 : pass (e225) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt224 : pass (e224) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt223 : pass (e223) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt222 : pass (e222) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt221 : pass (e221) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt220 : pass (e220) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt219 : pass (e219) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt218 : pass (e218) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt217 : pass (e217) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt216 : pass (e216) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt215 : pass (e215) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt214 : pass (e214) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt213 : pass (e213) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt212 : pass (e212) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt211 : pass (e211) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt210 : pass (e210) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt209 : pass (e209) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt208 : pass (e208) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt207 : pass (e207) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt206 : pass (e206) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt205 : pass (e205) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt204 : pass (e204) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt203 : pass (e203) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt202 : pass (e202) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt201 : pass (e201) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt200 : pass (e200) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt199 : pass (e199) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt198 : pass (e198) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt197 : pass (e197) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt196 : pass (e196) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt195 : pass (e195) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt194 : pass (e194) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt193 : pass (e193) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt192 : pass (e192) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt191 : pass (e191) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt190 : pass (e190) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt189 : pass (e189) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt188 : pass (e188) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt187 : pass (e187) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt186 : pass (e186) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt185 : pass (e185) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt184 : pass (e184) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt183 : pass (e183) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt182 : pass (e182) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt181 : pass (e181) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt180 : pass (e180) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt179 : pass (e179) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt178 : pass (e178) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt177 : pass (e177) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt176 : pass (e176) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt175 : pass (e175) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt174 : pass (e174) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt173 : pass (e173) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt172 : pass (e172) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt171 : pass (e171) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt170 : pass (e170) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt169 : pass (e169) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt168 : pass (e168) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt167 : pass (e167) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt166 : pass (e166) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt165 : pass (e165) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt164 : pass (e164) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt163 : pass (e163) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt162 : pass (e162) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt161 : pass (e161) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt160 : pass (e160) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt159 : pass (e159) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt158 : pass (e158) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt157 : pass (e157) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt156 : pass (e156) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt155 : pass (e155) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt154 : pass (e154) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt153 : pass (e153) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt152 : pass (e152) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt151 : pass (e151) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt150 : pass (e150) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt149 : pass (e149) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt148 : pass (e148) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt147 : pass (e147) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt146 : pass (e146) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt145 : pass (e145) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt144 : pass (e144) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt143 : pass (e143) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt142 : pass (e142) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt141 : pass (e141) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt140 : pass (e140) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt139 : pass (e139) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt138 : pass (e138) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt137 : pass (e137) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt136 : pass (e136) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt135 : pass (e135) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt134 : pass (e134) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt133 : pass (e133) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt132 : pass (e132) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt131 : pass (e131) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt130 : pass (e130) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt129 : pass (e129) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt128 : pass (e128) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt127 : pass (e127) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt126 : pass (e126) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt125 : pass (e125) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt124 : pass (e124) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt123 : pass (e123) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt122 : pass (e122) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt121 : pass (e121) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt120 : pass (e120) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt119 : pass (e119) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt118 : pass (e118) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt117 : pass (e117) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt116 : pass (e116) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt115 : pass (e115) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt114 : pass (e114) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt113 : pass (e113) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt112 : pass (e112) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt111 : pass (e111) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt110 : pass (e110) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt109 : pass (e109) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt108 : pass (e108) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt107 : pass (e107) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt106 : pass (e106) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt105 : pass (e105) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt104 : pass (e104) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt103 : pass (e103) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt102 : pass (e102) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt101 : pass (e101) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt100 : pass (e100) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt99 : pass (e99) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt98 : pass (e98) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt97 : pass (e97) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt96 : pass (e96) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt95 : pass (e95) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt94 : pass (e94) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt93 : pass (e93) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt92 : pass (e92) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt91 : pass (e91) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt90 : pass (e90) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt89 : pass (e89) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt88 : pass (e88) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt87 : pass (e87) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt86 : pass (e86) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt85 : pass (e85) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt84 : pass (e84) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt83 : pass (e83) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt82 : pass (e82) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt81 : pass (e81) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt80 : pass (e80) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt79 : pass (e79) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt78 : pass (e78) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt77 : pass (e77) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt76 : pass (e76) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt75 : pass (e75) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt74 : pass (e74) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt73 : pass (e73) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt72 : pass (e72) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt71 : pass (e71) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt70 : pass (e70) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt69 : pass (e69) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt68 : pass (e68) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt67 : pass (e67) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt66 : pass (e66) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt65 : pass (e65) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt64 : pass (e64) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt63 : pass (e63) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt62 : pass (e62) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt61 : pass (e61) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt60 : pass (e60) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt59 : pass (e59) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt58 : pass (e58) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt57 : pass (e57) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt56 : pass (e56) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt55 : pass (e55) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt54 : pass (e54) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt53 : pass (e53) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt52 : pass (e52) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt51 : pass (e51) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt50 : pass (e50) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt49 : pass (e49) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt48 : pass (e48) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt47 : pass (e47) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt46 : pass (e46) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt45 : pass (e45) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt44 : pass (e44) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt43 : pass (e43) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt42 : pass (e42) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt41 : pass (e41) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt40 : pass (e40) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt39 : pass (e39) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt38 : pass (e38) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt37 : pass (e37) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt36 : pass (e36) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt35 : pass (e35) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt34 : pass (e34) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt33 : pass (e33) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt32 : pass (e32) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt31 : pass (e31) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt30 : pass (e30) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt29 : pass (e29) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt28 : pass (e28) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt27 : pass (e27) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt26 : pass (e26) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt25 : pass (e25) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt24 : pass (e24) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt23 : pass (e23) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt22 : pass (e22) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt21 : pass (e21) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt20 : pass (e20) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt19 : pass (e19) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt18 : pass (e18) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt17 : pass (e17) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt16 : pass (e16) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt15 : pass (e15) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt14 : pass (e14) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt13 : pass (e13) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt12 : pass (e12) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt11 : pass (e11) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt10 : pass (e10) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt9 : pass (e9) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt8 : pass (e8) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt7 : pass (e7) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt6 : pass (e6) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt5 : pass (e5) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt4 : pass (e4) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt3 : pass (e3) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt2 : pass (e2) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt1 : pass (e1) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem coverAt0 : pass (e0) = true := by decide +kernel
-def originals : List (Nat × Nat) := [(43697085976187019,43628624197484683),(47074837034992779,47006323716685963),(111215964702675083,111182618576584843),(111251080355287179,111182618576584843),(118569480853161099,118500967534854283),(120821280666584203,120752767348277387),(120821281606108299,120752768287801483),(260273303305081035,39406499893891275),(263755746042491019,216454257599361163),(263755746042499211,216454257599369355),(263826097606799499,216454257599361163),(272095252326928587,55169098589688011),(678112132312912011,81384889422762123),(840260412608119947,4693129725067),(1246153786409403531,18014691346400395),(1345765056877470859,144130582955205771),(1750522859696997515,18014691228959883),(1750556944557458571,18014691228959883),(2967094047081006219,2314903331852550283),(2992964607986159755,614741349611393163),(3009298936888344715,649377066197762187),(4694241131518800011,4620764067734270091),(4711660368358068363,4629700417981567115),(4847752473735352523,4630826319998111947),(4856724488349577419,4630826319729684683),(4856724488618004683,4630826319998111947),(5209287287618192523,4629700417598571659),(5270701883654452363,4620764067734270091),(5270701883755114635,4620764067734270091),(5270701883788407947,4620764067734270091),(5272672208491426955,4620764067734270091),(5272944887509070987,4620764067734270091),(5281414150855107723,4629788584569774219),(5281414153002583179,4629788586717249675),(5306730682118086795,649937816557494411),(5849628585404428491,5836665119974650059),(5849767123869528267,5836665119974650059),(5885094432469971147,5836665119974650059),(5885232970935070923,5836665119974650059),(6362225284899456139,5782621922205418635),(6415987299623141515,5836665119848038539),(6415989498646397067,5836665119848038539),(6423834512044892299,6413137964708176011),(6451453146688684171,5836665119848038539),(6451455345711939723,5836665119848038539),(6459300359110434955,6413137964708176011),(6532528866392835211,6532524176215933067),(7584956157488582795,6935579092364349579),(7587199161209245835,6935579092364349579),(9267069122294091915,9267000660515389579),(9270446873755550859,9270378360437244043),(9334588001020579979,9334554654894489739),(9334623116673192075,9334554654894489739),(9339492783489041611,4503806560715979),(9339492783755379915,4503806827054283),(9339492784562782411,4503807634456779),(9341941517573719179,9341873004255412363),(9405659177985261771,146085514627530955),(9413963927554135179,9268425971331010699),(9479046098748219531,216174982838919307),(9481947572474241227,217867147853185227),(9481947709913186507,217867147853185227),(9482510658690109643,9266332361603174603),(9484875983083581579,216454257599361163),(9484875983083589771,216454257599369355),(9484946334647890059,216454257599361163),(9486019322568807563,9268425971331010699),(9486063438394602635,217580157439094923),(9486063439467295883,217580158511788171),(9486072234487623819,217580157439094923),(9486072235560317067,217580158511788171),(9819847406138737803,19984724008158347),(9882387904229315723,9873309854922474635),(9899232369354002571,81384889422762123),(9899795181868470411,81947701937229963),(9899795233408077963,81947701937229963),(9908810284518129803,72902020636393611),(9908812483541385355,72902020636393611),(9908827739265220747,72902020636393611),(9908829938288476299,72902020636393611),(9918339733389620363,73470466753606795),(9918339734462313611,73470467826300043),(9918407903110541451,73468267730350219),(9918407904183234699,73468268803043467),(10456948423847604427,3940650445992139),(10456950622870859979,3940650445992139),(10487509349381219467,15393774412939),(10487509350454699147,15394847892619),(10487509486820172939,15393774412939),(10487509487893652619,15394847892619),(10487518439406863499,10487476159681429643),(10487527218320016523,10487476159681429643),(10488072300408120459,15394847892619),(10488072437847073931,15394847892619),(10492311965868769483,1229482700120801483),(10492311965868802187,1229482700120834187),(10494880750103736459,1226386474031952011),(10632044552001962187,9262932466363285707),(10634841519631397067,1374160836841468107),(10647807150697758923,9278695065059082443),(11027950394691323019,11027908114965889163),(11035520530668373131,10696547398632587),(11045960376366974091,18052263012779147),(11045960376398431371,18052263012779147),(11052409012095337611,27585028825597067),(11052720121910186123,1234868243932434571),(11053534911997985931,28710928728245387),(11061731787797742731,1225823523916006539),(13862953971994379403,13853072454837126283),(13862967114593521803,13853072454836342923),(13862974811174916235,13853072454836342923),(13864924296831353995,13853072454837126283),(13864937439430496395,13853072454836342923),(13864945136011890827,13853072454836342923),(13917604372280553611,13844136104589045899),(13928264962417935499,13853072454570787979),(13928264962683490443,13853072454836342923),(13928264962684273803,13853072454837126283),(13934987393955582091,13853072454836342923),(13934993973845479563,13853072454836342923),(13934993973846262923,13853072454837126283),(13934996172868735115,13853072454836342923),(13935022509608194187,13853072454836342923),(13935031288521347211,13853072454836342923),(13946042141142982795,72069689294233739),(13953592230830710923,73480379851382923),(13953623153702913163,13880094052329768075),(13953633031860564107,13880164764169056395),(13985547336107184331,13839737783197913291),(13987799135920607435,13839737783197913291),(14025690625898492043,13880164764169056395),(14025698322479886475,13880164764169056395),(14057604930111557835,13839737783197913291),(14059293762825507019,13839737783197913291),(14059293780005114059,13839737783197913291),(14059856712745373899,13839737783197913291),(14063797293735497931,13844241314107904203),(14063797310915104971,13844241314107904203),(14068300893360771275,13848744913733177547),(14068300910540378315,13848744913733177547),(14078567241569571979,13862097591248916619),(14096553205417955467,216454257599369355),(14439427866309742731,14429533206552563851),(14439427866829836427,14429533207072657547),(14493492158334813323,81909218297562251),(14996576848119623883,3940650328551627),(14996576848237064395,3940650445992139),(14996579047142879435,3940650328551627),(14996579047260319947,3940650445992139),(14997864532472529035,14988012908162613387),(14999834857309503627,14988012908162613387),(15027137773770679435,15393774412939),(15027137911209632907,15393774412939),(15574335247301791883,15564440312666706059)]
-def goodPair (p : Nat × Nat) := Pool.accepted 7 p.1 p.2
+mutual
+  theorem coverAt2 : pass (e2) = true := by decide +kernel
+  theorem coverAt1 : pass (e1) = true := by decide +kernel
+  theorem coverAt0 : pass (e0) = true := by decide +kernel
+end
+def originals : List (Nat × Nat) := ((((([(43697085976187019,43628624197484683),(47074837034992779,47006323716685963),(111215964702675083,111182618576584843),(111251080355287179,111182618576584843)] ++ [(118569480853161099,118500967534854283),(120821280666584203,120752767348277387),(120821281606108299,120752768287801483),(260273303305081035,39406499893891275),(263755746042491019,216454257599361163)]) ++ ([(263755746042499211,216454257599369355),(263826097606799499,216454257599361163),(272095252326928587,55169098589688011),(678112132312912011,81384889422762123),(840260412608119947,4693129725067)] ++ [(1246153786409403531,18014691346400395),(1345765056877470859,144130582955205771),(1750522859696997515,18014691228959883),(1750556944557458571,18014691228959883),(2967094047081006219,2314903331852550283)])) ++ (([(2992964607986159755,614741349611393163),(3009298936888344715,649377066197762187),(4694241131518800011,4620764067734270091),(4711660368358068363,4629700417981567115)] ++ [(4847752473735352523,4630826319998111947),(4856724488349577419,4630826319729684683),(4856724488618004683,4630826319998111947),(5209287287618192523,4629700417598571659),(5270701883654452363,4620764067734270091)]) ++ ([(5270701883755114635,4620764067734270091),(5270701883788407947,4620764067734270091),(5272672208491426955,4620764067734270091),(5272944887509070987,4620764067734270091),(5281414150855107723,4629788584569774219)] ++ [(5281414153002583179,4629788586717249675),(5306730682118086795,649937816557494411),(5849628585404428491,5836665119974650059),(5849767123869528267,5836665119974650059),(5885094432469971147,5836665119974650059)]))) ++ ((([(5885232970935070923,5836665119974650059),(6362225284899456139,5782621922205418635),(6415987299623141515,5836665119848038539),(6415989498646397067,5836665119848038539)] ++ [(6423834512044892299,6413137964708176011),(6451453146688684171,5836665119848038539),(6451455345711939723,5836665119848038539),(6459300359110434955,6413137964708176011),(6532528866392835211,6532524176215933067)]) ++ ([(7584956157488582795,6935579092364349579),(7587199161209245835,6935579092364349579),(9267069122294091915,9267000660515389579),(9270446873755550859,9270378360437244043),(9334588001020579979,9334554654894489739)] ++ [(9334623116673192075,9334554654894489739),(9339492783489041611,4503806560715979),(9339492783755379915,4503806827054283),(9339492784562782411,4503807634456779),(9341941517573719179,9341873004255412363)])) ++ (([(9405659177985261771,146085514627530955),(9413963927554135179,9268425971331010699),(9479046098748219531,216174982838919307),(9481947572474241227,217867147853185227),(9481947709913186507,217867147853185227)] ++ [(9482510658690109643,9266332361603174603),(9484875983083581579,216454257599361163),(9484875983083589771,216454257599369355),(9484946334647890059,216454257599361163),(9486019322568807563,9268425971331010699)]) ++ ([(9486063438394602635,217580157439094923),(9486063439467295883,217580158511788171),(9486072234487623819,217580157439094923),(9486072235560317067,217580158511788171),(9819847406138737803,19984724008158347)] ++ [(9882387904229315723,9873309854922474635),(9899232369354002571,81384889422762123),(9899795181868470411,81947701937229963),(9899795233408077963,81947701937229963),(9908810284518129803,72902020636393611)])))) ++ (((([(9908812483541385355,72902020636393611),(9908827739265220747,72902020636393611),(9908829938288476299,72902020636393611),(9918339733389620363,73470466753606795)] ++ [(9918339734462313611,73470467826300043),(9918407903110541451,73468267730350219),(9918407904183234699,73468268803043467),(10456948423847604427,3940650445992139),(10456950622870859979,3940650445992139)]) ++ ([(10487509349381219467,15393774412939),(10487509350454699147,15394847892619),(10487509486820172939,15393774412939),(10487509487893652619,15394847892619),(10487518439406863499,10487476159681429643)] ++ [(10487527218320016523,10487476159681429643),(10488072300408120459,15394847892619),(10488072437847073931,15394847892619),(10492311965868769483,1229482700120801483),(10492311965868802187,1229482700120834187)])) ++ (([(10494880750103736459,1226386474031952011),(10632044552001962187,9262932466363285707),(10634841519631397067,1374160836841468107),(10647807150697758923,9278695065059082443)] ++ [(11027950394691323019,11027908114965889163),(11035520530668373131,10696547398632587),(11045960376366974091,18052263012779147),(11045960376398431371,18052263012779147),(11052409012095337611,27585028825597067)]) ++ ([(11052720121910186123,1234868243932434571),(11053534911997985931,28710928728245387),(11061731787797742731,1225823523916006539),(13862953971994379403,13853072454837126283),(13862967114593521803,13853072454836342923)] ++ [(13862974811174916235,13853072454836342923),(13864924296831353995,13853072454837126283),(13864937439430496395,13853072454836342923),(13864945136011890827,13853072454836342923),(13917604372280553611,13844136104589045899)]))) ++ ((([(13928264962417935499,13853072454570787979),(13928264962683490443,13853072454836342923),(13928264962684273803,13853072454837126283),(13934987393955582091,13853072454836342923)] ++ [(13934993973845479563,13853072454836342923),(13934993973846262923,13853072454837126283),(13934996172868735115,13853072454836342923),(13935022509608194187,13853072454836342923),(13935031288521347211,13853072454836342923)]) ++ ([(13946042141142982795,72069689294233739),(13953592230830710923,73480379851382923),(13953623153702913163,13880094052329768075),(13953633031860564107,13880164764169056395),(13985547336107184331,13839737783197913291)] ++ [(13987799135920607435,13839737783197913291),(14025690625898492043,13880164764169056395),(14025698322479886475,13880164764169056395),(14057604930111557835,13839737783197913291),(14059293762825507019,13839737783197913291)])) ++ (([(14059293780005114059,13839737783197913291),(14059856712745373899,13839737783197913291),(14063797293735497931,13844241314107904203),(14063797310915104971,13844241314107904203),(14068300893360771275,13848744913733177547)] ++ [(14068300910540378315,13848744913733177547),(14078567241569571979,13862097591248916619),(14096553205417955467,216454257599369355),(14439427866309742731,14429533206552563851),(14439427866829836427,14429533207072657547)]) ++ ([(14493492158334813323,81909218297562251),(14996576848119623883,3940650328551627),(14996576848237064395,3940650445992139),(14996579047142879435,3940650328551627),(14996579047260319947,3940650445992139)] ++ [(14997864532472529035,14988012908162613387),(14999834857309503627,14988012908162613387),(15027137773770679435,15393774412939),(15027137911209632907,15393774412939),(15574335247301791883,15564440312666706059)])))))
+def goodPair (p : Nat × Nat) := QuickDonor.ok 7 p.1 p.2
+theorem donorAtPair {a b : List (Nat × Nat)} (ha : a.all goodPair = true)
+    (hb : b.all goodPair = true) : (a ++ b).all goodPair = true := by
+  rw [List.all_append,ha,hb]; rfl
 theorem donorAtStep {e : Nat × Nat} {ys : List (Nat × Nat)}
     (h : goodPair e = true) (t : ys.all goodPair = true) :
     (e::ys).all goodPair = true := Bool.and_eq_true_iff.mpr ⟨h,t⟩
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt153 : goodPair ((15574335247301791883, 15564440312666706059)) = true := by decide +kernel
+mutual
+  theorem donorAt153 : goodPair ((15574335247301791883, 15564440312666706059)) = true := by decide +kernel
+  theorem donorAt152 : goodPair ((15027137911209632907, 15393774412939)) = true := by decide +kernel
+  theorem donorAt151 : goodPair ((15027137773770679435, 15393774412939)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt152 : goodPair ((15027137911209632907, 15393774412939)) = true := by decide +kernel
+mutual
+  theorem donorAt150 : goodPair ((14999834857309503627, 14988012908162613387)) = true := by decide +kernel
+  theorem donorAt149 : goodPair ((14997864532472529035, 14988012908162613387)) = true := by decide +kernel
+  theorem donorAt148 : goodPair ((14996579047260319947, 3940650445992139)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt151 : goodPair ((15027137773770679435, 15393774412939)) = true := by decide +kernel
+mutual
+  theorem donorAt147 : goodPair ((14996579047142879435, 3940650328551627)) = true := by decide +kernel
+  theorem donorAt146 : goodPair ((14996576848237064395, 3940650445992139)) = true := by decide +kernel
+  theorem donorAt145 : goodPair ((14996576848119623883, 3940650328551627)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt150 : goodPair ((14999834857309503627, 14988012908162613387)) = true := by decide +kernel
+mutual
+  theorem donorAt144 : goodPair ((14493492158334813323, 81909218297562251)) = true := by decide +kernel
+  theorem donorAt143 : goodPair ((14439427866829836427, 14429533207072657547)) = true := by decide +kernel
+  theorem donorAt142 : goodPair ((14439427866309742731, 14429533206552563851)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt149 : goodPair ((14997864532472529035, 14988012908162613387)) = true := by decide +kernel
+mutual
+  theorem donorAt141 : goodPair ((14096553205417955467, 216454257599369355)) = true := by decide +kernel
+  theorem donorAt140 : goodPair ((14078567241569571979, 13862097591248916619)) = true := by decide +kernel
+  theorem donorAt139 : goodPair ((14068300910540378315, 13848744913733177547)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt148 : goodPair ((14996579047260319947, 3940650445992139)) = true := by decide +kernel
+mutual
+  theorem donorAt138 : goodPair ((14068300893360771275, 13848744913733177547)) = true := by decide +kernel
+  theorem donorAt137 : goodPair ((14063797310915104971, 13844241314107904203)) = true := by decide +kernel
+  theorem donorAt136 : goodPair ((14063797293735497931, 13844241314107904203)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt147 : goodPair ((14996579047142879435, 3940650328551627)) = true := by decide +kernel
+mutual
+  theorem donorAt135 : goodPair ((14059856712745373899, 13839737783197913291)) = true := by decide +kernel
+  theorem donorAt134 : goodPair ((14059293780005114059, 13839737783197913291)) = true := by decide +kernel
+  theorem donorAt133 : goodPair ((14059293762825507019, 13839737783197913291)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt146 : goodPair ((14996576848237064395, 3940650445992139)) = true := by decide +kernel
+mutual
+  theorem donorAt132 : goodPair ((14057604930111557835, 13839737783197913291)) = true := by decide +kernel
+  theorem donorAt131 : goodPair ((14025698322479886475, 13880164764169056395)) = true := by decide +kernel
+  theorem donorAt130 : goodPair ((14025690625898492043, 13880164764169056395)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt145 : goodPair ((14996576848119623883, 3940650328551627)) = true := by decide +kernel
+mutual
+  theorem donorAt129 : goodPair ((13987799135920607435, 13839737783197913291)) = true := by decide +kernel
+  theorem donorAt128 : goodPair ((13985547336107184331, 13839737783197913291)) = true := by decide +kernel
+  theorem donorAt127 : goodPair ((13953633031860564107, 13880164764169056395)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt144 : goodPair ((14493492158334813323, 81909218297562251)) = true := by decide +kernel
+mutual
+  theorem donorAt126 : goodPair ((13953623153702913163, 13880094052329768075)) = true := by decide +kernel
+  theorem donorAt125 : goodPair ((13953592230830710923, 73480379851382923)) = true := by decide +kernel
+  theorem donorAt124 : goodPair ((13946042141142982795, 72069689294233739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt143 : goodPair ((14439427866829836427, 14429533207072657547)) = true := by decide +kernel
+mutual
+  theorem donorAt123 : goodPair ((13935031288521347211, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt122 : goodPair ((13935022509608194187, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt121 : goodPair ((13934996172868735115, 13853072454836342923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt142 : goodPair ((14439427866309742731, 14429533206552563851)) = true := by decide +kernel
+mutual
+  theorem donorAt120 : goodPair ((13934993973846262923, 13853072454837126283)) = true := by decide +kernel
+  theorem donorAt119 : goodPair ((13934993973845479563, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt118 : goodPair ((13934987393955582091, 13853072454836342923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt141 : goodPair ((14096553205417955467, 216454257599369355)) = true := by decide +kernel
+mutual
+  theorem donorAt117 : goodPair ((13928264962684273803, 13853072454837126283)) = true := by decide +kernel
+  theorem donorAt116 : goodPair ((13928264962683490443, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt115 : goodPair ((13928264962417935499, 13853072454570787979)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt140 : goodPair ((14078567241569571979, 13862097591248916619)) = true := by decide +kernel
+mutual
+  theorem donorAt114 : goodPair ((13917604372280553611, 13844136104589045899)) = true := by decide +kernel
+  theorem donorAt113 : goodPair ((13864945136011890827, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt112 : goodPair ((13864937439430496395, 13853072454836342923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt139 : goodPair ((14068300910540378315, 13848744913733177547)) = true := by decide +kernel
+mutual
+  theorem donorAt111 : goodPair ((13864924296831353995, 13853072454837126283)) = true := by decide +kernel
+  theorem donorAt110 : goodPair ((13862974811174916235, 13853072454836342923)) = true := by decide +kernel
+  theorem donorAt109 : goodPair ((13862967114593521803, 13853072454836342923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt138 : goodPair ((14068300893360771275, 13848744913733177547)) = true := by decide +kernel
+mutual
+  theorem donorAt108 : goodPair ((13862953971994379403, 13853072454837126283)) = true := by decide +kernel
+  theorem donorAt107 : goodPair ((11061731787797742731, 1225823523916006539)) = true := by decide +kernel
+  theorem donorAt106 : goodPair ((11053534911997985931, 28710928728245387)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt137 : goodPair ((14063797310915104971, 13844241314107904203)) = true := by decide +kernel
+mutual
+  theorem donorAt105 : goodPair ((11052720121910186123, 1234868243932434571)) = true := by decide +kernel
+  theorem donorAt104 : goodPair ((11052409012095337611, 27585028825597067)) = true := by decide +kernel
+  theorem donorAt103 : goodPair ((11045960376398431371, 18052263012779147)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt136 : goodPair ((14063797293735497931, 13844241314107904203)) = true := by decide +kernel
+mutual
+  theorem donorAt102 : goodPair ((11045960376366974091, 18052263012779147)) = true := by decide +kernel
+  theorem donorAt101 : goodPair ((11035520530668373131, 10696547398632587)) = true := by decide +kernel
+  theorem donorAt100 : goodPair ((11027950394691323019, 11027908114965889163)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt135 : goodPair ((14059856712745373899, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt99 : goodPair ((10647807150697758923, 9278695065059082443)) = true := by decide +kernel
+  theorem donorAt98 : goodPair ((10634841519631397067, 1374160836841468107)) = true := by decide +kernel
+  theorem donorAt97 : goodPair ((10632044552001962187, 9262932466363285707)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt134 : goodPair ((14059293780005114059, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt96 : goodPair ((10494880750103736459, 1226386474031952011)) = true := by decide +kernel
+  theorem donorAt95 : goodPair ((10492311965868802187, 1229482700120834187)) = true := by decide +kernel
+  theorem donorAt94 : goodPair ((10492311965868769483, 1229482700120801483)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt133 : goodPair ((14059293762825507019, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt93 : goodPair ((10488072437847073931, 15394847892619)) = true := by decide +kernel
+  theorem donorAt92 : goodPair ((10488072300408120459, 15394847892619)) = true := by decide +kernel
+  theorem donorAt91 : goodPair ((10487527218320016523, 10487476159681429643)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt132 : goodPair ((14057604930111557835, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt90 : goodPair ((10487518439406863499, 10487476159681429643)) = true := by decide +kernel
+  theorem donorAt89 : goodPair ((10487509487893652619, 15394847892619)) = true := by decide +kernel
+  theorem donorAt88 : goodPair ((10487509486820172939, 15393774412939)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt131 : goodPair ((14025698322479886475, 13880164764169056395)) = true := by decide +kernel
+mutual
+  theorem donorAt87 : goodPair ((10487509350454699147, 15394847892619)) = true := by decide +kernel
+  theorem donorAt86 : goodPair ((10487509349381219467, 15393774412939)) = true := by decide +kernel
+  theorem donorAt85 : goodPair ((10456950622870859979, 3940650445992139)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt130 : goodPair ((14025690625898492043, 13880164764169056395)) = true := by decide +kernel
+mutual
+  theorem donorAt84 : goodPair ((10456948423847604427, 3940650445992139)) = true := by decide +kernel
+  theorem donorAt83 : goodPair ((9918407904183234699, 73468268803043467)) = true := by decide +kernel
+  theorem donorAt82 : goodPair ((9918407903110541451, 73468267730350219)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt129 : goodPair ((13987799135920607435, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt81 : goodPair ((9918339734462313611, 73470467826300043)) = true := by decide +kernel
+  theorem donorAt80 : goodPair ((9918339733389620363, 73470466753606795)) = true := by decide +kernel
+  theorem donorAt79 : goodPair ((9908829938288476299, 72902020636393611)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt128 : goodPair ((13985547336107184331, 13839737783197913291)) = true := by decide +kernel
+mutual
+  theorem donorAt78 : goodPair ((9908827739265220747, 72902020636393611)) = true := by decide +kernel
+  theorem donorAt77 : goodPair ((9908812483541385355, 72902020636393611)) = true := by decide +kernel
+  theorem donorAt76 : goodPair ((9908810284518129803, 72902020636393611)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt127 : goodPair ((13953633031860564107, 13880164764169056395)) = true := by decide +kernel
+mutual
+  theorem donorAt75 : goodPair ((9899795233408077963, 81947701937229963)) = true := by decide +kernel
+  theorem donorAt74 : goodPair ((9899795181868470411, 81947701937229963)) = true := by decide +kernel
+  theorem donorAt73 : goodPair ((9899232369354002571, 81384889422762123)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt126 : goodPair ((13953623153702913163, 13880094052329768075)) = true := by decide +kernel
+mutual
+  theorem donorAt72 : goodPair ((9882387904229315723, 9873309854922474635)) = true := by decide +kernel
+  theorem donorAt71 : goodPair ((9819847406138737803, 19984724008158347)) = true := by decide +kernel
+  theorem donorAt70 : goodPair ((9486072235560317067, 217580158511788171)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt125 : goodPair ((13953592230830710923, 73480379851382923)) = true := by decide +kernel
+mutual
+  theorem donorAt69 : goodPair ((9486072234487623819, 217580157439094923)) = true := by decide +kernel
+  theorem donorAt68 : goodPair ((9486063439467295883, 217580158511788171)) = true := by decide +kernel
+  theorem donorAt67 : goodPair ((9486063438394602635, 217580157439094923)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt124 : goodPair ((13946042141142982795, 72069689294233739)) = true := by decide +kernel
+mutual
+  theorem donorAt66 : goodPair ((9486019322568807563, 9268425971331010699)) = true := by decide +kernel
+  theorem donorAt65 : goodPair ((9484946334647890059, 216454257599361163)) = true := by decide +kernel
+  theorem donorAt64 : goodPair ((9484875983083589771, 216454257599369355)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt123 : goodPair ((13935031288521347211, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt63 : goodPair ((9484875983083581579, 216454257599361163)) = true := by decide +kernel
+  theorem donorAt62 : goodPair ((9482510658690109643, 9266332361603174603)) = true := by decide +kernel
+  theorem donorAt61 : goodPair ((9481947709913186507, 217867147853185227)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt122 : goodPair ((13935022509608194187, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt60 : goodPair ((9481947572474241227, 217867147853185227)) = true := by decide +kernel
+  theorem donorAt59 : goodPair ((9479046098748219531, 216174982838919307)) = true := by decide +kernel
+  theorem donorAt58 : goodPair ((9413963927554135179, 9268425971331010699)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt121 : goodPair ((13934996172868735115, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt57 : goodPair ((9405659177985261771, 146085514627530955)) = true := by decide +kernel
+  theorem donorAt56 : goodPair ((9341941517573719179, 9341873004255412363)) = true := by decide +kernel
+  theorem donorAt55 : goodPair ((9339492784562782411, 4503807634456779)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt120 : goodPair ((13934993973846262923, 13853072454837126283)) = true := by decide +kernel
+mutual
+  theorem donorAt54 : goodPair ((9339492783755379915, 4503806827054283)) = true := by decide +kernel
+  theorem donorAt53 : goodPair ((9339492783489041611, 4503806560715979)) = true := by decide +kernel
+  theorem donorAt52 : goodPair ((9334623116673192075, 9334554654894489739)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt119 : goodPair ((13934993973845479563, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt51 : goodPair ((9334588001020579979, 9334554654894489739)) = true := by decide +kernel
+  theorem donorAt50 : goodPair ((9270446873755550859, 9270378360437244043)) = true := by decide +kernel
+  theorem donorAt49 : goodPair ((9267069122294091915, 9267000660515389579)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt118 : goodPair ((13934987393955582091, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt48 : goodPair ((7587199161209245835, 6935579092364349579)) = true := by decide +kernel
+  theorem donorAt47 : goodPair ((7584956157488582795, 6935579092364349579)) = true := by decide +kernel
+  theorem donorAt46 : goodPair ((6532528866392835211, 6532524176215933067)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt117 : goodPair ((13928264962684273803, 13853072454837126283)) = true := by decide +kernel
+mutual
+  theorem donorAt45 : goodPair ((6459300359110434955, 6413137964708176011)) = true := by decide +kernel
+  theorem donorAt44 : goodPair ((6451455345711939723, 5836665119848038539)) = true := by decide +kernel
+  theorem donorAt43 : goodPair ((6451453146688684171, 5836665119848038539)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt116 : goodPair ((13928264962683490443, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt42 : goodPair ((6423834512044892299, 6413137964708176011)) = true := by decide +kernel
+  theorem donorAt41 : goodPair ((6415989498646397067, 5836665119848038539)) = true := by decide +kernel
+  theorem donorAt40 : goodPair ((6415987299623141515, 5836665119848038539)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt115 : goodPair ((13928264962417935499, 13853072454570787979)) = true := by decide +kernel
+mutual
+  theorem donorAt39 : goodPair ((6362225284899456139, 5782621922205418635)) = true := by decide +kernel
+  theorem donorAt38 : goodPair ((5885232970935070923, 5836665119974650059)) = true := by decide +kernel
+  theorem donorAt37 : goodPair ((5885094432469971147, 5836665119974650059)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt114 : goodPair ((13917604372280553611, 13844136104589045899)) = true := by decide +kernel
+mutual
+  theorem donorAt36 : goodPair ((5849767123869528267, 5836665119974650059)) = true := by decide +kernel
+  theorem donorAt35 : goodPair ((5849628585404428491, 5836665119974650059)) = true := by decide +kernel
+  theorem donorAt34 : goodPair ((5306730682118086795, 649937816557494411)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt113 : goodPair ((13864945136011890827, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt33 : goodPair ((5281414153002583179, 4629788586717249675)) = true := by decide +kernel
+  theorem donorAt32 : goodPair ((5281414150855107723, 4629788584569774219)) = true := by decide +kernel
+  theorem donorAt31 : goodPair ((5272944887509070987, 4620764067734270091)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt112 : goodPair ((13864937439430496395, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt30 : goodPair ((5272672208491426955, 4620764067734270091)) = true := by decide +kernel
+  theorem donorAt29 : goodPair ((5270701883788407947, 4620764067734270091)) = true := by decide +kernel
+  theorem donorAt28 : goodPair ((5270701883755114635, 4620764067734270091)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt111 : goodPair ((13864924296831353995, 13853072454837126283)) = true := by decide +kernel
+mutual
+  theorem donorAt27 : goodPair ((5270701883654452363, 4620764067734270091)) = true := by decide +kernel
+  theorem donorAt26 : goodPair ((5209287287618192523, 4629700417598571659)) = true := by decide +kernel
+  theorem donorAt25 : goodPair ((4856724488618004683, 4630826319998111947)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt110 : goodPair ((13862974811174916235, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt24 : goodPair ((4856724488349577419, 4630826319729684683)) = true := by decide +kernel
+  theorem donorAt23 : goodPair ((4847752473735352523, 4630826319998111947)) = true := by decide +kernel
+  theorem donorAt22 : goodPair ((4711660368358068363, 4629700417981567115)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt109 : goodPair ((13862967114593521803, 13853072454836342923)) = true := by decide +kernel
+mutual
+  theorem donorAt21 : goodPair ((4694241131518800011, 4620764067734270091)) = true := by decide +kernel
+  theorem donorAt20 : goodPair ((3009298936888344715, 649377066197762187)) = true := by decide +kernel
+  theorem donorAt19 : goodPair ((2992964607986159755, 614741349611393163)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt108 : goodPair ((13862953971994379403, 13853072454837126283)) = true := by decide +kernel
+mutual
+  theorem donorAt18 : goodPair ((2967094047081006219, 2314903331852550283)) = true := by decide +kernel
+  theorem donorAt17 : goodPair ((1750556944557458571, 18014691228959883)) = true := by decide +kernel
+  theorem donorAt16 : goodPair ((1750522859696997515, 18014691228959883)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt107 : goodPair ((11061731787797742731, 1225823523916006539)) = true := by decide +kernel
+mutual
+  theorem donorAt15 : goodPair ((1345765056877470859, 144130582955205771)) = true := by decide +kernel
+  theorem donorAt14 : goodPair ((1246153786409403531, 18014691346400395)) = true := by decide +kernel
+  theorem donorAt13 : goodPair ((840260412608119947, 4693129725067)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt106 : goodPair ((11053534911997985931, 28710928728245387)) = true := by decide +kernel
+mutual
+  theorem donorAt12 : goodPair ((678112132312912011, 81384889422762123)) = true := by decide +kernel
+  theorem donorAt11 : goodPair ((272095252326928587, 55169098589688011)) = true := by decide +kernel
+  theorem donorAt10 : goodPair ((263826097606799499, 216454257599361163)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt105 : goodPair ((11052720121910186123, 1234868243932434571)) = true := by decide +kernel
+mutual
+  theorem donorAt9 : goodPair ((263755746042499211, 216454257599369355)) = true := by decide +kernel
+  theorem donorAt8 : goodPair ((263755746042491019, 216454257599361163)) = true := by decide +kernel
+  theorem donorAt7 : goodPair ((260273303305081035, 39406499893891275)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt104 : goodPair ((11052409012095337611, 27585028825597067)) = true := by decide +kernel
+mutual
+  theorem donorAt6 : goodPair ((120821281606108299, 120752768287801483)) = true := by decide +kernel
+  theorem donorAt5 : goodPair ((120821280666584203, 120752767348277387)) = true := by decide +kernel
+  theorem donorAt4 : goodPair ((118569480853161099, 118500967534854283)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem donorAt103 : goodPair ((11045960376398431371, 18052263012779147)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt102 : goodPair ((11045960376366974091, 18052263012779147)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt101 : goodPair ((11035520530668373131, 10696547398632587)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt100 : goodPair ((11027950394691323019, 11027908114965889163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt99 : goodPair ((10647807150697758923, 9278695065059082443)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt98 : goodPair ((10634841519631397067, 1374160836841468107)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt97 : goodPair ((10632044552001962187, 9262932466363285707)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt96 : goodPair ((10494880750103736459, 1226386474031952011)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt95 : goodPair ((10492311965868802187, 1229482700120834187)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt94 : goodPair ((10492311965868769483, 1229482700120801483)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt93 : goodPair ((10488072437847073931, 15394847892619)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt92 : goodPair ((10488072300408120459, 15394847892619)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt91 : goodPair ((10487527218320016523, 10487476159681429643)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt90 : goodPair ((10487518439406863499, 10487476159681429643)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt89 : goodPair ((10487509487893652619, 15394847892619)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt88 : goodPair ((10487509486820172939, 15393774412939)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt87 : goodPair ((10487509350454699147, 15394847892619)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt86 : goodPair ((10487509349381219467, 15393774412939)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt85 : goodPair ((10456950622870859979, 3940650445992139)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt84 : goodPair ((10456948423847604427, 3940650445992139)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt83 : goodPair ((9918407904183234699, 73468268803043467)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt82 : goodPair ((9918407903110541451, 73468267730350219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt81 : goodPair ((9918339734462313611, 73470467826300043)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt80 : goodPair ((9918339733389620363, 73470466753606795)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt79 : goodPair ((9908829938288476299, 72902020636393611)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt78 : goodPair ((9908827739265220747, 72902020636393611)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt77 : goodPair ((9908812483541385355, 72902020636393611)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt76 : goodPair ((9908810284518129803, 72902020636393611)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt75 : goodPair ((9899795233408077963, 81947701937229963)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt74 : goodPair ((9899795181868470411, 81947701937229963)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt73 : goodPair ((9899232369354002571, 81384889422762123)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt72 : goodPair ((9882387904229315723, 9873309854922474635)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt71 : goodPair ((9819847406138737803, 19984724008158347)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt70 : goodPair ((9486072235560317067, 217580158511788171)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt69 : goodPair ((9486072234487623819, 217580157439094923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt68 : goodPair ((9486063439467295883, 217580158511788171)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt67 : goodPair ((9486063438394602635, 217580157439094923)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt66 : goodPair ((9486019322568807563, 9268425971331010699)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt65 : goodPair ((9484946334647890059, 216454257599361163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt64 : goodPair ((9484875983083589771, 216454257599369355)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt63 : goodPair ((9484875983083581579, 216454257599361163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt62 : goodPair ((9482510658690109643, 9266332361603174603)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt61 : goodPair ((9481947709913186507, 217867147853185227)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt60 : goodPair ((9481947572474241227, 217867147853185227)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt59 : goodPair ((9479046098748219531, 216174982838919307)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt58 : goodPair ((9413963927554135179, 9268425971331010699)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt57 : goodPair ((9405659177985261771, 146085514627530955)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt56 : goodPair ((9341941517573719179, 9341873004255412363)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt55 : goodPair ((9339492784562782411, 4503807634456779)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt54 : goodPair ((9339492783755379915, 4503806827054283)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt53 : goodPair ((9339492783489041611, 4503806560715979)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt52 : goodPair ((9334623116673192075, 9334554654894489739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt51 : goodPair ((9334588001020579979, 9334554654894489739)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt50 : goodPair ((9270446873755550859, 9270378360437244043)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt49 : goodPair ((9267069122294091915, 9267000660515389579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt48 : goodPair ((7587199161209245835, 6935579092364349579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt47 : goodPair ((7584956157488582795, 6935579092364349579)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt46 : goodPair ((6532528866392835211, 6532524176215933067)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt45 : goodPair ((6459300359110434955, 6413137964708176011)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt44 : goodPair ((6451455345711939723, 5836665119848038539)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt43 : goodPair ((6451453146688684171, 5836665119848038539)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt42 : goodPair ((6423834512044892299, 6413137964708176011)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt41 : goodPair ((6415989498646397067, 5836665119848038539)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt40 : goodPair ((6415987299623141515, 5836665119848038539)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt39 : goodPair ((6362225284899456139, 5782621922205418635)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt38 : goodPair ((5885232970935070923, 5836665119974650059)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt37 : goodPair ((5885094432469971147, 5836665119974650059)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt36 : goodPair ((5849767123869528267, 5836665119974650059)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt35 : goodPair ((5849628585404428491, 5836665119974650059)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt34 : goodPair ((5306730682118086795, 649937816557494411)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt33 : goodPair ((5281414153002583179, 4629788586717249675)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt32 : goodPair ((5281414150855107723, 4629788584569774219)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt31 : goodPair ((5272944887509070987, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt30 : goodPair ((5272672208491426955, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt29 : goodPair ((5270701883788407947, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt28 : goodPair ((5270701883755114635, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt27 : goodPair ((5270701883654452363, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt26 : goodPair ((5209287287618192523, 4629700417598571659)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt25 : goodPair ((4856724488618004683, 4630826319998111947)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt24 : goodPair ((4856724488349577419, 4630826319729684683)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt23 : goodPair ((4847752473735352523, 4630826319998111947)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt22 : goodPair ((4711660368358068363, 4629700417981567115)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt21 : goodPair ((4694241131518800011, 4620764067734270091)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt20 : goodPair ((3009298936888344715, 649377066197762187)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt19 : goodPair ((2992964607986159755, 614741349611393163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt18 : goodPair ((2967094047081006219, 2314903331852550283)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt17 : goodPair ((1750556944557458571, 18014691228959883)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt16 : goodPair ((1750522859696997515, 18014691228959883)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt15 : goodPair ((1345765056877470859, 144130582955205771)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt14 : goodPair ((1246153786409403531, 18014691346400395)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt13 : goodPair ((840260412608119947, 4693129725067)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt12 : goodPair ((678112132312912011, 81384889422762123)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt11 : goodPair ((272095252326928587, 55169098589688011)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt10 : goodPair ((263826097606799499, 216454257599361163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt9 : goodPair ((263755746042499211, 216454257599369355)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt8 : goodPair ((263755746042491019, 216454257599361163)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt7 : goodPair ((260273303305081035, 39406499893891275)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt6 : goodPair ((120821281606108299, 120752768287801483)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt5 : goodPair ((120821280666584203, 120752767348277387)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt4 : goodPair ((118569480853161099, 118500967534854283)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt3 : goodPair ((111251080355287179, 111182618576584843)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt2 : goodPair ((111215964702675083, 111182618576584843)) = true := by decide +kernel
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem donorAt1 : goodPair ((47074837034992779, 47006323716685963)) = true := by decide +kernel
+mutual
+  theorem donorAt3 : goodPair ((111251080355287179, 111182618576584843)) = true := by decide +kernel
+  theorem donorAt2 : goodPair ((111215964702675083, 111182618576584843)) = true := by decide +kernel
+  theorem donorAt1 : goodPair ((47074837034992779, 47006323716685963)) = true := by decide +kernel
+end
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem donorAt0 : goodPair ((43697085976187019, 43628624197484683)) = true := by decide +kernel
 def donors := originals.map Prod.fst
 def images0 : List C3Affine.Entry := [(3009298936080158859,272095252326928587,55,[(1,4),(2,4),(4,5)]),(4714858901080666315,43697085976187019,55,[(0,2),(3,4),(4,5)]),(4714861100103921867,47074837034992779,55,[(0,2),(1,2),(3,4),(4,5)]),(4722985666272854155,111215964702675083,55,[(0,2),(4,5)]),(4722989789441458315,111251080355287179,55,[(0,2),(4,5)]),(5270701884827807883,840260412608119947,38,[(0,5),(1,4),(2,5),(3,4)]),(5306730681844674699,260273303305081035,55,[(0,1),(1,4),(2,4),(4,5)]),(5991630512115183819,118569480853161099,55,[(0,2),(1,2),(2,3),(3,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred0 : images0.all (C3Affine.valid donors) = true := by decide +kernel
 def images1 : List C3Affine.Entry := [(7576544894039404683,2992964607986159755,55,[(0,3),(1,4),(2,3),(3,4),(4,5)]),(9409890114698760395,4856724488618004683,62,[(0,3),(1,4),(2,4),(4,5)]),(9479310239220147339,9267069122294091915,25,[(2,3),(4,5)]),(9479327556528284811,9270446873755550859,25,[(1,3),(2,3),(4,5)]),(9481947708703133899,4847752473735352523,62,[(0,3),(1,4),(2,4),(4,5)]),(9814569974735347851,9486019322568807563,38,[(0,4),(1,4),(2,5),(3,4)]),(9815132787249815691,2967094047081006219,38,[(0,2),(1,2),(2,5),(3,5),(4,5)]),(9816812978456010891,9413963927554135179,38,[(0,4),(1,4),(2,5),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred1 : images1.all (C3Affine.valid donors) = true := by decide +kernel
 def images2 : List C3Affine.Entry := [(9837870893923090571,5270701883654452363,62,[(0,3),(1,2),(2,5),(3,5),(4,5)]),(9837875017091694731,5272672208491426955,62,[(0,3),(1,2),(2,5),(3,5),(4,5)]),(9841309959010427019,5281414150855107723,37,[(1,2),(2,5),(3,5),(4,5)]),(9841309960083906699,5281414153002583179,37,[(1,2),(2,5),(3,5),(4,5)]),(9908802586743722123,7587199161209245835,62,[(0,3),(1,2),(2,5),(4,5)]),(9908802588054175883,5270701883788407947,62,[(0,3),(1,2),(2,5),(3,5),(4,5)]),(9908804785766977675,7584956157488582795,62,[(0,3),(1,2),(2,5),(4,5)]),(9908804787077431435,5272944887509070987,62,[(0,3),(1,2),(2,5),(3,5),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred2 : images2.all (C3Affine.valid donors) = true := by decide +kernel
 def images3 : List C3Affine.Entry := [(10487588790971171979,9918407903110541451,41,[(1,3),(2,5),(3,5),(4,5)]),(10487790842594508939,120821281606108299,25,[(1,3),(2,4),(3,4),(4,5)]),(10487790842628055179,9341941517573719179,25,[(1,3),(2,4),(3,4),(4,5)]),(10562811619304558795,4856724488349577419,62,[(0,3),(1,4),(2,4),(4,5)]),(10566885432160978059,9479046098748219531,41,[(0,1),(1,3),(2,4),(3,5),(4,5)]),(10629792769368146123,4711660368358068363,62,[(0,3),(1,4),(4,5)]),(11028020746255631499,9918407904183234699,41,[(1,3),(2,5),(3,5),(4,5)]),(11062005567637733515,5270701883755114635,62,[(0,3),(1,2),(2,5),(3,5),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred3 : images3.all (C3Affine.valid donors) = true := by decide +kernel
 def images4 : List C3Affine.Entry := [(11062285943102816395,4694241131518800011,62,[(0,3),(1,2),(2,5),(3,5),(4,5)]),(11066518787873620107,5209287287618192523,62,[(0,3),(1,2),(2,4),(4,5)]),(11143335068285576331,9482510658690109643,51,[(0,4),(1,3),(2,4)]),(12188153945584350347,9918339734462313611,10,[(0,5),(2,4)]),(12188153946657043595,9918339733389620363,10,[(0,5),(2,4)]),(12188222115305271435,10487518439406863499,21,[(1,4),(2,3),(3,4),(4,5)]),(12188222116377964683,11027950394691323019,21,[(1,4),(2,3),(3,4),(4,5)]),(13915741542639747275,9339492784562782411,37,[(1,5),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred4 : images4.all (C3Affine.valid donors) = true := by decide +kernel
 def images5 : List C3Affine.Entry := [(13917613168205804683,13864945136011890827,63,[(1,4),(2,3),(3,4),(4,5)]),(13917613168340021387,13862974811174916235,63,[(1,4),(2,3),(3,4),(4,5)]),(13917613170353280139,1750522859696997515,34,[(0,4),(1,3),(2,4),(3,5),(4,5)]),(13935032388032974987,13917604372280553611,63,[(1,3),(2,5),(3,5),(4,5)]),(13935050136027959435,1345765056877470859,20,[(0,5),(1,5),(3,5),(4,5)]),(13953641759234109579,10492311965868769483,56,[(0,3),(1,4),(2,3),(3,4),(4,5)]),(13953641827785815179,263755746042491019,48,[(0,1),(1,3),(2,4),(4,5)]),(13953641827920031883,9484875983083581579,48,[(0,1),(1,3),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred5 : images5.all (C3Affine.valid donors) = true := by decide +kernel
 def images6 : List C3Affine.Entry := [(13989661966318481547,13935031288521347211,63,[(1,4),(2,3),(3,4),(4,5)]),(13989669662899875979,13935022509608194187,63,[(1,4),(2,3),(3,4),(4,5)]),(13991632291155456139,13934996172868735115,63,[(1,4),(2,3),(3,4),(4,5)]),(13991639987736850571,13934987393955582091,63,[(1,4),(2,3),(3,4),(4,5)]),(14061727256770032779,13864937439430496395,63,[(1,4),(2,3),(3,4),(4,5)]),(14061727256904249483,13862967114593521803,63,[(1,4),(2,3),(3,4),(4,5)]),(14061727258917508235,1750556944557458571,34,[(0,4),(1,3),(2,4),(3,5),(4,5)]),(14063687686170128523,13934993973845479563,63,[(1,4),(2,3),(3,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred6 : images6.all (C3Affine.valid donors) = true := by decide +kernel
 def images7 : List C3Affine.Entry := [(14063968061634950283,13928264962683490443,63,[(1,4),(2,3),(3,4),(4,5)]),(14078267210354438283,13928264962684273803,63,[(1,3),(2,4),(4,5)]),(14078267210354446475,13928264962417935499,63,[(1,3),(2,4),(4,5)]),(14078434009704321227,6362225284899456139,60,[(0,3),(1,3),(2,4),(4,5)]),(14078547585819260043,13934993973846262923,63,[(1,3),(2,4),(4,5)]),(14078549784675005579,13864924296831353995,63,[(1,3),(2,4),(4,5)]),(14078549784808961163,13862953971994379403,63,[(1,3),(2,4),(4,5)]),(14078549786822481035,1246153786409403531,34,[(0,4),(1,3),(2,4),(3,5),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred7 : images7.all (C3Affine.valid donors) = true := by decide +kernel
 def images8 : List C3Affine.Entry := [(14096280526534258827,10632044552001962187,42,[(1,5),(2,5),(4,5)]),(14096280526534267019,10647807150697758923,42,[(1,5),(2,5),(4,5)]),(14096553205417947275,13953633031860564107,36,[(0,3),(1,3),(2,5),(4,5)]),(14096623299284217995,14025690625898492043,36,[(0,3),(1,3),(2,5),(4,5)]),(14096632078197371019,14025698322479886475,36,[(0,3),(1,3),(2,5),(4,5)]),(14097749181944083595,9899795233408077963,45,[(0,1),(1,5),(2,5),(4,5)]),(14097755916350043275,263826097606799499,48,[(0,1),(1,3),(2,4),(4,5)]),(14097755916484259979,9484946334647890059,48,[(0,1),(1,3),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred8 : images8.all (C3Affine.valid donors) = true := by decide +kernel
 def images9 : List C3Affine.Entry := [(14097757978037104779,9899795181868470411,45,[(0,1),(1,5),(2,5),(4,5)]),(14421378627043373195,14068300910540378315,62,[(1,2),(2,5),(4,5)]),(14421378627043381387,14059293780005114059,62,[(1,2),(2,5),(4,5)]),(14421378627580240011,14063797310915104971,62,[(1,2),(2,5),(4,5)]),(14421413742695993483,13987799135920607435,62,[(1,2),(2,5),(4,5)]),(14422574603603062923,9405659177985261771,20,[(1,4),(3,4),(4,5)]),(14422574603618791563,9819847406138737803,49,[(3,4),(4,5)]),(14422579138985768075,9882387904229315723,10,[(0,4),(1,3),(2,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred9 : images9.all (C3Affine.valid donors) = true := by decide +kernel
 def images10 : List C3Affine.Entry := [(14484459808152146059,14059856712745373899,62,[(1,2),(2,5),(4,5)]),(14484462007175401611,14057604930111557835,62,[(1,2),(2,5),(4,5)]),(14493431823034790027,14068300893360771275,62,[(1,2),(2,5),(4,5)]),(14493431823034798219,14059293762825507019,62,[(1,2),(2,5),(4,5)]),(14493431823571656843,14063797293735497931,62,[(1,2),(2,5),(4,5)]),(14493469137710665867,13985547336107184331,62,[(1,2),(2,5),(4,5)]),(14493492158351328395,13953592230830710923,41,[(0,1),(2,5),(3,5),(4,5)]),(14494065124416205963,6532528866392835211,62,[(0,2),(1,2),(2,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred10 : images10.all (C3Affine.valid donors) = true := by decide +kernel
 def images11 : List C3Affine.Entry := [(14494065124518965387,10487527218320016523,21,[(1,4),(2,3),(3,4),(4,5)]),(14494285044175380619,13953623153702913163,62,[(1,2),(2,4),(3,4),(4,5)]),(14510918387241373835,14439427866309742731,18,[(0,3),(1,4),(2,3),(4,5)]),(14510918387777196171,14439427866829836427,18,[(0,3),(1,4),(2,3),(4,5)]),(14511448146191896715,678112132312912011,48,[(0,2),(1,5),(2,3),(4,5)]),(14511481199755841675,9486072235560317067,27,[(0,2),(1,2),(2,4),(4,5)]),(14511481200291664011,9486072234487623819,27,[(0,2),(1,2),(2,4),(4,5)]),(14511481251295449227,9486063439467295883,27,[(0,2),(1,2),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred11 : images11.all (C3Affine.valid donors) = true := by decide +kernel
 def images12 : List C3Affine.Entry := [(14511481251831271563,9486063438394602635,27,[(0,2),(1,2),(2,4),(4,5)]),(14511483261844508811,9899232369354002571,48,[(0,2),(1,5),(2,3),(4,5)]),(14997899648125141131,11045960376398431371,41,[(0,2),(1,3)]),(14999869972962115723,11045960376366974091,41,[(0,2),(1,3)]),(15026017663908365451,6459300359110434955,62,[(0,3),(1,3),(2,3),(3,5),(4,5)]),(15026025360489759883,6423834512044892299,62,[(0,3),(1,3),(2,3),(3,5),(4,5)]),(15073000622124986571,10634841519631397067,49,[(0,1),(1,5),(3,5)]),(15106214667380617419,120821280666584203,22,[(0,1),(2,3),(3,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred12 : images12.all (C3Affine.valid donors) = true := by decide +kernel
 def images13 : List C3Affine.Entry := [(15138295120140726475,9908810284518129803,49,[(1,4),(2,3),(3,4),(4,5)]),(15138302816722120907,9908827739265220747,49,[(1,4),(2,3),(3,4),(4,5)]),(15138435649326313675,6451455345711939723,62,[(0,4),(1,4),(2,4),(4,5)]),(15138435649443754187,6415989498646397067,62,[(0,4),(1,4),(2,4),(4,5)]),(15140546902774542539,9908812483541385355,49,[(1,4),(2,3),(3,4),(4,5)]),(15140554599355936971,9908829938288476299,49,[(1,4),(2,3),(3,4),(4,5)]),(15140687431960129739,6451453146688684171,62,[(0,4),(1,4),(2,4),(4,5)]),(15140687432077570251,6415987299623141515,62,[(0,4),(1,4),(2,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred13 : images13.all (C3Affine.valid donors) = true := by decide +kernel
 def images14 : List C3Affine.Entry := [(15140694235201958091,11052720121910186123,41,[(0,3),(1,5),(2,3),(3,5),(4,5)]),(15142517502240916619,10487509350454699147,41,[(0,1),(2,4),(3,5),(4,5)]),(15142525198822311051,10488072300408120459,41,[(0,1),(2,4),(3,5),(4,5)]),(15142533736969569419,10487509349381219467,41,[(0,1),(2,5),(3,4)]),(15142542533062590603,15027137773770679435,41,[(0,1),(2,5),(3,4)]),(15144487827077891211,10487509487893652619,41,[(0,1),(2,4),(3,5),(4,5)]),(15144495523659285643,10488072437847073931,41,[(0,1),(2,4),(3,5),(4,5)]),(15144504061806544011,10487509486820172939,41,[(0,1),(2,5),(3,4)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred14 : images14.all (C3Affine.valid donors) = true := by decide +kernel
 def images15 : List C3Affine.Entry := [(15144512857899565195,15027137911209632907,41,[(0,1),(2,5),(3,4)]),(15170404293522277515,14078567241569571979,53,[(0,1),(1,4),(2,5),(3,5),(4,5)]),(15170945390648534155,9334588001020579979,21,[(4,5)]),(15171820584619263115,14999834857309503627,41,[(0,1),(2,3)]),(15171820584621360267,14997864532472529035,41,[(0,1),(2,3)]),(15174323708856922315,5885232970935070923,62,[(0,3),(1,3),(2,3),(3,5)]),(15174323708974362827,5885094432469971147,62,[(0,3),(1,3),(2,3),(3,5)]),(15174331405438316747,5849767123869528267,62,[(0,3),(1,3),(2,3),(3,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred15 : images15.all (C3Affine.valid donors) = true := by decide +kernel
 def images16 : List C3Affine.Entry := [(15174331405555757259,5849628585404428491,62,[(0,3),(1,3),(2,3),(3,5)]),(15178546297109263499,10456948423847604427,49,[(0,1),(2,4),(4,5)]),(15178546297243480203,14996576848237064395,49,[(0,1),(2,4),(4,5)]),(15178546297243488395,14996576848119623883,49,[(0,1),(2,4),(4,5)]),(15178553993690657931,10456950622870859979,49,[(0,1),(2,4),(4,5)]),(15178553993824874635,14996579047260319947,49,[(0,1),(2,4),(4,5)]),(15178553993824882827,14996579047142879435,49,[(0,1),(2,4),(4,5)]),(15242440034733040779,9334623116673192075,21,[(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred16 : images16.all (C3Affine.valid donors) = true := by decide +kernel
 def images17 : List C3Affine.Entry := [(15566449618625545355,3009298936888344715,49,[(1,3),(2,5),(4,5)]),(15566449618627642507,9481947709913186507,49,[(0,1),(1,3),(2,5),(4,5)]),(15566449619161367691,5306730682118086795,50,[(0,3),(1,3),(2,5),(4,5)]),(15574300131649171595,11053534911997985931,49,[(0,2),(1,3),(3,5),(4,5)]),(15574300131649179787,11035520530668373131,49,[(0,2),(1,3),(3,5),(4,5)]),(15574300132186038411,11052409012095337611,49,[(0,2),(1,3),(3,5),(4,5)]),(15575148955057833099,15574335247301791883,22,[(0,2),(1,4),(3,4),(4,5)]),(15575430412854674571,10494880750103736459,25,[(0,1),(2,4),(3,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred17 : images17.all (C3Affine.valid donors) = true := by decide +kernel
 def images18 : List C3Affine.Entry := [(15575456749162906763,9481947572474241227,49,[(0,1),(1,3),(2,5),(4,5)]),(15647197752806645899,11061731787797742731,49,[(1,4),(3,4),(4,5)]),(15647205449270599819,14493492158334813323,56,[(0,1),(1,4),(3,4),(4,5)]),(16221441752780816523,13946042141142982795,43,[(0,1),(2,5),(3,4),(4,5)]),(16221443814365085899,9339492783489041611,37,[(1,5),(2,4),(4,5)]),(16221443814365118603,9339492783755379915,37,[(1,5),(2,4),(4,5)]),(16223447244055294091,14096553205417955467,48,[(0,1),(1,3),(2,4),(4,5)]),(16223455971428839563,10492311965868802187,56,[(0,3),(1,4),(2,3),(3,4),(4,5)])]
-set_option maxHeartbeats 800000000 in
-set_option maxRecDepth 50000 in
-theorem transferred18 : images18.all (C3Affine.valid donors) = true := by decide +kernel
 def images19 : List C3Affine.Entry := [(16223456039980545163,263755746042499211,48,[(0,1),(1,3),(2,4),(4,5)]),(16223456040114761867,9484875983083589771,48,[(0,1),(1,3),(2,4),(4,5)])]
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem transferred19 : images19.all (C3Affine.valid donors) = true := by decide +kernel
-def imgs := images0 ++ images1 ++ images2 ++ images3 ++ images4 ++ images5 ++ images6 ++ images7 ++ images8 ++ images9 ++ images10 ++ images11 ++ images12 ++ images13 ++ images14 ++ images15 ++ images16 ++ images17 ++ images18 ++ images19
+mutual
+  theorem transferred0 : images0.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred1 : images1.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred2 : images2.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred3 : images3.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred4 : images4.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred5 : images5.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred6 : images6.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred7 : images7.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred8 : images8.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred9 : images9.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred10 : images10.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred11 : images11.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred12 : images12.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred13 : images13.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred14 : images14.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred15 : images15.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred16 : images16.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred17 : images17.all (C3Affine.valid donors) = true := by decide +kernel
+end
+set_option maxHeartbeats 800000000 in
+set_option maxRecDepth 50000 in
+mutual
+  theorem transferred18 : images18.all (C3Affine.valid donors) = true := by decide +kernel
+  theorem transferred19 : images19.all (C3Affine.valid donors) = true := by decide +kernel
+end
+theorem appendImages {a b : List C3Affine.Entry}
+    (ha : a.all (C3Affine.valid donors) = true) (hb : b.all (C3Affine.valid donors) = true) :
+    (a ++ b).all (C3Affine.valid donors) = true := by
+  rw [List.all_append,ha,hb]; rfl
+def imgs := (images0 ++ (images1 ++ (images2 ++ (images3 ++ (images4 ++ (images5 ++ (images6 ++ (images7 ++ (images8 ++ (images9 ++ (images10 ++ (images11 ++ (images12 ++ (images13 ++ (images14 ++ (images15 ++ (images16 ++ (images17 ++ (images18 ++ images19)))))))))))))))))))
 def available := donors ++ imgs.map Prod.fst
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
-theorem imgsOK : imgs.all (C3Affine.valid donors) = true := by
-  simp only [imgs,List.all_append,Bool.and_self,transferred0,transferred1,transferred2,transferred3,transferred4,transferred5,transferred6,transferred7,transferred8,transferred9,transferred10,transferred11,transferred12,transferred13,transferred14,transferred15,transferred16,transferred17,transferred18,transferred19]
+theorem imgsOK : imgs.all (C3Affine.valid donors) = true :=
+  (appendImages transferred0 (appendImages transferred1 (appendImages transferred2 (appendImages transferred3 (appendImages transferred4 (appendImages transferred5 (appendImages transferred6 (appendImages transferred7 (appendImages transferred8 (appendImages transferred9 (appendImages transferred10 (appendImages transferred11 (appendImages transferred12 (appendImages transferred13 (appendImages transferred14 (appendImages transferred15 (appendImages transferred16 (appendImages transferred17 (appendImages transferred18 transferred19)))))))))))))))))))
 set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem linked : (bundle.flatMap Prod.snd).all available.contains = true := by decide +kernel
@@ -7963,9 +7694,9 @@ set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 50000 in
 theorem checkedBlock  {s : Nat} (hs : 7 ≤ s ∧ s ≤ 9) : C3Banks.Ranked 24 s := by
   have cert : bundle.all pass = true :=
-    (coverAtStep coverAt0 (coverAtStep coverAt1 (coverAtStep coverAt2 (coverAtStep coverAt3 (coverAtStep coverAt4 (coverAtStep coverAt5 (coverAtStep coverAt6 (coverAtStep coverAt7 (coverAtStep coverAt8 (coverAtStep coverAt9 (coverAtStep coverAt10 (coverAtStep coverAt11 (coverAtStep coverAt12 (coverAtStep coverAt13 (coverAtStep coverAt14 (coverAtStep coverAt15 (coverAtStep coverAt16 (coverAtStep coverAt17 (coverAtStep coverAt18 (coverAtStep coverAt19 (coverAtStep coverAt20 (coverAtStep coverAt21 (coverAtStep coverAt22 (coverAtStep coverAt23 (coverAtStep coverAt24 (coverAtStep coverAt25 (coverAtStep coverAt26 (coverAtStep coverAt27 (coverAtStep coverAt28 (coverAtStep coverAt29 (coverAtStep coverAt30 (coverAtStep coverAt31 (coverAtStep coverAt32 (coverAtStep coverAt33 (coverAtStep coverAt34 (coverAtStep coverAt35 (coverAtStep coverAt36 (coverAtStep coverAt37 (coverAtStep coverAt38 (coverAtStep coverAt39 (coverAtStep coverAt40 (coverAtStep coverAt41 (coverAtStep coverAt42 (coverAtStep coverAt43 (coverAtStep coverAt44 (coverAtStep coverAt45 (coverAtStep coverAt46 (coverAtStep coverAt47 (coverAtStep coverAt48 (coverAtStep coverAt49 (coverAtStep coverAt50 (coverAtStep coverAt51 (coverAtStep coverAt52 (coverAtStep coverAt53 (coverAtStep coverAt54 (coverAtStep coverAt55 (coverAtStep coverAt56 (coverAtStep coverAt57 (coverAtStep coverAt58 (coverAtStep coverAt59 (coverAtStep coverAt60 (coverAtStep coverAt61 (coverAtStep coverAt62 (coverAtStep coverAt63 (coverAtStep coverAt64 (coverAtStep coverAt65 (coverAtStep coverAt66 (coverAtStep coverAt67 (coverAtStep coverAt68 (coverAtStep coverAt69 (coverAtStep coverAt70 (coverAtStep coverAt71 (coverAtStep coverAt72 (coverAtStep coverAt73 (coverAtStep coverAt74 (coverAtStep coverAt75 (coverAtStep coverAt76 (coverAtStep coverAt77 (coverAtStep coverAt78 (coverAtStep coverAt79 (coverAtStep coverAt80 (coverAtStep coverAt81 (coverAtStep coverAt82 (coverAtStep coverAt83 (coverAtStep coverAt84 (coverAtStep coverAt85 (coverAtStep coverAt86 (coverAtStep coverAt87 (coverAtStep coverAt88 (coverAtStep coverAt89 (coverAtStep coverAt90 (coverAtStep coverAt91 (coverAtStep coverAt92 (coverAtStep coverAt93 (coverAtStep coverAt94 (coverAtStep coverAt95 (coverAtStep coverAt96 (coverAtStep coverAt97 (coverAtStep coverAt98 (coverAtStep coverAt99 (coverAtStep coverAt100 (coverAtStep coverAt101 (coverAtStep coverAt102 (coverAtStep coverAt103 (coverAtStep coverAt104 (coverAtStep coverAt105 (coverAtStep coverAt106 (coverAtStep coverAt107 (coverAtStep coverAt108 (coverAtStep coverAt109 (coverAtStep coverAt110 (coverAtStep coverAt111 (coverAtStep coverAt112 (coverAtStep coverAt113 (coverAtStep coverAt114 (coverAtStep coverAt115 (coverAtStep coverAt116 (coverAtStep coverAt117 (coverAtStep coverAt118 (coverAtStep coverAt119 (coverAtStep coverAt120 (coverAtStep coverAt121 (coverAtStep coverAt122 (coverAtStep coverAt123 (coverAtStep coverAt124 (coverAtStep coverAt125 (coverAtStep coverAt126 (coverAtStep coverAt127 (coverAtStep coverAt128 (coverAtStep coverAt129 (coverAtStep coverAt130 (coverAtStep coverAt131 (coverAtStep coverAt132 (coverAtStep coverAt133 (coverAtStep coverAt134 (coverAtStep coverAt135 (coverAtStep coverAt136 (coverAtStep coverAt137 (coverAtStep coverAt138 (coverAtStep coverAt139 (coverAtStep coverAt140 (coverAtStep coverAt141 (coverAtStep coverAt142 (coverAtStep coverAt143 (coverAtStep coverAt144 (coverAtStep coverAt145 (coverAtStep coverAt146 (coverAtStep coverAt147 (coverAtStep coverAt148 (coverAtStep coverAt149 (coverAtStep coverAt150 (coverAtStep coverAt151 (coverAtStep coverAt152 (coverAtStep coverAt153 (coverAtStep coverAt154 (coverAtStep coverAt155 (coverAtStep coverAt156 (coverAtStep coverAt157 (coverAtStep coverAt158 (coverAtStep coverAt159 (coverAtStep coverAt160 (coverAtStep coverAt161 (coverAtStep coverAt162 (coverAtStep coverAt163 (coverAtStep coverAt164 (coverAtStep coverAt165 (coverAtStep coverAt166 (coverAtStep coverAt167 (coverAtStep coverAt168 (coverAtStep coverAt169 (coverAtStep coverAt170 (coverAtStep coverAt171 (coverAtStep coverAt172 (coverAtStep coverAt173 (coverAtStep coverAt174 (coverAtStep coverAt175 (coverAtStep coverAt176 (coverAtStep coverAt177 (coverAtStep coverAt178 (coverAtStep coverAt179 (coverAtStep coverAt180 (coverAtStep coverAt181 (coverAtStep coverAt182 (coverAtStep coverAt183 (coverAtStep coverAt184 (coverAtStep coverAt185 (coverAtStep coverAt186 (coverAtStep coverAt187 (coverAtStep coverAt188 (coverAtStep coverAt189 (coverAtStep coverAt190 (coverAtStep coverAt191 (coverAtStep coverAt192 (coverAtStep coverAt193 (coverAtStep coverAt194 (coverAtStep coverAt195 (coverAtStep coverAt196 (coverAtStep coverAt197 (coverAtStep coverAt198 (coverAtStep coverAt199 (coverAtStep coverAt200 (coverAtStep coverAt201 (coverAtStep coverAt202 (coverAtStep coverAt203 (coverAtStep coverAt204 (coverAtStep coverAt205 (coverAtStep coverAt206 (coverAtStep coverAt207 (coverAtStep coverAt208 (coverAtStep coverAt209 (coverAtStep coverAt210 (coverAtStep coverAt211 (coverAtStep coverAt212 (coverAtStep coverAt213 (coverAtStep coverAt214 (coverAtStep coverAt215 (coverAtStep coverAt216 (coverAtStep coverAt217 (coverAtStep coverAt218 (coverAtStep coverAt219 (coverAtStep coverAt220 (coverAtStep coverAt221 (coverAtStep coverAt222 (coverAtStep coverAt223 (coverAtStep coverAt224 (coverAtStep coverAt225 (coverAtStep coverAt226 (coverAtStep coverAt227 (coverAtStep coverAt228 (coverAtStep coverAt229 (coverAtStep coverAt230 (coverAtStep coverAt231 (coverAtStep coverAt232 (coverAtStep coverAt233 (coverAtStep coverAt234 (coverAtStep coverAt235 (coverAtStep coverAt236 (coverAtStep coverAt237 (coverAtStep coverAt238 (coverAtStep coverAt239 (coverAtStep coverAt240 (coverAtStep coverAt241 (coverAtStep coverAt242 (coverAtStep coverAt243 (coverAtStep coverAt244 (coverAtStep coverAt245 (coverAtStep coverAt246 (coverAtStep coverAt247 (coverAtStep coverAt248 (coverAtStep coverAt249 (coverAtStep coverAt250 (coverAtStep coverAt251 (coverAtStep coverAt252 (coverAtStep coverAt253 (coverAtStep coverAt254 (coverAtStep coverAt255 (coverAtStep coverAt256 (coverAtStep coverAt257 (coverAtStep coverAt258 (coverAtStep coverAt259 (coverAtStep coverAt260 (coverAtStep coverAt261 (coverAtStep coverAt262 (coverAtStep coverAt263 (coverAtStep coverAt264 (coverAtStep coverAt265 (coverAtStep coverAt266 (coverAtStep coverAt267 (coverAtStep coverAt268 (coverAtStep coverAt269 (coverAtStep coverAt270 (coverAtStep coverAt271 (coverAtStep coverAt272 (coverAtStep coverAt273 (coverAtStep coverAt274 (coverAtStep coverAt275 (coverAtStep coverAt276 (coverAtStep coverAt277 (coverAtStep coverAt278 (coverAtStep coverAt279 (coverAtStep coverAt280 (coverAtStep coverAt281 (coverAtStep coverAt282 (coverAtStep coverAt283 (coverAtStep coverAt284 (coverAtStep coverAt285 (coverAtStep coverAt286 (coverAtStep coverAt287 (coverAtStep coverAt288 (coverAtStep coverAt289 (coverAtStep coverAt290 (coverAtStep coverAt291 (coverAtStep coverAt292 (coverAtStep coverAt293 (coverAtStep coverAt294 (coverAtStep coverAt295 (coverAtStep coverAt296 (coverAtStep coverAt297 (coverAtStep coverAt298 (coverAtStep coverAt299 (coverAtStep coverAt300 (coverAtStep coverAt301 (coverAtStep coverAt302 (coverAtStep coverAt303 (coverAtStep coverAt304 (coverAtStep coverAt305 (coverAtStep coverAt306 (coverAtStep coverAt307 (coverAtStep coverAt308 (coverAtStep coverAt309 (coverAtStep coverAt310 (coverAtStep coverAt311 (coverAtStep coverAt312 (coverAtStep coverAt313 (coverAtStep coverAt314 (coverAtStep coverAt315 (coverAtStep coverAt316 (coverAtStep coverAt317 (coverAtStep coverAt318 (coverAtStep coverAt319 (coverAtStep coverAt320 (coverAtStep coverAt321 (coverAtStep coverAt322 (coverAtStep coverAt323 (coverAtStep coverAt324 (coverAtStep coverAt325 (coverAtStep coverAt326 (coverAtStep coverAt327 (coverAtStep coverAt328 (coverAtStep coverAt329 (coverAtStep coverAt330 (coverAtStep coverAt331 (coverAtStep coverAt332 (coverAtStep coverAt333 (coverAtStep coverAt334 (coverAtStep coverAt335 (coverAtStep coverAt336 (coverAtStep coverAt337 (coverAtStep coverAt338 (coverAtStep coverAt339 (coverAtStep coverAt340 (coverAtStep coverAt341 (coverAtStep coverAt342 (coverAtStep coverAt343 (coverAtStep coverAt344 (coverAtStep coverAt345 (coverAtStep coverAt346 (coverAtStep coverAt347 (show ([] : List (Row)).all pass = true from rfl)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt0 (coverAtStep coverAt1 (coverAtStep coverAt2 (coverAtStep coverAt3 (coverAtStep coverAt4 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt5 (coverAtStep coverAt6 (coverAtStep coverAt7 (coverAtStep coverAt8 (coverAtStep coverAt9 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt10 (coverAtStep coverAt11 (coverAtStep coverAt12 (coverAtStep coverAt13 (coverAtStep coverAt14 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt15 (coverAtStep coverAt16 (coverAtStep coverAt17 (coverAtStep coverAt18 (coverAtStep coverAt19 (coverAtStep coverAt20 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt21 (coverAtStep coverAt22 (coverAtStep coverAt23 (coverAtStep coverAt24 (coverAtStep coverAt25 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt26 (coverAtStep coverAt27 (coverAtStep coverAt28 (coverAtStep coverAt29 (coverAtStep coverAt30 (coverAtStep coverAt31 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt32 (coverAtStep coverAt33 (coverAtStep coverAt34 (coverAtStep coverAt35 (coverAtStep coverAt36 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt37 (coverAtStep coverAt38 (coverAtStep coverAt39 (coverAtStep coverAt40 (coverAtStep coverAt41 (coverAtStep coverAt42 (show ([] : List (Row)).all pass = true from rfl)))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt43 (coverAtStep coverAt44 (coverAtStep coverAt45 (coverAtStep coverAt46 (coverAtStep coverAt47 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt48 (coverAtStep coverAt49 (coverAtStep coverAt50 (coverAtStep coverAt51 (coverAtStep coverAt52 (coverAtStep coverAt53 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt54 (coverAtStep coverAt55 (coverAtStep coverAt56 (coverAtStep coverAt57 (coverAtStep coverAt58 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt59 (coverAtStep coverAt60 (coverAtStep coverAt61 (coverAtStep coverAt62 (coverAtStep coverAt63 (coverAtStep coverAt64 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt65 (coverAtStep coverAt66 (coverAtStep coverAt67 (coverAtStep coverAt68 (coverAtStep coverAt69 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt70 (coverAtStep coverAt71 (coverAtStep coverAt72 (coverAtStep coverAt73 (coverAtStep coverAt74 (coverAtStep coverAt75 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt76 (coverAtStep coverAt77 (coverAtStep coverAt78 (coverAtStep coverAt79 (coverAtStep coverAt80 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt81 (coverAtStep coverAt82 (coverAtStep coverAt83 (coverAtStep coverAt84 (coverAtStep coverAt85 (coverAtStep coverAt86 (show ([] : List (Row)).all pass = true from rfl))))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt87 (coverAtStep coverAt88 (coverAtStep coverAt89 (coverAtStep coverAt90 (coverAtStep coverAt91 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt92 (coverAtStep coverAt93 (coverAtStep coverAt94 (coverAtStep coverAt95 (coverAtStep coverAt96 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt97 (coverAtStep coverAt98 (coverAtStep coverAt99 (coverAtStep coverAt100 (coverAtStep coverAt101 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt102 (coverAtStep coverAt103 (coverAtStep coverAt104 (coverAtStep coverAt105 (coverAtStep coverAt106 (coverAtStep coverAt107 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt108 (coverAtStep coverAt109 (coverAtStep coverAt110 (coverAtStep coverAt111 (coverAtStep coverAt112 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt113 (coverAtStep coverAt114 (coverAtStep coverAt115 (coverAtStep coverAt116 (coverAtStep coverAt117 (coverAtStep coverAt118 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt119 (coverAtStep coverAt120 (coverAtStep coverAt121 (coverAtStep coverAt122 (coverAtStep coverAt123 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt124 (coverAtStep coverAt125 (coverAtStep coverAt126 (coverAtStep coverAt127 (coverAtStep coverAt128 (coverAtStep coverAt129 (show ([] : List (Row)).all pass = true from rfl)))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt130 (coverAtStep coverAt131 (coverAtStep coverAt132 (coverAtStep coverAt133 (coverAtStep coverAt134 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt135 (coverAtStep coverAt136 (coverAtStep coverAt137 (coverAtStep coverAt138 (coverAtStep coverAt139 (coverAtStep coverAt140 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt141 (coverAtStep coverAt142 (coverAtStep coverAt143 (coverAtStep coverAt144 (coverAtStep coverAt145 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt146 (coverAtStep coverAt147 (coverAtStep coverAt148 (coverAtStep coverAt149 (coverAtStep coverAt150 (coverAtStep coverAt151 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt152 (coverAtStep coverAt153 (coverAtStep coverAt154 (coverAtStep coverAt155 (coverAtStep coverAt156 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt157 (coverAtStep coverAt158 (coverAtStep coverAt159 (coverAtStep coverAt160 (coverAtStep coverAt161 (coverAtStep coverAt162 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt163 (coverAtStep coverAt164 (coverAtStep coverAt165 (coverAtStep coverAt166 (coverAtStep coverAt167 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt168 (coverAtStep coverAt169 (coverAtStep coverAt170 (coverAtStep coverAt171 (coverAtStep coverAt172 (coverAtStep coverAt173 (show ([] : List (Row)).all pass = true from rfl)))))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt174 (coverAtStep coverAt175 (coverAtStep coverAt176 (coverAtStep coverAt177 (coverAtStep coverAt178 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt179 (coverAtStep coverAt180 (coverAtStep coverAt181 (coverAtStep coverAt182 (coverAtStep coverAt183 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt184 (coverAtStep coverAt185 (coverAtStep coverAt186 (coverAtStep coverAt187 (coverAtStep coverAt188 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt189 (coverAtStep coverAt190 (coverAtStep coverAt191 (coverAtStep coverAt192 (coverAtStep coverAt193 (coverAtStep coverAt194 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt195 (coverAtStep coverAt196 (coverAtStep coverAt197 (coverAtStep coverAt198 (coverAtStep coverAt199 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt200 (coverAtStep coverAt201 (coverAtStep coverAt202 (coverAtStep coverAt203 (coverAtStep coverAt204 (coverAtStep coverAt205 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt206 (coverAtStep coverAt207 (coverAtStep coverAt208 (coverAtStep coverAt209 (coverAtStep coverAt210 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt211 (coverAtStep coverAt212 (coverAtStep coverAt213 (coverAtStep coverAt214 (coverAtStep coverAt215 (coverAtStep coverAt216 (show ([] : List (Row)).all pass = true from rfl)))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt217 (coverAtStep coverAt218 (coverAtStep coverAt219 (coverAtStep coverAt220 (coverAtStep coverAt221 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt222 (coverAtStep coverAt223 (coverAtStep coverAt224 (coverAtStep coverAt225 (coverAtStep coverAt226 (coverAtStep coverAt227 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt228 (coverAtStep coverAt229 (coverAtStep coverAt230 (coverAtStep coverAt231 (coverAtStep coverAt232 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt233 (coverAtStep coverAt234 (coverAtStep coverAt235 (coverAtStep coverAt236 (coverAtStep coverAt237 (coverAtStep coverAt238 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt239 (coverAtStep coverAt240 (coverAtStep coverAt241 (coverAtStep coverAt242 (coverAtStep coverAt243 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt244 (coverAtStep coverAt245 (coverAtStep coverAt246 (coverAtStep coverAt247 (coverAtStep coverAt248 (coverAtStep coverAt249 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt250 (coverAtStep coverAt251 (coverAtStep coverAt252 (coverAtStep coverAt253 (coverAtStep coverAt254 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt255 (coverAtStep coverAt256 (coverAtStep coverAt257 (coverAtStep coverAt258 (coverAtStep coverAt259 (coverAtStep coverAt260 (show ([] : List (Row)).all pass = true from rfl))))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt261 (coverAtStep coverAt262 (coverAtStep coverAt263 (coverAtStep coverAt264 (coverAtStep coverAt265 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt266 (coverAtStep coverAt267 (coverAtStep coverAt268 (coverAtStep coverAt269 (coverAtStep coverAt270 (show ([] : List (Row)).all pass = true from rfl))))))) (coverAtPair (coverAtStep coverAt271 (coverAtStep coverAt272 (coverAtStep coverAt273 (coverAtStep coverAt274 (coverAtStep coverAt275 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt276 (coverAtStep coverAt277 (coverAtStep coverAt278 (coverAtStep coverAt279 (coverAtStep coverAt280 (coverAtStep coverAt281 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt282 (coverAtStep coverAt283 (coverAtStep coverAt284 (coverAtStep coverAt285 (coverAtStep coverAt286 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt287 (coverAtStep coverAt288 (coverAtStep coverAt289 (coverAtStep coverAt290 (coverAtStep coverAt291 (coverAtStep coverAt292 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt293 (coverAtStep coverAt294 (coverAtStep coverAt295 (coverAtStep coverAt296 (coverAtStep coverAt297 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt298 (coverAtStep coverAt299 (coverAtStep coverAt300 (coverAtStep coverAt301 (coverAtStep coverAt302 (coverAtStep coverAt303 (show ([] : List (Row)).all pass = true from rfl)))))))))) (coverAtPair (coverAtPair (coverAtPair (coverAtStep coverAt304 (coverAtStep coverAt305 (coverAtStep coverAt306 (coverAtStep coverAt307 (coverAtStep coverAt308 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt309 (coverAtStep coverAt310 (coverAtStep coverAt311 (coverAtStep coverAt312 (coverAtStep coverAt313 (coverAtStep coverAt314 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt315 (coverAtStep coverAt316 (coverAtStep coverAt317 (coverAtStep coverAt318 (coverAtStep coverAt319 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt320 (coverAtStep coverAt321 (coverAtStep coverAt322 (coverAtStep coverAt323 (coverAtStep coverAt324 (coverAtStep coverAt325 (show ([] : List (Row)).all pass = true from rfl))))))))) (coverAtPair (coverAtPair (coverAtStep coverAt326 (coverAtStep coverAt327 (coverAtStep coverAt328 (coverAtStep coverAt329 (coverAtStep coverAt330 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt331 (coverAtStep coverAt332 (coverAtStep coverAt333 (coverAtStep coverAt334 (coverAtStep coverAt335 (coverAtStep coverAt336 (show ([] : List (Row)).all pass = true from rfl)))))))) (coverAtPair (coverAtStep coverAt337 (coverAtStep coverAt338 (coverAtStep coverAt339 (coverAtStep coverAt340 (coverAtStep coverAt341 (show ([] : List (Row)).all pass = true from rfl)))))) (coverAtStep coverAt342 (coverAtStep coverAt343 (coverAtStep coverAt344 (coverAtStep coverAt345 (coverAtStep coverAt346 (coverAtStep coverAt347 (show ([] : List (Row)).all pass = true from rfl)))))))))))))
   have bank24OK : originals.all goodPair = true :=
-    (donorAtStep donorAt0 (donorAtStep donorAt1 (donorAtStep donorAt2 (donorAtStep donorAt3 (donorAtStep donorAt4 (donorAtStep donorAt5 (donorAtStep donorAt6 (donorAtStep donorAt7 (donorAtStep donorAt8 (donorAtStep donorAt9 (donorAtStep donorAt10 (donorAtStep donorAt11 (donorAtStep donorAt12 (donorAtStep donorAt13 (donorAtStep donorAt14 (donorAtStep donorAt15 (donorAtStep donorAt16 (donorAtStep donorAt17 (donorAtStep donorAt18 (donorAtStep donorAt19 (donorAtStep donorAt20 (donorAtStep donorAt21 (donorAtStep donorAt22 (donorAtStep donorAt23 (donorAtStep donorAt24 (donorAtStep donorAt25 (donorAtStep donorAt26 (donorAtStep donorAt27 (donorAtStep donorAt28 (donorAtStep donorAt29 (donorAtStep donorAt30 (donorAtStep donorAt31 (donorAtStep donorAt32 (donorAtStep donorAt33 (donorAtStep donorAt34 (donorAtStep donorAt35 (donorAtStep donorAt36 (donorAtStep donorAt37 (donorAtStep donorAt38 (donorAtStep donorAt39 (donorAtStep donorAt40 (donorAtStep donorAt41 (donorAtStep donorAt42 (donorAtStep donorAt43 (donorAtStep donorAt44 (donorAtStep donorAt45 (donorAtStep donorAt46 (donorAtStep donorAt47 (donorAtStep donorAt48 (donorAtStep donorAt49 (donorAtStep donorAt50 (donorAtStep donorAt51 (donorAtStep donorAt52 (donorAtStep donorAt53 (donorAtStep donorAt54 (donorAtStep donorAt55 (donorAtStep donorAt56 (donorAtStep donorAt57 (donorAtStep donorAt58 (donorAtStep donorAt59 (donorAtStep donorAt60 (donorAtStep donorAt61 (donorAtStep donorAt62 (donorAtStep donorAt63 (donorAtStep donorAt64 (donorAtStep donorAt65 (donorAtStep donorAt66 (donorAtStep donorAt67 (donorAtStep donorAt68 (donorAtStep donorAt69 (donorAtStep donorAt70 (donorAtStep donorAt71 (donorAtStep donorAt72 (donorAtStep donorAt73 (donorAtStep donorAt74 (donorAtStep donorAt75 (donorAtStep donorAt76 (donorAtStep donorAt77 (donorAtStep donorAt78 (donorAtStep donorAt79 (donorAtStep donorAt80 (donorAtStep donorAt81 (donorAtStep donorAt82 (donorAtStep donorAt83 (donorAtStep donorAt84 (donorAtStep donorAt85 (donorAtStep donorAt86 (donorAtStep donorAt87 (donorAtStep donorAt88 (donorAtStep donorAt89 (donorAtStep donorAt90 (donorAtStep donorAt91 (donorAtStep donorAt92 (donorAtStep donorAt93 (donorAtStep donorAt94 (donorAtStep donorAt95 (donorAtStep donorAt96 (donorAtStep donorAt97 (donorAtStep donorAt98 (donorAtStep donorAt99 (donorAtStep donorAt100 (donorAtStep donorAt101 (donorAtStep donorAt102 (donorAtStep donorAt103 (donorAtStep donorAt104 (donorAtStep donorAt105 (donorAtStep donorAt106 (donorAtStep donorAt107 (donorAtStep donorAt108 (donorAtStep donorAt109 (donorAtStep donorAt110 (donorAtStep donorAt111 (donorAtStep donorAt112 (donorAtStep donorAt113 (donorAtStep donorAt114 (donorAtStep donorAt115 (donorAtStep donorAt116 (donorAtStep donorAt117 (donorAtStep donorAt118 (donorAtStep donorAt119 (donorAtStep donorAt120 (donorAtStep donorAt121 (donorAtStep donorAt122 (donorAtStep donorAt123 (donorAtStep donorAt124 (donorAtStep donorAt125 (donorAtStep donorAt126 (donorAtStep donorAt127 (donorAtStep donorAt128 (donorAtStep donorAt129 (donorAtStep donorAt130 (donorAtStep donorAt131 (donorAtStep donorAt132 (donorAtStep donorAt133 (donorAtStep donorAt134 (donorAtStep donorAt135 (donorAtStep donorAt136 (donorAtStep donorAt137 (donorAtStep donorAt138 (donorAtStep donorAt139 (donorAtStep donorAt140 (donorAtStep donorAt141 (donorAtStep donorAt142 (donorAtStep donorAt143 (donorAtStep donorAt144 (donorAtStep donorAt145 (donorAtStep donorAt146 (donorAtStep donorAt147 (donorAtStep donorAt148 (donorAtStep donorAt149 (donorAtStep donorAt150 (donorAtStep donorAt151 (donorAtStep donorAt152 (donorAtStep donorAt153 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt0 (donorAtStep donorAt1 (donorAtStep donorAt2 (donorAtStep donorAt3 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt4 (donorAtStep donorAt5 (donorAtStep donorAt6 (donorAtStep donorAt7 (donorAtStep donorAt8 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt9 (donorAtStep donorAt10 (donorAtStep donorAt11 (donorAtStep donorAt12 (donorAtStep donorAt13 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt14 (donorAtStep donorAt15 (donorAtStep donorAt16 (donorAtStep donorAt17 (donorAtStep donorAt18 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtStep donorAt19 (donorAtStep donorAt20 (donorAtStep donorAt21 (donorAtStep donorAt22 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt23 (donorAtStep donorAt24 (donorAtStep donorAt25 (donorAtStep donorAt26 (donorAtStep donorAt27 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt28 (donorAtStep donorAt29 (donorAtStep donorAt30 (donorAtStep donorAt31 (donorAtStep donorAt32 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt33 (donorAtStep donorAt34 (donorAtStep donorAt35 (donorAtStep donorAt36 (donorAtStep donorAt37 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt38 (donorAtStep donorAt39 (donorAtStep donorAt40 (donorAtStep donorAt41 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt42 (donorAtStep donorAt43 (donorAtStep donorAt44 (donorAtStep donorAt45 (donorAtStep donorAt46 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt47 (donorAtStep donorAt48 (donorAtStep donorAt49 (donorAtStep donorAt50 (donorAtStep donorAt51 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt52 (donorAtStep donorAt53 (donorAtStep donorAt54 (donorAtStep donorAt55 (donorAtStep donorAt56 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtStep donorAt57 (donorAtStep donorAt58 (donorAtStep donorAt59 (donorAtStep donorAt60 (donorAtStep donorAt61 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt62 (donorAtStep donorAt63 (donorAtStep donorAt64 (donorAtStep donorAt65 (donorAtStep donorAt66 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt67 (donorAtStep donorAt68 (donorAtStep donorAt69 (donorAtStep donorAt70 (donorAtStep donorAt71 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt72 (donorAtStep donorAt73 (donorAtStep donorAt74 (donorAtStep donorAt75 (donorAtStep donorAt76 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt77 (donorAtStep donorAt78 (donorAtStep donorAt79 (donorAtStep donorAt80 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt81 (donorAtStep donorAt82 (donorAtStep donorAt83 (donorAtStep donorAt84 (donorAtStep donorAt85 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt86 (donorAtStep donorAt87 (donorAtStep donorAt88 (donorAtStep donorAt89 (donorAtStep donorAt90 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt91 (donorAtStep donorAt92 (donorAtStep donorAt93 (donorAtStep donorAt94 (donorAtStep donorAt95 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtStep donorAt96 (donorAtStep donorAt97 (donorAtStep donorAt98 (donorAtStep donorAt99 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt100 (donorAtStep donorAt101 (donorAtStep donorAt102 (donorAtStep donorAt103 (donorAtStep donorAt104 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt105 (donorAtStep donorAt106 (donorAtStep donorAt107 (donorAtStep donorAt108 (donorAtStep donorAt109 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt110 (donorAtStep donorAt111 (donorAtStep donorAt112 (donorAtStep donorAt113 (donorAtStep donorAt114 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))))) (donorAtPair (donorAtPair (donorAtPair (donorAtStep donorAt115 (donorAtStep donorAt116 (donorAtStep donorAt117 (donorAtStep donorAt118 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))) (donorAtStep donorAt119 (donorAtStep donorAt120 (donorAtStep donorAt121 (donorAtStep donorAt122 (donorAtStep donorAt123 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt124 (donorAtStep donorAt125 (donorAtStep donorAt126 (donorAtStep donorAt127 (donorAtStep donorAt128 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt129 (donorAtStep donorAt130 (donorAtStep donorAt131 (donorAtStep donorAt132 (donorAtStep donorAt133 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))) (donorAtPair (donorAtPair (donorAtStep donorAt134 (donorAtStep donorAt135 (donorAtStep donorAt136 (donorAtStep donorAt137 (donorAtStep donorAt138 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt139 (donorAtStep donorAt140 (donorAtStep donorAt141 (donorAtStep donorAt142 (donorAtStep donorAt143 (show ([] : List (Nat × Nat)).all goodPair = true from rfl))))))) (donorAtPair (donorAtStep donorAt144 (donorAtStep donorAt145 (donorAtStep donorAt146 (donorAtStep donorAt147 (donorAtStep donorAt148 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))) (donorAtStep donorAt149 (donorAtStep donorAt150 (donorAtStep donorAt151 (donorAtStep donorAt152 (donorAtStep donorAt153 (show ([] : List (Nat × Nat)).all goodPair = true from rfl)))))))))))
   apply ranked_of_rows
   intro m hm x y z mark
   unfold masks at hm
@@ -7981,7 +7712,7 @@ theorem checkedBlock  {s : Nat} (hs : 7 ≤ s ∧ s ≤ 9) : C3Banks.Ranked 24 s
   have donor : ∀ v ∈ donors, ∀ X Y Z, Marked 24 s v X Y Z → LightExcluded s 24 v X Y Z := by
     intro v hv X Y Z h
     obtain ⟨⟨j,d⟩,hj,rfl⟩ := List.mem_map.mp hv
-    exact Pool.applyCheck (lo:=7) (d:=d) (List.all_eq_true.mp bank24OK (j,d) hj) hs.1 h
+    exact Pool.applyCheck (lo:=7) (d:=d) ((QuickDonor.convertOK _ j d).symm.trans (List.all_eq_true.mp bank24OK (j,d) hj)) hs.1 h
   rcases List.mem_append.mp hm' with h | h
   · exact donor _ h _ _ _ mark
   obtain ⟨⟨a,d,b,ps⟩,ha,rfl⟩ := List.mem_map.mp h
