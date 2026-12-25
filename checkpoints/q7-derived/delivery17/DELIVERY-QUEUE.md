@@ -867,7 +867,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery4242121131 | verified | e4e330d969d86fbd46d2d11259e625820fb7bb435e4ca6c7f59eb8db6422ca2f |
 | even4_delivery4242121132 | verified | 3bc74ccba612f33b153a775cbc0eb13200170c122bb42e3f89a117d10af0d168 |
 | even4_delivery4242121133 | verified | 54f86116d6f59a7b72b407c899c3c090e88691b5d8f17a58ee22248040ab84b9 |
-| even4_delivery4242121134 | pending | 2e71b8c68767d0e01f62fe8134a77796f20ba4a916ae2964b04a3f26193a05dd |
+| even4_delivery4242121134 | verified | 2e71b8c68767d0e01f62fe8134a77796f20ba4a916ae2964b04a3f26193a05dd |
 | even4_delivery424212114 | verified | f35e8a2f1de66343b6feb1e25d9ee53c3c2335deeb1c3c797ef4af81ce180d29 |
 | even4_delivery4242121141 | verified | 11876bb47a047612dc551bf529522b924ab7d2a959bac0e5099239319c35fb98 |
 | even4_delivery4242121142 | verified | 5d06b0dfae5b8cc7b62489aa89afc8b58af87c4383165a8147dba6ba86b9b7d3 |
@@ -2670,9 +2670,9 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery412114 | verified | f39544db32b75ec38b156e7b53e77f6cea6dbf8be4164b985c4b52c886337e59 |
 | odd4_delivery41212 | verified | d148f8bccbd5dfdd0f37706ac7f4e961245ad6dfc9c283c68235e90ac73c7c7b |
 | odd4_delivery412121 | verified | 45c357d463ca12eb42a325c781e98632098070d1863d7eb51fa90d41f9bc414b |
-| odd4_delivery412122 | pending | 802744ca8526d3c4991ecd069ca5d7e3807b67cd94cab7fa04e9241b7b956f5b |
+| odd4_delivery412122 | verified | 802744ca8526d3c4991ecd069ca5d7e3807b67cd94cab7fa04e9241b7b956f5b |
 | odd4_delivery412123 | verified | 4955d6b87dfcfb42966080630964c119e7b2ea58f0c18b4f5b28b0fb30b7f6a5 |
-| odd4_delivery412124 | pending | 22e7575556e4e861d807172f8431dc8dbc0d5618361f2ed93046438fc797f99f |
+| odd4_delivery412124 | verified | 22e7575556e4e861d807172f8431dc8dbc0d5618361f2ed93046438fc797f99f |
 | odd4_delivery41213 | verified | 0c7f1bdceae99ee61fb998eb63d6125ba7dfebca53a5de133ea73d1ee7453626 |
 | odd4_delivery412131 | verified | e820cd90b7a4126715473d9a365e12266d390019debe800d9f6f820613f5eb88 |
 | odd4_delivery412132 | verified | f0cd0045b2db41958808e074e6c98bde5c507eb93dbcc181396555f5e687bdc0 |
