@@ -2472,7 +2472,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery112434 | verified | 1ab3e68e5ea80d2781eb6c80681333a399d2c721311b089049bb1d18c6fa4226 |
 | odd4_delivery11244 | verified | ed7816277bd36debaecbc44d368f97d92fbce388c9e68b4142d2bbe17db861d0 |
 | odd4_delivery112441 | verified | 0bb5a18e9aed615f541040b62776e61558501e4ccf53082f6bc052b4203e889b |
-| odd4_delivery112442 | pending | b65e82b50949834a7fad037a92d720c16e7dfc85d9e6fbb4b6dd1321c69394b3 |
+| odd4_delivery112442 | verified | b65e82b50949834a7fad037a92d720c16e7dfc85d9e6fbb4b6dd1321c69394b3 |
 | odd4_delivery112443 | verified | 6cebccac16ce75ec42933a530e31df9de770686545401249840914fd1d26eb6b |
 | odd4_delivery1124431 | verified | 612a18eb9161eb384532bed639508a737bf16833aa44d02ea965970d9c37e112 |
 | odd4_delivery1124432 | verified | b4a7b3970b1e17990bc308a48a331944128bb460e414195ff047159f33841066 |
@@ -2494,7 +2494,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery1132213 | verified | ea5a91dde67c84d7b357257bf35f95e043a833ddd8734f4d712c61c01f3c7968 |
 | odd4_delivery1132214 | verified | a8f332099acacaad7669ceaa62b0e2fde083e4014826fa788e1f8d4d5426752e |
 | odd4_delivery113222 | verified | e96d123897e919aa26233d50749f42a4394921cabde2854396ded6732e609c67 |
-| odd4_delivery113223 | pending | 9e634e790a96219f50bd693188d3c14e4923dcc5294372baed0177314243bc05 |
+| odd4_delivery113223 | verified | 9e634e790a96219f50bd693188d3c14e4923dcc5294372baed0177314243bc05 |
 | odd4_delivery113224 | verified | 8d78724579ae98e5847f779298422afb078f7b7b2b390ead46c0561b8d3191da |
 | odd4_delivery11323 | verified | e0b78f33ad698d80e606457c0c4d952026f042d9d00ab53325f86ee805066f3e |
 | odd4_delivery11324 | pending | 319d64fbc43964d467a134acd2beb8d4786c854c9dcb8367b6c93489ad4922e5 |
