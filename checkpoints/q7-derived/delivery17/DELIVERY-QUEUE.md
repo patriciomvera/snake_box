@@ -2008,7 +2008,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery111233 | verified | 5fd1285c93e4274f8f2e10efc82206cbbe6460a9ffaf95c748a66145255317b9 |
 | odd4_delivery1112331 | verified | e18bcf84a0cb7c088c89a48f93257cf5abd8d9bda4dcc19cd2b4f6f1d7b46f87 |
 | odd4_delivery1112332 | verified | 93ddd486ec4b3fbfae5529565864f1777a2495709422cf673089436cd004cd67 |
-| odd4_delivery1112333 | pending | 94e25f0978d956299554a09429793e3da7fe0d1278cc0cea97041ff193e3b068 |
+| odd4_delivery1112333 | verified | 94e25f0978d956299554a09429793e3da7fe0d1278cc0cea97041ff193e3b068 |
 | odd4_delivery1112334 | verified | bde6993bcee9b8963408cc1f394fea3c648327fcba7e7fb2d3733dc5f9ca691c |
 | odd4_delivery111234 | verified | 750d0fe08f6a5dd6c9d9707ed11ea70ac71928d50e5b6421e3fa47a3347dad30 |
 | odd4_delivery1112341 | verified | c0b0f2f9cea301a1f3e7c8588cbab50ddeee7502c68ed6939639500f518498a8 |
@@ -2631,13 +2631,13 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery3443 | pending | 00acc60fc8bddbb57bffcebb07b6e7e1c0114e028eb03efd05753da14b179072 |
 | odd4_delivery3444 | pending | 6b6745521e2084e6577cc27babdbadd09fa970b792781a63823401b9113f8fe7 |
 | odd4_delivery4 | pending | 92bb5d9c61af00d73c0b7ab7c758e522c8efc2203131e80d4c415e47b7a8f68e |
-| odd4_delivery41 | pending | d218184b0df6dacd306cb7db1b191edc3a73fc83f92bf62798b964ff14829984 |
+| odd4_delivery41 | verified | d218184b0df6dacd306cb7db1b191edc3a73fc83f92bf62798b964ff14829984 |
 | odd4_delivery411 | pending | 193731871d96f50cea44208b177fea066582c8b0da0bb939241b330ba07fa9f9 |
-| odd4_delivery4111 | pending | d8fca682e7e88656432e88eda6d6b31b5cb62deefec3dd69ce21a26f170f9c80 |
+| odd4_delivery4111 | verified | d8fca682e7e88656432e88eda6d6b31b5cb62deefec3dd69ce21a26f170f9c80 |
 | odd4_delivery41111 | pending | e345768020009dc61fa2217edb89cf2bb4ff54c006ab9974ddd16f1d21126ad7 |
 | odd4_delivery41112 | pending | 78b2176c5dfc9bcc737a92aa2ca2df533041b0dd462591a80f5cc21565007d9d |
 | odd4_delivery41113 | verified | c74cabeb1c78070b97222eed3c115116059b50a402e2dc939b5293548eb97952 |
-| odd4_delivery41114 | pending | 697d119fee400e75b290203a7afa6ef929dd2a0b24dd29d3f6e55887606b7f51 |
+| odd4_delivery41114 | verified | 697d119fee400e75b290203a7afa6ef929dd2a0b24dd29d3f6e55887606b7f51 |
 | odd4_delivery4112 | verified | 0853651d80d28ae95a66ef54c89665899b4a2ccb622d2ccfe81ecb46ae2abd91 |
 | odd4_delivery41121 | pending | 7061597422eee58539aa1065f2a9e8aff5be93176f9d491b8c23479b7da505a2 |
 | odd4_delivery41122 | pending | ecb36ee9e2714f031ff6a96c77a57d0aa52918f8aa982add2075e0b7a02d2bf9 |
@@ -2652,7 +2652,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery411234 | pending | 0f96b6063e59058f021254c7beb5679f96707d39a7da806c20e12089e98e4ed8 |
 | odd4_delivery41124 | pending | 4e6787578857cff36525ec6e4dfbe18c1864e22b4aa1341410a19507b0f35242 |
 | odd4_delivery4113 | verified | df51377985ba68e96ff93be12d19d68a4f0b9ae3e9586f48f42e0dff98e175b1 |
-| odd4_delivery4114 | pending | 995885f138494559a2a59a25eefa7cf2907ebbc0eb0c3c357200ad851c134d39 |
+| odd4_delivery4114 | verified | 995885f138494559a2a59a25eefa7cf2907ebbc0eb0c3c357200ad851c134d39 |
 | odd4_delivery41141 | pending | 6567549f58ba733ccc0b5ff2ae9d66e24c434f98b31ebc24f2f6efc003b1305e |
 | odd4_delivery41142 | pending | c786d521e94adcd393d31d1e074f3b19c77fed61a018e9328b38540080be0b17 |
 | odd4_delivery41143 | pending | 018fd07e086b74b111e3518a3aa813e2de054becd739625568992d0efa40d136 |
@@ -2669,7 +2669,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | odd4_delivery4121134 | verified | e9157fb1256f0fc904cb24365cd545808d2107c84dc70ba8b888ddbd80efb377 |
 | odd4_delivery412114 | pending | f39544db32b75ec38b156e7b53e77f6cea6dbf8be4164b985c4b52c886337e59 |
 | odd4_delivery41212 | pending | d148f8bccbd5dfdd0f37706ac7f4e961245ad6dfc9c283c68235e90ac73c7c7b |
-| odd4_delivery412121 | pending | 45c357d463ca12eb42a325c781e98632098070d1863d7eb51fa90d41f9bc414b |
+| odd4_delivery412121 | verified | 45c357d463ca12eb42a325c781e98632098070d1863d7eb51fa90d41f9bc414b |
 | odd4_delivery412122 | pending | 802744ca8526d3c4991ecd069ca5d7e3807b67cd94cab7fa04e9241b7b956f5b |
 | odd4_delivery412123 | pending | 4955d6b87dfcfb42966080630964c119e7b2ea58f0c18b4f5b28b0fb30b7f6a5 |
 | odd4_delivery412124 | pending | 22e7575556e4e861d807172f8431dc8dbc0d5618361f2ed93046438fc797f99f |
