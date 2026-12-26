@@ -60,3 +60,25 @@ Full audit across `patriciomvera/snake_box @ 380ce655` (25,014 `.lean` files, 2,
   - `five/Trace-127.zip` (`b652626df39dbeb247c1bb9be7f554d4a9fac1052918adba76498090edc1ef94`)
   - `five/Trace-1221.zip` (`d45aa2ea2a5914b39559e0180487f37f23ea4fcac124586a41c465ba1db47644`)
   - `five/Trace-1231.zip` (`f157b45b2ff6d72841538932e30b7243d0127a532944794c2554a9175617f8fd`)
+
+## 6. Incremental Closure Update: `H4` (15/15 UNSAT) & `square5_delivery3` (13/13 Missing Children)
+
+Branch: `c5-h4-sq3-closure` (descends directly from `22934e677dde458cabadb313e4a44957a8b77e30`; `main`, `c5-h2-delivery-roots`, checker, C4, C6, and `square5_delivery0` untouched).
+
+### 6.1 `square5_delivery3` — 13/13 Missing Children Closed in Lean
+- **2,257 Lean files** (1,122 reductions + 1,135 leaves; max leaf 322,780 B ≤ 512 KiB; max hyp 1,417 chars ≤ 2,000; 0 `sorry`/`admit`/`axiom`/`native_decide`; 0 structural violations).
+- **8 bottom-up batches**: `manifests/sq3_batches.json`, `manifests/batches_sq3/sq3_batch_01..08.sha256`.
+- **Manifest**: `manifests/sq3_missing_2257.sha256` (SHA-256: `b5b34c0d8315eb0802e0cc1dd12e3d01ebe8f8b27f9e41d85f61820bfad95af9`).
+- **Private archive** (not in Git): `c5_sq3_missing_2257_2026-12-26.tar.gz` (56,517,060 B, SHA-256: `b676a45e12423a5dae7b80bb237da5b8c1029bfe7bd7110f18ddf7bcd798314f`).
+
+### 6.2 `H4` — 15/15 Residual Pairs Proved UNSAT (6/6 Slack-1 Emitted in Lean + 9/9 Slack-3 RUP-Verified LRAT)
+- **5 H4 Decomposition Root Reductions** committed in `roots/c5_h4/reductions/` (`H4.R1` + `H4.R1.H1..H4.R1`, 22.5 KiB total, `manifests/h4_roots.sha256`), splitting all 15 residual pairs cleanly into 4 groups of 3–4 hypotheses matching `C5.H2.H1.R1.H4` in exact list order.
+- **6/6 Slack-1 Pairs Closed in Lean** (`(21,11),(21,26),(21,41),(21,42),(31,35),(31,37)`): **11,202 Lean files** (5,598 reductions + 5,604 leaves; max leaf 306,663 B ≤ 512 KiB; max hyp 1,183 chars ≤ 2,000; 0 violations).
+  - **38 bottom-up batches** (including the 5 decomposition roots = 11,207 files): `manifests/h4_s1_batches.json`, `manifests/batches_h4_s1/h4_s1_batch_01..38.sha256`.
+  - **Manifest**: `manifests/h4_s1_11207.sha256` (SHA-256: `712778747f024027a8a56b28e97fda308028eb76ed519e1bf4efd879e1cb6294`).
+  - **Private archive** (not in Git): `c5_h4_s1_11207_2026-12-26.tar.gz` (355,133,184 B, SHA-256: `1e71bc3a8a8301c3f63508307f093a5f23dcadece34f6e3e82286e8d114adc41`).
+- **9/9 Slack-3 Pairs Proved UNSAT & 100% RUP-Verified to `⊥`** (`(31,55),(31,7),(31,19),(31,21),(21,7),(21,22),(21,25),(7,11),(7,19)`):
+  - `H4_S3_31_55`: `nv=280` (pure odd PoolCut, 2,743,120 live DAG steps — directly emittable with `W=9`).
+  - 8 `compact_s3` pairs: `nv=501` (combined `bad_odd + bad_even <= 3` sequential counter, 3.03M–3.83M live DAG steps each; requires extending `CertH5.Sinz` and smoke-testing 1 leaf on Lean 4.33.1 CI before emitting ~30k leaves).
+  - **Manifest**: `manifests/h4_s3_lrat_27.sha256` (SHA-256: `a24c378c66300b72c295d5fcf91a569cb368548ceec2e95059b89ac6a343ff73`).
+  - **Private archive** (not in Git): `c5_h4_s3_lrat_9cases_2026-12-26.tar.gz` (120,990,471 B, SHA-256: `37cb5ebc6781e41290b66c49590f4d379a68252d7b2a18aaa65c4d7b84bd6458`).
