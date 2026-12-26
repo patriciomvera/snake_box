@@ -61,3 +61,23 @@ python -B -X utf8 tail.py OMA OUT R7 R21 4221 4222 4223 42241
 Recovery uses the archived LRAT references and no solver. Fixed true slots select the negative parent. If a restricted pivot is missing the surviving parent supplies the clause. An alias inherits that parent's mask and is checked for exact equality. The original final node, all root masks, restricted step totals and final falsified literals are checked. Every stored edge in each selected cone is checked against its exact bit mask. Positive literals become negated premises and negative literals become affirmative premises in implications to False. The generated proof discharges each pivot directly by function application. C6 drops negative literals of the twelve fixed true slots. Child proofs must justify these slot values from the port assumptions. The terminal derivations use no raw root as a subgoal and stop before any input link is required.
 
 The first 512-step derived lists are 4,375 and 2,245 characters for R7 and R21. The smaller terminal cuts instead use only low model slots expressible directly on the original path. C4 uses the final hash-checked archived part of each refutation. Its ordered endpoint and occupied-layer predicates are those of the checked bridge. For each new reduction the full lint input is the public source. The native check substitutes a local import with the same target definitions and uses the pinned guard. Linux verdicts must be recorded separately.
+
+## Complete C4 coverage candidate
+
+Coverage42242.lean is the proof of odd4_delivery42242. Its SHA-256 is 44186fc247de7d955e68a0a1fb5db88ee3195e9b0153602542267a138c474361. The complete file passed pinned lint. Its body passed the unchanged statement guard locally with the imported exact parent and Lean 4.33.1. The axiom report lists propext, Classical.choice and Quot.sound. This is a standalone proof of the coverage child only. The Linux client verdict remains outstanding.
+
+The source uses the archived four-crossing trace and parity lemmas and the existing six-bit packing proof. The parent already sorts the coordinate codes. Reading the three nonzero words in reverse aligns the parent's 4, 2, 1 digit weights with the archive's 1, 2, 4. Lean checks the finite lists and all 108 archived isometries, including their inverse permutations and equality of image sets. No donor exclusion is assumed. The nine target sets have their original order.
+
+For an isolated checker checkout, run the following from this directory with the path to the dedicated q7-terminal directory. Register only when the corresponding workflow group is ready. Stage the proof and its registration in the same push as the new matrix to avoid replaying the old group.
+
+```
+python -B -X utf8 stage_coverage.py PATH_TO_Q7_TERMINAL
+```
+
+The script verifies the direct parent and ancestor hashes and registers only odd4_delivery42242. It does not edit the workflow. Its output in private scratch was verified on a second invocation. The public proof requires no private files. The separate coverage.py builder is for the original private layout with the two four-crossing ZIPs and the existing OddSource guard module.
+
+## Exact dependencies of the remaining groups
+
+Run python -B -X utf8 dependencies.py OUT against the restored private data. The script tags each original node with the groups that depend on it and counts their reverse dependency closures by following both parents. It reads C4 blocks directly and checks their SHA-256 digests. The saved dependency-counts.json records resolution and root counts in hypothesis order, with a digest of the private membership tags.
+
+Each of the 23 child groups uses every active root in its geometry. The direct archived representations need between 2,469,014 and 6,032,301 resolution operations per group. Each exceeds the 32,768-address space of a single existing compact replay store, before allowing any addresses for input clauses. The 512 KiB source cap applies to these targets. The existing compact replay format uses 17 or 32 bits per operand pair, so simply concatenating the packed blocks is also too large. These are limits of this direct encoding. The high intersection counts in the shared field make independent duplication of the complete dependency closures especially expensive.
