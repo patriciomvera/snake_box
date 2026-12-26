@@ -3262,7 +3262,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery42422432324 | verified | 2a0c76e28c358227111e6ae46dddbb73f32832309203b74d525dae56682e1168 |
 | even4_delivery4242243233 | verified | 6e8b6f6b175f4a84650889afdde07edc11b3c8f212bc3d88f6e974354f1230e7 |
 | even4_delivery4242243234 | verified | 9b6206c20e6e22dcad2d300474f1bf4869d91379237eef11ac868f8131317ad2 |
-| even4_delivery424224324 | pending | 1c709ba31c77008929b7b2825e69ffcc66f5d41b917bee4aba4fc975ab61f4e1 |
+| even4_delivery424224324 | verified | 1c709ba31c77008929b7b2825e69ffcc66f5d41b917bee4aba4fc975ab61f4e1 |
 | even4_delivery42422433 | verified | a1523605544b69632bfc565724b14f8e215fd92ecce5296619563863613f4892 |
 | even4_delivery424224331 | verified | df691c414813aced523f5008322cd232de1644813debc3ff47998b2f3531683a |
 | even4_delivery424224332 | verified | 978c814808d98ca2664632d6b7badb1a86bd7a852f6fb8012722a82e94b4f774 |
@@ -3273,13 +3273,13 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | even4_delivery424224333 | verified | 24075ce5763583101c1ad30e4d2eba895b523027db6fd7234e3894a97d0c6131 |
 | even4_delivery424224334 | verified | 69f6cce0ffc9b27e5b8c92e70ce6342b507809412c52bb5b7a636f7aec9fbf78 |
 | even4_delivery4242243341 | verified | 7c8a22bfbfb1a935da8cb09112a0252e25568c521193b35877abbcf3d6c70f94 |
-| even4_delivery4242243342 | pending | cf0619e65e9a7e384797078d65021fb78cba91b62b51baa6de9a072d21c6bcb1 |
+| even4_delivery4242243342 | verified | cf0619e65e9a7e384797078d65021fb78cba91b62b51baa6de9a072d21c6bcb1 |
 | even4_delivery4242243343 | verified | 723529217f893d71ac12f2577ac733f3160ca84f5a50e1c91db6191a90feba59 |
 | even4_delivery4242243344 | verified | ccabcf8417d7920519b321817982129e7db4eb84e3f7529c767fecfc100892b1 |
 | even4_delivery42422434 | verified | 470269a9e00596eebecea8d5f4ac5f101c5f27e9e8c45646e037bfc90df46afc |
 | even4_delivery424224341 | verified | 0f42d2c17eeda62b5a19d6b2cf19a523f9e17fa13e03c6400764523a631e3ba6 |
-| even4_delivery424224342 | pending | 8feba179d6f12e4f4bf24fd78eee004f30e453f76e0054dc3a8a6a8acca8c49a |
-| even4_delivery424224343 | pending | 8d982c3ac21747f378ffc6af6450f339389a8dd486ca25f592a9071912861b99 |
+| even4_delivery424224342 | verified | 8feba179d6f12e4f4bf24fd78eee004f30e453f76e0054dc3a8a6a8acca8c49a |
+| even4_delivery424224343 | verified | 8d982c3ac21747f378ffc6af6450f339389a8dd486ca25f592a9071912861b99 |
 | even4_delivery424224344 | verified | a8d7fcefd17ac5fe502e17b09b2e5d85507c7b1a8a4be878caf7eafc8a5ae2fd |
 | even4_delivery4242244 | MISSING CHILD |  |
 ## odd4_delivery
