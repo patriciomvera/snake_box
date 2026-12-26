@@ -6389,7 +6389,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery24 | verified | dc39f21bd8b3a97a7f623b552f99e84263c5e3dfe88afb79130ce767f72dcbdb |
 | square5_delivery241 | MISSING CHILD |  |
 | square5_delivery242 | MISSING CHILD |  |
-| square5_delivery243 | pending | 6cc2f1f6ac9f58f353f57d70ee82e7dc12c021b72d2117beb1f9352c6718d3f2 |
+| square5_delivery243 | verified | 6cc2f1f6ac9f58f353f57d70ee82e7dc12c021b72d2117beb1f9352c6718d3f2 |
 | square5_delivery2431 | pending | 85e995d5d76729dd7701dfb4405533cc6c618bf8c0eba2115592aa85f5a49f82 |
 | square5_delivery24311 | pending | 0ae94db4f3607c3ef2a5b40fa300d8500f6a90074b1e99608ed8171b4fa89041 |
 | square5_delivery24312 | pending | 95c110e8252e7e4c4e2eacd05f020cba031fa8b0fa88190a2ddddbeebcb5c55e |
@@ -6399,7 +6399,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery243124 | pending | 3ea6deaa664728d647c0f2e74986bfdef6cce92247499cac44826aecbc645d4d |
 | square5_delivery24313 | pending | 68578256875f9a7c5581623a55e2dd7c68abfb738b2f964bacc80102a88e119f |
 | square5_delivery24314 | pending | 35c147c6174f2cde113f039c454d7b65d620cdcd7f3e9e291dce5cb6e3dc94ae |
-| square5_delivery2432 | pending | 851461f18611a02b33f3d8723ff4e73fe89b0dccce6e7c21832bbb9d0a4d96ba |
+| square5_delivery2432 | verified | 851461f18611a02b33f3d8723ff4e73fe89b0dccce6e7c21832bbb9d0a4d96ba |
 | square5_delivery24321 | pending | 61f91dd8c794e9990ec533da7f02757401f9f3919b9f714076dd99205e02d356 |
 | square5_delivery243211 | pending | f703e4b5a3e4f2e5043d53c81063e6aa8ae93266010f5347e013cce63479244c |
 | square5_delivery243212 | pending | ddf18b81f368680b1a1dc4efe5b69c586ac6c30a91f3903cf1cefb6c1fd2f457 |
@@ -6419,7 +6419,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery24322133 | pending | 9cf74551c93dfce1b8f9eece17c4b5f24d58475549ec76338b061e1befa974b3 |
 | square5_delivery24322134 | pending | e85c679e98182f26ca9cbae3c32430a8d5b893377da46e74a1a8d28da215ebf7 |
 | square5_delivery2432214 | pending | 8439f256d777dcf5f901f7e4cb675cf5fdd864f6bc3fe413527c3cf98c7b62cf |
-| square5_delivery243222 | pending | d75a2b54f853fa437e4c498007a6d69674f22579b6cd70831dac98cbef64fe4c |
+| square5_delivery243222 | verified | d75a2b54f853fa437e4c498007a6d69674f22579b6cd70831dac98cbef64fe4c |
 | square5_delivery2432221 | pending | af7022a1c0e90c655f88bd85376cb55a55ebede2dc3adda4f0f5898ba9357aac |
 | square5_delivery24322211 | pending | 08a29b4990b0e57a6276247881dfd3528cf3ba3ac6ce8b4f07d2b1098b633d9a |
 | square5_delivery24322212 | pending | a1e2898f8c8b36437772f8ad9b7715e7fb87b8f5a0f6dea229130638c123cbbf |
