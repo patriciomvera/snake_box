@@ -58,8 +58,40 @@ def run(group, staging, dest):
         with zipfile.ZipFile(z) as f:
             for name in ("p.cnf", "p.lrat", "trim.log", "root_ids"):
                 f.extract(name, p)
+    elif group == "R7":
+        import re
+        import shutil
+        archive = staging/"R7-restored"
+        bridge = staging/"ExactBridges"
+        p = dest/"inputs"
+        p.mkdir(exist_ok=True)
+        assert sha(staging/"Q7-six-R7-regenerated-LRAT.tar.zst") == "7c19817a9efadbf8e1c6feee727033d43b2e63adf6768db5a6d337880d118f15"
+        assert sha(staging/"Q7R7LratCheck.log") == "444d21f5222e59fb6068d255083264deef09e38c6b4043e36060090cd93196c4"
+        assert sha(archive/"SHA256SUMS") == "042dfdf0405780812d7081b14bbe6da1105d1b0ba446b5f376f9b61f766e908e"
+        for line in (archive/"SHA256SUMS").read_text().splitlines():
+            h, name = line.split()
+            assert sha(archive/name) == h
+        files = {"p.cnf": archive/"exactR7.cnf", "p.lrat": archive/"exactR7.lrat",
+                 "root_ids": bridge/"R7/root_ids", "trim.log": bridge/"R7/trim.log"}
+        pins = {name: h for h, name in (line.split() for line in
+                (bridge/"R7/hashes").read_text().splitlines())}
+        assert pins == {"p.cnf": "b3f7eb0bdbd740628b4f218d60b65139f7fc97c3e5eb1bd1ba91352e2d73e9e5",
+                        "p.lrat": "ee6b458682f9f8d18de2a944841e623295f9070f4bc99cf306ad84dc9585fa6c"}
+        assert sha(staging/"SixRules/exactR7.cnf") == pins["p.cnf"]
+        pins.update(root_ids="0ad3b0bb0c53d954384104e5a48724936c4fbeabe170ab6dd4a7f1d98a3e9479",
+                    **{"trim.log": "cc9795628adabebdc2fb5cdf5408c7217789d24a116af8f37b44b83f09a20dad"})
+        for name, src in files.items():
+            assert sha(src) == pins[name]
+            shutil.copyfile(src, p/name)
+            assert sha(p/name) == pins[name]
+        assert sha(bridge/"R7Roots.lean") == "9458f7e0eaeed6c96b563237d5bc83a5de6915b289f98c2d77773f0701f095f1"
+        assert sha(bridge/"R7Bridge.lean") == "34244652eb0c0a7bddd1ead3767aa81c0c8d48809982bd9c2e3f446f15c36e11"
+        assert sha(bridge/"R7Bridge.log") == "95c2df91b767830f41040a88600fa1738e3e8e3db7836bb840c885f4b0622fd2"
+        ordered = [line.split()[1] for line in (p/"root_ids").read_text().splitlines()]
+        assert len(ordered) == json.loads((bank/"Six57.json").read_text())["coverage"]["R7"]["rows"]
+        assert ordered == re.findall(r"Valid f (\d+)", (bridge/"R7Roots.lean").read_text(encoding="utf8"))
     else:
-        assert group == "R21", "R7 requires the pinned R7-inputs.zip"
+        assert group == "R21"
         p = staging/"R21-inputs"
         assert sha(p/"p.cnf") == "9acab414dc84257b2dd05387e2055fff0763e8468bb1d0f16657e0961ac68a62"
         assert sha(p/"p.lrat") == "c8ae80fd718fab5a4f491f61fc8ea2fa4bf3caf7804e58d61001a7242488c91a"
