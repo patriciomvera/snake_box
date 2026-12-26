@@ -92,6 +92,6 @@ worker() {
 }
 a=(odd4_delivery422 odd4_delivery4224 odd4_delivery42242 odd4_delivery4221 odd4_delivery4222 odd4_delivery4223 odd4_delivery42241)
 b=(odd4_delivery421113443 odd4_delivery421113444 odd4_delivery4211134414 odd4_delivery421113442)
-echo "C4 422 worker"
-worker "$work" "${a[@]}"
-echo "C4 422 BATCH FINISHED"
+echo "C4 422 then C4 421 worker (account permits two running Codespaces)"
+worker "$work" "${a[@]}" "${b[@]}"
+echo "C4 BATCH FINISHED"
