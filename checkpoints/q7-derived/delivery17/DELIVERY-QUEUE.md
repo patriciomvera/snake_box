@@ -5545,12 +5545,12 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery12 | pending | 88ade1b1272ab408ec4917b90f0bbb1c6c0ac2fb8de891a46cd56b8c327557c2 |
 | vseven_delivery13 | pending | 35a04d5a32eefda5407ae7475c9209d08d13cb63503bb90ba1cecfa22f564539 |
 | vseven_delivery14 | pending | 2680a3ea1491b4b010213cbab494391454a1bf6ced12b65fc938b17c8b06eb1d |
-| vseven_delivery2 | pending | 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892 |
-| vseven_delivery21 | pending | bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8 |
+| vseven_delivery2 | verified | 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892 |
+| vseven_delivery21 | verified | bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8 |
 | vseven_delivery211 | MISSING CHILD |  |
 | vseven_delivery212 | MISSING CHILD |  |
 | vseven_delivery213 | MISSING CHILD |  |
-| vseven_delivery214 | pending | 85e885c40ea5e543f19ed39bee3646f3b98301172c3cfbe5a93c8d13ff8c8742 |
+| vseven_delivery214 | verified | 85e885c40ea5e543f19ed39bee3646f3b98301172c3cfbe5a93c8d13ff8c8742 |
 | vseven_delivery2141 | pending | 479fba0e51a6ead1e85379dfdae501aefd1162569d7f20e940cd61848b88a032 |
 | vseven_delivery21411 | pending | 8a5e4ff883016c2c76a23134f4d39e111f0f06ff90f4c73ea661340fffe6a7d1 |
 | vseven_delivery214111 | MISSING CHILD |  |
@@ -6250,7 +6250,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery2143433 | pending | 78f755a5dcb1370a0e084381efa0daa60fbe4569c90d99295d22ae614254b514 |
 | vseven_delivery2143434 | pending | 360bcc19a9d64ee0da8560fa0a6e03efce1e214ee233c5357a434bd0ecc8c232 |
 | vseven_delivery214344 | pending | 9dec9c389b943a4fe60ff52d1e7a3d48d670c4e3d250b836c7f81a0449d488a0 |
-| vseven_delivery2144 | pending | 52cf802da5c6ce497d3296fdc08a676371f22d71d6f131b35af3363be3e88ac2 |
+| vseven_delivery2144 | verified | 52cf802da5c6ce497d3296fdc08a676371f22d71d6f131b35af3363be3e88ac2 |
 | vseven_delivery21441 | pending | 83a72f79281e01ea6aa9143ec62438f9171ed903dee3b511267763b04ca7b05c |
 | vseven_delivery214411 | pending | 9bb136fe239b1738c96f86458cbf7084a9da03be67568af183da58160e1c0dd2 |
 | vseven_delivery2144111 | pending | 31cef6510811a0455d31a119c0b454da442f6b5a73bec1c8367abf9e6a7612a6 |
