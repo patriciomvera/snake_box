@@ -1,0 +1,941 @@
+{
+ "base": "7a708266e13d69cf61620c87180d2be744ed1c70",
+ "root": "checkpoints/q7-terminal",
+ "toolchain": "leanprover/lean4:v4.33.1",
+ "lint_base": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+ "scope": "Windows, native Lean on exact declaration bodies with local imports and OMA guard. Official Linux verdicts pending.",
+ "ancestors": {
+  "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean": {
+   "id": 0,
+   "sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a"
+  },
+  "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean": {
+   "id": 1,
+   "sha256": "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean": {
+   "id": 2,
+   "sha256": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean": {
+   "id": 3,
+   "sha256": "3bf1df9cd81f993f1cfe6050896c787836ec319bdeda91f6ee691a6b9a262664"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean": {
+   "id": 4,
+   "sha256": "94e9ada5ff9e19380ca4abd64ba0ffa8abf779c6c62d849d6491af97d542c3b0"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.lean": {
+   "id": 5,
+   "sha256": "645ccdaae8db7de6a252f852c3f863d6118b54517eca8fbb0fb235d396725aa2"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.lean": {
+   "id": 6,
+   "sha256": "1754adb7b956736b320783642b9cd182fb769dea26eeccd365edc730b453ec33"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 7,
+   "sha256": "11e89b07959ad63649088a5d2658f10ff0e90e3f052bd6c70369383175d6306a"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 8,
+   "sha256": "b8890e2dd3c06a95fcf1e2b607b8bec68f8ea07c71b43024794608760c6da052"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean": {
+   "id": 9,
+   "sha256": "3e50fa929f9cb8b6b7b50465b5a2af773863279dbe21f02dedec8866e6f505b1"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean": {
+   "id": 10,
+   "sha256": "8a05bec3fc9c5254067fb4527b8f84597823ec1b11c1812b7779adbd2ab547ae"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean": {
+   "id": 11,
+   "sha256": "a3124177b58bbe11b230e58693ccab813bdafddd641d9d2526f66034e9b3fe82"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 12,
+   "sha256": "40b68d674dcbc2a77d18ca4b3ede83136cefb50f3e9e5a7c9bd37e0fbd8efde6"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.lean": {
+   "id": 13,
+   "sha256": "b3fff5bb4b493983b48ba4ccbed094175af088f54f9ef1883ab59137fd34abd0"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean": {
+   "id": 14,
+   "sha256": "227ee4239920a3626d30302b3c952fe6f57d7a978a494607e8cade48a2332deb"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean": {
+   "id": 15,
+   "sha256": "6838e9a872bdc0e5b271c2884b9c72276d44c86a45961438dd522b8d66f32f78"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 16,
+   "sha256": "42b93e3aef29400136eac4cb7689f3567aa2885cb8e697f28962732740a6b89b"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.lean": {
+   "id": 17,
+   "sha256": "d25b528529cec3f998c9dc0673f478e32297eedbb9000f5a8bc84f0f13fe0c3e"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean": {
+   "id": 18,
+   "sha256": "b7ac4a9049291676e6b055e66b813d4922804b7f81ac25786ee835b9dcf470c2"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.lean": {
+   "id": 19,
+   "sha256": "89083e8ea7abb8b1bd844b4b6f43ed8abc4e4c779b96c345304690dfca34aba5"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean": {
+   "id": 20,
+   "sha256": "21fd61445c4134cfb961ca2cc5b71332b281733cf5377097d34f1225c4690cd2"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.lean": {
+   "id": 21,
+   "sha256": "4c6a3849d310ee48df187661b4ec7e951b464f5e5a12af732abd2f731ea7f3f4"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.lean": {
+   "id": 22,
+   "sha256": "ed6a832ede576be243fc024108efd9f4e980aeac1f7114ac7664e890bcbafff5"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 23,
+   "sha256": "81f591f7f5fd1164930b5c0d7618f71adec0c11f945458968de18bf84511e858"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 24,
+   "sha256": "492b16abef2588f7ae54342d0a9820ec996c0ee1231c811d8b62039df0156f18"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean": {
+   "id": 25,
+   "sha256": "f5a4265506a664110ef38282d2be48e5b1892d5997516ba93d5f0370f462561d"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean": {
+   "id": 26,
+   "sha256": "898aa84c5b8ae8ec72b6967f60276f48dc901b70aca8281e42a8b82566780bb5"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean": {
+   "id": 27,
+   "sha256": "e3f04b5ca19dc56c0a7fff56a980a8bcebacedb2e5e9bab7684eb95286e74386"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 28,
+   "sha256": "ed6deaccec7b59bccab939ec3e834582a3073929cf7ccd505661670721ea282c"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.lean": {
+   "id": 29,
+   "sha256": "f64c8866dde60a643789a95dd14ef946efc02abe3043f9e1a08724d477054943"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean": {
+   "id": 30,
+   "sha256": "e8b755d3bf1a51c063e7d7d248761f51b40a53075ad8937fcd0f3e44c0a3334d"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean": {
+   "id": 31,
+   "sha256": "5e61fbc2dc97561ca595b5ac5a5009f018b48df080a4c6b3ccc80378f499983b"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean": {
+   "id": 32,
+   "sha256": "8ec3293211d165dd6356d8bc8c0cc4dec4d396032ef1e1370584b7fed5498d9d"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.lean": {
+   "id": 33,
+   "sha256": "b93709b373934bcd00169d2b7074c7166e5a86f472343142d74c3e40c0460eb4"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean": {
+   "id": 34,
+   "sha256": "d9e30ecadaac5768779f32ec76fd206bed7ab678eb30b2422c31ebaeabd95d50"
+  },
+  "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.lean": {
+   "id": 35,
+   "sha256": "b364d20d1b079c405e73061bd3908cf184dc2ac1092104c0cc5139578bcc7ab2"
+  }
+ },
+ "candidates": [
+  {
+   "group": "pair6_delivery231111211",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+   "sha256": "a3124177b58bbe11b230e58693ccab813bdafddd641d9d2526f66034e9b3fe82",
+   "parent": "pair6_delivery23111121",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 4
+  },
+  {
+   "group": "pair6_delivery2311112111",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+   "sha256": "40b68d674dcbc2a77d18ca4b3ede83136cefb50f3e9e5a7c9bd37e0fbd8efde6",
+   "parent": "pair6_delivery231111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 4
+  },
+  {
+   "group": "pair6_delivery23111121111",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+   "sha256": "c51ddf64ec3fb31f02b71c9a41d3c609f975bc42dfbe56fbc7f554384c67efdb",
+   "parent": "pair6_delivery2311112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery23111121112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "281e1747e1c5d12b951848c1ce2561025f031f4c530bdfce76eb28167ee59e22",
+   "parent": "pair6_delivery2311112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery23111121113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "c1a0c5f13f2e794df175bd2875d716718339aac800251e527f6cdb337b7d67e7",
+   "parent": "pair6_delivery2311112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery23111121114",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+   "sha256": "633cf2dc88871c7c38f8f6766553fecd266ab87f32c054efae11bd426e0d0775",
+   "parent": "pair6_delivery2311112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311112112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "13d24b7a14447618380301af44822470b3007aed04729d7b6a1bd0959087567e",
+   "parent": "pair6_delivery231111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311112113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "71f9d47a711e4248ca28adb6d988972e99c6de2868db7d9b55f47231caf046f6",
+   "parent": "pair6_delivery231111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311112114",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+   "sha256": "f259092e9b4be371c15ded533544dcf5c1880c6647560af36459767ed60abdc2",
+   "parent": "pair6_delivery231111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery231111311",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+   "sha256": "6838e9a872bdc0e5b271c2884b9c72276d44c86a45961438dd522b8d66f32f78",
+   "parent": "pair6_delivery23111131",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 3
+  },
+  {
+   "group": "pair6_delivery2311113111",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean",
+   "sha256": "42b93e3aef29400136eac4cb7689f3567aa2885cb8e697f28962732740a6b89b",
+   "parent": "pair6_delivery231111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 2
+  },
+  {
+   "group": "pair6_delivery23111131112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "d5f0c5d1a80875d290b90343c45f9257009d156f7b9da9e52e2e565d5e08c8f3",
+   "parent": "pair6_delivery2311113111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311113112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "124a0ce4d4736c0f64fa4937849d9786b96e409852b155a614fb51e085e422cb",
+   "parent": "pair6_delivery231111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311113113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "93d203fb191964c5476dc04eef57ad88112f3d5e5b27dcb998d60d49e100a403",
+   "parent": "pair6_delivery231111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    15
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery231111411",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.lean",
+   "sha256": "89083e8ea7abb8b1bd844b4b6f43ed8abc4e4c779b96c345304690dfca34aba5",
+   "parent": "pair6_delivery23111141",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    18
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 3
+  },
+  {
+   "group": "pair6_delivery2311114112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "4cf214350ebc25611d38e9d3700a05139b5668fba29f82e21b8c20541c639f99",
+   "parent": "pair6_delivery231111411",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    18,
+    19
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2311114113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "52e849ef504e08343b2b7af97be3cc4f023fd986ab6f104c8b2b7b83f48d97d1",
+   "parent": "pair6_delivery231111411",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    18,
+    19
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery241111211",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+   "sha256": "e3f04b5ca19dc56c0a7fff56a980a8bcebacedb2e5e9bab7684eb95286e74386",
+   "parent": "pair6_delivery24111121",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 4
+  },
+  {
+   "group": "pair6_delivery2411112111",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+   "sha256": "ed6deaccec7b59bccab939ec3e834582a3073929cf7ccd505661670721ea282c",
+   "parent": "pair6_delivery241111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 4
+  },
+  {
+   "group": "pair6_delivery24111121111",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+   "sha256": "ad96240d3909c0bb3ff29b84257605473720f5969edbf11f28c4e362228ec3e4",
+   "parent": "pair6_delivery2411112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery24111121112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "d671be04522830236b41a430fdc88b54ba535ef06fcc971a0903c7562048d0c6",
+   "parent": "pair6_delivery2411112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery24111121113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "9b005d1b6000a25d0b675a4b118955d3ed38a9376905f4633fcaddb6b6c8ee5c",
+   "parent": "pair6_delivery2411112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery24111121114",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+   "sha256": "b2729958ffdb330d925234ea46a36b961ce5e164e6ec1da0cae1debe812994bb",
+   "parent": "pair6_delivery2411112111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411112112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "b4a94ad18bedf06615b77cc52177055ffc8b3ef891ace446115af099e5eea983",
+   "parent": "pair6_delivery241111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411112113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "31d632679cc4466ad3a8d01a881040e0c34a65264e63f2ab47a4079db2dd839e",
+   "parent": "pair6_delivery241111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411112114",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+   "sha256": "ca5ea105f663518e7db685e61ff763073f86bcf139f457d5119c4d1d18e24a06",
+   "parent": "pair6_delivery241111211",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery241111311",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+   "sha256": "5e61fbc2dc97561ca595b5ac5a5009f018b48df080a4c6b3ccc80378f499983b",
+   "parent": "pair6_delivery24111131",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    29,
+    30
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 3
+  },
+  {
+   "group": "pair6_delivery2411113111",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.lean",
+   "sha256": "8ec3293211d165dd6356d8bc8c0cc4dec4d396032ef1e1370584b7fed5498d9d",
+   "parent": "pair6_delivery241111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    29,
+    30,
+    31
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 2
+  },
+  {
+   "group": "pair6_delivery24111131112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "f02f31cd072dcf0088a377d76d7c36145f5de6f2213a502c3ddfce20698b5f51",
+   "parent": "pair6_delivery2411113111",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    29,
+    30,
+    31,
+    32
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411113112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "8e5f8ded134cec75df412a0c8c41aca47b6a0050d930c01d97bdc45dc05e63d7",
+   "parent": "pair6_delivery241111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    29,
+    30,
+    31
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411113113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "7ee7fcc32307e2f602d26f57064ffcd293cd7b6ffd9e738c7d535ecc9d5ffbe5",
+   "parent": "pair6_delivery241111311",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    29,
+    30,
+    31
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery241111411",
+   "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.lean",
+   "sha256": "b364d20d1b079c405e73061bd3908cf184dc2ac1092104c0cc5139578bcc7ab2",
+   "parent": "pair6_delivery24111141",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    33,
+    34
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 3
+  },
+  {
+   "group": "pair6_delivery2411114112",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.H2.lean",
+   "sha256": "c279e82d212273bb1a04a4a336a7aae10a38216d78fc0a3cf563561258b0316d",
+   "parent": "pair6_delivery241111411",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    33,
+    34,
+    35
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  },
+  {
+   "group": "pair6_delivery2411114113",
+   "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.R1.H3.lean",
+   "sha256": "207b77ed391abce300c76b6955ec44d801c75c31d2188bb95dc27a9882f3cbe7",
+   "parent": "pair6_delivery241111411",
+   "ancestry": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23,
+    24,
+    33,
+    34,
+    35
+   ],
+   "local_guard": "ok",
+   "lint": "ok",
+   "subgoals": 0
+  }
+ ]
+}
