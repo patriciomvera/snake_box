@@ -348,7 +348,7 @@ variable (f : Assignment) (idx : Nat → Nat → Nat)
 structure Labels (p : Path) (m : Nat) : Prop where
   phys : ∀ v, inside v → f v = assign p v
   spec : ∀ v, inside v → ∀ i, i < m → (f (idx v i) = true ↔ label p m v i)
-theorem chooseC (h : Labels f idx p m) (hm : 0<m) (hx : inside x) :
+theorem chooseC (h : Labels f idx p m) (hm : 0 < m) (hx : inside x) :
     Valid f (neg x ||| lits pos ((List.range m).map (idx x))) := by
   by_cases e : f x
   · rw [h.phys x hx] at e
@@ -357,14 +357,14 @@ theorem chooseC (h : Labels f idx p m) (hm : 0<m) (hx : inside x) :
       (posOk ((h.spec x hx _ l).mpr ⟨e,rfl⟩)))
   exact left (negOk e)
 theorem adjacentC (h : Labels f idx p m) (g : Good p) (t : touches x y)
-    (hi : i<m) (hj : j<m) (no : ¬consecutive m i j) :
+    (hi : i < m) (hj : j < m) (no : ¬consecutive m i j) :
     Valid f (neg (idx x i) ||| neg (idx y j)) := by
   by_cases e : f (idx x i)
   · exact right (negOk (fun b => no (neighborLabel g t ((h.spec x t.1 i hi).mp e)
       ((h.spec y t.2.1 j hj).mp b))))
   exact left (negOk e)
 theorem differentC (h : Labels f idx p m) (g : Good p) (t : turn x y z)
-    (hm : m=3 ∨ m=5) (hi : i<m) :
+    (hm : m=3 ∨ m=5) (hi : i < m) :
     Valid f (neg (idx x i) ||| (neg y ||| neg (idx z i))) := by
   by_cases a : f (idx x i)
   · apply right
