@@ -5540,7 +5540,11 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | Group | Receipt | Source SHA-256 |
 |---|---|---|
 | vseven_delivery0 | verified | 244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a |
-| vseven_delivery1 | pending | 306f4a5794cd49873176ff94a9ee2131be58545d3cd142d5810777da9f5ea81f |
+| vseven_delivery1 | pending | c6864b6b35f85d06a70eeceec411a4a7c15c5ea5c53fb2c27aefc5dada8b42c7 |
+| vseven_delivery11 | pending | 88310a783aa2889e697f8310ec9ef64d36cba2056483d8127cb39d37f96e3f7e |
+| vseven_delivery12 | pending | 88ade1b1272ab408ec4917b90f0bbb1c6c0ac2fb8de891a46cd56b8c327557c2 |
+| vseven_delivery13 | pending | 35a04d5a32eefda5407ae7475c9209d08d13cb63503bb90ba1cecfa22f564539 |
+| vseven_delivery14 | pending | 2680a3ea1491b4b010213cbab494391454a1bf6ced12b65fc938b17c8b06eb1d |
 | vseven_delivery2 | pending | 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892 |
 | vseven_delivery21 | pending | bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8 |
 | vseven_delivery211 | MISSING CHILD |  |
@@ -6296,8 +6300,8 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 
 | Group | Receipt | Source SHA-256 |
 |---|---|---|
-| square5_delivery0 | pending | f64c02bf333d46f320ac13f3db3fcb1da2b0907541db66bde9575783a41d462d |
-| square5_delivery1 | pending | 2c31a228b4b880ef8710634caa457b80a36749f2bd16f5ba9abb752a68abfc4b |
+| square5_delivery0 | verified | f64c02bf333d46f320ac13f3db3fcb1da2b0907541db66bde9575783a41d462d |
+| square5_delivery1 | verified | 2c31a228b4b880ef8710634caa457b80a36749f2bd16f5ba9abb752a68abfc4b |
 | square5_delivery2 | pending | a75dd9c42979c8bdd179d48a5a9cc3e31385b1e18a1354258c83482f9c8bea71 |
 | square5_delivery21 | MISSING CHILD |  |
 | square5_delivery22 | MISSING CHILD |  |
