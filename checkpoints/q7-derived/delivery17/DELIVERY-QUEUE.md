@@ -6488,7 +6488,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 
 | Group | Receipt | Source SHA-256 |
 |---|---|---|
-| pair6_delivery0 | pending | d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea |
-| pair6_delivery1 | pending | 0b12166fee7edcd5dc4985e25d70011da1c69624a54f65b0d8a609c96b66326e |
+| pair6_delivery0 | verified | d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea |
+| pair6_delivery1 | verified | 0b12166fee7edcd5dc4985e25d70011da1c69624a54f65b0d8a609c96b66326e |
 | pair6_delivery2 | MISSING CHILD |  |
 | pair6_delivery3 | MISSING CHILD |  |
