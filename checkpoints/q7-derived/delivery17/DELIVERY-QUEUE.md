@@ -6302,11 +6302,11 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 |---|---|---|
 | square5_delivery0 | verified | f64c02bf333d46f320ac13f3db3fcb1da2b0907541db66bde9575783a41d462d |
 | square5_delivery1 | verified | 2c31a228b4b880ef8710634caa457b80a36749f2bd16f5ba9abb752a68abfc4b |
-| square5_delivery2 | pending | a75dd9c42979c8bdd179d48a5a9cc3e31385b1e18a1354258c83482f9c8bea71 |
+| square5_delivery2 | verified | a75dd9c42979c8bdd179d48a5a9cc3e31385b1e18a1354258c83482f9c8bea71 |
 | square5_delivery21 | MISSING CHILD |  |
 | square5_delivery22 | MISSING CHILD |  |
 | square5_delivery23 | MISSING CHILD |  |
-| square5_delivery24 | pending | dc39f21bd8b3a97a7f623b552f99e84263c5e3dfe88afb79130ce767f72dcbdb |
+| square5_delivery24 | verified | dc39f21bd8b3a97a7f623b552f99e84263c5e3dfe88afb79130ce767f72dcbdb |
 | square5_delivery241 | MISSING CHILD |  |
 | square5_delivery242 | MISSING CHILD |  |
 | square5_delivery243 | pending | 6cc2f1f6ac9f58f353f57d70ee82e7dc12c021b72d2117beb1f9352c6718d3f2 |
@@ -6418,7 +6418,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery2433344 | pending | 4fbfade1b78bf72ec8a91bfd56b0ca39e9fac7e63ede635dfc442081c08b78e3 |
 | square5_delivery24334 | pending | a8ac8b30e48d9e0eea35113cf912fc754be20c5ac7936ffdfe929241cd07ba71 |
 | square5_delivery2434 | pending | 1d838c87c5719b3f09db0cdd1aa216dbbebb55b7dece4075965e17d8ca241289 |
-| square5_delivery244 | pending | 04764513b1a1aee20dc0cfbb316562ebda2d870625a8dadf3ea2161800caee8a |
+| square5_delivery244 | verified | 04764513b1a1aee20dc0cfbb316562ebda2d870625a8dadf3ea2161800caee8a |
 | square5_delivery2441 | pending | 41927b8ffeecbf095c2324a8814c723d443b257a7fe7f3f1d11a41f0ca23e443 |
 | square5_delivery24411 | pending | 63c9792fc918eb1513a601f0b73ae82f09aff309ed2d1c19de3d086cce0297fd |
 | square5_delivery24412 | pending | 1faa6e1a53eb357481f3631c4b9b37f018e770f06570d4a5f45d7739e6f4b0c9 |
@@ -6439,7 +6439,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery244213 | pending | 9c4afd128f8407eac248e6ee9fa771947019813a47864bcc84e09d4d8896c753 |
 | square5_delivery244214 | pending | 276ee78b80d804932b1a18ec7992d0dc8ee0b8011c91a79fbe7c8af8b44e0da0 |
 | square5_delivery24422 | pending | a8ff5f12b91b11739706e2ecfe002d5238a2091618e049030f627e809ea66daa |
-| square5_delivery24423 | pending | c53e94f0c12f276c1e395ac226a04a07dd742b48db5c4ff1da52c25df0a0cfe0 |
+| square5_delivery24423 | verified | c53e94f0c12f276c1e395ac226a04a07dd742b48db5c4ff1da52c25df0a0cfe0 |
 | square5_delivery244231 | pending | b80284dfbe7034a456d4031e9c95ee3b2ed6e93d3fdc37ef50a65fa4ffa7f75f |
 | square5_delivery244232 | pending | befc4393724f15b3f94992741c5196b925cf53c4c6f306f3c947d58544d9dacd |
 | square5_delivery244233 | pending | fed586541066de20df296dd9682bad282b5eb2dc58c1b644f178e3a6f33fb5bd |
@@ -6449,7 +6449,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery24431 | pending | 3883517837266870f51b2ac027aa1f298886664e7343d76c44a1c16bb3e65287 |
 | square5_delivery24432 | pending | 5578f5c389244503874e66ef705c2d9fd504aa3a96e5b5bb6ab03adbb952f296 |
 | square5_delivery24433 | pending | e159b03215240cd0131898f7858d0780a558a4bf7f320e4df5913ee5fe367f03 |
-| square5_delivery244331 | pending | d7a1fdc6fa3fe9877cfa9bacddefbbb1a0b67e65a5e146ce98e0315a42a42a9c |
+| square5_delivery244331 | verified | d7a1fdc6fa3fe9877cfa9bacddefbbb1a0b67e65a5e146ce98e0315a42a42a9c |
 | square5_delivery2443311 | pending | beb6b44af0173ecce3c1a08f3eb6e15c937b1ea88beb1dbcea5d55bfd72b9322 |
 | square5_delivery2443312 | pending | dd5e90e04d2cb2d8734d599f0eb8db17366dc13c2a239f86a59f9e82ebb28a1a |
 | square5_delivery2443313 | pending | c48d941227be8cf3530a97963a6063835c662a802872bbbbbe5a3929f54226e8 |
@@ -6470,14 +6470,14 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | square5_delivery2443334 | pending | c6440aa953749d73572d8eb1ce9c877287dd7d1845129ecf093dfcdebbf82a9c |
 | square5_delivery244334 | pending | bb8a659f6ca59998e12c96841faaf12020105944c656034340c373a03ba8a35b |
 | square5_delivery24434 | pending | 380b15d35ed74cadbcbbf53b012121cbfac3e81688b7d0097240eee1bfc9ede8 |
-| square5_delivery2444 | pending | 2fe8bdd57e98d33c97a7e7d8c2a97208ac953cc5f3580b801428e147cf2893a9 |
-| square5_delivery24441 | pending | 65a5301ba27209b1c30d24c197890d13fc68f32d5f56f9f7e8c273610eaba9da |
+| square5_delivery2444 | verified | 2fe8bdd57e98d33c97a7e7d8c2a97208ac953cc5f3580b801428e147cf2893a9 |
+| square5_delivery24441 | verified | 65a5301ba27209b1c30d24c197890d13fc68f32d5f56f9f7e8c273610eaba9da |
 | square5_delivery244411 | pending | f7d4956e48db965087126e147163c9e5ef055e78322ff7a90ed2306896484163 |
 | square5_delivery244412 | pending | c6903f10e5e07bf74d8ab41a92717c432fb2151f7d9af64a175d336c3a4a445d |
 | square5_delivery244413 | pending | 48874716af001d6470978ada12856287c27588f976ca3d01c99912502094b46f |
 | square5_delivery244414 | pending | 62887913cc93af36d79a76922f188d0d2b2a8d715fd8639d94bb68ac739b1740 |
 | square5_delivery24442 | pending | 12dba3aff56b4e2cfa0d149f1f339e0b6979dfdf7244d25bbb03d5634112c091 |
-| square5_delivery24443 | pending | e33de582caf4e74584ae98638daaa7907922d0e58eab8693b43a78ff83a78387 |
+| square5_delivery24443 | verified | e33de582caf4e74584ae98638daaa7907922d0e58eab8693b43a78ff83a78387 |
 | square5_delivery244431 | pending | acdd36a5770113e6a9af4103148ed558a12933dd89c24228dc23a12325137621 |
 | square5_delivery244432 | pending | ae8b6d5c8b76f8fa166e8a3111870da3e747ee38a78c0b85d66b5d8a37e9c489 |
 | square5_delivery244433 | pending | 41d94c631eeb5169f6bd238a53faa789b985b265de6853c84756c4636fa80172 |
