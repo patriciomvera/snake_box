@@ -1,0 +1,8 @@
+Replace checkpoints/q7-terminal/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.lean with the included .lean file.
+Update its SHA-256 in checkpoints/q7-terminal/cases.json (vseven_delivery21433121), candidates.sha256 and SHA256SUMS, then update the hashes of cases.json and candidates.sha256 in SHA256SUMS.
+Do not change the checker.
+Local verification: copy a clean OMA checkout at 26b4f6bc54ca49aa93a9f51111849daac01d9519; verify checker.sha256.
+Set OMA_FC to the pinned formal-conjectures checkout and OMA_LINT_BASE to the OMA commit.
+From the OMA copy run:
+  python3 -B <q7-terminal>/validate.py "$PWD" <new-tests-dir> vseven_delivery21433121
+  bash tools/oma.sh check "$(cat <new-tests-dir>/identifier)"
