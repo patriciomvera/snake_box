@@ -5667,7 +5667,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery214131414 | pending | 6334b9ebd26280faf3ad53df53fa92fb1b76f45409183251bc4fcbe2f7ce6a9f |
 | vseven_delivery2141314141 | MISSING CHILD |  |
 | vseven_delivery2141314142 | pending | 73da6fe08a4f4eecae279072feb651686ff4f0fa7d7e4d1e7faf887172ec6476 |
-| vseven_delivery2141314143 | pending | 74212882d5c0126614472024f8aabbac7e2689de67cfdf8facff67ed6bfe3929 |
+| vseven_delivery2141314143 | verified | 74212882d5c0126614472024f8aabbac7e2689de67cfdf8facff67ed6bfe3929 |
 | vseven_delivery21413141431 | MISSING CHILD |  |
 | vseven_delivery21413141432 | pending | af1fb21c9618153d579545cd9ed3b99dce2535a273a0cc4a0809b4b09b07b243 |
 | vseven_delivery21413141433 | MISSING CHILD |  |
@@ -5677,7 +5677,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery214131421 | pending | 1e5ac1f91e3da96f07327dd057bd7786a0880c51e765269c0114bfe550f63af6 |
 | vseven_delivery2141314211 | MISSING CHILD |  |
 | vseven_delivery2141314212 | pending | 099d57bf86610a3f9f080fd448e9ab3f2e827da0fab412590900adecc2a02f5c |
-| vseven_delivery2141314213 | pending | ea4c4683a8d377cde80574e78e2f8fedd93b37a28ac36708f826b89a45209380 |
+| vseven_delivery2141314213 | verified | ea4c4683a8d377cde80574e78e2f8fedd93b37a28ac36708f826b89a45209380 |
 | vseven_delivery21413142131 | MISSING CHILD |  |
 | vseven_delivery21413142132 | pending | a409774ed3c16ec4c7e9e6a9ebfade8bbe629292203e9213db570dc773c0f2ba |
 | vseven_delivery21413142133 | pending | 73f1cad2e863083dfff61ff532a0ffe12dcc4f798aac34346d33cd8cfdc5763a |
@@ -5719,7 +5719,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery21413231 | pending | 9cb62ca26a1a6d7bad362ac1c293f762a581d704cf012d16dcd022c32bd4137a |
 | vseven_delivery214132311 | MISSING CHILD |  |
 | vseven_delivery214132312 | pending | 2a6c0af28f295ed192bc334bf38f990423f2a2dea700c655f2b9d04db5e3421c |
-| vseven_delivery214132313 | pending | 804f553f6374588eab50713dcee288f8d4d94dfe597c8b16528089601554ebcf |
+| vseven_delivery214132313 | verified | 804f553f6374588eab50713dcee288f8d4d94dfe597c8b16528089601554ebcf |
 | vseven_delivery2141323131 | MISSING CHILD |  |
 | vseven_delivery2141323132 | pending | e0de454cdb5da36bf4c3e1266319e51e37eab98d306978cfc41b7744daa107a4 |
 | vseven_delivery2141323133 | pending | 2240b600555594c636ce9f10bdd025340ff562aa020baff2b800cd855369d117 |
