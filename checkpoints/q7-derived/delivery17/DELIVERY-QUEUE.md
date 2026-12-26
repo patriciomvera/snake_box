@@ -5648,7 +5648,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery21413124 | pending | de7958f82f69bdab54635e30ba631d781770a8a2e58883dba8e997bda869ea3e |
 | vseven_delivery2141313 | pending | e0dab00cf397abed1d597fc8481e5987f9644ff02c4c896c031bfaacde26cd51 |
 | vseven_delivery2141314 | pending | 274f9a66b67fda58d597663baafa49572193f3c13c63f4d395e8d833a8faf480 |
-| vseven_delivery21413141 | pending | 8ae774dd964e2d607278bcf31d7fa00b77d0d38350cd1aed40995b1a083fbd2b |
+| vseven_delivery21413141 | verified | 8ae774dd964e2d607278bcf31d7fa00b77d0d38350cd1aed40995b1a083fbd2b |
 | vseven_delivery214131411 | pending | d33abfc4705e24d3b6e0d9a708e3a85b9d3617fc17a6418415e8e642e264732a |
 | vseven_delivery214131412 | pending | 783502cab67a5e43f26498b8f3f767bd1cb157de1230af8b8859dacdb390de56 |
 | vseven_delivery2141314121 | MISSING CHILD |  |
@@ -5760,7 +5760,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery2141411 | pending | 31d20ba8028f0e1fd755dfcb31d29c7ff6caa077721c79f9eba694d83ce243d3 |
 | vseven_delivery21414111 | pending | 983cd5ab64dcd010f9058f1ad9e4f1f5b795a0ae98b6bc8e44ab50e448760d80 |
 | vseven_delivery21414112 | MISSING CHILD |  |
-| vseven_delivery21414113 | pending | 283c404e99f8d4905269d469a74e9deaadfb56809056ce4ffff5ecd62286a2c5 |
+| vseven_delivery21414113 | verified | 283c404e99f8d4905269d469a74e9deaadfb56809056ce4ffff5ecd62286a2c5 |
 | vseven_delivery214141131 | MISSING CHILD |  |
 | vseven_delivery214141132 | pending | fd04850566721a4d0e8a9b6620864723b49ce378f4bd0d1a11e57ae2e0d3a99b |
 | vseven_delivery214141133 | MISSING CHILD |  |
@@ -6251,7 +6251,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery2143434 | pending | 360bcc19a9d64ee0da8560fa0a6e03efce1e214ee233c5357a434bd0ecc8c232 |
 | vseven_delivery214344 | pending | 9dec9c389b943a4fe60ff52d1e7a3d48d670c4e3d250b836c7f81a0449d488a0 |
 | vseven_delivery2144 | verified | 52cf802da5c6ce497d3296fdc08a676371f22d71d6f131b35af3363be3e88ac2 |
-| vseven_delivery21441 | pending | 83a72f79281e01ea6aa9143ec62438f9171ed903dee3b511267763b04ca7b05c |
+| vseven_delivery21441 | verified | 83a72f79281e01ea6aa9143ec62438f9171ed903dee3b511267763b04ca7b05c |
 | vseven_delivery214411 | pending | 9bb136fe239b1738c96f86458cbf7084a9da03be67568af183da58160e1c0dd2 |
 | vseven_delivery2144111 | pending | 31cef6510811a0455d31a119c0b454da442f6b5a73bec1c8367abf9e6a7612a6 |
 | vseven_delivery21441111 | pending | 216a8402d0722e100fd865c2388be9d8fab540645f73176ff1ba683791bc21e8 |
@@ -6280,7 +6280,7 @@ C4.H2.H1 and C4.H2.H2 use membership of physical vertices on each layer. The ord
 | vseven_delivery2144124 | MISSING CHILD |  |
 | vseven_delivery214413 | pending | 77bacde51aa78c9ae50e5db2e4079eeea7f72d91dde1fc6d367e01588e96868b |
 | vseven_delivery214414 | pending | ae46ff195eef87f4f636e2f024f18285d7d1431e348d4ae0e21d1ad854cff1fd |
-| vseven_delivery21442 | pending | 7b9d6467c902cce227aa7d60a614ad6d8a324ba74167813d9998a9b7619b002f |
+| vseven_delivery21442 | verified | 7b9d6467c902cce227aa7d60a614ad6d8a324ba74167813d9998a9b7619b002f |
 | vseven_delivery214421 | pending | af147d51d590688d299f91e5291a98c5ccf88ed6bf8cf1fbad2d3acb1efb8077 |
 | vseven_delivery2144211 | MISSING CHILD |  |
 | vseven_delivery2144212 | pending | 9b0806d529e3987c502d7d5455e4709c3c6ed70a6373bd01c3ed91c20438957f |
