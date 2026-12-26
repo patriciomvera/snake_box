@@ -81,3 +81,20 @@ The script verifies the direct parent and ancestor hashes and registers only odd
 Run python -B -X utf8 dependencies.py OUT against the restored private data. The script tags each original node with the groups that depend on it and counts their reverse dependency closures by following both parents. It reads C4 blocks directly and checks their SHA-256 digests. The saved dependency-counts.json records resolution and root counts in hypothesis order, with a digest of the private membership tags.
 
 Each of the 23 child groups uses every active root in its geometry. The direct archived representations need between 2,469,014 and 6,032,301 resolution operations per group. Each exceeds the 32,768-address space of a single existing compact replay store, before allowing any addresses for input clauses. The 512 KiB source cap applies to these targets. The existing compact replay format uses 17 or 32 bits per operand pair, so simply concatenating the packed blocks is also too large. These are limits of this direct encoding. The high intersection counts in the shared field make independent duplication of the complete dependency closures especially expensive.
+
+## Shared predecessors and conditional transfers
+
+Run python -B -X utf8 factor.py OUT after dependencies.py, using NumPy in the same private layout. Each node has a bit for every registered child using it. Both parents must contain all of their child's bits. This makes the all-bits block predecessor-closed. Each remaining node is replayed once, even when several children use it. The blocks table in joins.json maps each consumer bit mask to its resolution count and number of derived outputs. The lowest bit denotes H1.
+
+The six Join*.lean files are standalone conditional theorems, checked locally using Lean 4.33.1 with lean -j1 -s131072 -DmaxHeartbeats=100000000 FILE. Each #print axioms reported no axioms. The argument f is the model. The next arguments are the directly used roots followed by the derived exports from the shared block, both in ascending archived ID order. The conclusion flattens the registered clause conjunctions in H1 through Hk order. The generator checks each group's clause text against the signed terminal source and checks every residual pivot and resolvent. The caller must supply the model, root links and proofs of the shared exports.
+
+| Geometry | Shared resolutions | Direct roots | Shared outputs | Residual resolutions | Shared conjunction characters |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R7 | 6032176 | 54 | 110 | 336 | 6035 |
+| R21 | 5925483 | 224 | 415 | 2481 | 26915 |
+| 4221 | 2746542 | 120 | 224 | 962 | 12248 |
+| 4222 | 2478443 | 126 | 396 | 1578 | 19657 |
+| 4223 | 2469014 | 122 | 293 | 2008 | 15616 |
+| 42241 | 2570147 | 31 | 140 | 260 | 6625 |
+
+Counting each archived node once would save 63,927,744 repeated operations compared with independent child replays. The transfers check 7,625 residual resolutions for 550 output clauses. The 22,221,805 shared resolutions still need proof packaging. The last column counts only explicit derived clauses joined by conjunction, excluding model and witness definitions. Every such list exceeds the 2,000-character limit for one hypothesis. These helper lemmas carry no original proposition credit.
