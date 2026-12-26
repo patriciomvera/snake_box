@@ -5,7 +5,7 @@ umask 077
 cd "$(git rev-parse --show-toplevel)"
 repo="$PWD"
 pkg="$repo/checkpoints/q7-terminal"
-branch=q7-codespace-c4
+branch=q7-codespace-c4-421
 test "$(git branch --show-current)" = "$branch"
 base="$(mktemp -d /tmp/q7-c4.XXXXXXXX)"
 echo "C4 NATIVE WORK $base"
@@ -92,18 +92,6 @@ worker() {
 }
 a=(odd4_delivery422 odd4_delivery4224 odd4_delivery42242 odd4_delivery4221 odd4_delivery4222 odd4_delivery4223 odd4_delivery42241)
 b=(odd4_delivery421113443 odd4_delivery421113444 odd4_delivery4211134414 odd4_delivery421113442)
-ram=$(awk '/MemTotal:/ {print $2}' /proc/meminfo)
-if (( ram >= 28000000 && $(nproc) >= 4 )); then
-  mkdir -p "$base/b"
-  cp -a --reflink=auto "$work/FC" "$base/b/FC"
-  (cd "$base/b/FC" && lake build --no-build +Mathlib FormalConjecturesUtil FormalConjecturesForMathlib FormalConjectures.Wikipedia.SnakeInTheBox)
-  echo "TWO WORKERS"
-  worker "$work" "${a[@]}" > >(tee "$base/a.log") 2>&1 & p1=$!
-  worker "$base/b" "${b[@]}" > >(tee "$base/b.log") 2>&1 & p2=$!
-  rc=0; wait "$p1" || rc=$?; wait "$p2" || rc=$?
-  exit "$rc"
-else
-  echo "ONE WORKER: memory below 28GB"
-  worker "$work" "${a[@]}" "${b[@]}"
-fi
-echo "C4 BATCH FINISHED"
+echo "C4 421 worker"
+worker "$work" "${b[@]}"
+echo "C4 421 BATCH FINISHED"
