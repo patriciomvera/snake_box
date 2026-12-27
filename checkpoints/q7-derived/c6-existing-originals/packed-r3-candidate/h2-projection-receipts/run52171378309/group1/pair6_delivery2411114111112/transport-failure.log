@@ -1,0 +1,87 @@
+Scope limit 12884901888
+Evidence in /home/runner/work/_temp/q7/result.ldAkL9Mz
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+All targets up-to-date (8704 jobs).
+All targets up-to-date (8994 jobs).
+Scope sample 505417728 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+Scope sample 505098240 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+Scope sample 497180672 764522496
+Scope sample 505499648 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+Scope sample 496975872 764522496
+Scope sample 496570368 764522496
+Scope sample 505524224 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+Scope sample 513511424 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+Scope sample 513343488 764522496
+error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429
+fatal: expected 'packfile'
+fatal: ambiguous argument '26b4f6bc54ca49aa93a9f51111849daac01d9519^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+Traceback (most recent call last):
+  File "/home/runner/work/snake_box/snake_box/checkpoints/q7-derived/c6-existing-originals/packed-r3-candidate/residual-projections/fetch-inputs.py", line 7, in <module>
+    if git('rev-parse',rev+'^{commit}') != rev:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/snake_box/snake_box/checkpoints/q7-derived/c6-existing-originals/packed-r3-candidate/residual-projections/fetch-inputs.py", line 6, in git
+    return sp.check_output(['git',*args],input=body).decode().strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'rev-parse', '26b4f6bc54ca49aa93a9f51111849daac01d9519^{commit}']' returned non-zero exit status 128.
+Command exited with non-zero status 1
+	Command being timed: "bash check-leaves.sh check /home/runner/work/_temp/q7"
+	User time (seconds): 9.95
+	System time (seconds): 6.76
+	Percent of CPU this job got: 4%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:50.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 972672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 556
+	Minor (reclaiming a frame) page faults: 137961
+	Voluntary context switches: 208338
+	Involuntary context switches: 155
+	Swaps: 0
+	File system inputs: 931400
+	File system outputs: 760
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+Scope peak 764522496
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
