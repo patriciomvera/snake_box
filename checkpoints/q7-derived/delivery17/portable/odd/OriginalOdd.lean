@@ -1,0 +1,14 @@
+import SignedOdd
+import Discharge012456
+import Discharge033455
+import Discharge112446
+import Discharge133445
+import Discharge012447
+import Discharge003456
+import Discharge013446
+import Discharge123444
+import Discharge344456
+
+theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1.H2 :=
+  DonorProof.assemble discharge012456 discharge033455 discharge112446 discharge133445 discharge012447 discharge003456 discharge013446 discharge123444 discharge344456
+#print axioms OMA.solution
