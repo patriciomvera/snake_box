@@ -1,0 +1,78 @@
+name: Q7 exact remaining 312212 chain
+on:
+  push:
+    branches: [checkpoint/q7-free-312212-remainder]
+    paths: [".github/workflows/q7-free-312212-remainder.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [square5_delivery312212112, square5_delivery31221211111, square5_delivery3122121, square5_delivery31221211, square5_delivery312212111, square5_delivery3122121111, square5_delivery31221211112, square5_delivery3122121111211, square5_delivery31221211112121111, square5_delivery31221211112121112, square5_delivery312212111122, square5_delivery3122121111222, square5_delivery31221211112221, square5_delivery312212111122211, square5_delivery312212111122212, square5_delivery31221211112222, square5_delivery3122121112, square5_delivery31221212, square5_delivery3122122]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      GROUP: ${{ matrix.group }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Install pinned Lean and stage exact public statement
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/q7"
+          PKG="$RUNNER_TEMP/q7-pkg"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/ad54b4f7dd59b37cfa03ef923f631ef89479ed6d/checkpoints/q7-derived/c5-square-closure-audit/free-actions-312-remainder/stage-one.py' -o "$WORK/stage.py"
+          echo '59d32b5785cbcc5c4249aa21b58b9ea3a0b70325f77335ca289d561bb0f70c2c  '"$WORK/stage.py" | sha256sum -c -
+          python3 -B "$WORK/stage.py" "$GROUP" "$PKG"
+          (cd "$PKG"; sha256sum -c SHA256SUMS)
+          df -h "$WORK"
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | tee "$WORK/version.log"
+      - name: Probe and verify pinned Mathlib
+        timeout-minutes: 12
+        run: bash "$PKG/check-leaves.sh" probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Require exact cache and pinned FormalConjectures readiness
+        timeout-minutes: 25
+        run: bash "$PKG/check-leaves.sh" warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+      - name: Unchanged official OMA checker with standard 12GiB limit
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Q7_BEGIN $GROUP"
+          rc=0
+          sudo -n --preserve-env=WORK,PKG,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$PKG/check-leaves.sh" check "$WORK" 2>&1 | tee "$WORK/03-$GROUP.log" || rc=$?
+          echo "Q7_END $GROUP $rc"
+          exit "$rc"
+      - name: Preserve exact source, ancestry and official raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-312212-remainder-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7/*.log
+            ${{ runner.temp }}/q7/result.*/*.log
+            ${{ runner.temp }}/q7/result.*/*/*.json
+            ${{ runner.temp }}/q7/result.*/*/*.log
+            ${{ runner.temp }}/q7/result.*/*/checked.sha256
+            ${{ runner.temp }}/q7/result.*/*/tests/*.json
+            ${{ runner.temp }}/q7/result.*/*/tests/identifier
+            ${{ runner.temp }}/q7/result.*/*/tests/candidate
+            ${{ runner.temp }}/q7-pkg/SHA256SUMS
+            ${{ runner.temp }}/q7-pkg/cases.json
