@@ -28,6 +28,8 @@ This is reusable **source-format tooling**, not a new mathematical proof search.
 
 Juanito's [provisional TripleA shared occupancy projection emitter](https://github.com/patriciomvera/snake_box/tree/b8febae06521b5ccfaba81ba517fcba26d473cc7/checkpoints/juanito-c5-c7/c7/tripleA/tools/emitter_provisional_v0) is a distinct physical-model source adapter (emitter SHA starts 588c71a2, five files verified). It has **no actual leaf kernel acceptance yet** at this checkpoint. Reuse compatible exact projection/Store4/packing architecture only; do not substitute TripleA-specific physical root/slot map into C5 or another geometry. Keep one shared generic implementation per actual compatible encoding and propagate measured checker successes, never inferred validity.
 
+For the separate C6 explicit `Sat/merge/Holds/grow` representation, use the [exact-compatible theorem-only replay extractor](https://github.com/patriciomvera/snake_box/blob/86bf4fbad4b80a29a578487b2820a80ff6b32d7b/checkpoints/q7-derived/c6-existing-originals/extract-opaque-replay.py). It reproduces its V5→V6 source conversion byte-for-byte; actual V6 official checker remains pending. Do not apply it to Store4 or another representation without a separately exact compatible adapter.
+
 ## Acceptance rules
 
 Exact original target, genuine parent hypotheses, original pinned OMA checker `26b4f6bc54ca49aa93a9f51111849daac01d9519`, Lean4.33.1, only allowed axioms. Do not modify checker or accepted ancestor source. Keep provenance, raw receipt, exact source and ordered ancestor hashes; only actual checker-accepted exact complete proposition closure advances the fixed40 ledger. Do not launch already accepted/live targets. No private certificates, credentials, or new combinatorial search in this library.
