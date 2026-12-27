@@ -103,12 +103,61 @@ for key,r in a['new_receipts'].items():
  assert r['source_sha256']==nodes[k]['sha256']
  ev.setdefault(k,'4214-audit')
 assert set(k for k in ev if k.startswith('4214'))==set(k for k in nodes if k.startswith('4214'))
+import base64
+recovered='29ebcc6d3cbfab68802026976a3a1236839e5168'
+ixr=idx(recovered,'q7-derived/c4-odd-hf-recovered')
+def entry(f):return json.loads(read(ixr[f+'.json']))
+def recovered_raw(k):
+ r=entry('complete/'+prefix+k)
+ assert r['key']==prefix+k
+ parts={f:base64.b64decode(b,validate=True) for f,b in r['files'].items()}
+ for f,h in sums(parts['checked.sha256']).items():assert sha(parts[f])==h
+ line=json.loads(parts['tests/lineage.json'])
+ assert line['rev']==pin and line['sha256']==nodes[k]['sha256'] and json.loads(parts['tests/ancestors.json'])['ok']
+ assert valid(k,parts['verdict.json']),k
+ ev[k]='hf-raw'
+a=entry('4212-42113-recursive-closure')
+assert a['checkerPin']==pin
+for g,r in a['closures'].items():
+ active=set()
+ for row in entry('prior-'+g+'-exact-jobs'):
+  k=row['key'][len(prefix):]
+  v=nodes[k]
+  assert k not in active
+  if row['key']==r['retainedNewGate']['key']:continue
+  assert row['job_conclusion']==row['checker_step']=='success'
+  assert row['candidate_blob']==paths[v['file']] and row['source_sha256']==v['sha256']
+  assert row['target']==v['target'] and row['subgoals']==v['subgoals']
+  assert row['ordered_inputs']==v['inputs'] and row['ordered_blobs']==[paths[f] for f in v['inputs']]
+  active.add(k);ev.setdefault(k,'actions-success')
+ gate=r['retainedNewGate'];k=gate['key'][len(prefix):]
+ assert gate['ordered_input_sha256']==[[f,files[f]] for f in nodes[k]['inputs']]
+ recovered_raw(k);active.add(k)
+ assert len(active)==r['nodes'] and active=={k for k in nodes if k.startswith(g)}
+a=entry('42221-provider-status-audit')
+assert a['sourcePackageSHA256SUMS']==packs['42221']['checksums']
+active=set()
+for row in a['nodes']:
+ k=row['key'][len(prefix):];v=nodes[k]
+ assert k not in active and v['sha256']==row['source_sha256'] and v['subgoals']==row['subgoals']
+ assert row['ordered_ancestor_sha256']==[files[f] for f in v['inputs']] and row['recursive_chain_digest']==chain[k],k
+ job=a['jobs'][row['shard']]
+ assert job['id']==row['job'] and job['status']['stage']=='COMPLETED'
+ active.add(k)
+ if row['rawEvidence']=='complete':recovered_raw(k)
+ elif row['rawEvidence']=='partial':
+  assert 'partial/'+prefix+k+'.json' in ixr
+  ev[k]='hf-partial-completed'
+ else:
+  assert row['rawEvidence']=='not retained'
+  ev[k]='hf-completed-only'
+assert active==set(trees['42221'])
 proc.stdin.close();assert proc.wait()==0
 def unresolved(k):
  v=nodes[k];n=v['subgoals']
  if k not in ev:return [k]
  return [j for i in range(1,n+1) for c in [('' if k=='0' else k)+str(i)] for j in (unresolved(c) if c in nodes else [c])]
-out=dict(original='C4.H2.H2',target=root,revision=src,oma=pin,packages=packs,initialParents={p:files[p] for p in parents},missingSources=missing,sourceComplete=not missing,officialClosure=False,receiptRefs=dict(registered=src,codespace=cs,native=native,subtree4214=hf),evidenceCounts=collections.Counter(ev.values()),unmatched=sorted(unmatched),firstEvidenceGaps=unresolved('0'),columns=['suffix','children','sourceSha256','orderedChainDigest','evidence'],nodes=[[k,nodes[k]['subgoals'],nodes[k]['sha256'],chain[k],ev.get(k,'unreconciled')] for k in sorted(nodes)])
+out=dict(original='C4.H2.H2',target=root,revision=src,oma=pin,packages=packs,initialParents={p:files[p] for p in parents},missingSources=missing,sourceComplete=not missing,officialClosure=False,receiptRefs=dict(registered=src,codespace=cs,native=native,subtree4214=hf,recovered=recovered),evidenceCounts=collections.Counter(ev.values()),unmatched=sorted(unmatched),firstEvidenceGaps=unresolved('0'),columns=['suffix','children','sourceSha256','orderedChainDigest','evidence'],nodes=[[k,nodes[k]['subgoals'],nodes[k]['sha256'],chain[k],ev.get(k,'unreconciled')] for k in sorted(nodes)])
 out['reusePolicy']="Only genuine new reductions with two to four required hypotheses may carry common proved lemmas. Place them in the earliest unaccepted common ancestor under 524288 bytes, with each hypothesis at most 2000 characters. Keep only H definitions and proved theorems in the reduction. No other data definitions, structures, abbreviations, aliases or dummy splits. Import only the immediate required parent and optional Mathlib. Reuse helper proofs transitively. Freeze accepted ancestors and completed source lineages. No mathematical search or checker changes."
 out['sharedLemmaRoots']={k:dict(geometry='013446' if k.startswith('4222') else '123444',helpers=['partition','subsetCount','ReplayFast.lsb_pow2'],status='source-indexed' if k in packs else 'pending') for k in ['42222','42223','42224','42233','42234']}
 print(json.dumps(out,separators=(',',':'),sort_keys=True))
