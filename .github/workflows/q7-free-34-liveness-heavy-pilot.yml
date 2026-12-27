@@ -1,0 +1,77 @@
+name: Q7 root34 actual liveness thirteen to one direct proof
+on:
+  push:
+    branches: [checkpoint/q7-free-34-liveness-heavy-pilot]
+    paths: [".github/workflows/q7-free-34-liveness-heavy-pilot.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GROUP: square5_delivery342211221111112
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Exact public direct packed source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 5a0d386b26aa7361eebc9b0f7fc53ca2eada6714
+          path: source-pack
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact source and install pinned Lean
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 5a0d386b26aa7361eebc9b0f7fc53ca2eada6714
+          echo '78aeb5978249c33251ccbf41176056758c935bcaa4612e82e05a44b36ebe9bfd  source-pack/pkg/SHA256SUMS' | sha256sum -c -
+          echo '31922e24792682d063fe6f735a62be614b908d7acdbeabc48facc874ce8cef54  source-pack/pkg/PILOT-MANIFEST.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7"; PKG="$GITHUB_WORKSPACE/source-pack/pkg"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"; echo "PKG=$PKG" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Probe exact pinned Mathlib
+        timeout-minutes: 12
+        run: bash "$PKG/check-leaves.sh" probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Warm pinned Mathlib and FormalConjectures
+        timeout-minutes: 25
+        run: bash "$PKG/check-leaves.sh" warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+      - name: Unchanged official checker with standard 12GiB limit
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Q7_BEGIN $GROUP"
+          rc=0
+          sudo -n --preserve-env=WORK,PKG,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$PKG/check-leaves.sh" check "$WORK" 2>&1 | tee "$WORK/03-$GROUP.log" || rc=$?
+          echo "Q7_END $GROUP $rc"
+          exit "$rc"
+      - name: Preserve exact raw official receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-34-liveness-heavy-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7/*.log
+            ${{ runner.temp }}/q7/result.*/*.log
+            ${{ runner.temp }}/q7/result.*/*/*.json
+            ${{ runner.temp }}/q7/result.*/*/*.log
+            ${{ runner.temp }}/q7/result.*/*/checked.sha256
+            ${{ runner.temp }}/q7/result.*/*/tests/*.json
+            ${{ runner.temp }}/q7/result.*/*/tests/identifier
+            ${{ runner.temp }}/q7/result.*/*/tests/candidate
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            source-pack/pkg/PILOT-MANIFEST.json
