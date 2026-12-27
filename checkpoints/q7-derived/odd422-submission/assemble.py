@@ -62,6 +62,10 @@ walk('0',root,parents,sha(b''.join(bytes.fromhex(files[a]) for a in parents)))
 assert seen==nodes.keys() and set(missing)==set(allgroups)-packs.keys()
 def valid(k,b):
  a=json.loads(b);v=nodes[k]
+ match=re.search(re.escape("'"+a['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',a['log'])
+ if not match or set(re.split(r',\s*',match[1].strip()))-{'propext','Classical.choice','Quot.sound'}:return False
+ if a.get('target')!='OMA.R_'+v['target'][:-3].replace('.','_')+v['target'][-3:]:return False
+ if len(a.get('hypotheses') or [])!=v['subgoals']:return False
  return a.get('ok') and a.get('file')==v['file'] and a.get('verdict')=='accepted' and not a.get('errors') and 'OMA guard: ok' in a.get('log','') and 'sorryAx' not in a['log'] and 'axioms within' in a.get('reason','')
 def expected(k):
  v=nodes[k];return {f:files[f] for f in [v['file']]+v['inputs']}

@@ -1,6 +1,6 @@
 # C4.H2.H2 original submission index
 
-The root is odd4_delivery0. This index joins public packages at the exact revision recorded in index.json. Nothing here runs CI or changes the checker. A complete submission needs the entire root tree and a matching successful official verdict on each node. The current snapshot is incomplete.
+The root is odd4_delivery0. This index joins public packages at the exact revision recorded in index.json. Nothing here runs CI or changes the checker. A complete submission needs the entire root tree and a matching successful official verdict on each node. The current source snapshot covers the root. Official receipt reconciliation is incomplete.
 
 To rebuild, fetch the revision and the three external evidence commits in receiptRefs (including their blobs) into a local snake_box clone. From the repository root run
 
@@ -30,3 +30,7 @@ The exact 422241321111133 terminal with candidate SHA-256 10d5e98f74457f4f48ede9
 ## Recovered evidence
 
 Fetch the recovered evidence commit listed under receiptRefs as well. The assembler matches the 4212 and 42113 historical job records to the exact ordered Git blobs. It replaces only the two failed historical gates with their retained successful raw receipts. For 42221 it checks the full ordered digest and source pin against the completed runner assignments. The 57 raw verdicts, three partial records and twelve completion-only records are distinct categories. Do not repeat these jobs to compensate for incomplete log retention.
+
+## Final source frontier
+
+The source-complete commit is 7d923865ba31ab4b2c13bf9c09027958fac3e0a2. Assembled from the registered root and the thirteen exact original gaps, the tree has zero unresolved source links. Each terminal and reduction still requires corresponding accepted evidence. The 42234 emitter's largest final source is 521979 bytes. Its largest distinct exact replay is 65211 resolutions in 514695 bytes. Neither measurement is an official resource verdict. The raw-verdict reader separately verifies the exact Lean target, arity, guard and theorem-specific axiom list. Treat the evidence set as a snapshot and check newer or active jobs before running any candidate.
