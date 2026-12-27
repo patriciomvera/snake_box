@@ -1,0 +1,52 @@
+# C7 Parent Reduction Receipts & Tree Closure Status
+
+- Source PKG commit: `e79ea292835bcf53577e29694057375f16e90225`
+- Official checker commit: `26b4f6bc54ca49aa93a9f51111849daac01d9519`
+
+## C7.H1.H2 Summary
+- Target: `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2`
+- Leaves (proofs): **966 / 2790** accepted (664 Juanito Store4 + 302 pre-existing R149/sweep); **1824** remaining.
+- Internal reductions: **209 / 933** accepted (all 209 receipts verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **724** remaining.
+- Leaf-closed internal reductions still needing official checker verdicts: **187**.
+- Note on `vseven_delivery21433121`: Published as a direct leaf proof in c7/vseven_delivery21433121, whereas in PKG commit e79ea292 cases.json it is split as a 4-way reduction with 4 child leaves; NOT counted as an accepted reduction here.
+
+## C7.H2.H2 Summary
+- Target: `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2`
+- Parent `C7.H2`: accepted (q7-twenty-ledger/evidence/c7_eights/verdict.json)
+- Sibling `C7.H2.H1`: accepted (q7-twenty-ledger/evidence/c7_eights_no_fork/verdict.json)
+- Public cases in PKG `e79ea292`: **0**
+- Status: OPEN - no public proofs or reductions exist in q7-terminal/cases.json (e79ea292); per BRANCH26.md, C7.H2.H2 still needs its own public profile bridge without replaying private bank groups.
+
+## Candidate Subtree Closure Table
+| Subtree | Leaves Accepted | Internal Reductions Accepted | Chain Closed? | Missing Reductions |
+|---|---:|---:|---|---:|
+| `vseven_delivery1` | 4/4 | 1/1 | **YES (100%)** | 0 |
+| `vseven_delivery21422` | 10/10 | 2/3 | leaves only | 1 |
+| `vseven_delivery21431` | 10/10 | 0/3 | leaves only | 3 |
+| `vseven_delivery21432` | 40/40 | 5/13 | leaves only | 8 |
+| `vseven_delivery214112` | 4/4 | 0/1 | leaves only | 1 |
+| `vseven_delivery214342` | 4/4 | 0/1 | leaves only | 1 |
+| `vseven_delivery214344` | 4/4 | 0/1 | leaves only | 1 |
+| `vseven_delivery214122` | 13/13 | 3/4 | leaves only | 1 |
+| `vseven_delivery214232` | 10/10 | 1/3 | leaves only | 2 |
+| `vseven_delivery2141113` | 4/4 | 0/1 | leaves only | 1 |
+| `vseven_delivery214111` | 10/10 | 0/3 | leaves only | 3 |
+| `vseven_delivery214133` | 10/10 | 0/3 | leaves only | 3 |
+| `vseven_delivery214144` | 10/10 | 0/3 | leaves only | 3 |
+| `vseven_delivery214213` | 19/19 | 3/6 | leaves only | 3 |
+| `vseven_delivery214211` | 34/34 | 7/11 | leaves only | 4 |
+| `vseven_delivery21421` | 55/55 | 11/18 | leaves only | 7 |
+| `vseven_delivery214134` | 16/16 | 0/5 | leaves only | 5 |
+| `vseven_delivery214121` | 28/28 | 4/9 | leaves only | 5 |
+| `vseven_delivery21442` | 37/37 | 4/12 | leaves only | 8 |
+| `vseven_delivery214334` | 28/28 | 2/9 | leaves only | 7 |
+| `vseven_delivery214142` | 28/28 | 1/9 | leaves only | 8 |
+| `vseven_delivery214114` | 34/34 | 1/11 | leaves only | 10 |
+| `vseven_delivery214124` | 46/46 | 4/15 | leaves only | 11 |
+| `vseven_delivery214343` | 52/52 | 3/17 | leaves only | 14 |
+| `vseven_delivery214113` | 52/52 | 2/17 | leaves only | 15 |
+| `vseven_delivery214123` | 67/67 | 7/22 | leaves only | 15 |
+| `vseven_delivery214332` | 61/61 | 3/20 | leaves only | 17 |
+| `vseven_delivery214333` | 73/73 | 5/24 | leaves only | 19 |
+| `vseven_delivery214412` | 67/67 | 3/22 | leaves only | 19 |
+| `vseven_delivery214411` | 13/79 | 3/26 | partial | 23 |
