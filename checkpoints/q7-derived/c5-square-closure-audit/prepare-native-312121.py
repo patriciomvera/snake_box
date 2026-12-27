@@ -1,7 +1,7 @@
 import hashlib,json,pathlib,subprocess,sys,concurrent.futures
 pkg=pathlib.Path(sys.argv[1]); pkg.mkdir(parents=True,exist_ok=True)
 manifest=pkg/'delivery-manifest.json'
-url='https://raw.githubusercontent.com/patriciomvera/snake_box/544bf0407b595b3660dbbb115384587cbddd41f9/checkpoints/q7-derived/c5-square-closure-audit/root312-layer-repair-full-pending-manifest.json'
+url='https://raw.githubusercontent.com/patriciomvera/snake_box/544bf0407b595b3660dbbb115384587cbddd41f9/checkpoints/q7-derived/c5-square-closure-audit/root312-layer-repair-full-pending-v3.json'
 subprocess.run(['curl','--proto','=https','--retry','3','--retry-all-errors','-fsSL',url,'-o',str(manifest)],check=True)
 assert hashlib.sha256(manifest.read_bytes()).hexdigest()=='d534583a1311e1518ce672f274b0a82bb4ac0bd94b7c0208df629b6764a749f6'
 m=json.loads(manifest.read_bytes()); keys=sys.argv[2:]
@@ -53,7 +53,7 @@ for k in keys:
             assert t.count(old)==1
             assert 'have hk : k ∈ ['+', '.join(map(str,a['bits']))+']' in t
             t=t.replace(old,a['patch'])
-        f.write_text(t)
+        f.write_bytes(t.encode())
         assert digest(f.read_bytes())==a['newSHA'] and len(f.read_bytes())<=512*1024
         hashes[c['file']]=a['newSHA'];c['sha256']=a['newSHA']
     if k in m['layerRepair']:
@@ -77,7 +77,7 @@ for k in keys:
                 changes.append(dict(line=j+1,kind='negative',layer=layer))
         t='\n'.join(lines);assert pos not in t and changes==a['changes']
         if changes:t=t.replace('\nnamespace C5Leaf\n',m['layerHelper']+'\nnamespace C5Leaf\n')
-        f.write_text(t)
+        f.write_bytes(t.encode())
         assert digest(f.read_bytes())==a['newSHA'] and len(f.read_bytes())==a['bytes']<=512*1024
         hashes[c['file']]=a['newSHA'];c['sha256']=a['newSHA']
     print('HF_PIN',k,c['sha256'],c['target'],flush=True)
