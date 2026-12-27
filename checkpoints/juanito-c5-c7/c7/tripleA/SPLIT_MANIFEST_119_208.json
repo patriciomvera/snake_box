@@ -1,0 +1,330 @@
+{
+  "schema": "q7.tripleA.split.119.208.v1",
+  "note": "Deterministic t356u binary splits of oversized leaf[119] (546,626 B) and leaf[208] (533,932 B) using existing tripleA_tree_plan.json variables (zero search). 4 binary reductions + 6 guard-passing leaves (total 133 reductions, 264 leaves).",
+  "reductions": [
+    {
+      "orig_leaf_idx": 119,
+      "orig_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1",
+      "var": 30,
+      "bytes": 2823,
+      "sha256": "55589dd76cc27d7e708a4d2f56a467e42166a902cd1c4c7a6850ec8b1f1843a9",
+      "premises": 2,
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1",
+      "parent_field": "H1"
+    },
+    {
+      "orig_leaf_idx": 208,
+      "orig_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.R1.H1.R1.H1",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.R1.H1.R1.H1.R1",
+      "var": 24,
+      "bytes": 3834,
+      "sha256": "343364d7244b38170f7d141a8c8833f0e9727177d782b33f111af87132a9db85",
+      "premises": 2,
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H4_R1_H1_R1",
+      "parent_field": "H1"
+    },
+    {
+      "orig_leaf_idx": 119,
+      "orig_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1",
+      "var": 48,
+      "bytes": 3002,
+      "sha256": "24c95b7e32bcbb0b29e323c4ee63a5b732549dcfe6dc3d19fdee1a2ddd9aa13c",
+      "premises": 2,
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1",
+      "parent_field": "H1"
+    },
+    {
+      "orig_leaf_idx": 119,
+      "orig_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1",
+      "var": 126,
+      "bytes": 3185,
+      "sha256": "e4db3322bf4f778e43dc162dff716a5a1b1c8a0e979438a80fc9cdc54d4b3c64",
+      "premises": 2,
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1_H1_R1",
+      "parent_field": "H2"
+    }
+  ],
+  "compact_leaves": [
+    {
+      "orig_leaf_idx": 119,
+      "split_branch": "H2_true",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1",
+      "parent_field": "H2",
+      "hyps": [
+        [
+          56,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          94,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          30,
+          true
+        ]
+      ],
+      "sub_steps": 12,
+      "sub_leaves": 1
+    },
+    {
+      "orig_leaf_idx": 208,
+      "split_branch": "H1_false",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.R1.H1.R1.H1.R1.H1",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H4_R1_H1_R1_H1_R1",
+      "parent_field": "H1",
+      "hyps": [
+        [
+          56,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          126,
+          true
+        ],
+        [
+          22,
+          true
+        ],
+        [
+          48,
+          false
+        ],
+        [
+          94,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          124,
+          true
+        ],
+        [
+          30,
+          false
+        ],
+        [
+          110,
+          false
+        ],
+        [
+          122,
+          false
+        ],
+        [
+          24,
+          false
+        ]
+      ],
+      "sub_steps": 54213,
+      "sub_leaves": 2
+    },
+    {
+      "orig_leaf_idx": 208,
+      "split_branch": "H2_true",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.R1.H1.R1.H1.R1.H2",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H4_R1_H1_R1_H1_R1",
+      "parent_field": "H2",
+      "hyps": [
+        [
+          56,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          126,
+          true
+        ],
+        [
+          22,
+          true
+        ],
+        [
+          48,
+          false
+        ],
+        [
+          94,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          124,
+          true
+        ],
+        [
+          30,
+          false
+        ],
+        [
+          110,
+          false
+        ],
+        [
+          122,
+          false
+        ],
+        [
+          24,
+          true
+        ]
+      ],
+      "sub_steps": 10205,
+      "sub_leaves": 1
+    },
+    {
+      "orig_leaf_idx": 119,
+      "split_branch": "H1_false.H1_false",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1_H1_R1",
+      "parent_field": "H1",
+      "hyps": [
+        [
+          56,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          94,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          30,
+          false
+        ],
+        [
+          48,
+          false
+        ]
+      ],
+      "sub_steps": 0,
+      "sub_leaves": 1
+    },
+    {
+      "orig_leaf_idx": 119,
+      "split_branch": "H1_false.H2_true.H1_false",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1_H1_R1_H2_R1",
+      "parent_field": "H1",
+      "hyps": [
+        [
+          56,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          94,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          30,
+          false
+        ],
+        [
+          48,
+          true
+        ],
+        [
+          126,
+          false
+        ]
+      ],
+      "sub_steps": 37272,
+      "sub_leaves": 1
+    },
+    {
+      "orig_leaf_idx": 119,
+      "split_branch": "H1_false.H2_true.H2_true",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2",
+      "parent_mod": "R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3_R1_H1_R1_H1_R1_H2_R1",
+      "parent_field": "H2",
+      "hyps": [
+        [
+          56,
+          false
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          94,
+          true
+        ],
+        [
+          28,
+          false
+        ],
+        [
+          112,
+          false
+        ],
+        [
+          30,
+          false
+        ],
+        [
+          48,
+          true
+        ],
+        [
+          126,
+          true
+        ]
+      ],
+      "sub_steps": 27429,
+      "sub_leaves": 1
+    }
+  ]
+}
