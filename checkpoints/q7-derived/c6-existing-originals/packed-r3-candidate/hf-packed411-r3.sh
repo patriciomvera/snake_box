@@ -113,7 +113,7 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 c=json.loads((pkg/'cases.json').read_bytes())[key]
 v=json.loads((p/'verdict.json').read_bytes())
 assert v['file']==c['file'] and v['ok'] and v['verdict']=='accepted'
-assert len(v['hypotheses'])==c['subgoals']
+assert len(v.get('hypotheses') or [])==c['subgoals']
 assert v['target']=='OMA.R_'+c['target'].rsplit('.H',1)[0].replace('.','_')+'.H'+c['target'].rsplit('.H',1)[1]
 for a in c['inputs']:
     path=p/'oma/reductions'/pathlib.Path(a).name
