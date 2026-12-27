@@ -16,3 +16,13 @@ In a fresh scratch directory, use either 42221 or 422124.
     python3 "$TOOLS/finalize.py"
 
 The result is in segmented. The final assertion verifies the complete manifest including per-file hashes. Keep scratch, backups and certificates private. Only the authorized public Lean files are included in the candidate directories.
+
+## Deep cuts outside the two published trees
+
+The original binary conversion of 42213 reached a 242-character module basename on branch 4221332111111221111211221211. A Lean 4.33.1 Lake probe on a Linux filesystem with NAME_MAX=255 failed to remove the .olean.server.hash output (“name too long”). The one-level shorter probe built successfully. The unfinished binary conversion already contained 1,153 files and occupied 179 MiB there. It is superseded.
+
+For a depth-limited conversion of an unregistered group, use quad.py instead of convert.py in the instructions above. It combines successive archived occupancy splits into three or four genuine cases and checks the resulting output name. The same finalize.py applies. The exact failing ancestry now reaches 4221332111123121321. The connected reduction proof bodies in ancestry/whole.lean compiled locally with the original H3 definition and pinned Lean in 4.12 seconds. The log contains all 15 axiom audits. This is an isolated ancestry test with Std, not an OMA candidate, not a terminal proof, and not a verification of the ungenerated siblings.
+
+    lean -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false ancestry/whole.lean
+
+Only 42221 and 422124 have complete candidate trees. The 11 other keys in targets.json have exact archived mappings and require conversion, staging and verification. No modular checker exception was used.
