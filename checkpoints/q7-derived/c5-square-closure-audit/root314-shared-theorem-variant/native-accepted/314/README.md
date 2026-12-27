@@ -1,0 +1,13 @@
+# Actual accepted reusable-theorem root314 reduction
+
+Original V4 root314 source SHA 24c4b349ecc5c54445dd00937653ceac6e2e54c68c1c8bb670edb151f0016f74; new exact root SHA ae9bd18166567b1e0b0b16e19b430f72f0a6b2be62186e95084c750cc0deba02. Verified original H1/H2 and main tail byte-identical, adds three proved theorem declarations only. Five exact ordered original ancestors in ancestors.json. Actual unchanged 26b4f6bc checker, Lean4.33.1, guard ok and only permitted axioms. Total66.01s, Lean50.33s. Root reduction accepted, descendants still require independent exact verification. No original-proposition credit.
+
+SHA256
+ae9bd18166567b1e0b0b16e19b430f72f0a6b2be62186e95084c750cc0deba02  candidate.lean
+0963ed86f7884e27032fc0dd1457c32b5cd7c7cf071a026938393902f242b574  candidate.txt
+484a9886d8b71f08f4450f83f6858a8554f65ec8011904885a4eaa083fd422f7  case.json
+f24de6ef0ca8e201f28634dc6772b06967d821f62933def27c39077ed8c87165  ancestors.json
+95c1f0d8c1dd2867000cbd5e7af8b046f3baba15a0a80933e821333324bbbccc  lineage-paths.txt
+215fa57437ec08502279a65d3fa72f6e8a78251eefee8d31582417ef038f6d77  lint.json
+2e7e30dc0dd01f4d7f66fd1be959f0bd690a262dc1667e206495af0f877a238f  verdict.json
+9624598e2a11d78201459f90015968a6ec8b777f84d70a9cedb2f9e38101b4e2  check.log
