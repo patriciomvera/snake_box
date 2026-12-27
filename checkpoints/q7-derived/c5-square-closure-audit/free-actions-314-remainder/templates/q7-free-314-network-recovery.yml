@@ -1,0 +1,74 @@
+name: Q7 root314 exact network-only recovery warm shards
+on:
+  push:
+    branches: [checkpoint/q7-free-314-network-recovery]
+    paths: [".github/workflows/q7-free-314-network-recovery.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [3141-1, 31422-1]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout one immutable exact public proof source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 8846584db00fa558902ddf00183ab2ecbc44a905
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify complete source pack and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 8846584db00fa558902ddf00183ab2ecbc44a905
+          echo 'aa32d241919d8f06bfc1d2daa205124ba7214b359a426d6d3b49d7da6a94cffc  source-pack/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7-314-recovery-warm"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/dc01d272d802dea3c05cdf8d8b162d2dfe2e4925/checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/verify-network-recovery-warm.sh' -o "$RUNNER_TEMP/verify-warm-shard.sh"
+          echo '6ab2c118201051954634c050e9c5ce5508cf7a116351c2eb28900611f6931bf3  '"$RUNNER_TEMP/verify-warm-shard.sh" | sha256sum -c -
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm OMA checker, each actual candidate independently 12GiB
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/verify-warm-shard.sh" "$GITHUB_WORKSPACE/source-pack/pkg" "$WORK" "$SHARD"
+      - name: Persist every exact per-candidate raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-312-warm-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-314-recovery-warm/*.log
+            ${{ runner.temp }}/q7-314-recovery-warm/keys.txt
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/*.log
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-314-recovery-warm/receipts/*/tests/candidate
+            source-pack/SOURCE-PACK-INDEX.json
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            source-pack/pkg/shards.json
