@@ -1175,7 +1175,24 @@ set_option maxRecDepth 32768 in
 theorem checked8 : ∀ j : Fin 4, rowOK (32+j.val) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 32768 in
-theorem checked9 : ∀ j : Fin 4, rowOK (36+j.val) = true := by decide +kernel
+theorem directRow36 : rowOK 36 = true := rfl
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+theorem directRow37 : rowOK 37 = true := rfl
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+theorem directRow38 : rowOK 38 = true := rfl
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 32768 in
+theorem directRow39 : rowOK 39 = true := rfl
+theorem checked9 : ∀ j : Fin 4, rowOK (36+j.val) = true := by
+  intro j
+  have cases : j.val=0 ∨ j.val=1 ∨ j.val=2 ∨ j.val=3 := by have h:=j.isLt; omega
+  rcases cases with h|h|h|h
+  · simpa only [h] using directRow36
+  · simpa only [h] using directRow37
+  · simpa only [h] using directRow38
+  · simpa only [h] using directRow39
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 32768 in
 theorem checked10 : ∀ j : Fin 4, rowOK (40+j.val) = true := by decide +kernel
@@ -1322,26 +1339,30 @@ set_option maxRecDepth 32768 in
 theorem checked57 : ∀ j : Fin 4, rowOK (228+j.val) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 32768 in
-theorem checked58 : ∀ j : Fin 1, rowOK (232+j.val) = true := by decide +kernel
+theorem endRow : rowOK 232 = true := rfl
+theorem checked58 : ∀ j : Fin 1, rowOK (232+j.val) = true := by
+  intro j
+  have zero : j.val = 0 := by have h := j.isLt; omega
+  simpa only [zero,Nat.add_zero] using endRow
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 32768 in
 theorem allRows : ∀ i, i < 233 → rowOK i = true := by
   intro i hi
-  by_cases h29 : i < 116
+  by_cases q29 : i < 116
   ·
-    by_cases h14 : i < 56
+    by_cases q14 : i < 56
     ·
-      by_cases h7 : i < 28
+      by_cases q7 : i < 28
       ·
-        by_cases h3 : i < 12
+        by_cases q3 : i < 12
         ·
-          by_cases h1 : i < 4
+          by_cases q1 : i < 4
           ·
             let j : Fin 4 := ⟨i-0, by omega⟩
             have eq : 0+j.val=i := by dsimp [j]; omega
             simpa only [eq] using checked0 j
           ·
-            by_cases h2 : i < 8
+            by_cases q2 : i < 8
             ·
               let j : Fin 4 := ⟨i-4, by omega⟩
               have eq : 4+j.val=i := by dsimp [j]; omega
@@ -1351,9 +1372,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 8+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked2 j
         ·
-          by_cases h5 : i < 20
+          by_cases q5 : i < 20
           ·
-            by_cases h4 : i < 16
+            by_cases q4 : i < 16
             ·
               let j : Fin 4 := ⟨i-12, by omega⟩
               have eq : 12+j.val=i := by dsimp [j]; omega
@@ -1363,7 +1384,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 16+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked4 j
           ·
-            by_cases h6 : i < 24
+            by_cases q6 : i < 24
             ·
               let j : Fin 4 := ⟨i-20, by omega⟩
               have eq : 20+j.val=i := by dsimp [j]; omega
@@ -1373,15 +1394,15 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 24+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked6 j
       ·
-        by_cases h10 : i < 40
+        by_cases q10 : i < 40
         ·
-          by_cases h8 : i < 32
+          by_cases q8 : i < 32
           ·
             let j : Fin 4 := ⟨i-28, by omega⟩
             have eq : 28+j.val=i := by dsimp [j]; omega
             simpa only [eq] using checked7 j
           ·
-            by_cases h9 : i < 36
+            by_cases q9 : i < 36
             ·
               let j : Fin 4 := ⟨i-32, by omega⟩
               have eq : 32+j.val=i := by dsimp [j]; omega
@@ -1391,9 +1412,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 36+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked9 j
         ·
-          by_cases h12 : i < 48
+          by_cases q12 : i < 48
           ·
-            by_cases h11 : i < 44
+            by_cases q11 : i < 44
             ·
               let j : Fin 4 := ⟨i-40, by omega⟩
               have eq : 40+j.val=i := by dsimp [j]; omega
@@ -1403,7 +1424,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 44+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked11 j
           ·
-            by_cases h13 : i < 52
+            by_cases q13 : i < 52
             ·
               let j : Fin 4 := ⟨i-48, by omega⟩
               have eq : 48+j.val=i := by dsimp [j]; omega
@@ -1413,17 +1434,17 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 52+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked13 j
     ·
-      by_cases h21 : i < 84
+      by_cases q21 : i < 84
       ·
-        by_cases h17 : i < 68
+        by_cases q17 : i < 68
         ·
-          by_cases h15 : i < 60
+          by_cases q15 : i < 60
           ·
             let j : Fin 4 := ⟨i-56, by omega⟩
             have eq : 56+j.val=i := by dsimp [j]; omega
             simpa only [eq] using checked14 j
           ·
-            by_cases h16 : i < 64
+            by_cases q16 : i < 64
             ·
               let j : Fin 4 := ⟨i-60, by omega⟩
               have eq : 60+j.val=i := by dsimp [j]; omega
@@ -1433,9 +1454,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 64+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked16 j
         ·
-          by_cases h19 : i < 76
+          by_cases q19 : i < 76
           ·
-            by_cases h18 : i < 72
+            by_cases q18 : i < 72
             ·
               let j : Fin 4 := ⟨i-68, by omega⟩
               have eq : 68+j.val=i := by dsimp [j]; omega
@@ -1445,7 +1466,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 72+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked18 j
           ·
-            by_cases h20 : i < 80
+            by_cases q20 : i < 80
             ·
               let j : Fin 4 := ⟨i-76, by omega⟩
               have eq : 76+j.val=i := by dsimp [j]; omega
@@ -1455,11 +1476,11 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 80+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked20 j
       ·
-        by_cases h25 : i < 100
+        by_cases q25 : i < 100
         ·
-          by_cases h23 : i < 92
+          by_cases q23 : i < 92
           ·
-            by_cases h22 : i < 88
+            by_cases q22 : i < 88
             ·
               let j : Fin 4 := ⟨i-84, by omega⟩
               have eq : 84+j.val=i := by dsimp [j]; omega
@@ -1469,7 +1490,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 88+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked22 j
           ·
-            by_cases h24 : i < 96
+            by_cases q24 : i < 96
             ·
               let j : Fin 4 := ⟨i-92, by omega⟩
               have eq : 92+j.val=i := by dsimp [j]; omega
@@ -1479,9 +1500,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 96+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked24 j
         ·
-          by_cases h27 : i < 108
+          by_cases q27 : i < 108
           ·
-            by_cases h26 : i < 104
+            by_cases q26 : i < 104
             ·
               let j : Fin 4 := ⟨i-100, by omega⟩
               have eq : 100+j.val=i := by dsimp [j]; omega
@@ -1491,7 +1512,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 104+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked26 j
           ·
-            by_cases h28 : i < 112
+            by_cases q28 : i < 112
             ·
               let j : Fin 4 := ⟨i-108, by omega⟩
               have eq : 108+j.val=i := by dsimp [j]; omega
@@ -1501,19 +1522,19 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 112+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked28 j
   ·
-    by_cases h44 : i < 176
+    by_cases q44 : i < 176
     ·
-      by_cases h36 : i < 144
+      by_cases q36 : i < 144
       ·
-        by_cases h32 : i < 128
+        by_cases q32 : i < 128
         ·
-          by_cases h30 : i < 120
+          by_cases q30 : i < 120
           ·
             let j : Fin 4 := ⟨i-116, by omega⟩
             have eq : 116+j.val=i := by dsimp [j]; omega
             simpa only [eq] using checked29 j
           ·
-            by_cases h31 : i < 124
+            by_cases q31 : i < 124
             ·
               let j : Fin 4 := ⟨i-120, by omega⟩
               have eq : 120+j.val=i := by dsimp [j]; omega
@@ -1523,9 +1544,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 124+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked31 j
         ·
-          by_cases h34 : i < 136
+          by_cases q34 : i < 136
           ·
-            by_cases h33 : i < 132
+            by_cases q33 : i < 132
             ·
               let j : Fin 4 := ⟨i-128, by omega⟩
               have eq : 128+j.val=i := by dsimp [j]; omega
@@ -1535,7 +1556,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 132+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked33 j
           ·
-            by_cases h35 : i < 140
+            by_cases q35 : i < 140
             ·
               let j : Fin 4 := ⟨i-136, by omega⟩
               have eq : 136+j.val=i := by dsimp [j]; omega
@@ -1545,11 +1566,11 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 140+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked35 j
       ·
-        by_cases h40 : i < 160
+        by_cases q40 : i < 160
         ·
-          by_cases h38 : i < 152
+          by_cases q38 : i < 152
           ·
-            by_cases h37 : i < 148
+            by_cases q37 : i < 148
             ·
               let j : Fin 4 := ⟨i-144, by omega⟩
               have eq : 144+j.val=i := by dsimp [j]; omega
@@ -1559,7 +1580,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 148+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked37 j
           ·
-            by_cases h39 : i < 156
+            by_cases q39 : i < 156
             ·
               let j : Fin 4 := ⟨i-152, by omega⟩
               have eq : 152+j.val=i := by dsimp [j]; omega
@@ -1569,9 +1590,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 156+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked39 j
         ·
-          by_cases h42 : i < 168
+          by_cases q42 : i < 168
           ·
-            by_cases h41 : i < 164
+            by_cases q41 : i < 164
             ·
               let j : Fin 4 := ⟨i-160, by omega⟩
               have eq : 160+j.val=i := by dsimp [j]; omega
@@ -1581,7 +1602,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 164+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked41 j
           ·
-            by_cases h43 : i < 172
+            by_cases q43 : i < 172
             ·
               let j : Fin 4 := ⟨i-168, by omega⟩
               have eq : 168+j.val=i := by dsimp [j]; omega
@@ -1591,17 +1612,17 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 172+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked43 j
     ·
-      by_cases h51 : i < 204
+      by_cases q51 : i < 204
       ·
-        by_cases h47 : i < 188
+        by_cases q47 : i < 188
         ·
-          by_cases h45 : i < 180
+          by_cases q45 : i < 180
           ·
             let j : Fin 4 := ⟨i-176, by omega⟩
             have eq : 176+j.val=i := by dsimp [j]; omega
             simpa only [eq] using checked44 j
           ·
-            by_cases h46 : i < 184
+            by_cases q46 : i < 184
             ·
               let j : Fin 4 := ⟨i-180, by omega⟩
               have eq : 180+j.val=i := by dsimp [j]; omega
@@ -1611,9 +1632,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 184+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked46 j
         ·
-          by_cases h49 : i < 196
+          by_cases q49 : i < 196
           ·
-            by_cases h48 : i < 192
+            by_cases q48 : i < 192
             ·
               let j : Fin 4 := ⟨i-188, by omega⟩
               have eq : 188+j.val=i := by dsimp [j]; omega
@@ -1623,7 +1644,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 192+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked48 j
           ·
-            by_cases h50 : i < 200
+            by_cases q50 : i < 200
             ·
               let j : Fin 4 := ⟨i-196, by omega⟩
               have eq : 196+j.val=i := by dsimp [j]; omega
@@ -1633,11 +1654,11 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 200+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked50 j
       ·
-        by_cases h55 : i < 220
+        by_cases q55 : i < 220
         ·
-          by_cases h53 : i < 212
+          by_cases q53 : i < 212
           ·
-            by_cases h52 : i < 208
+            by_cases q52 : i < 208
             ·
               let j : Fin 4 := ⟨i-204, by omega⟩
               have eq : 204+j.val=i := by dsimp [j]; omega
@@ -1647,7 +1668,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 208+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked52 j
           ·
-            by_cases h54 : i < 216
+            by_cases q54 : i < 216
             ·
               let j : Fin 4 := ⟨i-212, by omega⟩
               have eq : 212+j.val=i := by dsimp [j]; omega
@@ -1657,9 +1678,9 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 216+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked54 j
         ·
-          by_cases h57 : i < 228
+          by_cases q57 : i < 228
           ·
-            by_cases h56 : i < 224
+            by_cases q56 : i < 224
             ·
               let j : Fin 4 := ⟨i-220, by omega⟩
               have eq : 220+j.val=i := by dsimp [j]; omega
@@ -1669,7 +1690,7 @@ theorem allRows : ∀ i, i < 233 → rowOK i = true := by
               have eq : 224+j.val=i := by dsimp [j]; omega
               simpa only [eq] using checked56 j
           ·
-            by_cases h58 : i < 232
+            by_cases q58 : i < 232
             ·
               let j : Fin 4 := ⟨i-228, by omega⟩
               have eq : 228+j.val=i := by dsimp [j]; omega
