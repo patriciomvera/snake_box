@@ -3180,10 +3180,10 @@ theorem Rule.sound {p : Path} {d w root : List Nat}
     exact phaseSix h.good w d x y z ok sign
   | choose3 x =>
     simp only [Rule.good, Rule.val] at ok ⊢
-    exact chooseC _ _ labels.1 (by decide) ok
+    exact chooseC _ _ labels.1 (Nat.zero_lt_succ 2) ok
   | choose5 x =>
     simp only [Rule.good, Rule.val] at ok ⊢
-    exact chooseC _ _ labels.2 (by decide) ok
+    exact chooseC _ _ labels.2 (Nat.zero_lt_succ 4) ok
   | adj3 x y i j =>
     simp only [Rule.good, Rule.val] at ok ⊢
     exact adjacentC _ _ labels.1 h.good ok.1 ok.2.1 ok.2.2.1 ok.2.2.2
