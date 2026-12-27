@@ -1,0 +1,28 @@
+c4-even-agent/diagnostic.lean:187:30: warning: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+c4-even-agent/diagnostic.lean:258:34: warning: Unused tactic linter: `intro` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+c4-even-agent/diagnostic.lean:258:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+c4-even-agent/diagnostic.lean:346:38: warning: Unused tactic linter: `intro` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+c4-even-agent/diagnostic.lean:346:38: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+c4-even-agent/diagnostic.lean:926:8: warning: This simp argument is unused:
+  ← Nat.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at g
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
