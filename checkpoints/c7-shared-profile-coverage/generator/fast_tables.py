@@ -1,5 +1,7 @@
-import pathlib,re,json
-p=pathlib.Path('C7CoverCore.lean').read_text()
+import pathlib,re,json,sys
+src=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else 'C7CoverCore.lean')
+dst=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else 'C7FastCore.lean')
+p=src.read_text()
 def parse(name):
     m=re.search(r'^def '+name+r' : [^\n]+ := #\[\n([\s\S]*?)\n\]',p,re.M)
     assert m,name
@@ -22,4 +24,4 @@ make('permData','permFast (i : Nat) : Nat × Nat','i','(0,0)')
 p=p.replace('def state (i : Nat) := stateData[i]?.getD []\n','')
 p=p.replace('def route (i x : Nat) := (routeData[i]?.getD #[])[x]?.getD 0','def route (i x : Nat) := (routeRow i)[x]?.getD 0')
 p=p.replace('def perm (code : Nat) := permData[coeff code]?.getD (0,0)','def perm (code : Nat) := permFast (coeff code)')
-pathlib.Path('C7FastCore.lean').write_text(p)
+dst.write_text(p)

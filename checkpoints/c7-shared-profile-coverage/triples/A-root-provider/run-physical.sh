@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+sha256sum -c SHA256SUMS --quiet
+lean=${LEAN_BIN:-lean}; "$lean" --version | grep -F 'version 4.33.1'
+mkdir -p build logs
+export LEAN_PATH="$PWD/build"
+while read -r n; do
+ f="$n.lean"; h=$(sha256sum "$f"|cut -d' ' -f1)
+ if [[ -s build/$n.olean && -s logs/$n.ok ]] && [[ $(head -1 logs/$n.ok) = "$h" ]] && tail -1 logs/$n.ok | sha256sum -c --quiet -; then continue; fi
+ "$lean" -M"${LEAN_MAX_MB:-2400}" -j1 -s65536 -o "build/$n.olean" "$f" > "logs/$n.log" 2>&1 || { tail -100 "logs/$n.log"; exit 1; }
+ ! grep -E '(^| )error:|sorryAx' "logs/$n.log"
+ printf '%s\n' "$h" > "logs/$n.ok"; sha256sum "build/$n.olean" >> "logs/$n.ok"
+done < BUILD-PHYSICAL.txt
+cat logs/TripleARootProvider.log

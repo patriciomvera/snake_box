@@ -14,3 +14,13 @@ Run `bash run.sh /path/to/pinned-oma /path/to/warm-formal-conjectures` on Linux 
 Regeneration of static geometry: in a fresh directory copy `generator/archived.json`, `generator/cover.py`, `generator/gen_geom.py`, `generator/gen_cert.py`; run `python cover.py && python gen_geom.py && python gen_cert.py`. The table builder only enumerates static finite port configurations. The checked source contains the same literal route data plus scoped elaboration options and proof helpers. No existing archived LRAT trace is generated or modified here.
 
 If official check times out or exceeds the runner's RAM, retain the complete exact result and report the specific failure; do not weaken the checker or claim a pass.
+
+## Tight triple [6,40,48]: exact model-existence child
+
+The exact genuine two-hypothesis reduction `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1` splits this triple into (H1) unsatisfiability of the model, and (H2) existence of that model under the alleged induced snake assumptions. The unchanged official lint extracts sizes 1144/1572 Unicode chars. H2's complete 81,600-byte source-only proof has passed stock Lean 4.33.1 after replacing only the imports with stock Lean and the literal exact parent H2 definition (see checked `OMA.solution` axiom log), and unchanged official static lint. No axioms beyond propext, Classical.choice, Quot.sound; no private imports. The actual unchanged official kernel checker verdict remains pending. The H1 sibling must replay the exact saved historical LRAT; this is not a completed original proposition.
+
+Run only this exact model child with the same pinned checker by passing its path as the third argument to run.sh; the runner stages all required ancestors but does not repeat unrelated checks.
+
+## Tight triple [0,3,63]: shared complete model-existence proof
+
+The exact source-only proof for the second triple's H2 child likewise passed stock Lean 4.33.1 against the literal exact OMA target, all the same ten model constraints and permitted axioms, with no private imports. Its source is 81,589 bytes and the unchanged pinned static lint accepted; the corresponding reduction's H1/H2 sizes are 1143/1571 characters. The only remaining child in each optional compact-model reduction is exact archived model unsatisfiability. Official unchanged OMA kernel verdicts are still pending. The separate TripleA root provider has also fully passed the stock kernel audit (all 4,431 visible CNF clauses), with exact source and provenance under `triples/A-root-provider`. No original proposition receives official credit from those child proofs alone.
