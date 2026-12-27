@@ -1,0 +1,55 @@
+name: Q7 TripleB second whole major child closure (42 new exact)
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-source-delivery
+    paths:
+      - .github/workflows/q7-tripb-second-major-layer-aware.yml
+permissions:
+  contents: read
+jobs:
+  verify-second-major-child-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        batch: [tripb_second_01, tripb_second_02, tripb_second_03, tripb_second_04, tripb_second_05, tripb_second_06]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/33df1fda878de703e5289e9d117daafee6fa07f5/checkpoints/q7-tripleb-delivery/run-second-major-smallest-layer-aware.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' 'a72a8226251b720e7c0877c5a26a2ff6a082fabf8eeb3b65b4bbee67ab4b50eb' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in tripb_second_01|tripb_second_02|tripb_second_03|tripb_second_04|tripb_second_05|tripb_second_06) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-second-major-layer-aware.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tripb-second-major-layer-aware-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-second-major-layer-aware.log
+            /tmp/q7-tripb-second.*/results/tripb_second_*/checked.sha256
+            /tmp/q7-tripb-second.*/results/tripb_second_*/check.log
+            /tmp/q7-tripb-second.*/results/tripb_second_*/lint.log
+            /tmp/q7-tripb-second.*/results/tripb_second_*/verdict.json
+            /tmp/q7-tripb-second.*/results/tripb_second_*/metrics.txt
+            /tmp/q7-tripb-second.*/results/tripb_second_*/tests/identifier
+            /tmp/q7-tripb-second.*/results/tripb_second_*/tests/ancestors.json
+            /tmp/q7-tripb-second.*/results/tripb_second_*/tests/lint.json
+            /tmp/q7-tripb-second.*/results/tripb_second_*/tests/lineage.json
