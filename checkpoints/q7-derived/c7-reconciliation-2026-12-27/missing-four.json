@@ -1,0 +1,38 @@
+[
+  {
+    "key": "vseven_delivery211",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+    "parent": "vseven_delivery21",
+    "parent_sha256": "bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8",
+    "statement_sha256": "97f712ae730267e9894cb87fe093b85a8554fd32e1d994eece6a1fb812f2c118",
+    "statement": "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\nFalse",
+    "ancestor_id": "173208c6a1b73892c219e037a37cd617103a76f46d10cfeb11b23d0507b92cc4"
+  },
+  {
+    "key": "vseven_delivery212",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+    "parent": "vseven_delivery21",
+    "parent_sha256": "bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8",
+    "statement_sha256": "a6dd4253ae82ad8cd909d7f99a0920875e97206f92e0474988988d73b9dc56af",
+    "statement": "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\nFalse",
+    "ancestor_id": "173208c6a1b73892c219e037a37cd617103a76f46d10cfeb11b23d0507b92cc4"
+  },
+  {
+    "key": "vseven_delivery213",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3",
+    "parent": "vseven_delivery21",
+    "parent_sha256": "bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8",
+    "statement_sha256": "165bdce8146410ffaa093b00fa1e390b3321864e9c6c9ca7edc91e0e7cb4fcb2",
+    "statement": "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\nFalse",
+    "ancestor_id": "173208c6a1b73892c219e037a37cd617103a76f46d10cfeb11b23d0507b92cc4"
+  },
+  {
+    "key": "vseven_delivery22",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2",
+    "parent": "vseven_delivery2",
+    "parent_sha256": "326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892",
+    "statement_sha256": "ae46342a4ed6fe137a5d85b543cbe5e810c4afb948b433da3e421358d656a306",
+    "statement": "\u00ac \u2203 p : Fin 52 \u2192 Fin 7 \u2192 Bool, ((Function.Injective p \u2227\n      \u2200 i j, (\u2203 a, p i a \u2260 p j a \u2227 \u2200 b, b \u2260 a \u2192 p i b = p j b) \u2194\n        i.val + 1 = j.val \u2228 j.val + 1 = i.val) \u2227\n    (\u2200 a, p 0 a = false) \u2227\n    (\u2200 a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 then 9 else 7) \u2227\n    (\u2200 a, p (Fin.last 51) a = true) \u2227\n    (\u2200 a : Fin 7,\n      let sw := fun i : Fin 7 => if i = 0 then a else if i = a then 0 else i\n      let q := fun (i : Fin 52) (j : Fin 6) => p i (sw j.succ)\n      let port := fun u : Fin 6 \u2192 Bool => \u2203 i j, p i a \u2260 p j a \u2227 q i = u \u2227 q j = u\n      let edge := fun u v : Fin 6 \u2192 Bool =>\n        \u2203 i, u i \u2260 v i \u2227 \u2200 j, j \u2260 i \u2192 u j = v j\n      let near := fun u v : Fin 6 \u2192 Bool => u \u2260 v \u2227 \u2203 z, edge u z \u2227 edge v z\n      \u2203 u v w, port u \u2227 port v \u2227 port w \u2227 near u v \u2227 near u w \u2227 v \u2260 w)) \u2227\n  \u2200 (a : Fin 7) (g : (Fin 6 \u2192 Bool) \u2192 Fin 64) (r : Bool), Function.Injective g \u2192\n  (\u2200 x y,[1,2,4,8,16,32].contains ((g x).val ^^^ (g y).val) \u2194 \u2203 i,x i \u2260 y i \u2227 \u2200 j,j\u2260i \u2192 x j=y j) \u2192\n  let z := fun i : Fin 52 =>\n    let x := p (if r then \u27e851-i.val,by omega\u27e9 else i)\n    (x a,g (fun j => x (if j.succ=a then 0 else j.succ)))\n  \u2200 ls \u2208 ([[0,36,40,48,33,31,34],[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 False",
+    "ancestor_id": "5d1cddd5d18cfb076c62f4223a327004c051f78c7a082e7106505b6ec7d17e00"
+  }
+]
