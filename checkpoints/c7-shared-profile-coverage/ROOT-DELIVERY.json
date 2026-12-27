@@ -32,7 +32,22 @@
         "V36a33": {
           "oldRootParentCommit": "423048a028ea262e93d67fce1b4c3bdaa82b5d79",
           "oldFourLeavesCommit": "c9b117ee8e31bff27a1efe9c8fd36c50bf48e2ce",
-          "statementSHA256": "215508ae51fc0e49e0122bc1491afb1247d316c5d202e1b7f776f5ecb6457702"
+          "statementSHA256": "215508ae51fc0e49e0122bc1491afb1247d316c5d202e1b7f776f5ecb6457702",
+          "directWhole": {
+            "sourceCommit": "7754f6878fb946a2e85a8639f840909a981743e2",
+            "sourceSHA256": "3751ae6a9baf4ad117d625d5f5429144b34bcc40f84f971811e90da15a3ce9f2",
+            "sourceBytes": 470457,
+            "receiptCommit": "9eaf3500b42250e6ffc8eaa2073ad75d13aa5498",
+            "verdict": "accepted",
+            "guard": "OMA guard: ok",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "totalSeconds": 298.53,
+            "subgoals": 0
+          }
         },
         "U60a21": {
           "statementSHA256": "7a9d378f6a4529973da6d4805a1c18c90c2a2f40940c23238759c2fc217ed957",
@@ -1353,8 +1368,23 @@
           "sha256": "a157e563513ab7aad6b025c2255583e174a5d46c4f8b6065f71d7bc3383a9a23"
         }
       ],
-      "route": "Reuse exact whole accepted old-ID parent+4 proof receipts; retargeted source and static lint already staged in C7.H2.H2 package. No duplicate existing proof.",
-      "state": "verified whole old-ID V36a33 subtree; C7.H2.H2 retarget guard still pending"
+      "route": "Use direct whole V36a33 source/receipt, exact same four archived proof bodies and original parent join, shared header deduplicated. Do not repeat any retarget leaf or original old-ID checks.",
+      "state": "exact complete old-ID and new C7.H2.H2 whole-group donor both accepted; no retarget leaf rerun needed",
+      "directWhole": {
+        "sourceCommit": "7754f6878fb946a2e85a8639f840909a981743e2",
+        "sourceSHA256": "3751ae6a9baf4ad117d625d5f5429144b34bcc40f84f971811e90da15a3ce9f2",
+        "sourceBytes": 470457,
+        "receiptCommit": "9eaf3500b42250e6ffc8eaa2073ad75d13aa5498",
+        "verdict": "accepted",
+        "guard": "OMA guard: ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "totalSeconds": 298.53,
+        "subgoals": 0
+      }
     }
   ],
   "requiredCompletion": "All 12 archived group donor propositions plus both triple exclusions and H3 (accepted), then exact original reduction/parent joins. Use existing whole groups and only convert indispensable proof format. No original ledger credit until full dependency chain accepted."
