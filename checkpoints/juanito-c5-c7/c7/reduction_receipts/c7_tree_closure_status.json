@@ -9,15 +9,10 @@
     "accepted_leaves_preexisting_r149_and_sweep": 304,
     "missing_leaves": 1391,
     "total_internal_reductions": 933,
-    "accepted_internal_reductions": 522,
-    "missing_internal_reductions": 411,
-    "leaf_closed_reduction_nodes_missing_verdict": 4,
-    "leaf_closed_reduction_nodes_missing_verdict_keys": [
-      "vseven_delivery214211142",
-      "vseven_delivery2142111441",
-      "vseven_delivery2142111443",
-      "vseven_delivery21421333"
-    ],
+    "accepted_internal_reductions": 526,
+    "missing_internal_reductions": 407,
+    "leaf_closed_reduction_nodes_missing_verdict": 0,
+    "leaf_closed_reduction_nodes_missing_verdict_keys": [],
     "note_on_vseven_delivery21433121": "Published as a direct leaf proof in c7/vseven_delivery21433121, whereas in PKG commit e79ea292 cases.json it is split as a 4-way reduction with 4 child leaves; NOT counted as an accepted reduction here.",
     "candidate_subtrees": [
       {
@@ -169,12 +164,10 @@
         "leaves_accepted": 19,
         "leaves_total": 19,
         "leaf_closed": true,
-        "internal_reductions_accepted": 5,
+        "internal_reductions_accepted": 6,
         "internal_reductions_total": 6,
-        "fully_closed_chain": false,
-        "missing_internal_reductions": [
-          "vseven_delivery21421333"
-        ]
+        "fully_closed_chain": true,
+        "missing_internal_reductions": []
       },
       {
         "subtree": "vseven_delivery214211",
@@ -182,14 +175,10 @@
         "leaves_accepted": 34,
         "leaves_total": 34,
         "leaf_closed": true,
-        "internal_reductions_accepted": 8,
+        "internal_reductions_accepted": 11,
         "internal_reductions_total": 11,
-        "fully_closed_chain": false,
-        "missing_internal_reductions": [
-          "vseven_delivery214211142",
-          "vseven_delivery2142111441",
-          "vseven_delivery2142111443"
-        ]
+        "fully_closed_chain": true,
+        "missing_internal_reductions": []
       },
       {
         "subtree": "vseven_delivery21421",
@@ -197,15 +186,10 @@
         "leaves_accepted": 55,
         "leaves_total": 55,
         "leaf_closed": true,
-        "internal_reductions_accepted": 14,
+        "internal_reductions_accepted": 18,
         "internal_reductions_total": 18,
-        "fully_closed_chain": false,
-        "missing_internal_reductions": [
-          "vseven_delivery214211142",
-          "vseven_delivery2142111441",
-          "vseven_delivery2142111443",
-          "vseven_delivery21421333"
-        ]
+        "fully_closed_chain": true,
+        "missing_internal_reductions": []
       },
       {
         "subtree": "vseven_delivery214134",
@@ -618,6 +602,45 @@
         "fully_closed_chain": true,
         "missing_internal_reductions": [],
         "note": "Added by full recomputation after integrating 13 receipts from Kai registry c7fca6b1."
+      },
+      {
+        "subtree": "vseven_delivery214231",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3.R1.H1",
+        "leaves_accepted": 16,
+        "leaves_total": 325,
+        "leaf_closed": false,
+        "internal_reductions_accepted": 13,
+        "internal_reductions_total": 108,
+        "fully_closed_chain": true,
+        "missing_internal_reductions": [],
+        "covered_by_accepted_compact214_roots": 24,
+        "note": "Closed in the compact sense: every original node is either accepted (leaf receipt or parent reduction receipt) or covered by one of the 24 accepted compact214 roots in c7/compact214/accepted (same target, unchanged checker 26b4f6bc, permitted axioms). Original-tree counts are shown as-is; see reduction_receipts/closure_21421/closure_21421.json."
+      },
+      {
+        "subtree": "vseven_delivery21423",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3",
+        "leaves_accepted": 142,
+        "leaves_total": 451,
+        "leaf_closed": false,
+        "internal_reductions_accepted": 55,
+        "internal_reductions_total": 150,
+        "fully_closed_chain": true,
+        "missing_internal_reductions": [],
+        "covered_by_accepted_compact214_roots": 24,
+        "note": "Closed in the compact sense: every original node is either accepted (leaf receipt or parent reduction receipt) or covered by one of the 24 accepted compact214 roots in c7/compact214/accepted (same target, unchanged checker 26b4f6bc, permitted axioms). Original-tree counts are shown as-is; see reduction_receipts/closure_21421/closure_21421.json."
+      },
+      {
+        "subtree": "vseven_delivery2142",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2",
+        "leaves_accepted": 208,
+        "leaves_total": 517,
+        "leaf_closed": false,
+        "internal_reductions_accepted": 77,
+        "internal_reductions_total": 172,
+        "fully_closed_chain": true,
+        "missing_internal_reductions": [],
+        "covered_by_accepted_compact214_roots": 24,
+        "note": "Closed in the compact sense: every original node is either accepted (leaf receipt or parent reduction receipt) or covered by one of the 24 accepted compact214 roots in c7/compact214/accepted (same target, unchanged checker 26b4f6bc, permitted axioms). Original-tree counts are shown as-is; see reduction_receipts/closure_21421/closure_21421.json."
       }
     ]
   },

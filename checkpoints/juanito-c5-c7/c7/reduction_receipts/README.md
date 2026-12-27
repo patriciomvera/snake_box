@@ -6,9 +6,9 @@
 ## C7.H1.H2 Summary
 - Target: `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2`
 - Leaves (proofs): **1399 / 2790** accepted (1095 Juanito Store4 + 304 pre-existing R149/sweep); **1391** remaining.
-- Internal reductions: **522 / 933** accepted (all verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **411** remaining.
-- Leaf-closed internal reductions still needing official checker verdicts: **4**.
-- Subtrees closed as full chains (root to leaves): **48**.
+- Internal reductions: **526 / 933** accepted (all verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **407** remaining.
+- Leaf-closed internal reductions still needing official checker verdicts: **0**.
+- Subtrees closed as full chains (root to leaves): **54**.
 - Note on `vseven_delivery21433121`: Published as a direct leaf proof in c7/vseven_delivery21433121, whereas in PKG commit e79ea292 cases.json it is split as a 4-way reduction with 4 child leaves; NOT counted as an accepted reduction here.
 
 ## C7.H2.H2 Summary
@@ -34,9 +34,9 @@
 | `vseven_delivery214111` | 10/10 | 3/3 | **YES (100%)** | 0 |
 | `vseven_delivery214133` | 10/10 | 3/3 | **YES (100%)** | 0 |
 | `vseven_delivery214144` | 10/10 | 3/3 | **YES (100%)** | 0 |
-| `vseven_delivery214213` | 19/19 | 5/6 | leaves only | 1 |
-| `vseven_delivery214211` | 34/34 | 8/11 | leaves only | 3 |
-| `vseven_delivery21421` | 55/55 | 14/18 | leaves only | 4 |
+| `vseven_delivery214213` | 19/19 | 6/6 | **YES (100%)** | 0 |
+| `vseven_delivery214211` | 34/34 | 11/11 | **YES (100%)** | 0 |
+| `vseven_delivery21421` | 55/55 | 18/18 | **YES (100%)** | 0 |
 | `vseven_delivery214134` | 16/16 | 5/5 | **YES (100%)** | 0 |
 | `vseven_delivery214121` | 28/28 | 9/9 | **YES (100%)** | 0 |
 | `vseven_delivery21442` | 37/37 | 12/12 | **YES (100%)** | 0 |
@@ -72,3 +72,6 @@
 | `vseven_delivery214221` | 4/4 | 1/1 | **YES (100%)** | 0 |
 | `vseven_delivery2142321` | 4/4 | 1/1 | **YES (100%)** | 0 |
 | `vseven_delivery2142322` | 4/4 | 1/1 | **YES (100%)** | 0 |
+| `vseven_delivery214231` | 16/325 | 13/108 | **YES (compact214)** | 0 |
+| `vseven_delivery21423` | 142/451 | 55/150 | **YES (compact214)** | 0 |
+| `vseven_delivery2142` | 208/517 | 77/172 | **YES (compact214)** | 0 |
