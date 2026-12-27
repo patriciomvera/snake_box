@@ -1,0 +1,63 @@
+{
+  "root": "4213",
+  "sourceIndex": "f57717e87b38c2589e769ca82819b6aa36dcd2ff",
+  "sourceRevision": "f36412c5a8a97957d014da20e80bc5e99809e87f",
+  "sourceReady": true,
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "required": 369,
+  "accepted": 23,
+  "residual": 346,
+  "residualCancelledNoChecker": 345,
+  "residualSetupFailure": 1,
+  "duplicateJobKeys": 0,
+  "missingSourcePaths": [],
+  "distinctMatchedGitPaths": 375,
+  "byRun": {
+    "51971111868": {
+      "assigned": 220,
+      "accepted": 9,
+      "residual": 211,
+      "cancelled": 210,
+      "setupFailure": 1,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37"
+    },
+    "51972248303": {
+      "assigned": 149,
+      "accepted": 14,
+      "residual": 135,
+      "cancelled": 135,
+      "setupFailure": 0,
+      "head": "237357bf8cd186ddaaa9ad4273abfafeaa7ceffc"
+    }
+  },
+  "workflowAudit": {
+    "A": {
+      "workflow_blob": "7a04a2a7ca3dac12e497cb1b4079e34a8fc135a9",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      },
+      "matrixIndependent": true
+    },
+    "B": {
+      "workflow_blob": "b5deaca59757196332746ab85e3df1f1b10dae45",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      },
+      "matrixIndependent": true
+    }
+  },
+  "dispatch": "none",
+  "matrixIndependent": true,
+  "runner": "ubuntu-24.04, public standard GitHub-hosted runner (compute free; storage distinct)",
+  "bulkRetry": "The documented failed-job rerun excludes successful jobs. Canceled-job inclusion is not explicitly guaranteed by the official docs. Try failed-only run A then inspect exact new attempt keys before run B; no all-jobs rerun. Do not issue 346 individual rerun calls (50 attempts per run cap)."
+}
