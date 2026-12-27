@@ -1,0 +1,55 @@
+name: Q7 TripleB H3.H1 deterministic projected full pilot (three exact)
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h3h1
+    paths:
+      - .github/workflows/q7-tripb-third-projected-pilot.yml
+permissions:
+  contents: read
+jobs:
+  verify-third-projected-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: [tripb_third_pilot]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/5346fe0f8b39edc06729a2da5b1a71ff43f8d59d/checkpoints/q7-tripleb-delivery/third-major-h3h1/run-warm.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' 'd7fa86511a5876aeaaf5fd4ef6339715c2893f893928bedb0797977dda2b93dd' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in tripb_third_pilot) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-third-projected-pilot.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tripb-third-projected-pilot-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-third-projected-pilot.log
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/checked.sha256
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/check.log
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/lint.log
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/verdict.json
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/metrics.txt
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/tests/identifier
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/tests/ancestors.json
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/tests/lint.json
+            /tmp/q7-tripb-third.*/results/tripb_third_pilot_*/tests/lineage.json
