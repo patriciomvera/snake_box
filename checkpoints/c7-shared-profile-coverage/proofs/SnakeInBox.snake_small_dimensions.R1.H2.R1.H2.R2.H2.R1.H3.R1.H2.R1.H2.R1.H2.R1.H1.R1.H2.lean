@@ -1814,7 +1814,7 @@ let S:=fun f:Nat→Bool=>
  (∀ i:Fin 128,E i.val→f (129+i.val)→∀ j:Fin 6,f (257+12*(i.val/64)+2*j.val+(i.val.testBit j.val).toNat))∧
  (∀ j:Fin 12,¬(f (257+2*j.val)∧f (258+2*j.val)))∧
  (∀ x:Fin 64,¬E x.val→let m:=p.countP (fun y=>[1,2,4,8,16,32].contains (x.val^^^y));
- (m=0→f (x.val+1)∨f (x.val+65))∧(1<m→¬f (x.val+1)∧¬f (x.val+65)))∧
+ ((m = 0) → f (x.val+1) ∨ f (x.val+65)) ∧ ((1 < m) → ¬ f (x.val+1) ∧ ¬ f (x.val+65))) ∧
  (∀ i:Fin 128,∀ j l:Fin 7,j<l→¬i.val.testBit j.val→¬i.val.testBit l.val→
  ¬(f (i.val+1)∧f (1+(i.val^^^(1<<<j.val)))∧f (1+(i.val^^^(1<<<l.val)))∧f (1+(i.val^^^(1<<<j.val)^^^(1<<<l.val)))))∧
  (∀ x:Fin 64,f (D x.val)→f (x.val+1)∧f (x.val+65))∧
