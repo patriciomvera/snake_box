@@ -1,0 +1,64 @@
+name: Q7 even 112256 complete sibling subtrees
+on:
+  push:
+    branches: [checkpoint/c4-even-112256-warm-v1]
+    paths: [.github/workflows/q7-even-112256-warm.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - batch: '4242234'
+            groups: 'even4_delivery4242234 even4_delivery42422341 even4_delivery424223411 even4_delivery424223412 even4_delivery4242234121 even4_delivery42422341211 even4_delivery42422341212 even4_delivery4242234122 even4_delivery42422341221 even4_delivery42422341222 even4_delivery42422342 even4_delivery424223421 even4_delivery4242234211 even4_delivery4242234212 even4_delivery42422342121 even4_delivery42422342122 even4_delivery42422342123 even4_delivery424223422 even4_delivery4242234221 even4_delivery42422342211 even4_delivery42422342212 even4_delivery4242234222 even4_delivery42422342221 even4_delivery42422342222'
+          - batch: '42422312'
+            groups: 'even4_delivery42422312 even4_delivery424223121 even4_delivery4242231211 even4_delivery42422312111 even4_delivery42422312112 even4_delivery4242231212 even4_delivery42422312121 even4_delivery42422312122 even4_delivery424223122 even4_delivery4242231221 even4_delivery42422312211 even4_delivery42422312212 even4_delivery42422312213 even4_delivery4242231222 even4_delivery42422312221 even4_delivery42422312222'
+          - batch: '42422313'
+            groups: 'even4_delivery42422313 even4_delivery424223131 even4_delivery4242231311 even4_delivery42422313111 even4_delivery42422313112 even4_delivery4242231312 even4_delivery42422313121 even4_delivery42422313122 even4_delivery424223132 even4_delivery4242231321 even4_delivery42422313211 even4_delivery42422313212 even4_delivery42422313213 even4_delivery4242231322 even4_delivery42422313221 even4_delivery42422313222'
+          - batch: '42422314'
+            groups: 'even4_delivery42422314 even4_delivery424223141 even4_delivery4242231411 even4_delivery42422314111 even4_delivery42422314112 even4_delivery4242231412 even4_delivery42422314121 even4_delivery42422314122 even4_delivery424223142 even4_delivery4242231421 even4_delivery42422314211 even4_delivery42422314212 even4_delivery4242231422 even4_delivery42422314221 even4_delivery42422314222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - name: Verify exact public runner and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/3513390a8cb7b41b221b3374bb39d6d381908e0f/checkpoints/q7-derived/even42422/warm/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '816c7465acb6b62fdf46c0d25b4367d9bb717f5004cb475e9ac57cac17632a3e' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact groups with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^even4_delivery${{ matrix.batch }}[1-4]*$ ]] || exit 64; done
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-even112.sh" ${{ matrix.batch }} "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/even112.log"
+      - name: Save complete per-group verdicts, logs and hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-even-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/even112.log
+            /tmp/q7-even112.*/results/even4_delivery*/checked.sha256
+            /tmp/q7-even112.*/results/even4_delivery*/check.log
+            /tmp/q7-even112.*/results/even4_delivery*/lint.log
+            /tmp/q7-even112.*/results/even4_delivery*/verdict.json
+            /tmp/q7-even112.*/results/even4_delivery*/tests/identifier
+            /tmp/q7-even112.*/results/even4_delivery*/tests/ancestors.json
+            /tmp/q7-even112.*/results/even4_delivery*/tests/lint.json
+            /tmp/q7-even112.*/results/even4_delivery*/tests/lineage.json
