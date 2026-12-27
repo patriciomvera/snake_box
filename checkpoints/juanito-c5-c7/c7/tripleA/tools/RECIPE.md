@@ -49,10 +49,12 @@ Run used for the published plan: `python3 plan_tripleA.py 55000 3`
 ## Step 4: verification (`verify_tripleA_reductions.py`)
 Runs the unchanged official checker (26b4f6bc, Lean 4.33.1) under `flock /tmp/q7_lean_slot.lock`.
 
-## Shared leaf emitter: NOT yet available
-`emit_tripleA_leaf.py` (bridge from `P_v` to the CNF variables of `physical.py`, plus the restricted DAG in
-`ReplayFast.packedGroup`) is still being built. The mapping `P_v` ↔ CNF variable `v` has **not yet been
-kernel-checked**; until a leaf is accepted, the correctness of this encoding is a design claim, not a verified fact.
-It will be published here with its SHA once the first leaf is accepted.
+## Leaf emitter (VERIFIED — `emitter_v1/`, see `KNOWN_GOOD.md`)
+- Script: `emitter_v1/emit_tripleA_leaf.py` (SHA-256 `588c71a2c38836f46ac4b578a751fe39a1bb87231b2ff054bb94edd15c343319`) + `emitter_v1/tripleA_preamble.lean` (SHA-256 `06d71312ed0446e621ef258724efe8bc91c3b070164ce430a4bf6490d2ce1ef7`).
+- Exact CLI:
+  `python3 -u emitter_v1/emit_tripleA_leaf.py --res <res.txt> --manifest <tripleA_compact_manifest.json> --triple-dir <tripleA_work> --preamble emitter_v1/tripleA_preamble.lean --out-dir <out_dir> --indices 0 67` (or `--all`).
+- Bridge proof (`P_v ↔ CNF variable v` of `physical.py`): `p := Wedge.restore27 z` gives `Wedge.col p i = (z i).2.val` (`Wedge.back27`) and `(p i).1 = (z i).1`; `Wedge.projection` + `holes` (`12 + k = 19 → k = 7`) yields `Q7.OrbitH7.Physical d t p`; `Q7.OrbitH7.before` + `Q7.OrbitH7.cell` gives `ext p d (slot x s) = true ↔ Seen p x s ↔ P_v`; `peel_all` peels every falsified hypothesis bit in the restricted DAG's `target_val` to `0 → False`.
+- Kernel-verified on `leaf[0]` (0 steps, 65,751 B, 24.64 s, SHA `a902df452b056f21a40cc8baeb6a853487a00b3020d2d9a42a10623e4af8e747`) and `leaf[67]` (1 step, 66,680 B, 24.65 s, SHA `16c2daf1b854122cb1617b495065c20f3218ab1aa72a5b2312d89cd3005acfea`) by unchanged official checker `26b4f6bc` with clean axioms `[propext, Classical.choice, Quot.sound]`.
+- Preventive pre-dispatch guard (`emitter_v1/verify_tripleA_leaf.py`): enforces actual bytes ≤ 524,288 B (target ≤ 500,000 B), actual one-pass `live_steps` vs planner `sub_steps` ≤ 85,174 (target ≤ 65,000), memory estimate ≤ 11.3 GiB, `tools/lint.py`, exact target guard, and permitted axioms before dispatch.
 
-Note: scripts use absolute paths under `/workspace/snake-in-the-box-q7/c7_compact_emission_work`; adjust `WORK`/`TA`/`LINT_PY`.
+Note: default paths in the scripts point to `/workspace/snake-in-the-box-q7/c7_compact_emission_work`; override via CLI flags.
