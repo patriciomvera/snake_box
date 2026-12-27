@@ -1,0 +1,5 @@
+# Fourth exact source closure audit
+
+44 additional unique official checker successes: 17 from run51953397806 and27 from run51954026463. All exact candidate source and ordered ancestor Git blobs match pinned423048a; unchanged checker pins. **827/1019 registered accepted**, 192 registered pending plus13 missing sources, no original-proposition closure.
+
+Branch21 173/265; branch22 283/285; branch23 184/185; branch24 184/185. Branch3 0/96 with 13 missing sources. Run51953397806 terminal completed/failure146/148; exact pre-Lean failures 21132 job160630115144 (Mathlib probe timeout) and213143423 job160630118704 (checkout RPC reset), no PUBLIC_VERDICT. Parent requested first retry, second rejected while first attempt2 already running. The separate exact pinned source candidate 213143423 has source Git blob 6d9d9f20a033823403e556e40e55861ed82b9a7a; source SHA256 8ca1d00211238cbe7e92893f35a52f8e2fa2539c1f27ace5c20d169aca786f0d; all11 ancestors matched. Run51954026463 snapshot27 success/20 running/166 queued. This audit made no dispatches.
