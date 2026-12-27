@@ -1,0 +1,22 @@
+--- original
++++ fixed
+@@ -1383,8 +1383,17 @@
+     by_contra hno
+     have : (pos 2 ||| neg 32 ||| neg 38 ||| neg 60 ||| neg 66 ||| neg 68 ||| neg 77 ||| neg 96 ||| neg 107).testBit k = false := by
+       simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hno
+-      simp [pos, neg, Nat.testBit_or, Nat.testBit_shiftLeft]
+-      omega
++      change ((2 ^ 4 : Nat) ||| 2 ^ 65 ||| 2 ^ 77 ||| 2 ^ 121 ||| 2 ^ 133 ||| 2 ^ 137 ||| 2 ^ 155 ||| 2 ^ 193 ||| 2 ^ 215).testBit k = false
++      have hb4 : (2 ^ 4 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb65 : (2 ^ 65 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb77 : (2 ^ 77 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb121 : (2 ^ 121 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb133 : (2 ^ 133 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb137 : (2 ^ 137 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb155 : (2 ^ 155 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb193 : (2 ^ 193 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have hb215 : (2 ^ 215 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      simp only [Nat.testBit_or, hb4, hb65, hb77, hb121, hb133, hb137, hb155, hb193, hb215, Bool.false_or]
+     rw [this] at tk; contradiction
+   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+   rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
