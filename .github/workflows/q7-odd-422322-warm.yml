@@ -1,0 +1,61 @@
+# Exact complete 422322 public source-only batch; unchanged pinned checker.
+name: Q7 C4 odd complete 422322
+on:
+  push:
+    branches:
+      - checkpoint/c4-odd-422322-warm-actions
+    paths:
+      - .github/workflows/q7-odd-422322-warm.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - batch: 422322-01
+            groups: 'odd4_delivery422322 odd4_delivery4223221 odd4_delivery4223222 odd4_delivery4223223 odd4_delivery4223224'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Verify exact public runner and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/4f735ae3f4255c9d452e2355a652120cce956f75/checkpoints/q7-derived/odd422-submission/run-public.sh' -o "$RUNNER_TEMP/verify-422322.sh"
+          printf '%s  %s\n' 'f0e6ff3abd130e220870e2bcf2e4d067822ce9682c07fb4f82145921aaefc360' "$RUNNER_TEMP/verify-422322.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact groups with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery422322[1-4]*$ ]] || exit 64; done
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-422322.sh" 42232 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/422322.log"
+      - name: Save complete per-group verdicts, logs and hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-odd-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/422322.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
