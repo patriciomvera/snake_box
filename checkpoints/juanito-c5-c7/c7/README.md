@@ -1,6 +1,6 @@
 # C7 Verified Proofs (`Store4` Reflective Replay — Official Checker `26b4f6bc`)
 
-All **649** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
+All **657** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
 
 ## Closed Complete Branches
 - `C7.H1.H2.R1.H1`: **100% closed** (4/4 leaves).
@@ -31,7 +31,7 @@ All **649** proofs below were verified offline against the intact official check
 - `vseven_delivery214123`: **100% closed** (55/55 leaves).
 - `vseven_delivery214332`: **100% closed** (56/56 leaves).
 - `vseven_delivery214333`: **100% closed** (64/64 leaves).
-- `vseven_delivery214412`: partial (56/64 leaves).
+- `vseven_delivery214412`: **100% closed** (64/64 leaves).
 - Plus standalone verified leaf `vseven_delivery21433121` (1/1).
 
 | Case | Bytes | Check (s) | Peak Tree RSS (MiB) | Verdict | SHA-256 (proof) |
@@ -614,6 +614,9 @@ All **649** proofs below were verified offline against the intact official check
 | `vseven_delivery21441221224` | 96748 | 24.98 | 7798.9 | `accepted` | `23a57bf9f6166762...` |
 | `vseven_delivery2144122123` | 153534 | 32.25 | 8502.2 | `accepted` | `b3da56e377baf6cb...` |
 | `vseven_delivery2144122124` | 96885 | 24.34 | 7791.0 | `accepted` | `cf84a6126465b4a9...` |
+| `vseven_delivery214412213111` | 81086 | 21.83 | 7764.0 | `accepted` | `e28961068fefc2cd...` |
+| `vseven_delivery214412213112` | 81296 | 21.82 | 7752.2 | `accepted` | `24992019f899d3a5...` |
+| `vseven_delivery214412213113` | 81086 | 21.27 | 7767.1 | `accepted` | `f0ec58c69b223f45...` |
 | `vseven_delivery214412213114` | 172804 | 52.56 | 8839.5 | `accepted` | `0bf93201d533bbe9...` |
 | `vseven_delivery21441221312` | 142737 | 28.16 | 8282.0 | `accepted` | `16cefa3c848bccf0...` |
 | `vseven_delivery21441221313` | 145454 | 26.96 | 8229.4 | `accepted` | `12a2d41da11ebd6e...` |
@@ -646,13 +649,18 @@ All **649** proofs below were verified offline against the intact official check
 | `vseven_delivery21441241133` | 177099 | 54.36 | 9004.7 | `accepted` | `b0c0b66f6e75c3af...` |
 | `vseven_delivery21441241134` | 82376 | 20.13 | 7767.8 | `accepted` | `68fbf29018c8dcdf...` |
 | `vseven_delivery2144124114` | 82436 | 19.22 | 7769.8 | `accepted` | `5e09abe1e43baa68...` |
+| `vseven_delivery214412412` | 96706 | 24.83 | 7791.8 | `accepted` | `62631f73eb2b6a32...` |
 | `vseven_delivery214412413` | 161530 | 30.06 | 8588.1 | `accepted` | `be346fcd5f255e35...` |
+| `vseven_delivery214412414` | 96706 | 24.79 | 7797.7 | `accepted` | `1bad42a4cebd6c0d...` |
 | `vseven_delivery214412421` | 164914 | 30.26 | 8663.8 | `accepted` | `f908dff47b086df7...` |
 | `vseven_delivery214412422` | 168305 | 35.75 | 8923.3 | `accepted` | `357f1440f04c21de...` |
 | `vseven_delivery214412423` | 171133 | 39.81 | 8797.5 | `accepted` | `ca0f9c56e4b36dc9...` |
 | `vseven_delivery214412424` | 96865 | 24.46 | 7794.4 | `accepted` | `1124756fcb6415d2...` |
 | `vseven_delivery214412431` | 150082 | 30.32 | 8413.7 | `accepted` | `b2b3ecfa769f62a2...` |
 | `vseven_delivery214412432` | 167036 | 32.03 | 8757.6 | `accepted` | `999b36c7b8efd574...` |
+| `vseven_delivery2144124331` | 81046 | 21.06 | 7768.9 | `accepted` | `71ad3b7ead53fa43...` |
+| `vseven_delivery2144124332` | 81256 | 21.61 | 7771.8 | `accepted` | `4e8cc141bbcf832c...` |
+| `vseven_delivery2144124333` | 81046 | 21.91 | 7766.1 | `accepted` | `3278e911c39bce84...` |
 | `vseven_delivery2144124334` | 176768 | 64.05 | 8810.7 | `accepted` | `558b8d17d5cce014...` |
 | `vseven_delivery214412434` | 96731 | 24.23 | 7794.4 | `accepted` | `8ef8a787da789605...` |
 | `vseven_delivery21441244` | 97004 | 23.6 | 7791.2 | `accepted` | `f414d2b7dbf0fdfc...` |
