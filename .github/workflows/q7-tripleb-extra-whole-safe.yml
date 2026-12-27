@@ -1,0 +1,47 @@
+name: Q7 TripleB exact complete ten-node subtree
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-next-whole-safe
+    paths:
+      - .github/workflows/q7-tripleb-extra-whole-safe.yml
+permissions:
+  contents: read
+jobs:
+  verify-complete-ten-node-subtree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/0d64f577dac83d64c39841198f3c5f3839bc9ca7/checkpoints/q7-tripleb-delivery/extra-whole-safe/run-public.sh' -o "$RUNNER_TEMP/run-fix.sh"
+          printf '%s  %s\n' '92b06eab8895276b7dd14fb3f9c42ae322cad8603fc38d5938c3b36884232e7a' "$RUNNER_TEMP/run-fix.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify complete exact subtree with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-fix.sh" fix 2>&1 | tee "$RUNNER_TEMP/tripb-extra-whole.log"
+      - name: Preserve complete exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-tripb-extra-whole-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-extra-whole.log
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/checked.sha256
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/check.log
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/lint.log
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/verdict.json
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/metrics.txt
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/tests/identifier
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/tests/ancestors.json
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/tests/lint.json
+            /tmp/q7-tripb-extra-whole.*/results/tripb_extra_whole_*/tests/lineage.json
