@@ -1,6 +1,6 @@
 # C7 Verified Proofs (`Store4` Reflective Replay — Official Checker `26b4f6bc`)
 
-All **967** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
+All **968** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
 
 ## Closed Complete Branches
 - `C7.H1.H2.R1.H1`: **100% closed** (4/4 leaves).
@@ -780,6 +780,7 @@ All **967** proofs below were verified offline against the intact official check
 | `vseven_delivery214341121111` | 151874 | 56.26 | 8448.9 | `accepted` | `879d68a7237a6fdd...` |
 | `vseven_delivery2143411211121` | 141897 | 34.97 | 8436.9 | `accepted` | `c6ec02cc399068d5...` |
 | `vseven_delivery2143411211122` | 166820 | 32.29 | 8887.7 | `accepted` | `0550ee41e52dba1b...` |
+| `vseven_delivery2143411211123` | 169711 | 34.8 | 8866.4 | `accepted` | `e6d7e1bed43fec31...` |
 | `vseven_delivery2143421` | 180306 | 47.54 | 8881.9 | `accepted` | `6f41e69dc358d67d...` |
 | `vseven_delivery2143422` | 96671 | 23.38 | 7839.9 | `accepted` | `014186e7368bb229...` |
 | `vseven_delivery2143423` | 148452 | 30.94 | 8491.3 | `accepted` | `2afe59eefeaf38d6...` |
