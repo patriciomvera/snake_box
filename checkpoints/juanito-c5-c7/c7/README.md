@@ -1,6 +1,6 @@
 # C7 Verified Proofs (`Store4` Reflective Replay — Official Checker `26b4f6bc`)
 
-All **94** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
+All **106** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
 
 ## Closed Complete Branches
 - `C7.H1.H2.R1.H1`: **100% closed** (4/4 leaves).
@@ -16,6 +16,8 @@ All **94** proofs below were verified offline against the intact official checke
 - `vseven_delivery214111`: partial (6/10 leaves).
 - `vseven_delivery214133`: **100% closed** (10/10 leaves).
 - `vseven_delivery214144`: **100% closed** (10/10 leaves).
+- `vseven_delivery214213`: **100% closed** (12/12 leaves).
+- `vseven_delivery21421`: partial (12/32 leaves).
 - Plus standalone verified leaf `vseven_delivery21433121` (1/1).
 
 | Case | Bytes | Check (s) | Peak Tree RSS (MiB) | Verdict | SHA-256 (proof) |
@@ -59,6 +61,18 @@ All **94** proofs below were verified offline against the intact official checke
 | `vseven_delivery21414433` | 169570 | 34.9 | 8880.8 | `accepted` | `c425d607c3fb91e4...` |
 | `vseven_delivery21414434` | 96687 | 24.53 | 7840.2 | `accepted` | `cf047e6ec4b2ce6e...` |
 | `vseven_delivery2141444` | 96616 | 24.91 | 7835.8 | `accepted` | `a6e64693310f3252...` |
+| `vseven_delivery214213231` | 113765 | 47.86 | 8010.9 | `accepted` | `33865288c0c5b9a1...` |
+| `vseven_delivery214213232` | 115104 | 25.61 | 8035.7 | `accepted` | `b943c0f49246335b...` |
+| `vseven_delivery214213233` | 175899 | 35.91 | 8867.7 | `accepted` | `b584f93b7862735f...` |
+| `vseven_delivery214213234` | 96658 | 24.48 | 7828.0 | `accepted` | `1ed611e450d2726d...` |
+| `vseven_delivery214213241` | 122745 | 32.84 | 8128.9 | `accepted` | `10b2cf74630394f3...` |
+| `vseven_delivery214213242` | 151112 | 30.35 | 8422.9 | `accepted` | `06d95c46424d7e80...` |
+| `vseven_delivery214213243` | 155647 | 32.28 | 8537.4 | `accepted` | `ff03ba1648580777...` |
+| `vseven_delivery214213244` | 145223 | 30.14 | 8398.4 | `accepted` | `08952c1346953b56...` |
+| `vseven_delivery214213331` | 115025 | 39.01 | 8039.7 | `accepted` | `77603a3afeb5696a...` |
+| `vseven_delivery214213332` | 172715 | 40.15 | 8839.8 | `accepted` | `75dbead5053916e0...` |
+| `vseven_delivery214213333` | 159557 | 35.4 | 8594.0 | `accepted` | `21c09f6ceabb3b23...` |
+| `vseven_delivery214213334` | 96746 | 25.81 | 7836.9 | `accepted` | `cfe60f43ef549d17...` |
 | `vseven_delivery2142211` | 176543 | 36.95 | 9046.4 | `accepted` | `9553e93ea4d812b7...` |
 | `vseven_delivery2142212` | 99503 | 24.52 | 7828.7 | `accepted` | `63443b87c65eb472...` |
 | `vseven_delivery2142213` | 158120 | 31.33 | 8655.3 | `accepted` | `f159e2880e0a0215...` |
