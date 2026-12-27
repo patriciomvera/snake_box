@@ -37,7 +37,7 @@ def generate(group):
  head='import TriangleModel5\nimport RupReplay5\nnamespace Q7.KReach.'+group+'Public\nopen CertK Wedge Q7.KReach\n'
  info=[]; chunk=32; groupsize=256
  for block in range(0,len(masks),groupsize):
-  file=head
+  file=head.replace("import TriangleModel5","import TriangleMustExit5",1) if any("leavePort " in x for x in terms[block:block+groupsize]) else head
   for i in range(block,min(block+groupsize,len(masks)),chunk):
    vals=masks[i:i+chunk]; ps=terms[i:i+chunk]; tag=f'w{i}'
    ws=[hex(packed(x))for x in vals]
