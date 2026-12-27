@@ -77,6 +77,14 @@
       "ref": "1310e7180f30f2491eca554607688c0a8e77c6a0",
       "classification": "setup-only HTTP503",
       "retryIssued": false
+    },
+    {
+      "key": "square5_delivery31422111121212",
+      "id": 161322033471,
+      "run": 52169811783,
+      "ref": "1a275998414a45216cbda5a1b089811481cf7e5d",
+      "classification": "setup-only HTTP429",
+      "retryIssued": false
     }
   ],
   "noAcceptedOrActiveOverlapAtDispatchRequired": true,
@@ -104,12 +112,19 @@
       "id": "31422-1",
       "keys": [
         "square5_delivery3142211111222",
-        "square5_delivery3142211",
         "square5_delivery3142211111221",
-        "square5_delivery314221111212",
-        "square5_delivery31422111122"
+        "square5_delivery3142211"
       ],
-      "ops": 54605
+      "ops": 41195
+    },
+    {
+      "id": "31422-2",
+      "keys": [
+        "square5_delivery31422111122",
+        "square5_delivery314221111212",
+        "square5_delivery31422111121212"
+      ],
+      "ops": 32421
     }
   ],
   "caseInfo": {
@@ -193,7 +208,62 @@
       "subgoals": 0,
       "steps": 13410,
       "bytes": 332694
+    },
+    "square5_delivery31422111121212": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "originalSourceSHA": "554f15a5a3d32f53b806a14c4c70cf9ddd11ef9ab05f22e1226386277f68e6dc",
+      "actualSourceSHA": "96776e17e12f3b4fe19b57091c05d7e751b7b9feb82348605dfed98f8e0c81e5",
+      "actualAncestorDigest": "f8e55d70219cabbc000a2e0a2b0260d08998277036515a22a03ad90482e5ae64",
+      "subgoals": 0,
+      "steps": 19011,
+      "bytes": 389917
     }
   },
-  "status": "immutable exact transport-only recovery pack for confirmed pre-Lean failures; not dispatched before full original run settled"
+  "status": "exact10 transport-only failed scopes, all40 old settled,30 actual raw accepted excluded",
+  "old40Settled": true,
+  "old30ActualRawAccepted": [
+    "square5_delivery3141211",
+    "square5_delivery31412111111",
+    "square5_delivery31412111",
+    "square5_delivery3141211111",
+    "square5_delivery314121111",
+    "square5_delivery314121",
+    "square5_delivery314222",
+    "square5_delivery314121112",
+    "square5_delivery31412112",
+    "square5_delivery3141211112",
+    "square5_delivery3141221112111",
+    "square5_delivery31412111112",
+    "square5_delivery314122111211211",
+    "square5_delivery3141221112112121",
+    "square5_delivery3142",
+    "square5_delivery3141221112112122",
+    "square5_delivery31422111",
+    "square5_delivery314221",
+    "square5_delivery31422",
+    "square5_delivery314221111",
+    "square5_delivery31422111111",
+    "square5_delivery31422111121",
+    "square5_delivery314221111121",
+    "square5_delivery3142211112",
+    "square5_delivery3142211112121",
+    "square5_delivery31422111121211",
+    "square5_delivery314221112",
+    "square5_delivery3142211112122",
+    "square5_delivery31422112",
+    "square5_delivery3142212"
+  ],
+  "old30RawReceiptRefs": [
+    "fbdd050a167a05afd5fc9a621e3f786f12f33462",
+    "b4be22dc6cd62942a10e443bec2790cf1d32b19b",
+    "1313c3d2417f58f92f38b5e28818333a0985ad5e",
+    "a6e7fdb828bec84ed15cdc78026a7fc3b8a74053",
+    "5c83b68bc0eed5a054ee11cc9b904017738ebf1c",
+    "75db84fbdba144cbd20f12b6657d27f389430db6",
+    "76713a8c15f8e80f6633e911fcd7d8230cde5360",
+    "cac08a3e37de81ac020789ceb051e359acfaee56",
+    "06a39b82edb543f620a5d427470e6597ba5da793",
+    "b17205d381cc3d1926a843c2c2b1c245362b39c0",
+    "e32b60a47baff8fabfa075f3e42746f867c706ee"
+  ]
 }
