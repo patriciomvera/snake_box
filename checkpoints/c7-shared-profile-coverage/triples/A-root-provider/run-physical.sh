@@ -9,7 +9,7 @@ while read -r n; do
  f="$n.lean"; h=$(sha256sum "$f"|cut -d' ' -f1)
  if [[ -s build/$n.olean && -s logs/$n.ok ]] && [[ $(head -1 logs/$n.ok) = "$h" ]] && tail -1 logs/$n.ok | sha256sum -c --quiet -; then continue; fi
  "$lean" -M"${LEAN_MAX_MB:-2400}" -j1 -s65536 -o "build/$n.olean" "$f" > "logs/$n.log" 2>&1 || { tail -100 "logs/$n.log"; exit 1; }
- ! grep -E '(^| )error:|sorryAx' "logs/$n.log"
+ if grep -E '(^| )error:|sorryAx' "logs/$n.log"; then exit 2; fi
  printf '%s\n' "$h" > "logs/$n.ok"; sha256sum "build/$n.olean" >> "logs/$n.ok"
 done < BUILD-PHYSICAL.txt
 cat logs/TripleARootProvider.log

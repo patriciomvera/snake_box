@@ -16,7 +16,7 @@ compile(){
     tail -1 logs/$n.ok | sha256sum -c --quiet -; then return; fi
  printf 'CHECK %s %s\n' "$n" "$hash"
  "$lean" -M"$max" -j1 -s65536 -o "build/$n.olean" "$f" > "logs/$n.log" 2>&1 || { tail -100 "logs/$n.log"; return 1; }
- ! grep -E '(^| )error:|sorryAx' "logs/$n.log"
+ if grep -E '(^| )error:|sorryAx' "logs/$n.log"; then exit 2; fi
  printf '%s\n' "$hash" > "logs/$n.ok.tmp"
  sha256sum "build/$n.olean" >> "logs/$n.ok.tmp"
  mv "logs/$n.ok.tmp" "logs/$n.ok"
