@@ -31,7 +31,7 @@ for g in ['0']+allgroups:
  p='q7-terminal' if g=='0' else 'q7-odd-'+g
  if p not in dirs:continue
  ix=idx(src,p)
- b=read(ix['cases.json']);s=read(ix['candidates.sha256' if g=='0' else 'SHA256SUMS'])
+ b=read(ix['cases.json']) if 'cases.json' in ix else b''.join(read(ix[n]) for n in sorted(ix) if n.startswith('cases.json.part'));s=read(ix['candidates.sha256' if g=='0' else 'SHA256SUMS'])
  h=sums(s)
  assert read(ix['oma-main.txt']).decode().strip()==pin
  if g!='0':assert h['cases.json']==sha(b)
