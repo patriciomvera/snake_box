@@ -1,0 +1,47 @@
+name: Q7 TripleB next04 exact repaired leaf
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-next04-heartbeat-fix
+    paths:
+      - .github/workflows/q7-tripleb-next04-fix.yml
+permissions:
+  contents: read
+jobs:
+  verify-exact-repaired-leaf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/b3f604456f9ed73c69a07cdbf5c6ef89b076386f/checkpoints/q7-tripleb-delivery/next04-heartbeat-repair/run-public-fix.sh' -o "$RUNNER_TEMP/run-fix.sh"
+          printf '%s  %s\n' '75ae61cd4d9fdaf80a5897491527ce3c61008c690c74137e998fc8a5a6c5a365' "$RUNNER_TEMP/run-fix.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify complete exact subtree with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-fix.sh" fix 2>&1 | tee "$RUNNER_TEMP/tripb-fix.log"
+      - name: Preserve complete exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-tripb-fix-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-fix.log
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/checked.sha256
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/check.log
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/lint.log
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/verdict.json
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/metrics.txt
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/tests/identifier
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/tests/ancestors.json
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/tests/lint.json
+            /tmp/q7-tripb-fix.*/results/tripb_fix_*/tests/lineage.json
