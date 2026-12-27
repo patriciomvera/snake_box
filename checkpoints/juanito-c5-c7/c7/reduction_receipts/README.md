@@ -5,10 +5,10 @@
 
 ## C7.H1.H2 Summary
 - Target: `SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2`
-- Leaves (proofs): **966 / 2790** accepted (664 Juanito Store4 + 302 pre-existing R149/sweep); **1824** remaining.
-- Internal reductions: **371 / 933** accepted (all verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **562** remaining.
+- Leaves (proofs): **1035 / 2790** accepted (731 Juanito Store4 + 304 pre-existing R149/sweep); **1755** remaining.
+- Internal reductions: **394 / 933** accepted (all verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **539** remaining.
 - Leaf-closed internal reductions still needing official checker verdicts: **25**.
-- Subtrees closed as full chains (root to leaves): **16**.
+- Subtrees closed as full chains (root to leaves): **17**.
 - Note on `vseven_delivery21433121`: Published as a direct leaf proof in c7/vseven_delivery21433121, whereas in PKG commit e79ea292 cases.json it is split as a 4-way reduction with 4 child leaves; NOT counted as an accepted reduction here.
 
 ## C7.H2.H2 Summary
@@ -50,4 +50,4 @@
 | `vseven_delivery214332` | 61/61 | 20/20 | **YES (100%)** | 0 |
 | `vseven_delivery214333` | 73/73 | 24/24 | **YES (100%)** | 0 |
 | `vseven_delivery214412` | 67/67 | 22/22 | **YES (100%)** | 0 |
-| `vseven_delivery214411` | 13/79 | 3/26 | partial | 23 |
+| `vseven_delivery214411` | 79/79 | 26/26 | **YES (100%)** | 0 |
