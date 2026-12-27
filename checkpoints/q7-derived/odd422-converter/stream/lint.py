@@ -59,7 +59,8 @@ def check(k,name,n,h,ops,cl):
  path=('proofs/'+target if ops is not None else 'reductions/'+target+'.R1')+'.lean'
  raw=gzip.decompress((base/'out'/(k+'.lean.gz')).read_bytes())
  assert sha(raw)==h
- s=raw.decode()
+ from reuse import factor
+ s=factor(group,k,raw.decode(),ops is not None)
  if ops is None and '  by_cases h' in s:
     s=s.replace('  intro h','  dsimp only\n  intro h')
  if ops:
@@ -101,3 +102,4 @@ assert set(records)==set(json.loads((base/'out/manifest.json').read_text()))
 for k,row in records.items():
  assert sorted(t for t in records if t[:-1]==k)==[k+str(j+1) for j in range(row['subgoals'])]
 print('lint verified',len(records),flush=True)
+
