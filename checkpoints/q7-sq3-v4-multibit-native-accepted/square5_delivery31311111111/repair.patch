@@ -1,0 +1,16 @@
+--- original
++++ fixed
+@@ -1383,8 +1383,11 @@
+     by_contra hno
+     have : (neg 2 ||| neg 66).testBit k = false := by
+       simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hno
+-      simp [pos, neg, Nat.testBit_or, Nat.testBit_shiftLeft]
+-      omega
++      change ((2 ^ 5 : Nat) ||| 2 ^ 133).testBit k = false
++      have h5 : (2 ^ 5 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      have h133 : (2 ^ 133 : Nat).testBit k = false := Nat.testBit_two_pow_of_ne (by omega)
++      rw [Nat.testBit_or, h5, h133]
++      rfl
+     rw [this] at tk; contradiction
+   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+   rcases hk with rfl | rfl
