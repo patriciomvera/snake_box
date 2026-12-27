@@ -1,0 +1,44 @@
+{
+  "key": "square5_delivery3141212",
+  "job": 161322029723,
+  "run": 52169811783,
+  "workflowRef": "905c3f19f6b26987658a0bfa47ef2e989623d917",
+  "manifest": {
+    "ref": "187c7f06323d574be54a0959fbd3324013678c18",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json",
+    "sha": "392c6a2604a599fb907d2185858e8743ccbdb72117e62626a227a2383797a318"
+  },
+  "source": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.R1.H1.R1.H2",
+    "originalSourceSHA": "527d57eb07dc8d95879a19d2c63b2a014c3f079937144b7f4432d550ae8f79b1",
+    "actualSourceSHA": "6bff2a35517cd452a0ff714887b6f049409bc5ca6ec3e4ad0af755001834bf8a",
+    "actualAncestorDigest": "2ddf443931077b6dfc8ecd3402bbd603ac6b944fc9e5d6f5800100d9d7bdf665",
+    "subgoals": 0,
+    "steps": 0,
+    "bytes": 69683
+  },
+  "classification": "setup fetch HTTP503 pins.py, no Lean/kernel/verdict",
+  "logSHA": "9d56112e673b13899c583d964dc720ed66c65048e76b697ca9a45419bc50e849",
+  "exactRelevantLines": [
+    "2026-12-27T21:03:50.1635594Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:52.1656095Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:53.8941719Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:53.9093265Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:54.9048440Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:54.9206215Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:55.2996575Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:56.3107433Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:56.9164423Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:58.3283994Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:03:59.2433155Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:00.2536321Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:01.3402449Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:02.2649105Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:02.3413711Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:02.3895615Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:04:07.0781803Z Traceback (most recent call last):",
+    "2026-12-27T21:04:07.0809625Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T21:04:07.0814576Z subprocess.CalledProcessError: Command '['curl', '--proto', '=https', '--retry', '3', '--retry-all-errors', '--max-time', '120', '-fsSL', 'https://raw.githubusercontent.com/patriciomvera/snake_box/dc91bafac59e23dd16c4b63dc756612edd34c31c/checkpoints/q7-sq3-direct/pins.py', '-o', '/home/runner/work/_temp/q7-pkg/pins.py']' returned non-zero exit status 22.",
+    "2026-12-27T21:04:07.1185785Z ##[error]Process completed with exit code 1."
+  ]
+}
