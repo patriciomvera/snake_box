@@ -1,0 +1,124 @@
+{
+  "schema": "q7-c6-genuine-R3-packing",
+  "scope": "pair6_delivery241111411 alternative R3",
+  "status": "Lint passed for R3, H1 leaf and H2.R1. Full official guard and kernel pending.",
+  "root": {
+    "bytes": 4804,
+    "sha256": "c66d72306a2f075a4569b867b07c8d5ae2249befa3fcad45c1b1f510972e04d1",
+    "hypothesisCharacters": [
+      1551,
+      1114
+    ]
+  },
+  "H1": {
+    "bytes": 491561,
+    "sha256": "84ff261f04c85fdb351dc0920a08531a1c3dd624bfe85b801592cbec5eda5204",
+    "from": "V5 candidate source 6cf493e...; exact existing L2–L8 tails",
+    "rootFacts": 388,
+    "programs": [
+      {
+        "id": 1,
+        "steps": 286,
+        "bases": 113,
+        "maxSlots": 136,
+        "depth": 4,
+        "width": 3,
+        "tokens": 399,
+        "words": 100,
+        "groups": 3,
+        "programBytes": 1596
+      },
+      {
+        "id": 2,
+        "steps": 202,
+        "bases": 144,
+        "maxSlots": 162,
+        "depth": 4,
+        "width": 15,
+        "tokens": 301,
+        "words": 76,
+        "groups": 3,
+        "programBytes": 1228
+      },
+      {
+        "id": 3,
+        "steps": 206,
+        "bases": 118,
+        "maxSlots": 135,
+        "depth": 4,
+        "width": 15,
+        "tokens": 281,
+        "words": 72,
+        "groups": 2,
+        "programBytes": 1117
+      },
+      {
+        "id": 4,
+        "steps": 173,
+        "bases": 105,
+        "maxSlots": 129,
+        "depth": 4,
+        "width": 15,
+        "tokens": 260,
+        "words": 68,
+        "groups": 2,
+        "programBytes": 1039
+      },
+      {
+        "id": 5,
+        "steps": 180,
+        "bases": 87,
+        "maxSlots": 102,
+        "depth": 4,
+        "width": 3,
+        "tokens": 253,
+        "words": 64,
+        "groups": 1,
+        "programBytes": 977
+      },
+      {
+        "id": 6,
+        "steps": 1845,
+        "bases": 393,
+        "maxSlots": 482,
+        "depth": 5,
+        "width": 3,
+        "tokens": 2339,
+        "words": 588,
+        "groups": 5,
+        "programBytes": 8944
+      },
+      {
+        "id": 7,
+        "steps": 7754,
+        "bases": 846,
+        "maxSlots": 1057,
+        "depth": 6,
+        "width": 15,
+        "tokens": 9264,
+        "words": 2316,
+        "groups": 11,
+        "programBytes": 35133
+      }
+    ],
+    "stockLean": {
+      "version": "4.33.1",
+      "firstSix": "no errors in combined run; last7 excessive -M3000 budget",
+      "seventhIsolated": "exit0 in 21.959s -M4200 -j1 [propext]",
+      "tinyBridge": "exit0, permitted 3 axioms"
+    },
+    "official": "not run"
+  },
+  "H2": {
+    "sha256": "acbd0bc939943cb9ca3f7a6331b579dc4f6a0862d97838d83fa49c1f313edede",
+    "literalTargetMatches": "pair6_delivery2411114111",
+    "originalSHA": "33746c7af745873fad3d350977a417a946ea12ce8ccdca1bcf797df762e191e2",
+    "hypothesisCharacters": [
+      895,
+      903,
+      984
+    ],
+    "remaining": "Three genuine residual H, descendants registered reductions but terminal clauses still absent."
+  },
+  "method": "Store4 direct deterministic exact lowest-pivot replay; no new model/search. Each original operation's exact pivot and mask reproduced; 1806 roots, 10646 resolutions, all seven final mask0, optimized token stream round-trip and max slot1057."
+}
