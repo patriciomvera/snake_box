@@ -174,6 +174,21 @@ theorem q7_literal_word {f : Nat → Bool} {w k : Nat} {b : Bool}
   · rw [show (2*k+0)/2=k by omega,show (2*k+0)%2=0 by omega]
     simpa using hf
 
+theorem q7_clause_resolve_shift {f : Nat → Bool} {x y : Nat}
+    (a : ∃ i, x.testBit i = true ∧ f (i/2) = (i%2 == 0))
+    (b : ∃ i, y.testBit i = true ∧ f (i/2) = (i%2 == 0))
+    (k : Nat) :
+    ∃ i, ((x ^^^ (1 <<< (2*k))) ||| (y ^^^ (1 <<< (2*k+1)))).testBit i = true ∧
+      f (i/2) = (i%2 == 0) := by
+  simpa only [Nat.shiftLeft_eq, Nat.one_mul] using q7_clause_resolve a b k
+
+theorem q7_signed_clause_word {f : Nat → Bool} {w : Nat} {c : List Int}
+    (h : ∃ x ∈ c, f x.natAbs = decide (0 < x))
+    (hm : ∀ x ∈ c, w.testBit (2*x.natAbs+(if decide (0 < x) then 0 else 1)) = true) :
+    ∃ j, w.testBit j = true ∧ f (j/2) = (j%2 == 0) := by
+  obtain ⟨x,hx,hf⟩ := h
+  exact q7_literal_word hf (hm x hx)
+
 def H1 : Prop :=
 let p:List Nat:=[0,3,63]
 let N:=fun i:Nat=>(List.range 7).map (fun j=>1+(i^^^(1<<<j)))
