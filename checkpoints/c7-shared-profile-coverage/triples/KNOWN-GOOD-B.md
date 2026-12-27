@@ -1,0 +1,9 @@
+# TripleB occupancy emitter: known-good exact checker gate
+Status: actual accepted terminal proof, not full TripleB or C7 original closure.
+- Source: 2c786b29d8f38ce503831494e9470f2ac50a4bf4, occupancy-gate451 candidate 66,547 bytes, SHA256 5d3f58cd9f928405f6be003e5d872d1de53794bea246f74e8a05264635a8ff90.
+- Emitter and B-specialized physical link/preamble: df50accfda7a3474b0ee20ad8c157e324ea818e0. The archived link.py is byte-identical to TripleA (SHA256 463acd35c120dc1473ee56ad9e653f68bd6b1075b9f8bf539c9c6a5bc698a46e), but B physical ports are [0,3,63], not A's [6,40,48].
+- Actual unchanged checker commit 26b4f6bc54ca49aa93a9f51111849daac01d9519; Lean 4.33.1; guard ok; permitted axioms only.
+- Receipt: cbcdacfae1369b6169e00414a27b6002c8a92404, occupancy-gate451/receipts; all eight raw files match SHA-256 manifest; checker 184.47s total incl.19.52s Lean; outer job 272s.
+- Test gate uses 1 genuine archived binary resolution, exact two original CNF roots, final physical occupancy peel. It validates B-specific physical linking, not throughput of longer traces.
+- Full deterministic source generation uses the immutable plan c1c2d6e95a40ad6a5399ab2ef89b93b2db135a94, 569 real 2–4 premise reductions and 1128 exact compact terminal targets. Do not execute new SAT/path search. Check each emitted source actual bytes ≤500000, actual steps ≤65000, max addressed slot ≤8191 (slot count ≤8192), each packed token in [0,32768), exact packed decode roundtrip, actual unchanged lint. The compact source and parent lineage must match exact physical H target; never treat this gate as full branch acceptance.
+- Retain private raw archived traces with authorized backup owners. Do not import arbitrary sibling modules into Left to Solve. Use genuine ordered reduction ancestry. Do not rerun this gate.
