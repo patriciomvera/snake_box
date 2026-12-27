@@ -1,6 +1,6 @@
 # C7 Verified Proofs (`Store4` Reflective Replay — Official Checker `26b4f6bc`)
 
-All **1034** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
+All **1041** proofs below were verified offline against the intact official checker commit `26b4f6bc54ca49aa93a9f51111849daac01d9519` (15/15 pinned objects verified in `checker.sha256`) under Lean 4.33.1, <= 524,288 B, axioms strictly within {propext, Classical.choice, Quot.sound}, no `native_decide`.
 
 ## Closed Complete Branches
 - `C7.H1.H2.R1.H1`: **100% closed** (4/4 leaves).
@@ -847,6 +847,13 @@ All **1034** proofs below were verified offline against the intact official chec
 | `vseven_delivery21434131124` | 96864 | 23.01 | 7756.3 | `accepted` | `0a88e991ccdb583b...` |
 | `vseven_delivery21434131131` | 177767 | 42.07 | 8830.5 | `accepted` | `9705ff9256ebdb92...` |
 | `vseven_delivery21434131132` | 96822 | 27.3 | 7634.4 | `accepted` | `e3926f79ae431934...` |
+| `vseven_delivery21434131133` | 169898 | 34.89 | 8757.1 | `accepted` | `4316cff9986da0cd...` |
+| `vseven_delivery21434131134` | 96822 | 32.85 | 7747.2 | `accepted` | `4066686ae01c81ff...` |
+| `vseven_delivery2143413114` | 96678 | 27.67 | 7649.9 | `accepted` | `cf09c9e515521f3c...` |
+| `vseven_delivery2143413131` | 171444 | 42.49 | 8673.5 | `accepted` | `4aea254cc15a3f38...` |
+| `vseven_delivery2143413132` | 96676 | 25.37 | 7566.5 | `accepted` | `7219df7668fe0094...` |
+| `vseven_delivery2143413133` | 148964 | 32.46 | 8140.3 | `accepted` | `eeaa21e79623fd12...` |
+| `vseven_delivery2143413134` | 96676 | 24.79 | 7567.2 | `accepted` | `1d63a087e7463e67...` |
 | `vseven_delivery2143421` | 180306 | 47.54 | 8881.9 | `accepted` | `6f41e69dc358d67d...` |
 | `vseven_delivery2143422` | 96671 | 23.38 | 7839.9 | `accepted` | `014186e7368bb229...` |
 | `vseven_delivery2143423` | 148452 | 30.94 | 8491.3 | `accepted` | `2afe59eefeaf38d6...` |
