@@ -33,9 +33,125 @@ def H2 : Prop :=
  else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
  let g := f
  ∀ m ∈ ([399488,458947] : List Nat), Nat.rec (motive := fun _ => Nat → Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then ¬g (v%2048/2) else g (v%2048/2)) → r (v/2048)) 40 m
+set_option maxHeartbeats 4000000 in
+theorem budget (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
+    (pool : Nat → Nat → Nat → Bool)
+    (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
+    (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
+    (a : w.countP (adjacent 0) ≤ 2) (b : w.countP (adjacent 12) ≤ 2)
+    (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
+    ((List.range 64).filter odd).countP (pool x y) ≤ 15:= by
+  have cover (l : List Nat) :
+      l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
+      (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
+      (l.filter w.contains).countP (adjacent 48):= by
+    induction l with
+    | nil => simp
+    | cons u l ih =>
+      have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
+          (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
+        split
+        · rename_i ok
+          split
+          · rename_i mem
+            have m:= List.contains_iff_mem.mp mem
+            simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
+            split <;> split <;> split <;> simp_all
+          · omega
+        · omega
+      cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
+  let l:= (List.range 64).filter odd
+  have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
+    have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
+    simp only [List.countP_eq_length_filter]
+    apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
+    intro u hu
+    obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
+    exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
+  have bound : (l.filter fun u => !w.contains u).length = 9:= by
+    simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
+  exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
+
+set_option maxHeartbeats 4000000 in
+theorem tight (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
+    (pool : Nat → Nat → Nat → Bool)
+    (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
+    (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
+    (a : w.countP (adjacent 0) ≤ 1) (b : w.countP (adjacent 12) ≤ 2)
+    (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
+    ((List.range 64).filter odd).countP (pool x y) ≤ 14:= by
+  have cover (l : List Nat) :
+      l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
+      (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
+      (l.filter w.contains).countP (adjacent 48):= by
+    induction l with
+    | nil => simp
+    | cons u l ih =>
+      have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
+          (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
+        split
+        · rename_i ok
+          split
+          · rename_i mem
+            have m:= List.contains_iff_mem.mp mem
+            simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
+            split <;> split <;> split <;> simp_all
+          · omega
+        · omega
+      cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
+  let l:= (List.range 64).filter odd
+  have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
+    have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
+    simp only [List.countP_eq_length_filter]
+    apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
+    intro u hu
+    obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
+    exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
+  have bound : (l.filter fun u => !w.contains u).length = 9:= by
+    simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
+  exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
+
+set_option maxHeartbeats 4000000 in
+theorem strictBound (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
+    (pool : Nat → Nat → Nat → Bool)
+    (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
+    (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
+    (a : w.countP (adjacent 0) ≤ 0) (b : w.countP (adjacent 12) ≤ 2)
+    (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
+    ((List.range 64).filter odd).countP (pool x y) ≤ 13:= by
+  have cover (l : List Nat) :
+      l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
+      (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
+      (l.filter w.contains).countP (adjacent 48):= by
+    induction l with
+    | nil => simp
+    | cons u l ih =>
+      have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
+          (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
+        split
+        · rename_i ok
+          split
+          · rename_i mem
+            have m:= List.contains_iff_mem.mp mem
+            simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
+            split <;> split <;> split <;> simp_all
+          · omega
+        · omega
+      cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
+  let l:= (List.range 64).filter odd
+  have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
+    have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
+    simp only [List.countP_eq_length_filter]
+    apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
+    intro u hu
+    obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
+    exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
+  have bound : (l.filter fun u => !w.contains u).length = 9:= by
+    simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
+  exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
 set_option maxHeartbeats 64000000 in
 set_option maxRecDepth 10000 in
-theorem covered :
+theorem sharedRootFacts :
 ∀ (z : Fin 52 → Bool × Fin 64) (w d : List Nat), (Function.Injective z ∧
  (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨
  ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) ∧
@@ -49,169 +165,397 @@ theorem covered :
  let f := fun n : Nat => if n ≤ 128 then
   ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
  else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
- let g := f
- ∀ m ∈ ([102090218006732679851279382669469133731510428610747356825124872,2349685397475281857793519670394729382488317538164083001579165124716162699967451786382108032508960118004535304,15548854365574325763698851885310453185865078665601888367882480391004207051523351431176,1803057496749367575745481244338017829200383256967360479001190537814863824904,24244236490998733803790410208548933523811846388342456328,5803157023750564986029780100651979873248407093325,662247732249915130834586356385012797448] : List Nat), Nat.rec (motive := fun _ => Nat → Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then ¬g (v%2048/2) else g (v%2048/2)) → r (v/2048)) 40 m := by
-  let Sat (f : Nat → Bool) (m : Nat):= ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
-  let merge (x y k : Nat):= (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
-  have correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k):= by
-    obtain ⟨i,h,e⟩:= a
-    obtain ⟨j,g,d⟩:= b
-    by_cases u : 2*k=i
-    · by_cases v : 2*k+1=j
-      · subst i j
-        rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
-        rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
-        simp_all
-      · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
-    · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
-  have refute {f : Nat → Bool} (h : Sat f 0) : False:= by
-    obtain ⟨i,a,_⟩:= h
-    simp at a
-  let Reject (f : Nat → Prop) (x : Nat) : Prop:= if x%2 == 0 then ¬f (x/2) else f (x/2)
-  let Holds (f : Nat → Prop) (m : Nat) : Prop:= Sat (fun n => @decide (f n) (Classical.propDecidable _)) m
-  have grow {f : Nat → Prop} (x : Nat) {m : Nat} (h : Reject f x → Holds f m) : Holds f (2^x ||| m):= by
-    by_cases a : Reject f x
-    · obtain ⟨i,t,b⟩:= h a
-      exact ⟨i,by simp [Nat.testBit_or,t],b⟩
-    refine ⟨x,by simp [Nat.testBit_or],?_⟩
-    unfold Reject at a
-    split at a
-    · rename_i e
-      rw [e]
-      exact @decide_eq_true (f (x/2)) (Classical.propDecidable _) (Classical.byContradiction a)
-    · rename_i e
-      have eq:= Bool.eq_false_iff.mpr e
-      rw [eq]
-      exact @decide_eq_false (f (x/2)) (Classical.propDecidable _) a
-  have R {f : Nat → Prop} {x y : Nat} (a : Holds f x) (b : Holds f y) (k : Nat) : Holds f (merge x y k):= correct a b k
-  have finish {f : Nat → Prop} (h : Holds f 0) : False:= refute h
-  have L2 (f : Nat → Prop) (a0 a1 : Nat) (h : Reject f a0 → Reject f a1 → False) : Holds f (2^a0 ||| (2^a1 ||| (0))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => False.elim (h u0 u1)))
-  have L3 (f : Nat → Prop) (a0 a1 a2 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (0)))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => False.elim (h u0 u1 u2))))
-  have L4 (f : Nat → Prop) (a0 a1 a2 a3 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (0))))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => False.elim (h u0 u1 u2 u3)))))
-  have L5 (f : Nat → Prop) (a0 a1 a2 a3 a4 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (0)))))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => False.elim (h u0 u1 u2 u3 u4))))))
-  have L6 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (0))))))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => False.elim (h u0 u1 u2 u3 u4 u5)))))))
-  have L7 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 a6 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → Reject f a6 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (2^a6 ||| (0)))))))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => grow a6 (fun u6 => False.elim (h u0 u1 u2 u3 u4 u5 u6))))))))
-  have L8 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 a6 a7 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → Reject f a6 → Reject f a7 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (2^a6 ||| (2^a7 ||| (0))))))))) :=
-    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => grow a6 (fun u6 => grow a7 (fun u7 => False.elim (h u0 u1 u2 u3 u4 u5 u6 u7)))))))))
-  have budget (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
-      (pool : Nat → Nat → Nat → Bool)
-      (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
-      (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
-      (a : w.countP (adjacent 0) ≤ 2) (b : w.countP (adjacent 12) ≤ 2)
-      (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
-      ((List.range 64).filter odd).countP (pool x y) ≤ 15:= by
-    have cover (l : List Nat) :
-        l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
-        (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
-        (l.filter w.contains).countP (adjacent 48):= by
-      induction l with
-      | nil => simp
-      | cons u l ih =>
-        have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
-            (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
-          split
-          · rename_i ok
-            split
-            · rename_i mem
-              have m:= List.contains_iff_mem.mp mem
-              simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
-              split <;> split <;> split <;> simp_all
-            · omega
-          · omega
-        cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
-    let l:= (List.range 64).filter odd
-    have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
-      have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
-      simp only [List.countP_eq_length_filter]
-      apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
-      intro u hu
-      obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
-      exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
-    have bound : (l.filter fun u => !w.contains u).length = 9:= by
-      simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
-    exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
 
-  have tight (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
-      (pool : Nat → Nat → Nat → Bool)
-      (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
-      (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
-      (a : w.countP (adjacent 0) ≤ 1) (b : w.countP (adjacent 12) ≤ 2)
-      (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
-      ((List.range 64).filter odd).countP (pool x y) ≤ 14:= by
-    have cover (l : List Nat) :
-        l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
-        (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
-        (l.filter w.contains).countP (adjacent 48):= by
-      induction l with
-      | nil => simp
-      | cons u l ih =>
-        have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
-            (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
-          split
-          · rename_i ok
-            split
-            · rename_i mem
-              have m:= List.contains_iff_mem.mp mem
-              simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
-              split <;> split <;> split <;> simp_all
-            · omega
-          · omega
-        cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
-    let l:= (List.range 64).filter odd
-    have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
-      have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
-      simp only [List.countP_eq_length_filter]
-      apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
-      intro u hu
-      obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
-      exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
-    have bound : (l.filter fun u => !w.contains u).length = 9:= by
-      simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
-    exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
-
-  have strictBound (adjacent : Nat → Nat → Bool) (odd : Nat → Bool)
-      (pool : Nat → Nat → Nat → Bool)
-      (ident : ∀ i j u, pool i j u = (adjacent 0 u || adjacent 12 u || adjacent 48 u || u == i || u == j)) (w : List Nat) (x y : Nat)
-      (bal : ((List.range 64).filter fun u => !w.contains u).countP (fun u => odd u == true) = 9)
-      (a : w.countP (adjacent 0) ≤ 0) (b : w.countP (adjacent 12) ≤ 2)
-      (c : w.countP (adjacent 48) ≤ 2) (hx : x ∉ w) (hy : y ∉ w) :
-      ((List.range 64).filter odd).countP (pool x y) ≤ 13:= by
-    have cover (l : List Nat) :
-        l.countP (pool x y) ≤ (l.filter fun u => !w.contains u).length +
-        (l.filter w.contains).countP (adjacent 0) + (l.filter w.contains).countP (adjacent 12) +
-        (l.filter w.contains).countP (adjacent 48):= by
-      induction l with
-      | nil => simp
-      | cons u l ih =>
-        have step : (if pool x y u then 1 else 0) ≤ (if w.contains u then
-            (if adjacent 0 u then 1 else 0)+(if adjacent 12 u then 1 else 0)+(if adjacent 48 u then 1 else 0) else 1):= by
-          split
-          · rename_i ok
-            split
-            · rename_i mem
-              have m:= List.contains_iff_mem.mp mem
-              simp [ident,show u ≠ x by intro e; exact hx (e ▸ m),show u ≠ y by intro e; exact hy (e ▸ m)] at ok
-              split <;> split <;> split <;> simp_all
-            · omega
-          · omega
-        cases e : w.contains u <;> simp only [List.filter_cons,List.countP_cons,List.length_cons,e,Bool.not_true,Bool.not_false,ite_true,ite_false,Bool.false_eq_true] at * <;> omega
-    let l:= (List.range 64).filter odd
-    have sub (p : Nat → Bool) : (l.filter w.contains).countP p ≤ w.countP p:= by
-      have nd : l.Nodup:= List.nodup_range.sublist List.filter_sublist
-      simp only [List.countP_eq_length_filter]
-      apply List.Nodup.length_le_of_subset ((nd.sublist List.filter_sublist).sublist List.filter_sublist)
-      intro u hu
-      obtain ⟨mem,ok⟩:= List.mem_filter.mp hu
-      exact List.mem_filter.mpr ⟨List.contains_iff_mem.mp (List.mem_filter.mp mem).2,ok⟩
-    have bound : (l.filter fun u => !w.contains u).length = 9:= by
-      simpa [l,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
-    exact Nat.le_trans (cover l) (by have:= sub (adjacent 0); have x1:= sub (adjacent 12); have x2:= sub (adjacent 48); omega)
+ let track : List Nat:= [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31,32,35,37,38,41,42,44,47,49,50,52,55,56,59,61,62]
+ let c:= fun i j : Nat => j ≤ (track.take i).countP (fun x => !w.contains x)
+ ((¬f 2 → ¬f 3 → ¬f 5 → ¬f 9 → ¬f 17 → ¬f 33 → ¬f 129 → False)) ∧
+ ((f 3 → f 7 → f 11 → False)) ∧
+ ((f 6 → f 14 → f 22 → False)) ∧
+ ((f 6 → f 22 → f 38 → False)) ∧
+ ((f 3 → f 7 → f 23 → False)) ∧
+ ((f 7 → f 15 → f 23 → False)) ∧
+ ((f 7 → f 23 → f 39 → False)) ∧
+ ((¬f 4 → ¬f 6 → ¬f 7 → ¬f 16 → ¬f 24 → ¬f 40 → ¬f 136 → False)) ∧
+ ((f 10 → f 12 → f 14 → f 42 → False)) ∧
+ ((f 2 → f 10 → f 12 → f 42 → False)) ∧
+ ((f 10 → f 12 → f 26 → f 42 → False)) ∧
+ ((f 10 → f 12 → f 42 → f 74 → False)) ∧
+ ((f 11 → f 12 → f 15 → f 43 → False)) ∧
+ ((f 3 → f 11 → f 12 → f 27 → False)) ∧
+ ((f 3 → f 11 → f 12 → f 43 → False)) ∧
+ ((f 11 → f 12 → f 27 → f 43 → False)) ∧
+ ((f 11 → f 12 → f 27 → f 75 → False)) ∧
+ ((f 11 → f 12 → f 75 → f 76 → False)) ∧
+ ((¬f 4 → ¬f 10 → f 12 → ¬f 16 → ¬f 28 → ¬f 44 → ¬f 76 → ¬f 140 → False)) ∧
+ ((¬f 4 → ¬f 11 → f 12 → ¬f 16 → ¬f 28 → ¬f 44 → ¬f 76 → ¬f 140 → False)) ∧
+ ((f 136 → f 140 → False)) ∧
+ ((f 14 → f 29 → False)) ∧
+ ((f 15 → f 29 → False)) ∧
+ ((f 29 → f 45 → False)) ∧
+ ((¬f 5 → ¬f 9 → ¬f 14 → ¬f 15 → ¬f 29 → ¬f 45 → ¬f 141 → False)) ∧
+ ((f 14 → f 78 → False)) ∧
+ ((f 129 → f 141 → False)) ∧
+ ((f 12 → f 15 → f 16 → False)) ∧
+ ((f 12 → f 14 → f 16 → False)) ∧
+ ((f 12 → f 16 → f 32 → False)) ∧
+ ((f 12 → f 16 → f 48 → False)) ∧
+ ((f 16 → f 32 → f 48 → False)) ∧
+ ((f 18 → f 20 → f 22 → f 26 → False)) ∧
+ ((f 18 → f 22 → f 26 → f 82 → False)) ∧
+ ((f 19 → f 20 → f 23 → f 27 → False)) ∧
+ ((f 19 → f 23 → f 27 → f 83 → False)) ∧
+ ((¬f 4 → ¬f 18 → f 20 → ¬f 24 → ¬f 28 → ¬f 52 → ¬f 84 → ¬f 148 → False)) ∧
+ ((¬f 4 → ¬f 19 → f 20 → ¬f 24 → ¬f 28 → ¬f 52 → ¬f 84 → ¬f 148 → False)) ∧
+ ((f 140 → f 148 → False)) ∧
+ ((f 21 → f 22 → f 23 → f 53 → False)) ∧
+ ((¬f 6 → ¬f 18 → f 22 → ¬f 24 → ¬f 30 → ¬f 54 → ¬f 86 → ¬f 150 → False)) ∧
+ ((¬f 6 → ¬f 21 → f 22 → ¬f 24 → ¬f 30 → ¬f 54 → ¬f 86 → ¬f 150 → False)) ∧
+ ((¬f 7 → ¬f 19 → f 23 → ¬f 24 → ¬f 31 → ¬f 55 → ¬f 87 → ¬f 151 → False)) ∧
+ ((f 148 → f 151 → False)) ∧
+ ((¬f 11 → ¬f 19 → f 27 → ¬f 28 → ¬f 31 → ¬f 59 → ¬f 91 → ¬f 155 → False)) ∧
+ ((f 20 → f 27 → f 28 → f 32 → False)) ∧
+ ((f 12 → f 27 → f 28 → f 32 → False)) ∧
+ ((f 12 → f 20 → f 27 → f 28 → False)) ∧
+ ((f 20 → f 26 → f 28 → f 32 → False)) ∧
+ ((f 12 → f 26 → f 28 → f 32 → False)) ∧
+ ((f 12 → f 20 → f 26 → f 28 → False)) ∧
+ ((f 12 → f 20 → f 28 → f 32 → False)) ∧
+ ((f 29 → f 30 → f 61 → False)) ∧
+ ((f 22 → f 29 → f 30 → f 32 → False)) ∧
+ ((f 22 → f 26 → f 30 → f 32 → False)) ∧
+ ((f 26 → f 30 → f 32 → f 62 → False)) ∧
+ ((f 27 → f 31 → f 32 → f 63 → False)) ∧
+ ((f 23 → f 31 → f 32 → f 63 → False)) ∧
+ ((f 23 → f 27 → f 31 → f 63 → False)) ∧
+ ((f 30 → f 31 → f 32 → f 96 → False)) ∧
+ ((f 28 → f 31 → f 32 → f 96 → False)) ∧
+ ((f 28 → f 30 → f 32 → f 96 → False)) ∧
+ ((f 30 → f 32 → f 64 → f 96 → False)) ∧
+ ((¬f 16 → ¬f 24 → ¬f 28 → ¬f 30 → ¬f 31 → f 32 → ¬f 64 → ¬f 160 → False)) ∧
+ ((f 140 → f 160 → False)) ∧
+ ((f 148 → f 160 → False)) ∧
+ ((f 34 → f 36 → f 38 → f 42 → False)) ∧
+ ((f 34 → f 36 → f 42 → f 50 → False)) ∧
+ ((f 2 → f 34 → f 36 → f 42 → False)) ∧
+ ((f 34 → f 38 → f 42 → f 46 → False)) ∧
+ ((f 35 → f 36 → f 39 → f 43 → False)) ∧
+ ((f 3 → f 35 → f 36 → f 43 → False)) ∧
+ ((¬f 4 → ¬f 34 → f 36 → ¬f 40 → ¬f 44 → ¬f 52 → ¬f 100 → ¬f 164 → False)) ∧
+ ((¬f 4 → ¬f 35 → f 36 → ¬f 40 → ¬f 44 → ¬f 52 → ¬f 100 → ¬f 164 → False)) ∧
+ ((¬f 4 → ¬f 34 → ¬f 35 → f 36 → ¬f 40 → ¬f 44 → ¬f 100 → ¬f 164 → False)) ∧
+ ((¬f 4 → ¬f 34 → ¬f 35 → f 36 → ¬f 40 → ¬f 44 → ¬f 52 → ¬f 164 → False)) ∧
+ ((f 136 → f 164 → False)) ∧
+ ((f 140 → f 164 → False)) ∧
+ ((f 148 → f 164 → False)) ∧
+ ((f 150 → f 164 → False)) ∧
+ ((f 160 → f 164 → False)) ∧
+ ((¬f 6 → ¬f 34 → f 38 → ¬f 40 → ¬f 46 → ¬f 54 → ¬f 102 → ¬f 166 → False)) ∧
+ ((f 160 → f 166 → False)) ∧
+ ((f 164 → f 166 → False)) ∧
+ ((¬f 7 → ¬f 35 → f 39 → ¬f 40 → ¬f 47 → ¬f 55 → ¬f 103 → ¬f 167 → False)) ∧
+ ((f 140 → f 167 → False)) ∧
+ ((f 164 → f 167 → False)) ∧
+ ((f 36 → f 38 → f 40 → False)) ∧
+ ((f 36 → f 40 → f 48 → False)) ∧
+ ((f 36 → f 40 → f 56 → False)) ∧
+ ((¬f 10 → ¬f 34 → f 42 → ¬f 44 → ¬f 46 → ¬f 58 → ¬f 106 → ¬f 170 → False)) ∧
+ ((f 43 → f 47 → f 59 → f 63 → False)) ∧
+ ((f 140 → f 171 → False)) ∧
+ ((f 12 → f 42 → f 43 → f 44 → False)) ∧
+ ((f 12 → f 36 → f 42 → f 44 → False)) ∧
+ ((f 12 → f 42 → f 44 → f 108 → False)) ∧
+ ((f 38 → f 42 → f 45 → f 46 → False)) ∧
+ ((f 38 → f 42 → f 46 → f 48 → False)) ∧
+ ((f 42 → f 46 → f 48 → f 110 → False)) ∧
+ ((f 38 → f 42 → f 46 → f 62 → False)) ∧
+ ((f 14 → f 38 → f 42 → f 46 → False)) ∧
+ ((f 38 → f 42 → f 46 → f 110 → False)) ∧
+ ((f 39 → f 43 → f 47 → f 48 → False)) ∧
+ ((f 43 → f 47 → f 48 → f 63 → False)) ∧
+ ((f 43 → f 47 → f 48 → f 111 → False)) ∧
+ ((f 39 → f 47 → f 48 → f 63 → False)) ∧
+ ((f 47 → f 48 → f 63 → f 111 → False)) ∧
+ ((f 39 → f 43 → f 47 → f 63 → False)) ∧
+ ((f 43 → f 47 → f 63 → f 111 → False)) ∧
+ ((f 39 → f 47 → f 63 → f 111 → False)) ∧
+ ((¬f 16 → ¬f 40 → ¬f 44 → ¬f 46 → ¬f 47 → f 48 → ¬f 64 → ¬f 176 → False)) ∧
+ ((f 140 → f 176 → False)) ∧
+ ((f 164 → f 176 → False)) ∧
+ ((f 50 → f 51 → False)) ∧
+ ((f 50 → f 53 → False)) ∧
+ ((f 50 → f 57 → False)) ∧
+ ((f 51 → f 53 → False)) ∧
+ ((f 51 → f 57 → False)) ∧
+ ((f 53 → f 57 → False)) ∧
+ ((¬f 17 → ¬f 33 → ¬f 50 → ¬f 51 → ¬f 53 → ¬f 57 → ¬f 177 → False)) ∧
+ ((f 129 → f 177 → False)) ∧
+ ((f 36 → f 52 → f 56 → f 60 → False)) ∧
+ ((f 52 → f 56 → f 60 → f 116 → False)) ∧
+ ((f 20 → f 36 → f 52 → f 56 → False)) ∧
+ ((f 36 → f 52 → f 56 → f 116 → False)) ∧
+ ((f 20 → f 52 → f 56 → f 116 → False)) ∧
+ ((f 20 → f 36 → f 52 → f 60 → False)) ∧
+ ((f 22 → f 38 → f 54 → f 56 → False)) ∧
+ ((f 22 → f 54 → f 56 → f 118 → False)) ∧
+ ((f 39 → f 55 → f 56 → f 63 → False)) ∧
+ ((f 23 → f 55 → f 56 → f 63 → False)) ∧
+ ((f 55 → f 56 → f 63 → f 119 → False)) ∧
+ ((f 23 → f 39 → f 55 → f 63 → False)) ∧
+ ((f 23 → f 55 → f 63 → f 119 → False)) ∧
+ ((f 55 → f 56 → f 63 → f 64 → False)) ∧
+ ((f 55 → f 56 → f 64 → f 120 → False)) ∧
+ ((f 54 → f 56 → f 64 → f 120 → False)) ∧
+ ((¬f 24 → ¬f 40 → ¬f 52 → ¬f 54 → ¬f 55 → f 56 → ¬f 120 → ¬f 184 → False)) ∧
+ ((¬f 24 → ¬f 40 → ¬f 52 → ¬f 54 → ¬f 55 → f 56 → ¬f 64 → ¬f 184 → False)) ∧
+ ((f 140 → f 184 → False)) ∧
+ ((f 150 → f 184 → False)) ∧
+ ((f 164 → f 184 → False)) ∧
+ ((f 166 → f 184 → False)) ∧
+ ((f 26 → f 42 → f 58 → f 62 → False)) ∧
+ ((f 43 → f 59 → f 60 → f 63 → False)) ∧
+ ((f 43 → f 59 → f 63 → f 123 → False)) ∧
+ ((f 27 → f 59 → f 63 → f 123 → False)) ∧
+ ((f 27 → f 43 → f 59 → f 123 → False)) ∧
+ ((f 52 → f 58 → f 60 → f 124 → False)) ∧
+ ((f 28 → f 52 → f 60 → f 124 → False)) ∧
+ ((¬f 31 → ¬f 47 → ¬f 55 → ¬f 59 → f 63 → ¬f 64 → ¬f 127 → ¬f 191 → False)) ∧
+ ((¬f 31 → ¬f 47 → ¬f 55 → ¬f 61 → f 63 → ¬f 64 → ¬f 127 → ¬f 191 → False)) ∧
+ ((¬f 31 → ¬f 55 → ¬f 59 → ¬f 61 → f 63 → ¬f 64 → ¬f 127 → ¬f 191 → False)) ∧
+ ((f 136 → f 191 → False)) ∧
+ ((f 140 → f 191 → False)) ∧
+ ((f 160 → f 191 → False)) ∧
+ ((f 164 → f 191 → False)) ∧
+ ((f 176 → f 191 → False)) ∧
+ ((f 56 → f 62 → f 63 → f 64 → False)) ∧
+ ((f 32 → f 62 → f 63 → f 64 → False)) ∧
+ ((f 32 → f 60 → f 63 → f 64 → False)) ∧
+ ((f 48 → f 56 → f 63 → f 64 → False)) ∧
+ ((f 32 → f 56 → f 63 → f 64 → False)) ∧
+ ((f 32 → f 48 → f 63 → f 64 → False)) ∧
+ ((f 32 → f 56 → f 62 → f 64 → False)) ∧
+ ((f 32 → f 48 → f 60 → f 64 → False)) ∧
+ ((¬f 10 → ¬f 66 → ¬f 73 → f 74 → ¬f 76 → ¬f 78 → ¬f 106 → False)) ∧
+ ((¬f 10 → ¬f 66 → ¬f 73 → f 74 → ¬f 76 → ¬f 78 → ¬f 90 → False)) ∧
+ ((f 75 → f 76 → f 91 → f 107 → False)) ∧
+ ((¬f 11 → ¬f 67 → ¬f 73 → f 75 → ¬f 76 → ¬f 79 → ¬f 91 → False)) ∧
+ ((f 78 → f 79 → False)) ∧
+ ((f 78 → f 93 → False)) ∧
+ ((f 79 → f 93 → False)) ∧
+ ((¬f 69 → ¬f 73 → ¬f 78 → ¬f 79 → ¬f 93 → ¬f 109 → False)) ∧
+ ((f 74 → f 78 → f 94 → False)) ∧
+ ((f 74 → f 78 → f 110 → False)) ∧
+ ((f 78 → f 94 → f 110 → False)) ∧
+ ((f 82 → f 84 → f 86 → f 90 → False)) ∧
+ ((f 18 → f 82 → f 84 → f 90 → False)) ∧
+ ((¬f 18 → ¬f 66 → ¬f 81 → f 82 → ¬f 86 → ¬f 90 → ¬f 114 → False)) ∧
+ ((f 83 → f 84 → f 87 → f 91 → False)) ∧
+ ((¬f 19 → ¬f 67 → ¬f 81 → f 83 → ¬f 87 → ¬f 91 → ¬f 115 → False)) ∧
+ ((f 89 → f 90 → f 91 → f 93 → False)) ∧
+ ((¬f 26 → ¬f 82 → ¬f 89 → f 90 → ¬f 92 → ¬f 94 → ¬f 122 → False)) ∧
+ ((f 27 → f 75 → f 91 → f 95 → False)) ∧
+ ((f 90 → f 93 → f 94 → f 96 → False)) ∧
+ ((f 93 → f 94 → f 96 → f 126 → False)) ∧
+ ((f 90 → f 93 → f 94 → f 126 → False)) ∧
+ ((f 86 → f 90 → f 94 → f 96 → False)) ∧
+ ((f 78 → f 90 → f 94 → f 96 → False)) ∧
+ ((f 90 → f 94 → f 96 → f 126 → False)) ∧
+ ((f 86 → f 94 → f 96 → f 126 → False)) ∧
+ ((f 78 → f 94 → f 96 → f 126 → False)) ∧
+ ((f 91 → f 93 → f 95 → f 96 → False)) ∧
+ ((f 87 → f 91 → f 95 → f 96 → False)) ∧
+ ((f 79 → f 91 → f 95 → f 96 → False)) ∧
+ ((f 91 → f 95 → f 96 → f 127 → False)) ∧
+ ((f 97 → f 98 → False)) ∧
+ ((f 97 → f 99 → False)) ∧
+ ((f 97 → f 101 → False)) ∧
+ ((f 97 → f 105 → False)) ∧
+ ((f 33 → f 97 → False)) ∧
+ ((¬f 36 → ¬f 68 → ¬f 98 → ¬f 99 → f 100 → ¬f 104 → ¬f 116 → False)) ∧
+ ((¬f 36 → ¬f 68 → ¬f 98 → ¬f 99 → f 100 → ¬f 104 → ¬f 108 → False)) ∧
+ ((¬f 36 → ¬f 98 → ¬f 99 → f 100 → ¬f 104 → ¬f 108 → ¬f 116 → False)) ∧
+ ((¬f 68 → ¬f 98 → ¬f 99 → f 100 → ¬f 104 → ¬f 108 → ¬f 116 → False)) ∧
+ ((¬f 38 → ¬f 70 → ¬f 98 → ¬f 101 → f 102 → ¬f 104 → ¬f 118 → False)) ∧
+ ((¬f 38 → ¬f 70 → ¬f 98 → ¬f 101 → f 102 → ¬f 104 → ¬f 110 → False)) ∧
+ ((¬f 38 → ¬f 98 → ¬f 101 → f 102 → ¬f 104 → ¬f 110 → ¬f 118 → False)) ∧
+ ((¬f 39 → ¬f 71 → ¬f 99 → ¬f 101 → f 103 → ¬f 104 → ¬f 119 → False)) ∧
+ ((¬f 39 → ¬f 71 → ¬f 99 → ¬f 101 → f 103 → ¬f 104 → ¬f 111 → False)) ∧
+ ((¬f 39 → ¬f 99 → ¬f 101 → f 103 → ¬f 104 → ¬f 111 → ¬f 119 → False)) ∧
+ ((¬f 71 → ¬f 99 → ¬f 101 → f 103 → ¬f 104 → ¬f 111 → ¬f 119 → False)) ∧
+ ((¬f 42 → ¬f 98 → ¬f 105 → f 106 → ¬f 108 → ¬f 110 → ¬f 122 → False)) ∧
+ ((f 75 → f 107 → f 111 → f 123 → False)) ∧
+ ((¬f 43 → ¬f 75 → ¬f 99 → ¬f 105 → f 107 → ¬f 108 → ¬f 123 → False)) ∧
+ ((¬f 43 → ¬f 75 → ¬f 99 → ¬f 105 → f 107 → ¬f 108 → ¬f 111 → False)) ∧
+ ((¬f 43 → ¬f 99 → ¬f 105 → f 107 → ¬f 108 → ¬f 111 → ¬f 123 → False)) ∧
+ ((f 107 → f 108 → f 111 → f 112 → False)) ∧
+ ((f 107 → f 108 → f 123 → f 124 → False)) ∧
+ ((f 107 → f 108 → f 112 → f 124 → False)) ∧
+ ((f 106 → f 108 → f 112 → f 124 → False)) ∧
+ ((f 76 → f 106 → f 108 → f 124 → False)) ∧
+ ((f 100 → f 108 → f 112 → f 124 → False)) ∧
+ ((f 76 → f 108 → f 112 → f 124 → False)) ∧
+ ((f 76 → f 100 → f 108 → f 124 → False)) ∧
+ ((f 109 → f 110 → f 111 → False)) ∧
+ ((f 109 → f 110 → f 112 → f 126 → False)) ∧
+ ((f 106 → f 110 → f 112 → f 126 → False)) ∧
+ ((f 102 → f 110 → f 112 → f 126 → False)) ∧
+ ((f 78 → f 110 → f 112 → f 126 → False)) ∧
+ ((f 46 → f 110 → f 112 → f 126 → False)) ∧
+ ((f 107 → f 109 → f 111 → f 112 → False)) ∧
+ ((f 103 → f 109 → f 111 → f 112 → False)) ∧
+ ((f 109 → f 111 → f 112 → f 127 → False)) ∧
+ ((f 103 → f 107 → f 111 → f 112 → False)) ∧
+ ((f 107 → f 111 → f 112 → f 127 → False)) ∧
+ ((f 79 → f 107 → f 111 → f 112 → False)) ∧
+ ((f 47 → f 107 → f 111 → f 112 → False)) ∧
+ ((f 103 → f 111 → f 112 → f 127 → False)) ∧
+ ((f 79 → f 103 → f 111 → f 112 → False)) ∧
+ ((f 47 → f 103 → f 111 → f 112 → False)) ∧
+ ((f 47 → f 111 → f 112 → f 127 → False)) ∧
+ ((¬f 48 → ¬f 80 → ¬f 104 → ¬f 108 → ¬f 110 → f 112 → ¬f 128 → False)) ∧
+ ((¬f 48 → ¬f 80 → ¬f 104 → ¬f 108 → ¬f 111 → f 112 → ¬f 128 → False)) ∧
+ ((¬f 48 → ¬f 80 → ¬f 104 → ¬f 110 → ¬f 111 → f 112 → ¬f 128 → False)) ∧
+ ((¬f 80 → ¬f 104 → ¬f 108 → ¬f 110 → ¬f 111 → f 112 → ¬f 128 → False)) ∧
+ ((f 97 → f 114 → False)) ∧
+ ((f 97 → f 115 → False)) ∧
+ ((f 97 → f 117 → False)) ∧
+ ((f 97 → f 121 → False)) ∧
+ ((f 100 → f 116 → f 120 → f 124 → False)) ∧
+ ((f 84 → f 116 → f 120 → f 124 → False)) ∧
+ ((f 52 → f 116 → f 120 → f 124 → False)) ∧
+ ((f 84 → f 100 → f 116 → f 124 → False)) ∧
+ ((f 52 → f 100 → f 116 → f 124 → False)) ∧
+ ((f 52 → f 84 → f 116 → f 124 → False)) ∧
+ ((¬f 52 → ¬f 84 → ¬f 100 → ¬f 114 → ¬f 115 → f 116 → ¬f 120 → False)) ∧
+ ((f 102 → f 118 → f 120 → f 126 → False)) ∧
+ ((f 86 → f 118 → f 120 → f 126 → False)) ∧
+ ((f 54 → f 118 → f 120 → f 126 → False)) ∧
+ ((f 103 → f 119 → f 120 → f 127 → False)) ∧
+ ((f 87 → f 103 → f 119 → f 120 → False)) ∧
+ ((f 55 → f 87 → f 119 → f 120 → False)) ∧
+ ((¬f 55 → ¬f 87 → ¬f 103 → ¬f 115 → ¬f 117 → f 119 → ¬f 127 → False)) ∧
+ ((f 106 → f 122 → f 124 → f 126 → False)) ∧
+ ((f 90 → f 122 → f 124 → f 126 → False)) ∧
+ ((f 58 → f 122 → f 124 → f 126 → False)) ∧
+ ((f 107 → f 123 → f 124 → f 127 → False)) ∧
+ ((f 91 → f 123 → f 124 → f 127 → False)) ∧
+ ((f 91 → f 107 → f 123 → f 124 → False)) ∧
+ ((f 59 → f 107 → f 123 → f 124 → False)) ∧
+ ((f 116 → f 122 → f 123 → f 124 → False)) ∧
+ ((¬f 60 → ¬f 92 → ¬f 108 → ¬f 116 → ¬f 122 → f 124 → ¬f 128 → False)) ∧
+ ((¬f 60 → ¬f 92 → ¬f 108 → ¬f 116 → ¬f 123 → f 124 → ¬f 128 → False)) ∧
+ ((¬f 60 → ¬f 92 → ¬f 108 → ¬f 122 → ¬f 123 → f 124 → ¬f 128 → False)) ∧
+ ((¬f 60 → ¬f 92 → ¬f 116 → ¬f 122 → ¬f 123 → f 124 → ¬f 128 → False)) ∧
+ ((f 94 → f 118 → f 122 → f 126 → False)) ∧
+ ((f 94 → f 110 → f 122 → f 126 → False)) ∧
+ ((¬f 62 → ¬f 94 → ¬f 110 → ¬f 118 → ¬f 122 → f 126 → ¬f 128 → False)) ∧
+ ((¬f 62 → ¬f 94 → ¬f 118 → ¬f 122 → ¬f 125 → f 126 → ¬f 128 → False)) ∧
+ ((¬f 62 → ¬f 110 → ¬f 118 → ¬f 122 → ¬f 125 → f 126 → ¬f 128 → False)) ∧
+ ((¬f 63 → ¬f 95 → ¬f 111 → ¬f 119 → ¬f 123 → f 127 → ¬f 128 → False)) ∧
+ ((¬f 63 → ¬f 95 → ¬f 111 → ¬f 123 → ¬f 125 → f 127 → ¬f 128 → False)) ∧
+ ((f 120 → f 124 → f 126 → f 128 → False)) ∧
+ ((f 12 → f 32 → f 36 → f 76 → f 96 → f 100 → False)) ∧
+ ((f 12 → f 32 → f 43 → f 76 → f 96 → f 107 → False)) ∧
+ ((f 12 → f 32 → f 48 → f 76 → f 96 → f 112 → False)) ∧
+ ((f 12 → f 32 → f 60 → f 76 → f 96 → f 124 → False)) ∧
+ ((f 12 → f 36 → f 48 → f 76 → f 100 → f 112 → False)) ∧
+ ((f 12 → f 48 → f 56 → f 76 → f 112 → f 120 → False)) ∧
+ ((f 12 → f 48 → f 60 → f 76 → f 112 → f 124 → False)) ∧
+ ((f 32 → f 36 → f 48 → f 96 → f 100 → f 112 → False)) ∧
+ ((f 32 → f 36 → f 56 → f 96 → f 100 → f 120 → False)) ∧
+ ((f 17 → f 97 → False)) ∧
+ ((f 81 → f 97 → False)) ∧
+ ((¬f 20 → ¬f 84 → f 97 → False)) ∧
+ ((¬f 22 → ¬f 86 → f 97 → False)) ∧
+ ((¬f 23 → ¬f 87 → f 97 → False)) ∧
+ ((¬f 26 → ¬f 90 → f 97 → False)) ∧
+ ((¬f 27 → ¬f 91 → f 97 → False)) ∧
+ ((¬f 36 → f 97 → ¬f 100 → False)) ∧
+ ((¬f 38 → f 97 → ¬f 102 → False)) ∧
+ ((¬f 39 → f 97 → ¬f 103 → False)) ∧
+ ((¬f 42 → f 97 → ¬f 106 → False)) ∧
+ ((¬f 43 → f 97 → ¬f 107 → False)) ∧
+ ((¬f 63 → f 97 → ¬f 127 → False)) ∧
+ ((¬f 39 → ¬f 43 → ¬f 103 → ¬f 107 → False)) ∧
+ ((¬f 2 → ¬f 66 → ¬(1 ∉ w) → False)) ∧
+ ((1 ∉ w) → ¬c 1 1 → False) ∧
+ ((¬f 3 → ¬f 67 → ¬(2 ∉ w) → False)) ∧
+ (((2 ∉ w) → c 1 1 → ¬c 2 2 → False)) ∧
+ ((¬f 5 → ¬f 69 → ¬(4 ∉ w) → False)) ∧
+ (((4 ∉ w) → c 2 2 → ¬c 3 3 → False)) ∧
+ ((c 3 3 → ¬c 4 3 → False)) ∧
+ ((¬f 9 → ¬f 73 → ¬(8 ∉ w) → False)) ∧
+ (((8 ∉ w) → c 4 3 → ¬c 5 4 → False)) ∧
+ ((c 5 4 → ¬c 6 4 → False)) ∧
+ ((¬f 14 → ¬f 78 → ¬(13 ∉ w) → False)) ∧
+ ((c 6 4 → ¬c 7 4 → False)) ∧
+ (((13 ∉ w) → c 6 4 → ¬c 7 5 → False)) ∧
+ ((¬f 15 → ¬f 79 → ¬(14 ∉ w) → False)) ∧
+ ((c 7 4 → ¬c 8 4 → False)) ∧
+ ((c 7 5 → ¬c 8 5 → False)) ∧
+ (((14 ∉ w) → c 7 4 → ¬c 8 5 → False)) ∧
+ (((14 ∉ w) → c 7 5 → ¬c 8 6 → False)) ∧
+ ((¬f 17 → ¬f 81 → ¬(16 ∉ w) → False)) ∧
+ (((16 ∉ w) → c 8 4 → ¬c 9 5 → False)) ∧
+ (((16 ∉ w) → c 8 5 → ¬c 9 6 → False)) ∧
+ (((16 ∉ w) → c 8 6 → ¬c 9 7 → False)) ∧
+ ((c 9 5 → ¬c 10 5 → False)) ∧
+ ((c 9 6 → ¬c 10 6 → False)) ∧
+ ((c 9 7 → ¬c 10 7 → False)) ∧
+ ((c 10 5 → ¬c 11 5 → False)) ∧
+ ((c 10 6 → ¬c 11 6 → False)) ∧
+ ((c 10 7 → ¬c 11 7 → False)) ∧
+ ((c 11 5 → ¬c 12 5 → False)) ∧
+ ((c 11 6 → ¬c 12 6 → False)) ∧
+ ((c 11 7 → ¬c 12 7 → False)) ∧
+ ((c 12 5 → ¬c 13 5 → False)) ∧
+ ((c 12 6 → ¬c 13 6 → False)) ∧
+ ((c 12 7 → ¬c 13 7 → False)) ∧
+ ((c 13 5 → ¬c 14 5 → False)) ∧
+ ((c 13 6 → ¬c 14 6 → False)) ∧
+ ((c 13 7 → ¬c 14 7 → False)) ∧
+ ((¬f 29 → ¬f 93 → ¬(28 ∉ w) → False)) ∧
+ ((c 14 6 → ¬c 15 6 → False)) ∧
+ (((28 ∉ w) → c 14 5 → ¬c 15 6 → False)) ∧
+ ((c 14 7 → ¬c 15 7 → False)) ∧
+ (((28 ∉ w) → c 14 6 → ¬c 15 7 → False)) ∧
+ ((c 15 6 → ¬c 16 6 → False)) ∧
+ ((c 15 7 → ¬c 16 7 → False)) ∧
+ ((c 16 6 → ¬c 17 6 → False)) ∧
+ ((c 16 7 → ¬c 17 7 → False)) ∧
+ ((c 17 6 → ¬c 18 6 → False)) ∧
+ ((c 17 7 → ¬c 18 7 → False)) ∧
+ ((c 18 6 → ¬c 19 6 → False)) ∧
+ ((c 18 7 → ¬c 19 7 → False)) ∧
+ ((c 19 6 → ¬c 20 6 → False)) ∧
+ ((c 19 7 → ¬c 20 7 → False)) ∧
+ ((c 20 6 → ¬c 21 6 → False)) ∧
+ ((c 20 7 → ¬c 21 7 → False)) ∧
+ ((c 21 6 → ¬c 22 6 → False)) ∧
+ ((c 21 7 → ¬c 22 7 → False)) ∧
+ ((¬f 45 → ¬f 109 → ¬(44 ∉ w) → False)) ∧
+ ((c 22 7 → ¬c 23 7 → False)) ∧
+ (((44 ∉ w) → c 22 6 → ¬c 23 7 → False)) ∧
+ ((c 23 7 → ¬c 24 7 → False)) ∧
+ ((¬f 50 → ¬f 114 → ¬(49 ∉ w) → False)) ∧
+ ((c 24 7 → ¬c 25 7 → False)) ∧
+ (((49 ∉ w) → c 24 7 → ¬c 25 8 → False)) ∧
+ ((¬f 51 → ¬f 115 → ¬(50 ∉ w) → False)) ∧
+ ((c 25 8 → ¬c 26 8 → False)) ∧
+ (((50 ∉ w) → c 25 7 → ¬c 26 8 → False)) ∧
+ (((50 ∉ w) → c 25 8 → ¬c 26 9 → False)) ∧
+ ((¬f 53 → ¬f 117 → ¬(52 ∉ w) → False)) ∧
+ ((c 26 9 → ¬c 27 9 → False)) ∧
+ (((52 ∉ w) → c 26 8 → ¬c 27 9 → False)) ∧
+ (((52 ∉ w) → c 26 9 → ¬c 27 10 → False)) ∧
+ ((c 27 9 → ¬c 28 9 → False)) ∧
+ ((c 27 10 → ¬c 28 10 → False)) ∧
+ ((¬f 57 → ¬f 121 → ¬(56 ∉ w) → False)) ∧
+ ((c 28 10 → ¬c 29 10 → False)) ∧
+ (((56 ∉ w) → c 28 9 → ¬c 29 10 → False)) ∧
+ ((c 29 10 → ¬c 30 10 → False)) ∧
+ ((c 30 10 → ¬c 31 10 → False)) ∧
+ ((c 31 10 → ¬c 32 10 → False)) ∧
+ (c 32 10 → False) := by
   intro z w d h
   let f:= fun n : Nat => if n ≤ 128 then
     ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
@@ -435,51 +779,6 @@ theorem covered :
     have len : 7 ≤ d.length:= List.Nodup.length_le_of_subset ok.2.2.2 inc
     rw [h.2.2.2.2.2.2.1] at len
     exact (by decide : ¬ 7 ≤ 6) len
-  have apart (x y : Nat) (hx : x ∈ d) (hy : y ∈ d) : adjacent x y = false:= by
-    obtain ⟨i,j,ij,xi,xj,si⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp hx
-    obtain ⟨k,l,kl,yk,yl,sk⟩:= (h.2.2.2.2.2.2.2.2.1 y).mp hy
-    apply Classical.byContradiction
-    intro bad
-    have near : adjacent x y = true:= by cases e : adjacent x y; exact (bad e).elim; rfl
-    have ne : x ≠ y:= by intro eq; rw [eq] at near; simp [adjacent] at near
-    have diff : i.val ≠ k.val:= by
-      intro e
-      have : i = k:= Fin.ext e
-      subst k
-      exact ne (xi.symm.trans yk)
-    by_cases same : (z i).1 = (z k).1
-    · have a:= (edge i k).mp (.inl ⟨same,by rw [xi,yk]; exact near⟩)
-      have b:= (edge j l).mp (.inl ⟨by revert si sk same; cases (z i).1 <;> cases (z j).1 <;> cases (z k).1 <;> cases (z l).1 <;> decide,by rw [xj,yl]; exact near⟩)
-      have dk : j.val ≠ k.val:= by
-        intro e
-        have : j = k:= Fin.ext e
-        subst k
-        exact ne (xj.symm.trans yk)
-      have dl : i.val ≠ l.val:= by
-        intro e
-        have : i = l:= Fin.ext e
-        subst l
-        exact ne (xi.symm.trans yl)
-      omega
-    have a:= (edge i l).mp (.inl ⟨by revert sk same; cases (z i).1 <;> cases (z k).1 <;> cases (z l).1 <;> decide,by rw [xi,yl]; exact near⟩)
-    have b:= (edge j k).mp (.inl ⟨by revert si same; cases (z i).1 <;> cases (z j).1 <;> cases (z k).1 <;> decide,by rw [xj,yk]; exact near⟩)
-    omega
-  have extras (m : Nat) (bound : m < 64) (none : ∀ x ∈ ([9,10,11,17,18,19,20,21,22,24,25,26,27,29,30,31,33,34,35,36,37,38,40,41,42,43,45,46,47,51,53,54,55,57,58,59,60,61,62,63] : List Nat), x ≠ m → x ∉ d) : False:= by
-    have inc : d ⊆ [0,12,48,7,m]:= by
-      intro x hx
-      have lt : x < 64:= by
-        obtain ⟨i,_,_,xi,_⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp hx
-        rw [← xi]; exact (z i).2.isLt
-      have table : ∀ u : Fin 64, adjacent u.val 0 = false → adjacent u.val 12 = false → adjacent u.val 48 = false → adjacent u.val 7 = false →
-          u.val ∈ [0,12,48,7] ∨ u.val ∈ [9,10,11,17,18,19,20,21,22,24,25,26,27,29,30,31,33,34,35,36,37,38,40,41,42,43,45,46,47,51,53,54,55,57,58,59,60,61,62,63]:= by decide +kernel
-      rcases table ⟨x,lt⟩ (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) with old|new
-      · exact List.mem_append_left [m] old
-      by_cases e : x = m
-      · simp [e]
-      exact (none _ new e hx).elim
-    have len : d.length ≤ 5:= List.Nodup.length_le_of_subset h.2.2.2.2.1 inc
-    rw [h.2.2.2.2.2.2.1] at len
-    exact (by decide : ¬ 6 ≤ 5) len
   have sideFive (x a b c e g m : Fin 64)
       (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
         q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
@@ -515,22 +814,6 @@ theorem covered :
     have eq:= h.1 ((only ⟨i.val-1,by omega⟩ (by simp;omega)).trans (only ⟨i.val+1,by omega⟩ (by simp)).symm)
     have bad : i.val-1=i.val+1:= congrArg Fin.val eq
     omega
-  have cross0 (x : Nat) (lt : x < 64) (m : x ∈ d) : f (x+1):= by
-    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp m
-    simp only [f,if_pos (show x+1 ≤ 128 by omega)]
-    by_cases e : (z i).1=(z 0).1
-    · exact ⟨i,by omega,by rw [if_pos e];omega⟩
-    have e' : (z j).1=(z 0).1:= by
-      revert c e
-      cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
-    exact ⟨j,by omega,by rw [if_pos e'];omega⟩
-  have cross1 (x : Nat) (lt : x < 64) (m : x ∈ d) : f (x+65):= by
-    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp m
-    simp only [f,if_pos (show x+65 ≤ 128 by omega)]
-    by_cases e : (z i).1=(z 0).1
-    · have ne : (z j).1 ≠ (z 0).1:= fun eq => c (e.trans eq.symm)
-      exact ⟨j,by omega,by rw [if_neg ne];omega⟩
-    exact ⟨i,by omega,by rw [if_neg e];omega⟩
   have lowFive (x a b c e g m : Fin 64)
       (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
         q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
@@ -1248,6 +1531,528 @@ theorem covered :
   have p18692 : (c 30 10 → ¬c 31 10 → False):= fun u h => h (stay 30 10 (by decide) u)
   have p18713 : (c 31 10 → ¬c 32 10 → False):= fun u h => h (stay 31 10 (by decide) u)
   have p18715 : c 32 10 → False:= tooMany
+  exact ⟨p50,p144,p318,p321,p359,p362,p365,p449,p537,p540,p542,p544,p583,p585,p586,p588,p589,p621,p668,p669,p684,p699,p709,p720,p727,p731,p738,p858,p868,p878,p879,p884,p985,p997,p1035,p1057,p1126,p1127,p1144,p1151,p1245,p1247,p1304,p1325,p1543,p1573,p1574,p1577,p1583,p1584,p1587,p1593,p1638,p1689,p1703,p1705,p1754,p1757,p1773,p1811,p1815,p1825,p1831,p1848,p1855,p1859,p1953,p1957,p1958,p1984,p2011,p2016,p2110,p2111,p2114,p2116,p2126,p2128,p2132,p2133,p2138,p2245,p2273,p2275,p2312,p2329,p2341,p2360,p2369,p2371,p2514,p2592,p2600,p2619,p2636,p2640,p2757,p2767,p2770,p2777,p2778,p2779,p2824,p2825,p2827,p2828,p2832,p2844,p2848,p2851,p2928,p2935,p2947,p2957,p2961,p2964,p2971,p2974,p2980,p2994,p3005,p3199,p3201,p3202,p3203,p3204,p3205,p3340,p3342,p3398,p3399,p3400,p3420,p3422,p3431,p3472,p3482,p3499,p3502,p3509,p3514,p3521,p3522,p3635,p3686,p3709,p3710,p3714,p3775,p3787,p4010,p4011,p4013,p4020,p4022,p4032,p4034,p4040,p4049,p4051,p4055,p4057,p4058,p4060,p4068,p4076,p4614,p4615,p4635,p4663,p4720,p4729,p4739,p4757,p4770,p4771,p4776,p4964,p4970,p4985,p5002,p5032,p5271,p5358,p5393,p5497,p5500,p5504,p5512,p5513,p5514,p5517,p5519,p5540,p5545,p5546,p5547,p5637,p5647,p5653,p5656,p5659,p5811,p5812,p5813,p5814,p5904,p5905,p5906,p5949,p5950,p5951,p5952,p6087,p6120,p6129,p6131,p6132,p6134,p6135,p6143,p6153,p6159,p6162,p6165,p6168,p6183,p6227,p6241,p6244,p6247,p6248,p6268,p6269,p6270,p6273,p6274,p6275,p6276,p6277,p6278,p6279,p6281,p6346,p6347,p6348,p6352,p6366,p6376,p6382,p6385,p6516,p6517,p6518,p6522,p6523,p6524,p6529,p6598,p6599,p6600,p6631,p6634,p6636,p6657,p6768,p6769,p6770,p6801,p6802,p6807,p6808,p6839,p6873,p6874,p6876,p6877,p6949,p6951,p6958,p6962,p6963,p7001,p7003,p7022,p8981,p8987,p8991,p8998,p9057,p9216,p9219,p14803,p14807,p17195,p17197,p17224,p17240,p17255,p17269,p17282,p17306,p17308,p17310,p17312,p17314,p17324,p17343,p18043,p18045,p18064,p18068,p18085,p18091,p18111,p18127,p18135,p18155,p18169,p18176,p18179,p18190,p18197,p18199,p18200,p18202,p18211,p18221,p18223,p18225,p18241,p18243,p18245,p18262,p18264,p18266,p18283,p18285,p18287,p18304,p18306,p18308,p18325,p18327,p18329,p18337,p18348,p18349,p18350,p18351,p18369,p18371,p18390,p18392,p18411,p18413,p18432,p18434,p18453,p18455,p18474,p18476,p18495,p18497,p18505,p18518,p18519,p18539,p18547,p18560,p18563,p18568,p18583,p18584,p18586,p18589,p18606,p18607,p18609,p18627,p18629,p18631,p18650,p18651,p18671,p18692,p18713,p18715⟩
+set_option maxHeartbeats 64000000 in
+set_option maxRecDepth 10000 in
+theorem covered :
+∀ (z : Fin 52 → Bool × Fin 64) (w d : List Nat), (Function.Injective z ∧
+ (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨
+ ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) ∧
+ (z 0).1=(z 51).1 ∧ w.Nodup ∧ d.Nodup ∧ w.length=46 ∧ d.length=6 ∧
+ (∀ x,x ∈ w ↔ ∃ i,(z i).2.val=x) ∧
+ (∀ x,x ∈ d ↔ ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) ∧
+ (∀ x ∈ d,w.countP (fun y => [1,2,4,8,16,32].contains (x ^^^ y)) ≤ 2) ∧
+ (∀ b : Bool, ((List.range 64).filter fun x => !w.contains x).countP
+   (fun x => (((List.range 6).countP x.testBit % 2 == 1) == b)) = 9) ∧
+ ([0,12,48,7] : List Nat) ⊆ d) →
+ let f := fun n : Nat => if n ≤ 128 then
+  ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
+ else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
+ let g := f
+ ∀ m ∈ ([102090218006732679851279382669469133731510428610747356825124872,2349685397475281857793519670394729382488317538164083001579165124716162699967451786382108032508960118004535304,15548854365574325763698851885310453185865078665601888367882480391004207051523351431176,1803057496749367575745481244338017829200383256967360479001190537814863824904,24244236490998733803790410208548933523811846388342456328,5803157023750564986029780100651979873248407093325,662247732249915130834586356385012797448] : List Nat), Nat.rec (motive := fun _ => Nat → Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then ¬g (v%2048/2) else g (v%2048/2)) → r (v/2048)) 40 m := by
+  let Sat (f : Nat → Bool) (m : Nat):= ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+  let merge (x y k : Nat):= (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
+  have correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k):= by
+    obtain ⟨i,h,e⟩:= a
+    obtain ⟨j,g,d⟩:= b
+    by_cases u : 2*k=i
+    · by_cases v : 2*k+1=j
+      · subst i j
+        rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
+        rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
+        simp_all
+      · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
+    · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
+  have refute {f : Nat → Bool} (h : Sat f 0) : False:= by
+    obtain ⟨i,a,_⟩:= h
+    simp at a
+  let Reject (f : Nat → Prop) (x : Nat) : Prop:= if x%2 == 0 then ¬f (x/2) else f (x/2)
+  let Holds (f : Nat → Prop) (m : Nat) : Prop:= Sat (fun n => @decide (f n) (Classical.propDecidable _)) m
+  have grow {f : Nat → Prop} (x : Nat) {m : Nat} (h : Reject f x → Holds f m) : Holds f (2^x ||| m):= by
+    by_cases a : Reject f x
+    · obtain ⟨i,t,b⟩:= h a
+      exact ⟨i,by simp [Nat.testBit_or,t],b⟩
+    refine ⟨x,by simp [Nat.testBit_or],?_⟩
+    unfold Reject at a
+    split at a
+    · rename_i e
+      rw [e]
+      exact @decide_eq_true (f (x/2)) (Classical.propDecidable _) (Classical.byContradiction a)
+    · rename_i e
+      have eq:= Bool.eq_false_iff.mpr e
+      rw [eq]
+      exact @decide_eq_false (f (x/2)) (Classical.propDecidable _) a
+  have R {f : Nat → Prop} {x y : Nat} (a : Holds f x) (b : Holds f y) (k : Nat) : Holds f (merge x y k):= correct a b k
+  have finish {f : Nat → Prop} (h : Holds f 0) : False:= refute h
+  have L2 (f : Nat → Prop) (a0 a1 : Nat) (h : Reject f a0 → Reject f a1 → False) : Holds f (2^a0 ||| (2^a1 ||| (0))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => False.elim (h u0 u1)))
+  have L3 (f : Nat → Prop) (a0 a1 a2 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (0)))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => False.elim (h u0 u1 u2))))
+  have L4 (f : Nat → Prop) (a0 a1 a2 a3 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (0))))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => False.elim (h u0 u1 u2 u3)))))
+  have L5 (f : Nat → Prop) (a0 a1 a2 a3 a4 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (0)))))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => False.elim (h u0 u1 u2 u3 u4))))))
+  have L6 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (0))))))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => False.elim (h u0 u1 u2 u3 u4 u5)))))))
+  have L7 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 a6 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → Reject f a6 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (2^a6 ||| (0)))))))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => grow a6 (fun u6 => False.elim (h u0 u1 u2 u3 u4 u5 u6))))))))
+  have L8 (f : Nat → Prop) (a0 a1 a2 a3 a4 a5 a6 a7 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → Reject f a3 → Reject f a4 → Reject f a5 → Reject f a6 → Reject f a7 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (2^a3 ||| (2^a4 ||| (2^a5 ||| (2^a6 ||| (2^a7 ||| (0))))))))) :=
+    grow a0 (fun u0 => grow a1 (fun u1 => grow a2 (fun u2 => grow a3 (fun u3 => grow a4 (fun u4 => grow a5 (fun u5 => grow a6 (fun u6 => grow a7 (fun u7 => False.elim (h u0 u1 u2 u3 u4 u5 u6 u7)))))))))
+  intro z w d h
+  let f:= fun n : Nat => if n ≤ 128 then
+    ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
+   else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
+  have edge:= h.2.1
+  have sub : ([0,12,48,7] : List Nat) ⊆ d:= h.2.2.2.2.2.2.2.2.2.2.2
+  have basePin (x : Nat) (m : x ∈ [0,12,48,7]) (lt : x < 64) : f (x+1):= by
+    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp (sub m)
+    simp only [f,if_pos (show x+1 ≤ 128 by omega)]
+    by_cases e : (z i).1=(z 0).1
+    · exact ⟨i,by omega,by rw [if_pos e];omega⟩
+    have e' : (z j).1=(z 0).1:= by
+      revert c e
+      cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
+    exact ⟨j,by omega,by rw [if_pos e'];omega⟩
+  have alt (x : Nat) (m : x ∈ [0,12,48,7]) (lt : x < 64) : f (x+65):= by
+    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp (sub m)
+    simp only [f,if_pos (show x+65 ≤ 128 by omega)]
+    by_cases e : (z i).1=(z 0).1
+    · have ne : (z j).1 ≠ (z 0).1:= fun eq => c (e.trans eq.symm)
+      exact ⟨j,by omega,by rw [if_neg ne];omega⟩
+    exact ⟨i,by omega,by rw [if_neg e];omega⟩
+  have upper (x a b c : Nat) (ok : x ≤ 128 ∧ a ≤ 128 ∧ b ≤ 128 ∧ c ≤ 128 ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ 0 < a ∧ 0 < b ∧ 0 < c ∧
+      (∀ y ∈ [a,b,c], ((x-1)/64≠(y-1)/64 ∧ (x-1)%64=(y-1)%64) ∨ (x-1)/64=(y-1)/64 ∧ [1,2,4,8,16,32].contains (((x-1)%64) ^^^ ((y-1)%64)) = true))
+      (hx : f x) (ha : f a) (hb : f b) (hc : f c) : False:= by
+    obtain ⟨bx,ba,bb,bc,ab,ac,bd,pa,pb,pc,near⟩:= ok
+    simp only [f, if_pos bx, if_pos ba, if_pos bb, if_pos bc] at hx ha hb hc
+    obtain ⟨i,xi,si⟩:= hx
+    have next (y : Nat) (hy : y ∈ [a,b,c]) (j : Fin 52) (yj : (z j).2.val=(y-1)%64)
+        (sj : (if (z j).1=(z 0).1 then 0 else 1 : Nat)=(y-1)/64) :
+        i.val+1=j.val ∨ j.val+1=i.val:= by
+      apply (edge i j).mp
+      rcases near y hy with ⟨ne,eq⟩|⟨e,r⟩
+      · right; refine ⟨?_,Fin.ext (xi.trans (eq.trans yj.symm))⟩
+        intro t; rw [t] at si; exact ne (si.symm.trans sj)
+      left
+      refine ⟨?_,by rw [xi,yj]; exact r⟩
+      have eq:= si.trans (e.trans sj.symm)
+      revert eq
+      cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
+    obtain ⟨u,au,su⟩:= ha
+    obtain ⟨v,bv,sv⟩:= hb
+    obtain ⟨t,ct,st⟩:= hc
+    have u1:= next a (by simp) u au su
+    have v1:= next b (by simp) v bv sv
+    have t1:= next c (by simp) t ct st
+    have uv : u ≠ v:= by intro e; subst v; omega
+    have ut : u ≠ t:= by intro e; subst t; omega
+    have vt : v ≠ t:= by intro e; subst t; omega
+    omega
+  have absent (x : Nat) (b : x < 64) (a : ¬ f (x+1)) (c : ¬ f (x+65)) : x ∉ w:= by
+    intro mem
+    obtain ⟨i,t⟩:= (h.2.2.2.2.2.2.2.1 x).mp mem
+    have eq : (x+65-1)%64=x:= by omega
+    simp only [f,if_pos (show x+1 ≤ 128 by omega),if_pos (show x+65 ≤ 128 by omega)] at a c
+    by_cases r : (z i).1=(z 0).1
+    · exact a ⟨i,by omega,by rw [if_pos r];omega⟩
+    exact c ⟨i,by omega,by rw [if_neg r];omega⟩
+  have deg:= h.2.2.2.2.2.2.2.2.2.1
+  let adjacent (x y : Nat):= [1,2,4,8,16,32].contains (x ^^^ y)
+  let odd (x : Nat):= (List.range 6).countP x.testBit % 2 == 1
+  let pool (x y : Nat) (u : Nat):= adjacent 0 u || adjacent 12 u || adjacent 48 u || u == x || u == y
+  have pay:= budget adjacent odd pool (fun _ _ _ => rfl) w
+  have pair (x y : Nat) (ok : x < 64 ∧ y < 64 ∧ ((List.range 64).filter odd).countP (pool x y) = 16)
+      (a : ¬f (x+1)) (b : ¬f (y+1)) (c : ¬f (x+65)) (e : ¬f (y+65)) : False:= by
+    have q:= pay x y (h.2.2.2.2.2.2.2.2.2.2.1 true) (deg 0 (sub (by simp))) (deg 12 (sub (by simp)))
+      (deg 48 (sub (by simp))) (absent x ok.1 a c) (absent y ok.2.1 b e)
+    rw [ok.2.2] at q
+    omega
+
+  have clash (x y : Nat) (ok : adjacent 0 x = true ∧
+      ((List.range 64).filter odd).countP (fun u => (adjacent 0 u && u != x) || adjacent 12 u || adjacent 48 u || u == y || u == y) = 15)
+      (mx : x ∈ w) (my : y ∉ w) : False:= by
+    let trim:= fun v u => adjacent v u && (v != 0 || u != x)
+    have cut (l : List Nat) : l.countP (trim 0) + (if x ∈ l then 1 else 0) ≤ l.countP (adjacent 0):= by
+      induction l with
+      | nil => simp
+      | cons u l ih =>
+        by_cases e : u = x
+        · subst u
+          simp [List.countP_cons,trim,ok.1] at *
+          omega
+        have ne:= Ne.symm e
+        simp [List.countP_cons,trim,e,ne] at *
+        omega
+    have bound : w.countP (trim 0) ≤ 1:= by
+      have t:= cut w
+      rw [if_pos mx] at t
+      have d0 : w.countP (adjacent 0) ≤ 2:= deg 0 (sub (by simp))
+      omega
+    have q:= tight trim odd (fun a b u => trim 0 u || trim 12 u || trim 48 u || u == a || u == b)
+      (fun _ _ _ => rfl) w y y (h.2.2.2.2.2.2.2.2.2.2.1 true) bound
+      (by simpa [trim,adjacent] using deg 12 (sub (by simp)))
+      (by simpa [trim,adjacent] using deg 48 (sub (by simp))) my my
+    have e:= ok.2
+    simp only [trim,ne_eq,beq_self_eq_true,bne_iff_ne] at q
+    simp [trim] at q
+    simp at e
+    omega
+  let track : List Nat:= [1,2,4,7,8,11,13,14,16,19,21,22,25,26,28,31,32,35,37,38,41,42,44,47,49,50,52,55,56,59,61,62]
+  let c:= fun i j : Nat => j ≤ (track.take i).countP (fun x => !w.contains x)
+  have stay (i j : Nat) (b : i < track.length) (t : c i j) : c (i+1) j:= by
+    unfold c at *
+    rw [List.take_succ_eq_append_getElem b, List.countP_append]
+    omega
+  have twice (x : Nat) (ok : adjacent 0 x = true ∧ x ≠ 32 ∧
+      ((List.range 64).filter odd).countP (fun u => (adjacent 0 u && (u != x && u != 32)) || adjacent 12 u || adjacent 48 u || u == 64 || u == 64) = 14)
+      (mx : x ∈ w) (my : 32 ∈ w) : False:= by
+    let trim:= fun v u => adjacent v u && (v != 0 || (u != x && u != 32))
+    have cut (l : List Nat) : l.countP (trim 0) + (if x ∈ l then 1 else 0) + (if 32 ∈ l then 1 else 0) ≤ l.countP (adjacent 0):= by
+      induction l with
+      | nil => simp
+      | cons u l ih =>
+        have ne:= ok.2.1
+        have nx:= ne.symm
+        by_cases e : u = x
+        · subst u; simp [List.countP_cons,trim,ok.1,ne,nx] at *; omega
+        by_cases b : u = 32
+        · subst u; simp [List.countP_cons,trim,show adjacent 0 32 = true by decide,ne,nx] at *; omega
+        simp [List.countP_cons,trim,e,b,Ne.symm e,Ne.symm b] at *
+        omega
+    have bound : w.countP (trim 0) ≤ 0:= by
+      have t:= cut w
+      rw [if_pos mx, if_pos my] at t
+      have d0 : w.countP (adjacent 0) ≤ 2:= deg 0 (sub (by simp))
+      omega
+    have no : 64 ∉ w:= by
+      intro m
+      obtain ⟨j,e⟩:= (h.2.2.2.2.2.2.2.1 64).mp m
+      omega
+    have q:= strictBound trim odd (fun a b u => trim 0 u || trim 12 u || trim 48 u || u == a || u == b)
+      (fun _ _ _ => rfl) w 64 64 (h.2.2.2.2.2.2.2.2.2.2.1 true) bound
+      (by simpa [trim,adjacent] using deg 12 (sub (by simp)))
+      (by simpa [trim,adjacent] using deg 48 (sub (by simp))) no no
+    have e:= ok.2.2
+    simp [trim] at q
+    simp at e
+    omega
+  have advance (i j : Nat) (b : i < track.length) (hx : track[i] ∉ w) (t : c i j) : c (i+1) (j+1):= by
+    unfold c at *
+    rw [List.take_succ_eq_append_getElem b, List.countP_append]
+    have miss : w.contains track[i] = false:= by simpa using hx
+    simp only [List.countP_cons, miss, Bool.not_false, if_true, List.countP_nil]
+    omega
+  have tooMany : c 32 10 → False:= by
+    intro bad
+    have large:= bad
+    have bound : (track.take 32).countP (fun x => !w.contains x) = 9:= by
+      have table : track.take 32 = (List.range 64).filter odd:= by decide +kernel
+      rw [table]
+      have bal : ((List.range 64).filter fun x => !w.contains x).countP (fun x => odd x == true) = 9 :=
+        h.2.2.2.2.2.2.2.2.2.2.1 true
+      simpa [List.countP_eq_length_filter,List.filter_filter,Bool.and_comm] using bal
+    change 10 ≤ (track.take 32).countP (fun x => !w.contains x) at large
+    rw [bound] at large
+    omega
+  have ends : odd (z 0).2.val ≠ odd (z 51).2.val:= by
+    have flip : ∀ a b : Fin 64, adjacent a.val b.val = true → odd a.val ≠ odd b.val:= by decide +kernel
+    let col:= fun i => ((z i).1 != odd (z i).2.val)
+    have step (i j : Fin 52) (s : i.val+1=j.val) : col j = !(col i):= by
+      rcases (edge i j).mpr (.inl s) with ⟨side,ad⟩|⟨side,same⟩
+      · have v:= flip _ _ ad
+        unfold col
+        rw [side]
+        revert v
+        cases (z j).1 <;> cases odd (z i).2.val <;> cases odd (z j).2.val <;> decide
+      unfold col
+      rw [same]
+      revert side
+      cases (z i).1 <;> cases (z j).1 <;> cases odd (z j).2.val <;> decide
+    have run (n : Nat) (b : n < 52) : col ⟨n,b⟩ = (if n%2=0 then col 0 else !(col 0)):= by
+      induction n with
+      | zero => rfl
+      | succ n ih =>
+        rw [step ⟨n,by omega⟩ ⟨n+1,b⟩ rfl, ih]
+        split <;> split <;> first | rfl | omega | simp
+    have eq : col 51 = !(col 0):= run 51 (by decide)
+    intro same
+    unfold col at eq
+    rw [h.2.2.1,same] at eq
+    revert eq
+    cases (z 51).1 <;> cases odd (z 51).2.val <;> decide
+  have exclude (x y : Nat) (ok : x < 64 ∧ y < 64 ∧ x ≠ y ∧ odd x = odd y)
+      (a : f (x+129)) (b : f (y+129)) : False:= by
+    simp only [f,if_neg (show ¬ x+129 ≤ 128 by omega),if_neg (show ¬ y+129 ≤ 128 by omega),
+      if_pos (show x+129 ≤ 192 by omega),if_pos (show y+129 ≤ 192 by omega),Nat.add_sub_cancel] at a b
+    obtain ⟨_,_,ne,same⟩:= ok
+    rcases a with a|a <;> rcases b with b|b
+    · exact ne (a.trans b.symm)
+    · exact ends (a ▸ b ▸ same)
+    · exact ends (b ▸ a ▸ same.symm)
+    · exact ne (a.trans b.symm)
+  have doubleAt (x : Nat) (lt : x < 64) (a : f (x+1)) (b : f (x+65)) : x ∈ d:= by
+    simp only [f,if_pos (show x+1 ≤ 128 by omega),if_pos (show x+65 ≤ 128 by omega)] at a b
+    obtain ⟨i,xi,si⟩:= a
+    obtain ⟨j,xj,sj⟩:= b
+    have ei : (z i).2.val = x:= by omega
+    have ej : (z j).2.val = x:= by omega
+    have ne : (z i).1 ≠ (z j).1:= by
+      intro e
+      rw [e] at si
+      omega
+    apply (h.2.2.2.2.2.2.2.2.1 x).mpr
+    rcases (edge i j).mp (.inr ⟨ne, Fin.ext (ei.trans ej.symm)⟩) with r|r
+    · exact ⟨i,j,r,ei,ej,ne⟩
+    exact ⟨j,i,r,ej,ei,Ne.symm ne⟩
+  have triple (x y r : Nat) (ok : x < 64 ∧ y < 64 ∧ r < 64 ∧ [0,12,48,7,x,y,r].Nodup)
+      (a : f (x+1)) (b : f (y+1)) (e : f (r+1)) (u : f (x+65)) (v : f (y+65)) (q : f (r+65)) : False:= by
+    have inc : [0,12,48,7,x,y,r] ⊆ d:= by
+      intro m hm
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hm
+      rcases hm with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+      · exact sub (by simp)
+      · exact sub (by simp)
+      · exact sub (by simp)
+      · exact sub (by simp)
+      · exact doubleAt _ ok.1 a u
+      · exact doubleAt _ ok.2.1 b v
+      · exact doubleAt _ ok.2.2.1 e q
+    have len : 7 ≤ d.length:= List.Nodup.length_le_of_subset ok.2.2.2 inc
+    rw [h.2.2.2.2.2.2.1] at len
+    exact (by decide : ¬ 7 ≤ 6) len
+  have apart (x y : Nat) (hx : x ∈ d) (hy : y ∈ d) : adjacent x y = false:= by
+    obtain ⟨i,j,ij,xi,xj,si⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp hx
+    obtain ⟨k,l,kl,yk,yl,sk⟩:= (h.2.2.2.2.2.2.2.2.1 y).mp hy
+    apply Classical.byContradiction
+    intro bad
+    have near : adjacent x y = true:= by cases e : adjacent x y; exact (bad e).elim; rfl
+    have ne : x ≠ y:= by intro eq; rw [eq] at near; simp [adjacent] at near
+    have diff : i.val ≠ k.val:= by
+      intro e
+      have : i = k:= Fin.ext e
+      subst k
+      exact ne (xi.symm.trans yk)
+    by_cases same : (z i).1 = (z k).1
+    · have a:= (edge i k).mp (.inl ⟨same,by rw [xi,yk]; exact near⟩)
+      have b:= (edge j l).mp (.inl ⟨by revert si sk same; cases (z i).1 <;> cases (z j).1 <;> cases (z k).1 <;> cases (z l).1 <;> decide,by rw [xj,yl]; exact near⟩)
+      have dk : j.val ≠ k.val:= by
+        intro e
+        have : j = k:= Fin.ext e
+        subst k
+        exact ne (xj.symm.trans yk)
+      have dl : i.val ≠ l.val:= by
+        intro e
+        have : i = l:= Fin.ext e
+        subst l
+        exact ne (xi.symm.trans yl)
+      omega
+    have a:= (edge i l).mp (.inl ⟨by revert sk same; cases (z i).1 <;> cases (z k).1 <;> cases (z l).1 <;> decide,by rw [xi,yl]; exact near⟩)
+    have b:= (edge j k).mp (.inl ⟨by revert si same; cases (z i).1 <;> cases (z j).1 <;> cases (z k).1 <;> decide,by rw [xj,yk]; exact near⟩)
+    omega
+  have extras (m : Nat) (bound : m < 64) (none : ∀ x ∈ ([9,10,11,17,18,19,20,21,22,24,25,26,27,29,30,31,33,34,35,36,37,38,40,41,42,43,45,46,47,51,53,54,55,57,58,59,60,61,62,63] : List Nat), x ≠ m → x ∉ d) : False:= by
+    have inc : d ⊆ [0,12,48,7,m]:= by
+      intro x hx
+      have lt : x < 64:= by
+        obtain ⟨i,_,_,xi,_⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp hx
+        rw [← xi]; exact (z i).2.isLt
+      have table : ∀ u : Fin 64, adjacent u.val 0 = false → adjacent u.val 12 = false → adjacent u.val 48 = false → adjacent u.val 7 = false →
+          u.val ∈ [0,12,48,7] ∨ u.val ∈ [9,10,11,17,18,19,20,21,22,24,25,26,27,29,30,31,33,34,35,36,37,38,40,41,42,43,45,46,47,51,53,54,55,57,58,59,60,61,62,63]:= by decide +kernel
+      rcases table ⟨x,lt⟩ (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) (apart _ _ hx (sub (by simp))) with old|new
+      · exact List.mem_append_left [m] old
+      by_cases e : x = m
+      · simp [e]
+      exact (none _ new e hx).elim
+    have len : d.length ≤ 5:= List.Nodup.length_le_of_subset h.2.2.2.2.1 inc
+    rw [h.2.2.2.2.2.2.1] at len
+    exact (by decide : ¬ 6 ≤ 5) len
+  have sideFive (x a b c e g m : Fin 64)
+      (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
+        q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
+      (hit : f (x.val+65)) (off : ¬ f (x.val+1)) (na : ¬f (a.val+65)) (nb : ¬f (b.val+65))
+      (nc : ¬f (c.val+65)) (ne : ¬f (e.val+65)) (ng : ¬f (g.val+65)) : False:= by
+    simp only [f, if_pos (show x.val+65 ≤ 128 by omega)] at hit
+    obtain ⟨i,xi,si⟩:= hit
+    have xi' : (z i).2.val=x.val:= by omega
+    have diff : (z i).1 ≠ (z 0).1:= by intro eq; rw [if_pos eq] at si; omega
+    have l : i ≠ 0:= by intro eq; exact diff (by rw [eq])
+    have r : i ≠ 51:= by intro eq; exact diff (by rw [eq]; exact h.2.2.1.symm)
+    have only (j : Fin 52) (adj : i.val+1=j.val ∨ j.val+1=i.val) :
+        z j = ((z i).1,m):= by
+      rcases (edge i j).mpr adj with ⟨side,near⟩|⟨side,same⟩
+      · rw [xi'] at near
+        have there (u : Fin 64) (eq : (z j).2.val=u.val) : f (u.val+65):= by
+          simp only [f, if_pos (show u.val+65 ≤ 128 by omega)]
+          exact ⟨j,by omega,by rw [←side,if_neg diff];omega⟩
+        rcases table _ near with t|t|t|t|t|t
+        · exact (na (there _ t)).elim
+        · exact (nb (there _ t)).elim
+        · exact (nc (there _ t)).elim
+        · exact (ne (there _ t)).elim
+        · exact (ng (there _ t)).elim
+        exact Prod.ext side.symm (Fin.ext t)
+      have sj : (z j).1=(z 0).1:= by
+        revert side diff
+        cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
+      apply False.elim
+      apply off
+      simp only [f, if_pos (show x.val+1 ≤ 128 by omega)]
+      exact ⟨j,by rw [←same];omega,by rw [if_pos sj];omega⟩
+    have eq:= h.1 ((only ⟨i.val-1,by omega⟩ (by simp;omega)).trans (only ⟨i.val+1,by omega⟩ (by simp)).symm)
+    have bad : i.val-1=i.val+1:= congrArg Fin.val eq
+    omega
+  have cross0 (x : Nat) (lt : x < 64) (m : x ∈ d) : f (x+1):= by
+    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp m
+    simp only [f,if_pos (show x+1 ≤ 128 by omega)]
+    by_cases e : (z i).1=(z 0).1
+    · exact ⟨i,by omega,by rw [if_pos e];omega⟩
+    have e' : (z j).1=(z 0).1:= by
+      revert c e
+      cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
+    exact ⟨j,by omega,by rw [if_pos e'];omega⟩
+  have cross1 (x : Nat) (lt : x < 64) (m : x ∈ d) : f (x+65):= by
+    obtain ⟨i,j,_,a,b,c⟩:= (h.2.2.2.2.2.2.2.2.1 x).mp m
+    simp only [f,if_pos (show x+65 ≤ 128 by omega)]
+    by_cases e : (z i).1=(z 0).1
+    · have ne : (z j).1 ≠ (z 0).1:= fun eq => c (e.trans eq.symm)
+      exact ⟨j,by omega,by rw [if_neg ne];omega⟩
+    exact ⟨i,by omega,by rw [if_neg e];omega⟩
+  have lowFive (x a b c e g m : Fin 64)
+      (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
+        q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
+      (hit : f (x.val+1)) (off : ¬ f (x.val+65)) (bound : ¬f (x.val+129)) (na : ¬f (a.val+1)) (nb : ¬f (b.val+1))
+      (nc : ¬f (c.val+1)) (ne : ¬f (e.val+1)) (ng : ¬f (g.val+1)) : False:= by
+    simp only [f, if_pos (show x.val+1 ≤ 128 by omega)] at hit
+    obtain ⟨i,xi,si⟩:= hit
+    have xi' : (z i).2.val=x.val:= by omega
+    have mainSide : (z i).1=(z 0).1:= by
+      by_cases e : (z i).1=(z 0).1
+      · exact e
+      rw [if_neg e] at si
+      omega
+    simp only [f,if_neg (show ¬ x.val+129 ≤ 128 by omega),if_pos (show x.val+129 ≤ 192 by omega),Nat.add_sub_cancel] at bound
+    have l : i ≠ 0:= by intro eq; subst i; exact bound (.inl xi'.symm)
+    have r : i ≠ 51:= by intro eq; subst i; exact bound (.inr xi'.symm)
+    have only (j : Fin 52) (adj : i.val+1=j.val ∨ j.val+1=i.val) :
+        z j = ((z i).1,m):= by
+      rcases (edge i j).mpr adj with ⟨side,near⟩|⟨side,same⟩
+      · rw [xi'] at near
+        have there (u : Fin 64) (eq : (z j).2.val=u.val) : f (u.val+1):= by
+          simp only [f, if_pos (show u.val+1 ≤ 128 by omega)]
+          exact ⟨j,by omega,by rw [←side,if_pos mainSide];omega⟩
+        rcases table _ near with t|t|t|t|t|t
+        · exact (na (there _ t)).elim
+        · exact (nb (there _ t)).elim
+        · exact (nc (there _ t)).elim
+        · exact (ne (there _ t)).elim
+        · exact (ng (there _ t)).elim
+        exact Prod.ext side.symm (Fin.ext t)
+      have sj : (z j).1 ≠ (z 0).1:= fun e => side (mainSide.trans e.symm)
+      apply False.elim
+      apply off
+      simp only [f, if_pos (show x.val+65 ≤ 128 by omega)]
+      exact ⟨j,by rw [←same];omega,by rw [if_neg sj];omega⟩
+    have eq:= h.1 ((only ⟨i.val-1,by omega⟩ (by simp;omega)).trans (only ⟨i.val+1,by omega⟩ (by simp)).symm)
+    have bad : i.val-1=i.val+1:= congrArg Fin.val eq
+    omega
+  have lowSix (x a b c e g m : Fin 64)
+      (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
+        q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
+      (hit : f (x.val+1)) (bound : ¬f (x.val+129)) (na : ¬f (a.val+1)) (nb : ¬f (b.val+1))
+      (nc : ¬f (c.val+1)) (ne : ¬f (e.val+1)) (ng : ¬f (g.val+1)) (nm : ¬f (m.val+1)) : False:= by
+    simp only [f, if_pos (show x.val+1 ≤ 128 by omega)] at hit
+    obtain ⟨i,xi,si⟩:= hit
+    have xi' : (z i).2.val=x.val:= by omega
+    have mainSide : (z i).1=(z 0).1:= by
+      by_cases e : (z i).1=(z 0).1
+      · exact e
+      rw [if_neg e] at si
+      omega
+    simp only [f,if_neg (show ¬ x.val+129 ≤ 128 by omega),if_pos (show x.val+129 ≤ 192 by omega),Nat.add_sub_cancel] at bound
+    have l : i ≠ 0:= by intro eq; subst i; exact bound (.inl xi'.symm)
+    have r : i ≠ 51:= by intro eq; subst i; exact bound (.inr xi'.symm)
+    have only (j : Fin 52) (adj : i.val+1=j.val ∨ j.val+1=i.val) :
+        z j = (!(z i).1,x):= by
+      rcases (edge i j).mpr adj with ⟨side,near⟩|⟨side,same⟩
+      · rw [xi'] at near
+        have there (u : Fin 64) (eq : (z j).2.val=u.val) : f (u.val+1):= by
+          simp only [f, if_pos (show u.val+1 ≤ 128 by omega)]
+          exact ⟨j,by omega,by rw [←side,if_pos mainSide];omega⟩
+        rcases table _ near with t|t|t|t|t|t
+        · exact (na (there _ t)).elim
+        · exact (nb (there _ t)).elim
+        · exact (nc (there _ t)).elim
+        · exact (ne (there _ t)).elim
+        · exact (ng (there _ t)).elim
+        exact (nm (there _ t)).elim
+      refine Prod.ext ?_ (Fin.ext (by rw [←same]; exact xi'))
+      change (z j).1 = !(z i).1
+      revert side; cases (z i).1 <;> cases (z j).1 <;> decide
+    have eq:= h.1 ((only ⟨i.val-1,by omega⟩ (by simp;omega)).trans (only ⟨i.val+1,by omega⟩ (by simp)).symm)
+    have bad : i.val-1=i.val+1:= congrArg Fin.val eq
+    omega
+  have sideSix (x a b c e g m : Fin 64)
+      (table : ∀ q : Fin 64, [1,2,4,8,16,32].contains (x.val ^^^ q.val) = true →
+        q.val=a.val ∨ q.val=b.val ∨ q.val=c.val ∨ q.val=e.val ∨ q.val=g.val ∨ q.val=m.val)
+      (hit : f (x.val+65)) (na : ¬f (a.val+65)) (nb : ¬f (b.val+65))
+      (nc : ¬f (c.val+65)) (ne : ¬f (e.val+65)) (ng : ¬f (g.val+65)) (nm : ¬f (m.val+65)) : False:= by
+    simp only [f, if_pos (show x.val+65 ≤ 128 by omega)] at hit
+    obtain ⟨i,xi,si⟩:= hit
+    have xi' : (z i).2.val=x.val:= by omega
+    have diff : (z i).1 ≠ (z 0).1:= by intro eq; rw [if_pos eq] at si; omega
+    have l : i ≠ 0:= by intro eq; exact diff (by rw [eq])
+    have r : i ≠ 51:= by intro eq; exact diff (by rw [eq]; exact h.2.2.1.symm)
+    have only (j : Fin 52) (adj : i.val+1=j.val ∨ j.val+1=i.val) :
+        z j = (!(z i).1,x):= by
+      rcases (edge i j).mpr adj with ⟨side,near⟩|⟨side,same⟩
+      · rw [xi'] at near
+        have there (u : Fin 64) (eq : (z j).2.val=u.val) : f (u.val+65):= by
+          simp only [f, if_pos (show u.val+65 ≤ 128 by omega)]
+          exact ⟨j,by omega,by rw [←side,if_neg diff];omega⟩
+        rcases table _ near with t|t|t|t|t|t
+        · exact (na (there _ t)).elim
+        · exact (nb (there _ t)).elim
+        · exact (nc (there _ t)).elim
+        · exact (ne (there _ t)).elim
+        · exact (ng (there _ t)).elim
+        exact (nm (there _ t)).elim
+      refine Prod.ext ?_ (Fin.ext (by rw [←same]; exact xi'))
+      change (z j).1 = !(z i).1
+      revert side; cases (z i).1 <;> cases (z j).1 <;> decide
+    have eq:= h.1 ((only ⟨i.val-1,by omega⟩ (by simp;omega)).trans (only ⟨i.val+1,by omega⟩ (by simp)).symm)
+    have bad : i.val-1=i.val+1:= congrArg Fin.val eq
+    omega
+  let near:= fun x y : Nat => ((x-1)/64 ≠ (y-1)/64 ∧ (x-1)%64=(y-1)%64) ∨ ((x-1)/64=(y-1)/64 ∧ [1,2,4,8,16,32].contains (((x-1)%64) ^^^ ((y-1)%64)) = true)
+  have square (a b c e : Nat) (ok : a ≤ 128 ∧ b ≤ 128 ∧ c ≤ 128 ∧ e ≤ 128 ∧
+      (a-1)%64 ≠ (e-1)%64 ∧ (b-1)%64 ≠ (c-1)%64 ∧ near a b ∧ near a c ∧ near b e ∧ near c e)
+      (ha : f a) (hb : f b) (hc : f c) (he : f e) : False:= by
+    obtain ⟨ba,bb,bc,be,ae,bd,ab,ac,bt,ct⟩:= ok
+    simp only [f,if_pos ba,if_pos bb,if_pos bc,if_pos be] at ha hb hc he
+    obtain ⟨i,ei,si⟩:= ha
+    obtain ⟨j,ej,sj⟩:= hb
+    obtain ⟨k,ek,sk⟩:= hc
+    obtain ⟨l,el,sl⟩:= he
+    have step (x y : Nat) (i j : Fin 52) (q : near x y) (xi : (z i).2.val=(x-1)%64) (xj : (z j).2.val=(y-1)%64)
+        (ui : (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(x-1)/64)
+        (uj : (if (z j).1=(z 0).1 then 0 else 1 : Nat)=(y-1)/64) :
+        i.val+1=j.val ∨ j.val+1=i.val:= by
+      apply (edge i j).mp
+      rcases q with ⟨ne,eq⟩|⟨e,r⟩
+      · right; refine ⟨?_,Fin.ext (xi.trans (eq.trans xj.symm))⟩
+        intro t; rw [t] at ui; exact ne (ui.symm.trans uj)
+      left
+      refine ⟨?_,by rw [xi,xj]; exact r⟩
+      have eq:= ui.trans (e.trans uj.symm)
+      revert eq
+      cases (z i).1 <;> cases (z j).1 <;> cases (z 0).1 <;> decide
+    have t1:= step a b i j ab ei ej si sj
+    have t2:= step a c i k ac ei ek si sk
+    have t3:= step b e j l bt ej el sj sl
+    have t4:= step c e k l ct ek el sk sl
+    have d1 : i ≠ l:= by intro eq; subst l; omega
+    have d2 : j ≠ k:= by intro eq; subst k; omega
+    omega
+  obtain ⟨p50,p144,p318,p321,p359,p362,p365,p449,p537,p540,p542,p544,p583,p585,p586,p588,p589,p621,p668,p669,p684,p699,p709,p720,p727,p731,p738,p858,p868,p878,p879,p884,p985,p997,p1035,p1057,p1126,p1127,p1144,p1151,p1245,p1247,p1304,p1325,p1543,p1573,p1574,p1577,p1583,p1584,p1587,p1593,p1638,p1689,p1703,p1705,p1754,p1757,p1773,p1811,p1815,p1825,p1831,p1848,p1855,p1859,p1953,p1957,p1958,p1984,p2011,p2016,p2110,p2111,p2114,p2116,p2126,p2128,p2132,p2133,p2138,p2245,p2273,p2275,p2312,p2329,p2341,p2360,p2369,p2371,p2514,p2592,p2600,p2619,p2636,p2640,p2757,p2767,p2770,p2777,p2778,p2779,p2824,p2825,p2827,p2828,p2832,p2844,p2848,p2851,p2928,p2935,p2947,p2957,p2961,p2964,p2971,p2974,p2980,p2994,p3005,p3199,p3201,p3202,p3203,p3204,p3205,p3340,p3342,p3398,p3399,p3400,p3420,p3422,p3431,p3472,p3482,p3499,p3502,p3509,p3514,p3521,p3522,p3635,p3686,p3709,p3710,p3714,p3775,p3787,p4010,p4011,p4013,p4020,p4022,p4032,p4034,p4040,p4049,p4051,p4055,p4057,p4058,p4060,p4068,p4076,p4614,p4615,p4635,p4663,p4720,p4729,p4739,p4757,p4770,p4771,p4776,p4964,p4970,p4985,p5002,p5032,p5271,p5358,p5393,p5497,p5500,p5504,p5512,p5513,p5514,p5517,p5519,p5540,p5545,p5546,p5547,p5637,p5647,p5653,p5656,p5659,p5811,p5812,p5813,p5814,p5904,p5905,p5906,p5949,p5950,p5951,p5952,p6087,p6120,p6129,p6131,p6132,p6134,p6135,p6143,p6153,p6159,p6162,p6165,p6168,p6183,p6227,p6241,p6244,p6247,p6248,p6268,p6269,p6270,p6273,p6274,p6275,p6276,p6277,p6278,p6279,p6281,p6346,p6347,p6348,p6352,p6366,p6376,p6382,p6385,p6516,p6517,p6518,p6522,p6523,p6524,p6529,p6598,p6599,p6600,p6631,p6634,p6636,p6657,p6768,p6769,p6770,p6801,p6802,p6807,p6808,p6839,p6873,p6874,p6876,p6877,p6949,p6951,p6958,p6962,p6963,p7001,p7003,p7022,p8981,p8987,p8991,p8998,p9057,p9216,p9219,p14803,p14807,p17195,p17197,p17224,p17240,p17255,p17269,p17282,p17306,p17308,p17310,p17312,p17314,p17324,p17343,p18043,p18045,p18064,p18068,p18085,p18091,p18111,p18127,p18135,p18155,p18169,p18176,p18179,p18190,p18197,p18199,p18200,p18202,p18211,p18221,p18223,p18225,p18241,p18243,p18245,p18262,p18264,p18266,p18283,p18285,p18287,p18304,p18306,p18308,p18325,p18327,p18329,p18337,p18348,p18349,p18350,p18351,p18369,p18371,p18390,p18392,p18411,p18413,p18432,p18434,p18453,p18455,p18474,p18476,p18495,p18497,p18505,p18518,p18519,p18539,p18547,p18560,p18563,p18568,p18583,p18584,p18586,p18589,p18606,p18607,p18609,p18627,p18629,p18631,p18650,p18651,p18671,p18692,p18713,p18715⟩ := sharedRootFacts z w d h
   let g := f
   have resultA : ∀ m ∈ ([102090218006732679851279382669469133731510428610747356825124872,2349685397475281857793519670394729382488317538164083001579165124716162699967451786382108032508960118004535304,15548854365574325763698851885310453185865078665601888367882480391004207051523351431176,1803057496749367575745481244338017829200383256967360479001190537814863824904,24244236490998733803790410208548933523811846388342456328,5803157023750564986029780100651979873248407093325] : List Nat), Nat.rec (motive := fun _ => Nat → Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then ¬g (v%2048/2) else g (v%2048/2)) → r (v/2048)) 40 m := by
     have p212 : (f 4 → f 12 → f 20 → False):= fun t4 t12 t20 => upper 4 8 12 20 (by decide) t4 (basePin 7 (by simp) (by decide)) t12 t20
