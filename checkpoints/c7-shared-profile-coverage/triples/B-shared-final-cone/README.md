@@ -7,6 +7,9 @@ The archived final row 349271 is the empty clause, with three exact hints: 34926
 H2 remains the one large shared goal: exact reachable additions for 349261/349258 are respectively 262566/262561, ordered hints 8248226/8248208, each uses 4355 CNF roots. Direct source packing must exploit shared dependencies, and parent theorem-only helper reuse, not duplicate these large cones. Contiguous cuts of 85k hints have median 3669 learned input clauses (28142 literals): they do not fit the 2000-character H limit. No new SAT/path searches. The previously staged four-premise variant is superseded by this three-premise shared variant, not to be dispatched together.
 
 Source SHA256:
-- reduction fbc1dcabcda86840bf19adf0cb9902abedeeab5307b891f70c2b2cabc6527cd3
+- reduction 1f25eb121d6e7b999063707de5f097a29841a409b72f3aa025ced203b0841e01
 - H1 model bc0b8425cadcac31be4e63df554f2040ba73688fe51b147e0373cc810708eb76
 - H3 terminal ba2093d8a7b82173471840ea8856eabe2da056e31a8db90c0e4af78df545d1c4
+
+
+The exact H3 statement and short proof passed local stock Lean4.33.1 (only propext, Quot.sound), with supplied exact fixture and receipt; no OMA verdict. The theorem-only replay helper source also passed stock Lean4.33.1 with only the three permitted axioms; those five theorems are now embedded directly in the genuine three-premise root reduction for transitive descendants. No extra definitions and no alias hypotheses.
