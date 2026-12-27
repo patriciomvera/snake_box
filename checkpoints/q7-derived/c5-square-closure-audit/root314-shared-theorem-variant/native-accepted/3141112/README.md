@@ -1,0 +1,13 @@
+# Actual accepted zero-replay 3141112 using genuine ancestor theorem reuse
+
+Exact corrected source SHA da739f382a6f5bf6d8163c1ac19c1afb919a8d9810bca750b16e82320f1b9d32. All nine ordered proposal ancestors verified exact, with root314 approved helper theorem source SHA ae9bd18166567b1e0b0b16e19b430f72f0a6b2be62186e95084c750cc0deba02 at ancestor position6. Actual unchanged 26b4f6bc checker, Lean4.33.1, OMA guard ok and exactly three permitted axioms. Total263.22s (build187.36s, Lean70.83s). This confirms same-format theorem-only genuine ancestor reuse for an actual descendant, not full original credit.
+
+SHA256
+da739f382a6f5bf6d8163c1ac19c1afb919a8d9810bca750b16e82320f1b9d32  candidate.lean
+09dbea8e627bdfa9c8dc507d1711d1fb01b20396c150cbcecbd45888b4eb2d78  candidate.txt
+dca01645e541d4675f13337ea5f494d51b1564287a65b7430f98d33108120a28  case.json
+7351408996ef1c7eb4bd4fdceaa3e7ba80aa225eb878555af146c0e4f2ef0f32  ancestors.json
+9af6ccecaa4859f78a0c71a4df54c11c60a5eca21d756eb4d57fdb5746486e86  lineage-paths.txt
+a3d75532b3a395abebd75645f84365dd6fe118282ebd26a65cc1aa40d49ab6c8  lint.json
+e1fb6411ea7ff73d0649cdd43cbabe2b226ddf39c1f595a99e17dddbd109063d  verdict.json
+42fa316f1e17e2be55f3fc9c4a6b3ebb278db708afd63576ef075eb9b99f8d77  check.log
