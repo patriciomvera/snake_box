@@ -82,7 +82,34 @@ for r,groups in plan.items():
   assert k not in schedule and k not in ev
   schedule[k]=jobs[r]
 assert len(schedule)==71
-# Warm evidence
+raw={}
+for r,job in jobs.items():
+ path=here/(str(job)+'.json')
+ if not path.exists():continue
+ records=json.loads(path.read_bytes())
+ assert set(records)==set(plan[r])
+ for g,d in records.items():
+  k=g.removeprefix(prefix);v=nodes[k]
+  assert d['lineage']==[v['sha256']]+[files[p] for p in v['inputs']]
+  b={}
+  for f,(n,h,chunks,count) in d['f'].items():
+   assert len(chunks)==count
+   b[f]=gzip.decompress(base64.b64decode(''.join(chunks),validate=True))
+   assert len(b[f])==n and sha(b[f])==h
+  if d.get('status')!='ACCEPTED':continue
+  assert len(b)==8 and sums(b['checked.sha256'])=={p:sha(z) for p,z in b.items() if p!='checked.sha256'}
+  assert valid(k,b['verdict.json']),k
+  verdict=json.loads(b['verdict.json']);lint=json.loads(b['tests/lint.json'])
+  assert lint['ok'] and all(verdict.get(f)==lint.get(f) for f in ['file','theorem','imports','target','hypotheses','prerequisite','type','polarity'])
+  ancestors=json.loads(b['tests/ancestors.json'])
+  assert ancestors['ok'] and len(ancestors['checked'])==4+len(v['inputs'])
+  lineage_data=json.loads(b['tests/lineage.json'])
+  assert lineage_data['rev']==pin and lineage_data['sha256']==v['sha256']
+  assert b['tests/identifier'].decode().strip()==Path(v['file']).stem
+  assert b'Client exit 0' in b['check.log']
+  assert k not in ev and schedule[k]==job
+  ev[k]=['warm',52179742838,job,sha(b['verdict.json']),sha(b['checked.sha256'])]
+
 def children(k):
  return [('' if k=='0' else k)+str(j+1) for j in range(nodes[k]['subgoals'])]
 summary={}

@@ -20,3 +20,14 @@ python3 "$d/reconcile.py" 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 | cmp - "$d/c
 ## Verification scope
 
 [Run 52179742838](https://github.com/patriciomvera/snake_box/actions/runs/52179742838) uses exactly plan.json across four standard Ubuntu jobs. Each job warms FC once under a 12 GiB memory limit and checks its complete independent subtree. Ordered inputs and every candidate are SHA-256 pinned. The checker is unchanged. The plan itself carries no verdict. C4.H2.H1 remains open.
+
+## Per-target recovery
+
+Numbered job JSON files retain the public Q7_LINEAGE and Q7_HF receipt fields. The lineage array begins with the candidate hash followed by every ancestor in import order. Each f entry contains byte length, SHA-256, ordered gzip/base64 chunks and chunk count. Join chunks before base64 decoding. The reconciler checks every available file and requires the complete eight-file set plus the acceptance marker, exact verdict, guard, allowed axioms, merged lint and successful client exit for warm evidence. A planned lineage alone earns no credit.
+
+Job 161354086855 exited 137 after starting 42422313112. Its earlier four verdicts remain valid. The optional 42422313112.lean candidate separates two definitional checks using the source's existing splice4 theorem. The first segment ends immediately before a load, and its 1,044 live changed slots are checked by fits4. The second uses carry4 with the same table. The destination theorem, antecedents and all 38,169 resolution operations stay unchanged. Pinned lint passed for SHA-256 b13509b1505ad90026e09133edb6422193153769f3c6e80fb124d4e86def01ac. No kernel or memory verdict is claimed for this alternative. It does not overwrite any scheduled source or enter the accepted graph. Reproduce from the original candidate given by cases.json.
+
+```sh
+python3 splice.py "$original" 12475e91d4439f204f4d009e5137a294f214a907d6ca8a3f6aa2c3ecf9a8c985 regenerated.lean
+cmp regenerated.lean 42422313112.lean
+```
