@@ -1642,7 +1642,7 @@ theorem stepTok_sound {f : Nat → Bool} (depth n : Nat) {st : Store4 × Nat}
   · split
     · exact ⟨hs, hs _⟩
     · split
-      · exact ⟨hs, res_sound ha (hs _)⟩
+      · exact ⟨hs, res_sound (n:=n) ha (hs _)⟩
       · exact ⟨put4_sound depth hs _ ha, ha⟩
 
 theorem stepWord_sound {f : Nat → Bool} (depth n : Nat) {st : Store4 × Nat}
