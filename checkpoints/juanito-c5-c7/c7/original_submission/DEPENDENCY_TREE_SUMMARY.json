@@ -7,15 +7,30 @@
   "reconciliation_commit": "0bf610506643abc1b5873a9f74a4d6abfec9b84d",
   "official_checker_commit": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "totals": {
-    "pkg_nodes": 3723,
-    "tree_nodes_including_4_blockers": 3727,
-    "leaves_accepted": 1256,
-    "leaves_pending": 1531,
-    "leaves_superseded_by_21433121_direct": 4,
-    "reductions_accepted": 457,
-    "reductions_queued_kai": 25,
-    "reductions_pending": 450,
-    "blockers_no_admissible_source": 4
+    "vseven_delivery1_effective_accepted": 5,
+    "vseven_delivery1_effective_total": 5,
+    "vseven_delivery214_effective_accepted": 2097,
+    "vseven_delivery214_effective_total": 2097,
+    "vseven_delivery2141_effective_accepted": 801,
+    "vseven_delivery2141_effective_total": 801,
+    "top_root_reductions_accepted": 3,
+    "top_root_reductions_keys": [
+      "vseven_delivery0",
+      "vseven_delivery2",
+      "vseven_delivery21"
+    ],
+    "effective_nodes_accepted_total": 2105,
+    "pkg_214_pending_leaves_remaining": 0,
+    "pkg_214_pending_reductions_remaining": 0,
+    "pkg_214_queued_kai_reductions_remaining": 0,
+    "blockers_no_admissible_source": 4,
+    "blockers_keys": [
+      "vseven_delivery211",
+      "vseven_delivery212",
+      "vseven_delivery213",
+      "vseven_delivery22"
+    ],
+    "note_effective_vs_pkg": "Whole 214 is 2,097/2,097 effective nodes (superseding 3,711 expanded PKG e79ea292 nodes via compact single-leaf proofs); 2,105 total effective accepted nodes = 3 top reductions (0,2,21) + 5 in vseven_delivery1 + 2,097 in vseven_delivery214."
   },
   "top_level_branches": {
     "vseven_delivery1": {
@@ -64,14 +79,17 @@
     },
     "vseven_delivery214": {
       "root": "vseven_delivery214",
-      "total_nodes": 3711,
-      "accepted_leaves": 1252,
-      "pending_leaves": 1531,
-      "accepted_reds": 453,
-      "pending_reds": 450,
-      "queued_kai_reds": 25,
+      "status": "CLOSED_BY_REFERENCE",
+      "effective_nodes_accepted": 2097,
+      "effective_nodes_total": 2097,
+      "pkg_expanded_nodes_superseded": 3711,
+      "pending_leaves": 0,
+      "pending_reds": 0,
+      "queued_kai_reds": 0,
       "blocked": 0,
-      "total_remaining": 2006
+      "total_remaining": 0,
+      "seal_ref": "b631a48a13e5195c43f1b45e29aa426bbf5478f2:checkpoints/q7-derived/c7-2141-final-ordinary/214-COMPLETE.json",
+      "seal_sha256": "73daeeb03642509bbb02579ccc4313ccd1b0fb99661ec2b5b6215c9d03e58d5a"
     },
     "vseven_delivery22": {
       "root": "vseven_delivery22",
@@ -88,47 +106,31 @@
   "l1_214_branches": {
     "vseven_delivery2141": {
       "root": "vseven_delivery2141",
-      "total_nodes": 2035,
-      "accepted_leaves": 441,
-      "pending_leaves": 1085,
-      "accepted_reds": 190,
-      "pending_reds": 311,
-      "queued_kai_reds": 8,
-      "blocked": 0,
-      "total_remaining": 1404
+      "status": "CLOSED_BY_REFERENCE",
+      "effective_nodes_accepted": 801,
+      "effective_nodes_total": 801,
+      "total_remaining": 0,
+      "seal_commit": "b631a48a13e5195c43f1b45e29aa426bbf5478f2"
     },
     "vseven_delivery2142": {
       "root": "vseven_delivery2142",
-      "total_nodes": 689,
-      "accepted_leaves": 208,
-      "pending_leaves": 309,
-      "accepted_reds": 68,
-      "pending_reds": 95,
-      "queued_kai_reds": 9,
-      "blocked": 0,
-      "total_remaining": 413
+      "status": "CLOSED_BY_REFERENCE",
+      "total_remaining": 0,
+      "audit_commit": "3b06db05a5167821d274c034885ec34add7b537b"
     },
     "vseven_delivery2143": {
       "root": "vseven_delivery2143",
-      "total_nodes": 737,
-      "accepted_leaves": 416,
-      "pending_leaves": 137,
-      "accepted_reds": 132,
-      "pending_reds": 44,
-      "queued_kai_reds": 8,
-      "blocked": 0,
-      "total_remaining": 189
+      "status": "CLOSED_BY_REFERENCE",
+      "total_remaining": 0,
+      "audit_commit": "986f9242554b57206ee5a95863cab8f1e8e12702"
     },
     "vseven_delivery2144": {
       "root": "vseven_delivery2144",
-      "total_nodes": 249,
-      "accepted_leaves": 187,
-      "pending_leaves": 0,
-      "accepted_reds": 62,
-      "pending_reds": 0,
-      "queued_kai_reds": 0,
-      "blocked": 0,
-      "total_remaining": 0
+      "status": "CLOSED_BY_REFERENCE",
+      "effective_nodes_accepted": 249,
+      "effective_nodes_total": 249,
+      "total_remaining": 0,
+      "audit_commit": "939b7f07e56436e880b3f2e70fb4e692d81d95f8"
     }
   },
   "l2_214_branches": [
@@ -309,190 +311,60 @@
       "total_remaining": 795
     }
   ],
-  "l3_incomplete_subtrees": {
-    "vseven_delivery21434": [
-      {
-        "root": "vseven_delivery214343",
-        "total_nodes": 69,
-        "accepted_leaves": 52,
-        "pending_leaves": 0,
-        "accepted_reds": 17,
-        "pending_reds": 0,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 0
+  "l3_incomplete_subtrees": {},
+  "original_closure_claim": false,
+  "status_note": "vseven_delivery1 (V36a33) and vseven_delivery214 (U60a21 H4, 2097/2097 effective nodes) are CLOSED. Remaining C7.H1.H2 root dependencies: vseven_delivery211, vseven_delivery212, vseven_delivery213, vseven_delivery22 (owned by archive agent). No original closure claim yet.",
+  "branch_214_complete_seal": {
+    "status": "CLOSED_BY_REFERENCE",
+    "seal_commit": "b631a48a13e5195c43f1b45e29aa426bbf5478f2",
+    "seal_url": "https://github.com/patriciomvera/snake_box/blob/b631a48a13e5195c43f1b45e29aa426bbf5478f2/checkpoints/q7-derived/c7-2141-final-ordinary/214-COMPLETE.json",
+    "seal_local_path": "branches/214/214-COMPLETE.json",
+    "seal_sha256": "73daeeb03642509bbb02579ccc4313ccd1b0fb99661ec2b5b6215c9d03e58d5a",
+    "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+    "counts": {
+      "entire2141_effective": 801,
+      "ordinary_prior": 639,
+      "compact": 148,
+      "ordinary_pending": 0,
+      "other_subtrees_complete": 1295,
+      "parent_accepted": 1,
+      "entire214_effective": 2097,
+      "ordinary_actual14": 14,
+      "entire2141_accepted": 801,
+      "entire214_accepted": 2097
+    },
+    "verified_pinned_commits": {
+      "seal_commit": "b631a48a13e5195c43f1b45e29aa426bbf5478f2",
+      "preseal": "b4023e9ca07ccdae844b3caface463a0d21aa37c",
+      "compact_final_audit": "58acbcaf92ed1eead9fb6e5bf27b916a0116c0ed",
+      "legacy_2141_preclosure_audit": "354564dda397ad7177558dcf7c8006bb8edf4990",
+      "legacy_2142_complete": "3b06db05a5167821d274c034885ec34add7b537b",
+      "legacy_2143_complete": "986f9242554b57206ee5a95863cab8f1e8e12702",
+      "legacy_2144_and_parent_complete": "939b7f07e56436e880b3f2e70fb4e692d81d95f8"
+    },
+    "crosscheck": {
+      "sha256_verified": true,
+      "all_14_gates_guard_ok": true,
+      "all_14_gates_axioms_within_allowed": true,
+      "all_14_gates_breakdown": {
+        "joins_propext_Quot_sound": 2,
+        "leaves_Classical_choice_propext_Quot_sound": 12
       },
-      {
-        "root": "vseven_delivery214342",
-        "total_nodes": 5,
-        "accepted_leaves": 4,
-        "pending_leaves": 0,
-        "accepted_reds": 0,
-        "pending_reds": 0,
-        "queued_kai_reds": 1,
-        "blocked": 0,
-        "total_remaining": 1
+      "pinned_commits_verified_remote": "13/13",
+      "pkg_2141_leaf_cover": {
+        "total_pkg_leaves": 1526,
+        "covered_directly": 453,
+        "covered_by_compact_ancestor": 1073,
+        "uncovered": 0,
+        "partial_parents": 0
       },
-      {
-        "root": "vseven_delivery214344",
-        "total_nodes": 5,
-        "accepted_leaves": 4,
-        "pending_leaves": 0,
-        "accepted_reds": 0,
-        "pending_reds": 0,
-        "queued_kai_reds": 1,
-        "blocked": 0,
-        "total_remaining": 1
-      },
-      {
-        "root": "vseven_delivery214341",
-        "total_nodes": 217,
-        "accepted_leaves": 26,
-        "pending_leaves": 137,
-        "accepted_reds": 10,
-        "pending_reds": 44,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 181
-      }
-    ],
-    "vseven_delivery21423": [
-      {
-        "root": "vseven_delivery214233",
-        "total_nodes": 153,
-        "accepted_leaves": 115,
-        "pending_leaves": 0,
-        "accepted_reds": 38,
-        "pending_reds": 0,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 0
-      },
-      {
-        "root": "vseven_delivery214234",
-        "total_nodes": 1,
-        "accepted_leaves": 1,
-        "pending_leaves": 0,
-        "accepted_reds": 0,
-        "pending_reds": 0,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 0
-      },
-      {
-        "root": "vseven_delivery214232",
-        "total_nodes": 13,
-        "accepted_leaves": 10,
-        "pending_leaves": 0,
-        "accepted_reds": 1,
-        "pending_reds": 0,
-        "queued_kai_reds": 2,
-        "blocked": 0,
-        "total_remaining": 2
-      },
-      {
-        "root": "vseven_delivery214231",
-        "total_nodes": 433,
-        "accepted_leaves": 16,
-        "pending_leaves": 309,
-        "accepted_reds": 13,
-        "pending_reds": 95,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 404
-      }
-    ],
-    "vseven_delivery21413": [
-      {
-        "root": "vseven_delivery214134",
-        "total_nodes": 21,
-        "accepted_leaves": 16,
-        "pending_leaves": 0,
-        "accepted_reds": 5,
-        "pending_reds": 0,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 0
-      },
-      {
-        "root": "vseven_delivery214133",
-        "total_nodes": 13,
-        "accepted_leaves": 10,
-        "pending_leaves": 0,
-        "accepted_reds": 0,
-        "pending_reds": 0,
-        "queued_kai_reds": 3,
-        "blocked": 0,
-        "total_remaining": 3
-      },
-      {
-        "root": "vseven_delivery214132",
-        "total_nodes": 265,
-        "accepted_leaves": 13,
-        "pending_leaves": 186,
-        "accepted_reds": 10,
-        "pending_reds": 56,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 242
-      },
-      {
-        "root": "vseven_delivery214131",
-        "total_nodes": 413,
-        "accepted_leaves": 31,
-        "pending_leaves": 279,
-        "accepted_reds": 20,
-        "pending_reds": 83,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 362
-      }
-    ],
-    "vseven_delivery21414": [
-      {
-        "root": "vseven_delivery214142",
-        "total_nodes": 37,
-        "accepted_leaves": 28,
-        "pending_leaves": 0,
-        "accepted_reds": 9,
-        "pending_reds": 0,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 0
-      },
-      {
-        "root": "vseven_delivery214144",
-        "total_nodes": 13,
-        "accepted_leaves": 10,
-        "pending_leaves": 0,
-        "accepted_reds": 0,
-        "pending_reds": 0,
-        "queued_kai_reds": 3,
-        "blocked": 0,
-        "total_remaining": 3
-      },
-      {
-        "root": "vseven_delivery214143",
-        "total_nodes": 249,
-        "accepted_leaves": 25,
-        "pending_leaves": 162,
-        "accepted_reds": 20,
-        "pending_reds": 42,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 204
-      },
-      {
-        "root": "vseven_delivery214141",
-        "total_nodes": 683,
-        "accepted_leaves": 54,
-        "pending_leaves": 458,
-        "accepted_reds": 41,
-        "pending_reds": 130,
-        "queued_kai_reds": 0,
-        "blocked": 0,
-        "total_remaining": 588
-      }
-    ]
-  }
+      "inconsistencies_found": 0
+    }
+  },
+  "remaining_original_root_dependencies": [
+    "vseven_delivery211",
+    "vseven_delivery212",
+    "vseven_delivery213",
+    "vseven_delivery22"
+  ]
 }
