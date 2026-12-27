@@ -837,7 +837,7 @@ namespace Nine
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 16000 in
 theorem separate {z : Path} (ord : Good z) (i j : Fin 52)
-    (sideEq : (z i).1 = (z j).1) (far : i.val+1<j.val ∨ j.val+1<i.val) :
+    (sideEq : (z i).1 = (z j).1) (far : i.val + 1 < j.val ∨ j.val + 1 < i.val) :
     apart (col z i) (col z j) := by
   simp only [apart,Bool.and_eq_true,bne_iff_ne,Bool.not_eq_true']
   constructor
