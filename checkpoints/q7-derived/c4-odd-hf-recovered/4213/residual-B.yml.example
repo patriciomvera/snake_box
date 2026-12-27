@@ -1,0 +1,86 @@
+name: Q7 check direct proofs
+on:
+  push:
+    branches:
+      - checkpoint/q7-c3-24-1ba3dc0
+    paths:
+      - .github/workflows/q7-terminal.yml
+      - checkpoints/q7-terminal/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [odd4_delivery42133114, odd4_delivery4213313, odd4_delivery421324434, odd4_delivery42133213, odd4_delivery42133111, odd4_delivery42133132, odd4_delivery42133313, odd4_delivery42133122, odd4_delivery4213244, odd4_delivery42133121, odd4_delivery421324432, odd4_delivery42133214, odd4_delivery42133314, odd4_delivery42133141, odd4_delivery42133112, odd4_delivery421331, odd4_delivery42133123, odd4_delivery4213324, odd4_delivery42132443, odd4_delivery42133134, odd4_delivery42132444, odd4_delivery42133142, odd4_delivery42133133, odd4_delivery4213312, odd4_delivery421333142, odd4_delivery42133131, odd4_delivery4213323, odd4_delivery421332, odd4_delivery421331244, odd4_delivery4213331432, odd4_delivery421324431, odd4_delivery4213331434, odd4_delivery42133143, odd4_delivery4213331431, odd4_delivery421333144, odd4_delivery42133113, odd4_delivery42133144, odd4_delivery4213331433, odd4_delivery421331141, odd4_delivery42132442, odd4_delivery421333, odd4_delivery421333143, odd4_delivery4213311, odd4_delivery42133211, odd4_delivery4213322, odd4_delivery42133212, odd4_delivery421324344, odd4_delivery4213314, odd4_delivery421333141, odd4_delivery42133124, odd4_delivery42133321, odd4_delivery42134321, odd4_delivery421343142, odd4_delivery42133322, odd4_delivery421343141, odd4_delivery42134312, odd4_delivery42133331, odd4_delivery42133324, odd4_delivery421333243, odd4_delivery42133323, odd4_delivery42134314, odd4_delivery42133332, odd4_delivery421333241, odd4_delivery4213432, odd4_delivery421343, odd4_delivery421343143, odd4_delivery421333244, odd4_delivery4213333, odd4_delivery4213431, odd4_delivery421343144, odd4_delivery421333334, odd4_delivery4213334, odd4_delivery421333242, odd4_delivery42133334, odd4_delivery421334, odd4_delivery421333333, odd4_delivery4213343, odd4_delivery42133343, odd4_delivery42133344, odd4_delivery42133431, odd4_delivery42133341, odd4_delivery4213412, odd4_delivery42133342, odd4_delivery42133433, odd4_delivery4213332, odd4_delivery42133432, odd4_delivery42133434, odd4_delivery42133333, odd4_delivery4213411, odd4_delivery4213341, odd4_delivery4213342, odd4_delivery421333331, odd4_delivery42134322, odd4_delivery4213413, odd4_delivery42134, odd4_delivery421341, odd4_delivery4213412214, odd4_delivery4213412212, odd4_delivery421333332, odd4_delivery42134122, odd4_delivery4213344, odd4_delivery42134123, odd4_delivery4213412213, odd4_delivery421341222, odd4_delivery421342, odd4_delivery4213412211, odd4_delivery4213414, odd4_delivery42134313, odd4_delivery42134124, odd4_delivery421341224, odd4_delivery42134311, odd4_delivery421341223, odd4_delivery421341221, odd4_delivery42134121, odd4_delivery42134324, odd4_delivery421343241, odd4_delivery421343243, odd4_delivery421344, odd4_delivery42134334, odd4_delivery42134323, odd4_delivery4213433, odd4_delivery421343244, odd4_delivery421343242, odd4_delivery4213442, odd4_delivery42134422, odd4_delivery4213444, odd4_delivery42134333, odd4_delivery42134332, odd4_delivery4213441, odd4_delivery42134424, odd4_delivery4213443, odd4_delivery42134331, odd4_delivery42134421, odd4_delivery4213434, odd4_delivery42134423]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      GROUP: ${{ matrix.group }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: '3'
+      MALLOC_ARENA_MAX: '2'
+    defaults:
+      run:
+        shell: bash
+        working-directory: checkpoints/q7-terminal
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-terminal
+      - name: Verify checkpoint and install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/q7"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          sha256sum --check SHA256SUMS
+          sha256sum --check candidates.sha256
+          df -h "$WORK"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | tee "$WORK/version.log"
+      - name: Probe the pinned Mathlib cache and verify a small module
+        timeout-minutes: 12
+        run: bash check-leaves.sh probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Fetch the full cache and require Lake readiness
+        timeout-minutes: 25
+        run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+      - name: Check each candidate with the official OMA client
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export LEAN_NUM_THREADS=1
+          failed=0
+          IFS=+ read -ra candidates <<< "$GROUP"
+          for GROUP in "${candidates[@]}"; do
+            [[ "$GROUP" =~ ^[a-z0-9_]+$ ]] || exit 64
+            export GROUP
+            echo "Q7_BEGIN $GROUP"
+            rc=0
+            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash cap3.sh 2>&1 | tee "$WORK/03-$GROUP.log" || rc=$?
+            echo "Q7_END $GROUP $rc"
+            if (( rc != 0 )); then failed=1; fi
+          done
+          exit "$failed"
+      - name: Save readiness results, logs and verdicts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-terminal-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7/*.log
+            ${{ runner.temp }}/q7/result.*/*.log
+            ${{ runner.temp }}/q7/result.*/*/*.json
+            ${{ runner.temp }}/q7/result.*/*/*.log
+            ${{ runner.temp }}/q7/result.*/*/checked.sha256
+            ${{ runner.temp }}/q7/result.*/*/tests/*.json
+            ${{ runner.temp }}/q7/result.*/*/tests/identifier
+            ${{ runner.temp }}/q7/result.*/*/tests/candidate
