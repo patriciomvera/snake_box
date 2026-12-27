@@ -1,0 +1,7 @@
+# Juanito C7 rapid-batch receipt reconciliation
+
+Two new public commits yield 29 accepted terminal source/target receipts (14 + 15), all 261 committed source/evidence file SHA-256s match, exact official checker `26b4f6bc`/Lean4.33.1, guard and permitted axioms verified. The driver still does not emit actual staged-input SHA values; `ancestors.json` names match exact registered lineage but do not prove bytes. Hence the strict historical 519 source+ancestor variants remain unchanged; 43 later terminal source/target receipts (4+10+14+15) are kept separately pending explicit hash attestation. No original credit claimed.
+
+New whole-parent-ready groups (all actual terminal descendants accepted source+target, pending input hashes and parent check): `214112`, `214342` (one parent each; dedicated workflow already sent by root) and `214344`, `2142321`, `2142322` (one each; `214232` itself previously accepted). `214122123` is a direct terminal accepted source/target; no additional parent check needed. `214321211` and `214122122` still lack terminal descendants; do not dispatch speculative internal parents.
+
+`MONITOR-SUMMARY.json` pins exact source and all ancestor SHA manifests for verified actual parent-source packages, plus known readiness and previous queue audit. `*-RECEIPTS.json` contains exact source/target/verdict digests and expected staged SHA, not raw proof payload. No checker changes, no new proof search, no local notebook access, no audit dispatch.
