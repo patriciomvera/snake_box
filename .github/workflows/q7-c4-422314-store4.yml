@@ -1,0 +1,77 @@
+# Verify the single remaining exact 42231 leaf with unchanged pinned checker.
+name: Q7 C4 exact final 42231 422314 Store4
+on:
+  push:
+    branches: [checkpoint/c4-422314-store4]
+    paths: [.github/workflows/q7-c4-422314-store4.yml]
+permissions:
+  contents: read
+jobs:
+  exact-final-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 3e75042c97c91e72abbaea71fd3200f126675244
+          sparse-checkout: |
+            checkpoints/q7-c4-422314-store4
+          persist-credentials: false
+      - name: Verify immutable source manifest and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'checkpoints/q7-c4-422314-store4'
+          printf '%s  %s\n' 'a0aeec24bd734aaa8b7044cb5e6fa31e40e265663e27bcecbc275adf89c1cef4' SHA256SUMS | sha256sum -c -
+          sha256sum --quiet -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact pinned cache readiness and unchanged checker
+        shell: bash
+        env:
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          pkg="$PWD/checkpoints/q7-c4-422314-store4"
+          work="$RUNNER_TEMP/q7-c4-final"
+          mkdir "$work"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash -euo pipefail -c '
+            bash "$1/check-leaves.sh" probe "$2"
+            bash "$1/check-leaves.sh" warm "$2"
+            GROUP=odd4_delivery422314 bash "$1/check-leaves.sh" check "$2"
+          ' _ "$pkg" "$work" 2>&1 | tee "$RUNNER_TEMP/q7-c4-final.log"
+      - name: Exact raw acceptance evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          find "$RUNNER_TEMP/q7-c4-final" -name checked.sha256 -print | while IFS= read -r f; do
+            cd "$(dirname "$f")"
+            sha256sum -c checked.sha256
+            for x in checked.sha256 check.log lint.log verdict.json tests/{identifier,ancestors.json,lint.json,lineage.json}; do
+              printf 'Q7_RAW %s ' "$x"
+              gzip -n -c "$x" | base64 -w0
+              printf '\n'
+            done
+          done
+      - name: Save exact verdict and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c4-422314-store4-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-c4-final.log
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/checked.sha256
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/check.log
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/lint.log
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/verdict.json
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/tests/identifier
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/tests/ancestors.json
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/tests/lint.json
+            ${{ runner.temp }}/q7-c4-final/result.*/odd4_delivery422314/tests/lineage.json
