@@ -52,7 +52,10 @@ vbytes=v.read_bytes();j=json.loads(vbytes);log=j.get('log','')
 guard='OMA guard: ok' in log
 ax=re.search(r"depends on axioms:\s*\[([^\]]*)\]",log)
 axioms=sorted(s.strip() for s in ax.group(1).split(',') if s.strip()) if ax else []
-summary={'group':g,'checker_exit':rc,'verdict':j.get('verdict'),'ok':j.get('ok'),'guard':guard,'axioms':axioms,'verdict_sha256':hashlib.sha256(vbytes).hexdigest()}
+case=json.load(open('cases.json'))[g]
+source_sha=hashlib.sha256(pathlib.Path(case['file']).read_bytes()).hexdigest()
+assert source_sha==case['sha256']
+summary={'group':g,'source_sha256':source_sha,'checker_exit':rc,'verdict':j.get('verdict'),'ok':j.get('ok'),'guard':guard,'axioms':axioms,'verdict_sha256':hashlib.sha256(vbytes).hexdigest()}
 (d/'summary.json').write_text(json.dumps(summary,sort_keys=True)+'\n')
 print('Q7_VERDICT '+json.dumps(summary,sort_keys=True))
 for p in ['verdict.json','checked.sha256','check.log','lint.log','tests/lint.json','tests/ancestors.json','tests/lineage.json','tests/identifier']:
@@ -62,7 +65,10 @@ for p in ['verdict.json','checked.sha256','check.log','lint.log','tests/lint.jso
 # All chunks bounded under 4 KiB, reconstruct by group order and check full verdict SHA.
 b=base64.b64encode(gzip.compress(vbytes,mtime=0)).decode();parts=[b[i:i+2800] for i in range(0,len(b),2800)]
 for i,s in enumerate(parts,1):print(f'Q7_RECEIPT {g} {i}/{len(parts)} {s}')
-if not (rc==0 and j.get('verdict')=='accepted' and j.get('ok') and guard and set(axioms)=={'propext','Classical.choice','Quot.sound'}):sys.exit(1)
+receipt_ok=False
+if (d/'checked.sha256').exists():
+ receipt_ok=all(hashlib.sha256((d/n).read_bytes()).hexdigest()==h for h,n in (x.split(None,1) for x in (d/'checked.sha256').read_text().splitlines()))
+if not (rc==0 and j.get('verdict')=='accepted' and j.get('ok') and guard and ax is not None and set(axioms)<={'propext','Classical.choice','Quot.sound'} and receipt_ok):sys.exit(1)
 PY
   receipt_rc=$?
   set -e
@@ -106,7 +112,7 @@ for f in files:print('Q7_FINAL '+f.read_text().strip())
 buf=io.BytesIO()
 with tarfile.open(fileobj=buf,mode='w') as t:
  for d in sorted(x for x in p.iterdir() if x.is_dir()):
-  for n in ['summary.json','verdict.json','checked.sha256','tests/lint.json','tests/ancestors.json','tests/lineage.json','tests/identifier']:
+  for n in ['summary.json','verdict.json','checked.sha256','check.log','lint.log','tests/lint.json','tests/ancestors.json','tests/lineage.json','tests/identifier']:
    f=d/n
    if f.is_file():t.add(f,arcname=str(f.relative_to(p)),recursive=False)
 arc=gzip.compress(buf.getvalue(),mtime=0);s=base64.b64encode(arc).decode()
