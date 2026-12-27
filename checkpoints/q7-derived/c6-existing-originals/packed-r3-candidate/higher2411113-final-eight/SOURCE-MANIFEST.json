@@ -1,0 +1,60 @@
+[
+  {
+    "k": "pair6_delivery241111311112",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+    "body": "\u2200 (z : Fin 52 \u2192 Bool \u00d7 Fin 64) (w d : List Nat), (Function.Injective z \u2227\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2227\n (z 0).1=(z 51).1 \u2227 w.Nodup \u2227 d.Nodup \u2227 w.length=46 \u2227 d.length=6 \u2227\n (\u2200 x,x \u2208 w \u2194 \u2203 i,(z i).2.val=x) \u2227\n (\u2200 x,x \u2208 d \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2227\n (\u2200 x \u2208 d,w.countP (fun y => [1,2,4,8,16,32].contains (x ^^^ y)) \u2264 2) \u2227\n (\u2200 b : Bool, ((List.range 64).filter fun x => !w.contains x).countP\n   (fun x => (((List.range 6).countP x.testBit % 2 == 1) == b)) = 9) \u2227\n ([0,12,48,7] : List Nat) \u2286 d) \u2192\n let f := fun n : Nat => if n \u2264 128 then\n  \u2203 i, (z i).2.val=(n-1)%64 \u2227 (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64\n else if n \u2264 192 then n-129=(z 0).2.val \u2228 n-129=(z 51).2.val else n-193 \u2208 d\n let g := f\n f 27 \u2192 \u2200 m \u2208 ([24209337415480725628936] : List Nat), Nat.rec (motive := fun _ => Nat \u2192 Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then \u00acg (v%2048/2) else g (v%2048/2)) \u2192 r (v/2048)) 40 m",
+    "clauses": [
+      [
+        -27,
+        4,
+        -38,
+        44,
+        52,
+        -97,
+        100,
+        164
+      ]
+    ],
+    "sourceBytes": 359839,
+    "sha256": "a3efa49bb25f0909466860302aa846d38da4f1cb683a66588590000ae012fbed",
+    "units": 53
+  },
+  {
+    "k": "pair6_delivery241111311113",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3",
+    "body": "\u2200 (z : Fin 52 \u2192 Bool \u00d7 Fin 64) (w d : List Nat), (Function.Injective z \u2227\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2227\n (z 0).1=(z 51).1 \u2227 w.Nodup \u2227 d.Nodup \u2227 w.length=46 \u2227 d.length=6 \u2227\n (\u2200 x,x \u2208 w \u2194 \u2203 i,(z i).2.val=x) \u2227\n (\u2200 x,x \u2208 d \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2227\n (\u2200 x \u2208 d,w.countP (fun y => [1,2,4,8,16,32].contains (x ^^^ y)) \u2264 2) \u2227\n (\u2200 b : Bool, ((List.range 64).filter fun x => !w.contains x).countP\n   (fun x => (((List.range 6).countP x.testBit % 2 == 1) == b)) = 9) \u2227\n ([0,12,48,7] : List Nat) \u2286 d) \u2192\n let f := fun n : Nat => if n \u2264 128 then\n  \u2203 i, (z i).2.val=(n-1)%64 \u2227 (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64\n else if n \u2264 192 then n-129=(z 0).2.val \u2228 n-129=(z 51).2.val else n-193 \u2208 d\n let g := f\n \u00acf 27 \u2192 \u2200 m \u2208 ([24209337415480725628936] : List Nat), Nat.rec (motive := fun _ => Nat \u2192 Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then \u00acg (v%2048/2) else g (v%2048/2)) \u2192 r (v/2048)) 40 m",
+    "clauses": [
+      [
+        27,
+        4,
+        -38,
+        44,
+        52,
+        -97,
+        100,
+        164
+      ]
+    ],
+    "sourceBytes": 375139,
+    "sha256": "df924eb2c0c0dc9aa8c311bc21c9f043accc42628250c539271a0b38672efc21",
+    "units": 60
+  },
+  {
+    "k": "pair6_delivery2411113111112",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+    "body": "\u2200 (z : Fin 52 \u2192 Bool \u00d7 Fin 64) (w d : List Nat), (Function.Injective z \u2227\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2227\n (z 0).1=(z 51).1 \u2227 w.Nodup \u2227 d.Nodup \u2227 w.length=46 \u2227 d.length=6 \u2227\n (\u2200 x,x \u2208 w \u2194 \u2203 i,(z i).2.val=x) \u2227\n (\u2200 x,x \u2208 d \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2227\n (\u2200 x \u2208 d,w.countP (fun y => [1,2,4,8,16,32].contains (x ^^^ y)) \u2264 2) \u2227\n (\u2200 b : Bool, ((List.range 64).filter fun x => !w.contains x).countP\n   (fun x => (((List.range 6).countP x.testBit % 2 == 1) == b)) = 9) \u2227\n ([0,12,48,7] : List Nat) \u2286 d) \u2192\n let f := fun n : Nat => if n \u2264 128 then\n  \u2203 i, (z i).2.val=(n-1)%64 \u2227 (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64\n else if n \u2264 192 then n-129=(z 0).2.val \u2228 n-129=(z 51).2.val else n-193 \u2208 d\n let g := f\n f 12 \u2192 \u2200 m \u2208 ([3748811226914871] : List Nat), Nat.rec (motive := fun _ => Nat \u2192 Prop) (fun _ => False) (fun _ r v => if v=0 then False else (if v%2=0 then \u00acg (v%2048/2) else g (v%2048/2)) \u2192 r (v/2048)) 40 m",
+    "clauses": [
+      [
+        -12,
+        -27,
+        42,
+        67,
+        -97,
+        -106
+      ]
+    ],
+    "sourceBytes": 373455,
+    "sha256": "37b235290119c36838bae7bc6e0b523ba30083b4624222ac5f65c2e742325a75",
+    "units": 44
+  }
+]
