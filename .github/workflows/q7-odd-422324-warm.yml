@@ -1,0 +1,85 @@
+# Exact disjoint C4 odd 422324 child closures and required parent gates; unchanged pinned checker.
+name: Q7 C4 odd 422324 selected complete children
+on:
+  push:
+    branches:
+      - checkpoint/c4-odd-422324-warm-actions
+    paths:
+      - .github/workflows/q7-odd-422324-warm.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - batch: 422324-01
+            groups: 'odd4_delivery42232 odd4_delivery422324 odd4_delivery4223241 odd4_delivery4223242 odd4_delivery4223243 odd4_delivery4223244 odd4_delivery42232431 odd4_delivery42232432'
+          - batch: 422324-02
+            groups: 'odd4_delivery42232441 odd4_delivery42232442 odd4_delivery422324321 odd4_delivery422324322 odd4_delivery422324412 odd4_delivery422324421 odd4_delivery422324422 odd4_delivery4223243221'
+          - batch: 422324-03
+            groups: 'odd4_delivery4223243222 odd4_delivery4223244121 odd4_delivery4223244122 odd4_delivery4223244211 odd4_delivery4223244212 odd4_delivery4223244221 odd4_delivery4223244222 odd4_delivery42232432211'
+          - batch: 422324-04
+            groups: 'odd4_delivery42232432212 odd4_delivery422324322121 odd4_delivery422324322122 odd4_delivery4223243221221 odd4_delivery4223243221222 odd4_delivery4223243221223 odd4_delivery42232432212231 odd4_delivery42232432212232'
+          - batch: 422324-05
+            groups: 'odd4_delivery422324322123 odd4_delivery42232432213 odd4_delivery42232441211 odd4_delivery422324412111 odd4_delivery422324412112 odd4_delivery4223244121121 odd4_delivery4223244121122 odd4_delivery4223244121123'
+          - batch: 422324-06
+            groups: 'odd4_delivery422324412113 odd4_delivery42232441212 odd4_delivery42232441213 odd4_delivery422324412131 odd4_delivery4223244121311 odd4_delivery4223244121312 odd4_delivery4223244121313 odd4_delivery42232441213131'
+          - batch: 422324-07
+            groups: 'odd4_delivery42232441213132 odd4_delivery422324412132 odd4_delivery4223244121321 odd4_delivery4223244121322 odd4_delivery4223244121323 odd4_delivery422324412133 odd4_delivery4223244121331 odd4_delivery4223244121332'
+          - batch: 422324-08
+            groups: 'odd4_delivery42232441213321 odd4_delivery42232441213322 odd4_delivery422324412133221 odd4_delivery422324412133222 odd4_delivery42232441213323 odd4_delivery4223244121333 odd4_delivery422324412134 odd4_delivery4223244121341'
+          - batch: 422324-09
+            groups: 'odd4_delivery4223244121342 odd4_delivery4223244121343 odd4_delivery42232441214 odd4_delivery422324412141 odd4_delivery422324412142 odd4_delivery422324412143 odd4_delivery42232441221 odd4_delivery42232441222'
+          - batch: 422324-10
+            groups: 'odd4_delivery422324412221 odd4_delivery422324412222 odd4_delivery422324412223 odd4_delivery42232441223 odd4_delivery42232441224 odd4_delivery42232442111 odd4_delivery42232442112 odd4_delivery422324421121'
+          - batch: 422324-11
+            groups: 'odd4_delivery422324421122 odd4_delivery4223244211221 odd4_delivery42232442112211 odd4_delivery42232442112212 odd4_delivery4223244211222 odd4_delivery42232442112221 odd4_delivery42232442112222 odd4_delivery4223244211223'
+          - batch: 422324-12
+            groups: 'odd4_delivery4223244211224 odd4_delivery422324421123 odd4_delivery422324421124 odd4_delivery4223244211241 odd4_delivery4223244211242 odd4_delivery42232442113 odd4_delivery42232442121 odd4_delivery42232442122'
+          - batch: 422324-13
+            groups: 'odd4_delivery42232442123'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Verify exact public runner and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/4f735ae3f4255c9d452e2355a652120cce956f75/checkpoints/q7-derived/odd422-submission/run-public.sh' -o "$RUNNER_TEMP/verify-42232.sh"
+          printf '%s  %s\n' 'f0e6ff3abd130e220870e2bcf2e4d067822ce9682c07fb4f82145921aaefc360' "$RUNNER_TEMP/verify-42232.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact groups with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery42232[1-4]*$ ]] || exit 64; done
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-42232.sh" 42232 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/42232.log"
+      - name: Save complete per-group verdicts, logs and hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-odd-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/42232.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
