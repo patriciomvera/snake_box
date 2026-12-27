@@ -8,7 +8,7 @@
 - Leaves (proofs): **1399 / 2790** accepted (1095 Juanito Store4 + 304 pre-existing R149/sweep); **1391** remaining.
 - Internal reductions: **509 / 933** accepted (all verified against exact PKG SHA-256 and checker `26b4f6bc` are included in this directory); **424** remaining.
 - Leaf-closed internal reductions still needing official checker verdicts: **17**.
-- Subtrees closed as full chains (root to leaves): **25**.
+- Subtrees closed as full chains (root to leaves): **27**.
 - Note on `vseven_delivery21433121`: Published as a direct leaf proof in c7/vseven_delivery21433121, whereas in PKG commit e79ea292 cases.json it is split as a 4-way reduction with 4 child leaves; NOT counted as an accepted reduction here.
 
 ## C7.H2.H2 Summary
@@ -55,3 +55,5 @@
 | `vseven_delivery214233` | 115/115 | 38/38 | **YES (100%)** | 0 |
 | `vseven_delivery214341` | 163/163 | 54/54 | **YES (100%)** | 0 |
 | `vseven_delivery21434` | 223/223 | 74/74 | **YES (100%)** | 0 |
+| `vseven_delivery21433` | 283/283 | 93/94 | **YES (100%)** | 0 |
+| `vseven_delivery2143` | 556/556 | 184/185 | **YES (100%)** | 0 |
