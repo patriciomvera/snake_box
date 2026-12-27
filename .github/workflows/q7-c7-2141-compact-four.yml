@@ -1,0 +1,47 @@
+name: Q7 C7 2141 exact four failed-only compact gates
+on:
+  push:
+    branches:
+      - checkpoint/c7-2141-final-ordinary
+    paths:
+      - .github/workflows/q7-c7-2141-compact-four.yml
+permissions:
+  contents: read
+jobs:
+  verify-four-compact-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/962f262a843dac0de76ca55bd093bb0077c510d7/checkpoints/q7-derived/c7-2141-final-ordinary/run-single-leaf-failed-only.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' 'f6f795ebd0bee1716b176fa77ad1ff4244f36cd79b7b5ce9728f5e125af33f66' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" compact vseven_delivery21414131221 vseven_delivery21414131222 vseven_delivery21414131223 vseven_delivery2141413222 2>&1 | tee "$RUNNER_TEMP/2141-ordinary.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: c7-2141-compact-four-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/2141-ordinary.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/checked.sha256
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/check.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/lint.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/verdict.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/metrics.txt
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/identifier
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/ancestors.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/lint.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/lineage.json
