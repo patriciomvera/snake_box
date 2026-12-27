@@ -1,0 +1,7 @@
+# Final batch exact public source audit
+
+The cloud execution environment became unavailable; this read-only audit was completed in-memory using GitHub file contents and independently computed SHA-256 digests against the committed SHA256SUMS. All 108 files for the 12 newly published terminal cases matched, and all 12 source/target accepted verdicts, guard, three permitted axioms, official checker object manifest, and complete exact staged ancestor names matched. Actual staged-input SHA values still not exported.
+
+Two genuine terminal-covered first-unaccepted parent boundaries are ready for their own official check: 214122122 and 2143211. The exact current e79 reduction files and all staged ancestor public sources were fetched and individually SHA-verified: 16 unique files, 94,041 bytes. No previous accepted matching parent and no match in the 26 available queued workflow matrices. Earlier 2143211 historical workflow source was a DIFFERENT direct proof SHA 102ba31d...; the new reduction did not exist in that old checkout. No inappropriate retry.
+
+The exact two parent case manifest and source/ancestor hashes are included here. All actual terminal proof source/target receipts in this batch are recorded separately pending staged-input SHA attestation. No original-ledger credit, no new checker run, no dispatch, no incomplete 214321211 parent targeting. Earlier two batches and strict historical 519 records remain unchanged.
