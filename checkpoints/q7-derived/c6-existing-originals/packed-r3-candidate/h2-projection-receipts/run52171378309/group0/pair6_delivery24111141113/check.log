@@ -1,0 +1,41 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.27 prepare=0.10 stage=0.72 build=8.32 lean=35.98 audit=0.06 total=45.45
+REJECTED: does not compile
+OMASubmission_7285.lean:1722:48: error: unexpected token ')'; expected term
+OMASubmission_7285.lean:1733:13: error: unexpected token ')'; expected term
+OMASubmission_7285.lean:1742:30: error: unexpected token ')'; expected term
+OMASubmission_7285.lean:1949:47: error: No goals to be solved
+OMASubmission_7285.lean:3080:11: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_7285.lean:3083:10: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_7285.lean:3084:18: warning: Variable name `sign` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sign
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_7285.lean:3104:11: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_7285.lean:3183:10: error: Unknown identifier `chooseC`
+OMASubmission_7285.lean:3186:10: error: Unknown identifier `chooseC`
+OMASubmission_7285.lean:3189:10: error: Unknown identifier `adjacentC`
+OMASubmission_7285.lean:3192:10: error: Unknown identifier `adjacentC`
+OMASubmission_7285.lean:3195:10: error: Unknown identifier `differentC`
+OMASubmission_7285.lean:3198:10: error: Unknown identifier `differentC`
+OMA guard: ok
+OMA_AUDIT_36a5175e3f12f72076c56801f5ef912b
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Client exit 1
