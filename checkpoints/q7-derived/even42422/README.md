@@ -1,8 +1,28 @@
-# C4.H2.H1 public source checkpoint
+# C4.H2.H1 complete source manifest
 
-This is an incomplete candidate tree. No original verdict is claimed. The public base at 6f39e211a548f5ba7f2eae0bb2ba43e34f385ee6 and emergency tree 3d5caac8dad21c2e032af909942204c6773dc4e9 retain their exact files. The membership package covers every missing child of the 000356 and 112256 branches. Each entry passed the pinned source linter. The longest membership chain also passed the staged ancestor validator. All full checker verdicts remain separate.
+The original has a complete candidate source tree at f9a7c8eb3b70ddf8307c4ad54dbd7913ab89fad8. Official acceptance is pending. The dependency audit starts from the registered original and rejects disconnected sources, inconsistent ancestor hashes, or a missing child. A source-complete manifest does not establish a kernel verdict.
 
-Run `python3 checkpoints/q7-derived/even42422/assemble.py "$(git rev-parse HEAD)"` from a checkout of the source branch to reconstruct the ordered dependency digests. To reproduce the saved index byte for byte, pass the revision in index.json. A chain starts at the SHA-256 of the ordered binary parent digests. Each subsequent value hashes the preceding chain digest followed by the source digest, both binary. All declared dependencies, blob identities, file names and premise counts must match. The 42422442 coverage subtree has complete sources in checkpoints/q7-even-42422-42422442. Run python3 restore-index.py there before checking SHA256SUMS and invoking the original runner. The pending folder contains historical source prefixes only. The sealed package supersedes its corresponding prefix. The pending folder is excluded from original closure. Each pending JSONL record binds source to target and gives the additional ancestor digests after the common 4242244 parent. Retain the registered parent import unchanged. Only genuine reductions introduce hypotheses. Shared ancestor helpers are proved theorems.
+The public base at 6f39e211a548f5ba7f2eae0bb2ba43e34f385ee6 and emergency tree 3d5caac8dad21c2e032af909942204c6773dc4e9 retain their exact files. The membership package covers every missing child of the 000356 and 112256 branches. Each entry passed the pinned source linter. The longest membership chain also passed the staged ancestor validator. All full checker verdicts remain separate.
+
+Run `python3 checkpoints/q7-derived/even42422/assemble.py "$(git rev-parse HEAD)"` from a checkout of the source branch to reconstruct the ordered dependency digests. To reproduce the saved index byte for byte, pass the revision in index.json. A chain starts at the SHA-256 of the ordered binary parent digests. Each subsequent value hashes the preceding chain digest followed by the source digest, both binary. All declared dependencies, blob identities, file names and premise counts must match. 
+## Reproduce the manifest
+
+From the repository root with the source revision available, run
+
+    python3 checkpoints/q7-derived/even42422/assemble.py f9a7c8eb3b70ddf8307c4ad54dbd7913ab89fad8 > /tmp/even-index.json
+    cmp /tmp/even-index.json checkpoints/q7-derived/even42422/index.json
+
+The index SHA-256 is 4186dc5abfe3a07119cd78479b0b3ae9826fd37415f88fe7fd3c5c53f592b450. Each node gives its package, source hash, ordered ancestry digest including the candidate, and direct arity. Match published receipts on the exact source, ordered input digests and checker pin before scheduling any further verification. An accepted reduction alone still requires its children.
+
+## Check a selected candidate
+
+Use the package paths in index.json. In each of checkpoints/q7-even-42422-42422442, checkpoints/q7-even-42422-42422443 and checkpoints/q7-even-42422-42422444 run `python3 restore-index.py` before checking SHA256SUMS. Restoration of all three archives of JSON metadata was tested and matched the unsplit originals byte for byte. The historical pending directory is superseded by the sealed packages and excluded from the index.
+
+For a candidate with no existing or active receipt, enter its package and set GROUP to its full registered key. The runner requires a dedicated clean FC checkout pinned to 9097e2f90e66d2f6244209cb1c07f7120d17ec53 with warm dependencies. For example, after reconciling the queue, the invocation for the first coverage reduction is
+
+    GROUP=even4_delivery42422442 bash check-leaves.sh check /path/to/dedicated-work
+
+The newly converted membership and coverage sources total 12,312,348,555 bytes. The largest file is 524,281 bytes. Every newly converted candidate passed the pinned source linter. The deepest chain in each package passed staged ancestry validation. No new paid checks were dispatched. Use a sparse checkout for individual packages. Preserve the accepted source chain and share only proved helper theorems in genuine ancestor reductions.
 
 ## Conversion
 
