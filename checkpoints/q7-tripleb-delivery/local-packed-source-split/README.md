@@ -1,0 +1,7 @@
+# Deterministic packed source occupancy split (provisional)
+
+This Python-only adapter decodes the already emitted TripleB exact packedGroup source and reconstructs its local binary resolution DAG, checks masks and actual pivots, and uses only resolution consequences already represented in the source to derive two genuine exhaustive occupancy cases. Original root bank and physical premises are preserved byte-exact. It emits new source-only reduction and children with actual masks, packed-token bounds and exact replay roundtrip. No SAT or new path search; no external private trace bank or arbitrary imports.
+
+**Static validity only; not yet kernel/checker accepted.** Tested input immutable 8b6f36022cb94c72b99b5f2dc8bdc34255fb519a source SHA7ab707031aac63ec4fa893ac165fb8cd8bc8551abfd52a3fcd88b0958c5c02c7, exact original 36,306 steps (max slot3,723), both child programs replay mask exact, 21,716/21,541 steps with max slots1,929/1,942 and 392,668/391,539 bytes, pinned static linter passes all3. Valid only for exact TripleB physical source/ReplayFast grammar and literal occupancy premise form. Verify every new source and ancestor SHA and unchanged official checker before claiming acceptance.
+
+Usage: `python split.py ORIGINAL_LEAF.lean EXACT_PARENT.lean ORIGINAL_TARGET OUTPUTDIR EXPECTED_STEPS EXPECTED_SLOT`. Do not run a duplicate of an active or accepted target. Whole-tree converter pending full static scan.
