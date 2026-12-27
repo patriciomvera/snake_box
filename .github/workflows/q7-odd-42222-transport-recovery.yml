@@ -1,0 +1,108 @@
+# Exact setup-only failed 42222 groups. Transport replaced, checker unchanged.
+name: Q7 C4 odd 42222 exact transport-only recovery
+on:
+  push:
+    branches:
+      - checkpoint/c4-odd-42222-transport-recovery
+    paths:
+      - .github/workflows/q7-odd-42222-transport-recovery.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: retry-04
+            groups: 'odd4_delivery422222211121112 odd4_delivery4222222111211121 odd4_delivery4222222111211122 odd4_delivery422222211121113 odd4_delivery42222221112112 odd4_delivery422222211121121 odd4_delivery4222222111211211 odd4_delivery4222222111211212'
+          - batch: retry-07
+            groups: 'odd4_delivery4222222111212313 odd4_delivery422222211121232 odd4_delivery422222211121233 odd4_delivery42222221112124 odd4_delivery422222211121241 odd4_delivery422222211121242 odd4_delivery4222222111213 odd4_delivery42222221112131'
+          - batch: retry-14
+            groups: 'odd4_delivery4222222111314 odd4_delivery42222221113141 odd4_delivery42222221113142 odd4_delivery422222211131421 odd4_delivery422222211131422 odd4_delivery42222221113143 odd4_delivery422222211132 odd4_delivery4222222111321'
+          - batch: retry-17
+            groups: 'odd4_delivery4222222112211 odd4_delivery4222222112212 odd4_delivery422222211222 odd4_delivery4222222112221 odd4_delivery4222222112222 odd4_delivery422222211223 odd4_delivery422222211224 odd4_delivery42222221123'
+          - batch: retry-20
+            groups: 'odd4_delivery4222223 odd4_delivery42222231 odd4_delivery422222311 odd4_delivery4222223111 odd4_delivery42222231111 odd4_delivery42222231112 odd4_delivery422222311121 odd4_delivery422222311122'
+          - batch: retry-47
+            groups: 'odd4_delivery42222442111 odd4_delivery42222442112 odd4_delivery422224421121 odd4_delivery4222244211211 odd4_delivery4222244211212 odd4_delivery42222442112121 odd4_delivery422224421121211 odd4_delivery422224421121212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact immutable recovery source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42222-recovery
+      - name: Checkout pinned upstream OMA objects without raw URL transport
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 26b4f6bc54ca49aa93a9f51111849daac01d9519
+          path: q7-oma
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma.sh
+            /tools/check.sh
+            /tools/oma_guard.lean
+            /tools/oma_stage.lean
+            /tools/lint.py
+            /tools/oma_audit.lean
+            /tools/large_proofs.txt
+            /data/catalog.json
+            /data/twins.json
+            /reductions/SnakeInBox.snake_small_dimensions.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean
+            /.gitignore
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean
+      - name: Verify exact transport adapter and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' '254822e1bbc2965312c8fd78841a286e38389db982a709140eb8e1af49ec3fea' run-local.sh '3615fc5b3cf9aab2035978aa9236ea07d4a92c6750b91cf4d023b12fc1cc1b2c' SHA256SUMS | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact failed groups with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery42222[1-4]*$ ]] || exit 64; done
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42222-recovery"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" 42222 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/42222-recovery.log"
+      - name: Preserve complete per-target checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-odd-42222-recovery-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/42222-recovery.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
