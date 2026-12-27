@@ -1,0 +1,108 @@
+{
+  "root": "4211",
+  "sourceIndex": "f57717e87b38c2589e769ca82819b6aa36dcd2ff",
+  "sourceRevision": "f36412c5a8a97957d014da20e80bc5e99809e87f",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "before": {
+    "registered": 208,
+    "codespace": 4,
+    "native": 1
+  },
+  "newExactRunRows": 132,
+  "newUnique": 224,
+  "overlap": 1,
+  "prior42113": {
+    "nodes": 93,
+    "evidenceCommit": "29ebcc6d3cbfab68802026976a3a1236839e5168"
+  },
+  "actualAccepted": 437,
+  "recursiveVisited": 437,
+  "missingChildren": [],
+  "closure": true,
+  "workflowAudit": {
+    "42112": {
+      "workflow_blob": "7efa0df5c5f3e6aa831be9731386bc1e17104f41",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      }
+    },
+    "42114": {
+      "workflow_blob": "787f2e092203a52184c152087de9437d9c1606e0",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      }
+    },
+    "421114": {
+      "workflow_blob": "bb9ba74be85f2f2563eb318aaf49087e16291e4c",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      }
+    },
+    "42111344134": {
+      "workflow_blob": "b2679922396aa63d708635b5f8a145f7486251d2",
+      "step": "Check each candidate with the official OMA client\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: |\n          export LEAN_NUM_THREADS=1\n          failed=0\n          IFS=+ read -ra candidates <<< \"$GROUP\"\n          for GROUP in \"${candidates[@]}\"; do\n            [[ \"$GROUP\" =~ ^[a-z0-9_]+$ ]] || exit 64\n            export GROUP\n            echo \"Q7_BEGIN $GROUP\"\n            rc=0\n            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" bash cap3.sh 2>&1 | tee \"$WORK/03-$GROUP.log\" || rc=$?\n            echo \"Q7_END $GROUP $rc\"\n            if (( rc != 0 )); then failed=1; fi\n          done\n          exit \"$failed\"\n      - name: ",
+      "helper_blobs": {
+        "check-leaves.sh": "5c7b16e37bcdfba1dc6d3637f74d648098db9e4e",
+        "validate.py": "79be3f848b958345788aa578c16d87b35f525157",
+        "oma-main.txt": "e82006c75e9c9eec081a9c769e98fcbe45d694f5",
+        "oma-objects.txt": "9b9b7754d863e74876bc20419ef927c20a05b608",
+        "cap3.sh": "dfb574896cb81e22cd51dbeb8826ee0b3c557fd7"
+      }
+    }
+  },
+  "priorEvidenceRefs": {
+    "codespace": "3580c9ecfbd17ac55d4734e0942aa0e7839991b6",
+    "native": "5e71824b8f3b4de3c5c828579f1715afeb20b349",
+    "registered": "f36412c5a8a97957d014da20e80bc5e99809e87f",
+    "subtree4214": "03add3d9870f796d427a715b33661699e0723a43"
+  },
+  "newRunEvidence": {
+    "42112": {
+      "run": 51969828692,
+      "head": "5357cee36088d0b43dfe135f175e78165796d9be",
+      "attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "n": 77
+    },
+    "42114": {
+      "run": 51968956593,
+      "head": "89be132d1ae8cb0ce67fe2a7b0368e1a1afa50ac",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "n": 37
+    },
+    "421114": {
+      "run": 51968703710,
+      "head": "27ca60a90d688b212711968e14d1602ecac46966",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "n": 17
+    },
+    "42111344134": {
+      "run": 51965046686,
+      "head": "f8e971c8a1e314933306240b42cd334ab4b7659c",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "n": 1
+    }
+  }
+}
