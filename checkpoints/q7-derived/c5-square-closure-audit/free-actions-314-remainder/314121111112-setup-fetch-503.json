@@ -1,0 +1,32 @@
+{
+  "key": "square5_delivery314121111112",
+  "job": 161322029672,
+  "run": 52169811783,
+  "workflowRef": "905c3f19f6b26987658a0bfa47ef2e989623d917",
+  "manifest": {
+    "ref": "187c7f06323d574be54a0959fbd3324013678c18",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json",
+    "sha": "392c6a2604a599fb907d2185858e8743ccbdb72117e62626a227a2383797a318"
+  },
+  "source": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+    "originalSourceSHA": "a45427df999b89bef2aef6f348226c02b0196e530b7b966ded823b56f9203f03",
+    "actualSourceSHA": "8cbc7e2bd8910dcb24a8f9cd2c56837995c5dcfc09a957c3b0b5ced98e0d33df",
+    "actualAncestorDigest": "5ab048c9a96e976476b838f8dd4b67dcc2d92c25caa16bf044e5fb31380239c2",
+    "subgoals": 0,
+    "steps": 14896,
+    "bytes": 342900
+  },
+  "classification": "setup fetch HTTP503 closure-manifest.json; no Lean/kernel/verdict",
+  "logSHA": "9dfb179e9150136d9bda716fa9b6172d02a3ef5a036adf5c42766cdfb5bcc74a",
+  "exactRelevantLines": [
+    "2026-12-27T21:01:25.9565056Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:01:26.9663677Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:01:28.9777647Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:01:32.9910119Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:01:33.0937444Z Traceback (most recent call last):",
+    "2026-12-27T21:01:33.0950506Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T21:01:33.0956373Z subprocess.CalledProcessError: Command '['curl', '--proto', '=https', '--retry', '3', '--retry-all-errors', '--max-time', '120', '-fsSL', 'https://raw.githubusercontent.com/patriciomvera/snake_box/187c7f06323d574be54a0959fbd3324013678c18/checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json', '-o', '/home/runner/work/_temp/closure-manifest.json']' returned non-zero exit status 22.",
+    "2026-12-27T21:01:33.1111604Z ##[error]Process completed with exit code 1."
+  ]
+}
