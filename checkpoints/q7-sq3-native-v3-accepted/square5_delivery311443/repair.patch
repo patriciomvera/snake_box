@@ -1,0 +1,371 @@
+--- original/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H3.lean
++++ corrected/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H3.lean
+@@ -689,19 +689,35 @@
+     constructor <;> (repeat' split) <;> omega
+   · split <;> unfold word tailCode <;> constructor <;> (repeat' split) <;> omega
+ end Replay.Compact
+-namespace Q7.FiveReach.Reuse27
+-open CertFive Wedge Replay
++namespace Replay.Compact
++
+ def leaf (v : Nat) : Replay.Store := .tip (Replay.readBits 40 v)
+-set_option maxRecDepth 65536 in
+-set_option maxHeartbeats 90000000 in
+-
+-theorem b {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 21] ⊆ d) (fit : Wedge.Fifth.Fits [0, 12, 48, 21] [7, 11, 22, 24, 25, 26, 41, 42, 60] d) : Claims (total t p d) (leaf 16643981331) :=
+-  (jointC h 8 0 59 0 (by decide))
+-set_option maxRecDepth 65536 in
+-set_option maxHeartbeats 90000000 in
+-
+-def s0 : Store := (leaf 16643981331)
+-set_option maxRecDepth 65536 in
++
++def revLow : Nat → Nat → Nat → Nat
++ | 0,_,acc => acc
++ | n+1,v,acc => revLow n (v/2) (2*acc+v%2)
++def heapKey (i : Nat) : Nat := 2^(i.log2) + revLow (i.log2) i 0
++
++def runHeap : Nat → Replay.Store → Nat → Nat → Replay.Store
++ | 0,s,_,_ => s
++ | n+1,s,i,c =>
++   let w := word i c
++   let a := Replay.get s (heapKey (w%32768))
++   let b := Replay.get s (heapKey ((w/32768)%32768))
++   runHeap n (Replay.put 15 s (heapKey i) (Replay.combine a b)) (i+1) (tailCode c)
++
++theorem runHeap_sound {f : Nat → Bool} (n : Nat) {s : Replay.Store} (h : Replay.Good f s) (i c : Nat) :
++    Replay.Good f (runHeap n s i c) := by
++  induction n generalizing s i c with
++  | zero => exact h
++  | succ n ih => exact ih (Replay.insert 15 h (heapKey i) (Replay.sound (h _) (h _))) _ _
++
++def run (s : Replay.Store) (i c n k : Nat) : Nat := Replay.get (runHeap n s i c) (heapKey k)
++theorem run_sound (f : Nat → Bool) (s : Replay.Store) (i c n k : Nat) (h : Replay.Claims f s) :
++    Replay.Sat f (run s i c n k) :=
++  (runHeap_sound n (Replay.init h) i c) (heapKey k)
++end Replay.Compact
++
+ namespace CertH5
+ def Valid (f : Nat → Bool) (c : Nat) : Prop :=
+   ∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)
+@@ -727,9 +743,9 @@
+   simp at hk
+ end CertH5
+ namespace Q7.OrbitH5
+-open Wedge Higher
+-set_option maxHeartbeats 5000000
+-set_option maxRecDepth 4096
++open Wedge
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ private theorem subsetCount (s w : List Nat) (p : Nat → Bool) (ns : s.Nodup) :
+     (s.filter w.contains).countP p ≤ w.countP p := by
+   simp only [List.countP_eq_length_filter]
+@@ -740,15 +756,29 @@
+   exact ⟨hx.1.2,hx.2⟩
+ 
+ 
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def columns (b : Bool) := (List.range 64).filter (fun x => odd6 x == b)
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def missing (w l : List Nat) := (l.filter (fun x => !w.contains x)).length
+ 
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def mult (z : Nat) := (adjacent 0 z).toNat + (adjacent 12 z).toNat + (adjacent 48 z).toNat + (adjacent 60 z).toNat
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def bad (w : List Nat) (z : Nat) : Bool :=
+   if w.contains z then decide (2 ≤ mult z) else decide (mult z = 0)
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def costly (w : List Nat) (z : Nat) : Bool := w.contains z && decide (3 ≤ mult z)
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def allowance : Nat := 1
+ 
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ theorem charge (w l : List Nat) :
+     l.countP (fun z => decide (0 < mult z)) + l.countP (bad w) + l.countP (costly w) ≤
+       missing w l + (l.filter w.contains).countP (adjacent 0) +
+@@ -771,10 +801,14 @@
+       simp only [a,b,c,e,decide_eq_true_eq,Bool.toNat_true,Bool.toNat_false,ite_true,
+         Bool.false_eq_true,ite_false] <;> (repeat' split) <;> omega
+ 
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ def PoolCut (w : List Nat) (_ : Bool) :=
+   (columns true).countP (bad w) + (columns true).countP (costly w) ≤ allowance
+ 
+ 
++set_option maxHeartbeats 5000000 in
++set_option maxRecDepth 4096 in
+ theorem geometry {p : Path} {w d} (h : Sheet p 5 w d)
+     (sub : [0, 12, 48, 60] ⊆ d) (b : Bool) : PoolCut w b := by
+   have nine : missing w (columns true) ≤ 9 := by
+@@ -931,12 +965,18 @@
+ open Wedge
+ namespace Q7.OrbitH5
+ open Wedge CertH5
+-set_option maxHeartbeats 1500000
+-set_option maxRecDepth 4096
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ def layer (p : Path) (i : Fin 52) : Nat := if (p i).1 = (p 0).1 then 0 else 1
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ def Seen (p : Path) (x s : Nat) := ∃ i, col p i = x ∧ layer p i = s
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ def EndAt (p : Path) (x : Nat) := col p 0 = x ∨ col p 51 = x
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ structure Physical (t : List Nat) (p : Path) : Prop where
+   ord : Good p
+   sh : Wedge.Sheet p 5 t ports
+@@ -945,13 +985,21 @@
+ 
+ variable {p : Path} {t : List Nat}
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem layer_eq (p : Path) (i j : Fin 52) : layer p i = layer p j ↔ (p i).1 = (p j).1 := by
+   unfold layer
+   cases (p i).1 <;> cases (p j).1 <;> cases (p 0).1 <;> decide
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem layer_lt (p : Path) (i : Fin 52) : layer p i < 2 := by unfold layer; split <;> decide
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem col_lt (p : Path) (i : Fin 52) : col p i < 64 := pack_lt (p i).2
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem Physical.both (h : Physical t p) (x s : Nat) (hx : x ∈ ports) (hs : s < 2) :
+     Seen p x s := by
+   obtain ⟨i,j,_,a,b,c⟩ := h.dbl x hx
+@@ -962,6 +1010,8 @@
+   · exact ⟨i,a,g⟩
+   exact ⟨j,b,by omega⟩
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem Physical.sameCol (h : Physical t p) (i j : Fin 52) (eq : col p i = col p j) (ne : i ≠ j) :
+     col p i ∈ ports := by
+   have dif : (p i).1 ≠ (p j).1 := fun e => ne (h.ord.1 (Prod.ext e (pack_injective eq)))
+@@ -973,18 +1023,26 @@
+   · exact ⟨j,i,a,eq.symm,rfl,Ne.symm dif⟩
+ 
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem Physical.endLayer (h : Physical t p) : layer p 51 = 1 := by
+   unfold layer; exact if_neg (Ne.symm h.ne)
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ def endCol (p : Path) (s : Nat) := if s=0 then col p 0 else col p 51
+ 
+ open scoped Classical
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ noncomputable def assign (p : Path) (n : Nat) : Bool := by
+   classical
+   exact decide (if n ≤ 128 then Seen p ((n-1)%64) ((n-1)/64)
+                 else if n ≤ 256 then endCol p ((n-129)/64) = (n-129)%64
+                 else ∃ s i, s < 2 ∧ i < 6 ∧ digit (endCol p s) s i = n)
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem cell {x s : Nat} (hx : x < 64) (hs : s < 2) :
+     assign p (slot x s) = true ↔ Seen p x s := by
+   unfold assign slot
+@@ -992,12 +1050,16 @@
+     show (1+x+64*s-1)/64 = s by omega]
+ 
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem atEnd {x s : Nat} (hx : x < 64) (hs : s < 2) :
+     assign p (endpoint x s) = true ↔ endCol p s = x := by
+   unfold assign endpoint
+   rw [decide_eq_true_eq,if_neg (by omega),if_pos (by omega),
+     show (129+x+64*s-129)/64=s by omega,show (129+x+64*s-129)%64=x by omega]
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem bits {x s i : Nat} (hx : x < 64) (hs : s < 2) (hi : i < 6)
+     (a : assign p (endpoint x s) = true) : assign p (digit x s i) = true := by
+   have lo : 256 < digit x s i := by unfold digit; omega
+@@ -1005,6 +1067,8 @@
+   rw [decide_eq_true_eq,if_neg (by omega),if_neg (by omega)]
+   exact ⟨s,i,hs,hi,by rw [(atEnd hx hs).mp a]⟩
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem Physical.conflict (h : Physical t p) (k : Nat) (_ : k < 12)
+     (a : assign p (257+2*k) = true) (b : assign p (258+2*k) = true) : False := by
+   unfold assign at a b
+@@ -1018,6 +1082,8 @@
+   rw [eq.1,eq.2] at dx
+   omega
+ 
++set_option maxHeartbeats 1500000 in
++set_option maxRecDepth 4096 in
+ theorem Physical.present_iff (h : Physical t p) {x : Nat} (hx : x<64) :
+     present (assign p) x ↔ x ∈ t := by
+   rw [present, cell hx (by decide),cell hx (by decide), h.sh.seen]
+@@ -1032,9 +1098,9 @@
+ namespace Q7.OrbitH5
+ open Wedge
+ open Wedge CertH5
+-set_option maxHeartbeats 1000000
+ variable {p : Path} {t : List Nat}
+ 
++set_option maxHeartbeats 1000000 in
+ theorem adjBound {x y : Nat} (bx : x < 64) (a : adjacent x y) : y < 64 := by
+   have all : ∀ i : Fin 64, [1,2,4,8,16,32].all
+       (fun k => decide ((i.val ^^^ k) < 64)) = true := by decide
+@@ -1042,6 +1108,7 @@
+   simp [← Nat.xor_assoc] at g
+   exact g
+ 
++set_option maxHeartbeats 1000000 in
+ theorem sixCap {x : Nat} {ys : List Nat} (nd : ys.Nodup) (ad : ∀ y ∈ ys, adjacent x y) :
+     ys.length ≤ 6 := by
+   apply List.Nodup.length_le_of_subset nd (l₂:=[1,2,4,8,16,32].map (fun z => x ^^^ z))
+@@ -1049,6 +1116,7 @@
+   exact List.mem_map.mpr ⟨x ^^^ y,List.contains_iff_mem.mp (ad y hy),
+     by rw [← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor]⟩
+ 
++set_option maxHeartbeats 1000000 in
+ theorem Physical.upper (h : Physical t p) (x s : Nat) (ns : List Nat)
+     (bx : x<64) (bs : s<2) (n : goodNs x ns) (sz : ns.length = if pin x then 2 else 3)
+     (a : assign p (slot x s)) (all : ∀ y ∈ ns, assign p (slot y s) = true) : False := by
+@@ -1091,6 +1159,7 @@
+   · have b := n.1.length_le_of_subset sub
+     simp [sz] at b
+ 
++set_option maxHeartbeats 1000000 in
+ theorem Physical.lower (h : Physical t p) (x s : Nat) (ns : List Nat)
+     (bx : x<64) (bs : s<2) (n : goodNs x ns) (sz : ns.length = if pin x then 6 else 5)
+     (a : assign p (slot x s)) :
+@@ -1109,7 +1178,7 @@
+   have re : i.val+1=r.val := rfl
+   have lr : col p l ≠ col p r := by
+     intro eq
+-    have := Higher.close h.ord eq
++    have := Wedge.close h.ord eq
+     omega
+   apply Classical.byContradiction
+   intro no
+@@ -1154,9 +1223,9 @@
+ namespace Q7.OrbitH5
+ open Wedge
+ open Wedge CertH5
+-set_option maxHeartbeats 1000000
+ variable {p : Path} {t : List Nat}
+ 
++set_option maxHeartbeats 1000000 in
+ theorem Physical.forest (h : Physical t p) (xs : List Nat) (ok : cycleOK xs)
+     (all : ∀ x ∈ xs, assign p x = true) : False := by
+   have slotEq (x : Nat) (hx : x ∈ xs) : slot (project x) (sheet x) = x := by
+@@ -1201,6 +1270,7 @@
+   obtain ⟨i,ci,li⟩ := seen x hx
+   exact earlier 52 i i.isLt x hx ci li
+ 
++set_option maxHeartbeats 1000000 in
+ theorem Physical.failure (h : Physical t p) (x s : Nat) (hx : eligible x s)
+     (no : ¬satisfied (assign p) x s) : bad t x := by
+   have bx := List.mem_range.mp (List.mem_filter.mp hx.1).1
+@@ -1219,6 +1289,7 @@
+       · exact Or.inr yes
+     simp [bad,(h.present_iff bx).mp hit,show 2 ≤ mult x by omega]
+ 
++set_option maxHeartbeats 1000000 in
+ theorem Physical.model (h : Physical t p) (cut : ∀ b, PoolCut t b) :
+     Model (assign p) := by
+   refine ⟨?_,?_,h.upper,h.lower,fun _ _ _ => bits,h.conflict,h.forest,?_,?_⟩
+@@ -1274,38 +1345,72 @@
+ 
+ namespace C5Leaf
+ open Wedge Q7.OrbitH5 CertH5 Replay Replay.Compact
+-set_option maxHeartbeats 4000000
+-set_option maxRecDepth 65536
+-
++
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private def s0 : Replay.Store :=
+   (.fork (leaf 1744981) (.fork (leaf 84) (leaf 212)))
+ 
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private def code : Nat :=
+   0x320008
+ 
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private theorem check : Replay.Compact.run s0 8 code 2 9 == 0 := by
+   decide +kernel
+ 
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private theorem last (f : Nat → Bool) (h0 : Replay.Claims f s0) :
+     Valid f (0) := by
+   have hr := Replay.Compact.run_sound f s0 8 code 2 9 h0
+   rw [beq_iff_eq.mp check] at hr
+   exact hr
+ 
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private theorem link {f : Nat → Bool} (m : CertH5.Model f) (extraU0 : Valid f (neg 56)) (extraU1 : Valid f (neg 48)) (extraU2 : Valid f (neg 38)) (extraU3 : Valid f (neg 8)) (extraU4 : Valid f (pos 42)) (extraU5 : Valid f (pos 27)) (extraU6 : Valid f (pos 120)) (extraU7 : Valid f (pos 112)) (extraU8 : Valid f (pos 106)) (extraU9 : Valid f (neg 84)) :
+     Replay.Claims f s0 :=
+   ⟨(m.sepC 41 (by decide)), ⟨extraU4, extraU8⟩⟩
+ 
++set_option maxHeartbeats 4000000 in
++set_option maxRecDepth 65536 in
+ private theorem block (f : Nat → Bool) (h : Valid f (0)) : False := by
+   obtain ⟨k, tk, _⟩ := h; simp at tk
+ end C5Leaf
+ 
++open Wedge in
++theorem coord (q : Word 6) (x : Nat) (b : x < 64) :
++    pack q = x ↔ q = (fun i : Fin 6 => x.testBit i.val) := by
++  constructor
++  · intro e; funext i; rw [← e,pack_bit]
++  intro e
++  obtain ⟨v,h⟩ := recover x b
++  rw [← h] at e ⊢
++  simp only [pack_bit] at e
++  rw [e]
++
+ open Wedge Q7.OrbitH5 CertH5 in
+-theorem main : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H1_R1_H4_R1_H4_R1.H3 := by
++theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H1_R1_H4_R1_H4_R1.H3 := by
+   intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 u2 u3 u4 u5 u6 u7 u8 u9
+   let p : Path := fun i => (s i, q i)
+   have g : Good p := ⟨fun h => inj _ _ (congrArg Prod.fst h) (congrArg Prod.snd h), adj⟩
+-  obtain ⟨w, d, h⟩ := Carries.sheet g a b c d e f l b2 c2 d2 e2 sh
++  obtain ⟨w, d, h⟩ := projection p g
++  have cnt : jumps (List.ofFn s) = 5 := by
++    rw [sh]
++    simp only [List.append_assoc,jumpsRun,stepRun,lastRun]
++    decide
++  have eq : jumps (List.ofFn s) = changes (p 0).1 (tailSides p 0 51 rfl) := by
++    rw [List.ofFn_succ,jumps]
++    apply congrArg (changes (s 0))
++    unfold tailSides
++    apply congrArg List.ofFn
++    funext i
++    apply congrArg s
++    exact Fin.ext (by simp)
++  rw [←eq,cnt] at h
+   have ne : (p 0).1 ≠ (p 51).1 := by
+     have i := congrArg List.head? sh
+     have j := congrArg List.getLast? sh

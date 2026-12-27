@@ -1,0 +1,59 @@
+--- v2
++++ v3
+@@ -1392,6 +1392,7 @@
+   simp only [pack_bit] at e
+   rw [e]
+ 
++set_option maxHeartbeats 1500000 in
+ open Wedge Q7.OrbitH5 CertH5 in
+ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H1_R1_H4_R1_H4_R1.H3 := by
+   intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 u2 u3 u4 u5 u6 u7 u8 u9
+@@ -1424,7 +1425,9 @@
+     simp [p, i, j]
+   have dbl : ∀ x ∈ CertH5.ports, Double p x := fun x hx => by
+     have lt : x < 64 := by simp [CertH5.ports] at hx; omega
+-    exact (h.ports x).mp (Carries.port (has x hx) lt h)
++    have hx' : x ∈ ([0,12,48,60,31] : List Nat) := by
++      simpa [CertH5.ports, or_assoc, or_left_comm, or_comm] using hx
++    exact (h.ports x).mp (Carries.port (has x hx') lt h)
+   have sub : CertH5.ports ⊆ d := fun x hx => (h.ports x).mpr (dbl x hx)
+   have nd : CertH5.ports.Nodup := by decide
+   have r : d ⊆ CertH5.ports := by
+@@ -1443,25 +1446,25 @@
+     rw [show (56 : Nat) = CertH5.slot 55 0 by decide]
+     intro hseen
+     obtain ⟨i, hq, hl⟩ := (Q7.OrbitH5.cell (by decide) (by decide)).mp hseen
+-    exact u0.mp ⟨i, (coord (q i) 55 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
++    exact u0.mp ⟨i, (coord (q i) 55 (by decide)).mp hq, by by_cases hs : s i = s 0 <;> simp [Q7.OrbitH5.layer, p, hs] at hl ⊢⟩
+   have extraU1 : Valid (assign p) (neg 48) := by
+     apply CertH5.negOk
+     rw [show (48 : Nat) = CertH5.slot 47 0 by decide]
+     intro hseen
+     obtain ⟨i, hq, hl⟩ := (Q7.OrbitH5.cell (by decide) (by decide)).mp hseen
+-    exact u1.mp ⟨i, (coord (q i) 47 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
++    exact u1.mp ⟨i, (coord (q i) 47 (by decide)).mp hq, by by_cases hs : s i = s 0 <;> simp [Q7.OrbitH5.layer, p, hs] at hl ⊢⟩
+   have extraU2 : Valid (assign p) (neg 38) := by
+     apply CertH5.negOk
+     rw [show (38 : Nat) = CertH5.slot 37 0 by decide]
+     intro hseen
+     obtain ⟨i, hq, hl⟩ := (Q7.OrbitH5.cell (by decide) (by decide)).mp hseen
+-    exact u2.mp ⟨i, (coord (q i) 37 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
++    exact u2.mp ⟨i, (coord (q i) 37 (by decide)).mp hq, by by_cases hs : s i = s 0 <;> simp [Q7.OrbitH5.layer, p, hs] at hl ⊢⟩
+   have extraU3 : Valid (assign p) (neg 8) := by
+     apply CertH5.negOk
+     rw [show (8 : Nat) = CertH5.slot 7 0 by decide]
+     intro hseen
+     obtain ⟨i, hq, hl⟩ := (Q7.OrbitH5.cell (by decide) (by decide)).mp hseen
+-    exact u3.mp ⟨i, (coord (q i) 7 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
++    exact u3.mp ⟨i, (coord (q i) 7 (by decide)).mp hq, by by_cases hs : s i = s 0 <;> simp [Q7.OrbitH5.layer, p, hs] at hl ⊢⟩
+   have extraU4 : Valid (assign p) (pos 42) := by
+     apply CertH5.posOk
+     rw [show (42 : Nat) = CertH5.slot 41 0 by decide, Q7.OrbitH5.cell (by decide) (by decide)]
+@@ -1492,6 +1495,6 @@
+     rw [show (84 : Nat) = CertH5.slot 19 1 by decide]
+     intro hseen
+     obtain ⟨i, hq, hl⟩ := (Q7.OrbitH5.cell (by decide) (by decide)).mp hseen
+-    exact u9.mp ⟨i, (coord (q i) 19 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
++    exact u9.mp ⟨i, (coord (q i) 19 (by decide)).mp hq, by by_cases hs : s i = s 0 <;> simp [Q7.OrbitH5.layer, p, hs] at hl ⊢⟩
+   have result := C5Leaf.last (assign p) (C5Leaf.link m extraU0 extraU1 extraU2 extraU3 extraU4 extraU5 extraU6 extraU7 extraU8 extraU9)
+   exact C5Leaf.block (assign p) result

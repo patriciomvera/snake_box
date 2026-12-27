@@ -1,0 +1,23 @@
+--- first-corrected
++++ v2
+@@ -1249,7 +1249,7 @@
+         obtain ⟨j,cj,lj⟩ := seen y mem
+         have close : i.val+1=j.val ∨ j.val+1=i.val := by
+           apply (h.ord.2 i j).mp
+-          unfold near at edge
++          unfold CertH5.near at edge
+           rw [← ci,← cj,← li,← lj] at edge
+           split at edge
+           · rename_i eq
+@@ -1396,7 +1396,10 @@
+ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H1_R1_H4_R1_H4_R1.H3 := by
+   intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 u2 u3 u4 u5 u6 u7 u8 u9
+   let p : Path := fun i => (s i, q i)
+-  have g : Good p := ⟨fun h => inj _ _ (congrArg Prod.fst h) (congrArg Prod.snd h), adj⟩
++  have g : Good p := by
++    refine ⟨?_, adj⟩
++    intro i j h
++    exact inj i j (congrArg Prod.fst h) (congrArg Prod.snd h)
+   obtain ⟨w, d, h⟩ := projection p g
+   have cnt : jumps (List.ofFn s) = 5 := by
+     rw [sh]
