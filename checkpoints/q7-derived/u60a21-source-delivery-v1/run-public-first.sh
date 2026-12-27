@@ -50,7 +50,10 @@ assert max(x['steps'] for x in expected)<=35000 and sum(x['steps'] for x in expe
 pins={}
 def add(x):
  p=x['local']
- if p in pins:assert pins[p]==x,p
+ if p in pins:
+  a=pins[p];assert all(a[k]==x[k] for k in ('ref','path','local','sha256')),p
+  assert a['bytes'] is None or x['bytes'] is None or a['bytes']==x['bytes'],p
+  if a['bytes'] is None:a['bytes']=x['bytes']
  else:pins[p]=x
 for x in tools:add(x)
 # The pinned checker already has exactly four upstream ancestors; do not
