@@ -1,0 +1,55 @@
+name: Q7 C7 2141 final ordinary gates
+on:
+  push:
+    branches:
+      - checkpoint/c7-2141-final-ordinary
+    paths:
+      - .github/workflows/q7-c7-2141-final-ordinary.yml
+permissions:
+  contents: read
+jobs:
+  verify-final-ordinary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [final01, final02]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/856e1301bdb4051a19a2ed99aa3d6edd151207df/checkpoints/q7-derived/c7-2141-final-ordinary/run-public.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' '75550345ece0363ffa8d21064f7e6f221c7406c1b23d97f934772bebcb5631e1' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in final01|final02) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/2141-ordinary.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: c7-2141-ordinary-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/2141-ordinary.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/checked.sha256
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/check.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/lint.log
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/verdict.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/metrics.txt
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/identifier
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/ancestors.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/lint.json
+            /tmp/q7-c7-2141-ordinary.*/results/vseven_delivery*/tests/lineage.json
