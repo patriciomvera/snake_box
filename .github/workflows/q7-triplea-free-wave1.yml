@@ -1,0 +1,58 @@
+name: Q7 TripleA exact free warm wave 1
+on:
+  push:
+    branches:
+      - checkpoint/q7-triplea-free-receiver
+    paths:
+      - .github/workflows/q7-triplea-free-wave1.yml
+permissions:
+  contents: read
+jobs:
+  verify-triplea:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [shard_00, shard_01, shard_02, shard_03, shard_04, shard_05, shard_06, shard_07, shard_08, shard_09, shard_10, shard_11]
+    steps:
+      - name: Verify immutable audited runner and activation plan, install Lean toolchain manager
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -q --proto '=https' --max-time 120 --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/499bef8a9d545df19a328436fc37263a7529022d/checkpoints/q7-derived/triplea-free-receiver/run-triplea-public.sh' -o "$RUNNER_TEMP/triplea-run.sh"
+          printf '%s  %s\n' '9d99c5035955ce92316246452f2c023a9780a556ff3244afd5f388341c7b512d' "$RUNNER_TEMP/triplea-run.sh" | sha256sum -c -
+          curl -q --proto '=https' --max-time 120 --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1d78fff3329410174464c4e12eda6c944fe54e59/checkpoints/q7-derived/triplea-free-receiver/activation-plan.json' -o "$RUNNER_TEMP/triplea-plan.json"
+          printf '%s  %s\n' 'fee9755d9ed4d78282f132718e241bf9b0d7383187aac42703cf2d7db6f4e857' "$RUNNER_TEMP/triplea-plan.json" | sha256sum -c -
+          curl -q --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exactly one assigned shard with unchanged checker under 12GiB zero swap
+        shell: bash
+        env:
+          Q7_SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          case "$Q7_SHARD" in shard_00|shard_01|shard_02|shard_03|shard_04|shard_05|shard_06|shard_07|shard_08|shard_09|shard_10|shard_11) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/triplea-run.sh" --run "$RUNNER_TEMP/triplea-plan.json" 'fee9755d9ed4d78282f132718e241bf9b0d7383187aac42703cf2d7db6f4e857' "$Q7_SHARD" 2>&1 | tee "$RUNNER_TEMP/triplea-wave1.log"
+      - name: Preserve exact per-target evidence and failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tripla-wave1-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/triplea-wave1.log
+            /tmp/q7-tripa-warm.*/results/tripa_*.txt
+            /tmp/q7-tripa-warm.*/results/tripa_*/checked.sha256
+            /tmp/q7-tripa-warm.*/results/tripa_*/check.log
+            /tmp/q7-tripa-warm.*/results/tripa_*/lint.log
+            /tmp/q7-tripa-warm.*/results/tripa_*/verdict.json
+            /tmp/q7-tripa-warm.*/results/tripa_*/metrics.txt
+            /tmp/q7-tripa-warm.*/results/tripa_*/tests/identifier
+            /tmp/q7-tripa-warm.*/results/tripa_*/tests/ancestors.json
+            /tmp/q7-tripa-warm.*/results/tripa_*/tests/lint.json
+            /tmp/q7-tripa-warm.*/results/tripa_*/tests/lineage.json
