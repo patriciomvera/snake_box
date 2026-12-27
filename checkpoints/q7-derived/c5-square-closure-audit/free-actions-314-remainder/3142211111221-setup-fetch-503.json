@@ -1,0 +1,35 @@
+{
+  "key": "square5_delivery3142211111221",
+  "job": 161322032950,
+  "run": 52169811783,
+  "workflowRef": "905c3f19f6b26987658a0bfa47ef2e989623d917",
+  "manifest": {
+    "ref": "187c7f06323d574be54a0959fbd3324013678c18",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json",
+    "sha": "392c6a2604a599fb907d2185858e8743ccbdb72117e62626a227a2383797a318"
+  },
+  "source": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+    "originalSourceSHA": "b5ab46947911e3ebf9bbd2460d51b38ac55536b04b1ae5d35c50879316839f6b",
+    "actualSourceSHA": "21119b0ff4032c8295e52ca05aae318b832ebe799ecf69be405cf34b61271a99",
+    "actualAncestorDigest": "d0fcf22e11327b871ee88ceff84d70f7ab3b387b66041e2035f1d1f45deed832",
+    "subgoals": 0,
+    "steps": 15620,
+    "bytes": 353553
+  },
+  "classification": "setup fetch HTTP503 stage manifest; no Lean/kernel/verdict",
+  "logSHA": "28bab2050990ba10a68190e4dd22727afca8f4b5f392567b4642527f7ac44681",
+  "exactRelevantLines": [
+    "2026-12-27T21:27:08.4462499Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:09.4559683Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:11.4676186Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:15.7805828Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:16.7909826Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:18.8024045Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:22.8157949Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T21:27:22.8681022Z Traceback (most recent call last):",
+    "2026-12-27T21:27:22.8686621Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T21:27:22.8689139Z subprocess.CalledProcessError: Command '['curl', '--proto', '=https', '--retry', '3', '--retry-all-errors', '--max-time', '120', '-fsSL', 'https://raw.githubusercontent.com/patriciomvera/snake_box/187c7f06323d574be54a0959fbd3324013678c18/checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json', '-o', '/home/runner/work/_temp/closure-manifest.json']' returned non-zero exit status 22.",
+    "2026-12-27T21:27:22.8818562Z ##[error]Process completed with exit code 1."
+  ]
+}
