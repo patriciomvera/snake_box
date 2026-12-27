@@ -1,0 +1,74 @@
+name: Q7 root34 first fourteen conservative complete packed subtrees
+on:
+  push:
+    branches: [checkpoint/q7-free-34-conservative-first-warm]
+    paths: [".github/workflows/q7-free-34-conservative-first-warm.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [34-1, 34-2, 34-3, 34-4, 34-5, 34-6, 34-7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout one immutable exact public proof source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 18e1aa8e79448d156535b4342b102227f3245ab8
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify complete source pack and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 18e1aa8e79448d156535b4342b102227f3245ab8
+          echo '3bcc1015178534f83a444b4555bffab6b047256bc718e7232938153b43693dfa  source-pack/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7-34-conservative-first-warm"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/a3997754705aa015fe3679b9c31441acea2eb15c/checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/verify-conservative-first-warm.sh' -o "$RUNNER_TEMP/verify-warm-shard.sh"
+          echo '4d981382be2d616dcee44f922a712e6f17a27cac9d298e39ee6adb6054a2a694  '"$RUNNER_TEMP/verify-warm-shard.sh" | sha256sum -c -
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm OMA checker, each actual candidate independently 12GiB
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/verify-warm-shard.sh" "$GITHUB_WORKSPACE/source-pack/pkg" "$WORK" "$SHARD"
+      - name: Persist every exact per-candidate raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-312-warm-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-34-conservative-first-warm/*.log
+            ${{ runner.temp }}/q7-34-conservative-first-warm/keys.txt
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/*.log
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-34-conservative-first-warm/receipts/*/tests/candidate
+            source-pack/SOURCE-PACK-INDEX.json
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            source-pack/pkg/shards.json
