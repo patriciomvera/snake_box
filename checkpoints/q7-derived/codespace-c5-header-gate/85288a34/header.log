@@ -1,0 +1,70 @@
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1071:27: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1107:8: warning: This simp argument is unused:
+  ← Nat.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at g
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1369:8: warning: This simp argument is unused:
+  if_pos (by decide : (0 : Nat) = 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, decide_eq_true_eq, Bool.toNat_true, Bool.toNat_false, ite_true, Bool.false_eq_true, ite_false,
+    if_pos (by decide : (0 : Nat) < 1), if_neg (by decide : ¬(0 : Nat) < 0), if_neg (by decide : ¬(1 : Nat) = 0)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1445:33: warning: exponent 562 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1440:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.lift`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1467:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scInitC`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1477:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scZeroC`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1485:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scStep1C`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1494:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scPropC`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/sinz312-hdr.dOsxNQ7W/Header.lean:1503:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scIncC`:
+  sz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit sz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CertH5.Sinz.badCols_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.prefCount_succ' depends on axioms: [propext]
+'CertH5.Sinz.prefCount_le_total' depends on axioms: [propext, Quot.sound]
+'CertH5.Sinz.SinzModel.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.holeEC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.scInitC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.scZeroC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.scStep1C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.scIncC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertH5.Sinz.SinzModel.scCapC' depends on axioms: [propext, Classical.choice, Quot.sound]
