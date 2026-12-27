@@ -1,0 +1,1 @@
+Exact sibling23 subtree (17 nodes, 16 genuine edges). All source bodies are byte-preserving retargets from existing accepted `24111131111` certificates. Only exact namespace/parent imports change. Every ancestor is staged and hashed. No private bank or modified checker is included; no original proposition credit is claimed.
