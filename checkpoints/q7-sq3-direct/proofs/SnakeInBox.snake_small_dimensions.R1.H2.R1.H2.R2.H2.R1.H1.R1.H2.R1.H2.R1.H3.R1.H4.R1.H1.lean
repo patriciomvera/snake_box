@@ -1555,8 +1555,8 @@ private theorem block (f : Nat → Bool) (h : Valid f (neg 64)) (b64 : f 64 = tr
     by_contra hno
     have : (neg 64).testBit k = false := by
       simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hno
-      simp [pos, neg, Nat.testBit_or, Nat.testBit_shiftLeft]
-      omega
+      change (2 ^ 129).testBit k = false
+      exact Nat.testBit_two_pow_of_ne (by omega)
     rw [this] at tk; contradiction
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
   rcases hk with rfl

@@ -1383,8 +1383,8 @@ private theorem block (f : Nat → Bool) (h : Valid f (neg 48)) (b48 : f 48 = tr
     by_contra hno
     have : (neg 48).testBit k = false := by
       simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hno
-      simp [pos, neg, Nat.testBit_or, Nat.testBit_shiftLeft]
-      omega
+      change (2 ^ 97).testBit k = false
+      exact Nat.testBit_two_pow_of_ne (by omega)
     rw [this] at tk; contradiction
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
   rcases hk with rfl

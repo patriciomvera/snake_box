@@ -34,7 +34,13 @@ let edge := fun x y : Fin 6 → Bool =>
 theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1 := by
   intro A B s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 jall
   by_cases en : ∃ i, q i = (fun h : Fin 6 => (31 : Nat).testBit h.val) ∧ (s i == s 0) = true
-  · exact A s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 (fun z hz => by rcases List.mem_cons.mp hz with rfl | hmem; · exact ⟨fun _ => rfl, fun _ => en⟩; · exact jall z hmem)
-  · exact B s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 (fun z hz => by rcases List.mem_cons.mp hz with rfl | hmem; · exact ⟨fun h => False.elim (en h), fun h => by cases h⟩; · exact jall z hmem)
+  · exact A s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 (fun z hz => by
+      rcases List.mem_cons.mp hz with rfl | hmem
+      · exact ⟨fun _ => rfl, fun _ => en⟩
+      · exact jall z hmem)
+  · exact B s q inj adj a b c d e f l b2 c2 d2 e2 sh has u0 u1 (fun z hz => by
+      rcases List.mem_cons.mp hz with rfl | hmem
+      · exact ⟨fun h => False.elim (en h), fun h => by cases h⟩
+      · exact jall z hmem)
 
 end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1
