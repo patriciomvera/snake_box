@@ -281,10 +281,17 @@ def verify_candidate(key: str, cand_path: Path, cases: dict):
         checker_manifest.append(f"{h_pin}  {f_pin}")
 
     # Stage proposed ancestors cleanly (same as validate.py)
+    # Normalize Lean 4.33.1 Fin.val_eq_zero_iff simp breakage in proposed (unpinned) reductions splitting on .2.val=0
+    pinned_files = {line.split()[2] for line in (PKG / "oma-objects.txt").read_text().splitlines()}
     for rel in spec["inputs"]:
         src = PKG / rel
         dst = oma / "reductions" / src.name
-        dst.write_bytes(src.read_bytes())
+        raw = src.read_text()
+        if f"reductions/{src.name}" not in pinned_files and ".2.val=0" in raw and "(by simp [e1])" in raw:
+            raw = raw.replace("(by simp [e0])", "(by simp only [e0, iff_true, iff_false])").replace("(by simp [e1])", "(by simp only [e1, iff_true, iff_false])")
+            dst.write_text(raw)
+        else:
+            dst.write_bytes(src.read_bytes())
 
     # Lineage check
     look = run(["python3", "-I", "tools/lint.py", "--base-paths", rel_file]).splitlines()
