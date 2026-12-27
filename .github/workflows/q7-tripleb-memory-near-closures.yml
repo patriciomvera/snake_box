@@ -1,0 +1,55 @@
+name: Q7 TripleB five complete near-parent closures
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-source-delivery
+    paths:
+      - .github/workflows/q7-tripleb-memory-near-closures.yml
+permissions:
+  contents: read
+jobs:
+  verify-complete-parent-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        batch: [tripb_memory_01, tripb_memory_02, tripb_memory_03, tripb_memory_04, tripb_memory_05]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/62b1056e14b88878ed7e7e4e8476db7a5f74893a/checkpoints/q7-tripleb-delivery/run-public-memory-near-closure.ready.sh' -o "$RUNNER_TEMP/run-memory.sh"
+          printf '%s  %s\n' '1e41887e775f68edb0d00e2a5e51c77e94aa959d49570d47ec636eb890ef7710' "$RUNNER_TEMP/run-memory.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact complete parent closure with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in tripb_memory_01|tripb_memory_02|tripb_memory_03|tripb_memory_04|tripb_memory_05) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-memory.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-memory.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: c7-tripb-memory-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-memory.log
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/checked.sha256
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/check.log
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/lint.log
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/verdict.json
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/metrics.txt
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/tests/identifier
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/tests/ancestors.json
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/tests/lint.json
+            /tmp/q7-tripb-memory.*/results/tripb_memory_*/tests/lineage.json
