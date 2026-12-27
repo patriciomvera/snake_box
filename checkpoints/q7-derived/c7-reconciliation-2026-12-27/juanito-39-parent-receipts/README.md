@@ -1,0 +1,5 @@
+# 39 new exact C7 parent receipts, 516c273
+
+Verified 468/468 source/evidence SHA; all 39 actual local checker reductions accepted guard and allowed axiom subset `propext, Quot.sound`. Exact staged source SHA, lineage, checked.sha256 and source_origin match immutable e79 or documented normalization; 2141242111 normalized proof-only variant matches prior attestation. Exact named ancestor sets checked (not independently signed per-run stage logs).
+
+Independently walked all accepted source/target chains for four additional complete independent subtrees: 214114 (34 terminal+11 reductions),214121 (28+9),214123 (67+22),214124 (46+15). No gaps; prior V36a33 and214111/214113 remain closed; producer's eight chain-closed includes nested 2141113. 21411 now only parent214112 remains (queued run52060941347/job160973576798). 21412 now only parent214122122 remains (queued run52062989365/job160980136478). Do not duplicate these targets. Producer's accepted internal reductions229→268, leaf-closed missing167→128. Full original remains open; no original credit, no dispatch or native compile.
