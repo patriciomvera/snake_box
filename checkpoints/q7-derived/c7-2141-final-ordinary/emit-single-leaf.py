@@ -20,6 +20,7 @@ def load_emitter(dep, pkg):
  src=replace_once(src,'W = Path("/workspace/snake-in-the-box-q7/reflective_replay_work")','W = Path('+repr(str(dep))+')')
  src=replace_once(src,'PKG = Path("/workspace/snake-in-the-box-q7/c7_delivery_work/repo/checkpoints/q7-terminal")','PKG = Path('+repr(str(pkg))+')')
  src=replace_once(src,'sys.path.insert(0, "/workspace/snake-in-the-box-q7/c7_delivery_work")','sys.path.insert(0, '+repr(str(dep))+')')
+ src=replace_once(src,"out_path.write_text(full_text)",'out_path.write_text(full_text, encoding="utf-8", newline="\\n")')
  src=replace_once(src,"assert len(leaf_keys) >= 2", "assert leaf_keys == [root_key] and cases[root_key]['subgoals']==0")
  src=replace_once(src,"                dag.append((i, a, b, vc))","                assert a < i and b < i and vc == combine(va,vb)\n                dag.append((i, a, b, vc))\n            assert c == 0, 'nonzero encoded tail'")
  # Original lint demands literal 'theorem OMA.solution'; the accepted emitter
@@ -43,7 +44,7 @@ def main():
   try:
    row=env["emit_compact_root"](k,cases,dest)
    b=dest.read_bytes();s=b.decode("utf-8")
-   assert len(b)<=524288 and row["leaves_covered"]==1 and row["max_slots"]<=8192
+   assert sha(b)==row["sha256"] and len(b)==row["bytes"]<=524288 and row["leaves_covered"]==1 and row["max_slots"]<=8192
    assert re.search(r"^end "+re.escape(ns)+r"$",s,re.M) and s.count("theorem OMA.solution :")==1
    target="OMA.R_"+c["target"].rsplit(".H",1)[0].replace(".","_")+".H"+c["target"].rsplit(".H",1)[1]
    assert "theorem OMA.solution : "+target+" :=" in s
