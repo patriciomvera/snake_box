@@ -1,0 +1,90 @@
+{
+  "status": "REJECTED pilot. No further runner execution authorized by this record. Proposed header repair unverified.",
+  "job": "6b31323fb24e6835cb6ffe6a",
+  "sourceRevision": "dc91bafac59e23dd16c4b63dc756612edd34c31c",
+  "verdict": {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+    "type": "step",
+    "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1.H2",
+    "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+    "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "r w.contains l))\n d := ↑(List.countP (fun z => decide (0 < (adjacent 31 z).toNat)) l)\n e := ↑(List.countP (fun z => !w.contains z && decide ((adjacent 31 z).toNat = 0)) l)\n f := ↑(if 0 < 0 then 1 else 0)\nOMASubmission_5330.lean:1380:18: error: Ambiguous term\n  subsetCount\nPossible interpretations:\n  Q7.OrbitH5.subsetCount (columns false) w (adjacent 31)\n    ?m.94 : List.countP (adjacent 31) (List.filter w.contains (columns false)) ≤ List.countP (adjacent 31) w\n  \n  Wedge.subsetCount (columns false) w (adjacent 31)\n    ?m.94 : List.countP (adjacent 31) (List.filter w.contains (columns false)) ≤ List.countP (adjacent 31) w\nOMASubmission_5330.lean:1403:11: error: No goals to be solved\nOMASubmission_5330.lean:1409:41: error: Invalid field `sublist`: The environment does not contain `List.Sublist.sublist`, so it is not possible to project the field `sublist` from an expression\n  List.filter_sublist\nof type\n  (List.filter ?m.11 badCols).Sublist badCols\nOMASubmission_5330.lean:1443:33: warning: exponent 562 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\nOMASubmission_5330.lean:1445:19: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nOMASubmission_5330.lean:1460:2: error: unsolved goals\ncase neg\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\ni : ℕ\nhi : i < 22\nhw : ¬w.contains (badCols.getD i 0) = true\n⊢ badCols[i]?.getD 0 ∉ w\nOMASubmission_5330.lean:1460:60: warning: This simp argument is unused:\n  hw\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_5330.lean:1465:35: error: unsolved goals\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\nh0 : (!decide (w.contains (badCols.getD 0 0) = true)) = true\n⊢ 3 ∉ w\nOMASubmission_5330.lean:1467:62: error: Type mismatch\n  h0\nhas type\n  ¬(!decide (w.contains (badCols.getD 0 0) = true)) = true\nbut is expected to have type\n  (!w.contains (badCols.getD 0 0)) ≠ true\nOMASubmission_5330.lean:1465:64: warning: This simp argument is unused:\n  h0\n\nHint: Omit it from the simp argument list.\n  [apply] simp [prefCount, badCols]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_5330.lean:1471:33: error: unsolved goals\ncase false\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\nj : ℕ\nhj : 1 ≤ j ∧ j < 5\nh : (!w.contains (badCols.getD 0 0)) = false\n⊢ (if 3 ∈ w then 0 else 1) ≤ 1\n\ncase true\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\nj : ℕ\nhj : 1 ≤ j ∧ j < 5\nh : (!w.contains (badCols.getD 0 0)) = true\n⊢ (if 3 ∈ w then 0 else 1) ≤ 1\nOMASubmission_5330.lean:1472:82: warning: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [badCols]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_5330.lean:1480:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  !decide (w.contains (badCols.getD i 0) = true)\nin the target expression\n  prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n\ncase pos\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\ni : ℕ\nhi : 1 ≤ i ∧ i < 21\nhb : (!decide (w.contains (badCols.getD i 0) = true)) = true\nhs : prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n⊢ decide (0 + 1 ≤ prefCount w i) = true\nOMASubmission_5330.lean:1482:61: error: Type mismatch\n  hb\nhas type\n  ¬(!decide (w.contains (badCols.getD i 0) = true)) = true\nbut is expected to have type\n  (!w.contains (badCols.getD i 0)) ≠ true\nOMASubmission_5330.lean:1484:0: warning: automatically included section variable(s) unused in theorem `CertH5.Sinz.SinzModel.scPropC`:\n  sz\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit sz in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_5330.lean:1499:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  !decide (w.contains (badCols.getD i 0) = true)\nin the target expression\n  prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n\ncase pos\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\ni j : ℕ\nh : 1 ≤ i ∧ i < 21 ∧ 1 ≤ j ∧ j < 5\nhb : (!decide (w.contains (badCols.getD i 0) = true)) = true\nhs : j ≤ prefCount w (i - 1)\nhsucc : prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n⊢ decide (j + 1 ≤ prefCount w i) = true\nOMASubmission_5330.lean:1503:73: error: Type mismatch\n  hb\nhas type\n  ¬(!decide (w.contains (badCols.getD i 0) = true)) = true\nbut is expected to have type\n  (!w.contains (badCols.getD i 0)) ≠ true\nOMASubmission_5330.lean:1510:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  !decide (w.contains (badCols.getD i 0) = true)\nin the target expression\n  prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n\ncase pos\np : Wedge.Path\nw : List ℕ\nsz : SinzModel p w\ni : ℕ\nhi : 1 ≤ i ∧ i < 22\nhb : (!decide (w.contains (badCols.getD i 0) = true)) = true\nhsucc : prefCount w i = prefCount w (i - 1) + if (!w.contains (badCols.getD i 0)) = true then 1 else 0\n⊢ decide (4 + 1 ≤ prefCount w (i - 1)) ≠ true\nOMASubmission_5330.lean:1513:61: error: Type mismatch\n  hb\nhas type\n  ¬(!decide (w.contains (badCols.getD i 0) = true)) = true\nbut is expected to have type\n  (!w.contains (badCols.getD i 0)) ≠ true\nOMASubmission_5330.lean:1548:469: warning: exponent 258 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\nOMA guard: ok\nOMA_AUDIT_cea1d8264b5edd27bd3cbab12d1f8d54\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "verdictSHA": "a60ff4acd5109cfab880a9fc13246f90cd4c80fac61be4505582d0f9e9c15e5e",
+  "actualProposedAncestors": [
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean 69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean 3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.lean f64c02bf333d46f320ac13f3db3fcb1da2b0907541db66bde9575783a41d462d",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean b4211885393f843d48418d504ebaf90810d51da4e64bd621320739311a3ab50c",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean 8383e297c79143b0a0dc11c1c22cfa7303ca12b354dadd85622f33a4fe03d4de",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.lean 01420f4ee2b7feae38f4901b18b97d9906d22d5be989be4a459b5bd6c07b9c39",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean cee63cd06c9323da700d2f2c975658c0d3ecbf30bd4b85c5cb78193b1c3f88ca",
+    "Proposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean 750dbedc00d81b282b485ce890cba6e6c73a99cbe7703f4c6e4b9c5bffca0615"
+  ],
+  "proposal": {
+    "sourceOriginal": "b1d482aa518fcf297022000fb238b55a388ce1476dd3dc6fa8d84d219f3eebb2",
+    "threeBitAttempt": "51ad170a7598c139e7fe71f45519f8c91e2bf32c4abb9edb84ca4c9f1e9bcede",
+    "newCandidate": "4fd910a3097a7b753410d8625749e2c9abaea0fc23371a8615826a29181d9472",
+    "changes": [
+      {
+        "old": "    Nat.le_trans (subsetCount _ _ _ (by decide)) (h.degree 31 hp0)",
+        "new": "    Nat.le_trans (Wedge.subsetCount _ _ _ (by decide)) (h.degree 31 hp0)",
+        "count": 1
+      },
+      {
+        "old": "  rw [hg]; split <;> simp",
+        "new": "  rw [hg]",
+        "count": 1
+      },
+      {
+        "old": "  simpa only [List.countP_eq_length_filter] using\n    (List.filter_sublist (l := badCols)).sublist.length_le.trans (by\n      have := List.take_sublist (i + 1) badCols\n      exact (this.filter _).length_le)",
+        "new": "  have hsub := (List.take_sublist (i + 1) badCols).filter (fun x => !w.contains x)\n  simpa only [List.countP_eq_length_filter] using hsub.length_le",
+        "count": 1
+      },
+      {
+        "old": "theorem lift {c : Nat} (hlt : c < 2 ^ 562)",
+        "new": "set_option maxRecDepth 32768 in\ntheorem lift {c : Nat} (hlt : c < 2 ^ 562)",
+        "count": 1
+      },
+      {
+        "old": "    rw [h2] at tk; contradiction\n  refine ⟨k, tk, ?_⟩\n  unfold extAssign",
+        "new": "    exact Bool.noConfusion (h2.symm.trans tk)\n  refine ⟨k, tk, ?_⟩\n  unfold extAssign",
+        "count": 1
+      },
+      {
+        "old": "  · apply right; apply posOk; rw [ext_hole p w i hi]; simp [hw]",
+        "new": "  · apply right; apply posOk; rw [ext_hole p w i hi]\n    rcases Bool.eq_false_or_eq_true (w.contains (badCols.getD i 0)) with hf | ht\n    · simp only [hf, Bool.not_false]\n    · exact (hw ht).elim",
+        "count": 1
+      },
+      {
+        "old": "  by_cases h0 : !w.contains (badCols.getD 0 0) = true",
+        "new": "  by_cases h0 : (!w.contains (badCols.getD 0 0)) = true",
+        "count": 1
+      },
+      {
+        "old": "    have hp : prefCount w 0 = 1 := by simp [prefCount, badCols, h0]",
+        "new": "    have hp : prefCount w 0 = 1 := by\n      unfold prefCount\n      rw [show badCols.take (0 + 1) = [badCols.getD 0 0] by decide, List.countP_singleton]\n      simp only [h0, if_true]",
+        "count": 1
+      },
+      {
+        "old": "    unfold prefCount; cases h : !w.contains (badCols.getD 0 0) <;> simp [badCols, h]",
+        "new": "    unfold prefCount\n    rw [show badCols.take (0 + 1) = [badCols.getD 0 0] by decide, List.countP_singleton]\n    split <;> omega",
+        "count": 1
+      },
+      {
+        "old": "  by_cases hb : !w.contains (badCols.getD i 0) = true",
+        "new": "  by_cases hb : (!w.contains (badCols.getD i 0)) = true",
+        "count": 3
+      }
+    ]
+  }
+}
