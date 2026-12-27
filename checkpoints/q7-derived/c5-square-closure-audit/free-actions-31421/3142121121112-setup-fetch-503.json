@@ -1,0 +1,39 @@
+{
+  "key": "square5_delivery3142121121112",
+  "job": 161319994991,
+  "run": 52169184043,
+  "workflowRef": "d33617fd626228bb72a8ac4986ec6bcdaec63f95",
+  "manifest": {
+    "ref": "a011052b1c72ae21d0e0496d232e6878376a4590",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/free-actions-31421/manifest.json",
+    "sha": "b1b3743aeee5bd4a811a0c2679b4d1b2d9f2fff7dff94cd5294831fab4320f50"
+  },
+  "source": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+    "originalSourceSHA": "7c566297fca88c13e2f5be1d17e86dbc5a3480f7e4c3df783df5d6f33e3ba1be",
+    "actualSourceSHA": "7c566297fca88c13e2f5be1d17e86dbc5a3480f7e4c3df783df5d6f33e3ba1be",
+    "actualAncestorDigest": "246d265326a16fb1938318437d69cf8b23d189123c759994cb4b626c7b71c0fd",
+    "subgoals": 2,
+    "steps": 0,
+    "bytes": null
+  },
+  "classification": "setup fetch HTTP503 (oma-main.txt), no Lean/kernel/verdict; pending targeted retry after workflow settles",
+  "logSHA": "b4d2e7bd9ced9734e72c3d8b46b1b9fba97b21601b671b6525d9754d1baa3513",
+  "exactRelevantLines": [
+    "2026-12-27T20:56:19.0756516Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:19.7064306Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:20.0858657Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:20.4793996Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:20.7169181Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:21.7957023Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:22.0970759Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:22.7291613Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:22.8062454Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:25.2190868Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:26.1103423Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:56:27.0960673Z Traceback (most recent call last):",
+    "2026-12-27T20:56:27.0987791Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T20:56:27.0989523Z subprocess.CalledProcessError: Command '['curl', '--proto', '=https', '--retry', '3', '--retry-all-errors', '--max-time', '120', '-fsSL', 'https://raw.githubusercontent.com/patriciomvera/snake_box/dc91bafac59e23dd16c4b63dc756612edd34c31c/checkpoints/q7-sq3-direct/oma-main.txt', '-o', '/home/runner/work/_temp/q7-pkg/oma-main.txt']' returned non-zero exit status 22.",
+    "2026-12-27T20:56:27.1217805Z ##[error]Process completed with exit code 1."
+  ]
+}
