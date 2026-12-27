@@ -1,0 +1,5 @@
+# Sixth exact source closure audit
+
+69 additional unique official checker successes from run51954026463. All exact candidate source and ordered ancestor Git blobs match pinned423048a, unchanged checker pins. **970/1019 registered accepted**, 49 registered pending plus13 missing source obligations, no original-proposition closure.
+
+Entire branch2 has915/921 accepted: branch21 263/265 only21132,213143423; branch22 283/285 only223321211,22343142; branch23 184/185 only234424; branch24 184/185 only243223. These six exact existing setup retries were already queued. Branch3 53/96 plus13 missing-source obligations (square5_delivery311441432, square5_delivery311441433, square5_delivery311441434, square5_delivery31144144, square5_delivery311442, square5_delivery311443, square5_delivery311444, square5_delivery312, square5_delivery313, square5_delivery314, square5_delivery32, square5_delivery33, square5_delivery34). Missing source archive recovery is independent. Run51954026463 snapshot170 success/20 running/23 queued, no new failures. No additional runs dispatched.
