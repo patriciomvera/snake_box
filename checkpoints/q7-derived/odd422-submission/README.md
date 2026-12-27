@@ -1,0 +1,12 @@
+# C4.H2.H2 original submission index
+
+The root is odd4_delivery0. This index joins public packages at the exact revision recorded in index.json. Nothing here runs CI or changes the checker. A complete submission needs the entire root tree and a matching successful official verdict on each node. The current snapshot is incomplete.
+
+To rebuild, fetch the revision and the three external evidence commits in receiptRefs (including their blobs) into a local snake_box clone. From the repository root run
+
+    python3 checkpoints/q7-derived/odd422-submission/assemble.py SOURCE_COMMIT > reconstructed.json
+    cmp reconstructed.json checkpoints/q7-derived/odd422-submission/index.json
+
+A suffix is the ordered list of H indices below the root. The first two staged files are initialParents in the order given by cases.json for odd4_delivery0. Each child inherits its parent's ordered inputs followed by that parent reduction. The verifier compares every path, Git blob identity and SHA pin across package boundaries, follows every H1 through Hn, checks exact target identity, and rejects orphan or duplicate rows. To select the package, use the matching nonzero root prefix, otherwise package 0. Its exact target and ordered file list are in that package's cases.json under odd4_delivery plus the suffix. The chain digest starts with SHA256 of concatenated raw parent digests, then hashes the previous raw digest followed by each raw source digest through the node itself.
+
+missingSources lists the entire unpublished frontier with its expected target and ordered ancestor digest. firstEvidenceGaps stops at the first uncovered node per path. Unreconciled means absent from these pinned evidence sets and must be reconciled with newer checker output before scheduling. It never means permission to rerun. The 4214 historical job-status records and the 4214-audit entries are tracked separately from individual raw verdicts. Codespace evidence checks the candidate pin and staged ancestor success. The registered and native evidence also compare all supplied input hashes. Git tree and manifest identities bind candidate bytes, without implying kernel acceptance. The assembler never awards official closure or ledger credit.
