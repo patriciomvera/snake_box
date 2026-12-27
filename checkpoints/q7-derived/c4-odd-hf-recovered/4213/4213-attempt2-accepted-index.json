@@ -1,0 +1,4059 @@
+{
+  "timestamp": "2026-12-27T18:36:17.304Z",
+  "accepted_count": 33,
+  "description": "Named unchanged official checker step returned success; original immutable source and full ordered ancestry matched. Raw artifact contents not embedded in this compact receipt index.",
+  "accepted": [
+    {
+      "key": "odd4_delivery42131",
+      "job_id": 161264301524,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:09Z",
+        "completed_at": "2026-12-27T18:31:54Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1",
+      "source_sha256": "4186a001f94d95f64caf274c8097199922e27c43d7c4dd8cb83fb692277ad588",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b"
+      ],
+      "candidate_blob": "4f65082d2ffddbdd28984b295cceb10000b6664b",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:17Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:17Z",
+          "completed_at": "2026-12-27T18:23:39Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:39Z",
+          "completed_at": "2026-12-27T18:24:41Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:41Z",
+          "completed_at": "2026-12-27T18:28:09Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:09Z",
+          "completed_at": "2026-12-27T18:31:54Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:54Z",
+          "completed_at": "2026-12-27T18:31:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:56Z",
+          "completed_at": "2026-12-27T18:31:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:56Z",
+          "completed_at": "2026-12-27T18:31:56Z"
+        }
+      ],
+      "original_job_id": 160686017087,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213113",
+      "job_id": 161264301549,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:14Z",
+        "completed_at": "2026-12-27T18:31:59Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3",
+      "source_sha256": "b7ed0fba8eaad9432c73d9febcf514057ecf8b52a3c005060a0de89b7c20a221",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34"
+      ],
+      "candidate_blob": "8b6a9bcb9c5b11be375f24ba8cfbd6ed836e7581",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:33Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:33Z",
+          "completed_at": "2026-12-27T18:24:40Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:40Z",
+          "completed_at": "2026-12-27T18:28:14Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:14Z",
+          "completed_at": "2026-12-27T18:31:59Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:59Z",
+          "completed_at": "2026-12-27T18:32:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:01Z",
+          "completed_at": "2026-12-27T18:32:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:01Z",
+          "completed_at": "2026-12-27T18:32:01Z"
+        }
+      ],
+      "original_job_id": 160686017158,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311441",
+      "job_id": 161264301566,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:24Z",
+        "completed_at": "2026-12-27T18:32:54Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
+      "source_sha256": "d46f00faa8c4176c2a8b329f0fb5414868074be46bc9a1b59dfa44efda604499",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "574b9b863e2c11695e6c0bcc3461196021a63284"
+      ],
+      "candidate_blob": "2f447cb500c333c2bafae7798e4a7718de0608f7",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:16Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:16Z",
+          "completed_at": "2026-12-27T18:23:33Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:33Z",
+          "completed_at": "2026-12-27T18:24:33Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:33Z",
+          "completed_at": "2026-12-27T18:28:24Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:24Z",
+          "completed_at": "2026-12-27T18:32:54Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:54Z",
+          "completed_at": "2026-12-27T18:32:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:56Z",
+          "completed_at": "2026-12-27T18:32:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:56Z",
+          "completed_at": "2026-12-27T18:32:56Z"
+        }
+      ],
+      "original_job_id": 160686017264,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131122",
+      "job_id": 161264301570,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:34Z",
+        "completed_at": "2026-12-27T18:31:19Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2",
+      "source_sha256": "efd674356962c38fac831e1d4f83127b523b904a245af9e87f3b071bbb5ec14f",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "5b480b66a1dcdd1fa28083ef22283f55ffab530a"
+      ],
+      "candidate_blob": "a0f8ecfe467bf97c3751ce258712523f87f738eb",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:16Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:16Z",
+          "completed_at": "2026-12-27T18:23:36Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:36Z",
+          "completed_at": "2026-12-27T18:24:29Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:29Z",
+          "completed_at": "2026-12-27T18:27:34Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:34Z",
+          "completed_at": "2026-12-27T18:31:19Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:19Z",
+          "completed_at": "2026-12-27T18:31:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:21Z",
+          "completed_at": "2026-12-27T18:31:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:21Z",
+          "completed_at": "2026-12-27T18:31:21Z"
+        }
+      ],
+      "original_job_id": 160686017227,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311443",
+      "job_id": 161264301580,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:05Z",
+        "completed_at": "2026-12-27T18:34:51Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H3.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H3",
+      "source_sha256": "fee36bdd77c9e90f12be507c57c948bb54d3d84229adbba6a3109eda29336e4b",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "574b9b863e2c11695e6c0bcc3461196021a63284"
+      ],
+      "candidate_blob": "582a6318d0161e37563e483bfdd1419c3a487378",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:15Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:15Z",
+          "completed_at": "2026-12-27T18:23:36Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:36Z",
+          "completed_at": "2026-12-27T18:24:34Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:34Z",
+          "completed_at": "2026-12-27T18:28:05Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:05Z",
+          "completed_at": "2026-12-27T18:34:51Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:51Z",
+          "completed_at": "2026-12-27T18:34:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:52Z",
+          "completed_at": "2026-12-27T18:34:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:52Z",
+          "completed_at": "2026-12-27T18:34:52Z"
+        }
+      ],
+      "original_job_id": 160686017438,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213114311",
+      "job_id": 161264301581,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:01Z",
+        "completed_at": "2026-12-27T18:33:47Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1",
+      "source_sha256": "37ee04204010a00d202608eddac44e4692bd24b69d0d589bedecf50c06ba034f",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91",
+        "15c8c3abeace9185311a5165148df882ef179e62"
+      ],
+      "candidate_blob": "cc29f584863d7e2436de6c1a390f51eec47c66fc",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:14Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:14Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:18Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:18Z",
+          "completed_at": "2026-12-27T18:27:01Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:01Z",
+          "completed_at": "2026-12-27T18:33:47Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:33:47Z",
+          "completed_at": "2026-12-27T18:33:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:33:48Z",
+          "completed_at": "2026-12-27T18:33:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:33:48Z",
+          "completed_at": "2026-12-27T18:33:48Z"
+        }
+      ],
+      "original_job_id": 160686017315,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311",
+      "job_id": 161264301582,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:33Z",
+        "completed_at": "2026-12-27T18:32:19Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+      "source_sha256": "4486cc3f308693bc9c63348a3929143d9e9da894db5663aa11cabe8f41d6de70",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b"
+      ],
+      "candidate_blob": "1800f5132672b56cd3c95d1992b210828f053a34",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:16Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:16Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:33Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:33Z",
+          "completed_at": "2026-12-27T18:28:33Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:33Z",
+          "completed_at": "2026-12-27T18:32:19Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:19Z",
+          "completed_at": "2026-12-27T18:32:20Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:20Z",
+          "completed_at": "2026-12-27T18:32:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:20Z",
+          "completed_at": "2026-12-27T18:32:20Z"
+        }
+      ],
+      "original_job_id": 160686017199,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213121",
+      "job_id": 161264301611,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:42Z",
+        "completed_at": "2026-12-27T18:33:12Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1",
+      "source_sha256": "ee2ef1713bf5e15de0506d1cb20974e61cb5f67c3d766a9ecf86ebc6a6f1ca32",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1"
+      ],
+      "candidate_blob": "8fff14b2d5e539302b9bb921e950af8b869c97ef",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:17Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:17Z",
+          "completed_at": "2026-12-27T18:23:33Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:33Z",
+          "completed_at": "2026-12-27T18:24:35Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:35Z",
+          "completed_at": "2026-12-27T18:28:42Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:42Z",
+          "completed_at": "2026-12-27T18:33:12Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:33:12Z",
+          "completed_at": "2026-12-27T18:33:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:33:13Z",
+          "completed_at": "2026-12-27T18:33:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:33:14Z",
+          "completed_at": "2026-12-27T18:33:14Z"
+        }
+      ],
+      "original_job_id": 160686017322,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312",
+      "job_id": 161264301615,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:39Z",
+        "completed_at": "2026-12-27T18:30:39Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+      "source_sha256": "bf1b8fa88eaf10c3ee4af84210ac43bdf3e878a801fe81e13be7606a0307c530",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b"
+      ],
+      "candidate_blob": "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:13Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:13Z",
+          "completed_at": "2026-12-27T18:23:32Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:32Z",
+          "completed_at": "2026-12-27T18:24:23Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:23Z",
+          "completed_at": "2026-12-27T18:27:39Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:39Z",
+          "completed_at": "2026-12-27T18:30:39Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:30:39Z",
+          "completed_at": "2026-12-27T18:30:40Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:30:40Z",
+          "completed_at": "2026-12-27T18:30:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:30:40Z",
+          "completed_at": "2026-12-27T18:30:40Z"
+        }
+      ],
+      "original_job_id": 160686017683,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213112",
+      "job_id": 161264301616,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:15Z",
+        "completed_at": "2026-12-27T18:30:15Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2",
+      "source_sha256": "fe2a09c79b0702daa937c6f587a8fa1c6d8b87cd99e5dfca6247a2f30a45180e",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34"
+      ],
+      "candidate_blob": "5b480b66a1dcdd1fa28083ef22283f55ffab530a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:14Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:14Z",
+          "completed_at": "2026-12-27T18:23:32Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:32Z",
+          "completed_at": "2026-12-27T18:24:19Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:19Z",
+          "completed_at": "2026-12-27T18:27:15Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:15Z",
+          "completed_at": "2026-12-27T18:30:15Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:30:15Z",
+          "completed_at": "2026-12-27T18:30:17Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:30:17Z",
+          "completed_at": "2026-12-27T18:30:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:30:17Z",
+          "completed_at": "2026-12-27T18:30:17Z"
+        }
+      ],
+      "original_job_id": 160686017150,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311442",
+      "job_id": 161264301617,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:26:53Z",
+        "completed_at": "2026-12-27T18:31:23Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2",
+      "source_sha256": "6c91a74ad8c54fcf4e83fbdd419a562a0ef06135d0f0e6cb20bdd5386f1e6c95",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "574b9b863e2c11695e6c0bcc3461196021a63284"
+      ],
+      "candidate_blob": "7c2f7536e3ab99b52bf7940e91d483d2b9eb72ad",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:01Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:01Z",
+          "completed_at": "2026-12-27T18:23:15Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:15Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:17Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:17Z",
+          "completed_at": "2026-12-27T18:26:53Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:26:53Z",
+          "completed_at": "2026-12-27T18:31:23Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:23Z",
+          "completed_at": "2026-12-27T18:31:25Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:25Z",
+          "completed_at": "2026-12-27T18:31:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:25Z",
+          "completed_at": "2026-12-27T18:31:25Z"
+        }
+      ],
+      "original_job_id": 160686017173,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131224",
+      "job_id": 161264301625,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:27Z",
+        "completed_at": "2026-12-27T18:32:12Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4",
+      "source_sha256": "fde7966d063dbcfe876dc186c7fffc3227969bd3359d6cf0f892a262e5cf0b5a",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "25627481c3bc50cc1894982dfe9d9c896ffc459c"
+      ],
+      "candidate_blob": "89b4021b15f6e8535cc33347148e4c5cf08ed90a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:16Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:16Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:33Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:33Z",
+          "completed_at": "2026-12-27T18:28:27Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:27Z",
+          "completed_at": "2026-12-27T18:32:12Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:12Z",
+          "completed_at": "2026-12-27T18:32:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:13Z",
+          "completed_at": "2026-12-27T18:32:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:14Z",
+          "completed_at": "2026-12-27T18:32:14Z"
+        }
+      ],
+      "original_job_id": 160686017468,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131134",
+      "job_id": 161264301626,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:20Z",
+        "completed_at": "2026-12-27T18:31:05Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.H4.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.H4",
+      "source_sha256": "08cd77ffdb802f6546112398c401322502ad5b1b285254d50e5b394f32c566c3",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "8b6a9bcb9c5b11be375f24ba8cfbd6ed836e7581"
+      ],
+      "candidate_blob": "c6319f7ae8bf12119f715a33e604d901a3958fff",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:01Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:01Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:30Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:30Z",
+          "completed_at": "2026-12-27T18:27:20Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:20Z",
+          "completed_at": "2026-12-27T18:31:05Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:05Z",
+          "completed_at": "2026-12-27T18:31:08Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:08Z",
+          "completed_at": "2026-12-27T18:31:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:08Z",
+          "completed_at": "2026-12-27T18:31:08Z"
+        }
+      ],
+      "original_job_id": 160686017050,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131144",
+      "job_id": 161264301628,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:05Z",
+        "completed_at": "2026-12-27T18:31:50Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H4",
+      "source_sha256": "396516e8de9429d289cba0f2e8dd36fba2564172f3707ac5f41a997b20548248",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75"
+      ],
+      "candidate_blob": "574b9b863e2c11695e6c0bcc3461196021a63284",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:19Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:19Z",
+          "completed_at": "2026-12-27T18:23:33Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:33Z",
+          "completed_at": "2026-12-27T18:24:39Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:39Z",
+          "completed_at": "2026-12-27T18:28:05Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:05Z",
+          "completed_at": "2026-12-27T18:31:50Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:50Z",
+          "completed_at": "2026-12-27T18:31:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:52Z",
+          "completed_at": "2026-12-27T18:31:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:52Z",
+          "completed_at": "2026-12-27T18:31:52Z"
+        }
+      ],
+      "original_job_id": 160686017753,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131142",
+      "job_id": 161264301631,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "failure",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:12Z",
+        "completed_at": "2026-12-27T18:30:57Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H2",
+      "source_sha256": "b099a8f2773ec79578f638e4b791ba7c12d3a0a15e7362d5fa954b96a5609783",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75"
+      ],
+      "candidate_blob": "b1418aa5d837671be750ec6795065c1f0204fb2f",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:13Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:13Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:20Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:20Z",
+          "completed_at": "2026-12-27T18:27:12Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:12Z",
+          "completed_at": "2026-12-27T18:30:57Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:30:57Z",
+          "completed_at": "2026-12-27T18:30:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:30:59Z",
+          "completed_at": "2026-12-27T18:30:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:30:59Z",
+          "completed_at": "2026-12-27T18:30:59Z"
+        }
+      ],
+      "original_job_id": 160686017060,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131131",
+      "job_id": 161264301637,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:45Z",
+        "completed_at": "2026-12-27T18:32:30Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1",
+      "source_sha256": "c0bb864482cba0ed0aec76c8749ce38c7519ca878c02127baebd7d3a1c11f6bf",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "8b6a9bcb9c5b11be375f24ba8cfbd6ed836e7581"
+      ],
+      "candidate_blob": "7431c150da1548709f8aad3aa6e65b4cc49e176a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:20Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:20Z",
+          "completed_at": "2026-12-27T18:23:42Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:42Z",
+          "completed_at": "2026-12-27T18:24:48Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:48Z",
+          "completed_at": "2026-12-27T18:28:45Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:45Z",
+          "completed_at": "2026-12-27T18:32:30Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:30Z",
+          "completed_at": "2026-12-27T18:32:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:33Z",
+          "completed_at": "2026-12-27T18:32:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:34Z",
+          "completed_at": "2026-12-27T18:32:34Z"
+        }
+      ],
+      "original_job_id": 160686017361,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131211",
+      "job_id": 161264301663,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:52Z",
+        "completed_at": "2026-12-27T18:32:22Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1",
+      "source_sha256": "38436059ce6a95dad0a5855d46f00513d7f67ffcf4d995df9104445abe136d0c",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef"
+      ],
+      "candidate_blob": "016fa692bcc9cd3f07dd62c511fda4140ed8d481",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:39Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:39Z",
+          "completed_at": "2026-12-27T18:24:38Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:38Z",
+          "completed_at": "2026-12-27T18:27:52Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:52Z",
+          "completed_at": "2026-12-27T18:32:22Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:22Z",
+          "completed_at": "2026-12-27T18:32:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:23Z",
+          "completed_at": "2026-12-27T18:32:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:23Z",
+          "completed_at": "2026-12-27T18:32:24Z"
+        }
+      ],
+      "original_job_id": 160686017390,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312144",
+      "job_id": 161264301665,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:47Z",
+        "completed_at": "2026-12-27T18:34:32Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H4.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H4",
+      "source_sha256": "a9682b223f8704630af264f0b6e395932654523d4ea75f15bb952fa34f07a3c0",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef",
+        "0e39153cc97b9a41fd7c17ad95c481098aa94b61"
+      ],
+      "candidate_blob": "202b1f3c5d70ad286cccd296e3fa93aab9956be2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:15Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:15Z",
+          "completed_at": "2026-12-27T18:23:36Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:36Z",
+          "completed_at": "2026-12-27T18:24:28Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:28Z",
+          "completed_at": "2026-12-27T18:27:47Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:47Z",
+          "completed_at": "2026-12-27T18:34:32Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:32Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:33Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:33Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        }
+      ],
+      "original_job_id": 160686017061,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311432",
+      "job_id": 161264301679,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:26Z",
+        "completed_at": "2026-12-27T18:32:11Z"
+      },
+      "accepted": true,
+      "source": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2",
+      "source_sha256": "c2dbded06dfc36a39d5cb203f8f8f002f3600798cac8606c8084014466321cb2",
+      "subgoals": 4,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91"
+      ],
+      "candidate_blob": "f3192d76db52324dba93e289239e3442702a9849",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:21Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:21Z",
+          "completed_at": "2026-12-27T18:23:43Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:43Z",
+          "completed_at": "2026-12-27T18:24:53Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:53Z",
+          "completed_at": "2026-12-27T18:28:26Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:26Z",
+          "completed_at": "2026-12-27T18:32:11Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:11Z",
+          "completed_at": "2026-12-27T18:32:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:13Z",
+          "completed_at": "2026-12-27T18:32:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:13Z",
+          "completed_at": "2026-12-27T18:32:13Z"
+        }
+      ],
+      "original_job_id": 160686017063,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131213",
+      "job_id": 161264301686,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:46Z",
+        "completed_at": "2026-12-27T18:34:46Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3",
+      "source_sha256": "1631b4ca87bedcf00647dd2f48d6878e76a0dd59177102ce7d81931a53c14519",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef"
+      ],
+      "candidate_blob": "9b85c84cf130d47bb75c019116099871759634e0",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:22Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:22Z",
+          "completed_at": "2026-12-27T18:23:38Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:38Z",
+          "completed_at": "2026-12-27T18:24:46Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:46Z",
+          "completed_at": "2026-12-27T18:28:46Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:46Z",
+          "completed_at": "2026-12-27T18:34:46Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:46Z",
+          "completed_at": "2026-12-27T18:34:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:48Z",
+          "completed_at": "2026-12-27T18:34:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:48Z",
+          "completed_at": "2026-12-27T18:34:48Z"
+        }
+      ],
+      "original_job_id": 160686017430,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311412",
+      "job_id": 161264301693,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:45Z",
+        "completed_at": "2026-12-27T18:35:30Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H2",
+      "source_sha256": "13f9844454fbb955d530315aa68c4f9f0d381d6d5476e66825cddd52edec4fb2",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "628348729e31ba9e555bfe1edc96fc9bdeaa8eff"
+      ],
+      "candidate_blob": "1e32b82109932f10a0b0a247760396172cef7175",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:39Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:39Z",
+          "completed_at": "2026-12-27T18:23:57Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:57Z",
+          "completed_at": "2026-12-27T18:25:07Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:25:07Z",
+          "completed_at": "2026-12-27T18:28:45Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:45Z",
+          "completed_at": "2026-12-27T18:35:30Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:35:30Z",
+          "completed_at": "2026-12-27T18:35:32Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:35:32Z",
+          "completed_at": "2026-12-27T18:35:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:35:32Z",
+          "completed_at": "2026-12-27T18:35:32Z"
+        }
+      ],
+      "original_job_id": 160686017157,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311413",
+      "job_id": 161264301702,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:01Z",
+        "completed_at": "2026-12-27T18:34:31Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3",
+      "source_sha256": "2b2b4bb503daa563bb16191ba33f188ee533b6fed3da35b072cd10848305748d",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "628348729e31ba9e555bfe1edc96fc9bdeaa8eff"
+      ],
+      "candidate_blob": "7d0ff9a02c268f66cbb35c508b698dfd8696c32a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:01Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:01Z",
+          "completed_at": "2026-12-27T18:23:17Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:17Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:21Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:21Z",
+          "completed_at": "2026-12-27T18:27:01Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:01Z",
+          "completed_at": "2026-12-27T18:34:31Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:31Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:33Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:33Z",
+          "completed_at": "2026-12-27T18:34:33Z"
+        }
+      ],
+      "original_job_id": 160686017198,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312141",
+      "job_id": 161264301706,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:27Z",
+        "completed_at": "2026-12-27T18:34:28Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1",
+      "source_sha256": "2f8358949c5555f540c549fe9f9e0af1eaaaa21038c85c9f643e6006b30c8efc",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef",
+        "0e39153cc97b9a41fd7c17ad95c481098aa94b61"
+      ],
+      "candidate_blob": "f7acc05542358839946d0af98b409a128f3f251d",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:17Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:17Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:32Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:32Z",
+          "completed_at": "2026-12-27T18:28:27Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:27Z",
+          "completed_at": "2026-12-27T18:34:28Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:28Z",
+          "completed_at": "2026-12-27T18:34:29Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:29Z",
+          "completed_at": "2026-12-27T18:34:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:29Z",
+          "completed_at": "2026-12-27T18:34:29Z"
+        }
+      ],
+      "original_job_id": 160686017281,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213114323",
+      "job_id": 161264301707,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:21Z",
+        "completed_at": "2026-12-27T18:33:36Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H3",
+      "source_sha256": "fc873d706066d5dd94bd488a327242d6051f2ba0661498b85207c492adb73965",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91",
+        "f3192d76db52324dba93e289239e3442702a9849"
+      ],
+      "candidate_blob": "93f604490a300e3a63916957360dc7e05ca93520",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:21Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:21Z",
+          "completed_at": "2026-12-27T18:23:43Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:43Z",
+          "completed_at": "2026-12-27T18:24:52Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:52Z",
+          "completed_at": "2026-12-27T18:28:21Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:21Z",
+          "completed_at": "2026-12-27T18:33:36Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:33:36Z",
+          "completed_at": "2026-12-27T18:33:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:33:39Z",
+          "completed_at": "2026-12-27T18:33:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:33:39Z",
+          "completed_at": "2026-12-27T18:33:39Z"
+        }
+      ],
+      "original_job_id": 160686017249,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311411",
+      "job_id": 161264301709,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:36Z",
+        "completed_at": "2026-12-27T18:31:21Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1",
+      "source_sha256": "8cd9a5514ea7636dcd4030a6f519b3c14abb45898eeb50d8fe96c7e4f47b240e",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "628348729e31ba9e555bfe1edc96fc9bdeaa8eff"
+      ],
+      "candidate_blob": "3f3b91403f2b42ec8b7b3c87c48e5b7d48895fcc",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:14Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:14Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:22Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:22Z",
+          "completed_at": "2026-12-27T18:27:36Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:36Z",
+          "completed_at": "2026-12-27T18:31:21Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:21Z",
+          "completed_at": "2026-12-27T18:31:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:22Z",
+          "completed_at": "2026-12-27T18:31:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:31:22Z",
+          "completed_at": "2026-12-27T18:31:22Z"
+        }
+      ],
+      "original_job_id": 160686017170,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213114332",
+      "job_id": 161264301719,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:34Z",
+        "completed_at": "2026-12-27T18:32:04Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.H2",
+      "source_sha256": "7840b02f448354bcdfce6ed44065c4375cb83df75b23f52eefa7791771402d47",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91",
+        "beca36c20f2f277f132aeff48342caae8e055f03"
+      ],
+      "candidate_blob": "45917dd8b63027a7f1f59ca34f406ad6576f0065",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:13Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:13Z",
+          "completed_at": "2026-12-27T18:23:33Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:33Z",
+          "completed_at": "2026-12-27T18:24:22Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:22Z",
+          "completed_at": "2026-12-27T18:27:34Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:34Z",
+          "completed_at": "2026-12-27T18:32:04Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:04Z",
+          "completed_at": "2026-12-27T18:32:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:05Z",
+          "completed_at": "2026-12-27T18:32:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:05Z",
+          "completed_at": "2026-12-27T18:32:05Z"
+        }
+      ],
+      "original_job_id": 160686017253,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213114322",
+      "job_id": 161264301723,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:26Z",
+        "completed_at": "2026-12-27T18:35:11Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2",
+      "source_sha256": "2a526dbe58056f38bd92be1e9f26d258a51d7994a8048cc93f576723d0d94efd",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91",
+        "f3192d76db52324dba93e289239e3442702a9849"
+      ],
+      "candidate_blob": "b64ef4d670584ec0a00374ecf054fedd00957d91",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:16Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:16Z",
+          "completed_at": "2026-12-27T18:23:31Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:31Z",
+          "completed_at": "2026-12-27T18:24:30Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:30Z",
+          "completed_at": "2026-12-27T18:28:26Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:26Z",
+          "completed_at": "2026-12-27T18:35:11Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:35:11Z",
+          "completed_at": "2026-12-27T18:35:12Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:35:12Z",
+          "completed_at": "2026-12-27T18:35:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:35:12Z",
+          "completed_at": "2026-12-27T18:35:12Z"
+        }
+      ],
+      "original_job_id": 160686017182,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery4213114334",
+      "job_id": 161264301747,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:00Z",
+        "completed_at": "2026-12-27T18:34:00Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.H4.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.H4",
+      "source_sha256": "f882c6949c84999fd8c569d8cd53bb1849dcfb5b338c6a70a5ab6958f96ba45d",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.R1.H3.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "ef542c20277548507bfcdcfe108226a0b82a9e91",
+        "beca36c20f2f277f132aeff48342caae8e055f03"
+      ],
+      "candidate_blob": "6d5af7034e952487ad522f329b44a0312f377a2f",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:39Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:39Z",
+          "completed_at": "2026-12-27T18:24:40Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:40Z",
+          "completed_at": "2026-12-27T18:28:00Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:00Z",
+          "completed_at": "2026-12-27T18:34:00Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:34:00Z",
+          "completed_at": "2026-12-27T18:34:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:34:01Z",
+          "completed_at": "2026-12-27T18:34:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:34:01Z",
+          "completed_at": "2026-12-27T18:34:01Z"
+        }
+      ],
+      "original_job_id": 160686017133,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312142",
+      "job_id": 161264301754,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:11Z",
+        "completed_at": "2026-12-27T18:33:11Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2",
+      "source_sha256": "d0417da388c91bd3aa20d6f40a39d0bd2f4b2fdb6fdd2079560f65b81a2e688e",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef",
+        "0e39153cc97b9a41fd7c17ad95c481098aa94b61"
+      ],
+      "candidate_blob": "033e62ee48c68d3b31b4d03576df74b98599c3ae",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:01Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:01Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:31Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:31Z",
+          "completed_at": "2026-12-27T18:27:11Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:11Z",
+          "completed_at": "2026-12-27T18:33:11Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:33:11Z",
+          "completed_at": "2026-12-27T18:33:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:33:13Z",
+          "completed_at": "2026-12-27T18:33:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:33:13Z",
+          "completed_at": "2026-12-27T18:33:13Z"
+        }
+      ],
+      "original_job_id": 160686017479,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421311414",
+      "job_id": 161264301779,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:13Z",
+        "completed_at": "2026-12-27T18:31:58Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H4.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.H4",
+      "source_sha256": "7ffb0650deea8cf11576e698d55f69db7eca6cbe04abff14d9d0ac6a5fbadf0f",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "1800f5132672b56cd3c95d1992b210828f053a34",
+        "4893a74fad3d651ae585a9996b6aeea7751a7b75",
+        "628348729e31ba9e555bfe1edc96fc9bdeaa8eff"
+      ],
+      "candidate_blob": "3c58dcb214cadb3485eaa2f88391dd103a21a3fe",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:19Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:19Z",
+          "completed_at": "2026-12-27T18:23:41Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:41Z",
+          "completed_at": "2026-12-27T18:24:44Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:44Z",
+          "completed_at": "2026-12-27T18:28:13Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:13Z",
+          "completed_at": "2026-12-27T18:31:58Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:31:58Z",
+          "completed_at": "2026-12-27T18:31:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:31:59Z",
+          "completed_at": "2026-12-27T18:32:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:00Z",
+          "completed_at": "2026-12-27T18:32:00Z"
+        }
+      ],
+      "original_job_id": 160686017094,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312241",
+      "job_id": 161264301785,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:33Z",
+        "completed_at": "2026-12-27T18:32:48Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1",
+      "source_sha256": "7696dc551c703f970c103738061c3b09423fa06b68f3eb1bb4876499a4d21226",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "25627481c3bc50cc1894982dfe9d9c896ffc459c",
+        "89b4021b15f6e8535cc33347148e4c5cf08ed90a"
+      ],
+      "candidate_blob": "62347d7cf186fb4ccf8e45928049a604e08ee610",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:14Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:14Z",
+          "completed_at": "2026-12-27T18:23:35Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:35Z",
+          "completed_at": "2026-12-27T18:24:24Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:24Z",
+          "completed_at": "2026-12-27T18:27:33Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:33Z",
+          "completed_at": "2026-12-27T18:32:48Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:32:48Z",
+          "completed_at": "2026-12-27T18:32:49Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:32:49Z",
+          "completed_at": "2026-12-27T18:32:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:32:49Z",
+          "completed_at": "2026-12-27T18:32:50Z"
+        }
+      ],
+      "original_job_id": 160686017534,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery42131221",
+      "job_id": 161264301789,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:27:01Z",
+        "completed_at": "2026-12-27T18:30:01Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1",
+      "source_sha256": "23660743fdeb77b7aecbbe7133fd7392f37c2ef9414f870fa0d47d9aa7665629",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "25627481c3bc50cc1894982dfe9d9c896ffc459c"
+      ],
+      "candidate_blob": "fa0e31ad82d0107dda321e4283c91913e2300413",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:22:58Z",
+          "completed_at": "2026-12-27T18:22:59Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:22:59Z",
+          "completed_at": "2026-12-27T18:23:12Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:12Z",
+          "completed_at": "2026-12-27T18:23:32Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:32Z",
+          "completed_at": "2026-12-27T18:24:15Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:15Z",
+          "completed_at": "2026-12-27T18:27:01Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:27:01Z",
+          "completed_at": "2026-12-27T18:30:01Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:30:01Z",
+          "completed_at": "2026-12-27T18:30:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:30:02Z",
+          "completed_at": "2026-12-27T18:30:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:30:02Z",
+          "completed_at": "2026-12-27T18:30:02Z"
+        }
+      ],
+      "original_job_id": 160686017494,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    },
+    {
+      "key": "odd4_delivery421312143",
+      "job_id": 161264302270,
+      "run": 51971111868,
+      "head": "f21d91c2a280c156c7afa040aa56dba1d7f36a37",
+      "status": "cancelled",
+      "checker_step": {
+        "name": "Check each candidate with the official OMA client",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T18:28:36Z",
+        "completed_at": "2026-12-27T18:33:51Z"
+      },
+      "accepted": true,
+      "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.lean",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3",
+      "source_sha256": "e3088260e2cf40481c2c7f354b547e6a3778bbcaffdc82139e9301446ba4e4c7",
+      "subgoals": 0,
+      "ordered_inputs": [
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.lean",
+        "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+        "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean"
+      ],
+      "ordered_input_blobs": [
+        "51000c90081ee010a9f158e5920b16615e92a69f",
+        "980eb415beb45477dc0f4dde9f2b9d73c116a8d0",
+        "cc75eef55ff6997d4be1f9c3c62fc3388ba5b999",
+        "a1d30a8ed08eb43b7fd2b1d2a3cdab296e40a446",
+        "36c46bbe566fbfe838419f8b3dda599297c7b9e2",
+        "0a27013c8df60eab98635ce81e20ca53d0dfaffd",
+        "17ea5b049be55df27126ec48d19d5c0c8c96ef4b",
+        "4f65082d2ffddbdd28984b295cceb10000b6664b",
+        "db5f5500f25783a1086c6b6b68856e73ec3902e1",
+        "8fff14b2d5e539302b9bb921e950af8b869c97ef",
+        "0e39153cc97b9a41fd7c17ad95c481098aa94b61"
+      ],
+      "candidate_blob": "3eee0d50706ae5be8e1dac3b3fe70ac93ec5102a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:00Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-27T18:23:00Z",
+          "completed_at": "2026-12-27T18:23:18Z"
+        },
+        {
+          "name": "Verify checkpoint and install the pinned Lean toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-27T18:23:18Z",
+          "completed_at": "2026-12-27T18:23:34Z"
+        },
+        {
+          "name": "Probe the pinned Mathlib cache and verify a small module",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-27T18:23:34Z",
+          "completed_at": "2026-12-27T18:24:40Z"
+        },
+        {
+          "name": "Fetch the full cache and require Lake readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-27T18:24:40Z",
+          "completed_at": "2026-12-27T18:28:36Z"
+        },
+        {
+          "name": "Check each candidate with the official OMA client",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-27T18:28:36Z",
+          "completed_at": "2026-12-27T18:33:51Z"
+        },
+        {
+          "name": "Save readiness results, logs and verdicts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-27T18:33:51Z",
+          "completed_at": "2026-12-27T18:33:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-27T18:33:53Z",
+          "completed_at": "2026-12-27T18:33:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-27T18:33:53Z",
+          "completed_at": "2026-12-27T18:33:53Z"
+        }
+      ],
+      "original_job_id": 160686017447,
+      "run_attempt": 2,
+      "source_provenance": "Exact source and ordered ancestor Git blobs matched in prior 4213 residual audit; unchanged original workflow head."
+    }
+  ]
+}
