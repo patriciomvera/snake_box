@@ -1,0 +1,2399 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1_H2_R1_H3_R1
+import Mathlib
+namespace Wedge
+def adjacent (p x: Nat): Bool:= [1,2,4,8,16,32].contains (p ^^^ x)
+def odd6 (x: Nat): Bool :=
+  ((List.range 6).countP x.testBit % 2 == 1)
+
+abbrev Word (n : Nat) := Fin n → Bool
+def FlipAt {n : Nat} (x y : Word n) (i : Fin n) : Prop :=
+  x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j
+def wordAdj {n : Nat} (x y : Word n) : Prop := ∃ i, FlipAt x y i
+def singleFlip (n x y : Nat) := (List.range n).any (fun i => x ^^^ (1 <<< i) == y)
+
+def pack {n : Nat} (w : Word n) : Nat := (BitVec.ofBoolListLE (List.ofFn w)).toNat
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pack_lt {n : Nat} (w : Word n) : pack w < 2^n := by
+  simpa only [pack,List.length_ofFn] using (BitVec.ofBoolListLE (List.ofFn w)).isLt
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pack_bit {n : Nat} (w : Word n) (i : Fin n) : (pack w).testBit i.val = w i := by
+  change (BitVec.ofBoolListLE (List.ofFn w)).getLsbD i.val = w i
+  rw [BitVec.getLsbD_ofBoolListLE,List.getD_eq_getElem?_getD,List.getD_getElem?]
+  rw [dif_pos (by simp [i.isLt]),List.getElem_ofFn]
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem pack_injective {n : Nat} : Function.Injective (@pack n) := by
+  intro a b he
+  funext i
+  rw [←pack_bit a i,←pack_bit b i,he]
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem flip_pack {n : Nat} {a b : Word n} {i : Fin n} :
+    FlipAt a b i ↔ pack a ^^^ 2^i.val = pack b := by
+  constructor
+  · intro h
+    apply Nat.eq_of_testBit_eq
+    intro k
+    rw [Nat.testBit_xor,Nat.testBit_two_pow]
+    by_cases hk : k < n
+    · let j : Fin n := ⟨k,hk⟩
+      change ((pack a).testBit j.val ^^ decide (i.val=j.val)) = (pack b).testBit j.val
+      rw [pack_bit a j,pack_bit b j]
+      by_cases eq : i.val=j.val
+      · have eql : i=j := Fin.ext eq
+        subst j
+        have ne := h.1
+        cases ha : a i <;> cases hb : b i <;> simp_all
+      · have ne : j≠i := fun e => eq (congrArg Fin.val e).symm
+        simp [eq,h.2 j ne]
+    · have le : 2^n ≤ 2^k := Nat.pow_le_pow_right (by decide) (by omega)
+      have ha := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (pack_lt a) le)
+      have hb := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (pack_lt b) le)
+      have ne : i.val ≠ k := by have h := i.isLt; omega
+      simp [ha,hb,ne]
+  · intro he
+    constructor
+    · have e := congrArg (fun v : Nat => v.testBit i.val) he
+      simp only [Nat.testBit_xor,Nat.testBit_two_pow,decide_true,pack_bit] at e
+      intro same
+      rw [same] at e
+      cases b i <;> simp_all
+    · intro j neq
+      have ne : i.val≠j.val := fun h => neq (Fin.ext h.symm)
+      have e := congrArg (fun v : Nat => v.testBit j.val) he
+      simpa only [Nat.testBit_xor,Nat.testBit_two_pow,decide_eq_false ne,Bool.xor_false,pack_bit] using e
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem packAdj {n : Nat} (a b : Word n) :
+    singleFlip n (pack a) (pack b) = true ↔ wordAdj a b := by
+  rw [singleFlip,List.any_eq_true]
+  constructor
+  · rintro ⟨j,mem,e⟩
+    have h := List.mem_range.mp mem
+    refine ⟨⟨j,h⟩,flip_pack.mpr ?_⟩
+    simpa [Nat.shiftLeft_eq] using beq_iff_eq.mp e
+  · rintro ⟨i,h⟩
+    refine ⟨i.val,List.mem_range.mpr i.isLt,beq_iff_eq.mpr ?_⟩
+    simpa [Nat.shiftLeft_eq] using flip_pack.mp h
+
+
+
+abbrev Path := Fin 52 → Bool × Word 6
+abbrev col (p : Path) (i : Fin 52) := pack (p i).2
+abbrev Good (p : Path) := Function.Injective p ∧
+  ∀ i j, (((p i).1 = (p j).1 ∧ wordAdj (p i).2 (p j).2) ∨
+    ((p i).1 ≠ (p j).1 ∧ (p i).2 = (p j).2)) ↔ i.val+1=j.val ∨ j.val+1=i.val
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem adj_pack (x y : Word 6) : adjacent (pack x) (pack y) ↔ wordAdj x y := by
+  rw [← packAdj, adjacent, List.contains_iff_mem, singleFlip, List.any_eq_true]
+  have h : [1,2,4,8,16,32] = (List.range 6).map (fun i => 1 <<< i : Nat → Nat) := by decide
+  rw [h,List.mem_map]
+  apply exists_congr
+  intro i
+  rw [beq_iff_eq]
+  constructor
+  · rintro ⟨m,e⟩
+    exact ⟨m, by rw [e, ← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor]⟩
+  · rintro ⟨m,e⟩
+    exact ⟨m, by rw [← e, ← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor]⟩
+
+
+def Double (p : Path) (x : Nat) := ∃ i j : Fin 52, i.val+1=j.val ∧
+  col p i = x ∧ col p j = x ∧ (p i).1 ≠ (p j).1
+
+
+def changes : Bool → List Bool → Nat
+  | _, [] => 0
+  | s, t :: xs => (if s = t then 0 else 1) + changes t xs
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem flip (x y : Nat) (hx : x < 64) (a : adjacent x y) :
+    odd6 x != odd6 y := by
+  have all : ∀ i : Fin 64, [1,2,4,8,16,32].all
+      (fun k => odd6 i.val != odd6 (i.val ^^^ k)) = true := by decide
+  have t := List.all_eq_true.mp (all ⟨x,hx⟩) (x ^^^ y) (List.contains_iff_mem.mp a)
+  simp only [← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor] at t
+  exact t
+
+def bit (x : Nat) := if odd6 x then 1 else 0
+def tailSides (p : Path) (i : Fin 52) (n : Nat) (h : i.val+n=51) :=
+  List.ofFn fun j : Fin n => (p ⟨i.val+j.val+1,by omega⟩).1
+def Starts (p : Path) (x : Nat) (u : Nat) :=
+  ∃ i j : Fin 52, u ≤ i.val ∧ i.val+1=j.val ∧ col p i=x ∧ col p j=x ∧ (p i).1 ≠ (p j).1
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem close {p : Path} (g : Good p) {i j : Fin 52} (eq : col p i = col p j) :
+    i = j ∨ i.val+1=j.val ∨ j.val+1=i.val := by
+  by_cases h : (p i).1 = (p j).1
+  · exact .inl (g.1 (Prod.ext h (pack_injective eq)))
+  exact .inr ((g.2 i j).mp (.inr ⟨h,pack_injective eq⟩))
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem projectAux (p : Path) (g : Good p) (n : Nat) (i : Fin 52) (h : i.val+n=51) :
+    ∃ w d : List Nat, w.Nodup ∧ d.Nodup ∧
+      (∀ x, x ∈ w ↔ ∃ j : Fin 52, i.val ≤ j.val ∧ col p j = x) ∧
+      (∀ x, x ∈ d ↔ Starts p x i.val) ∧
+      d.length = changes (p i).1 (tailSides p i n h) ∧
+      w.length + d.length = n+1 ∧
+      2*w.countP odd6 + 1 = w.length + bit (col p i) + bit (col p 51) := by
+  induction n generalizing i with
+  | zero =>
+    have e : i=51 := Fin.ext (by omega)
+    subst i
+    refine ⟨[col p 51],[],by simp,by simp,?_,?_,by simp [tailSides,changes],rfl,?_⟩
+    · intro x
+      simp only [List.mem_singleton]
+      exact ⟨fun eq => ⟨51,Nat.le_refl _,eq.symm⟩,fun ⟨j,hj,c⟩ => c.symm.trans (congrArg (col p) (Fin.ext (by omega)))⟩
+    · intro x
+      simp only [List.not_mem_nil,false_iff]
+      rintro ⟨a,b,ha,hb,_⟩
+      omega
+    · simp [bit]; split <;> omega
+  | succ n ih =>
+    let j : Fin 52 := ⟨i.val+1,by omega⟩
+    have ij : i.val+1=j.val := rfl
+    have hj : j.val+n=51 := by omega
+    obtain ⟨w,d,nw,nd,mw,md,sz,len,bal⟩ := ih j hj
+    have ts : tailSides p i (n+1) h = (p j).1 :: tailSides p j n hj := by
+      unfold tailSides
+      rw [List.ofFn_succ]
+      congr 1
+      apply congrArg List.ofFn
+      funext a
+      exact congrArg (fun l => (p l).1) (Fin.ext (by simp; omega))
+    rw [ts, changes]
+    have sm (x) : Starts p x i.val ↔
+        (col p i=x ∧ col p j=x ∧ (p i).1 ≠ (p j).1) ∨ Starts p x j.val := by
+      constructor
+      · rintro ⟨a,b,ha,hb,r⟩
+        by_cases e : i=a
+        · have f : j=b := Fin.ext (by omega)
+          exact .inl (e.symm ▸ f.symm ▸ r)
+        exact .inr ⟨a,b,by omega,hb,r⟩
+      · rintro (r|⟨a,b,ha,hb,r⟩)
+        · exact ⟨i,j,Nat.le_refl _,ij,r⟩
+        exact ⟨a,b,by omega,hb,r⟩
+    have wm (x) : (∃ a : Fin 52, i.val ≤ a.val ∧ col p a=x) ↔ x=col p i ∨ x ∈ w := by
+      rw [mw]
+      constructor
+      · rintro ⟨a,ha,rfl⟩
+        by_cases e : a=i
+        · exact .inl (congrArg _ e)
+        exact .inr ⟨a,by omega,rfl⟩
+      · rintro (rfl|⟨a,ha,rfl⟩)
+        · exact ⟨i,Nat.le_refl _,rfl⟩
+        exact ⟨a,by omega,rfl⟩
+    rcases (g.2 i j).mpr (.inl ij) with ⟨s,a⟩|⟨s,a⟩
+    · have f := flip (col p i) (col p j) (pack_lt (p i).2) ((adj_pack _ _).mpr a)
+      have ne : col p i ≠ col p j := by intro e; rw [e] at f; simp at f
+      refine ⟨col p i :: w,d,List.nodup_cons.mpr ⟨?_,nw⟩,nd,fun x => List.mem_cons.trans (wm x).symm,?_,by simp [s,sz],by simp; omega,?_⟩
+      · rw [mw]
+        rintro ⟨b,hb,e⟩
+        have := close g e
+        exact ne (e.symm.trans (congrArg _ (Fin.ext (by omega))))
+      · intro x
+        simp [sm,s,md]
+      · simp only [List.countP_cons,List.length_cons,bit] at bal ⊢
+        cases u : odd6 (col p i) <;> cases v : odd6 (col p j) <;> simp [u,v] at f bal ⊢ <;> omega
+    · have eq : col p i = col p j := congrArg pack a
+      refine ⟨w,col p i :: d,nw,List.nodup_cons.mpr ⟨?_,nd⟩,?_,?_,by simp [s,sz,Nat.add_comm],by simp; omega,by rwa [eq]⟩
+      · rw [md]
+        rintro ⟨a,b,ha,hb,_,e,_⟩
+        have := close g e
+        omega
+      · intro x
+        rw [wm]
+        exact ⟨Or.inr,fun z => z.elim (fun ex => (mw x).mpr ⟨j,Nat.le_refl _,eq.symm.trans ex.symm⟩) id⟩
+      · intro x
+        simp [sm,eq,s,md,eq_comm]
+
+structure Sheet (p : Path) (k : Nat) (w d : List Nat) : Prop where
+  good : Good p
+  nd : w.Nodup
+  distinct : d.Nodup
+  seen : ∀ x, x ∈ w ↔ ∃ j, col p j = x
+  ports : ∀ x, x ∈ d ↔ Double p x
+  size : d.length = k
+  area : w.length + k = 52
+  balance : 2*w.countP odd6 + 1 = w.length + bit (col p 0) + bit (col p 51)
+
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem projection (p : Path) (ord : Good p) :
+    ∃ w d, Sheet p (changes (p 0).1 (tailSides p 0 51 rfl)) w d := by
+  obtain ⟨w,d,nw,nd,mw,md,sz,len,bal⟩ := projectAux p ord 51 0 rfl
+  refine ⟨w,d,ord,nw,nd,?_,?_,sz,by omega,bal⟩
+  · simp [mw]
+  · simp [md,Starts,Double]
+
+variable {p : Path} {k : Nat} {w d : List Nat}
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Sheet.bound (h : Sheet p k w d) : ∀ x ∈ w, x < 64 := by
+  intro x hx
+  obtain ⟨i,rfl⟩ := (h.seen x).mp hx
+  exact pack_lt _
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Sheet.degree (h : Sheet p k w d) (x : Nat) (hx : x ∈ d) :
+    w.countP (adjacent x) ≤ 2 := by
+  have dbl := (h.ports x).mp hx
+  obtain ⟨i,j,ij,ci,cj,ne⟩ := dbl
+  let l : Fin 52 := ⟨i.val-1,by omega⟩
+  let r : Fin 52 := ⟨(j.val+1)%52,by omega⟩
+  rw [List.countP_eq_length_filter]
+  suffices sub : w.filter (adjacent x) ⊆ [col p l,col p r] from
+    (h.nd.sublist List.filter_sublist).length_le_of_subset sub
+  intro y mem
+  obtain ⟨m,a⟩ := List.mem_filter.mp mem
+  obtain ⟨v,rfl⟩ := (h.seen y).mp m
+  have sep : col p v ≠ x := by
+    intro eq
+    rw [eq,adjacent,Nat.xor_self] at a
+    contradiction
+  have vi : v ≠ i := fun e => sep (e ▸ ci)
+  have vj : v ≠ j := fun e => sep (e ▸ cj)
+  have close : ∀ u, col p u = x → (p u).1 = (p v).1 →
+      u.val+1=v.val ∨ v.val+1=u.val := by
+    intro u c s
+    rw [← c] at a
+    exact (h.good.2 u v).mp (Or.inl ⟨s,(adj_pack _ _).mp a⟩)
+  by_cases si : (p i).1 = (p v).1
+  · have := close i ci si
+    have eq : v = l := Fin.ext (by simp [l]; omega)
+    exact List.mem_cons.mpr (Or.inl (congrArg (col p) eq))
+  · have sj : (p j).1 = (p v).1 := by
+      cases e : (p i).1 <;> cases f : (p j).1 <;> cases g : (p v).1 <;> simp_all
+    have := close j cj sj
+    have eq : v = r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show j.val+1<52 by omega)]; omega)
+    simp [eq]
+
+
+def cube := List.range 64
+def emptyCols (w : List Nat) := cube.filter fun x => !w.contains x
+def shade (b : Bool) (x : Nat) := odd6 x == b
+variable {p : Path} {k : Nat} {w d : List Nat}
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem partition (s w : List Nat) (p : Nat → Bool) :
+    (s.filter w.contains).countP p + (s.filter (fun x => !w.contains x)).countP p =
+      s.countP p := by
+  induction s with
+  | nil => simp
+  | cons x xs ih =>
+    cases e : w.contains x <;> simp only [List.filter_cons, e, Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte, List.countP_cons] <;> omega
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+private theorem subsetCount (s w : List Nat) (p : Nat → Bool) (ns : s.Nodup) :
+    (s.filter w.contains).countP p ≤ w.countP p := by
+  simp only [List.countP_eq_length_filter]
+  apply List.Nodup.length_le_of_subset
+    ((ns.sublist List.filter_sublist).sublist List.filter_sublist)
+  intro x hx
+  simp only [List.mem_filter, List.contains_iff_mem] at hx ⊢
+  exact ⟨hx.1.2,hx.2⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Sheet.split (h : Sheet p k w d) (f : Nat → Bool) :
+    w.countP f + (emptyCols w).countP f = cube.countP f := by
+  have a := partition cube w f
+  have eq : (cube.filter w.contains).countP f = w.countP f := by
+    apply Nat.le_antisymm (subsetCount cube w f List.nodup_range)
+    simp only [List.countP_eq_length_filter]
+    apply List.Nodup.length_le_of_subset (h.nd.sublist List.filter_sublist)
+    intro x hx
+    simp only [cube,List.mem_filter,List.contains_iff_mem,List.mem_range] at hx ⊢
+    exact ⟨⟨h.bound x hx.1,hx.1⟩,hx.2⟩
+  rwa [eq] at a
+
+def cap (k : Nat) := (13+k)/2
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 4096 in
+theorem Sheet.capacity (h : Sheet p k w d) :
+    (emptyCols w).length = 12+k ∧
+    ∀ b, (12+k)/2 ≤ (emptyCols w).countP (shade b) ∧
+         (emptyCols w).countP (shade b) ≤ cap k := by
+  have ar := h.area
+  have a := h.split (fun _ => true)
+  have t (l : List Nat) : l.countP (fun _ => true) = l.length := by
+    induction l <;> simp_all only [List.countP_cons, List.length_cons, ↓reduceIte, List.countP_nil,List.length_nil]
+  rw [t,t,t,show cube.length = 64 by rfl] at a
+  have b := h.split odd6
+  rw [show cube.countP odd6 = 32 by decide] at b
+  have c := h.balance
+  have e (x) : bit x ≤ 1 := by unfold bit; split <;> decide
+  have e0 := e (col p 0)
+  have e1 := e (col p 51)
+  have comp (l : List Nat) : l.countP (shade false) + l.countP odd6 = l.length := by
+    induction l with
+    | nil => rfl
+    | cons x l ih => cases hx : odd6 x <;> simp [shade,hx] at * <;> omega
+  refine ⟨by omega,?_⟩
+  intro z
+  have := comp (emptyCols w)
+  unfold cap
+  cases z
+  · omega
+  · rw [show shade true = odd6 by funext x; simp [shade]]
+    omega
+
+
+def restore27 (z : Fin 52 → Bool × Fin 64) : Path :=
+  fun i => ((z i).1,fun j => (z i).2.val.testBit j.val)
+theorem back27 (z : Fin 52 → Bool × Fin 64) (i : Fin 52) :
+    col (restore27 z) i = (z i).2.val := by
+  exact (show ∀ y : Fin 64, pack (fun j : Fin 6 => y.val.testBit j.val) = y.val by decide) (z i).2
+end Wedge
+namespace Q7.Orbit001247
+def adjacent (x y : Nat) := [1,2,4,8,16,32].contains (x ^^^ y)
+abbrev Path := Fin 52 → Bool × Fin 64
+abbrev pack (x : Fin 64) := x.val
+theorem pack_lt (x : Fin 64) : pack x < 64 := x.isLt
+theorem pack_injective : Function.Injective pack := fun _ _ e => Fin.ext e
+abbrev col (p : Path) (i : Fin 52) := pack (p i).2
+abbrev Good (p : Path) := Function.Injective p ∧ ∀ i j,
+  ((p i).1=(p j).1 ∧ adjacent (col p i) (col p j)) ∨ ((p i).1≠(p j).1 ∧ (p i).2=(p j).2) ↔
+  i.val+1=j.val ∨ j.val+1=i.val
+theorem adj_pack (x y : Fin 64) : adjacent (pack x) (pack y) ↔ adjacent (pack x) (pack y) := Iff.rfl
+def Double (p : Path) (x : Nat) := ∃ i j : Fin 52, i.val+1=j.val ∧ col p i=x ∧ col p j=x ∧ (p i).1≠(p j).1
+end Q7.Orbit001247
+namespace Higher
+open Q7.Orbit001247
+structure Sheet (p : Path) (_ : Nat) (t d : List Nat) : Prop where
+  holes : ((List.range 64).filter fun y => !t.contains y).length = 19
+  seen : ∀ x, x ∈ t ↔ ∃ i, col p i=x
+  ports : ∀ x, x ∈ d ↔ Double p x
+theorem close {p : Path} (h : Good p) {i j} (e : col p i=col p j) :
+    i=j ∨ i.val+1=j.val ∨ j.val+1=i.val := by
+  by_cases b : (p i).1=(p j).1
+  · exact .inl (h.1 (Prod.ext b (Fin.ext e)))
+  exact .inr ((h.2 i j).mp (.inr ⟨b,Fin.ext e⟩))
+namespace Slack
+def side (b : Bool) := (List.range 64).filter (fun x => (x.testBit |> (List.range 6).countP) % 2 == b.toNat)
+def mult (s : List Nat) (x : Nat) := s.countP (fun y => adjacent y x)
+end Slack
+end Higher
+section
+namespace Higher.Glued
+open Q7.Orbit001247
+set_option maxHeartbeats 5000000 in
+def Valid (f : Nat → Bool) (c : Nat) : Prop :=
+  ∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)
+
+set_option maxHeartbeats 5000000 in
+def pos (i : Nat) := 2^(2*i)
+set_option maxHeartbeats 5000000 in
+def neg (i : Nat) := 2^(2*i+1)
+
+set_option maxHeartbeats 5000000 in
+abbrev Assignment := Nat → Bool
+set_option maxHeartbeats 5000000 in
+def slot (x s : Nat) := 1+x+64*s
+set_option maxHeartbeats 5000000 in
+def project (x : Nat) := (x-1)%64
+set_option maxHeartbeats 5000000 in
+def sheet (x : Nat) := (x-1)/64
+set_option maxHeartbeats 5000000 in
+def near (x y : Nat) : Bool :=
+  if sheet x = sheet y then adjacent (project x) (project y) else project x == project y
+set_option maxHeartbeats 5000000 in
+def cycleOK (xs : List Nat) := xs ≠ [] ∧ xs.Nodup ∧
+    ∀ x ∈ xs, 1 ≤ x ∧ x ≤ 128 ∧ 2 ≤ (xs.filter (near x)).length
+set_option maxHeartbeats 5000000 in
+instance (xs) : Decidable (cycleOK xs) := by unfold cycleOK; infer_instance
+
+set_option maxHeartbeats 5000000 in
+def lits (g : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | x::xs => g x ||| lits g xs
+
+set_option maxHeartbeats 5000000 in
+theorem left {f : Assignment} {a b} (h : Valid f a) : Valid f (a ||| b) := by
+  obtain ⟨k,t,e⟩ := h
+  exact ⟨k,by simp [Nat.testBit_or,t],e⟩
+set_option maxHeartbeats 5000000 in
+theorem right {f : Assignment} {a b} (h : Valid f b) : Valid f (a ||| b) := by
+  rw [Nat.or_comm]; exact left h
+set_option maxHeartbeats 5000000 in
+theorem posOk {f : Assignment} {i} (h : f i = true) : Valid f (pos i) :=
+  ⟨2*i,by simp [pos],by rw [show 2*i/2=i by omega,show 2*i%2=0 by omega];exact h⟩
+set_option maxHeartbeats 5000000 in
+theorem negOk {f : Assignment} {i} (h : f i ≠ true) : Valid f (neg i) :=
+  ⟨2*i+1,by simp [neg],by rw [show (2*i+1)/2=i by omega,show (2*i+1)%2=1 by omega];exact Bool.eq_false_iff.mpr h⟩
+set_option maxHeartbeats 5000000 in
+theorem anyOk {f : Assignment} {g xs x} (mem : x ∈ xs) (h : Valid f (g x)) : Valid f (lits g xs) := by
+  induction xs with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [lits]
+    rcases List.mem_cons.mp mem with rfl|m
+    · exact left h
+    · exact right (ih m)
+
+set_option maxHeartbeats 5000000 in
+def layer (p : Path) (i : Fin 52) : Nat := if (p i).1 = (p 0).1 then 0 else 1
+set_option maxHeartbeats 5000000 in
+def Seen (p : Path) (x s : Nat) := ∃ i, col p i = x ∧ layer p i = s
+set_option maxHeartbeats 5000000 in
+def EndAt (p : Path) (x : Nat) := col p 0 = x ∨ col p 51 = x
+
+variable {p : Path}
+set_option maxHeartbeats 5000000 in
+theorem layer_eq (p : Path) (i j : Fin 52) : layer p i = layer p j ↔ (p i).1 = (p j).1 := by
+  unfold layer
+  cases (p i).1 <;> cases (p j).1 <;> cases (p 0).1 <;> decide
+
+set_option maxHeartbeats 5000000 in
+theorem layer_lt (p : Path) (i : Fin 52) : layer p i < 2 := by unfold layer; split <;> decide
+
+set_option maxHeartbeats 5000000 in
+theorem col_lt (p : Path) (i : Fin 52) : col p i < 64 := pack_lt (p i).2
+open scoped Classical
+set_option maxHeartbeats 5000000 in
+noncomputable def assign (p : Path) (n : Nat) : Bool := decide (Seen p ((n-1)%64) ((n-1)/64))
+set_option maxHeartbeats 5000000 in
+theorem cell {x s : Nat} (hx : x < 64) (hs : s < 2) :
+    assign p (slot x s) = true ↔ Seen p x s := by
+  unfold assign slot
+  rw [decide_eq_true_eq,show (1+x+64*s-1)%64 = x by omega,
+    show (1+x+64*s-1)/64 = s by omega]
+
+
+set_option maxHeartbeats 5000000 in
+theorem forest (h : Good p) (xs : List Nat) (ok : cycleOK xs)
+    (all : ∀ x ∈ xs, assign p x = true) : False := by
+  have slotEq (x : Nat) (hx : x ∈ xs) : slot (project x) (sheet x) = x := by
+    have := ok.2.2 x hx
+    unfold slot project sheet
+    omega
+  have seen (x : Nat) (hx : x ∈ xs) : Seen p (project x) (sheet x) := by
+    have := ok.2.2 x hx
+    apply (cell (by unfold project; omega) (by unfold sheet; omega)).mp
+    rw [slotEq x hx]; exact all x hx
+  have earlier (n : Nat) : ∀ i : Fin 52, i.val < n → ∀ x ∈ xs,
+      col p i = project x → layer p i = sheet x → False := by
+    induction n with
+    | zero => intros; omega
+    | succ n ih =>
+      intro i hi x hx ci li
+      let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
+      have sub : xs.filter (near x) ⊆ [slot (col p r) (layer p r)] := by
+        intro y hy
+        obtain ⟨mem,edge⟩ := List.mem_filter.mp hy
+        obtain ⟨j,cj,lj⟩ := seen y mem
+        have close : i.val+1=j.val ∨ j.val+1=i.val := by
+          apply (h.2 i j).mp
+          unfold near at edge
+          rw [← ci,← cj,← li,← lj] at edge
+          split at edge
+          · rename_i eq
+            exact Or.inl ⟨(layer_eq p i j).mp eq,(adj_pack _ _).mp edge⟩
+          · rename_i ne
+            exact Or.inr ⟨mt (layer_eq p i j).mpr ne,pack_injective (beq_iff_eq.mp edge)⟩
+        rcases close with f|f
+        · have jr : j = r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show i.val+1<52 by omega)];omega)
+          subst j
+          rw [cj,lj,slotEq y mem]
+          exact List.mem_cons_self
+        · exact (ih j (by omega) y mem cj lj).elim
+      have b := List.Nodup.length_le_of_subset (ok.2.1.sublist List.filter_sublist) sub
+      have a := (ok.2.2 x hx).2.2
+      simp only [List.length_cons,List.length_nil] at b
+      omega
+  obtain ⟨x,hx⟩ := List.exists_mem_of_ne_nil xs ok.1
+  obtain ⟨i,ci,li⟩ := seen x hx
+  exact earlier 52 i i.isLt x hx ci li
+set_option maxHeartbeats 5000000 in
+theorem cycleC (m : Good p) (xs : List Nat) (h : cycleOK xs) : Valid (assign p) (lits neg xs) := by
+  apply Classical.byContradiction
+  intro no
+  apply forest m xs h
+  intro x hx
+  exact Classical.byContradiction (fun ne => no (anyOk (g:=neg) hx (negOk ne)))
+end Higher.Glued
+end
+section
+namespace Higher.Glued
+open  Q7.Orbit001247
+variable {p : Path} {x : Nat}
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+def idAt (p : Path) (i : Fin 52) := slot (col p i) (layer p i)
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+def inside (x : Nat) : Prop := 1 ≤ x ∧ x ≤ 128
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+instance (x) : Decidable (inside x) := by unfold inside; infer_instance
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem inv (h : inside x) : slot (project x) (sheet x) = x := by
+  unfold inside at h; unfold slot project sheet; omega
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem proj (p : Path) (i) : project (idAt p i) = col p i := by
+  have := col_lt p i
+  unfold project idAt slot; omega
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem side (p : Path) (i) : sheet (idAt p i) = layer p i := by
+  have := col_lt p i
+  unfold sheet idAt slot; omega
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem bounds (p : Path) (i) : inside (idAt p i) := by
+  have := col_lt p i
+  have := layer_lt p i
+  unfold inside idAt slot; omega
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem hit {x} (b : inside x) : assign p x = true ↔ ∃ i, idAt p i = x := by
+  have eq := inv b
+  have h := cell (p:=p) (x:=project x) (s:=sheet x) (by unfold project; omega)
+    (by unfold inside at b; unfold sheet; omega)
+  rw [eq] at h
+  rw [h]
+  constructor
+  · rintro ⟨i,ci,li⟩
+    exact ⟨i,by rw [idAt,ci,li,eq]⟩
+  · rintro ⟨i,rfl⟩
+    exact ⟨i,(proj p i).symm,(side p i).symm⟩
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem edge (h : Good p) (i j) :
+    near (idAt p i) (idAt p j) = true ↔ i.val+1=j.val ∨ j.val+1=i.val := by
+  rw [←h.2,near,proj,proj,side,side]
+  by_cases e : (p i).1 = (p j).1
+  · rw [if_pos ((layer_eq p i j).mpr e)]
+    simp [e,col]
+  rw [if_neg (mt (layer_eq p i j).mp e)]
+  simp [e,col,pack_injective.eq_iff]
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem inj (h : Good p) : Function.Injective (idAt p) := by
+  intro i j e
+  have a := congrArg project e
+  have b := congrArg sheet e
+  rw [proj,proj] at a
+  rw [side,side] at b
+  exact h.1 (Prod.ext ((layer_eq _ _ _).mp b) (pack_injective a))
+
+
+open scoped Classical
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+noncomputable def rank (p : Path) (x : Nat) : Nat :=
+  if h : ∃ i, idAt p i = x then (Classical.choose h).val else 0
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem rankAt (g : Good p) (i : Fin 52) : rank p (idAt p i) = i.val := by
+  unfold rank
+  have h : ∃ j, idAt p j = idAt p i := ⟨i,rfl⟩
+  rw [dif_pos h]
+  exact congrArg Fin.val (inj g (Classical.choose_spec h))
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+def turn (x y z : Nat) := inside x ∧ inside y ∧ inside z ∧ near y x ∧ near y z ∧ x ≠ z
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+instance (x y z) : Decidable (turn x y z) := by unfold turn; infer_instance
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem twoSteps (g : Good p) {x y z : Nat} (t : turn x y z)
+    (a : assign p x) (b : assign p y) (c : assign p z) :
+    rank p x + 2 = rank p z ∨ rank p z + 2 = rank p x := by
+  obtain ⟨bx,byy,bz,xy,yz,ne⟩ := t
+  obtain ⟨i,rfl⟩ := (hit bx).mp a
+  obtain ⟨j,rfl⟩ := (hit byy).mp b
+  obtain ⟨k,rfl⟩ := (hit bz).mp c
+  rw [rankAt g,rankAt g]
+  have sep : i ≠ k := fun e => ne (congrArg _ e)
+  have u := (edge g j i).mp xy
+  have v := (edge g j k).mp yz
+  omega
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+noncomputable def phase (p : Path) (x : Nat) := decide (rank p x / 2 % 2 = 1)
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem opposite (g : Good p) {x y z : Nat} (t : turn x y z)
+    (a : assign p x) (b : assign p y) (c : assign p z) :
+    phase p x ≠ phase p z := by
+  have := twoSteps g t a b c
+  unfold phase
+  simp only [ne_eq,decide_eq_decide]
+  omega
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+noncomputable def extended (p : Path) (start n : Nat) :=
+  if n ≤ start then assign p n else phase p (n-start)
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
+theorem phaseC (g : Good p) (start : Nat) (bound : 128 ≤ start) (x y z : Nat)
+    (t : turn x y z) (sign : Bool) :
+    Valid (extended p start)
+      (lits neg [x,y,z] ||| lits (if sign then pos else neg) [start+x,start+z]) := by
+  let f := extended p start
+  have same (v : Nat) (bv : inside v) : f v = assign p v := by
+    unfold f extended; rw [if_pos (Nat.le_trans bv.2 bound)]
+  have ext (v : Nat) (bv : inside v) : f (start+v) = phase p v := by
+    unfold inside at bv; unfold f extended
+    rw [if_neg (by omega),Nat.add_sub_cancel_left]
+  by_cases a : assign p x
+  · by_cases b : assign p y
+    · by_cases c : assign p z
+      · apply right
+        have ne := opposite g t a b c
+        rw [←ext x t.1,←ext z t.2.2.1] at ne
+        cases sign <;> simp only [Bool.false_eq_true,↓reduceIte]
+        · by_cases h : f (start+x)
+          · exact anyOk (x:=start+z) (by simp) (negOk (fun hz => ne (h.trans hz.symm)))
+          · exact anyOk (x:=start+x) (by simp) (negOk h)
+        · by_cases h : f (start+x)
+          · exact anyOk (x:=start+x) (by simp) (posOk h)
+          · exact anyOk (x:=start+z) (by simp) (posOk (by apply Classical.byContradiction; intro hz; exact ne ((Bool.eq_false_iff.mpr h).trans (Bool.eq_false_iff.mpr hz).symm)))
+      · apply left; exact anyOk (x:=z) (by simp) (negOk (by change f z ≠ true; rw [same z t.2.2.1]; exact c))
+    · apply left; exact anyOk (x:=y) (by simp) (negOk (by change f y ≠ true; rw [same y t.2.1]; exact b))
+  · apply left; exact anyOk (x:=x) (by simp) (negOk (by change f x ≠ true; rw [same x t.1]; exact a))
+end Higher.Glued
+end
+section
+namespace Higher.Glued
+open Q7.Orbit001247
+variable {p : Path} {x y z m i j : Nat}
+def touches (x y : Nat) := inside x ∧ inside y ∧ near x y
+theorem oneStep (g : Good p) (t : touches x y) (a : assign p x) (b : assign p y) :
+    rank p x + 1 = rank p y ∨ rank p y + 1 = rank p x := by
+  obtain ⟨bx,byy,xy⟩ := t
+  obtain ⟨i,rfl⟩ := (hit bx).mp a
+  obtain ⟨j,rfl⟩ := (hit byy).mp b
+  rw [rankAt g,rankAt g]
+  exact (edge g i j).mp xy
+def consecutive (m i j : Nat) := (i+1)%m=j ∨ (j+1)%m=i
+def label (p : Path) (m x i : Nat) := assign p x = true ∧ rank p x % m = i
+theorem neighborLabel (g : Good p) (t : touches x y)
+    (a : label p m x i) (b : label p m y j) : consecutive m i j := by
+  obtain ⟨a,rfl⟩ := a
+  obtain ⟨b,rfl⟩ := b
+  rcases oneStep g t a b with e|e
+  · left; rw [Nat.mod_add_mod,e]
+  · right; rw [Nat.mod_add_mod,e]
+theorem different (g : Good p) (t : turn x y z) (hm : m=3 ∨ m=5)
+    (a : label p m x i) (b : assign p y) (c : label p m z i) : False := by
+  have := twoSteps g t a.1 b c.1
+  have u := a.2
+  have v := c.2
+  rcases hm with rfl|rfl <;> omega
+variable (f : Assignment) (idx : Nat → Nat → Nat)
+structure Labels (p : Path) (m : Nat) : Prop where
+  phys : ∀ v, inside v → f v = assign p v
+  spec : ∀ v, inside v → ∀ i, i < m → (f (idx v i) = true ↔ label p m v i)
+theorem chooseC (h : Labels f idx p m) (hm : 0 < m) (hx : inside x) :
+    Valid f (neg x ||| lits pos ((List.range m).map (idx x))) := by
+  by_cases e : f x
+  · rw [h.phys x hx] at e
+    have l := Nat.mod_lt (rank p x) hm
+    exact right (anyOk (List.mem_map.mpr ⟨_, List.mem_range.mpr l,rfl⟩)
+      (posOk ((h.spec x hx _ l).mpr ⟨e,rfl⟩)))
+  exact left (negOk e)
+theorem adjacentC (h : Labels f idx p m) (g : Good p) (t : touches x y)
+    (hi : i < m) (hj : j < m) (no : ¬consecutive m i j) :
+    Valid f (neg (idx x i) ||| neg (idx y j)) := by
+  by_cases e : f (idx x i)
+  · exact right (negOk (fun b => no (neighborLabel g t ((h.spec x t.1 i hi).mp e)
+      ((h.spec y t.2.1 j hj).mp b))))
+  exact left (negOk e)
+theorem differentC (h : Labels f idx p m) (g : Good p) (t : turn x y z)
+    (hm : m=3 ∨ m=5) (hi : i < m) :
+    Valid f (neg (idx x i) ||| (neg y ||| neg (idx z i))) := by
+  by_cases a : f (idx x i)
+  · apply right
+    by_cases b : f y
+    · rw [h.phys y t.2.1] at b
+      exact right (negOk (fun c => different g t hm ((h.spec x t.1 i hi).mp a) b
+        ((h.spec z t.2.2.1 i hi).mp c)))
+    exact left (negOk b)
+  exact left (negOk a)
+end Higher.Glued
+end
+section
+namespace Higher.Glued
+open Q7.Orbit001247
+open scoped Classical
+variable {p : Path} {f : Assignment} {n : Nat}
+def ind (n x i : Nat) := n + 128*i + x
+noncomputable def fill (p : Path) (m n : Nat) (u : Nat) : Bool :=
+  decide (label p m ((u-n-1)%128+1) ((u-n-1)/128))
+noncomputable def extend (p : Path) (f : Assignment) (n u : Nat) :=
+  if u ≤ n then f u else if u ≤ n+384 then fill p 3 n u else fill p 5 (n+384) u
+theorem atInd (p : Path) (m n x i : Nat) (h : inside x) :
+    fill p m n (ind n x i) = true ↔ label p m x i := by
+  unfold inside at h
+  unfold fill ind
+  rw [decide_eq_true_eq,show (n+128*i+x-n-1)%128+1=x by omega,
+      show (n+128*i+x-n-1)/128=i by omega]
+theorem extendLabels (b : 128 ≤ n) (a : ∀ x, inside x → f x = assign p x) :
+    (∀ u, u ≤ n → extend p f n u = f u) ∧
+    Labels (extend p f n) (ind n) p 3 ∧ Labels (extend p f n) (ind (n+384)) p 5 := by
+  have unchanged (u) (h : u ≤ n) : extend p f n u = f u := by simp [extend,h]
+  have phys (v) (h : inside v) := (unchanged v (Nat.le_trans h.2 b)).trans (a v h)
+  refine ⟨unchanged,⟨phys,?_⟩,⟨phys,?_⟩⟩
+  · intro v hv i hi
+    unfold extend
+    rw [if_neg (by unfold inside at hv; unfold ind; omega),if_pos (by unfold inside at hv; unfold ind; omega)]
+    exact atInd _ _ _ _ _ hv
+  · intro v hv i hi
+    unfold extend
+    rw [if_neg (by unfold inside at hv; unfold ind; omega),if_neg (by unfold inside at hv; unfold ind; omega)]
+    exact atInd _ _ _ _ _ hv
+end Higher.Glued
+end
+section
+namespace CertV
+def Valid (f : Nat → Bool) (c : Nat) : Prop :=
+  ∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)
+
+def pos (i : Nat) := 2^(2*i)
+def neg (i : Nat) := 2^(2*i+1)
+
+theorem resolve (f : Nat → Bool) (a b i : Nat) (u : Valid f a) (v : Valid f b) :
+    Valid f ((a ^^^ pos i) ||| (b ^^^ neg i)) := by
+  obtain ⟨x,hx,ex⟩ := u
+  obtain ⟨y,hy,ey⟩ := v
+  by_cases h : 2*i=x
+  · by_cases g : 2*i+1=y
+    · subst x y
+      rw [show 2*i/2=i by omega,show 2*i%2=0 by omega] at ex
+      rw [show (2*i+1)/2=i by omega,show (2*i+1)%2=1 by omega] at ey
+      simp_all
+    · exact ⟨y,by simp [Nat.testBit_or,Nat.testBit_xor,neg,g,hy],ey⟩
+  · exact ⟨x,by simp [Nat.testBit_or,Nat.testBit_xor,pos,h,hx],ex⟩
+
+theorem empty (f : Nat → Bool) (h : Valid f 0) : False := by
+  obtain ⟨k,hk,_⟩ := h
+  simp at hk
+end CertV
+
+namespace CertV
+open Q7.Orbit001247
+abbrev Assignment := Nat → Bool
+def slot (x s : Nat) := 1+x+64*s
+def endpoint (x s : Nat) := 129+x+64*s
+def digit (x s i : Nat) := 257+12*s + 2*i + (x.testBit i).toNat
+def ports : List Nat := [0,48]
+def pin (x : Nat) := ports.contains x
+def goodNs (x : Nat) (ns : List Nat) : Prop :=
+  ns.Nodup ∧ ∀ y ∈ ns, adjacent x y = true
+instance (x ns) : Decidable (goodNs x ns) := by unfold goodNs; infer_instance
+
+def present (f : Assignment) (x : Nat) := f (slot x 0) = true ∨ f (slot x 1) = true
+
+def project (x : Nat) := (x-1)%64
+def sheet (x : Nat) := (x-1)/64
+def near (x y : Nat) : Bool :=
+  if sheet x = sheet y then adjacent (project x) (project y) else project x == project y
+def cycleOK (xs : List Nat) := xs ≠ [] ∧ xs.Nodup ∧
+    ∀ x ∈ xs, 1 ≤ x ∧ x ≤ 128 ∧ 2 ≤ (xs.filter (near x)).length
+instance (xs) : Decidable (cycleOK xs) := by unfold cycleOK; infer_instance
+
+abbrev columns := Higher.Slack.side
+abbrev mult := Higher.Slack.mult ports
+def eligible (x s : Nat) := x ∈ columns true ∧ s<2 ∧ mult x ≠ 1
+instance (x s) : Decidable (eligible x s) := by unfold eligible; infer_instance
+def satisfied (f : Assignment) (x s : Nat) :=
+  if mult x = 0 then present f x else f (slot x s) ≠ true
+
+def lits (g : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | x::xs => g x ||| lits g xs
+
+theorem left {f : Assignment} {a b} (h : Valid f a) : Valid f (a ||| b) := by
+  obtain ⟨k,t,e⟩ := h
+  exact ⟨k,by simp [Nat.testBit_or,t],e⟩
+theorem right {f : Assignment} {a b} (h : Valid f b) : Valid f (a ||| b) := by
+  rw [Nat.or_comm]; exact left h
+theorem posOk {f : Assignment} {i} (h : f i = true) : Valid f (pos i) :=
+  ⟨2*i,by simp [pos],by rw [show 2*i/2=i by omega,show 2*i%2=0 by omega];exact h⟩
+theorem negOk {f : Assignment} {i} (h : f i ≠ true) : Valid f (neg i) :=
+  ⟨2*i+1,by simp [neg],by rw [show (2*i+1)/2=i by omega,show (2*i+1)%2=1 by omega];exact Bool.eq_false_iff.mpr h⟩
+theorem anyOk {f : Assignment} {g xs x} (mem : x ∈ xs) (h : Valid f (g x)) : Valid f (lits g xs) := by
+  induction xs with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [lits]
+    rcases List.mem_cons.mp mem with rfl|m
+    · exact left h
+    · exact right (ih m)
+
+end CertV
+
+open Q7.Orbit001247
+namespace Q7.VReach
+open  CertV
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+def layer (p : Path) (i : Fin 52) : Nat := if (p i).1 = (p 0).1 then 0 else 1
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+def Seen (p : Path) (x s : Nat) := ∃ i, col p i = x ∧ layer p i = s
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+def EndAt (p : Path) (x : Nat) := col p 0 = x ∨ col p 51 = x
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+structure Physical (d t : List Nat) (p : Path) : Prop where
+  ord : Good p
+  sh : Higher.Sheet p 7 t d
+  num : (p 0).1 ≠ (p 51).1
+  dbl : ∀ x ∈ ports, Double p x
+
+variable {p : Path} {d : List Nat} {t : List Nat}
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem layer_eq (p : Path) (i j : Fin 52) : layer p i = layer p j ↔ (p i).1 = (p j).1 := by
+  unfold layer
+  cases (p i).1 <;> cases (p j).1 <;> cases (p 0).1 <;> decide
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem layer_lt (p : Path) (i : Fin 52) : layer p i < 2 := by unfold layer; split <;> decide
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem col_lt (p : Path) (i : Fin 52) : col p i < 64 := pack_lt (p i).2
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem Physical.both (h : Physical d t p) (x s : Nat) (hx : x ∈ ports) (hs : s < 2) :
+    Seen p x s := by
+  obtain ⟨i,j,_,a,b,c⟩ := h.dbl x hx
+  have ne := mt (layer_eq p i j).mp c
+  have := layer_lt p i
+  have := layer_lt p j
+  by_cases g : layer p i = s
+  · exact ⟨i,a,g⟩
+  exact ⟨j,b,by omega⟩
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem Physical.endLayer (h : Physical d t p) : layer p 51 = 1 := by
+  have a := h.num
+  exact if_neg (Ne.symm a)
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+def endCol (p : Path) (s : Nat) := if s=0 then col p 0 else col p 51
+
+open scoped Classical
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+noncomputable def assign (p : Path) (n : Nat) : Bool := by
+  classical
+  exact decide (if n ≤ 128 then Seen p ((n-1)%64) ((n-1)/64)
+                else if n ≤ 256 then endCol p ((n-129)/64) = (n-129)%64
+                else ∃ s i, s < 2 ∧ i < 6 ∧ digit (endCol p s) s i = n)
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem cell {x s : Nat} (hx : x < 64) (hs : s < 2) :
+    assign p (slot x s) = true ↔ Seen p x s := by
+  unfold assign slot
+  rw [decide_eq_true_eq,if_pos (by omega),show (1+x+64*s-1)%64 = x by omega,
+    show (1+x+64*s-1)/64 = s by omega]
+
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem atEnd {x s : Nat} (hx : x < 64) (hs : s < 2) :
+    assign p (endpoint x s) = true ↔ endCol p s = x := by
+  unfold assign endpoint
+  rw [decide_eq_true_eq,if_neg (by omega),if_pos (by omega),
+    show (129+x+64*s-129)/64=s by omega,show (129+x+64*s-129)%64=x by omega]
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem bits {x s i : Nat} (hx : x < 64) (hs : s < 2) (hi : i < 6)
+    (a : assign p (endpoint x s) = true) : assign p (digit x s i) = true := by
+  have lo : 256 < digit x s i := by unfold digit; omega
+  unfold assign
+  rw [decide_eq_true_eq,if_neg (by omega),if_neg (by omega)]
+  exact ⟨s,i,hs,hi,by rw [(atEnd hx hs).mp a]⟩
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem Physical.conflict (h : Physical d t p) (k : Nat) (_ : k < 12)
+    (a : assign p (257+2*k) = true) (b : assign p (258+2*k) = true) : False := by
+  unfold assign at a b
+  rw [decide_eq_true_eq,if_neg (by omega),if_neg (by omega)] at a b
+  obtain ⟨s,i,hs,hi,dx⟩ := a
+  obtain ⟨u,j,hu,hj,dy⟩ := b
+  unfold digit at dx dy
+  have eq : s = u ∧ i = j := by
+    cases bx : (endCol p s).testBit i <;> cases byy : (endCol p u).testBit j <;>
+      simp only [bx,byy,Bool.toNat_false,Bool.toNat_true] at dx dy <;> omega
+  rw [eq.1,eq.2] at dx
+  omega
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem Physical.present_iff (h : Physical d t p) {x : Nat} (hx : x<64) :
+    present (assign p) x ↔ x ∈ t := by
+  rw [present, cell hx (by decide),cell hx (by decide), h.sh.seen]
+  constructor
+  · rintro (⟨i,e,_⟩ | ⟨i,e,_⟩) <;> exact ⟨i,e⟩
+  · rintro ⟨i,e⟩
+    have := layer_lt p i
+    by_cases a : layer p i = 0
+    · exact Or.inl ⟨i,e,a⟩
+    · exact Or.inr ⟨i,e,by omega⟩
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 4096 in
+theorem Physical.forest (h : Physical d t p) (xs : List Nat) (ok : cycleOK xs)
+    (all : ∀ x ∈ xs, assign p x = true) : False := by
+  have slotEq (x : Nat) (hx : x ∈ xs) : slot (project x) (sheet x) = x := by
+    have := ok.2.2 x hx
+    unfold slot project sheet
+    omega
+  have seen (x : Nat) (hx : x ∈ xs) : Seen p (project x) (sheet x) := by
+    have := ok.2.2 x hx
+    apply (cell (by unfold project; omega) (by unfold sheet; omega)).mp
+    rw [slotEq x hx]; exact all x hx
+  have earlier (n : Nat) : ∀ i : Fin 52, i.val < n → ∀ x ∈ xs,
+      col p i = project x → layer p i = sheet x → False := by
+    induction n with
+    | zero => intros; omega
+    | succ n ih =>
+      intro i hi x hx ci li
+      let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
+      have sub : xs.filter (near x) ⊆ [slot (col p r) (layer p r)] := by
+        intro y hy
+        obtain ⟨mem,edge⟩ := List.mem_filter.mp hy
+        obtain ⟨j,cj,lj⟩ := seen y mem
+        have close : i.val+1=j.val ∨ j.val+1=i.val := by
+          apply (h.ord.2 i j).mp
+          unfold near at edge
+          rw [← ci,← cj,← li,← lj] at edge
+          split at edge
+          · rename_i eq
+            exact Or.inl ⟨(layer_eq p i j).mp eq,(adj_pack _ _).mp edge⟩
+          · rename_i ne
+            exact Or.inr ⟨mt (layer_eq p i j).mpr ne,pack_injective (beq_iff_eq.mp edge)⟩
+        rcases close with f|f
+        · have jr : j = r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show i.val+1<52 by omega)];omega)
+          subst j
+          rw [cj,lj,slotEq y mem]
+          exact List.mem_cons_self
+        · exact (ih j (by omega) y mem cj lj).elim
+      have b := List.Nodup.length_le_of_subset (ok.2.1.sublist List.filter_sublist) sub
+      have a := (ok.2.2 x hx).2.2
+      simp only [List.length_cons,List.length_nil] at b
+      omega
+  obtain ⟨x,hx⟩ := List.exists_mem_of_ne_nil xs ok.1
+  obtain ⟨i,ci,li⟩ := seen x hx
+  exact earlier 52 i i.isLt x hx ci li
+
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open  CertV Q7.Orbit001247
+variable {p : Path} {d t : List Nat}
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+def idAt (p : Path) (i : Fin 52) := slot (col p i) (layer p i)
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+def inside (x : Nat) : Prop := 1 ≤ x ∧ x ≤ 128
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+instance (x) : Decidable (inside x) := by unfold inside; infer_instance
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem inv (h : inside x) : slot (project x) (sheet x) = x := by
+  unfold inside at h; unfold slot project sheet; omega
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem proj (p : Path) (i) : project (idAt p i) = col p i := by
+  have := col_lt p i
+  unfold project idAt slot; omega
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem side (p : Path) (i) : sheet (idAt p i) = layer p i := by
+  have := col_lt p i
+  unfold sheet idAt slot; omega
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem bounds (p : Path) (i) : inside (idAt p i) := by
+  have := col_lt p i
+  have := layer_lt p i
+  unfold inside idAt slot; omega
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem hit {x} (b : inside x) : assign p x = true ↔ ∃ i, idAt p i = x := by
+  have eq := inv b
+  have h := cell (p:=p) (x:=project x) (s:=sheet x) (by unfold project; omega)
+    (by unfold inside at b; unfold sheet; omega)
+  rw [eq] at h
+  rw [h]
+  constructor
+  · rintro ⟨i,ci,li⟩
+    exact ⟨i,by rw [idAt,ci,li,eq]⟩
+  · rintro ⟨i,rfl⟩
+    exact ⟨i,(proj p i).symm,(side p i).symm⟩
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem edge (h : Physical d t p) (i j) :
+    near (idAt p i) (idAt p j) = true ↔ i.val+1=j.val ∨ j.val+1=i.val := by
+  rw [←h.ord.2,near,proj,proj,side,side]
+  by_cases e : (p i).1 = (p j).1
+  · rw [if_pos ((layer_eq p i j).mpr e)]
+    simp [e,col]
+  rw [if_neg (mt (layer_eq p i j).mp e)]
+  simp [e,col,pack_injective.eq_iff]
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem inj (h : Physical d t p) : Function.Injective (idAt p) := by
+  intro i j e
+  have a := congrArg project e
+  have b := congrArg sheet e
+  rw [proj,proj] at a
+  rw [side,side] at b
+  exact h.ord.1 (Prod.ext ((layer_eq _ _ _).mp b) (pack_injective a))
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+def triple (x : Nat) (ns : List Nat) := inside x ∧ ns.Nodup ∧ ns.length=3 ∧
+  ∀ y ∈ ns, inside y ∧ near x y = true
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+instance (x ns) : Decidable (triple x ns) := by unfold triple; infer_instance
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem upper (h : Physical d t p) (x ns) (ok : triple x ns)
+    (a : assign p x) (all : ∀ y ∈ ns, assign p y = true) : False := by
+  obtain ⟨i,rfl⟩ := (hit ok.1).mp a
+  let l : Fin 52 := ⟨i.val-1,by omega⟩
+  let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
+  have sub : ns ⊆ [idAt p l,idAt p r] := by
+    intro y hy
+    obtain ⟨b,e⟩ := ok.2.2.2 y hy
+    obtain ⟨j,rfl⟩ := (hit b).mp (all y hy)
+    rcases (edge h i j).mp e with f|f
+    · have : j=r := Fin.ext (by simp [r,Nat.mod_eq_of_lt (show i.val+1<52 by omega)];omega)
+      simp [this]
+    · have : j=l := Fin.ext (by simp [l];omega)
+      simp [this]
+  have a := ok.2.1.length_le_of_subset sub
+  rw [ok.2.2.1] at a
+  contradiction
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+def six (x : Nat) (ns : List Nat) := inside x ∧ ns.Nodup ∧ ns.length=6 ∧
+  ∀ y ∈ ns, inside y ∧ near x y = true
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+instance (x ns) : Decidable (six x ns) := by unfold six; infer_instance
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem sixCap {x : Nat} {ys : List Nat} (nd : ys.Nodup) (ad : ∀ y ∈ ys, adjacent x y) :
+    ys.length ≤ 6 := by
+  apply List.Nodup.length_le_of_subset nd (l₂:=[1,2,4,8,16,32].map (fun z => x ^^^ z))
+  intro y hy
+  exact List.mem_map.mpr ⟨x ^^^ y,List.contains_iff_mem.mp (ad y hy),
+    by rw [← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor]⟩
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 12000 in
+theorem cap7 (x : Nat) (bx : inside x) (ys : List Nat) (nd : ys.Nodup)
+    (ad : ∀ y ∈ ys, inside y ∧ near x y = true) : ys.length ≤ 7 := by
+  let l := slot (project x) (1-sheet x) ::
+    [1,2,4,8,16,32].map (fun z => slot (project x ^^^ z) (sheet x))
+  apply List.Nodup.length_le_of_subset nd (l₂:=l)
+  intro y hy
+  obtain ⟨b,e⟩ := ad y hy
+  unfold near at e
+  split at e
+  · rename_i a
+    exact List.mem_cons.mpr (.inr (List.mem_map.mpr ⟨_,List.contains_iff_mem.mp e,by
+      rw [← Nat.xor_assoc,Nat.xor_self,Nat.zero_xor,a,inv b]⟩))
+  · rename_i a
+    have eq : 1-sheet x = sheet y := by
+      unfold inside at b bx
+      unfold sheet at *
+      omega
+    exact List.mem_cons.mpr (.inl (by rw [beq_iff_eq.mp e,eq,inv b]))
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open  CertV Q7.Orbit001247
+variable {p : Path} {d t : List Nat}
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 16000 in
+theorem Physical.sub (h : Physical d t p) : ports ⊆ d :=
+  fun x hx => (h.sh.ports x).mpr (h.dbl x hx)
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 16000 in
+theorem lower (h : Physical d t p) (x ns) (ok : six x ns) (a : assign p x) :
+    assign p (endpoint (project x) (sheet x)) = true ∨
+    ∃ y ∈ ns, assign p y = true := by
+  obtain ⟨i,rfl⟩ := (hit ok.1).mp a
+  rw [proj,side]
+  by_cases l : i=0
+  · subst i
+    left
+    rw [show layer p 0 = 0 by simp [layer]]
+    exact (atEnd (col_lt _ _) (by decide)).mpr rfl
+  by_cases r : i=51
+  · subst i
+    left
+    rw [h.endLayer]
+    exact (atEnd (col_lt _ _) (by decide)).mpr rfl
+  right
+  let u : Fin 52 := ⟨i.val-1,by omega⟩
+  let v : Fin 52 := ⟨i.val+1,by omega⟩
+  have ui : u.val+1=i.val := by simp [u];omega
+  have iv : i.val+1=v.val := rfl
+  apply Classical.byContradiction
+  intro no
+  have miss (j) : idAt p j ∉ ns := fun m => no ⟨_,m,(hit (bounds p j)).mpr ⟨j,rfl⟩⟩
+  have ne : idAt p u ≠ idAt p v := fun e => by have := inj h e; omega
+  have nd : (idAt p u :: idAt p v :: ns).Nodup := List.nodup_cons.mpr
+    ⟨by simp [ne,miss],List.nodup_cons.mpr ⟨miss v,ok.2.1⟩⟩
+  have z := cap7 _ ok.1 _ nd (by
+    intro y hy
+    rcases List.mem_cons.mp hy with rfl|m
+    · exact ⟨bounds _ _,(edge h _ _).mpr (.inr ui)⟩
+    rcases List.mem_cons.mp m with rfl|m
+    · exact ⟨bounds _ _,(edge h _ _).mpr (.inl iv)⟩
+    exact ok.2.2.2 _ m)
+  simp [ok.2.2.1] at z
+end Q7.VReach
+end
+section
+namespace Higher.Glued.VCount
+open Higher.Glued
+open Q7.Orbit001247
+set_option maxHeartbeats 2000000 in
+def miss (w : List Nat) (x : Nat) := ((List.range x).filter fun y => !w.contains y).length
+set_option maxHeartbeats 2000000 in
+def hole (x : Nat) := 345+x
+set_option maxHeartbeats 2000000 in
+def threshold (x j : Nat) := 408+20*x+j
+set_option maxHeartbeats 2000000 in
+noncomputable def counter (w : List Nat) (f : Assignment) (n : Nat) : Bool :=
+  if n ≤ 344 then f n else if n ≤ 408 then !(w.contains (n-345))
+  else decide ((n-409)%20+1 ≤ miss w ((n-409)/20))
+set_option maxHeartbeats 2000000 in
+theorem step (w : List Nat) (x : Nat) :
+    miss w (x+1) = miss w x + if x ∈ w then 0 else 1 := by
+  unfold miss
+  rw [List.range_succ,List.filter_append,List.length_append]
+  by_cases hx : x ∈ w <;> simp [hx]
+variable {f : Assignment} {w : List Nat}
+set_option maxHeartbeats 2000000 in
+structure Counts (f : Assignment) (w : List Nat) : Prop where
+  empty : ∀ x, x<64 → (f (hole x) = true ↔ x ∉ w)
+  value : ∀ x j, x≤64 → 1≤j → j≤20 → (f (threshold x j) = true ↔ j ≤ miss w x)
+set_option maxHeartbeats 2000000 in
+theorem counterOK (w : List Nat) (f : Assignment) : Counts (counter w f) w := by
+  constructor
+  · intro x hx
+    rw [counter,if_neg (by unfold hole;omega),if_pos (by unfold hole;omega)]
+    simp [hole]
+  intro x j _ h l
+  unfold counter threshold
+  rw [if_neg (by omega),if_neg (by omega),decide_eq_true_eq,
+      show (408+20*x+j-409)%20+1=j by omega,show (408+20*x+j-409)/20=x by omega]
+set_option maxHeartbeats 2000000 in
+theorem stayC (h : Counts f w) (x j : Nat) (hx : x < 64) (ok : 1≤j ∧ j≤20) :
+    Valid f (neg (threshold x j) ||| pos (threshold (x+1) j)) := by
+  by_cases b : f (threshold x j)
+  · apply right; apply posOk
+    rw [h.value _ _ (by omega) ok.1 ok.2] at b
+    rw [h.value _ _ (by omega) ok.1 ok.2]
+    rw [step];omega
+  exact left (negOk b)
+set_option maxHeartbeats 2000000 in
+theorem firstC (h : Counts f w) (x : Nat) (hx : x<64) :
+    Valid f (neg (hole x) ||| pos (threshold (x+1) 1)) := by
+  by_cases a : f (hole x)
+  · apply right; apply posOk
+    rw [h.value _ _ (by omega) (by decide) (by decide),step,if_neg ((h.empty _ hx).mp a)]
+    omega
+  exact left (negOk a)
+set_option maxHeartbeats 2000000 in
+theorem incC (h : Counts f w) (x j : Nat) (ok : x<64 ∧ 2≤j ∧ j≤20) :
+    Valid f (neg (hole x) ||| (neg (threshold x (j-1)) ||| pos (threshold (x+1) j))) := by
+  by_cases a : f (hole x)
+  · apply right
+    by_cases b : f (threshold x (j-1))
+    · apply right; apply posOk
+      obtain ⟨hx,l,u⟩ := ok
+      rw [h.value _ _ (by omega) (by omega) (by omega)] at b
+      rw [h.value _ _ (by omega) (by omega) u,step,if_neg ((h.empty _ hx).mp a)]
+      omega
+    exact left (negOk b)
+  exact left (negOk a)
+set_option maxHeartbeats 2000000 in
+theorem capC {p : Path} {d} (s : Sheet p 7 w d) (h : Counts f w) :
+    Valid f (neg (threshold 64 20)) := by
+  apply negOk
+  rw [ne_eq,h.value _ _ (by decide) (by decide) (by decide)]
+  have b : miss w 64 = 12+7 := s.holes
+  omega
+end Higher.Glued.VCount
+end
+section
+namespace Q7.VReach
+open Q7.Orbit001247 CertV
+open scoped Classical
+noncomputable def start (p : Path) (d : List Nat) (n : Nat) : Bool :=
+  if n ≤ 280 then assign p n else decide (n-281 ∈ d)
+noncomputable def middle (p : Path) (d t : List Nat) (n : Nat) : Bool :=
+  if n ≤ 1708 then Higher.Glued.VCount.counter t (start p d) n else Higher.Glued.phase p (n-1708)
+noncomputable def total (t : List Nat) (p : Path) (d : List Nat) :=
+  Higher.Glued.extend p (middle p d t) 1836
+variable {p : Path} {d t : List Nat}
+theorem small (n : Nat) (b : n ≤ 1708) :
+    total t p d n = Higher.Glued.VCount.counter t (start p d) n := by
+  unfold total Higher.Glued.extend
+  rw [if_pos (by omega),middle,if_pos b]
+theorem beforeF {x : Nat} (b : x ≤ 280) : total t p d x = assign p x := by
+  rw [small _ (by omega),Higher.Glued.VCount.counter,if_pos (by omega),start,if_pos b]
+theorem counters : Higher.Glued.VCount.Counts (total t p d) t := by
+  constructor
+  · intro x hx
+    rw [small _ (by unfold Higher.Glued.VCount.hole;omega)]
+    exact (Higher.Glued.VCount.counterOK _ _).empty _ hx
+  intro x j hx hj jl
+  rw [small _ (by unfold Higher.Glued.VCount.threshold;omega)]
+  exact (Higher.Glued.VCount.counterOK _ _).value _ _ hx hj jl
+theorem basePhysical (x : Nat) (b : Higher.Glued.inside x) : middle p d t x = Higher.Glued.assign p x := by
+  unfold Higher.Glued.inside at b
+  rw [middle,if_pos (by omega),Higher.Glued.VCount.counter,if_pos (by omega),start,if_pos (by omega)]
+  unfold assign Higher.Glued.assign
+  simp only [decide_eq_decide,if_pos b.2] <;> rfl
+theorem labels : Higher.Glued.Labels (total t p d) (Higher.Glued.ind 1836) p 3 ∧
+    Higher.Glued.Labels (total t p d) (Higher.Glued.ind 2220) p 5 :=
+  (Higher.Glued.extendLabels (n:=1836) (by decide) (basePhysical (p:=p) (d:=d) (t:=t))).2
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open Q7.Orbit001247 CertV
+variable {p : Path} {d t : List Nat} (h : Physical d t p)
+set_option maxHeartbeats 3000000 in
+def D (x : Nat) := 281+x
+set_option maxHeartbeats 3000000 in
+theorem delta (x : Nat) (b : x<64) : total t p d (D x) = true ↔ x ∈ d := by
+  rw [small _ (by unfold D;omega),Higher.Glued.VCount.counter,if_pos (by unfold D;omega),start,
+      if_neg (by unfold D;omega),decide_eq_true_eq]
+  simp [D]
+include h
+set_option maxHeartbeats 3000000 in
+theorem portPin (x s : Nat) (a : x ∈ d) (u : s<2) : Valid (total t p d) (pos (slot x s)) := by
+  obtain ⟨i,_,_,l,_⟩ := (h.sh.ports x).mp a
+  have b : x < 64 := l ▸ col_lt p i
+  apply posOk
+  rw [beforeF (by unfold slot;omega),cell b u]
+  obtain ⟨i,j,_,l,r,dif⟩ := (h.sh.ports x).mp a
+  have ne := mt (layer_eq p i j).mp dif
+  have := layer_lt p i
+  have := layer_lt p j
+  by_cases e : layer p i = s
+  · exact ⟨i,l,e⟩
+  exact ⟨j,r,by omega⟩
+set_option maxHeartbeats 3000000 in
+theorem dblC (x s : Nat) (ok : x<64 ∧ s<2) :
+    Valid (total t p d) (neg (D x) ||| pos (slot x s)) := by
+  by_cases a : total t p d (D x)
+  · exact right (portPin h x s ((delta _ ok.1).mp a) ok.2)
+  exact left (negOk a)
+set_option maxHeartbeats 3000000 in
+theorem absent (x : Nat) (b : x<64) (no : x ∉ d) :
+    Valid (total t p d) (neg (slot x 0) ||| neg (slot x 1)) := by
+  by_cases a : total t p d (slot x 0)
+  · apply right;apply negOk;intro u
+    rw [beforeF (by unfold slot;omega),cell b (by decide)] at a
+    rw [beforeF (by unfold slot;omega),cell b (by decide)] at u
+    obtain ⟨i,l,v⟩ := a
+    obtain ⟨j,r,w⟩ := u
+    have dif : (p i).1 ≠ (p j).1 := fun e => by have := (layer_eq _ _ _).mpr e; omega
+    apply no
+    apply (h.sh.ports x).mpr
+    rcases Higher.close h.ord (l.trans r.symm) with e|e|e
+    · exact False.elim (dif (congrArg (fun a => (p a).1) e))
+    · exact ⟨i,j,e,l,r,dif⟩
+    exact ⟨j,i,e,r,l,Ne.symm dif⟩
+  exact left (negOk a)
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open CertV Q7.Orbit001247
+variable {p : Path} {d t : List Nat} (h : Physical d t p)
+
+variable (ext : Path → List Nat → Nat → Bool) (before : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → ext p d x = assign p x)
+include before
+include h
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem up (x ns) (ok : triple x ns) :
+    Valid (ext p d) (neg x ||| lits neg ns) := by
+  by_cases a : ext p d x
+  · apply right
+    apply Classical.byContradiction
+    intro no
+    rw [before (by have := ok.1; unfold inside at *;omega)] at a
+    apply upper h x ns ok a
+    intro y hy
+    have b := (ok.2.2.2 y hy).1
+    rw [←before (d:=d) (by unfold inside at b; omega)]
+    exact Classical.byContradiction (fun ne => no (anyOk (g:=neg) hy (negOk ne)))
+  exact left (negOk a)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem low (x ns) (ok : six x ns) :
+    Valid (ext p d) (neg x ||| lits pos ns |||
+      pos (endpoint (project x) (sheet x))) := by
+  have b := ok.1
+  unfold inside at b
+  by_cases a : ext p d x
+  · rw [before (by omega)] at a
+    rcases lower h x ns ok a with z|⟨y,hy,r⟩
+    · apply right
+      apply posOk
+      rw [before (by unfold endpoint project sheet; omega)]
+      exact z
+    · apply left; apply right
+      apply anyOk (g:=pos) hy
+      apply posOk
+      have byy := (ok.2.2.2 y hy).1
+      rw [before (by unfold inside at byy;omega)]
+      exact r
+  exact left (left (negOk a))
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem cycle (xs) (ok : cycleOK xs) : Valid (ext p d) (lits neg xs) := by
+  apply Classical.byContradiction
+  intro no
+  apply h.forest xs ok
+  intro x hx
+  have b := ok.2.2 x hx
+  rw [←before (d:=d) (by omega)]
+  exact Classical.byContradiction (fun ne => no (anyOk (g:=neg) hx (negOk ne)))
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem pinC (x s : Nat) (ok : x ∈ ports ∧ s < 2) :
+    Valid (ext p d) (pos (slot x s)) := by
+  have b : x<64 := by have := ok.1; simp [ports] at this;omega
+  apply posOk
+  rw [before (by unfold slot;omega)]
+  exact (cell b ok.2).mpr (h.both x s ok.1 ok.2)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem bitC (x s i : Nat) (ok : x < 64 ∧ s < 2 ∧ i < 6) :
+    Valid (ext p d) (neg (endpoint x s) ||| pos (digit x s i)) := by
+  by_cases a : ext p d (endpoint x s)
+  · apply right; apply posOk
+    rw [before (by unfold endpoint;omega)] at a
+    rw [before (by unfold digit;cases x.testBit i <;> simp <;> omega)]
+    exact bits ok.1 ok.2.1 ok.2.2 a
+  exact left (negOk a)
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+theorem conC (k : Nat) (ok : k < 12) :
+    Valid (ext p d) (neg (257+2*k) ||| neg (258+2*k)) := by
+  by_cases a : ext p d (257+2*k)
+  · apply right; apply negOk
+    rw [before (by omega)] at a
+    rw [before (by omega)]
+    exact h.conflict k ok a
+  exact left (negOk a)
+end Q7.VReach
+end
+section
+namespace Higher.Glued
+open Q7.Orbit001247
+open Q7.VReach (middle basePhysical)
+variable {p : Path}
+theorem phaseV (g : Good p) (t0 d : List Nat) (x y z : Nat)
+    (t : turn x y z) (sign : Bool) :
+    Valid (Q7.VReach.total t0 p d)
+      (lits neg [x,y,z] ||| lits (if sign then pos else neg) [1708+x,1708+z]) := by
+  let f := Q7.VReach.total t0 p d
+  have same (v : Nat) (bv : inside v) : f v = assign p v := by
+    unfold f Q7.VReach.total extend
+    rw [if_pos (by unfold inside at bv;omega)]
+    exact basePhysical _ bv
+  have ext (v : Nat) (bv : inside v) : f (1708+v) = phase p v := by
+    unfold inside at bv
+    unfold f Q7.VReach.total extend
+    rw [if_pos (by omega),middle,if_neg (by omega),Nat.add_sub_cancel_left]
+  by_cases a : assign p x
+  · by_cases b : assign p y
+    · by_cases c : assign p z
+      · apply right
+        have ne := opposite g t a b c
+        rw [←ext x t.1,←ext z t.2.2.1] at ne
+        cases sign <;> simp only [Bool.false_eq_true,↓reduceIte]
+        · by_cases h : f (1708+x)
+          · exact anyOk (x:=1708+z) (by simp) (negOk (fun hz => ne (h.trans hz.symm)))
+          · exact anyOk (x:=1708+x) (by simp) (negOk h)
+        · by_cases h : f (1708+x)
+          · exact anyOk (x:=1708+x) (by simp) (posOk h)
+          · exact anyOk (x:=1708+z) (by simp) (posOk (by apply Classical.byContradiction; intro hz; exact ne ((Bool.eq_false_iff.mpr h).trans (Bool.eq_false_iff.mpr hz).symm)))
+      · apply left; exact anyOk (x:=z) (by simp) (negOk (by change f z ≠ true; rw [same z t.2.2.1]; exact c))
+    · apply left; exact anyOk (x:=y) (by simp) (negOk (by change f y ≠ true; rw [same y t.2.1]; exact b))
+  · apply left; exact anyOk (x:=x) (by simp) (negOk (by change f x ≠ true; rw [same x t.1]; exact a))
+end Higher.Glued
+end
+section
+namespace Q7.VReach
+open Q7.Orbit001247 CertV
+variable {p : Path} {d t : List Nat} (h : Physical d t p)
+include h in
+theorem mustExit (S : Nat → Prop)
+    (a : ∃ i, S (idAt p i)) (b : ∃ i, ¬ S (idAt p i)) :
+    ∃ i j, S (idAt p i) ∧ ¬ S (idAt p j) ∧ near (idAt p i) (idAt p j) := by
+  apply Classical.byContradiction
+  intro no
+  have same (i j : Fin 52) (e : i.val + 1 = j.val) : S (idAt p i) ↔ S (idAt p j) := by
+    constructor
+    · intro mem
+      exact Classical.byContradiction fun n => no ⟨i,j,mem,n,(edge h _ _).mpr (.inl e)⟩
+    · intro mem
+      exact Classical.byContradiction fun n => no ⟨j,i,mem,n,(edge h _ _).mpr (.inr e)⟩
+  have flat (n : Nat) (l : n < 52) : S (idAt p 0) ↔ S (idAt p ⟨n,l⟩) := by
+    induction n with
+    | zero => exact Iff.rfl
+    | succ n ih => exact (ih (by omega)).trans (same ⟨n,by omega⟩ _ rfl)
+  obtain ⟨i,si⟩ := a
+  obtain ⟨j,sj⟩ := b
+  exact sj ((flat j.val j.isLt).mp ((flat i.val i.isLt).mpr si))
+include h in
+theorem leavePort (x : Nat) (a : x ∈ d) (ys : List Nat)
+    (cover : ∀ v : Fin 128, project (v.val+1) ≠ x →
+      (near (slot x 0) (v.val+1) ∨ near (slot x 1) (v.val+1)) → v.val+1 ∈ ys) :
+    Valid (total t p d) (lits pos ys) := by
+  have z : ∃ i, project (idAt p i) = x := by
+    obtain ⟨i,_,_,e,_⟩ := (h.sh.ports x).mp a
+    exact ⟨i,(proj p i).trans e⟩
+  have out : ∃ i, project (idAt p i) ≠ x := by
+    by_cases eq : x = 0
+    · obtain ⟨i,_,_,e,_⟩ := (h.sh.ports 48).mp (h.sub (by decide))
+      exact ⟨i,by rw [proj,e,eq]; decide⟩
+    obtain ⟨i,_,_,e,_⟩ := (h.sh.ports 0).mp (h.sub (by decide))
+    exact ⟨i,by rw [proj,e];exact Ne.symm eq⟩
+  obtain ⟨i,j,u,v,b⟩ := mustExit h (fun y => project y = x) z out
+  have l := bounds p j
+  unfold inside at l
+  have e : idAt p i = slot x (sheet (idAt p i)) := by rw [←u,inv (bounds _ _)]
+  rw [e] at b
+  have w := layer_lt p i
+  rw [←side] at w
+  have mem : idAt p j ∈ ys := by
+    have q := cover ⟨idAt p j - 1,by omega⟩
+    simp only [Nat.sub_add_cancel l.1] at q
+    apply q v
+    rcases (show sheet (idAt p i) = 0 ∨ sheet (idAt p i) = 1 by omega) with c|c
+    · exact .inl (by rw [←c];exact b)
+    exact .inr (by rw [←c];exact b)
+  apply anyOk (g:=pos) mem
+  apply posOk
+  rw [beforeF (by omega)]
+  exact (hit (bounds _ _)).mpr ⟨j,rfl⟩
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open Q7.Orbit001247 CertV Higher
+variable {p : Path}
+set_option maxHeartbeats 5000000 in
+def N0 : List Nat := [1,2,4,8,16,32]
+set_option maxHeartbeats 5000000 in
+def oriented (p : Path) :=
+  ∀ x ∈ N0, Seen p x 1 → ∃ y ∈ N0, y < x ∧ Seen p y 0
+set_option maxHeartbeats 5000000 in
+theorem orientC (o : oriented p) (x : Nat) (xs : List Nat)
+    (ok : x ∈ N0 ∧ x < 64 ∧ ∀ y ∈ N0, y < x → y ∈ xs) :
+    Valid (total t p d) (neg (slot x 1) ||| lits (fun z => pos (slot z 0)) xs) := by
+  by_cases a : total t p d (slot x 1)
+  · apply right
+    rw [beforeF (by unfold slot;omega),cell ok.2.1 (by decide)] at a
+    obtain ⟨y,m,b,c⟩ := o _ ok.1 a
+    apply anyOk (g:=fun z => pos (slot z 0)) (ok.2.2 y m b)
+    apply posOk
+    rw [beforeF (by unfold slot;omega),cell (by omega) (by decide)]
+    exact c
+  exact left (negOk a)
+end Q7.VReach
+end
+section
+namespace Q7.VReach
+open CertV Q7.Orbit001247
+variable {p : Path} {d t r : List Nat} {ps : List (Nat × Nat)}
+set_option maxHeartbeats 3000000 in
+def Fit (r : List Nat) (ps : List (Nat × Nat)) (d : List Nat) :=
+  ∃ a ∈ ps, ∀ x, x ∈ d ↔ x ∈ r ++ [a.1,a.2]
+set_option maxHeartbeats 3000000 in
+theorem pc (fit : Fit r ps d) (xs ys : List Nat)
+    (ok : ∀ a ∈ ps, (∃ x ∈ xs, x<64 ∧ x ∉ r++[a.1,a.2]) ∨
+      (∃ y ∈ ys, y<64 ∧ y ∈ r++[a.1,a.2])) :
+    Valid (total t p d) (lits (fun x => neg (D x)) xs ||| lits (fun x => pos (D x)) ys) := by
+  obtain ⟨a,b,e⟩ := fit
+  rcases ok a b with ⟨x,u,l,v⟩|⟨x,u,l,v⟩
+  · apply left;apply anyOk (g:=fun x => neg (D x)) u
+    exact negOk (fun h => v ((e x).mp ((delta x l).mp h)))
+  apply right;apply anyOk (g:=fun x => pos (D x)) u
+  exact posOk ((delta x l).mpr ((e x).mpr v))
+variable (h : Physical d t p)
+include h in
+set_option maxHeartbeats 3000000 in
+theorem bothC (x : Nat) (b : x<64) :
+    Valid (total t p d) ((neg (slot x 0) ||| neg (slot x 1)) ||| pos (D x)) := by
+  by_cases a : x ∈ d
+  · exact right (posOk ((delta x b).mpr a))
+  exact left (absent h x b a)
+include h in
+set_option maxHeartbeats 3000000 in
+theorem missingC (x : Nat) (b : x<64) :
+    Valid (total t p d) ((pos (slot x 0) ||| pos (slot x 1)) ||| pos (Higher.Glued.VCount.hole x)) := by
+  by_cases hx : x ∈ t
+  · apply left
+    rcases (h.present_iff b).mpr hx with a|a
+    · apply left; apply posOk; rw [beforeF (by unfold slot;omega)]; exact a
+    apply right; apply posOk; rw [beforeF (by unfold slot;omega)]; exact a
+  exact right (posOk ((counters.empty _ b).mpr hx))
+end Q7.VReach
+end
+namespace Wedge
+theorem color27 {z : Fin 52 → Bool × Fin 64} {t d : List Nat}
+    (h : Q7.VReach.Physical d t z) :
+    (∀ b, (emptyCols t).countP (shade b) ≤ 10) ∧
+    (emptyCols t).countP (shade (odd6 (z 0).2.val)) ≤ 9 := by
+  obtain ⟨inj,adj⟩ := h.ord
+  let p := restore27 z
+  have pair (i j) : (p i).2=(p j).2 ↔ (z i).2=(z j).2 := by
+    rw [← pack_injective.eq_iff]
+    change col (restore27 z) i = col (restore27 z) j ↔ _
+    rw [back27,back27,Fin.val_inj]
+  have g : Good p := by
+    constructor
+    · intro i j e
+      apply inj
+      exact Prod.ext (show (p i).1 = (p j).1 from congrArg Prod.fst e) ((pair i j).mp (congrArg Prod.snd e))
+    intro i j
+    rw [← adj_pack,pair]
+    change ((z i).1=(z j).1 ∧ adjacent (col (restore27 z) i) (col (restore27 z) j)) ∨ _ ↔ _
+    rw [back27,back27]
+    exact adj i j
+  obtain ⟨w,v,sh⟩ := projection p g
+  have he : emptyCols w = emptyCols t := by
+    have eq : ∀ x, w.contains x = t.contains x := by
+      intro x
+      apply Bool.eq_iff_iff.mpr
+      simp only [List.contains_iff_mem,sh.seen,h.sh.seen,p,back27]
+    unfold emptyCols
+    simp only [eq]
+  have hz : (emptyCols t).length = 19 := h.sh.holes
+  have cap := sh.capacity
+  rw [he,hz] at cap
+  have ar := sh.area
+  have b := sh.split odd6
+  rw [he,show cube.countP odd6 = 32 by decide] at b
+  have bal := sh.balance
+  change 2*w.countP odd6+1 = w.length + bit (col (restore27 z) 0) + bit (col (restore27 z) 51) at bal
+  rw [back27,back27] at bal
+  constructor
+  · intro c
+    have le := (cap.2 c).2
+    unfold Wedge.cap at le
+    omega
+  have comp (l : List Nat) : l.countP (shade false) + l.countP odd6 = l.length := by
+    induction l with
+    | nil => rfl
+    | cons x l ih => cases hx : odd6 x <;> simp [shade,hx] at * <;> omega
+  have := comp (emptyCols t)
+  unfold bit at bal
+  cases hx : odd6 (z 0).2.val
+  · simp [hx] at bal
+    split at bal <;> omega
+  rw [show shade true = odd6 by funext i;simp [shade]]
+  simp [hx] at bal
+  split at bal <;> omega
+end Wedge
+namespace Q7.VReach
+open CertV Q7.Orbit001247
+open Wedge (cube shade emptyCols odd6)
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+def bank (b : Bool) := cube.filter (shade b)
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem banks (b) : (bank b).length = 32 := by cases b <;> decide
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+def holes (t : List Nat) (b : Bool) (i : Nat) :=
+  ((bank b).take i).countP fun x => !t.contains x
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+def idx (b : Bool) (i j : Nat) := 2860 + b.toNat*352 + i*11 + j
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+noncomputable def plus (t : List Nat) (p : Path) (d : List Nat) (n : Nat) :=
+  if n ≤ 2860 then total t p d n else
+  decide ((n-2861)%11+1 ≤ holes t (decide (3212 < n)) ((n-2861)%352/11+1))
+variable {t d : List Nat} {p : Path}
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem carry {m} (h : Valid (total t p d) m) (bound : m < 2^5722) :
+    Valid (plus t p d) m := by
+  obtain ⟨k,u,v⟩ := h
+  have le : k < 5722 := by
+    apply Classical.byContradiction;intro z
+    have l := Nat.pow_le_pow_right (by decide : 0<2) (show 5722 ≤ k by omega)
+    rw [Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le bound l)] at u
+    contradiction
+  exact ⟨k,u,by rw [plus,if_pos (by omega)]; exact v⟩
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem val (b : Bool) (i j : Nat) (l : i<32) (a : 1 ≤ j) (e : j ≤ 11) :
+    plus t p d (idx b i j) = true ↔ j ≤ holes t b (i+1) := by
+  unfold plus
+  rw [if_neg (by unfold idx;omega),decide_eq_true_eq]
+  have z : decide (3212 < idx b i j) = b := by cases b <;> simp [idx] <;> omega
+  rw [z]
+  cases b <;> simp only [idx,Bool.toNat_false,Bool.toNat_true]
+  · rw [show (2860+0*352+i*11+j-2861)%11+1=j by omega,
+        show (2860+0*352+i*11+j-2861)%352/11=i by omega]
+  rw [show (2860+1*352+i*11+j-2861)%11+1=j by omega,
+      show (2860+1*352+i*11+j-2861)%352/11=i by omega]
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem step (b : Bool) (i x : Nat) (l : i<32)
+    (hx : (bank b)[i]? = some x) :
+    holes t b (i+1) = holes t b i + if x ∈ t then 0 else 1 := by
+  have lt : i < (bank b).length := by rw [banks];exact l
+  have e : (bank b)[i]=x := by rw [List.getElem?_eq_getElem lt] at hx; exact Option.some.inj hx
+  unfold holes
+  rw [List.take_succ_eq_append_getElem lt,e,List.countP_append]
+  by_cases m : x ∈ t <;> simp [m]
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem monoC (b : Bool) (i j : Nat) (ok : 0 < i ∧ i<32 ∧ 1≤j ∧ j≤11) :
+    Valid (plus t p d) (neg (idx b (i-1) j) ||| pos (idx b i j)) := by
+  obtain ⟨a,l,r,s⟩ := ok
+  by_cases m : plus t p d (idx b (i-1) j)
+  · apply right;apply posOk
+    rw [val b _ _ (by omega) r s,Nat.sub_add_cancel a] at m
+    rw [val b _ _ l r s]
+    have e : i < (bank b).length := by rw [banks];exact l
+    have := step (t:=t) b i _ l (List.getElem?_eq_getElem e)
+    omega
+  exact left (negOk m)
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+def inc (b : Bool) (i x j : Nat) :=
+  neg (Higher.Glued.VCount.hole x) ||| ((if j=1 then 0 else neg (idx b (i-1) (j-1))) ||| pos (idx b i j))
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem incC (b : Bool) (i x j : Nat)
+    (ok : i<32 ∧ x<64 ∧ (bank b)[i]?=some x ∧ 1≤j ∧ j≤11 ∧ (j=1 ∨ i>0)) :
+    Valid (plus t p d) (inc b i x j) := by
+  obtain ⟨l,c,k,u,r,o⟩ := ok
+  unfold inc
+  by_cases a : plus t p d (Higher.Glued.VCount.hole x)
+  · apply right
+    rw [plus,if_pos (by unfold Higher.Glued.VCount.hole;omega),counters.empty _ c] at a
+    by_cases g : j=1
+    · apply right;apply posOk;rw [val b _ _ l u r,step b i x l k,if_neg a]; omega
+    rw [if_neg g]
+    by_cases t1 : plus t p d (idx b (i-1) (j-1))
+    · apply right;apply posOk
+      rw [val b _ _ (by omega) (by omega) (by omega),Nat.sub_add_cancel (by omega)] at t1
+      rw [val b _ _ l u r,step b i x l k,if_neg a];omega
+    exact left (negOk t1)
+  exact left (negOk a)
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem allH (b : Bool) : holes t b 32 = (emptyCols t).countP (shade b) := by
+  unfold holes
+  rw [List.take_of_length_le (by rw [banks])]
+  simp only [bank,emptyCols,List.countP_eq_length_filter,List.filter_filter,Bool.and_comm]
+variable (h : Physical d t p)
+include h in
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem limitC (b : Bool) : Valid (plus t p d) (neg (idx b 31 11)) := by
+  apply negOk;rw [ne_eq,val b _ _ (by decide) (by decide) (by decide),allH]
+  exact Nat.not_le.mpr (Nat.lt_succ_of_le ((Wedge.color27 h).1 b))
+include h in
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 5000000 in
+theorem endC (x : Nat) (b : Bool) (ok : x<64 ∧ odd6 x = b) :
+    Valid (plus t p d) (neg (endpoint x 0) ||| neg (idx b 31 10)) := by
+  by_cases a : plus t p d (endpoint x 0)
+  · apply right;apply negOk
+    rw [plus,if_pos (by unfold endpoint;omega),beforeF (by unfold endpoint;omega),
+      atEnd ok.1 (by decide)] at a
+    change col p 0 = x at a
+    rw [ne_eq,val b _ _ (by decide) (by decide) (by decide),allH]
+    have bound := (Wedge.color27 h).2
+    have okOdd : Wedge.odd6 (p 0).2.val = b := (congrArg Wedge.odd6 a).trans ok.2
+    rw [okOdd] at bound
+    omega
+  exact left (negOk a)
+end Q7.VReach
+namespace Replay
+def Sat (f : Nat → Bool) (m : Nat) := ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+def merge (x y k : Nat) := (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
+theorem correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k) := by
+  obtain ⟨i,h,e⟩ := a
+  obtain ⟨j,g,d⟩ := b
+  by_cases u : 2*k=i
+  · by_cases v : 2*k+1=j
+    · subst i j
+      rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
+      rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
+      simp_all
+    · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
+  · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
+def pivot (x y : Nat) := ((x &&& (y >>> 1)) &&& ((2^7130-1)/3)).log2 / 2
+def combine (x y : Nat) := merge x y (pivot x y)
+theorem sound {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) : Sat f (combine x y) :=
+  correct a b _
+theorem refute {f : Nat → Bool} (h : Sat f 0) : False := by
+  obtain ⟨i,a,_⟩ := h
+  simp at a
+end Replay
+namespace Replay
+inductive Store where
+ | tip : Nat → Store
+ | fork : Store → Store → Store
+def get : Store → Nat → Nat
+ | .tip v, _ => v
+ | .fork a b, i => if i%2 = 0 then get a (i/2) else get b (i/2)
+def put : Nat → Store → Nat → Nat → Store
+ | 0,_,_,x => .tip x
+ | n+1,.tip v,i,x => if i%2 = 0 then .fork (put n (.tip v) (i/2) x) (.tip v) else .fork (.tip v) (put n (.tip v) (i/2) x)
+ | n+1,.fork a b,i,x => if i%2 = 0 then .fork (put n a (i/2) x) b else .fork a (put n b (i/2) x)
+def Good (f : Nat → Bool) (s : Store) := ∀ i, Sat f (get s i)
+theorem insert {f : Nat → Bool} (n : Nat) {s : Store} (h : Good f s) (i : Nat) {x : Nat} (a : Sat f x) :
+    Good f (put n s i x) := by
+  induction n generalizing s i with
+  | zero => intro; exact a
+  | succ n ih =>
+    cases s with
+    | tip v =>
+      have t := ih h (i/2)
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact t (k/2) | exact h 0
+    | fork l r =>
+      have L : Good f l := by
+        intro j
+        simpa [get] using h (2*j)
+      have R : Good f r := by
+        intro j
+        have e := h (2*j+1)
+        simpa [get,show (2*j+1)%2=1 by omega, show (2*j+1)/2=j by omega] using e
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact ih L (i/2) (k/2) | exact ih R (i/2) (k/2) | exact L (k/2) | exact R (k/2)
+def run : Nat → Store → Nat → Nat → Store
+ | 0,s,_,_ => s
+ | n+1,s,i,code => run n (put 15 s i (combine (get s (code%32768)) (get s ((code/32768)%32768)))) (i+1) (code/1073741824)
+theorem safe {f : Nat → Bool} (n : Nat) {s : Store} (h : Good f s) (i code : Nat) :
+    Good f (run n s i code) := by
+  induction n generalizing s i code with
+  | zero => exact h
+  | succ n ih => exact ih (insert 15 h i (sound (h _) (h _))) _ _
+end Replay
+namespace Replay
+def Claims (f : Nat → Bool) : Store → Prop
+ | .tip n => Sat f n
+ | .fork a b => Claims f a ∧ Claims f b
+theorem init {s : Store} {f : Nat → Bool} (h : Claims f s) : Good f s := by
+  induction s with
+  | tip m => exact fun _ => h
+  | fork a b left right =>
+    rw [Claims] at h
+    intro i
+    rw [get]
+    split
+    · exact left h.1 _
+    · exact right h.2 _
+theorem finish {s : Store} {f : Nat → Bool} (h : Good f s) {i : Nat} (e : get s i = 0) : False := by
+  have v := h i
+  rw [e] at v
+  exact refute v
+end Replay
+namespace Replay
+def readBits : Nat → Nat → Nat
+ | 0,_ => 0
+ | n+1,v => if v=0 then 0 else (2^(v%8192)) ||| readBits n (v/8192)
+def val (a : Nat) := readBits 7128 (a/32768)
+def fits (s : Store) (a : List Nat) := a.all fun n => get s (n%32768) == val n
+def carry (s : Store) : List Nat → Store
+ | [] => s
+ | n::a => put 15 (carry s a) (n%32768) (val n)
+theorem splice {f : Nat → Bool} {s : Store} (h : Good f s) {idx code n : Nat} {a : List Nat}
+    (ok : fits (run n s idx code) a = true) : Good f (carry s a) := by
+  have r := safe n h idx code
+  unfold fits at ok
+  induction a with
+  | nil => exact h
+  | cons b t ih =>
+    simp only [List.all_cons,Bool.and_eq_true] at ok
+    obtain ⟨p,q⟩ := ok
+    apply insert 15 (ih q)
+    rw [←eq_of_beq p]
+    exact r _
+end Replay
+namespace Replay.Compact
+def word (i c : Nat) : Nat :=
+  if c%4 = 0 then i-1 + 32768*((c/4)%32768)
+  else if c%4 = 1 then (c/4)%32768 + 32768*(i-1)
+  else (c/4)%1073741824
+def tailCode (c : Nat) := if c%4 < 2 then c/131072 else c/4294967296
+def unpack : Nat → Nat → Nat → Nat
+ | 0,_,_ => 0
+ | n+1,i,c => word i c + 1073741824 * unpack n (i+1) (tailCode c)
+theorem sound {s : Store} {f : Nat → Bool} (h : Good f s) (n i c : Nat) :
+    Good f (run n s i (unpack n i c)) := safe n h i _
+def pack (i a b t : Nat) : Nat :=
+  if a=i-1 then 4*b+131072*t else if b=i-1 then 1+4*a+131072*t
+  else 2+4*(a+32768*b)+4294967296*t
+theorem round (i a b t : Nat) (ha : a < 32768) (hb : b < 32768) :
+    word i (pack i a b t) = a+32768*b ∧ tailCode (pack i a b t) = t := by
+  unfold pack
+  split
+  · unfold word tailCode
+    constructor <;> (repeat' split) <;> omega
+  · split <;> unfold word tailCode <;> constructor <;> (repeat' split) <;> omega
+end Replay.Compact
+namespace Q7.VReach.Reuse27
+open CertV Q7.Orbit001247 Replay
+def leaf (v : Nat) : Replay.Store := .tip (Replay.readBits 40 v)
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLLLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 4506025) (leaf 4522433)) (.fork (leaf 4489617) (leaf 39729766433))) (.fork (.fork (leaf 138003676356763) (leaf 121506572230805)) (.fork (leaf 85214231748627) (leaf 56007327)))) (.fork (.fork (.fork (leaf 136902151184565) (leaf 44562194537)) (.fork (leaf 68723570810925) (leaf 57842559))) (.fork (.fork (leaf 130303738880045) (leaf 141304224768221)) (.fork (leaf 62129454243881) (leaf 52615184480))))) :=
+  ⟨⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 19 1 3 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 3 (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 2 (by decide)) (by decide +kernel)),(carry (bothC h 15 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 109 [111, 125, 77] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 78 [77, 74, 110] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 13 [15, 9, 77] (by decide)) (by decide +kernel)),(monoC true 18 8 (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 92 [90, 96, 124] (by decide)) (by decide +kernel)),(carry (bothC h 51 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 30 [26, 22, 62] (by decide)) (by decide +kernel)),(monoC true 28 10 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 86 [70, 118, 22] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 126 [125, 128, 110] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 52 [51, 56, 20] (by decide)) (by decide +kernel)),(carry (missingC h 47 (by decide)) (by decide +kernel))⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLLLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 55597677) (leaf 42548682827)) (.fork (leaf 97318524526761) (leaf 16404059292234702979))) (.fork (.fork (leaf 86322065858587) (leaf 54516201)) (.fork (leaf 931005867666333557036501762136) (leaf 72018749857795)))) (.fork (.fork (.fork (leaf 138005018271867) (leaf 130303738617901)) (.fork (leaf 51004375112) (leaf 41206341687))) (.fork (.fork (leaf 434381398715) (leaf 141304358904001)) (.fork (leaf 56318661) (.fork (leaf 103915996946589) (leaf 113811198713999)))))) :=
+  ⟨⟨⟨⟨(monoC true 16 5 (by decide)),(carry (bothC h 36 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [87, 86, 84] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 113 97 65 (by decide) true) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [78, 73, 13] (by decide)) (by decide +kernel)),(monoC true 10 5 (by decide))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 60 [59, 58, 64, 52, 44, 124] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 1 [2, 5, 65] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [121, 93, 61] (by decide)) (by decide +kernel)),(carry (cycle h (total t) (fun {_ _} b => beforeF b) [22, 54, 86, 118] (by decide)) (by decide +kernel))⟩,⟨(carry (missingC h 35 (by decide)) (by decide +kernel)),(carry (bothC h 26 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 2 4 2 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 128 [127, 120, 96] (by decide)) (by decide +kernel))⟩,⟨(monoC true 20 5 (by decide)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 94 [90, 86, 78] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 71 [72, 87, 103] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLLRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 124806583574659) (leaf 475457037097)) (.fork (leaf 54225993848) (leaf 135804115935383))) (.fork (.fork (leaf 55794309) (leaf 43433863667727)) (.fork (leaf 106113677893777) (leaf 1074605100974805312646807699506)))) (.fork (.fork (.fork (leaf 38118957065) (leaf 4538825)) (.fork (leaf 56728311) (leaf 125909316427875))) (.fork (.fork (leaf 54860307) (leaf 139105066770555)) (.fork (leaf 124807926014083) (.fork (leaf 85222285795459) (leaf 452503003883)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 81 [89, 65, 113] (by decide)) (by decide +kernel)),(incC true 29 59 11 (by decide +kernel))⟩,⟨(carry (missingC h 59 (by decide)) (by decide +kernel)),(carry (cycle h (total t) (fun {_ _} b => beforeF b) [75, 91, 107, 123] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 17 6 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 7 [15, 23, 39] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 80 [78, 72, 96] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 89 [91, 93, 81, 73, 121, 25] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (bothC h 3 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 35 1 4 (by decide)) (by decide +kernel))⟩,⟨(monoC true 22 8 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [114, 81, 49] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 12 4 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [126, 93, 61] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 97 [99, 113, 65] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 73 [75, 77, 65] (by decide)) (by decide +kernel)),(incC true 14 28 5 (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLLRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 99516876496949) (leaf 601)) (.fork (leaf 911196409186092210184163819568) (leaf 467537224469))) (.fork (.fork (leaf 460020114175) (leaf 673)) (.fork (leaf 54139323) (leaf 1143928535577249675705230409806)))) (.fork (.fork (.fork (leaf 4506029) (leaf 1005271996146404660473263865878)) (.fork (leaf 455724622579) (leaf 25840603766799))) (.fork (.fork (leaf 42817151055) (leaf 53598585)) (.fork (leaf 1138971334737397541162416439372) (.fork (leaf 470893077275) (leaf 4424193)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 90 [82, 74, 26] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [19] [] (by decide +kernel)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [55, 54, 64, 40, 24, 120] (by decide)) (by decide +kernel)),(incC true 24 49 7 (by decide +kernel))⟩⟩,⟨⟨(incC true 19 38 6 (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [55] [] (by decide +kernel)) (by decide +kernel))⟩,⟨(monoC true 8 4 (by decide)),(carry (low h (total t) (fun {_ _} b => beforeF b) 103 [104, 101, 111, 119, 71, 39] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 21 1 3 (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 75 [73, 79, 67, 91, 107, 11] (by decide)) (by decide +kernel))⟩,⟨(incC true 16 32 7 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 7 [8, 15, 23] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bothC h 38 (by decide)) (by decide +kernel)),(monoC true 5 4 (by decide))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 104, 98, 110, 70, 38] (by decide)) (by decide +kernel)),⟨(incC true 26 52 10 (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 63 1 0 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLRLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 107213323526147) (leaf 69826438094895)) (.fork (leaf 141304358510783) (leaf 4563499))) (.fork (.fork (leaf 54696447) (leaf 132505178579145)) (.fork (leaf 4358521) (leaf 4489723)))) (.fork (.fork (.fork (leaf 4325757) (leaf 51809779796)) (.fork (leaf 55450203) (leaf 435992208065))) (.fork (.fork (leaf 57285435) (leaf 141304224686273)) (.fork (leaf 62129454063689) (.fork (leaf 56367819) (leaf 124801751244899)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [81, 97, 1] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 55 [63, 39, 23] (by decide)) (by decide +kernel))⟩,⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [95, 96, 127, 128] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 10 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 11 5 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 104 [102, 100, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 59 0 4 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 60 1 2 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 61 0 3 (by decide)) (by decide +kernel)),(carry (missingC h 41 (by decide)) (by decide +kernel))⟩,⟨(monoC true 15 7 (by decide)),(incC true 3 7 3 (by decide +kernel))⟩⟩,⟨⟨(monoC true 25 9 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 128 [126, 120, 96] (by decide)) (by decide +kernel))⟩,⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [36, 40, 52, 56] (by decide)) (by decide +kernel)),⟨(monoC true 20 8 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [51, 53, 113] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLRLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 1242968575382764907675556429942) (leaf 476933612333)) (.fork (leaf 15976165094388424707) (leaf 106115288719541))) (.fork (.fork (leaf 43756789853) (leaf 53926305)) (.fork (leaf 48453926946) (leaf 129207851573347)))) (.fork (.fork (.fork (leaf 139105067229307) (leaf 4571585)) (.fork (leaf 49796268086) (leaf 4538769))) (.fork (.fork (leaf 138003407790235) (leaf 1020129090227928585098253926428)) (.fork (leaf 871577491081897872010833952800) (.fork (leaf 44964896879) (leaf 4588021)))))) :=
+  ⟨⟨⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 123 [124, 121, 127, 115, 107, 59] (by decide)) (by decide +kernel)),(incC true 30 61 11 (by decide +kernel))⟩,⟨(carry (Higher.Glued.phaseV h.ord t d 17 1 65 (by decide) false) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 92 [91, 90, 96] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bothC h 45 (by decide)) (by decide +kernel)),(monoC true 7 2 (by decide))⟩,⟨(carry (missingC h 16 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [117, 97, 49] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [126, 121, 61] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 5 (by decide)) (by decide +kernel))⟩,⟨(carry (missingC h 26 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 4 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 109 [101, 125, 77] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 78 [80, 74, 70, 94, 110, 14] (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 48 [47, 46, 44, 40, 16, 112] (by decide)) (by decide +kernel)),⟨(carry (bothC h 54 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 57 1 5 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLRRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 55614063) (leaf 53565813)) (.fork (leaf 1138976170883397857448144502860) (leaf 57465681))) (.fork (.fork (leaf 107211712913411) (leaf 16480603444543774819)) (.fork (leaf 120407060602907) (leaf 56548065)))) (.fork (.fork (.fork (leaf 54663675) (leaf 72022507954179)) (.fork (leaf 1252872095844639916863203786938) (leaf 51407077454))) (.fork (.fork (leaf 4571573) (leaf 53205321)) (.fork (leaf 4358513) (.fork (leaf 1010214688548219814063071363096) (leaf 461496689413)))))) :=
+  ⟨⟨⟨⟨(monoC true 16 6 (by decide)),(monoC true 5 2 (by decide))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 98, 110, 118, 70, 38] (by decide)) (by decide +kernel)),(monoC true 26 9 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [69, 97, 1] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 121 113 49 (by decide) false) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [78, 109, 13] (by decide)) (by decide +kernel)),(monoC true 21 8 (by decide))⟩⟩⟩,⟨⟨⟨(monoC true 11 3 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 1 [2, 33, 65] (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 125 [126, 127, 121, 117, 109, 93] (by decide)) (by decide +kernel)),(carry (missingC h 38 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 25 1 5 (by decide)) (by decide +kernel)),(monoC true 3 2 (by decide))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 55 0 4 (by decide)) (by decide +kernel)),⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 76 [75, 74, 80, 68, 92, 12] (by decide)) (by decide +kernel)),(incC true 20 41 6 (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLLRRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 106115691372719) (leaf 42686259806)) (.fork (leaf 100617059377319) (leaf 58203051))) (.fork (.fork (leaf 141304358985951) (leaf 457201197817)) (.fork (leaf 4522423) (leaf 4587981)))) (.fork (.fork (.fork (leaf 57662313) (leaf 4473267)) (.fork (leaf 464852542219) (leaf 990414902064898750246514917392))) (.fork (.fork (leaf 137997233119323) (leaf 1049843277800734667185862017064)) (.fork (leaf 140204578660475) (.fork (leaf 95115071037453) (leaf 50601672770)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 95 [96, 91, 87] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [25] [22, 37] (by decide +kernel)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 83 [84, 87, 91] (by decide)) (by decide +kernel)),(monoC true 30 10 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 127 [128, 125, 111] (by decide)) (by decide +kernel)),(incC true 17 35 7 (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 26 1 3 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 37 1 5 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(monoC true 27 10 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 24 1 2 (by decide)) (by decide +kernel))⟩,⟨(incC true 22 44 9 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 72 [70, 68, 80, 88, 104, 8] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [63, 45, 125] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 84 [82, 88, 92, 68, 116, 20] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [127, 109, 61] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 22 [6, 54, 86] (by decide)) (by decide +kernel)),(carry (missingC h 32 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRLLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 99516339658901) (leaf 1079557465668652625655670014100)) (.fork (leaf 53332689936415) (leaf 4972718))) (.fork (.fork (leaf 53008689) (leaf 911196409186092210184164016208)) (.fork (leaf 4571549) (leaf 57105189)))) (.fork (.fork (.fork (leaf 68727060930605) (leaf 15940171481205268579)) (.fork (leaf 56187573) (leaf 4325729))) (.fork (.fork (leaf 45636067449) (leaf 443643552467)) (.fork (leaf 1143928535577249675705230868558) (leaf 124805644050563))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 74 [76, 78, 90] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 90 [89, 92, 94, 82, 74, 122] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 47 [48, 39, 15] (by decide)) (by decide +kernel)),(carry (dblC h 22 1 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 2 1 (by decide)),(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [55, 54, 52, 64, 40, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 13 1 5 (by decide)) (by decide +kernel)),(monoC true 24 9 (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 54 [56, 62, 22] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 49 53 61 (by decide) false) (by decide +kernel))⟩,⟨(monoC true 19 8 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 47 0 3 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bothC h 59 (by decide)) (by decide +kernel)),(incC true 8 16 5 (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 103 [104, 101, 99, 111, 119, 39] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 81 [82, 65, 113] (by decide)) (by decide +kernel))⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRLLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 58022805) (leaf 53823291506)) (.fork (leaf 641) (leaf 128106594902153))) (.fork (.fork (leaf 22541129293829) (leaf 4432411)) (.fork (leaf 4456905) (leaf 464449839883)))) (.fork (.fork (.fork (leaf 137997098901619) (leaf 4588027)) (.fork (leaf 52212482138) (leaf 110511187435657))) (.fork (.fork (leaf 437334549187) (leaf 68727597867061)) (.fork (leaf 141303956250817) (.fork (leaf 69826572574823) (leaf 138004481728715)))))) :=
+  ⟨⟨⟨⟨(monoC true 29 10 (by decide)),(carry (missingC h 56 (by decide)) (by decide +kernel))⟩,⟨(carry (pc (p:=p) (t:=t) fit [39] [] (by decide +kernel)) (by decide +kernel)),(carry (cycle h (total t) (fun {_ _} b => beforeF b) [68, 84, 100, 116] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 4 [2, 8, 20] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 6 (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 35 1 1 (by decide)) (by decide +kernel)),(incC true 22 44 6 (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [62, 57, 125] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 60 1 5 (by decide)) (by decide +kernel))⟩,⟨(carry (missingC h 44 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 68 [72, 76, 100] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 4 8 2 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 58 [60, 62, 26] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 128 [124, 120, 96] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 55 [56, 51, 63] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 117 [113, 125, 101] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRLRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 124801482776611) (leaf 58399683)) (.fork (leaf 96218744217647) (leaf 655))) (.fork (.fork (leaf 112711552868493) (leaf 53959077)) (.fork (leaf 583) (leaf 56908557)))) (.fork (.fork (.fork (leaf 4424129) (leaf 48856629288)) (.fork (leaf 133605897822307) (leaf 4497955))) (.fork (.fork (leaf 4424105) (leaf 4555177)) (.fork (leaf 140204713140347) (.fork (leaf 4555201) (leaf 4506001)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [51, 17, 113] (by decide)) (by decide +kernel)),(monoC true 31 11 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 87 [85, 71, 23] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [46] [] (by decide +kernel)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 70 [72, 86, 102] (by decide)) (by decide +kernel)),(monoC true 7 4 (by decide))⟩,⟨(carry (pc (p:=p) (t:=t) fit [10] [] (by decide +kernel)) (by decide +kernel)),(monoC true 23 8 (by decide))⟩⟩⟩,⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 0 (by decide)) (by decide +kernel)),(carry (missingC h 19 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [121, 81, 49] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 8 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 19 1 0 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 19 1 4 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [126, 127, 61] (by decide)) (by decide +kernel)),⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 4 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 3 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRLRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 101716973494325) (leaf 593)) (.fork (leaf 121506572230797) (leaf 105015105871919))) (.fork (.fork (leaf 4432411) (leaf 85214231748619)) (.fork (leaf 101716973658265) (leaf 665)))) (.fork (.fork (.fork (leaf 473846227747) (leaf 1059748007188411278803332268172)) (.fork (leaf 4424149) (leaf 69827243729007))) (.fork (.fork (leaf 52883652708) (leaf 455456154355)) (.fork (leaf 635) (.fork (leaf 437603017411) (leaf 68727329169461)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 90 [92, 74, 26] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [15] [] (by decide +kernel)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 78 [77, 70, 110] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 87 [83, 95, 23] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (conC h (total t) (fun {_ _} b => beforeF b) 6 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 13 [15, 5, 77] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 92 [90, 84, 76] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [51] [] (by decide +kernel)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(incC true 28 56 10 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 86 [85, 88, 82, 94, 70, 118] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 41 1 0 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 63 [61, 59, 55] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (missingC h 49 (by decide)) (by decide +kernel)),(incC true 16 32 5 (by decide +kernel))⟩,⟨(carry (pc (p:=p) (t:=t) fit [36] [] (by decide +kernel)) (by decide +kernel)),⟨(incC true 4 8 4 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 58 [62, 42, 26] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRRLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 57449295) (leaf 106114751783085)) (.fork (leaf 80823433846787) (leaf 69826572574767))) (.fork (.fork (leaf 132507057627309) (leaf 86322065793051)) (.fork (leaf 56531679) (leaf 72019286728707)))) (.fork (.fork (.fork (leaf 138004481663099) (leaf 940910596906454227163330347068)) (.fork (leaf 55401045) (leaf 24740152582149))) (.fork (.fork (leaf 615) (leaf 139103053652125)) (.fork (leaf 4309361) (.fork (leaf 124801482793059) (leaf 5014110)))))) :=
+  ⟨⟨⟨⟨(monoC true 26 8 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [87, 86, 96] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [69, 73, 1] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 55 [56, 63, 23] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 118 [120, 102, 86] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [78, 69, 13] (by decide)) (by decide +kernel))⟩,⟨(monoC true 21 7 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 1 [2, 9, 65] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [117, 109, 61] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 62 [64, 58, 54, 46, 30, 126] (by decide)) (by decide +kernel))⟩,⟨(monoC true 15 4 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 6 [8, 2, 22] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (pc (p:=p) (t:=t) fit [26] [] (by decide +kernel)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 110 [102, 126, 78] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 55 0 3 (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [50, 51, 113] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [] [22, 25] (by decide +kernel)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRRLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 54303183) (leaf 4407759)) (.fork (leaf 99517413531813) (leaf 58186665))) (.fork (.fork (leaf 62129453998121) (leaf 54494462076)) (.fork (leaf 4407703) (leaf 457066963705)))) (.fork (.fork (.fork (leaf 53778831) (leaf 4506061)) (.fork (leaf 827006209981051255601953816590) (leaf 138005018599603))) (.fork (.fork (leaf 57645927) (leaf 40134925950981)) (.fork (leaf 569) (.fork (leaf 52229017165851) (leaf 464718308107)))))) :=
+  ⟨⟨⟨⟨(monoC true 9 3 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 38 1 0 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 82 [84, 86, 90] (by decide)) (by decide +kernel)),(monoC true 30 9 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 52 [56, 36, 20] (by decide)) (by decide +kernel)),(carry (missingC h 61 (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 10 1 0 (by decide)) (by decide +kernel)),(incC true 17 35 6 (by decide +kernel))⟩⟩⟩,⟨⟨⟨(monoC true 6 4 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 37 1 3 (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 39 [40, 35, 47, 55, 7, 103] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 121 [125, 113, 89] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 27 9 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 4 [2, 20, 36] (by decide)) (by decide +kernel))⟩,⟨(carry (pc (p:=p) (t:=t) fit [3] [] (by decide +kernel)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 15 [16, 13, 47] (by decide)) (by decide +kernel)),(incC true 22 44 8 (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRRRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 54876693) (leaf 137997233119347)) (.fork (leaf 140204578857083) (leaf 124808194449539))) (.fork (.fork (leaf 52822711) (leaf 911196408632676376074215096368)) (.fork (leaf 4522397) (leaf 57088803)))) (.fork (.fork (.fork (leaf 105015105675311) (leaf 16408510665058967587)) (.fork (leaf 56171187) (leaf 45501833335))) (.fork (.fork (leaf 443509318355) (leaf 1143928535060736335292688089166)) (.fork (leaf 53331750412361) (.fork (leaf 58006419) (leaf 4555181)))))) :=
+  ⟨⟨⟨⟨(monoC true 12 5 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [63, 57, 125] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [127, 121, 61] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 97 [101, 113, 65] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 1 2 1 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [55, 54, 52, 40, 24, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 13 1 3 (by decide)) (by decide +kernel)),(monoC true 24 8 (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 87 [95, 71, 23] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 17 49 113 (by decide) false) (by decide +kernel))⟩,⟨(monoC true 19 7 (by decide)),(carry (bothC h 58 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 8 16 4 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 103 [104, 101, 99, 119, 71, 39] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 40 [39, 36, 48] (by decide)) (by decide +kernel)),⟨(monoC true 29 9 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 21 1 4 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bLRRRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 1084509830362490931464203714614) (leaf 639)) (.fork (leaf 1138976170883411369896697167948) (leaf 4530727))) (.fork (.fork (leaf 106114751766673) (leaf 955748349207967563039883952259)) (.fork (leaf 16480616639220310139) (leaf 46843117578)))) (.fork (.fork (.fork (leaf 114912724066449) (leaf 141303956283625)) (.fork (leaf 130304007577645) (leaf 1158785629363639204299945443412))) (.fork (.fork (leaf 130306960629957) (leaf 4473241)) (.fork (leaf 124802288115811) (.fork (leaf 114912858317001) (leaf 58383297)))))) :=
+  ⟨⟨⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 91 [92, 89, 95, 83, 123, 27] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [38] [] (by decide +kernel)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 104, 98, 110, 118, 38] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 9 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [86, 96, 72] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 65 [66, 67, 69, 73, 81, 97] (by decide)) (by decide +kernel))⟩,⟨(carry (Higher.Glued.phaseV h.ord t d 121 125 61 (by decide) false) (by decide +kernel)),(carry (missingC h 4 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 104 [102, 100, 72] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 124 [122, 128, 116] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 86 [88, 118, 22] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 106 [105, 110, 98, 122, 74, 42] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 102 [98, 110, 118] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 11 1 2 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [51, 57, 113] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 104 [103, 102, 100] (by decide)) (by decide +kernel)),(monoC true 31 10 (by decide))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLLLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 15971660945005240323) (leaf 55958169)) (.fork (leaf 653) (leaf 4456927))) (.fork (.fork (leaf 111610833232003) (leaf 53942691)) (.fork (leaf 4596271) (leaf 56892171)))) (.fork (.fork (.fork (leaf 129207851311203) (leaf 55056939)) (.fork (leaf 137996964552795) (leaf 1049843277800734667185996464168))) (.fork (.fork (leaf 139105067163771) (leaf 95115071070253)) (.fork (leaf 4596271) (leaf 4571537))))) :=
+  ⟨⟨⟨⟨(carry (Higher.Glued.phaseV h.ord t d 17 1 65 (by decide) true) (by decide +kernel)),(monoC true 18 5 (by decide))⟩,⟨(carry (pc (p:=p) (t:=t) fit [45] [] (by decide +kernel)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 46 1 1 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 69 [65, 77, 101] (by decide)) (by decide +kernel)),(monoC true 7 3 (by decide))⟩,⟨(carry (conC h (total t) (fun {_ _} b => beforeF b) 11 (by decide)) (by decide +kernel)),(monoC true 23 7 (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [117, 81, 49] (by decide)) (by decide +kernel)),(monoC true 13 5 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [53, 45, 125] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 84 [83, 82, 88, 92, 116, 20] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [126, 117, 61] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 22 [24, 54, 86] (by decide)) (by decide +kernel))⟩,⟨(carry (conC h (total t) (fun {_ _} b => beforeF b) 11 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 5 (by decide)) (by decide +kernel))⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLLLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 452368769771) (leaf 911196409186092209084383756336)) (.fork (leaf 96218475782191) (leaf 53332287332425))) (.fork (.fork (leaf 85218258313243) (leaf 132506789159081)) (.fork (leaf 56138415) (leaf 871577492225609516479488393296)))) (.fork (.fork (.fork (leaf 671) (leaf 54122937)) (.fork (leaf 473980461859) (leaf 4440493))) (.fork (.fork (leaf 139105067180253) (leaf 118211393167559)) (.fork (leaf 455590388467) (.fork (leaf 5218380) (leaf 53582199)))))) :=
+  ⟨⟨⟨⟨(incC true 14 28 4 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [54, 52, 64, 40, 24, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 87 [83, 71, 23] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 44 [42, 48, 36] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 13 [15, 45, 77] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 116 [120, 100, 84] (by decide)) (by decide +kernel))⟩,⟨(monoC true 19 5 (by decide)),(carry (low h (total t) (fun {_ _} b => beforeF b) 48 [47, 46, 44, 40, 64, 112] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (pc (p:=p) (t:=t) fit [54] [] (by decide +kernel)) (by decide +kernel)),(monoC true 8 3 (by decide))⟩,⟨(incC true 28 56 11 (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 21 1 1 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 126 [125, 118, 110] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 99 [100, 103, 107] (by decide)) (by decide +kernel))⟩,⟨(incC true 16 32 6 (by decide +kernel)),⟨(carry (dblC h 37 0 (by decide)) (by decide +kernel)),(monoC true 5 3 (by decide))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLLRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 1138976170883411369896696709196) (leaf 470758843163)) (.fork (leaf 106114751766697) (leaf 89620063739907))) (.fork (.fork (leaf 1129071441495734758279361364040) (leaf 16476099295160590435)) (.fork (leaf 139104127393965) (leaf 54680061)))) (.fork (.fork (.fork (leaf 4407803) (leaf 56630151028807)) (.fork (leaf 55433817) (leaf 57269049))) (.fork (.fork (leaf 141304224751809) (leaf 4506089)) (.fork (leaf 56351433) (.fork (leaf 54335955) (leaf 4506063)))))) :=
+  ⟨⟨⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 104, 110, 118, 70, 38] (by decide)) (by decide +kernel)),(incC true 26 52 9 (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [86, 84, 96] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [73, 81, 1] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 100 [99, 98, 104, 108, 116, 36] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 121 113 49 (by decide) true) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 118 [126, 102, 86] (by decide)) (by decide +kernel)),(monoC true 11 4 (by decide))⟩⟩⟩,⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 60 1 0 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 35 [36, 39, 51] (by decide)) (by decide +kernel))⟩,⟨(monoC true 15 6 (by decide)),(monoC true 25 8 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 128 [126, 124, 96] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 51 1 3 (by decide)) (by decide +kernel))⟩,⟨(monoC true 20 7 (by decide)),⟨(monoC true 9 5 (by decide)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 38 1 3 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLLRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 476799378221) (leaf 4522391)) (.fork (leaf 55827081) (leaf 69826975162423))) (.fork (.fork (leaf 136905641074869) (leaf 472369652513)) (.fork (leaf 38655893521) (leaf 127008828055651)))) (.fork (.fork (.fork (leaf 55024167) (leaf 140204578398331)) (.fork (leaf 452771472107) (leaf 4424117))) (.fork (.fork (leaf 69825498701855) (leaf 467805692693)) (.fork (leaf 66526963769417) (.fork (leaf 141304358969537) (leaf 26941189365777)))))) :=
+  ⟨⟨⟨⟨(incC true 30 61 10 (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 10 1 3 (by decide)) (by decide +kernel))⟩,⟨(monoC true 17 8 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 59 [63, 51, 27] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 122 [124, 106, 90] (by decide)) (by decide +kernel)),(incC true 27 55 10 (by decide +kernel))⟩,⟨(carry (bothC h 7 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [115, 81, 49] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(monoC true 13 3 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [127, 93, 61] (by decide)) (by decide +kernel))⟩,⟨(incC true 14 28 7 (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 25 1 0 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 47 [48, 63, 15] (by decide)) (by decide +kernel)),(incC true 24 49 9 (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 44 [48, 36, 60] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 128 [127, 124, 96] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 24 [23, 22, 8] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLRLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 15935667331822084195) (leaf 1010224360840251973481186525208)) (.fork (leaf 4342113) (leaf 681))) (.fork (.fork (leaf 62128917192783) (leaf 124805778268291)) (.fork (leaf 475322802985) (leaf 55777923)))) (.fork (.fork (.fork (leaf 66524279119913) (leaf 53746059)) (.fork (leaf 4424141) (leaf 138005152948451))) (.fork (.fork (leaf 106113677893785) (leaf 40133315338245)) (.fork (leaf 4555265) (.fork (leaf 102814740209691) (leaf 56711925)))))) :=
+  ⟨⟨⟨⟨(carry (Higher.Glued.phaseV h.ord t d 49 53 61 (by decide) true) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 76 [74, 80, 68, 92, 108, 12] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 47 0 4 (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [59] [] (by decide +kernel)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 40 [39, 48, 56] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 81 [83, 65, 113] (by decide)) (by decide +kernel))⟩,⟨(incC true 29 59 10 (by decide +kernel)),(monoC true 17 5 (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 28 [26, 20, 60] (by decide)) (by decide +kernel)),(monoC true 6 2 (by decide))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 37 1 0 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 121 [122, 125, 113] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 80 [78, 76, 96] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 4 [2, 8, 36] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 63 1 4 (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [69, 93, 13] (by decide)) (by decide +kernel)),(monoC true 22 7 (by decide))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLRLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 47245819920) (leaf 132505178579089)) (.fork (leaf 137997098901611) (leaf 66528037642343))) (.fork (.fork (leaf 42414448713) (leaf 56498907)) (.fork (leaf 124802288148579) (leaf 133)))) (.fork (.fork (.fork (leaf 54483429) (leaf 114912858316945)) (.fork (leaf 62128917192721) (leaf 4522487))) (.fork (.fork (leaf 478410187567) (leaf 55990941)) (.fork (leaf 106115288703145) (.fork (leaf 871577492225609515379708264480) (leaf 112711552966797)))))) :=
+  ⟨⟨⟨⟨(carry (missingC h 7 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 104 [102, 120, 72] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [62, 53, 125] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 52 [51, 56, 60] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bothC h 35 (by decide)) (by decide +kernel)),(monoC true 21 5 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [53, 57, 113] (by decide)) (by decide +kernel)),(carry (orientC (d:=d) (t:=t) ori 1 [] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(monoC true 10 3 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 104 [103, 102, 72] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 40 [48, 56, 8] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 58 1 3 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 31 62 11 (by decide +kernel)),(monoC true 18 7 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 92 [90, 96, 84] (by decide)) (by decide +kernel)),⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 48 [46, 44, 40, 64, 16, 112] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 70 [78, 86, 102] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLRRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 57826173) (leaf 134702322065461)) (.fork (leaf 4587979) (leaf 121506840682651))) (.fork (.fork (leaf 466194883345) (leaf 4456897)) (.fork (leaf 4424081) (leaf 451160662759)))) (.fork (.fork (.fork (leaf 139105066262651) (leaf 4456873)) (.fork (leaf 58384765) (leaf 470624609051))) (.fork (.fork (leaf 97318524526737) (leaf 89619526868995)) (.fork (leaf 1129071441200555326253214793800) (.fork (leaf 62129856700463) (leaf 102814874558491)))))) :=
+  ⟨⟨⟨⟨(monoC true 28 9 (by decide)),(carry (cycle h (total t) (fun {_ _} b => beforeF b) [26, 58, 90, 122] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 36 1 5 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 78 [77, 80, 110] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(incC true 23 47 8 (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 1 (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 0 (by decide)) (by decide +kernel)),(incC true 13 26 6 (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [61, 62, 125, 126] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 19 1 1 (by decide)) (by decide +kernel))⟩,⟨(endC h 61 true (by decide)),(incC true 26 52 8 (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [87, 86, 72] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [69, 81, 1] (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 100 [99, 98, 104, 116, 68, 36] (by decide)) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 55 [56, 39, 23] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [78, 93, 13] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRLRRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 58384657) (leaf 72020360470531)) (.fork (leaf 138004481400955) (leaf 55417431))) (.fork (.fork (leaf 69825364353055) (leaf 53188935)) (.fork (leaf 130306960662733) (leaf 4334095)))) (.fork (.fork (.fork (leaf 57252663) (leaf 56335047)) (.fork (leaf 5014111) (leaf 54319569))) (.fork (.fork (leaf 4456911) (leaf 476665144109)) (.fork (leaf 141304358985967) (.fork (leaf 54628696190) (leaf 55810695)))))) :=
+  ⟨⟨⟨⟨(endC h 7 true (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 1 [2, 17, 65] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [117, 93, 61] (by decide)) (by decide +kernel)),(monoC true 15 5 (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 47 [39, 63, 15] (by decide)) (by decide +kernel)),(monoC true 3 1 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 102 [104, 110, 118] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 3 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(monoC true 25 7 (by decide)),(monoC true 20 6 (by decide))⟩,⟨(carry (pc (p:=p) (t:=t) fit [22] [25] (by decide +kernel)) (by decide +kernel)),(monoC true 9 4 (by decide))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 38 1 1 (by decide)) (by decide +kernel)),(incC true 30 61 9 (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 127 [128, 125, 119] (by decide)) (by decide +kernel)),⟨(carry (missingC h 62 (by decide)) (by decide +kernel)),(monoC true 17 7 (by decide))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRLLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 1183547452611514839356069363806) (leaf 4538829)) (.fork (leaf 472235418401) (leaf 99513654517813))) (.fork (.fork (leaf 4505987) (leaf 1134023806189564056888371396682)) (.fork (leaf 137997233119339) (leaf 58384719)))) (.fork (.fork (.fork (leaf 140204578791547) (leaf 124808731320451)) (.fork (leaf 452637237995) (leaf 4972590))) (.fork (.fork (leaf 53328528793617) (leaf 911196409186092210184164016176)) (.fork (leaf 4538781) (.fork (leaf 467671458581) (leaf 131404458745903)))))) :=
+  ⟨⟨⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 111 [112, 109, 107, 127, 79, 47] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 37 1 4 (by decide)) (by decide +kernel))⟩,⟨(incC true 27 55 9 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 26 [28, 58, 90] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 0 1 3 (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 101 [103, 97, 109, 117, 69, 37] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [63, 53, 125] (by decide)) (by decide +kernel)),(endC h 38 true (by decide))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [127, 117, 61] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 97 [105, 113, 65] (by decide)) (by decide +kernel))⟩,⟨(incC true 14 28 6 (by decide +kernel)),(carry (dblC h 22 0 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 16 [15, 8, 48] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [55, 54, 52, 64, 24, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 13 1 4 (by decide)) (by decide +kernel)),⟨(incC true 24 49 8 (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 87 [95, 119, 23] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRLLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 16404006515675783203) (leaf 460154348287)) (.fork (leaf 138001528610971) (leaf 679))) (.fork (.fork (leaf 62127843434569) (leaf 4571565)) (.fork (leaf 4465183) (leaf 945862961526514563876414799934)))) (.fork (.fork (.fork (leaf 53689057392) (leaf 455858856691)) (.fork (leaf 1084492905179650891422031331382) (leaf 42951385169))) (.fork (.fork (leaf 1138976170883411369896697168012) (leaf 68725987057749)) (.fork (leaf 16476112489837125755) (.fork (leaf 102814740275227) (leaf 137997233135739)))))) :=
+  ⟨⟨⟨⟨(carry (Higher.Glued.phaseV h.ord t d 17 49 113 (by decide) true) (by decide +kernel)),(incC true 19 38 7 (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 93 [95, 77, 125] (by decide)) (by decide +kernel)),(carry (pc (p:=p) (t:=t) fit [58] [] (by decide +kernel)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 40 [39, 36, 56] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 21 1 5 (by decide)) (by decide +kernel))⟩,⟨(carry (conC h (total t) (fun {_ _} b => beforeF b) 7 (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 63 [64, 59, 55, 47, 31, 127] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (missingC h 55 (by decide)) (by decide +kernel)),(incC true 16 32 8 (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 91 [92, 89, 95, 83, 75, 27] (by decide)) (by decide +kernel)),(carry (bothC h 39 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 104, 98, 110, 118, 70] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 46 [48, 42, 62] (by decide)) (by decide +kernel))⟩,⟨(carry (Higher.Glued.phaseV h.ord t d 121 125 61 (by decide) true) (by decide +kernel)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [73, 93, 13] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [62, 63, 125] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRLRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 141303956283609) (leaf 4555259)) (.fork (leaf 92919001391241) (leaf 53385567))) (.fork (.fork (leaf 4522393) (leaf 124801482776643)) (.fork (leaf 478275953455) (leaf 55974555)))) (.fork (.fork (.fork (leaf 43891023967) (leaf 95118293082253)) (.fork (leaf 1238016210762704572061983604852) (leaf 57809787))) (.fork (.fork (leaf 39058595863) (leaf 140203773255855)) (.fork (leaf 466060649233) (.fork (leaf 1109252612881106658073752371264) (leaf 133605898084451)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 124 [122, 128, 108] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 60 1 4 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 68 [72, 76, 84] (by decide)) (by decide +kernel)),(monoC true 4 2 (by decide))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 11 1 3 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 49 [51, 33, 113] (by decide)) (by decide +kernel))⟩,⟨(incC true 31 62 10 (by decide +kernel)),(monoC true 18 6 (by decide))⟩⟩⟩,⟨⟨⟨(carry (bothC h 46 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 70 [72, 78, 86] (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 122 [121, 124, 126, 114, 106, 58] (by decide)) (by decide +kernel)),(monoC true 28 8 (by decide))⟩⟩,⟨⟨(carry (bothC h 10 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 119 [127, 103, 87] (by decide)) (by decide +kernel))⟩,⟨(incC true 23 47 7 (by decide +kernel)),⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 96 [95, 94, 92, 88, 80, 32] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [121, 97, 49] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRLRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 990405230067978467210733617168) (leaf 451026428647)) (.fork (leaf 1049828770395719859609753681960) (leaf 58384753))) (.fork (.fork (leaf 139105067032699) (leaf 124807791796355)) (.fork (leaf 50064736314) (leaf 40266702889)))) (.fork (.fork (.fork (leaf 130306960629963) (leaf 911196409186092210183895384112)) (.fork (leaf 4440477) (leaf 136904835670185))) (.fork (.fork (leaf 56154801) (leaf 45099130993)) (.fork (leaf 443375084243) (.fork (leaf 57990033) (leaf 53286355050)))))) :=
+  ⟨⟨⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 72 [71, 70, 68, 80, 88, 8] (by decide)) (by decide +kernel)),(incC true 13 26 5 (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 84 [83, 82, 88, 92, 68, 20] (by decide)) (by decide +kernel)),(endC h 55 true (by decide))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [126, 109, 61] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 97 [98, 113, 65] (by decide)) (by decide +kernel))⟩,⟨(carry (missingC h 28 (by decide)) (by decide +kernel)),(carry (bothC h 19 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 102 [101, 110, 118] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 56 [55, 52, 64, 40, 24, 120] (by decide)) (by decide +kernel))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 13 1 1 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 116 [124, 100, 84] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(monoC true 19 6 (by decide)),(carry (bothC h 55 (by decide)) (by decide +kernel))⟩,⟨(incC true 8 16 3 (by decide +kernel)),⟨(monoC true 29 8 (by decide)),(carry (missingC h 52 (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRRLL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 55630449) (leaf 66524279136309)) (.fork (leaf 1138976170440675999679115264076) (leaf 97318390276241))) (.fork (.fork (leaf 1267728283084220674327277469824) (leaf 107212249784323)) (.fork (leaf 46574649350) (leaf 4440571)))) (.fork (.fork (.fork (leaf 461630923525) (leaf 673482905652448238364382052364)) (.fork (leaf 445120127705) (leaf 58219437))) (.fork (.fork (leaf 577) (leaf 4563499)) (.fork (leaf 56875785) (.fork (leaf 133606435217507) (leaf 990414902064898750246649167888)))))) :=
+  ⟨⟨⟨⟨(monoC true 16 7 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 28 [27, 26, 60] (by decide)) (by decide +kernel))⟩,⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 102 [101, 104, 98, 118, 70, 38] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 88 [86, 84, 72] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (low h (total t) (fun {_ _} b => beforeF b) 128 [127, 126, 124, 120, 112, 64] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 65 [73, 97, 1] (by decide)) (by decide +kernel))⟩,⟨(carry (missingC h 2 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 60 1 1 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(incC true 20 41 7 (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 8 [7, 6, 16, 24, 40, 72] (by decide)) (by decide +kernel))⟩,⟨(incC true 9 19 5 (by decide +kernel)),(monoC true 30 11 (by decide))⟩⟩,⟨⟨(carry (pc (p:=p) (t:=t) fit [7] [] (by decide +kernel)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 10 (by decide)) (by decide +kernel))⟩,⟨(monoC true 23 6 (by decide)),⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [117, 121, 49] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 72 [71, 70, 80, 88, 104, 8] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRRLR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 55040553) (leaf 137996964618331)) (.fork (leaf 58384737) (leaf 138005018534011))) (.fork (.fork (leaf 117110136348821) (leaf 4440501)) (.fork (leaf 121510330736797) (leaf 62125695688749)))) (.fork (.fork (.fork (leaf 86322064891931) (leaf 1208304440598833875863278780520)) (.fork (leaf 106115557138605) (leaf 4366867))) (.fork (.fork (leaf 69823216607263) (leaf 53331750412305)) (.fork (leaf 124806046703747) (.fork (leaf 58039191) (leaf 66528037642313)))))) :=
+  ⟨⟨⟨⟨(monoC true 13 4 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [57, 45, 125] (by decide)) (by decide +kernel))⟩,⟨(endC h 47 true (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 125 [121, 109, 61] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 74 [78, 90, 106] (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 25 1 1 (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 110 [106, 102, 78] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 24 [23, 22, 56] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [13, 14, 77, 78] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 116 [115, 114, 120, 124, 100, 52] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 94 [96, 90, 86] (by decide)) (by decide +kernel)),(carry (conC h (total t) (fun {_ _} b => beforeF b) 4 (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 31 [23, 15, 63] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 40 [39, 48, 8] (by decide)) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 81 [85, 65, 113] (by decide)) (by decide +kernel)),⟨(monoC true 29 11 (by decide)),(carry (up h (total t) (fun {_ _} b => beforeF b) 52 [56, 60, 36] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRRRL {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 119311441272983) (leaf 53762445)) (.fork (leaf 4440525) (leaf 69827109511223))) (.fork (.fork (leaf 138005287166179) (leaf 57629541)) (.fork (leaf 464584073995) (leaf 47380054034)))) (.fork (.fork (.fork (leaf 125909316690019) (leaf 54843921)) (.fork (leaf 137997098901595) (leaf 130304812884013))) (.fork (.fork (leaf 141304224768237) (leaf 62129454243913)) (.fork (leaf 633) (.fork (leaf 437468783299) (leaf 99517815234611)))))) :=
+  ⟨⟨⟨⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [75, 76, 107, 108] (by decide)) (by decide +kernel)),(monoC true 6 3 (by decide))⟩,⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 37 1 1 (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 59 [60, 63, 27] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 121 [123, 125, 113] (by decide)) (by decide +kernel)),(monoC true 27 8 (by decide))⟩,⟨(incC true 22 44 7 (by decide +kernel)),(carry (missingC h 8 (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 113 [114, 97, 49] (by decide)) (by decide +kernel)),(monoC true 12 3 (by decide))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 61 [62, 45, 125] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 86 [94, 118, 22] (by decide)) (by decide +kernel))⟩⟩,⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 126 [125, 128, 118] (by decide)) (by decide +kernel)),(carry (up h (total t) (fun {_ _} b => beforeF b) 52 [51, 56, 36] (by decide)) (by decide +kernel))⟩,⟨(carry (pc (p:=p) (t:=t) fit [35] [] (by decide +kernel)) (by decide +kernel)),⟨(incC true 4 8 3 (by decide +kernel)),(carry (cycle h (total t) (fun {_ _} b => beforeF b) [25, 26, 89, 90] (by decide)) (by decide +kernel))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem bRRRRR {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) (.fork (.fork (.fork (.fork (leaf 62129856897071) (leaf 16408563441617887363)) (.fork (leaf 87421711769627) (leaf 56515293))) (.fork (.fork (leaf 54499815) (leaf 7129)) (.fork (leaf 106115288703129) (leaf 871577492225609516479219892256)))) (.fork (.fork (.fork (leaf 4473333) (leaf 473711993635)) (.fork (leaf 138003542139035) (leaf 56924943))) (.fork (.fork (leaf 4489665) (leaf 4456849)) (.fork (leaf 140204577906811) (.fork (leaf 4473257) (leaf 58384767)))))) :=
+  ⟨⟨⟨⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 55 [56, 51, 23] (by decide)) (by decide +kernel)),(carry (Higher.Glued.phaseV h.ord t d 113 97 65 (by decide) false) (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 77 [78, 79, 13] (by decide)) (by decide +kernel)),(monoC true 21 6 (by decide))⟩⟩,⟨⟨(monoC true 10 4 (by decide)),(limitC h true)⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 92 [90, 96, 76] (by decide)) (by decide +kernel)),(carry (low h (total t) (fun {_ _} b => beforeF b) 48 [47, 44, 40, 64, 16, 112] (by decide)) (by decide +kernel))⟩⟩⟩,⟨⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 57 1 2 (by decide)) (by decide +kernel)),(incC true 28 56 9 (by decide +kernel))⟩,⟨(carry (up h (total t) (fun {_ _} b => beforeF b) 109 [110, 125, 77] (by decide)) (by decide +kernel)),(monoC true 23 9 (by decide))⟩⟩,⟨⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 31 1 2 (by decide)) (by decide +kernel)),(carry (bitC h (total t) (fun {_ _} b => beforeF b) 7 1 1 (by decide)) (by decide +kernel))⟩,⟨(carry (cycle h (total t) (fun {_ _} b => beforeF b) [61, 63, 125, 127] (by decide)) (by decide +kernel)),⟨(carry (bitC h (total t) (fun {_ _} b => beforeF b) 19 1 2 (by decide)) (by decide +kernel)),(endC h 62 true (by decide))⟩⟩⟩⟩⟩
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+def s0 : Store := (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (leaf 4506025) (leaf 4522433)) (.fork (leaf 4489617) (leaf 39729766433))) (.fork (.fork (leaf 138003676356763) (leaf 121506572230805)) (.fork (leaf 85214231748627) (leaf 56007327)))) (.fork (.fork (.fork (leaf 136902151184565) (leaf 44562194537)) (.fork (leaf 68723570810925) (leaf 57842559))) (.fork (.fork (leaf 130303738880045) (leaf 141304224768221)) (.fork (leaf 62129454243881) (leaf 52615184480))))) (.fork (.fork (.fork (.fork (leaf 55597677) (leaf 42548682827)) (.fork (leaf 97318524526761) (leaf 16404059292234702979))) (.fork (.fork (leaf 86322065858587) (leaf 54516201)) (.fork (leaf 931005867666333557036501762136) (leaf 72018749857795)))) (.fork (.fork (.fork (leaf 138005018271867) (leaf 130303738617901)) (.fork (leaf 51004375112) (leaf 41206341687))) (.fork (.fork (leaf 434381398715) (leaf 141304358904001)) (.fork (leaf 56318661) (.fork (leaf 103915996946589) (leaf 113811198713999))))))) (.fork (.fork (.fork (.fork (.fork (leaf 124806583574659) (leaf 475457037097)) (.fork (leaf 54225993848) (leaf 135804115935383))) (.fork (.fork (leaf 55794309) (leaf 43433863667727)) (.fork (leaf 106113677893777) (leaf 1074605100974805312646807699506)))) (.fork (.fork (.fork (leaf 38118957065) (leaf 4538825)) (.fork (leaf 56728311) (leaf 125909316427875))) (.fork (.fork (leaf 54860307) (leaf 139105066770555)) (.fork (leaf 124807926014083) (.fork (leaf 85222285795459) (leaf 452503003883)))))) (.fork (.fork (.fork (.fork (leaf 99516876496949) (leaf 601)) (.fork (leaf 911196409186092210184163819568) (leaf 467537224469))) (.fork (.fork (leaf 460020114175) (leaf 673)) (.fork (leaf 54139323) (leaf 1143928535577249675705230409806)))) (.fork (.fork (.fork (leaf 4506029) (leaf 1005271996146404660473263865878)) (.fork (leaf 455724622579) (leaf 25840603766799))) (.fork (.fork (leaf 42817151055) (leaf 53598585)) (.fork (leaf 1138971334737397541162416439372) (.fork (leaf 470893077275) (leaf 4424193)))))))) (.fork (.fork (.fork (.fork (.fork (.fork (leaf 107213323526147) (leaf 69826438094895)) (.fork (leaf 141304358510783) (leaf 4563499))) (.fork (.fork (leaf 54696447) (leaf 132505178579145)) (.fork (leaf 4358521) (leaf 4489723)))) (.fork (.fork (.fork (leaf 4325757) (leaf 51809779796)) (.fork (leaf 55450203) (leaf 435992208065))) (.fork (.fork (leaf 57285435) (leaf 141304224686273)) (.fork (leaf 62129454063689) (.fork (leaf 56367819) (leaf 124801751244899)))))) (.fork (.fork (.fork (.fork (leaf 1242968575382764907675556429942) (leaf 476933612333)) (.fork (leaf 15976165094388424707) (leaf 106115288719541))) (.fork (.fork (leaf 43756789853) (leaf 53926305)) (.fork (leaf 48453926946) (leaf 129207851573347)))) (.fork (.fork (.fork (leaf 139105067229307) (leaf 4571585)) (.fork (leaf 49796268086) (leaf 4538769))) (.fork (.fork (leaf 138003407790235) (leaf 1020129090227928585098253926428)) (.fork (leaf 871577491081897872010833952800) (.fork (leaf 44964896879) (leaf 4588021))))))) (.fork (.fork (.fork (.fork (.fork (leaf 55614063) (leaf 53565813)) (.fork (leaf 1138976170883397857448144502860) (leaf 57465681))) (.fork (.fork (leaf 107211712913411) (leaf 16480603444543774819)) (.fork (leaf 120407060602907) (leaf 56548065)))) (.fork (.fork (.fork (leaf 54663675) (leaf 72022507954179)) (.fork (leaf 1252872095844639916863203786938) (leaf 51407077454))) (.fork (.fork (leaf 4571573) (leaf 53205321)) (.fork (leaf 4358513) (.fork (leaf 1010214688548219814063071363096) (leaf 461496689413)))))) (.fork (.fork (.fork (.fork (leaf 106115691372719) (leaf 42686259806)) (.fork (leaf 100617059377319) (leaf 58203051))) (.fork (.fork (leaf 141304358985951) (leaf 457201197817)) (.fork (leaf 4522423) (leaf 4587981)))) (.fork (.fork (.fork (leaf 57662313) (leaf 4473267)) (.fork (leaf 464852542219) (leaf 990414902064898750246514917392))) (.fork (.fork (leaf 137997233119323) (leaf 1049843277800734667185862017064)) (.fork (leaf 140204578660475) (.fork (leaf 95115071037453) (leaf 50601672770))))))))) (.fork (.fork (.fork (.fork (.fork (.fork (.fork (leaf 99516339658901) (leaf 1079557465668652625655670014100)) (.fork (leaf 53332689936415) (leaf 4972718))) (.fork (.fork (leaf 53008689) (leaf 911196409186092210184164016208)) (.fork (leaf 4571549) (leaf 57105189)))) (.fork (.fork (.fork (leaf 68727060930605) (leaf 15940171481205268579)) (.fork (leaf 56187573) (leaf 4325729))) (.fork (.fork (leaf 45636067449) (leaf 443643552467)) (.fork (leaf 1143928535577249675705230868558) (leaf 124805644050563))))) (.fork (.fork (.fork (.fork (leaf 58022805) (leaf 53823291506)) (.fork (leaf 641) (leaf 128106594902153))) (.fork (.fork (leaf 22541129293829) (leaf 4432411)) (.fork (leaf 4456905) (leaf 464449839883)))) (.fork (.fork (.fork (leaf 137997098901619) (leaf 4588027)) (.fork (leaf 52212482138) (leaf 110511187435657))) (.fork (.fork (leaf 437334549187) (leaf 68727597867061)) (.fork (leaf 141303956250817) (.fork (leaf 69826572574823) (leaf 138004481728715))))))) (.fork (.fork (.fork (.fork (.fork (leaf 124801482776611) (leaf 58399683)) (.fork (leaf 96218744217647) (leaf 655))) (.fork (.fork (leaf 112711552868493) (leaf 53959077)) (.fork (leaf 583) (leaf 56908557)))) (.fork (.fork (.fork (leaf 4424129) (leaf 48856629288)) (.fork (leaf 133605897822307) (leaf 4497955))) (.fork (.fork (leaf 4424105) (leaf 4555177)) (.fork (leaf 140204713140347) (.fork (leaf 4555201) (leaf 4506001)))))) (.fork (.fork (.fork (.fork (leaf 101716973494325) (leaf 593)) (.fork (leaf 121506572230797) (leaf 105015105871919))) (.fork (.fork (leaf 4432411) (leaf 85214231748619)) (.fork (leaf 101716973658265) (leaf 665)))) (.fork (.fork (.fork (leaf 473846227747) (leaf 1059748007188411278803332268172)) (.fork (leaf 4424149) (leaf 69827243729007))) (.fork (.fork (leaf 52883652708) (leaf 455456154355)) (.fork (leaf 635) (.fork (leaf 437603017411) (leaf 68727329169461)))))))) (.fork (.fork (.fork (.fork (.fork (.fork (leaf 57449295) (leaf 106114751783085)) (.fork (leaf 80823433846787) (leaf 69826572574767))) (.fork (.fork (leaf 132507057627309) (leaf 86322065793051)) (.fork (leaf 56531679) (leaf 72019286728707)))) (.fork (.fork (.fork (leaf 138004481663099) (leaf 940910596906454227163330347068)) (.fork (leaf 55401045) (leaf 24740152582149))) (.fork (.fork (leaf 615) (leaf 139103053652125)) (.fork (leaf 4309361) (.fork (leaf 124801482793059) (leaf 5014110)))))) (.fork (.fork (.fork (.fork (leaf 54303183) (leaf 4407759)) (.fork (leaf 99517413531813) (leaf 58186665))) (.fork (.fork (leaf 62129453998121) (leaf 54494462076)) (.fork (leaf 4407703) (leaf 457066963705)))) (.fork (.fork (.fork (leaf 53778831) (leaf 4506061)) (.fork (leaf 827006209981051255601953816590) (leaf 138005018599603))) (.fork (.fork (leaf 57645927) (leaf 40134925950981)) (.fork (leaf 569) (.fork (leaf 52229017165851) (leaf 464718308107))))))) (.fork (.fork (.fork (.fork (.fork (leaf 54876693) (leaf 137997233119347)) (.fork (leaf 140204578857083) (leaf 124808194449539))) (.fork (.fork (leaf 52822711) (leaf 911196408632676376074215096368)) (.fork (leaf 4522397) (leaf 57088803)))) (.fork (.fork (.fork (leaf 105015105675311) (leaf 16408510665058967587)) (.fork (leaf 56171187) (leaf 45501833335))) (.fork (.fork (leaf 443509318355) (leaf 1143928535060736335292688089166)) (.fork (leaf 53331750412361) (.fork (leaf 58006419) (leaf 4555181)))))) (.fork (.fork (.fork (.fork (leaf 1084509830362490931464203714614) (leaf 639)) (.fork (leaf 1138976170883411369896697167948) (leaf 4530727))) (.fork (.fork (leaf 106114751766673) (leaf 955748349207967563039883952259)) (.fork (leaf 16480616639220310139) (leaf 46843117578)))) (.fork (.fork (.fork (leaf 114912724066449) (leaf 141303956283625)) (.fork (leaf 130304007577645) (leaf 1158785629363639204299945443412))) (.fork (.fork (leaf 130306960629957) (leaf 4473241)) (.fork (leaf 124802288115811) (.fork (leaf 114912858317001) (leaf 58383297)))))))))) (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (leaf 15971660945005240323) (leaf 55958169)) (.fork (leaf 653) (leaf 4456927))) (.fork (.fork (leaf 111610833232003) (leaf 53942691)) (.fork (leaf 4596271) (leaf 56892171)))) (.fork (.fork (.fork (leaf 129207851311203) (leaf 55056939)) (.fork (leaf 137996964552795) (leaf 1049843277800734667185996464168))) (.fork (.fork (leaf 139105067163771) (leaf 95115071070253)) (.fork (leaf 4596271) (leaf 4571537))))) (.fork (.fork (.fork (.fork (leaf 452368769771) (leaf 911196409186092209084383756336)) (.fork (leaf 96218475782191) (leaf 53332287332425))) (.fork (.fork (leaf 85218258313243) (leaf 132506789159081)) (.fork (leaf 56138415) (leaf 871577492225609516479488393296)))) (.fork (.fork (.fork (leaf 671) (leaf 54122937)) (.fork (leaf 473980461859) (leaf 4440493))) (.fork (.fork (leaf 139105067180253) (leaf 118211393167559)) (.fork (leaf 455590388467) (.fork (leaf 5218380) (leaf 53582199))))))) (.fork (.fork (.fork (.fork (.fork (leaf 1138976170883411369896696709196) (leaf 470758843163)) (.fork (leaf 106114751766697) (leaf 89620063739907))) (.fork (.fork (leaf 1129071441495734758279361364040) (leaf 16476099295160590435)) (.fork (leaf 139104127393965) (leaf 54680061)))) (.fork (.fork (.fork (leaf 4407803) (leaf 56630151028807)) (.fork (leaf 55433817) (leaf 57269049))) (.fork (.fork (leaf 141304224751809) (leaf 4506089)) (.fork (leaf 56351433) (.fork (leaf 54335955) (leaf 4506063)))))) (.fork (.fork (.fork (.fork (leaf 476799378221) (leaf 4522391)) (.fork (leaf 55827081) (leaf 69826975162423))) (.fork (.fork (leaf 136905641074869) (leaf 472369652513)) (.fork (leaf 38655893521) (leaf 127008828055651)))) (.fork (.fork (.fork (leaf 55024167) (leaf 140204578398331)) (.fork (leaf 452771472107) (leaf 4424117))) (.fork (.fork (leaf 69825498701855) (leaf 467805692693)) (.fork (leaf 66526963769417) (.fork (leaf 141304358969537) (leaf 26941189365777)))))))) (.fork (.fork (.fork (.fork (.fork (.fork (leaf 15935667331822084195) (leaf 1010224360840251973481186525208)) (.fork (leaf 4342113) (leaf 681))) (.fork (.fork (leaf 62128917192783) (leaf 124805778268291)) (.fork (leaf 475322802985) (leaf 55777923)))) (.fork (.fork (.fork (leaf 66524279119913) (leaf 53746059)) (.fork (leaf 4424141) (leaf 138005152948451))) (.fork (.fork (leaf 106113677893785) (leaf 40133315338245)) (.fork (leaf 4555265) (.fork (leaf 102814740209691) (leaf 56711925)))))) (.fork (.fork (.fork (.fork (leaf 47245819920) (leaf 132505178579089)) (.fork (leaf 137997098901611) (leaf 66528037642343))) (.fork (.fork (leaf 42414448713) (leaf 56498907)) (.fork (leaf 124802288148579) (leaf 133)))) (.fork (.fork (.fork (leaf 54483429) (leaf 114912858316945)) (.fork (leaf 62128917192721) (leaf 4522487))) (.fork (.fork (leaf 478410187567) (leaf 55990941)) (.fork (leaf 106115288703145) (.fork (leaf 871577492225609515379708264480) (leaf 112711552966797))))))) (.fork (.fork (.fork (.fork (.fork (leaf 57826173) (leaf 134702322065461)) (.fork (leaf 4587979) (leaf 121506840682651))) (.fork (.fork (leaf 466194883345) (leaf 4456897)) (.fork (leaf 4424081) (leaf 451160662759)))) (.fork (.fork (.fork (leaf 139105066262651) (leaf 4456873)) (.fork (leaf 58384765) (leaf 470624609051))) (.fork (.fork (leaf 97318524526737) (leaf 89619526868995)) (.fork (leaf 1129071441200555326253214793800) (.fork (leaf 62129856700463) (leaf 102814874558491)))))) (.fork (.fork (.fork (.fork (leaf 58384657) (leaf 72020360470531)) (.fork (leaf 138004481400955) (leaf 55417431))) (.fork (.fork (leaf 69825364353055) (leaf 53188935)) (.fork (leaf 130306960662733) (leaf 4334095)))) (.fork (.fork (.fork (leaf 57252663) (leaf 56335047)) (.fork (leaf 5014111) (leaf 54319569))) (.fork (.fork (leaf 4456911) (leaf 476665144109)) (.fork (leaf 141304358985967) (.fork (leaf 54628696190) (leaf 55810695))))))))) (.fork (.fork (.fork (.fork (.fork (.fork (.fork (leaf 1183547452611514839356069363806) (leaf 4538829)) (.fork (leaf 472235418401) (leaf 99513654517813))) (.fork (.fork (leaf 4505987) (leaf 1134023806189564056888371396682)) (.fork (leaf 137997233119339) (leaf 58384719)))) (.fork (.fork (.fork (leaf 140204578791547) (leaf 124808731320451)) (.fork (leaf 452637237995) (leaf 4972590))) (.fork (.fork (leaf 53328528793617) (leaf 911196409186092210184164016176)) (.fork (leaf 4538781) (.fork (leaf 467671458581) (leaf 131404458745903)))))) (.fork (.fork (.fork (.fork (leaf 16404006515675783203) (leaf 460154348287)) (.fork (leaf 138001528610971) (leaf 679))) (.fork (.fork (leaf 62127843434569) (leaf 4571565)) (.fork (leaf 4465183) (leaf 945862961526514563876414799934)))) (.fork (.fork (.fork (leaf 53689057392) (leaf 455858856691)) (.fork (leaf 1084492905179650891422031331382) (leaf 42951385169))) (.fork (.fork (leaf 1138976170883411369896697168012) (leaf 68725987057749)) (.fork (leaf 16476112489837125755) (.fork (leaf 102814740275227) (leaf 137997233135739))))))) (.fork (.fork (.fork (.fork (.fork (leaf 141303956283609) (leaf 4555259)) (.fork (leaf 92919001391241) (leaf 53385567))) (.fork (.fork (leaf 4522393) (leaf 124801482776643)) (.fork (leaf 478275953455) (leaf 55974555)))) (.fork (.fork (.fork (leaf 43891023967) (leaf 95118293082253)) (.fork (leaf 1238016210762704572061983604852) (leaf 57809787))) (.fork (.fork (leaf 39058595863) (leaf 140203773255855)) (.fork (leaf 466060649233) (.fork (leaf 1109252612881106658073752371264) (leaf 133605898084451)))))) (.fork (.fork (.fork (.fork (leaf 990405230067978467210733617168) (leaf 451026428647)) (.fork (leaf 1049828770395719859609753681960) (leaf 58384753))) (.fork (.fork (leaf 139105067032699) (leaf 124807791796355)) (.fork (leaf 50064736314) (leaf 40266702889)))) (.fork (.fork (.fork (leaf 130306960629963) (leaf 911196409186092210183895384112)) (.fork (leaf 4440477) (leaf 136904835670185))) (.fork (.fork (leaf 56154801) (leaf 45099130993)) (.fork (leaf 443375084243) (.fork (leaf 57990033) (leaf 53286355050)))))))) (.fork (.fork (.fork (.fork (.fork (.fork (leaf 55630449) (leaf 66524279136309)) (.fork (leaf 1138976170440675999679115264076) (leaf 97318390276241))) (.fork (.fork (leaf 1267728283084220674327277469824) (leaf 107212249784323)) (.fork (leaf 46574649350) (leaf 4440571)))) (.fork (.fork (.fork (leaf 461630923525) (leaf 673482905652448238364382052364)) (.fork (leaf 445120127705) (leaf 58219437))) (.fork (.fork (leaf 577) (leaf 4563499)) (.fork (leaf 56875785) (.fork (leaf 133606435217507) (leaf 990414902064898750246649167888)))))) (.fork (.fork (.fork (.fork (leaf 55040553) (leaf 137996964618331)) (.fork (leaf 58384737) (leaf 138005018534011))) (.fork (.fork (leaf 117110136348821) (leaf 4440501)) (.fork (leaf 121510330736797) (leaf 62125695688749)))) (.fork (.fork (.fork (leaf 86322064891931) (leaf 1208304440598833875863278780520)) (.fork (leaf 106115557138605) (leaf 4366867))) (.fork (.fork (leaf 69823216607263) (leaf 53331750412305)) (.fork (leaf 124806046703747) (.fork (leaf 58039191) (leaf 66528037642313))))))) (.fork (.fork (.fork (.fork (.fork (leaf 119311441272983) (leaf 53762445)) (.fork (leaf 4440525) (leaf 69827109511223))) (.fork (.fork (leaf 138005287166179) (leaf 57629541)) (.fork (leaf 464584073995) (leaf 47380054034)))) (.fork (.fork (.fork (leaf 125909316690019) (leaf 54843921)) (.fork (leaf 137997098901595) (leaf 130304812884013))) (.fork (.fork (leaf 141304224768237) (leaf 62129454243913)) (.fork (leaf 633) (.fork (leaf 437468783299) (leaf 99517815234611)))))) (.fork (.fork (.fork (.fork (leaf 62129856897071) (leaf 16408563441617887363)) (.fork (leaf 87421711769627) (leaf 56515293))) (.fork (.fork (leaf 54499815) (leaf 7129)) (.fork (leaf 106115288703129) (leaf 871577492225609516479219892256)))) (.fork (.fork (.fork (leaf 4473333) (leaf 473711993635)) (.fork (leaf 138003542139035) (leaf 56924943))) (.fork (.fork (leaf 4489665) (leaf 4456849)) (.fork (leaf 140204577906811) (.fork (leaf 4473257) (leaf 58384767)))))))))))
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+
+theorem link {p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 60, 12, 48, 21] ⊆ d) (fit : Fit [0, 60, 12, 48, 21] [(22, 25), (25, 37)] d) : Claims (plus t p d) s0 :=
+  ⟨⟨⟨⟨⟨bLLLLL h ori sub fit,bLLLLR h ori sub fit⟩,⟨bLLLRL h ori sub fit,bLLLRR h ori sub fit⟩⟩,⟨⟨bLLRLL h ori sub fit,bLLRLR h ori sub fit⟩,⟨bLLRRL h ori sub fit,bLLRRR h ori sub fit⟩⟩⟩,⟨⟨⟨bLRLLL h ori sub fit,bLRLLR h ori sub fit⟩,⟨bLRLRL h ori sub fit,bLRLRR h ori sub fit⟩⟩,⟨⟨bLRRLL h ori sub fit,bLRRLR h ori sub fit⟩,⟨bLRRRL h ori sub fit,bLRRRR h ori sub fit⟩⟩⟩⟩,⟨⟨⟨⟨bRLLLL h ori sub fit,bRLLLR h ori sub fit⟩,⟨bRLLRL h ori sub fit,bRLLRR h ori sub fit⟩⟩,⟨⟨bRLRLL h ori sub fit,bRLRLR h ori sub fit⟩,⟨bRLRRL h ori sub fit,bRLRRR h ori sub fit⟩⟩⟩,⟨⟨⟨bRRLLL h ori sub fit,bRRLLR h ori sub fit⟩,⟨bRRLRL h ori sub fit,bRRLRR h ori sub fit⟩⟩,⟨⟨bRRRLL h ori sub fit,bRRRLR h ori sub fit⟩,⟨bRRRRL h ori sub fit,bRRRRR h ori sub fit⟩⟩⟩⟩⟩
+def a0 : List Nat := [7960519303591570732368105524,64095750325580225478420028559421,3961659608259595000986059673663,8451416384296620163979120714,8448998237527640862274719820,8451416384296690532723298382,559878120757257931113495510918467694,147384471677,3822993396831870252159535779975,36775956616,38923702409,40534511754,43219193995,45366939788,49125494925,53957922958,54494859407,55568732304,56105668753,59327287442,59864223891,62548906132,64159715477,64696651926,66307461271,66844397720,170744811673,1907260625052,127989809984170758302,15624128417435817,1038482444534174224814253,303476245283290184458277070,64095780548725715844149396213967,1761687081178,120541450460,150605435102,148996395233,145238757602,86238722273439383881367815941645631050595296612587,64095819234351943512282986811628,117432083801528930554,244597424051107799771622916636940865788,252573684006177816238196290913606439165,2463393257453686275661113176232803580421133733826829,8153984033592630577723019536,4482700129461215894136961126892461297938,106551312390378294972691,3644632100508856551023087980828,15324652449206560,1797660381475,15320253865824548,126769088193474859310,1846523040048,15223485031092539,281811021314183953288591506789509632318,121467801659600867647,15421421283807553,123125328636371276103,126764729727234609482,38682501290526603175637321275183071092642128,4721985020816235739213540194724495855956,70581075010332554258768285503832,122688934246,15025548778312041,244597423605448176703030321461914472810,148458738030,14928779943711089,122296565148254540146,127161046494980149630,1051739115552189626388863,8398524109233535368553402752,126372767029025149314,305740289611161949215212099532488085893,128386126751916298642,8451413137669663191098036629,124299547030,124300726679,121503834854666342811,126764681347112178076,123918058929422537118,8451413137669733559842214304,244591987919667144500475095206665294241,150607008162,68800059097207241285037682954660,303082807363423605350829432214898610606,69235813985132034476676201386416,20402606516,15122317612913077,69235813985132070505473220350391,69907439983678096490954147074489,70581075010332608579074835452349,15623750214062528,120674974606304743881,69235813991036703948119510979022,4736615763168766612058005986942802563537,69235818830280045900932190638552,549169008486529847832570688017600995,2439314832576714665409562650273912344023525,15623756119839206,46710264295,281811021314183953288591506791925551592,148457951721,300614900168524547687631523201601173422400967147,1045270882404120682926574,2047303558353575475705379100190985248477679,2463368236017573524301948373156901668959524023800305,1038482426519775446143476,297762730957926503398663511738679300597,244597423605445758851427121000583959030,69927249525980883532012458185208,1798197318137,1051739561584473791107578,37702443419554776981088732839462942909731327]
+def s1 := Replay.carry s0 a0
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok0 : fits (run 512 s0 4096 (Replay.Compact.unpack 512 4096 6737681778619238377523023475574995818353806746936721159376426856653579536070258089187391201113884305173522723495718896747676875919106015413012878635461300325542132964872735246912000915358016801186212002186234036740401614107684179309264935525702494335717990588498954883686419146751991842804834192880850424214476625874009938436421370424357829715433800486362681535720985999315568515336482803424940804786283167950953713191425311287614581015701392589160142991635595808490767201722143221176274608148835791777379879040708459073537464302354235377601486555454217207614588806241917453630228252792058483000361351388445403533183986457168117089129366470083204485383001409212261617169410308194212860979103774220061849386284958053854803957421251873758136942538932584898875452663268350588944404531574142738082893976267768199211490734869434384204178572822029317861022582022383099527244361600254325563131906832062186139003284703768676602394337699732164214422359725291693178161681920401177451859130976052999103877775151937425507248544841846371779080947414331973116083864839340485844500309792516559372918338893012032736716395413382830724114176442954027798015173904192019089804305768302535424624468712751767529221800561717720001041883750203146820379085225277820980203016208799135983303209526841820666663273953292177250770987373319222414336238099484964490405949998966580275450085583171656100853834277715973235121012233115680383341158918188676236650063270063910301710273579148939207759093034355216333394579481131793409790619494455495254930344109165989603845498063392029076795509057448235553744148323127134095013506489050238673222763484678749906317702515191332984244215057689317923912557874324962695568509548250655346036992090532742443879068246710626339064414341749456189109585071625225730167991726369908988833445173775258529867413950261353362990342445287448587726385895888442229581798346765303169162814961665840133057745575946629981288605609851428177443766280236059606538511204253187467342173904354818693175815267041825867110728937122766529907562499370943852371096084569609599100457977935074887427582284296306767434492852982478160064753948078890750636791639542812284851492255678043736384704916037979861128430025920355895016054293020956416104346307425848281220920617136813426058137016684983540187286757788922283352648631869038556373515939879020327490221477928316143488992791945130112163819102060111543782086292305302958899583173261603495528729428651804059751556867963136437501062883384042786096302015764120159331186702334745313066795901529576662992788881304000506772973838413825560162298035027717258067343604375542499325061088387511378096137797842002666659590076291041959115792270498750936213976863869295868598137475061578397234759261807314235257503569447076543984422158883265599980423568317313428768900931042295618392034930494471831426030176205954592082182662746852118127695130014089070730395464686380557891670506208419345902924816551502837622836572525110352003841245557678151199928901825674582538629477637353185322818151144504903425108253414999459949131591710837766807403463786177629726364588248096933360794528241085113299415789456854460926491856723118517801947655262310553476152756473601245788556431441197145845594699475113354311773532459003736924321594577449805608038168952877625824495945925920290025419517485642932451063594248321237944409485179760307059742147743806971626062047778225233202440516061485163012988648424490)) a0 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step0 {f : Nat → Bool} (h : Good f s0) : Good f s1 := splice h ok0
+def a1 : List Nat := [1038482372476579113144868,1845986103845,1031694024579704590012972,36843219267795362675362925625846748806222396,8451637450077511537241461312,316485544797274180443555514090551234436778978726671724403983582861981889200724687217740043169300502681220227021247422,4833217762395335503453115126719,294727710329122482856842314450283737656615605187,2480175281828527252989623023218144979307653362717643,128386078372599272397,2480175281828532569901606162881636594535894484095959,8156659550091542019687158752,302666568726789365016652809282684822680951165922,304629034304260059853107952490677878493477442532,305610267092995407271335524094674406399740580837,307572732670466102107790667302667462212266857447,4575714142308998702820921644008,4338039321449963725856814863337,4337971620718603565688125330410,274454940333379726998606833,148459983858,8451637449356935600889205747,4199311454362698736779508880372,29857420400348812579478538015904757,249909548939914125583305533325630411766,2069083619378608670623304015164262036444151,34400759437766595860423767918646264,244591987919674399236038446894653281273,36997413008230420575052420924675066,38782482959815263049639250856088572,253902912001965149962775360427838608381,2693854246634682870958395888638,3644650234838908665829292250111]
+def s2 := Replay.carry s1 a1
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok1 : fits (run 512 s1 4608 (Replay.Compact.unpack 512 4608 455260233327188851519984336773081720109455877706480875648401433130424940647392870060575854750380601594266895197840925061543389243465791968810039873244032468026977188007946458024917763566600721881737591494300099178235999355363009910205778527420417542888163183304088035392046907792542689297378935551766343155268035669718820231009396784206707343861572683451998775549602575698900622969822671934055211685283491889791669150242232831931751148831475880917695564644032252451991991299830953195716540472076394918579633047857961854578409775073675204051356471130605475243231802253621667989222950286803480283667402581752168428509873198687623156833982995934390202141957596813955291542822016643244288994612282785802267009892189361619082852318105375189609924706443193400310685225284546525856909295640260429002243590299148681228921126576184100330280634175130792243454198177785327035964798740976884592833817632048430011341176310729113524893106267573620207750097472211203053521364874908487738207910649182928844270264983822071702322129952874707420186472355259631415725841967999771195421309316437554684193516707456200961218072889577375225631123814900134831088079010509917835773245093451981317596486774364670212813262862053249841191778039153605366763207151774598474026415810073650203698952904891349526423316631944239387598750677729743073730804255862589624625067871603110569289234747754188807918337321502034363080385048774243346774256945522824846631270723078073341465772650889485028159162165691537768076300160891615837770736068198905319211853280389837459631956430495095138481645110680278930415086100320554884788778835735449370512926249947990873312046237881660832409733083612073758184160198264523743929995399664612016839024360619037454197223807640883537359936522538900155116883736593212270269596092705642848684406508768024562698902495844284827750033387000816442982737555368608836295038535592079168798702974940160897838578802770471835930510733593056541228207653738072001026328733284144257620260254945556230884925111932315715494738630856208382423183663679498539753964655324183842883288772679513369609077565152799605745097997500549535360702398817125602826581867730474617558370609697239972305417326296938068896557059353319381013160328378649839689599903460525520878676479577293256605796939201943975687112770392201051836541637084279298897808502668737723748979989559783322083593691414499249758115511070537324472871113049475756920903814991860741524179062901970437924680295153716116970260664650101363287366729012038553295838947027191710705811141535848529183355954730171101998797585568716458176853194982446779133318920210169600080210990794514723634546493565551883010406575961277633693970981817698094274197502970417979151067339069198877495388763382859749492143108329563853240248286530480876032460138729731920960026750479995478431850019243693812503083124217026451801929084262498029980128924056843355266015269359509)) a1 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step1 {f : Nat → Bool} (h : Good f s1) : Good f s2 := splice h ok1
+def a2 : List Nat := [3307908780684086572791647114242,3961620920271913868842934473735,3961659608259595000986596676616,4575714140242945341170752361481,29856974738307892383682901658997771,1762224018445,1774036620302,1834173502479,1894310384656,45435113311025921607346067968168978,44461557650050641426996599906440211,2874872264247390952104575085562689161171989,44217990394058842542234905365320728,44218069622222537542325996582736922,45516064608692549449367529447625764,45516143836856244449458620665041958,142551585831,142551323688,148459918377,148460835882,44867027501375695995801217406473262,148998493231,45029286778204909359192795416761393,45029465118952888198867122942448691,142014452788,69235813992955435547764557419576,127989809983096886331,8615846824533484254498001980,124710789224084608071,127989761602974454864,119053577583770801234,304413576891686011279253352534727824475,34401264526975211570229864595395677,34401264526975211570229864594412639,40729594281769365617581106337092707,3005520094411442905564027346306787143685223,3016409130152912936394855333744603726451817,3049097510705073143356518418895975847990379,2967408469316297797656129390274429104002158,3054520755248058044302753289776961766134897,2989207814126987973786964487987984642774132,128285350109823019194969492106852177021,34400878286055439148925267734697087,81963795899049060263582316836150626851599763541182996311446667,1200322533848503397653905543565075848527577961305216145,121467608145554379930,4601143073197098295116248308012542858396,69909257002875334939249959605406,2592645888590012126473614286543205337272682950418608673635511421887545870408415217739752616489829988794935665224337954024,32453915548341664379848678221157609,29856974733472189069246165476152555,8534839054684247048303482098,2989207147565264664949718650439538203858169,44866611522087620568610942036579579,8424816769656296485252338940,8478009210553350222332925183,308643168439995572018584381779754583564553917696,94225387176225045091454045822139853057371968717903597180683539294819587,22068053987224314990913578076607750,169727598727312522201663654989817511791026770331265650496776,4601143073197098299838614790882188072201,529029348126754341461529853155185930,4333299087964585534618404165182371763468,1041729107541934894617870,8507248038050141200851735829,6447142319150858909399628438968784335948593813611536967681907788075059638277415,2504629105766209310339425597183171434550572,37403100767231881279788628933219629,2529419430956041905463814475575680474331750831592765,38067225435891838160488710591369944214869311,68560266232704719419555097449793,316485544778894835089244452738716863082434324980405501453676048778592578638215811122835642451505021971433419029189956,4677450348870318467740678905837886707015,20718696629559637002780267888270076797060153889377064264,2510068968174556502761353917886132627805513,233962301257902770176578692055997322570,38633434286525470576877931555278032219198872641759881120431773750259801415515572220682265949756616769256542016867,38633434304443428514300365239737570463746426866733045098308970029459714223225907190123553512803636715429398943076,570911811031785120832488057880515943,169752217435575359889763520031282538038665948287669267502459,2439272291520546181833897151003737662166396,317619500423985062154119602621883917802263478129546294967010757659780627911246003964148286285609695155399018200496500014855442563447494068,8524416411485473280304826786651419029439935818986210409514303129300577808565417597602114046328467701727916337406252518,570911811031784087796805531636143593,20718694437307181006425890523321705836937371210320287210,2571157996416705850811686707949459252914671842661868,21455477490917226863600350038722523604651042051111396384849074999448256022766207895912923804869952025983532693806352277959574842685065534896182783]
+def s3 := Replay.carry s2 a2
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok2 : fits (run 512 s2 5120 (Replay.Compact.unpack 512 5120 353563005822209363489534800778024413690603503170185240400952497469517545194069231903653919088937662879783482448985492116784280268460124249169031803933519641006260399636536792108010017982044759038716644288860114216110014225621004638079656697510543351783104402070748014891822216955669406755938783438742421178179055693797013909975450667723495803226787532581103488268941467410410973195879131069104161916072831739974163745963138224755263458601688628802544200993300410639368942417774432430632298643908971477527243659231089231335498574809128547084845126701798754374906738545127280278902397865466980526753830488804238485666789909948498259113342496395715095127672260174248241304952261168149816036713448567699522868684754350777182835294511209461375526649234479527161981787792831828207129629567645745036708240704298263845090067145038445018273380836622006392269610858265058736909703585045022626155018615237079570168849444746363486793588830294952239471528167251110901673615178385335131261236038995819874852117604672120872687474301950298466776025632520586428070252543314847268946997945735481737427375228693274239226249924937480596677029554172920088643465849275211945586578768832024081522246207490428441721015433518480944036151877873506319547103776941247075674698977689135593429256768052100345905594412192389501785531155580021609782243036579382010386654380865648748035267476772504065059261208909352836922287481209427399612652096511108152185749950673066269260705642408513231012475965426146960753262297784962215644805616415437628344350314987736199845136488186392518604403928514384925213118658835500303551110575224578270869676244095136343816311341124479931385994432583422445264106752946529466050037791289535302846378433183370076819520017555732870428966489986564717805739454882035826263215339270181739865601451801466737053679203105903068007722236956690904205543366824793851116333109316177905001655618468442228342620082302553215076380604907583699732076487658334405523144358679299978618212929832637937168073449296015916925106907329895089975425694304756492501619149612925862427970884786640591019076338778757132926700355928155576290717259693801979828429203221135822937624626146263510078454565929958133886482576828580568287399667197429813956679831767428016084746174697988902742678262020910824726267679351047226667842106293684528775610347955132885040627993207312596634334430972370567902222687578017471411854906695651880596187380134603270264683463733323544190359653639314549193112424683532521940646888858455327820729430045379379495997671046014322188913057825200613244111437483617020229520464582294347117730414423676606381200150079403032515787855548084194669160608669961196737986243285329038446466552838426517731640276743351011371248859694363850260968135981626952413283714738428683830876342656202056128146584147409573315742190530260908730361141325251742390364293093375091682404778846707110199289859326080055531454993763239801524479714570257752246674712202535229805451121158398060418630978384677707942959249086823484458646188384954778577129557296919647026303253784920905427060294121501300976227950441278204655578424423386874632728862007957796020766520288307154006676892901968134295308233798155761167207792616008011319031882922435336126796736470444244201720159521993696365457636976487040070)) a2 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step2 {f : Nat → Bool} (h : Good f s2) : Good f s3 := splice h ok2
+def a3 : List Nat := [297762730888598233683335595109912680117,317618740827749517847076151343322163489963219025254687894250723218,21238955092238545688901059279720138268233931647812477146919308640089582073559181016164944964739327167491696299377637825025939,21238955092238545688901059279720138268233931647821523735215246765345066178562526448842719124934537308664894094471475553736648,8358189197844434071128024582154866206030783496402042929565139944398479382510041239062929211856909364341589963205351422,281812643986190080376190481306283710463]
+def s4 := Replay.carry s3 a3
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok3 : fits (run 512 s3 5632 (Replay.Compact.unpack 512 5632 28136968316269090512738832938692663438009466514337942263581525306754322303178261951039515472902508190746930797037727606666389707924836380087469378362096395173380244492601513623288341607340127490422023736065682782715529319481279878661549753119957460327904561099735339880932190968089811501211695489944945765302916992287354029231631027212758712462575611196932923939613436799015926712288414824651471914943161077216937358068485574654951587612077840327605340133979930998591794500903984581777576043239701452181362969386118709535960090152544058386412630723776400470489132746156337618527699639191641668516846039476808687375526856271358605700799345012123878395360468808766201288554145149969521650087243683352544258549633514927303200725791890280230292598031997149537892508513990489093279247256092811256056610283016483589305638596557407727075475682486905906649583217963875744062887343507314770459995934064820073635606327549398837952602291386468960380727593106720699043971185074308855315749349505472112055366720950454878861528150038685177030201064397627747261960014241180278779001649783007181295955406016344202782116667099673545877346975869192084113363193725293174117039721239710857162399939945307338686221423001648174457524537056087857598389899440307245482644048216686973181771002749593713133853619812270139724534314743780368058276119837035376324569701554077516769827469744494113526436228939119915998217049401230491561684903475109612346700866526922447322837787934873954915551539460809393760166713073944184114886377109576640988366085342603046594894343558151628588491737552202722639283735686321965409988827784304996098043302740529702902363968885953892450276759640071649633696292868462521138071741503673368637226634457547913312882635861332853329192635848730193707630367918141542294914831486655634086909386969222075927560939310680462948106618668006273293958644086365953858982614531146194075178525331270527017821496041596367167901381589183699823715590490948178465549268527685394978607139249425670309696625425541984621721358106097626522344157270401376789921294896821059002177589353795609729597357147948099486390078787545665315013116681288629337770618294259013861243097304051886133103483861292087026955552323823295028091791678087248072336346822331997350589674563370980692251585107956149626742255529967842199926610929251664051930738892281340308028704683048295865379733609260358910968080539159490618427603682488744329635567870318984299741430647750146787427705139518409885541602897866285832639829747501387811584862968601498788574401690409844859008759321881472369428180038619165128810377249100552785937949425505353040155661805591409835521238741789530806350118059306438439928891737482797772862990469384780131007427117168556793162907790213213199493946018221740920921906364798761263672535161792078745314387383552069470988953184569813937578362164476)) a3 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step3 {f : Nat → Bool} (h : Good f s3) : Good f s4 := splice h ok3
+def a4 : List Nat := [2592645885283025596789132874645096669880225306422440083618267405438108034649041823885759219768394104798062563644181420270]
+def s5 := Replay.carry s4 a4
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem ok4 : fits (run 239 s4 6144 (Replay.Compact.unpack 239 6144 4929665393792654716758219750538857458959690053162214456135944297821209069000496314958283376393666740264993741873841479969345781563361960166954225921409286753505755592575405749839774772538401536380948313089008500567658078031808487340171228880448205146300876616914555009993220413607104048592558531788038005766355930466391225476918472043969318403871274377160251027741675371778574558397024194186621547806019470385244718430030963373958524895694865134180766458914392639828772446122618715643329693618985664728774378715242505659539786804870657426495257101661643249845428184436282733869873234786057206022509503458765868142355262752649227761516189898017279746072469589670013150151897494471185222964192824247978485198035194889731344680435267064320056155768040810913500950028813551864285922542749330152851397391896555063584291682622092204007329088978737084614538790493009991282677048341697515040348926309751675620564277310524723509153119082382722938257323059014254268820706562740266801293584072769401335403761305101417704468938856925688372996136360109086467362171545337149825716100005611610066870032095112938130427827805463723409960397496948105754439576092455806220250993712574766354211207194938631614391178707636121628877947178373551527298880381107926116922772529706994057171345914389311653175988243520912722025166005218757669201188641891590971398543110881949322099350297366899149963636132296464458209165822324939957628086201539122524873514090402218811023787232726149255677)) a4 = true := by decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem step4 {f : Nat → Bool} (h : Good f s4) : Good f s5 := splice h ok4
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem last (f : Nat → Bool) (c : Claims f s0) : Sat f 235202681505938093393059018173305549910289136677063368661065410036522381476456 := by
+  have h := step4 (step3 (step2 (step1 (step0 (init c))))) 6382
+  rw [show get s5 6382 = 235202681505938093393059018173305549910289136677063368661065410036522381476456 by decide +kernel] at h
+  exact h
+end Q7.VReach.Reuse27
+open CertV Q7.Orbit001247 Q7.VReach
+theorem unit27 {f : Nat → Bool} {x : Nat} (h : CertV.Valid f (CertV.pos x)) : f x = true := by
+  obtain ⟨i,hi,v⟩ := h
+  simp [CertV.pos,Nat.testBit_two_pow] at hi
+  subst i
+  simpa using v
+set_option maxHeartbeats 2000000 in
+theorem block27 (f : Nat → Bool) (h : Replay.Sat f 235202681505938093393059018173305549910289136677063368661065410036522381476456)
+    (b1 : f 1 = true)
+    (b2 : f 2 = true)
+    (b3 : f 3 = false)
+    (b4 : f 4 = true)
+    (b12 : f 12 = false)
+    (b13 : f 13 = true)
+    (b15 : f 15 = true)
+    (b22 : f 22 = true)
+    (b26 : f 26 = true)
+    (b28 : f 28 = true)
+    (b29 : f 29 = false)
+    (b32 : f 32 = false)
+    (b38 : f 38 = false)
+    (b49 : f 49 = true)
+    (b51 : f 51 = true)
+    (b61 : f 61 = true)
+    (b64 : f 64 = false)
+    (b65 : f 65 = true)
+    (b67 : f 67 = false)
+    (b76 : f 76 = true)
+    (b77 : f 77 = true)
+    (b78 : f 78 = true)
+    (b86 : f 86 = true)
+    (b90 : f 90 = true)
+    (b96 : f 96 = true)
+    (b102 : f 102 = true)
+    (b112 : f 112 = false)
+    (b113 : f 113 = true)
+    (b125 : f 125 = true)
+    (b128 : f 128 = true)
+    : False := by
+  obtain ⟨i,hit,ok⟩ := h
+  have lo : i < 258 := by
+    by_contra! h
+    rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le (show 235202681505938093393059018173305549910289136677063368661065410036522381476456 < 2^258 by decide +kernel) (Nat.pow_le_pow_right (by decide) h))] at hit
+    contradiction
+  have c := (show ∀ z : Fin 258, (235202681505938093393059018173305549910289136677063368661065410036522381476456 : Nat).testBit z.val → z.val=3 ∨ z.val=5 ∨ z.val=6 ∨ z.val=9 ∨ z.val=24 ∨ z.val=27 ∨ z.val=31 ∨ z.val=45 ∨ z.val=53 ∨ z.val=57 ∨ z.val=58 ∨ z.val=64 ∨ z.val=76 ∨ z.val=99 ∨ z.val=103 ∨ z.val=123 ∨ z.val=128 ∨ z.val=131 ∨ z.val=134 ∨ z.val=153 ∨ z.val=155 ∨ z.val=157 ∨ z.val=173 ∨ z.val=181 ∨ z.val=193 ∨ z.val=205 ∨ z.val=224 ∨ z.val=227 ∨ z.val=251 ∨ z.val=257 by decide +kernel) ⟨i,lo⟩ hit
+  rcases c with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> simp [b1,b2,b3,b4,b12,b13,b15,b22,b26,b28,b29,b32,b38,b49,b51,b61,b64,b65,b67,b76,b77,b78,b86,b90,b96,b102,b112,b113,b125,b128] at ok
+set_option maxHeartbeats 2000000 in
+theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1_H2_R1_H3_R1.H3 := by
+  intro d mem z inj adj ends l holes seen dbl _s _n orient j0 j1 j2 j3 j4 j5 j6 j7 j8 j9 j10 j11 j12 j13 j14 j15 j16 j17
+  have incl : [0,60,12,48,21] ⊆ d := by
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl <;> decide
+  have hp : Physical d l z :=
+    ⟨⟨inj,adj⟩,⟨holes,seen,dbl⟩,ends,fun x hx => (dbl x).mp
+      (incl ((show CertV.ports ⊆ [0,60,12,48,21] by decide) hx))⟩
+  have fit : Fit [0,60,12,48,21] [(22,25),(25,37)] d := by
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+    rcases mem with rfl|rfl
+    · exact ⟨(22,25),by decide,fun _ => Iff.rfl⟩
+    · exact ⟨(25,37),by decide,fun _ => Iff.rfl⟩
+  have result := Reuse27.last (plus l z d) (Reuse27.link hp orient incl fit)
+  have b1 : plus l z d 1 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 0 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 0 0) (portPin (p:=z) (d:=d) (t:=l) hp 0 0 ins (by decide))
+  have b2 : plus l z d 2 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 2 = true ↔ (∃ i,(z i).2.val=1 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 1 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j8.mpr trivial)
+  have b3 : plus l z d 3 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 3 = true ↔ (∃ i,(z i).2.val=2 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 2 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j2.mp (eq.mp a))
+  have b4 : plus l z d 4 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 4 = true ↔ (∃ i,(z i).2.val=3 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 3 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j1.mpr trivial)
+  have b12 : plus l z d 12 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 12 = true ↔ (∃ i,(z i).2.val=11 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 11 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j3.mp (eq.mp a))
+  have b13 : plus l z d 13 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 12 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 12 0) (portPin (p:=z) (d:=d) (t:=l) hp 12 0 ins (by decide))
+  have b15 : plus l z d 15 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 15 = true ↔ (∃ i,(z i).2.val=14 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 14 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j9.mpr trivial)
+  have b22 : plus l z d 22 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 21 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 21 0) (portPin (p:=z) (d:=d) (t:=l) hp 21 0 ins (by decide))
+  have b26 : plus l z d 26 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 25 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 25 0) (portPin (p:=z) (d:=d) (t:=l) hp 25 0 ins (by decide))
+  have b28 : plus l z d 28 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 28 = true ↔ (∃ i,(z i).2.val=27 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 27 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j13.mpr trivial)
+  have b29 : plus l z d 29 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 29 = true ↔ (∃ i,(z i).2.val=28 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 28 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j7.mp (eq.mp a))
+  have b32 : plus l z d 32 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 32 = true ↔ (∃ i,(z i).2.val=31 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 31 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j12.mp (eq.mp a))
+  have b38 : plus l z d 38 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 38 = true ↔ (∃ i,(z i).2.val=37 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 37 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j17.mp (eq.mp a))
+  have b49 : plus l z d 49 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 48 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 48 0) (portPin (p:=z) (d:=d) (t:=l) hp 48 0 ins (by decide))
+  have b51 : plus l z d 51 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 51 = true ↔ (∃ i,(z i).2.val=50 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 50 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j0.mpr trivial)
+  have b61 : plus l z d 61 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 60 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 60 0) (portPin (p:=z) (d:=d) (t:=l) hp 60 0 ins (by decide))
+  have b64 : plus l z d 64 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 64 = true ↔ (∃ i,(z i).2.val=63 ∧ (z i).1=(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 63 0) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j10.mp (eq.mp a))
+  have b65 : plus l z d 65 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 0 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 0 1) (portPin (p:=z) (d:=d) (t:=l) hp 0 1 ins (by decide))
+  have b67 : plus l z d 67 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 67 = true ↔ (∃ i,(z i).2.val=2 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 2 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j15.mp (eq.mp a))
+  have b76 : plus l z d 76 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 76 = true ↔ (∃ i,(z i).2.val=11 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 11 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j4.mpr trivial)
+  have b77 : plus l z d 77 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 12 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 12 1) (portPin (p:=z) (d:=d) (t:=l) hp 12 1 ins (by decide))
+  have b78 : plus l z d 78 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 78 = true ↔ (∃ i,(z i).2.val=13 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 13 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j14.mpr trivial)
+  have b86 : plus l z d 86 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 21 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 21 1) (portPin (p:=z) (d:=d) (t:=l) hp 21 1 ins (by decide))
+  have b90 : plus l z d 90 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 25 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 25 1) (portPin (p:=z) (d:=d) (t:=l) hp 25 1 ins (by decide))
+  have b96 : plus l z d 96 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 96 = true ↔ (∃ i,(z i).2.val=31 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 31 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j16.mpr trivial)
+  have b102 : plus l z d 102 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 102 = true ↔ (∃ i,(z i).2.val=37 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 37 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j5.mpr trivial)
+  have b112 : plus l z d 112 = false := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 112 = true ↔ (∃ i,(z i).2.val=47 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 47 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact Bool.eq_false_iff.mpr (fun a => j6.mp (eq.mp a))
+  have b113 : plus l z d 113 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 48 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 48 1) (portPin (p:=z) (d:=d) (t:=l) hp 48 1 ins (by decide))
+  have b125 : plus l z d 125 = true := by
+    rw [plus,if_pos (by decide)]
+    have ins : 60 ∈ d := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+      rcases mem with rfl|rfl <;> decide
+    exact unit27 (f:=total l z d) (x:=slot 60 1) (portPin (p:=z) (d:=d) (t:=l) hp 60 1 ins (by decide))
+  have b128 : plus l z d 128 = true := by
+    rw [plus,if_pos (by decide)]
+    have eq : total l z d 128 = true ↔ (∃ i,(z i).2.val=63 ∧ (z i).1≠(z 0).1) := by
+      rw [beforeF (p:=z) (d:=d) (t:=l) (by decide)]
+      change assign z (slot 63 1) = true ↔ _
+      rw [cell (p:=z) (by decide) (by decide)]
+      simp [Seen,col,layer,pack]
+    exact eq.mpr (j11.mpr trivial)
+  exact block27 (plus l z d) result b1 b2 b3 b4 b12 b13 b15 b22 b26 b28 b29 b32 b38 b49 b51 b61 b64 b65 b67 b76 b77 b78 b86 b90 b96 b102 b112 b113 b125 b128

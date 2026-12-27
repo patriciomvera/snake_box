@@ -1,0 +1,16 @@
+import VFit
+#check Nat.testBit_lt_two_pow
+#check Nat.lt_of_testBit
+#check Nat.lt_two_pow_of_testBit
+#check Nat.testBit_eq_false_of_lt
+#check List.countP_eq_length_filter
+#check List.filter_take
+#check List.take_succ_eq_append_getElem
+#check List.countP_le_countP
+#check List.countP_eq_length
+#check List.Nodup.length_le_of_subset
+#check Higher.oddBudget
+#check Higher.Sheet.split
+#check Q7.VReach.atEnd
+#check Q7.VReach.beforeF
+#check Q7.VReach.counters

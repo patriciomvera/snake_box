@@ -1,0 +1,13 @@
+'Higher.six_crossings_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+OMA guard: ok
+'sixTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sixFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'sixMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel theorem sixFork uses #[And.right, OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1, OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2, ofSix, Higher.six_crossings_impossible]
+kernel theorem sixMinimum uses #[OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.main, sixTriangle, sixFork, sixNoFork]
+kernel theorem sixTriangle uses #[And.left, OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1, OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2, ofSix, Higher.six_crossings_impossible]
+COMPLETE
+797.08 CHECKED ApiSix 161d6ac5513c721ae60ac331b3182d23cab59c5504f4ff6c96f2bac807ce1349
+exit 0 seconds 797.25 rssKiB 7229956

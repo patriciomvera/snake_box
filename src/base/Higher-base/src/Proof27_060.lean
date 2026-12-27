@@ -1,0 +1,74 @@
+import PairUnfoldedRight
+open SnakePairProgram SnakePairLiteral SnakePairPrunedFirst SnakePairUnfolded SnakePairLink SnakePairFastSecond SnakePairUnfoldedRight
+set_option maxRecDepth 7000
+set_option linter.unusedSimpArgs false
+set_option maxHeartbeats 15000000
+namespace Unfolded27_60
+private theorem row0_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨58,616728665087280128,8358680908936552587,6⟩ = [] := by decide +kernel
+private theorem row0_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row0 : (SnakePairPrunedFirst.candidates literal6 17 ⟨58,616728665087280128,8358680908936552587,6⟩).all (safePass 0) = true := excluded_by_sheet row0_geometry (same_check _ _ row0_exclude)
+private theorem row1_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨54,616728665087280128,8088464931294322827,6⟩ = [] := by decide +kernel
+private theorem row1_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row1 : (SnakePairPrunedFirst.candidates literal6 17 ⟨54,616728665087280128,8088464931294322827,6⟩).all (safePass 0) = true := excluded_by_sheet row1_geometry (same_check _ _ row1_exclude)
+private theorem row2_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨46,616728665087280128,8070520901529018507,6⟩ = [] := by decide +kernel
+private theorem row2_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row2 : (SnakePairPrunedFirst.candidates literal6 17 ⟨46,616728665087280128,8070520901529018507,6⟩).all (safePass 0) = true := excluded_by_sheet row2_geometry (same_check _ _ row2_exclude)
+private theorem row3_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨30,616728665087280128,8070450533858582667,6⟩ = [] := by decide +kernel
+private theorem row3_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row3 : (SnakePairPrunedFirst.candidates literal6 17 ⟨30,616728665087280128,8070450533858582667,6⟩).all (safePass 0) = true := excluded_by_sheet row3_geometry (same_check _ _ row3_exclude)
+private theorem row4_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨58,634530858909565952,3819052484547092619,6⟩ = [] := by decide +kernel
+private theorem row4_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row4 : (SnakePairPrunedFirst.candidates literal6 17 ⟨58,634530858909565952,3819052484547092619,6⟩).all (safePass 0) = true := excluded_by_sheet row4_geometry (same_check _ _ row4_exclude)
+private theorem row5_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨48,634530858909565952,3531103583372091531,6⟩ = [] := by decide +kernel
+private theorem row5_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row5 : (SnakePairPrunedFirst.candidates literal6 17 ⟨48,634530858909565952,3531103583372091531,6⟩).all (safePass 0) = true := excluded_by_sheet row5_geometry (same_check _ _ row5_exclude)
+private theorem row6_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨40,634530858909565952,3530823207907008651,6⟩ = [] := by decide +kernel
+private theorem row6_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row6 : (SnakePairPrunedFirst.candidates literal6 17 ⟨40,634530858909565952,3530823207907008651,6⟩).all (safePass 0) = true := excluded_by_sheet row6_geometry (same_check _ _ row6_exclude)
+private theorem row7_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨24,634530858909565952,3530822108412158091,6⟩ = [] := by decide +kernel
+private theorem row7_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row7 : (SnakePairPrunedFirst.candidates literal6 17 ⟨24,634530858909565952,3530822108412158091,6⟩).all (safePass 0) = true := excluded_by_sheet row7_geometry (same_check _ _ row7_exclude)
+private theorem row8_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨54,904747867359675392,3481282512494305419,6⟩ = [] := by decide +kernel
+private theorem row8_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row8 : (SnakePairPrunedFirst.candidates literal6 17 ⟨54,904747867359675392,3481282512494305419,6⟩).all (safePass 0) = true := excluded_by_sheet row8_geometry (same_check _ _ row8_exclude)
+private theorem row9_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨48,904747867359675392,3463549588961534091,6⟩ = [] := by decide +kernel
+private theorem row9_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row9 : (SnakePairPrunedFirst.candidates literal6 17 ⟨48,904747867359675392,3463549588961534091,6⟩).all (safePass 0) = true := excluded_by_sheet row9_geometry (same_check _ _ row9_exclude)
+private theorem row10_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨36,904747867359675392,3463268182704300171,6⟩ = [] := by decide +kernel
+private theorem row10_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row10 : (SnakePairPrunedFirst.candidates literal6 17 ⟨36,904747867359675392,3463268182704300171,6⟩).all (safePass 0) = true := excluded_by_sheet row10_geometry (same_check _ _ row10_exclude)
+private theorem row11_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨20,904747867359675392,3463268113985872011,6⟩ = [] := by decide +kernel
+private theorem row11_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row11 : (SnakePairPrunedFirst.candidates literal6 17 ⟨20,904747867359675392,3463268113985872011,6⟩).all (safePass 0) = true := excluded_by_sheet row11_geometry (same_check _ _ row11_exclude)
+private theorem row12_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨46,922972272591111168,3458852475287675019,6⟩ = [] := by decide +kernel
+private theorem row12_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row12 : (SnakePairPrunedFirst.candidates literal6 17 ⟨46,922972272591111168,3458852475287675019,6⟩).all (safePass 0) = true := excluded_by_sheet row12_geometry (same_check _ _ row12_exclude)
+private theorem row13_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨40,922972272591111168,3458783206055125131,6⟩ = [] := by decide +kernel
+private theorem row13_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row13 : (SnakePairPrunedFirst.candidates literal6 17 ⟨40,922972272591111168,3458783206055125131,6⟩).all (safePass 0) = true := excluded_by_sheet row13_geometry (same_check _ _ row13_exclude)
+private theorem row14_geometry : SnakePairPrunedFirst.candidates literal6 17 ⟨36,922972272591111168,3458782175262974091,6⟩ = [] := by decide +kernel
+private theorem row14_exclude : ([] : List Nat).all (fastPass 0) = true := by simp only [List.all_cons, List.all_nil, Bool.true_and]
+private theorem row14 : (SnakePairPrunedFirst.candidates literal6 17 ⟨36,922972272591111168,3458782175262974091,6⟩).all (safePass 0) = true := excluded_by_sheet row14_geometry (same_check _ _ row14_exclude)
+private theorem localCover : frontier literal6 17 2 ⟨60,5611308613845124096,3458764514357452939,6⟩ = [⟨58,616728665087280128,8358680908936552587,6⟩, ⟨54,616728665087280128,8088464931294322827,6⟩, ⟨46,616728665087280128,8070520901529018507,6⟩, ⟨30,616728665087280128,8070450533858582667,6⟩, ⟨58,634530858909565952,3819052484547092619,6⟩, ⟨48,634530858909565952,3531103583372091531,6⟩, ⟨40,634530858909565952,3530823207907008651,6⟩, ⟨24,634530858909565952,3530822108412158091,6⟩, ⟨54,904747867359675392,3481282512494305419,6⟩, ⟨48,904747867359675392,3463549588961534091,6⟩, ⟨36,904747867359675392,3463268182704300171,6⟩, ⟨20,904747867359675392,3463268113985872011,6⟩, ⟨46,922972272591111168,3458852475287675019,6⟩, ⟨40,922972272591111168,3458783206055125131,6⟩, ⟨36,922972272591111168,3458782175262974091,6⟩] := by decide +kernel
+theorem checked : (SnakePairPrunedFirst.candidates literal6 19 ⟨60,5611308613845124096,3458764514357452939,6⟩).all (safePass 0) = true := by
+  apply unfolded localCover
+  intro t h
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row0
+  · exact row1
+  · exact row2
+  · exact row3
+  · exact row4
+  · exact row5
+  · exact row6
+  · exact row7
+  · exact row8
+  · exact row9
+  · exact row10
+  · exact row11
+  · exact row12
+  · exact row13
+  · exact row14
+#print axioms checked
+end Unfolded27_60

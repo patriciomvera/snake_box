@@ -1,0 +1,71 @@
+name: Q7 check twenty-leaf candidates
+on:
+  push:
+    branches:
+      - checkpoint/q7-twenty-30c05d2
+    paths:
+      - .github/workflows/q7-twenty.yml
+      - checkpoints/q7-twenty/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [four, profiles, lower, wedge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      GROUP: ${{ matrix.group }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: '3'
+      MALLOC_ARENA_MAX: '2'
+    defaults:
+      run:
+        shell: bash
+        working-directory: checkpoints/q7-twenty
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-twenty
+      - name: Verify checkpoint and install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/q7"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          sha256sum --check SHA256SUMS
+          sha256sum --check candidates.sha256
+          df -h "$WORK"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | tee "$WORK/version.log"
+      - name: Probe the pinned Mathlib cache and verify a small module
+        timeout-minutes: 12
+        run: bash check-leaves.sh probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Fetch the full cache and require Lake readiness
+        timeout-minutes: 25
+        run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+      - name: Check each candidate with the official OMA client
+        run: bash check-leaves.sh check "$WORK" 2>&1 | tee "$WORK/03-check.log"
+      - name: Save readiness results, logs and verdicts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-twenty-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7/*.log
+            ${{ runner.temp }}/q7/result.*/*.log
+            ${{ runner.temp }}/q7/result.*/*/*.json
+            ${{ runner.temp }}/q7/result.*/*/*.log
+            ${{ runner.temp }}/q7/result.*/*/checked.sha256
+            ${{ runner.temp }}/q7/result.*/*/tests/*.json
+            ${{ runner.temp }}/q7/result.*/*/tests/identifier
+            ${{ runner.temp }}/q7/result.*/*/tests/candidate

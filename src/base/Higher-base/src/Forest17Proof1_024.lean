@@ -1,0 +1,33 @@
+import ForestCert
+open SnakeForestCert SnakeForestSearch SnakePairProgram SnakePairLiteral
+set_option maxRecDepth 8000
+set_option maxHeartbeats 18000000
+namespace Forest17Proof1_024
+private theorem child0 : forestFailed literal6 10 7 ⟨27,17077455671653565440,453030027,5⟩ 16500994919350141952 = true := by decide +kernel
+private theorem child1 : forestFailed literal6 10 7 ⟨57,17077455671653565440,144115188394668171,6⟩ 14194586761159771136 = true := by decide +kernel
+private theorem child2 : forestFailed literal6 10 7 ⟨27,16933340483577446400,486584459,5⟩ 16356879731274022912 = true := by decide +kernel
+private theorem child3 : forestFailed literal6 10 7 ⟨18,16933340483577446400,352628875,5⟩ 16932214583666409472 = true := by decide +kernel
+private theorem child4 : forestFailed literal6 10 7 ⟨10,16933340483577446400,352367755,5⟩ 16933336085530935296 = true := by decide +kernel
+private theorem child5 : forestFailed literal6 10 7 ⟨58,16933340483577446400,288230376504078475,6⟩ 11744063414893281280 = true := by decide +kernel
+private theorem child6 : forestFailed literal6 10 7 ⟨57,16788942721147732992,216172782399041675,6⟩ 13906073810653938688 = true := by decide +kernel
+private theorem child7 : forestFailed literal6 10 7 ⟨58,16788942721147732992,360287970474897547,6⟩ 11599665652463567872 = true := by decide +kernel
+private theorem child8 : forestFailed literal6 10 7 ⟨48,16788942721147732992,72339069299896459,6⟩ 16782750271660098560 = true := by decide +kernel
+private theorem child9 : forestFailed literal6 10 7 ⟨40,16788942721147732992,72058693834813579,6⟩ 16788936124077966336 = true := by decide +kernel
+private theorem checked_cover : forestFrontier literal6 10 7 2 (⟨24,17293628454002230272,285257867,5⟩,17221570859863639040) = [(⟨27,17077455671653565440,453030027,5⟩,16500994919350141952), (⟨57,17077455671653565440,144115188394668171,6⟩,14194586761159771136), (⟨27,16933340483577446400,486584459,5⟩,16356879731274022912), (⟨18,16933340483577446400,352628875,5⟩,16932214583666409472), (⟨10,16933340483577446400,352367755,5⟩,16933336085530935296), (⟨58,16933340483577446400,288230376504078475,6⟩,11744063414893281280), (⟨57,16788942721147732992,216172782399041675,6⟩,13906073810653938688), (⟨58,16788942721147732992,360287970474897547,6⟩,11599665652463567872), (⟨48,16788942721147732992,72339069299896459,6⟩,16782750271660098560), (⟨40,16788942721147732992,72058693834813579,6⟩,16788936124077966336)] := by decide +kernel
+theorem checked : forestFailed literal6 10 9 ⟨24,17293628454002230272,285257867,5⟩ 17221570859863639040 = true := by
+  apply forest_blocks checked_cover
+  intro t h
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact child0
+  · exact child1
+  · exact child2
+  · exact child3
+  · exact child4
+  · exact child5
+  · exact child6
+  · exact child7
+  · exact child8
+  · exact child9
+#print axioms checked
+end Forest17Proof1_024

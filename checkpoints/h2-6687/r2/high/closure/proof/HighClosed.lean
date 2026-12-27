@@ -1,0 +1,44 @@
+module
+public import Residual
+import ApiFive
+import ApiSix
+import ApiSeven
+
+public theorem recheck_fiveTriangle : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H1 := fiveTriangle
+#oma_guard proof recheck_fiveTriangle OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H1
+#print axioms fiveTriangle
+public theorem recheck_fiveFork : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H2 := fiveFork
+#oma_guard proof recheck_fiveFork OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1.H2
+#print axioms fiveFork
+public theorem recheck_fiveMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H1 := fiveMinimum
+#oma_guard proof recheck_fiveMinimum OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H1
+#print axioms fiveMinimum
+public theorem recheck_sixTriangle : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1 := sixTriangle
+#oma_guard proof recheck_sixTriangle OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1
+#print axioms sixTriangle
+public theorem recheck_sixFork : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2 := sixFork
+#oma_guard proof recheck_sixFork OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2
+#print axioms sixFork
+public theorem recheck_sixMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H2 := sixMinimum
+#oma_guard proof recheck_sixMinimum OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H2
+#print axioms sixMinimum
+public theorem recheck_sevenRepeated : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H2 := sevenRepeated
+#oma_guard proof recheck_sevenRepeated OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H2
+#print axioms sevenRepeated
+public theorem recheck_sevenDistinct : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1.H2 := sevenDistinct
+#oma_guard proof recheck_sevenDistinct OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1.H2
+#print axioms sevenDistinct
+public theorem recheck_sevenMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H3 := sevenMinimum
+#oma_guard proof recheck_sevenMinimum OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H3
+#print axioms sevenMinimum
+
+public theorem upperMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2 :=
+  highWithForks fiveTriangle fiveFork sixTriangle sixFork sevenRepeated sevenDistinct
+#oma_guard proof upperMinimum OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2
+#check upperMinimum
+#print axioms upperMinimum
+
+public theorem upperViaCounts : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2 :=
+  OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.main fiveMinimum sixMinimum sevenMinimum
+#oma_guard proof upperViaCounts OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.H2
+#print axioms upperViaCounts

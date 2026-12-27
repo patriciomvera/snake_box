@@ -1,0 +1,11 @@
+import ForestExtremalFast
+import PairLiteralConfig
+open SnakeForestExtremalFast SnakePairLiteral
+namespace Rechecked
+set_option maxHeartbeats 200000000
+set_option maxRecDepth 20000
+
+def Near25P12MaskCoverccc8920e75a5_0Vals : List Nat := [9267043763581407371, 9267043901020360843, 9267051460162801803, 9267051597601755275, 9334593634823360651, 9334595833846616203, 13878694735075659915, 13878702431657054347, 13878729764828926091, 13878737461410320523, 13946246667901915275, 13946279636070879371]
+theorem Near25P12MaskCoverccc8920e75a5_0 : (extremalMasks literal6 12 25 5 ⟨29,17293593269630140416,805359755,5⟩ 14987750260380794880).all Near25P12MaskCoverccc8920e75a5_0Vals.contains = true := by decide +kernel
+#print axioms Near25P12MaskCoverccc8920e75a5_0
+end Rechecked

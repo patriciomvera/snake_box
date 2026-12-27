@@ -1,0 +1,5 @@
+import Cross45OrbitCataloguePC
+#check SnakeCross45Parallel.case4_facing
+#print axioms SnakeCross45Parallel.case4_facing
+#check SnakeCross45Parallel.no_four_from_orbit_catalogue
+#print axioms SnakeCross45Parallel.no_four_from_orbit_catalogue

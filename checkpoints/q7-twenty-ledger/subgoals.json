@@ -1,0 +1,303 @@
+[
+  {
+    "parent": "C2.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ¬ ∃ x : Fin 28 → Fin 6 → Bool, ord 27 x ∧ (∀ a, x 0 a = false) ∧\n    (let c := fun a : Fin 6 => (List.ofFn fun i : Fin 27 => (x i.castSucc, x i.succ)).countP\n      (fun t => t.1 a != t.2 a)\n     (∀ a, c 0 ≤ c a) ∧\n     (∀ a, c a % 2 = if x (Fin.last 27) a = false then 0 else 1) ∧\n     c 0 ≤ 1)",
+    "sha256": "136264dc8aa809e65310a24c8bcf6204c2e43895ff4685aeb7dc8706ee962447",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ¬ ∃ x : Fin 28 → Fin 6 → Bool, ord 27 x ∧ (∀ a, x 0 a = false) ∧\n    (let c := fun a : Fin 6 => (List.ofFn fun i : Fin 27 => (x i.castSucc, x i.succ)).countP\n      (fun t => t.1 a != t.2 a)\n     (∀ a, c 0 ≤ c a) ∧\n     (∀ a, c a % 2 = if x (Fin.last 27) a = false then 0 else 1) ∧\n     c 0 = 2)",
+    "sha256": "d4f1837e692b0f3db43c3b1eac5d3ec81bf2b45da3a95be0cfe0d9240aad7332",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H3",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ¬ ∃ x : Fin 28 → Fin 6 → Bool, ord 27 x ∧ (∀ a, x 0 a = false) ∧\n    (let c := fun a : Fin 6 => (List.ofFn fun i : Fin 27 => (x i.castSucc, x i.succ)).countP\n      (fun t => t.1 a != t.2 a)\n     (∀ a, c 0 ≤ c a) ∧\n     (∀ a, c a % 2 = if x (Fin.last 27) a = false then 0 else 1) ∧\n     c 0 = 3)",
+    "sha256": "df1498277eacb416ad01a02118dbf80badab8203b3320b7df6fb48a201b4a2a1",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H1.R1.H4",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ¬ ∃ x : Fin 28 → Fin 6 → Bool, ord 27 x ∧ (∀ a, x 0 a = false) ∧\n    (let c := fun a : Fin 6 => (List.ofFn fun i : Fin 27 => (x i.castSucc, x i.succ)).countP\n      (fun t => t.1 a != t.2 a)\n     (∀ a, c 0 ≤ c a) ∧\n     (∀ a, c a % 2 = if x (Fin.last 27) a = false then 0 else 1) ∧\n     c 0 = 4)\n\nprivate theorem smallest (c : Fin 6 → Nat) : ∃ a, ∀ b, c a ≤ c b := by\n  have aux (n : Nat) : ∃ a, ∀ b, b.val ≤ n → c a ≤ c b := by\n    induction n with\n    | zero =>\n      refine ⟨0, fun b h => ?_⟩\n      have e : b = 0 := Fin.ext (by omega)\n      subst b; exact Nat.le_refl _\n    | succ n ih =>\n      obtain ⟨a,ha⟩ := ih\n      by_cases hn : n+1 < 6\n      · let i : Fin 6 := ⟨n+1,hn⟩\n        have hi : i.val = n+1 := rfl\n        rcases Nat.le_total (c a) (c i) with h|h\n        · refine ⟨a,fun b hb => ?_⟩\n          by_cases e : b = i\n          · exact e.symm ▸ h\n          exact ha b (by omega)\n        · refine ⟨i,fun b hb => ?_⟩\n          by_cases e : b = i\n          · subst b; exact Nat.le_refl _\n          exact Nat.le_trans h (ha b (by omega))\n      exact ⟨a,fun b _ => ha b (by omega)⟩\n  obtain ⟨a,h⟩ := aux 5\n  exact ⟨a,fun b => h b (by omega)⟩",
+    "sha256": "d503316011a26922f297c3d9357d43cc6d1cda30c8218c287ec5eba15c24e34a",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 26 → 1 ≤ v ∧ v ≤ 12 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "101c6750f79b8cccc376ed3a8d8bb2f719e6efcd43a947cd3569846e0a0d26b6",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → b = 23 → a = 0 →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      (∀ k, m 0 k = false) ∧\n      (∀ i j : Fin (b+1), i.val+1 = j.val → i.val ≤ 2 →\n        ∀ k : Fin 6, (m i k ≠ m j k ↔ k.val = i.val)) ∧\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+    "sha256": "db2de23eac7afb3be5df09578d0d17b4cf45e824e4fdfa1e397b74a3a9fe39c4",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H3",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → b = 23 → a = 13 →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      (∀ k, m 0 k = false) ∧\n      (∀ i j : Fin (b+1), i.val+1 = j.val → i.val ≤ 2 →\n        ∀ k : Fin 6, (m i k ≠ m j k ↔ k.val = i.val)) ∧\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+    "sha256": "fd576bd31d27e5d8f59f96cc6a0c0f75bef1613c96bd8cd89c60cb33bf95395d",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → b = 24 → a ≤ c →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      (∀ k, m 0 k = false) ∧\n      (∀ i j : Fin (b+1), i.val+1 = j.val → i.val ≤ 2 →\n        ∀ k : Fin 6, (m i k ≠ m j k ↔ k.val = i.val)) ∧\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+    "sha256": "52182f41fb0d764e77d5e88ae47898b2ef987b2a4058487dbad7630344c221b3",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → b = 25 → a ≤ c →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      (∀ k, m 0 k = false) ∧\n      (∀ i j : Fin (b+1), i.val+1 = j.val → i.val ≤ 2 →\n        ∀ k : Fin 6, (m i k ≠ m j k ↔ k.val = i.val)) ∧\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+    "sha256": "50c2e1c582b6a405874ff7e7f9d55d744d042bdc8bae8fd10505867f72c7668b",
+    "local_child": null
+  },
+  {
+    "parent": "C2.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H1.R1.H3.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (a b c : Nat), a+b+c = 49 → b = 26 → a ≤ c →\n    ¬ ∃ (l : Fin (a+1) → Fin 6 → Bool) (m : Fin (b+1) → Fin 6 → Bool)\n        (r : Fin (c+1) → Fin 6 → Bool),\n      (∀ k, m 0 k = false) ∧\n      (∀ i j : Fin (b+1), i.val+1 = j.val → i.val ≤ 2 →\n        ∀ k : Fin 6, (m i k ≠ m j k ↔ k.val = i.val)) ∧\n      ord a l ∧ ord b m ∧ ord c r ∧\n      (∀ i j, l i = m j ↔ i.val = a ∧ j.val = 0) ∧\n      (∀ j k, m j = r k ↔ j.val = b ∧ k.val = 0) ∧\n      (∀ i k, l i ≠ r k ∧ ¬ edge (l i) (r k))",
+    "sha256": "024facd6ed8ee2cfa938c3c1b2d27b58a5bdaba064b4b0bbf954586e10044f01",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 26 → 1 ≤ v ∧ v ≤ 12 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "101c6750f79b8cccc376ed3a8d8bb2f719e6efcd43a947cd3569846e0a0d26b6",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  let cut := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) →\n      let z : Fin (u+1+1) → Fin 6 → Bool :=\n        Fin.cases w (fun i => x (if e.val = 0 then i else i.rev))\n      ((u ≠ 11 ∧ v ≠ 0) → blocked (u+1) v z y) ∧\n      (u ≠ v → blocked v (u+1) y z)\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 24 → min a c ≤ min b d →\n    let A := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let B := fun i : Fin (b+1) => q ⟨(a+1)+i.val,by omega⟩\n    let C := fun i : Fin (c+1) => q ⟨(a+1)+(b+1)+i.val,by omega⟩\n    let D := fun i : Fin (d+1) => q ⟨(a+1)+(b+1)+(c+1)+i.val,by omega⟩\n    (cut a c A C ∧ cut c a C A) → (cut b d B D ∧ cut d b D B) →\n    a = 0 → False",
+    "sha256": "9c98090dba4c3aaebf7ff261c94173836a1a6d412b3c5b6f97597137164171dc",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  let cut := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) →\n      let z : Fin (u+1+1) → Fin 6 → Bool :=\n        Fin.cases w (fun i => x (if e.val = 0 then i else i.rev))\n      ((u ≠ 11 ∧ v ≠ 0) → blocked (u+1) v z y) ∧\n      (u ≠ v → blocked v (u+1) y z)\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 24 → min a c ≤ min b d →\n    let A := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let B := fun i : Fin (b+1) => q ⟨(a+1)+i.val,by omega⟩\n    let C := fun i : Fin (c+1) => q ⟨(a+1)+(b+1)+i.val,by omega⟩\n    let D := fun i : Fin (d+1) => q ⟨(a+1)+(b+1)+(c+1)+i.val,by omega⟩\n    (cut a c A C ∧ cut c a C A) → (cut b d B D ∧ cut d b D B) →\n    1 ≤ min a c ∧ min a c ≤ 11 → False",
+    "sha256": "2e97cb1aabcfc71bb3b2281b6ea93fdc32b49271f60dae81966158826afbeb31",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  let cut := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) →\n      let z : Fin (u+1+1) → Fin 6 → Bool :=\n        Fin.cases w (fun i => x (if e.val = 0 then i else i.rev))\n      ((u ≠ 11 ∧ v ≠ 0) → blocked (u+1) v z y) ∧\n      (u ≠ v → blocked v (u+1) y z)\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 24 → min a c ≤ min b d →\n    let A := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let B := fun i : Fin (b+1) => q ⟨(a+1)+i.val,by omega⟩\n    let C := fun i : Fin (c+1) => q ⟨(a+1)+(b+1)+i.val,by omega⟩\n    let D := fun i : Fin (d+1) => q ⟨(a+1)+(b+1)+(c+1)+i.val,by omega⟩\n    (cut a c A C ∧ cut c a C A) → (cut b d B D ∧ cut d b D B) →\n    a = 12 ∧ b = 12 ∧ c = 12 ∧ d = 12 → False",
+    "sha256": "a1946d8e436049bf65e09d03f8ad9e8aa187122a46335813765ec8aefaa549bf",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 26 → 1 ≤ v ∧ v ≤ 12 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "101c6750f79b8cccc376ed3a8d8bb2f719e6efcd43a947cd3569846e0a0d26b6",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 25 →\n    let l := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let f := fun j : Fin (c+1) => q ⟨(a+1)+(b+1)+j.val,by omega⟩\n    a = 0 → blocked a c l f → False",
+    "sha256": "d6bbaf3b42ba8652347a2824db56fd6b1cfcf6fa64bad38dcad9648c01905b4d",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H3",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 25 →\n    let l := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let f := fun j : Fin (c+1) => q ⟨(a+1)+(b+1)+j.val,by omega⟩\n    1 ≤ min a c ∧ min a c ≤ 11 → blocked a c l f → blocked c a f l → False",
+    "sha256": "8564219d4e91fbc13ae915ca7de96cdfb3d76cf5729954153dbfcc6ba68f8158",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H2.R1.H4",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let blocked := fun (u v : Nat) (x : Fin (u+1) → Fin 6 → Bool)\n      (y : Fin (v+1) → Fin 6 → Bool) =>\n    ∀ (e : Fin (u+1)), e.val = 0 ∨ e.val = u → ∀ w : Fin 6 → Bool,\n      (∀ i, w ≠ x i ∧ (edge w (x i) ↔ i = e)) →\n      (∀ j, w ≠ y j ∧ ¬ edge w (y j)) → False\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, (total : a+b+c+d = 48) → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a+c = 25 →\n    let l := fun i : Fin (a+1) => q ⟨0+i.val,by omega⟩\n    let f := fun j : Fin (c+1) => q ⟨(a+1)+(b+1)+j.val,by omega⟩\n    min a c = 12 → (a = 13 → blocked a c l f) → (c = 13 → blocked c a f l) → False",
+    "sha256": "98c6b36f288d0fcb8b62305dc1c9e565bdc67c9f2d451e63d0402f7677ea566d",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 26 → 1 ≤ v ∧ v ≤ 12 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧ ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "101c6750f79b8cccc376ed3a8d8bb2f719e6efcd43a947cd3569846e0a0d26b6",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, a+b+c+d = 48 → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a = 0 → c = 26 → False",
+    "sha256": "7bcde98caed98b11b40e03e0fc76c12ab0baaa4065c1e979d62715d61765f625",
+    "local_child": null
+  },
+  {
+    "parent": "C3.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H2.R1.H3.R1.H3",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    (∀ k, q 0 k = false) →\n    ∀ a b c d : Nat, a+b+c+d = 48 → 2 ≤ b → 2 ≤ c →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true →\n    a = 13 → c = 13 → False",
+    "sha256": "9e100ae153c01485bead2a6e08bf83aeef17ae961c8fee2bd5e1203b3b0fe0ff",
+    "local_child": null
+  },
+  {
+    "parent": "C4.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e : Nat, (len : a+b+c+d+e = 47) → 2 ≤ b → 2 ≤ c → 2 ≤ d →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++\n      List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false →\n    let p := q ⟨a,by omega⟩\n    let v := q ⟨a+1+b+1,by omega⟩\n    let x := q ⟨a+1+b+1+c,by omega⟩\n    let y := q ⟨a+1+b+1+c+1+d+1,by omega⟩\n    let code := fun i => 4 * (v i).toNat + 2 * (x i).toNat + (y i).toNat\n    b ≤ d → (∀ i, p i = false) → (∀ i j, i < j → code i ≤ code j) →\n    (b+d) % 2 = 0 → False",
+    "sha256": "2981b026469318eefeacc8f6bb87626246f3d72e58a715ee7e1035098cc92bb5",
+    "local_child": null
+  },
+  {
+    "parent": "C4.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H3.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e : Nat, (len : a+b+c+d+e = 47) → 2 ≤ b → 2 ≤ c → 2 ≤ d →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++\n      List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false →\n    let p := q ⟨a,by omega⟩\n    let v := q ⟨a+1+b+1,by omega⟩\n    let x := q ⟨a+1+b+1+c,by omega⟩\n    let y := q ⟨a+1+b+1+c+1+d+1,by omega⟩\n    let code := fun i => 4 * (v i).toNat + 2 * (x i).toNat + (y i).toNat\n    b ≤ d → (∀ i, p i = false) → (∀ i j, i < j → code i ≤ code j) →\n    (b+d) % 2 = 1 → False",
+    "sha256": "a88c99368890694b41b35e631ebb6a7d3ad22575dc51c47639ba90ef51002061",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 14 ≤ u ∧ u ≤ 17 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 0 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "3ba12175617cc9b4b4f24ff46b991e20a1dec1aaee68d7608a4addeaa60da7a2",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H1.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 14 ≤ u ∧ u ≤ 17 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 3 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))\n\nset_option maxHeartbeats 1500000 in",
+    "sha256": "580d4477fef5e31ae2ed60e81cdce811dceb3dcdbd56b910c34fbcd44666bb8f",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 18 ≤ u ∧ u ≤ 21 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 0 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "33df4cf882017a3bd8cce80acc0eef73e107ad13df4af1db53a2e64658ea0213",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 18 ≤ u ∧ u ≤ 21 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 3 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))\n\nset_option maxHeartbeats 1500000 in",
+    "sha256": "89bca8c191b3403b8d5ea11fdb23f021e651d349eb030b36db762d6595e8856d",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 22 ≤ u ∧ u ≤ 24 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 0 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "560b053b426ad41f241dc19b15861ba98c4d653d6f3d92c4aefa134a9998b6e4",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H3",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H3.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 22 ≤ u ∧ u ≤ 24 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 3 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))\n\nset_option maxHeartbeats 1500000 in",
+    "sha256": "6784eae84cb21a699c789d61d8d5de1915bcaf1a20e628cd4dfc74d5fc962c52",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H4",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 25 ≤ u ∧ u ≤ 27 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 0 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))",
+    "sha256": "6152c3c262f633d6363996e71d5b802dac05ebbfed35d1e2da4653b256354395",
+    "local_child": null
+  },
+  {
+    "parent": "PAIR.H4",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.H4.R1.H4.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  let ord := fun (n : Nat) (x : Fin (n+1) → Fin 6 → Bool) =>\n    Function.Injective x ∧ ∀ i j, edge (x i) (x j) ↔\n      i.val + 1 = j.val ∨ j.val + 1 = i.val\n  ∀ (u v : Nat), u + v = 27 → 25 ≤ u ∧ u ≤ 27 →\n    ¬ ∃ (x : Fin (u+1) → Fin 6 → Bool) (y : Fin (v+1) → Fin 6 → Bool),\n      (∀ k, x 0 k = false) ∧\n      (∀ i j : Fin (u+1), i.val + 1 = j.val → i.val ≤ 3 →\n        ∀ k : Fin 6, (x i k ≠ x j k ↔ k.val = (if i.val = 3 then 3 else i.val))) ∧\n      ord u x ∧ ord v y ∧\n      (∀ i j, x i ≠ y j ∧ ¬ edge (x i) (y j))\n\nset_option maxHeartbeats 1500000 in",
+    "sha256": "bfca35849df8ef63fa5f5279244f68bef9411180fbb9870d563c9726ca18c6d4",
+    "local_child": null
+  },
+  {
+    "parent": "C5.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 40 → has 48 → ∀ n ∈ [7, 9, 11, 25, 33, 35], has n → False",
+    "sha256": "40f2db6d95418dd9bd1cccc8a99c63b981a918bc612755e62263497b70180ef9",
+    "local_child": null
+  },
+  {
+    "parent": "C5.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 40 → has 48 → ∀ n ∈ [3, 15, 24, 27, 31, 39], has n → False",
+    "sha256": "e6ac478fd4529db6602179a21227c45291b9df417621651ca2afe05fa14dc4ac",
+    "local_child": null
+  },
+  {
+    "parent": "C5.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  ¬triangle →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 12 → has 48 → ∀ n ∈ [7, 21, 31, 61], has n → False",
+    "sha256": "bb6ed7015e5fdb118676d6a93bed7c3b3dcd635365644c06fdb67b6db311e01b",
+    "local_child": null
+  },
+  {
+    "parent": "C5.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  ¬triangle →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 12 → has 48 → ∀ n ∈ [3, 15, 23, 29, 60, 63], has n → False",
+    "sha256": "f2864d6b55fc7db62a0267e3c96481110e1c5c31c50dc7290c48b67a4988f2f2",
+    "local_child": null
+  },
+  {
+    "parent": "C6.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 40 → has 48 → ∀ n ∈ [7, 9, 11, 25, 33], has n → False",
+    "sha256": "6f125622375b87280dd523c472c6e33ae8bd60beb744cb3bdce15b64aae2fbb5",
+    "local_child": null
+  },
+  {
+    "parent": "C6.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 40 → has 48 → ∀ n ∈ [3, 15, 24, 27, 31, 35, 39], has n → False",
+    "sha256": "ef29b5c7439a45be1233443c5ec0f414bb581fbbaa976abbdcb7b17b9ff02afa",
+    "local_child": null
+  },
+  {
+    "parent": "C6.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  ¬triangle →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 12 → has 48 → ∀ n ∈ [7, 21], has n → False",
+    "sha256": "fafa2bc8c8623f3ba8d91eed1537d05f4527c0467b9206b4773b67b7f798dfe4",
+    "local_child": null
+  },
+  {
+    "parent": "C6.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2",
+    "statement": "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  ¬triangle →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 12 → has 48 → ∀ n ∈ [3, 15, 23, 29, 31, 60, 61, 63], has n → False",
+    "sha256": "3c9de2aaea2bddee4f2f608f5fdd47f935faab98de0412f78d354f98feb20efd",
+    "local_child": null
+  },
+  {
+    "parent": "C7.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
+    "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 then 9 else 7) ∧\n    (∀ a, p (Fin.last 51) a = true) ∧\n    ¬ (∀ a : Fin 7,\n      let sw := fun i : Fin 7 => if i = 0 then a else if i = a then 0 else i\n      let q := fun (i : Fin 52) (j : Fin 6) => p i (sw j.succ)\n      let port := fun u : Fin 6 → Bool => ∃ i j, p i a ≠ p j a ∧ q i = u ∧ q j = u\n      let edge := fun u v : Fin 6 → Bool =>\n        ∃ i, u i ≠ v i ∧ ∀ j, j ≠ i → u j = v j\n      let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ z, edge u z ∧ edge v z\n      ∃ u v w, port u ∧ port v ∧ port w ∧ near u v ∧ near u w ∧ v ≠ w)",
+    "sha256": "364fd76358ba09ada38fdc8f4c2eaca5ea571c90ffdbaac3e9cec5ce867f1ab3",
+    "local_child": "c7_nine_no_fork"
+  },
+  {
+    "parent": "C7.H1",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2",
+    "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 then 9 else 7) ∧\n    (∀ a, p (Fin.last 51) a = true) ∧\n    (∀ a : Fin 7,\n      let sw := fun i : Fin 7 => if i = 0 then a else if i = a then 0 else i\n      let q := fun (i : Fin 52) (j : Fin 6) => p i (sw j.succ)\n      let port := fun u : Fin 6 → Bool => ∃ i j, p i a ≠ p j a ∧ q i = u ∧ q j = u\n      let edge := fun u v : Fin 6 → Bool =>\n        ∃ i, u i ≠ v i ∧ ∀ j, j ≠ i → u j = v j\n      let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ z, edge u z ∧ edge v z\n      ∃ u v w, port u ∧ port v ∧ port w ∧ near u v ∧ near u w ∧ v ≠ w)",
+    "sha256": "4af44c482322026fc8175c1e202e9105a589ee5c52aec4c9fa5bdaaccf446300",
+    "local_child": null
+  },
+  {
+    "parent": "C7.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H1",
+    "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 ∨ a = 2 then 8 else 7) ∧\n    (∀ a, p (Fin.last 51) a = if a = 1 ∨ a = 2 then false else true) ∧\n    ¬ (∀ a : Fin 7,\n      let sw := fun i : Fin 7 => if i = 0 then a else if i = a then 0 else i\n      let q := fun (i : Fin 52) (j : Fin 6) => p i (sw j.succ)\n      let port := fun u : Fin 6 → Bool => ∃ i j, p i a ≠ p j a ∧ q i = u ∧ q j = u\n      let edge := fun u v : Fin 6 → Bool =>\n        ∃ i, u i ≠ v i ∧ ∀ j, j ≠ i → u j = v j\n      let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ z, edge u z ∧ edge v z\n      ∃ u v w, port u ∧ port v ∧ port w ∧ near u v ∧ near u w ∧ v ≠ w)",
+    "sha256": "a97f7fbf3d0bffb4d2ca83c2562f9d4e3ef7bb38612d2daed28a70eaf6746a66",
+    "local_child": "c7_eights_no_fork"
+  },
+  {
+    "parent": "C7.H2",
+    "proposed_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2",
+    "statement": "¬ ∃ p : Fin 52 → Fin 7 → Bool, (Function.Injective p ∧\n      ∀ i j, (∃ a, p i a ≠ p j a ∧ ∀ b, b ≠ a → p i b = p j b) ↔\n        i.val + 1 = j.val ∨ j.val + 1 = i.val) ∧\n    (∀ a, p 0 a = false) ∧\n    (∀ a, (List.ofFn fun i : Fin 51 => (p i.castSucc, p i.succ)).countP\n      (fun t => t.1 a != t.2 a) = if a = 1 ∨ a = 2 then 8 else 7) ∧\n    (∀ a, p (Fin.last 51) a = if a = 1 ∨ a = 2 then false else true) ∧\n    (∀ a : Fin 7,\n      let sw := fun i : Fin 7 => if i = 0 then a else if i = a then 0 else i\n      let q := fun (i : Fin 52) (j : Fin 6) => p i (sw j.succ)\n      let port := fun u : Fin 6 → Bool => ∃ i j, p i a ≠ p j a ∧ q i = u ∧ q j = u\n      let edge := fun u v : Fin 6 → Bool =>\n        ∃ i, u i ≠ v i ∧ ∀ j, j ≠ i → u j = v j\n      let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ z, edge u z ∧ edge v z\n      ∃ u v w, port u ∧ port v ∧ port w ∧ near u v ∧ near u w ∧ v ≠ w)",
+    "sha256": "c8e538072a4a077be15301171e616466e7db9752088754ffaf94b006b17edb0b",
+    "local_child": null
+  }
+]

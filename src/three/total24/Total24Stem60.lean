@@ -1,0 +1,26 @@
+import Total24
+namespace C24
+open SnakePairProgram
+set_option maxRecDepth 28000
+set_option maxHeartbeats 800000000
+def root240 : State × Nat := (⟨44,1076201380043293696,1152939099745714315,6⟩,1076094658695922688)
+def list240 : List Nat := []
+theorem cover240 : (collect 15 root240.1 root240.2).all list240.contains = true := by
+  decide +kernel
+#print axioms cover240
+def root241 : State × Nat := (⟨26,6701214906749031424,2801827979,5⟩,6412984530597056512)
+def list241 : List Nat := [43697085976187019, 584126979676344459, 584161064536801419, 5195863575638605963, 6344281532157689995, 6348503605268742283, 6352956627361235083, 6352973171575259275, 6383969452334284939, 6388422474426777739, 6388439018640801931]
+theorem cover241 : (collect 15 root241.1 root241.2).all list241.contains = true := by
+  decide +kernel
+#print axioms cover241
+def root242 : State × Nat := (⟨56,6701214906749031424,72057596772647051,6⟩,5259780451502134272)
+def list242 : List Nat := [5849734052459090059, 5885199899524632715, 6416620601105220747, 6416620601105223819, 6423938898960089227, 6459404746025631883]
+theorem cover242 : (collect 15 root242.1 root242.2).all list242.contains = true := by
+  decide +kernel
+#print axioms cover242
+def root243 : State × Nat := (⟨56,6124189005536039936,216172784831725707,6⟩,4682754550289142784)
+def list243 : List Nat := []
+theorem cover243 : (collect 15 root243.1 root243.2).all list243.contains = true := by
+  decide +kernel
+#print axioms cover243
+end C24

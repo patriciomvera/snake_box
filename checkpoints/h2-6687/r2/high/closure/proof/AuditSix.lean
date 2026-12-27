@@ -1,0 +1,13 @@
+module
+public import Residual
+import ApiSix
+
+public theorem recheck_sixTriangle : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1 := sixTriangle
+#oma_guard proof recheck_sixTriangle OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1
+#print axioms sixTriangle
+public theorem recheck_sixFork : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2 := sixFork
+#oma_guard proof recheck_sixFork OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2
+#print axioms sixFork
+public theorem recheck_sixMinimum : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H2 := sixMinimum
+#oma_guard proof recheck_sixMinimum OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.H2
+#print axioms sixMinimum

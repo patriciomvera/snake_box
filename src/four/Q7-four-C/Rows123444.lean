@@ -1,0 +1,50 @@
+import Transfer
+import Z123444Exclusion
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4096
+namespace Q7.Orbit123444
+open SnakeCut SnakeOneCrossing SnakePairPacking Cert123444
+theorem physicalSet {p : Path} {a b c d e : Nat} (len : a+b+c+d+e=47) (ord : Good p) (sh : Shape p a b c d e)
+    (hb : 2≤b) (hc : 2≤c) (hd : 2≤d) (portsEq : ∀ x, x ∈ Ports p a b c d e len ↔ x ∈ ports) :
+    Physical (cutsOf a b c d e len hb hc hd) p := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h, fun x hx => port_double h x ((portsEq x).mpr hx), ?_⟩
+  intro i cr
+  have hit : ∀ j : Fin 52, i.val+1=j.val → col p i = col p j := by
+    intro j e1
+    rcases step _ _ ord h.sh i j e1 with g|g
+    · exact g.2.2.1
+    · exact (g.1 cr).elim
+  apply (portsEq _).mp
+  simp only [Ports,List.mem_cons,List.not_mem_nil,or_false]
+  simp only [Cuts.cross,cutsOf] at cr
+  rcases cr with f|f|f|f
+  · left; exact congrArg (col p) (Fin.ext f)
+  · right; left; apply hit; simp; omega
+  · right; right; left; apply congrArg (col p); apply Fin.ext; simp; omega
+  · right; right; right; apply hit; simp; omega
+
+
+theorem bridgeSet (p : Path) (a b c d e : Nat) (len : a+b+c+d+e=47)
+    (ord : Good p) (sh : Shape p a b c d e) (hb : 2≤b) (hc : 2≤c) (hd : 2≤d)
+    (ports : ∀ x, x ∈ Ports p a b c d e len ↔ x ∈ [0, 5, 6, 56]) :
+    let w := walk (cutsOf a b c d e len hb hc hd) p
+    (∀ x, x ∈ w ↔ ∃ i, col p i = x) ∧ ∀ color : Bool, PoolCut w color := by
+  have h : Trace (cutsOf a b c d e len hb hc hd) p := ⟨ord,sides p a b c d e len sh⟩
+  refine ⟨h.mem,geometry _ ?_ h.nd List.length_ofFn h.pairs ?_⟩
+  · intro x hx
+    obtain ⟨i,rfl⟩ := (h.mem x).mp hx
+    exact pack_lt (p i).2
+  · intro x hx
+    exact h.degree x (port_double h x ((ports x).mpr hx))
+
+
+theorem setDonor (u : List Nat) (same : ∀ x, x ∈ u ↔ x ∈ [0, 5, 6, 56]) (B : Nat → Prop) : Batch.Excluded u B := by
+  intro p a b c d e len ord sh hb hc hd _ eq
+  have he : ∀ x, x ∈ Ports p a b c d e len ↔ x ∈ [0, 5, 6, 56] := by subst u; exact same
+  have h := physicalSet len ord sh hb hc hd he
+  have cut := (bridgeSet p a b c d e len ord sh hb hc hd he).2
+  exact refutes (assign p) (linkRoots (h.model cut))
+end Q7.Orbit123444
+
+#print axioms Q7.Orbit123444.setDonor

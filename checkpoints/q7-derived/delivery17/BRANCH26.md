@@ -1,0 +1,13 @@
+# Remaining deliveries at 28/40
+
+These are staged source checks. Use DELIVERY-QUEUE.md and individual verdict and receipt records for official results. Reproduce each Actions job with the revision, workflow q7-terminal and group key in branch26.json. Its ancestor hashes must match under checkpoints/q7-terminal. Run the unchanged official check on that file with those reductions staged. Never treat an intermediate theorem as closing its parent.
+
+The local tests use pinned Lean 4.33.1 and measure the recorded diagnostic sources, not the production checker. The local C7 join takes the final replay as a premise. Its public child supplies the entire V36a33 certificate in the same file. Local timings omit running the replay. C6 drops a no-op change tactic in the public version.
+
+* C4 even. Nine delivered geometries are recorded in quota-batches. The next three complete trees use the set witnesses for 123556, 112346 and 123355, with 1, 65 and 45 files respectively, plus a common bridge. They account for 12, 24 and 12 rows of the saved retained table before reversal. These are geometry counts, not checker credit. Continue the three earlier blocks 001256, 000356 and 112256. The remaining branch after these fifteen is even4_delivery4242244. It needs the eight earlier donors and the coverage join.
+* C4 odd. Reuse the 033455, 112446 and 133445 exports. Finish 012456, 012447 and the remaining four donor geometries with their coverage join. Only use transfers preserving the ordered witness conditions.
+* C5.H2.H2. The normalization proof leaves the two exact squares with extra ports 21 and 31. The archived P1221 and P1231 refutations match all 5962 and 5323 root masks. Restriction to the exact five port indicators and occupied ports leaves 1961787 and 2579264 resolution steps respectively. This count is diagnostic, not an exclusion. C5.H2.H1 can reuse these squares but needs other fifth ports. For H1.H2 use the checked wideTriple cut before the cases 24 and 31. H1.H1 needs the other six fourth ports.
+* C6.H2.H1. Reuse the projections to R7 and R21 with nine empty columns of each color. Once these inputs are closed the exact fork/Redirect.lean reuse6 implication also applies to H2.H2. For the H1 pair use the five Forty groups and the checked transfers. C5 and C6 have different crossing counts.
+* C7.H1.H2. The V36a33 replay covers the oriented isometric slice in the first hypothesis. The residual still requires coverage, the other eleven U groups and the triple exclusions. C7.H2.H2 needs its own profile bridge. Avoid replaying common groups in the private bank.
+
+Hold all upstream filings for unchanged ancestor merges. No new paths or solver traces.

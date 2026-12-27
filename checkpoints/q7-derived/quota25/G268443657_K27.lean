@@ -1,0 +1,9 @@
+import G268443657_Start
+namespace Q6TwoAxis.Mid25.D268443657
+open Stabilizer Cert26.L.Pair25
+set_option maxHeartbeats 90000000
+set_option maxRecDepth 12000
+def clues27 := refs25 180 18 0xc040c0400771e0011850016cb0040c02000905002682008180400060a06020606030007840007c2c040000030502010202018000410000208020202020402020604040404060406060604020202020216
+theorem piece27 : Segment leftIds iso268443657 (grid leftK27 rightK) clues27 := by decide +kernel
+#print axioms piece27
+end Q6TwoAxis.Mid25.D268443657

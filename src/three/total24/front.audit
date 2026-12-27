@@ -1,0 +1,10 @@
+C24.low_front {r m : Nat} (hr : r ≤ 12) (h : m ∈ C3Rows.masks 24 r) :
+  ∃ w,
+    w ∈
+        C3Rank12.front 9
+          (SnakePairProgram.starting SnakePairLiteral.literal6,
+            SnakeForestCert.startAvailable SnakePairLiteral.literal6) ∧
+      m ∈ C24.collect 15 w.fst w.snd
+'C24.collects' depends on axioms: [propext, Quot.sound]
+'C24.descend' depends on axioms: [propext, Quot.sound]
+'C24.low_front' depends on axioms: [propext, Quot.sound]

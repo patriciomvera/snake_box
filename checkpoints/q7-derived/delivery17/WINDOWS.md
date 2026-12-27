@@ -1,0 +1,18 @@
+# Resolution windows and archived proof reuse
+
+The ledger remains 27/40. The component checks use Lean 4.33.1 and the original dependencies. The official checker was not run on private imports. No new public reductions or ancestor changes are included.
+
+Run component-replay.sh from a fresh private source extraction, with the matching archived libraries on LEAN_PATH. First run `bash component-replay.sh support`. Then use `bash component-replay.sh group U24a11` or another ID in window-audits.json with the group Link or Bridge, Roots and Refutation imports available. Use `bash component-replay.sh profile` with the Seven foundation and V36a33Closed. For the three four-crossing geometries use `bash component-replay.sh full 033556` and `bash component-replay.sh rows 033556` with the matching Model, Link and Transfer objects. The receipt records seconds, KiB peak RSS, SHA-256 of the Lean inputs and axioms. The timings omit extraction and trace conversion.
+
+## Scope
+
+* C4. The three full checks replay 49,967 archived resolution steps in total. They prove ordered exclusions without fixing the budget. The separate row proofs take each group's exact Roots refutation as an argument. They check ten affine transfers in total. Each full file proves the needed refutation as PackedNNNNNN.done. No claim of exhaustive C4 coverage is made.
+* C5 and C6. Each seed has a definitional equivalence to the archived Roots predicate. Each deliver theorem uses the matching witness link or of_refutation bridge. A reuse receipt means Lean also checked the exact group theorem through this packed seed and the archived refutation. It measures an import and a new join, not a kernel replay of all archived resolution steps. Reach61 and ZH5 are separate C5 inputs outside these groups.
+* C7. The ten additional windows read the first Part001 theorem bodies in increasing node order, stopping at the first persistent node at or beyond 512 operations. Every derived persistent output is checked. The earlier U60a21 check instead saves the live outputs using its full trace. No window alone is an exclusion. The eleven U refutations remain archived dependencies. Profiles11.lean binds the exact two statements without introducing a new public problem.
+* C2.H3.H1. No SnakeInBox entry appears in tools/large_proofs.txt at upstream c06e4d6987de4c26ae3a2c5b697b4d6edb37b513 (file SHA-256 a0a5c8f9e523e632434e45a040d7740e7645d3e0f2644ffe1d76f3c2c75ae7ba). The exception track is unchanged.
+
+The private component archive is supplemental. It requires the original proof banks and the existing verified foundation. No compiled caches or private certificate payloads are in the public checkpoint.
+
+WindowBank.zip SHA-256 is 1fd7a2891e801d51a3b206d95be4e77cfbd63ead85e12063e95107a912a7a2b0. Its 298 entries listed in SHA256SUMS were verified after fresh extraction. WideReplay.lean is the version installed under Replay.lean in that archive. Its only change from the prior library is the mask width for pivot selection. The unrestricted soundness theorem for merge is unchanged.
+
+The 11 C7 windows cover 5,635 operations in 61.491 summed Lean seconds. They do not represent all operations in the private proofs. The 34 seed checks took 711.686 summed seconds. All 23 C5/C6 groups listed here also passed the refutation import and witness join. The two largest temporary expansions used disk-backed and anonymous RAM files checked against the same archived hashes. P40111 expanded to 7,649,895,688 bytes and P40252 to 8,403,019,992 bytes. Peak process RSS for the latter import was 9,076,848 KiB. These are measurements of individual imports only.

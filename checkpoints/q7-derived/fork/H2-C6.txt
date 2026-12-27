@@ -1,0 +1,16 @@
+let edge := fun x y : Fin 6 → Bool =>
+    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j
+  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),
+    (∀ i j, s i = s j → q i = q j → i = j) →
+    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔
+       i.val+1=j.val ∨ j.val+1=i.val) →
+    ∀ a b c d e f g : Nat, a+b+c+d+e+f+g = 45 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e → 2 ≤ f →
+    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true ++ List.replicate (g+1) false →
+  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u
+  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x
+  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧
+    near u v ∧ near u w ∧ near v w
+  ¬triangle →
+  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧
+    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)
+  has 0 → has 12 → has 48 → ∀ n ∈ [3, 15, 23, 29, 31, 60, 61, 63], has n → False

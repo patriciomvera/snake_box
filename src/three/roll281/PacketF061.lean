@@ -1,0 +1,33 @@
+import F061Start
+import F061Scan0
+import F061Scan10
+namespace C24Bank.F061
+open C24 SnakePairProgram C3Affine
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 50000
+theorem route : (collect 15 root.1 root.2).all values.contains = true := by
+  apply Fast.byParts (v:=root)
+  · decide +kernel
+  · intro w hw
+    rw [show C3Rank12.front 3 root = [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13] from by decide +kernel] at hw
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hw
+    rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact scan0
+    · exact scan1
+    · exact scan2
+    · exact scan3
+    · exact scan4
+    · exact scan5
+    · exact scan6
+    · exact scan7
+    · exact scan8
+    · exact scan9
+    · exact scan10
+    · exact scan11
+    · exact scan12
+    · exact scan13
+theorem done : PacketClosed (snapshotNode 61) 0 := by
+  rw [show snapshotNode 61 = root by rfl]
+  exact liftSlot (of_cover route haveAll)
+#print axioms done
+end C24Bank.F061

@@ -1,0 +1,68 @@
+name: Q7 common C5 prefix diagnostics only
+on:
+  push:
+    branches:
+      - checkpoint/q7-c3-24-1ba3dc0
+    paths:
+      - .github/workflows/q7-prefix39.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [square5_delivery24444]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      GROUP: ${{ matrix.group }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: '3'
+      MALLOC_ARENA_MAX: '2'
+    defaults:
+      run:
+        shell: bash
+        working-directory: checkpoints/q7-terminal
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-terminal
+      - name: Verify checkpoint and install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/q7"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          sha256sum --check SHA256SUMS
+          sha256sum --check candidates.sha256
+          df -h "$WORK"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | tee "$WORK/version.log"
+      - name: Probe the pinned Mathlib cache and verify a small module
+        timeout-minutes: 12
+        run: bash check-leaves.sh probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Fetch the full cache and require Lake readiness
+        timeout-minutes: 25
+        run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+
+      - name: Locate compilation errors before certificate-specific declarations
+        run: |
+          export LEAN_NUM_THREADS=1
+          python3 - <<'PYTHON'
+          import json,os,pathlib,hashlib
+          s=json.load(open('cases.json'))[os.environ['GROUP']]
+          src=pathlib.Path(s['file']).read_bytes()
+          assert hashlib.sha256(src).hexdigest()==s['sha256']
+          lines=src.decode().splitlines()
+          assert lines[2152]=='namespace Q7.FiveReach.Reuse27'
+          assert lines[1]=='import Mathlib'
+          pathlib.Path(os.environ['WORK'],'Common.lean').write_text('-- shared C5 prefix only\n'+'\n'.join(lines[1:2152])+'\n')
+          PYTHON
+          cd "$WORK/FC"
+          timeout 1800 lake env lean "$WORK/Common.lean" 2>&1 | tee "$WORK/prefix.log"

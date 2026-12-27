@@ -1,0 +1,9 @@
+import Hint268443657
+namespace Q6TwoAxis.Mid25.D268443657
+open Stabilizer Cert26.L.Pair25
+set_option maxHeartbeats 90000000
+set_option maxRecDepth 12000
+def clues43 := refs25 180 23 0x41000620c008517001c830024c40018a0e0606000400040000840024c1c00161600010400008201818181818100036140023040300000041400020806020404040404060000828100810080c00021004040406040606060408
+theorem piece43 : Segment leftIds iso268443657 (grid leftK43 rightK) clues43 := fromHint (h := hint) rawOK (by decide +kernel)
+#print axioms piece43
+end Q6TwoAxis.Mid25.D268443657
