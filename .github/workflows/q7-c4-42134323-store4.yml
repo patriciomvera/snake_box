@@ -1,5 +1,5 @@
 # Verify the single remaining exact 4213 leaf with unchanged pinned checker.
-name: Q7 C4 exact final 42134323 Store4
+name: Q7 C4 exact final 42134323 Store4 explicit n
 on:
   push:
     branches: [checkpoint/c4-42134323-store4]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: 23c956c61aed47e097a84c99e43f88e3ab578d37
+          ref: 1bfaa3fca35c3934e58614bc32f740637be2361c
           sparse-checkout: |
             checkpoints/q7-c4-42134323-store4
           persist-credentials: false
@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           cd 'checkpoints/q7-c4-42134323-store4'
-          printf '%s  %s\n' 'e5ad89f73ac89451c8439d98d7b990d9812d061f2cd46e856a3b8d33890d4be4' SHA256SUMS | sha256sum -c -
+          printf '%s  %s\n' '21a67dc7cb00f288244e9c569d17b5101ddf32f68f431c6312821ceede3dafc0' SHA256SUMS | sha256sum -c -
           sha256sum --quiet -c SHA256SUMS
           curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
