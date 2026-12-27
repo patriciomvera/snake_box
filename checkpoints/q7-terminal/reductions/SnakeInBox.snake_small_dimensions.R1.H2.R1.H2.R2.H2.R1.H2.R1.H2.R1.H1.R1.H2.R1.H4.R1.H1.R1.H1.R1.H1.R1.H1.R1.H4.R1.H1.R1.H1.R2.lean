@@ -1583,7 +1583,7 @@ theorem covered :
       rw [eq]
       exact @decide_eq_false (f (x/2)) (Classical.propDecidable _) a
   have R {f : Nat → Prop} {x y : Nat} (a : Holds f x) (b : Holds f y) (k : Nat) : Holds f (merge x y k):= @correct (fun n => @decide (f n) (Classical.propDecidable _)) x y a b k
-  have finish {f : Nat → Prop} (h : Holds f 0) : False:= refute h
+  have finish {f : Nat → Prop} (h : Holds f 0) : False:= @refute (fun n => @decide (f n) (Classical.propDecidable _)) h
   have L2 (f : Nat → Prop) (a0 a1 : Nat) (h : Reject f a0 → Reject f a1 → False) : Holds f (2^a0 ||| (2^a1 ||| (0))) :=
     grow a0 (fun u0 => grow a1 (fun u1 => False.elim (h u0 u1)))
   have L3 (f : Nat → Prop) (a0 a1 a2 : Nat) (h : Reject f a0 → Reject f a1 → Reject f a2 → False) : Holds f (2^a0 ||| (2^a1 ||| (2^a2 ||| (0)))) :=
