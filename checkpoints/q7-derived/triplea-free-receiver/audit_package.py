@@ -40,12 +40,15 @@ def audit(item):
  return f,{'sha256':mf[f],'git_blob':x['sha'],'bytes':len(b),'source_guard':'exact textual target/import checked' if f.startswith('leaves/') else 'parent import checked'}
 if cache.exists():auditrows=json.loads(cache.read_text());assert set(auditrows)==set(tree) and all(auditrows[f]['sha256']==mf[f] and auditrows[f]['git_blob']==tree[f]['sha'] and auditrows[f]['bytes']==tree[f]['size'] for f in tree)
 else:
- auditrows={}
- with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-  futs={ex.submit(audit,item):item[0]for item in tree.items()}
-  for j,f in enumerate(concurrent.futures.as_completed(futs),1):
-   k,v=f.result();auditrows[k]=v
-   if j%40==0:print('AUDIT_SOURCE_BYTES',j,'/',len(tree),flush=True)
+ auditrows={};partial=P/'source-audit.partial.jsonl'
+ if partial.exists():
+  for l in partial.read_text().splitlines():
+   k,v=json.loads(l);assert k in tree and v['sha256']==mf[k] and v['git_blob']==tree[k]['sha'] and v['bytes']==tree[k]['size'];auditrows[k]=v
+ with partial.open('a') as receipt, concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+  futs={ex.submit(audit,item):item[0]for item in tree.items()if item[0]not in auditrows}
+  for f in concurrent.futures.as_completed(futs):
+   k,v=f.result();auditrows[k]=v;receipt.write(json.dumps([k,v])+'\n');receipt.flush()
+   if len(auditrows)%40==0:print('AUDIT_SOURCE_BYTES',len(auditrows),'/',len(tree),flush=True)
  cache.write_text(json.dumps(auditrows,indent=1)+'\n')
 print('EXACT SOURCE+SHA+BLOB+IMPORT AUDIT',len(auditrows),flush=True)
 # Rebalance all and only 225 unclaimed leaves across 20 deterministic shards; include unreserved pilots.
