@@ -1,0 +1,159 @@
+# Exact complete 42222 public source-only batch; unchanged pinned checker.
+name: Q7 C4 odd complete 42222
+on:
+  push:
+    branches:
+      - checkpoint/c4-odd-42222-warm-actions
+    paths:
+      - .github/workflows/q7-odd-42222-warm.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - batch: 42222-01
+            groups: 'odd4_delivery42222 odd4_delivery422221 odd4_delivery4222211 odd4_delivery4222212 odd4_delivery4222213 odd4_delivery42222131 odd4_delivery422221311 odd4_delivery422221312'
+          - batch: 42222-02
+            groups: 'odd4_delivery42222132 odd4_delivery4222214 odd4_delivery422222 odd4_delivery4222221 odd4_delivery4222222 odd4_delivery42222221 odd4_delivery422222211 odd4_delivery4222222111'
+          - batch: 42222-03
+            groups: 'odd4_delivery42222221111 odd4_delivery422222211111 odd4_delivery422222211112 odd4_delivery42222221112 odd4_delivery422222211121 odd4_delivery4222222111211 odd4_delivery42222221112111 odd4_delivery422222211121111'
+          - batch: 42222-04
+            groups: 'odd4_delivery422222211121112 odd4_delivery4222222111211121 odd4_delivery4222222111211122 odd4_delivery422222211121113 odd4_delivery42222221112112 odd4_delivery422222211121121 odd4_delivery4222222111211211 odd4_delivery4222222111211212'
+          - batch: 42222-05
+            groups: 'odd4_delivery422222211121122 odd4_delivery422222211121123 odd4_delivery42222221112113 odd4_delivery42222221112114 odd4_delivery422222211121141 odd4_delivery422222211121142 odd4_delivery4222222111212 odd4_delivery42222221112121'
+          - batch: 42222-06
+            groups: 'odd4_delivery42222221112122 odd4_delivery422222211121221 odd4_delivery422222211121222 odd4_delivery422222211121223 odd4_delivery42222221112123 odd4_delivery422222211121231 odd4_delivery4222222111212311 odd4_delivery4222222111212312'
+          - batch: 42222-07
+            groups: 'odd4_delivery4222222111212313 odd4_delivery422222211121232 odd4_delivery422222211121233 odd4_delivery42222221112124 odd4_delivery422222211121241 odd4_delivery422222211121242 odd4_delivery4222222111213 odd4_delivery42222221112131'
+          - batch: 42222-08
+            groups: 'odd4_delivery42222221112132 odd4_delivery4222222111214 odd4_delivery42222221112141 odd4_delivery42222221112142 odd4_delivery42222221112143 odd4_delivery422222211122 odd4_delivery4222222111221 odd4_delivery4222222111222'
+          - batch: 42222-09
+            groups: 'odd4_delivery4222222111223 odd4_delivery4222222111224 odd4_delivery42222221112241 odd4_delivery422222211122411 odd4_delivery422222211122412 odd4_delivery42222221112242 odd4_delivery42222221112243 odd4_delivery422222211123'
+          - batch: 42222-10
+            groups: 'odd4_delivery4222222111231 odd4_delivery42222221112311 odd4_delivery42222221112312 odd4_delivery4222222111232 odd4_delivery42222221112321 odd4_delivery42222221112322 odd4_delivery422222211123221 odd4_delivery422222211123222'
+          - batch: 42222-11
+            groups: 'odd4_delivery42222221112323 odd4_delivery4222222111233 odd4_delivery4222222111234 odd4_delivery422222211124 odd4_delivery4222222111241 odd4_delivery4222222111242 odd4_delivery42222221113 odd4_delivery422222211131'
+          - batch: 42222-12
+            groups: 'odd4_delivery4222222111311 odd4_delivery42222221113111 odd4_delivery42222221113112 odd4_delivery422222211131121 odd4_delivery422222211131122 odd4_delivery422222211131123 odd4_delivery42222221113113 odd4_delivery422222211131131'
+          - batch: 42222-13
+            groups: 'odd4_delivery422222211131132 odd4_delivery4222222111312 odd4_delivery42222221113121 odd4_delivery42222221113122 odd4_delivery422222211131221 odd4_delivery422222211131222 odd4_delivery42222221113123 odd4_delivery4222222111313'
+          - batch: 42222-14
+            groups: 'odd4_delivery4222222111314 odd4_delivery42222221113141 odd4_delivery42222221113142 odd4_delivery422222211131421 odd4_delivery422222211131422 odd4_delivery42222221113143 odd4_delivery422222211132 odd4_delivery4222222111321'
+          - batch: 42222-15
+            groups: 'odd4_delivery4222222111322 odd4_delivery422222211133 odd4_delivery4222222111331 odd4_delivery4222222111332 odd4_delivery422222211134 odd4_delivery42222221114 odd4_delivery422222211141 odd4_delivery4222222111411'
+          - batch: 42222-16
+            groups: 'odd4_delivery4222222111412 odd4_delivery4222222111413 odd4_delivery422222211142 odd4_delivery422222211143 odd4_delivery4222222112 odd4_delivery42222221121 odd4_delivery42222221122 odd4_delivery422222211221'
+          - batch: 42222-17
+            groups: 'odd4_delivery4222222112211 odd4_delivery4222222112212 odd4_delivery422222211222 odd4_delivery4222222112221 odd4_delivery4222222112222 odd4_delivery422222211223 odd4_delivery422222211224 odd4_delivery42222221123'
+          - batch: 42222-18
+            groups: 'odd4_delivery42222221124 odd4_delivery422222212 odd4_delivery4222222121 odd4_delivery42222221211 odd4_delivery42222221212 odd4_delivery42222221213 odd4_delivery422222212131 odd4_delivery422222212132'
+          - batch: 42222-19
+            groups: 'odd4_delivery4222222122 odd4_delivery42222221221 odd4_delivery42222221222 odd4_delivery42222222 odd4_delivery422222221 odd4_delivery422222222 odd4_delivery4222222221 odd4_delivery4222222222'
+          - batch: 42222-20
+            groups: 'odd4_delivery4222223 odd4_delivery42222231 odd4_delivery422222311 odd4_delivery4222223111 odd4_delivery42222231111 odd4_delivery42222231112 odd4_delivery422222311121 odd4_delivery422222311122'
+          - batch: 42222-21
+            groups: 'odd4_delivery42222231113 odd4_delivery4222223112 odd4_delivery422222312 odd4_delivery42222232 odd4_delivery4222224 odd4_delivery42222241 odd4_delivery422222411 odd4_delivery4222224111'
+          - batch: 42222-22
+            groups: 'odd4_delivery42222241111 odd4_delivery42222241112 odd4_delivery422222411121 odd4_delivery4222224111211 odd4_delivery42222241112111 odd4_delivery42222241112112 odd4_delivery422222411121121 odd4_delivery422222411121122'
+          - batch: 42222-23
+            groups: 'odd4_delivery42222241112113 odd4_delivery4222224111212 odd4_delivery42222241112121 odd4_delivery42222241112122 odd4_delivery422222411121221 odd4_delivery4222224111212211 odd4_delivery4222224111212212 odd4_delivery422222411121222'
+          - batch: 42222-24
+            groups: 'odd4_delivery422222411121223 odd4_delivery422222411121224 odd4_delivery42222241112123 odd4_delivery4222224111213 odd4_delivery42222241112131 odd4_delivery42222241112132 odd4_delivery422222411121321 odd4_delivery422222411121322'
+          - batch: 42222-25
+            groups: 'odd4_delivery42222241112133 odd4_delivery4222224111214 odd4_delivery42222241112141 odd4_delivery42222241112142 odd4_delivery422222411121421 odd4_delivery422222411121422 odd4_delivery42222241112143 odd4_delivery422222411122'
+          - batch: 42222-26
+            groups: 'odd4_delivery4222224111221 odd4_delivery4222224111222 odd4_delivery422222411123 odd4_delivery4222224111231 odd4_delivery42222241112311 odd4_delivery42222241112312 odd4_delivery42222241112313 odd4_delivery4222224111232'
+          - batch: 42222-27
+            groups: 'odd4_delivery4222224111233 odd4_delivery422222411124 odd4_delivery42222241113 odd4_delivery422222411131 odd4_delivery4222224111311 odd4_delivery4222224111312 odd4_delivery422222411132 odd4_delivery422222411133'
+          - batch: 42222-28
+            groups: 'odd4_delivery422222411134 odd4_delivery42222241114 odd4_delivery422222411141 odd4_delivery422222411142 odd4_delivery4222224112 odd4_delivery42222241121 odd4_delivery42222241122 odd4_delivery42222241123'
+          - batch: 42222-29
+            groups: 'odd4_delivery422222412 odd4_delivery42222242 odd4_delivery422222421 odd4_delivery4222224211 odd4_delivery42222242111 odd4_delivery422222421111 odd4_delivery4222224211111 odd4_delivery42222242111111'
+          - batch: 42222-30
+            groups: 'odd4_delivery42222242111112 odd4_delivery42222242111113 odd4_delivery422222421111131 odd4_delivery422222421111132 odd4_delivery422222421111133 odd4_delivery422222421111134 odd4_delivery4222224211111341 odd4_delivery4222224211111342'
+          - batch: 42222-31
+            groups: 'odd4_delivery42222242111114 odd4_delivery422222421111141 odd4_delivery422222421111142 odd4_delivery4222224211112 odd4_delivery42222242111121 odd4_delivery42222242111122 odd4_delivery42222242111123 odd4_delivery42222242111124'
+          - batch: 42222-32
+            groups: 'odd4_delivery4222224211113 odd4_delivery42222242111131 odd4_delivery422222421111311 odd4_delivery422222421111312 odd4_delivery422222421111313 odd4_delivery42222242111132 odd4_delivery422222421111321 odd4_delivery422222421111322'
+          - batch: 42222-33
+            groups: 'odd4_delivery42222242111133 odd4_delivery42222242111134 odd4_delivery422222421111341 odd4_delivery4222224211113411 odd4_delivery4222224211113412 odd4_delivery422222421111342 odd4_delivery422222421111343 odd4_delivery4222224211114'
+          - batch: 42222-34
+            groups: 'odd4_delivery42222242111141 odd4_delivery42222242111142 odd4_delivery42222242111143 odd4_delivery422222421112 odd4_delivery4222224211121 odd4_delivery4222224211122 odd4_delivery422222421113 odd4_delivery4222224211131'
+          - batch: 42222-35
+            groups: 'odd4_delivery4222224211132 odd4_delivery4222224211133 odd4_delivery422222421114 odd4_delivery4222224211141 odd4_delivery4222224211142 odd4_delivery4222224211143 odd4_delivery42222242111431 odd4_delivery42222242111432'
+          - batch: 42222-36
+            groups: 'odd4_delivery42222242111433 odd4_delivery4222224211144 odd4_delivery42222242111441 odd4_delivery42222242111442 odd4_delivery42222242111443 odd4_delivery42222242112 odd4_delivery422222421121 odd4_delivery4222224211211'
+          - batch: 42222-37
+            groups: 'odd4_delivery4222224211212 odd4_delivery422222421122 odd4_delivery422222421123 odd4_delivery42222242113 odd4_delivery42222242114 odd4_delivery4222224212 odd4_delivery42222242121 odd4_delivery42222242122'
+          - batch: 42222-38
+            groups: 'odd4_delivery422222421221 odd4_delivery422222421222 odd4_delivery42222242123 odd4_delivery422222422 odd4_delivery4222224221 odd4_delivery4222224222 odd4_delivery422223 odd4_delivery4222231'
+          - batch: 42222-39
+            groups: 'odd4_delivery4222232 odd4_delivery4222233 odd4_delivery42222331 odd4_delivery422223311 odd4_delivery4222233111 odd4_delivery4222233112 odd4_delivery422223312 odd4_delivery42222332'
+          - batch: 42222-40
+            groups: 'odd4_delivery4222234 odd4_delivery42222341 odd4_delivery42222342 odd4_delivery422223421 odd4_delivery4222234211 odd4_delivery42222342111 odd4_delivery422223421111 odd4_delivery4222234211111'
+          - batch: 42222-41
+            groups: 'odd4_delivery4222234211112 odd4_delivery4222234211113 odd4_delivery422223421112 odd4_delivery422223421113 odd4_delivery42222342112 odd4_delivery42222342113 odd4_delivery4222234212 odd4_delivery422223422'
+          - batch: 42222-42
+            groups: 'odd4_delivery422224 odd4_delivery4222241 odd4_delivery4222242 odd4_delivery42222421 odd4_delivery422224211 odd4_delivery4222242111 odd4_delivery4222242112 odd4_delivery42222421121'
+          - batch: 42222-43
+            groups: 'odd4_delivery422224211211 odd4_delivery422224211212 odd4_delivery422224211213 odd4_delivery4222242112131 odd4_delivery42222421121311 odd4_delivery42222421121312 odd4_delivery4222242112132 odd4_delivery4222242112133'
+          - batch: 42222-44
+            groups: 'odd4_delivery422224211214 odd4_delivery42222421122 odd4_delivery42222421123 odd4_delivery422224211231 odd4_delivery4222242112311 odd4_delivery4222242112312 odd4_delivery422224211232 odd4_delivery422224211233'
+          - batch: 42222-45
+            groups: 'odd4_delivery42222421124 odd4_delivery422224212 odd4_delivery4222242121 odd4_delivery4222242122 odd4_delivery42222421221 odd4_delivery42222421222 odd4_delivery42222421223 odd4_delivery42222422'
+          - batch: 42222-46
+            groups: 'odd4_delivery4222243 odd4_delivery42222431 odd4_delivery42222432 odd4_delivery4222244 odd4_delivery42222441 odd4_delivery42222442 odd4_delivery422224421 odd4_delivery4222244211'
+          - batch: 42222-47
+            groups: 'odd4_delivery42222442111 odd4_delivery42222442112 odd4_delivery422224421121 odd4_delivery4222244211211 odd4_delivery4222244211212 odd4_delivery42222442112121 odd4_delivery422224421121211 odd4_delivery422224421121212'
+          - batch: 42222-48
+            groups: 'odd4_delivery42222442112122 odd4_delivery42222442112123 odd4_delivery4222244211213 odd4_delivery422224421122 odd4_delivery422224421123 odd4_delivery42222442113 odd4_delivery4222244212 odd4_delivery42222442121'
+          - batch: 42222-49
+            groups: 'odd4_delivery42222442122 odd4_delivery422224421221 odd4_delivery422224421222 odd4_delivery4222244212221 odd4_delivery4222244212222 odd4_delivery4222244212223 odd4_delivery422224421223 odd4_delivery42222442123'
+          - batch: 42222-50
+            groups: 'odd4_delivery422224422 odd4_delivery4222244221 odd4_delivery42222442211 odd4_delivery42222442212 odd4_delivery422224422121 odd4_delivery422224422122 odd4_delivery42222442213 odd4_delivery4222244222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Verify exact public runner and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/4f735ae3f4255c9d452e2355a652120cce956f75/checkpoints/q7-derived/odd422-submission/run-public.sh' -o "$RUNNER_TEMP/verify-42222.sh"
+          printf '%s  %s\n' 'f0e6ff3abd130e220870e2bcf2e4d067822ce9682c07fb4f82145921aaefc360' "$RUNNER_TEMP/verify-42222.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact groups with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery42222[1-4]*$ ]] || exit 64; done
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-42222.sh" 42222 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/42222.log"
+      - name: Save complete per-group verdicts, logs and hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-odd-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/42222.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
