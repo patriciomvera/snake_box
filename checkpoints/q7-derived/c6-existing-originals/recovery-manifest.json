@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "scope": "Exact historical C6.H2.H1 and C6.H2.H2 local theorem assembly. Not Left to Solve acceptance.",
+  "reference": "423048a028ea262e93d67fce1b4c3bdaa82b5d79",
+  "path": "checkpoints/q7-derived/delivery17/local-joins",
+  "files_git_blob_sha1": {
+    "SixCheck26.lean": "c70ff800935a038c198d18f7efeb515a9e9a3606",
+    "Link87.lean": "9ec808394c174c75034be361152f337672f6c34d",
+    "Reuse89.lean": "b5c61a70336b3ecf51726dfc7e7aae5d089c2a6b",
+    "Six90.lean": "8890ce904b6737d3ffa001661f51b470667867a7",
+    "SHA256SUMS": "38dce5a9fdca0a19117d6870860991aedd967f9f",
+    "private-hashes.json": "06d7abfc842084f0c3bc9a8bc34cfeef3b58cc5d",
+    "statements.json": "67b5f2291b10ed5c65ed5e2d82067abeaf9c2485",
+    "archive.py": "aeb60bd1a33ed99522fe3bef107a48a1eee84573",
+    "guard.py": "f738335365016fe6753e98e4daa81306dbb1f0c9",
+    "replay.sh": "3b1ad0c363dc9d02b381bc42a0920951cfc1555f",
+    "Six90.audit": "ff69791118cf9fa9fd461dd634244010bc53e20a",
+    "Reuse89.audit": "c3e6caf253c8663a573a1d71bdb24d1e7ce1a823"
+  },
+  "lean_build": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "ApplySix.child2",
+    "ApplySix.child3",
+    "ApplySix.full",
+    "ApplySix.sibling"
+  ],
+  "verified_available_archive_sha256": {
+    "BoardMath.tar.zst": "645982c45fcaf661bd6d1c09786af621ffc3e8b37b14c4a91f94175bc0fe29c6",
+    "ExactBridges.zip": "dba361a43296c74344f705c6736cdc9e7e857618789f9fa8e1f4c013ebf81295",
+    "Higher-base.zip": "5dbb8fc92cf8a85104c74379486f0f8c95bcc9af6c7749c46c0ad4da8b1633a1",
+    "R21-inputs.zip": "b086c89663d6de27d2918d16a3fb5aa7075b1914dd7b2ea7d64001925718e305",
+    "R21-sealed-1.zip": "ffba6ca1a42df2f141b277627b9892fecbc38b3195ab9e0450c6bc2a95b6bdbd",
+    "R21-sealed-2.zip": "01d6bc7b37ecee4a5b9a9562a4faed86edac5cf20194038fe9aaf2d92fad6d7c",
+    "R21-sealed-3.zip": "79a4435dc0020665ee66a68e9c6e2d9965cc29781b24092f1e9b1e64baf8582f",
+    "R21-sealed-4.zip": "b4d989334920e5c2fc924c6090d13e5c067dea0327b17cd34f91ecae669abbce",
+    "SixFinish.zip": "13de06a4b2bcb1ab04a4d4ad4949c1b2693765a16c3f57605e52d5007a2aca0d",
+    "SIX-SHA256SUMS": "04a855466364acb27b85f09f78453e5d826d0b13e5d6f23185fb726670d2cfa9"
+  },
+  "missing_original_archive_sha256": {
+    "R7-inputs.zip": "08ba5d7c641f39746bdf1ea46b3ad55c94ae7ad65784c51d5353f39792e0a1b6",
+    "R7-sealed-1.zip": "2da9585694a9e57cf30f433939fcd395c78dfcdf39dc3f66d301598f77c46e8e",
+    "R7-sealed-2.zip": "8a87873a749c473b9f7d9d39ec8a638d9ed4700dcc8446cbeaa4cdaee3b72fd2",
+    "R7-sealed-3.zip": "067aff127951b12b6fcfa311d735f974c939a773f12df6b113f82c12cd8525e6",
+    "R7-sealed-4.zip": "53a93f16ec7578708583bac7b0ca921d94f24e734c6d0a43a827edeb47ad5259"
+  },
+  "member_hash_verification": {
+    "R21": {
+      "expected": 77,
+      "matched": 77,
+      "missing": 0,
+      "mismatch": 0
+    },
+    "R7": {
+      "expected": 78,
+      "matched": 0,
+      "note": "Original sealed ZIPs absent from inspected backup locations; not a proof failure."
+    }
+  },
+  "public_exact_packet_manifest": {
+    "R7/R7Base.ltar": [
+      "4b72ad97a1dcd60438bd1510a83fd1ea718081ac61335211efc9c113fd8d573b",
+      "d0e7eaaefb702a5042d81b781bb0882c6e791aac5115799cbf17102f86c76a4a"
+    ],
+    "R7/R7Part001.ltar": [
+      "559277206dd78c06ba48c3d236210ee318c13fbf49ffb7b6a8840f34cada9094",
+      "ab1a856a922d0fa4478b63eb2c5b1a5d9aef11ecdda666b4b5a75072b57e0c9e"
+    ],
+    "R7/R7Part002.ltar": [
+      "ca491e48c42581726a89dbae6214961cfde33af0b4a4aa84efe932e44f0e6686",
+      "03322a30816497dc462b1ca7fd221e32263c012587dd9f21b8009055a8bc2f0e"
+    ],
+    "R7/R7Part003.ltar": [
+      "bc560d4e474682d3dc781ab318068394c85bc189a930bab7de4cc0ddb4c82254",
+      "6580772c5d70a15d69bd9d3493068cd62bb4cf91025951255abd05954247ad19"
+    ],
+    "R7/R7Part004.ltar": [
+      "6a60797bd815158303f4ebc6c1de7e307a73d799879a25ccca934f6ca02605a2",
+      "39df2d30cf2ccc79848a0b5e9667b5a050654bf25923124f279b97ef1c5f1d47"
+    ],
+    "R7/R7Part005.ltar": [
+      "5444d706c94f22a488fb3c110844353cd9f31733464dae7ca4c5b3c4a66c2e28",
+      "5e36629bf97e8d81f96d3c2ecd2971b54175ad47ffed23226eb2a0d8e5ed9e0f"
+    ],
+    "R7/R7Part006.ltar": [
+      "0b5780d76fb669c80d2ca3983c5472c3bf65c0a98f0d5e0b2a5c56e4e55b60ab",
+      "b231096d2e7ebfd9a87cf4f5c7cfbc673f45fe2d6be5ed68eb129efd04dc7590"
+    ],
+    "R7/R7Part007.ltar": [
+      "a9f002bd74a1c0d86f39f2bc0bd8dc67a154cc5a8d72b411db43a4ac07a38e12",
+      "44d4248cfa0d3ad35595efb8438e845e00a30267f77579cf173035c93fb2f37b"
+    ],
+    "R7/R7Part008.ltar": [
+      "cba3cb582eb847ca3a9d7e56952afe2d3803434a7d98c87d9dd033ada69184d0",
+      "89fa8e8d50f97d5acc6cb1351d94524511cb95c7f29945fac7b600a9cfce0400"
+    ],
+    "R7/R7Part009.ltar": [
+      "791ddd96dc6ec1639431b87642d6218145d5fb53f70fd8bd6e49ade14699b449",
+      "457e5850885eea3f7f577ed6a2fcfa353bc49eed20399d037f9d81a74a1b71e0"
+    ],
+    "R7/R7Part010.ltar": [
+      "f6ab6b71be0bd351f26234e17e3111585e3a69522e12caed1c0e90735e68cb90",
+      "78dcfecb090e9ca7319e4984c96a32403d07c444f1e791e58274c12c077c9081"
+    ],
+    "R7/R7Part011.ltar": [
+      "4b16d10504ded7c66ab715a1ed188e94f9ee50dd5cb26ba4db2c33e6417dde5f",
+      "a034eb6cea7d2a89a6962b585ccc6fad68e1f8002e90eb31001c85bb44b1b491"
+    ],
+    "R7/R7Part012.ltar": [
+      "d9727a3f7efd853b63c6c3dcb99540a8ff1ff74ba36401e08a11075267fc4de5",
+      "6e60c37d48fe3e4695f8ebbe79263ee6c6bc758bdff80c1c355c7613f8b1b7fd"
+    ],
+    "R7/R7Part013.ltar": [
+      "abd22fa188ba32280d8a81f5dc7291fc9883a279c2d2316593ce17274d4521de",
+      "1fc75792558a6dc1ebef943ef1e9e0465a48508b53d0e6c87fdb677c79188597"
+    ],
+    "R7/R7Part014.ltar": [
+      "2a5fecd2c52ea581671b7a208872c7db0fac650f263d60792ce6360120ed32b0",
+      "84e0ca3f6bee8b7c0da9a4010f4f7b2af60a46deb0a24fef6901f1fd08ff1ce4"
+    ],
+    "R7/R7Part015.ltar": [
+      "3a237bd46cd91fdb37281ee9874e5d83cb10fa86a6fe363645fcee8979c7f9d3",
+      "fca72a9706016a1d7e1dee50b1371e71d0d44c7340c506dad7fd18ae9ef48ca2"
+    ],
+    "R7/R7Part016.ltar": [
+      "2c6cacdaf1050a0804a9af5656cde067dd3cee6b18c801d06cf213e52f6df742",
+      "115ffbb037eb1486fe46b0938932785dee1e267a4e635a8dea523c35293511a3"
+    ],
+    "R7/R7Part017.ltar": [
+      "7baeb20fa579d120ec31128a694e6c9b88bd189d44cf0cc5c56c581297a89db5",
+      "2c149addae877c574bdca288f7008a83a1174b2da659cc94ee05945a8c0deb04"
+    ],
+    "R7/R7Part018.ltar": [
+      "dd94c20a2deb96b8f1e440797081af0caf4bf326b66432ec735b8302a1a2cec5",
+      "125696db2927402435f40c08679e90ccd0371552c28ac58e6109af2d5d670d62"
+    ],
+    "R7/R7Part019.ltar": [
+      "5f69d3af9b7cdb33dc08a77d1dbadb3e451c7b5db7f06613dc5eab6fc3d669d7",
+      "1f3d775f1f433caa0e6f2ddc4e5b5e4462327d62470096e316e1143261d99ed8"
+    ],
+    "R7/R7Part020.ltar": [
+      "43035380a65b5ceb138959c8bba1a600e5effd15c08f280a79245000717cfbb5",
+      "b01f30bdc239212bfcb33ef9bf7ee6d957649bc5d85cf715d0dd219c6f2b0003"
+    ],
+    "R7/R7Part021.ltar": [
+      "c9f5a1526c4e3a1f1e94a0581b83281a9e09ba32be731c35a17e41665cb941c2",
+      "39690271726d984c70a27a4f5feb7f6277f0383ce6c1db90dfc67172c14c5261"
+    ],
+    "R7/R7Part022.ltar": [
+      "b395dd53b6f6c786ffa66d96241edf8674fe7424617c13b21488a2f89131dc19",
+      "b76df0820c6c26daffac6c40ac8db70153ff26096643122a40e8d88fcd66ede2"
+    ],
+    "R7/R7Part023.ltar": [
+      "e78edb88149a2916890b666e2727eb36738a8065b58928b7822e0b2b4577acd6",
+      "c65d08264bd092bbf431ddda6de09699a351529ecef4be58b456a425f93e5a1e"
+    ],
+    "R7/R7Part024.ltar": [
+      "4ad51b8c1426e976a5e52b15680370d556323fbbe6ca7be24faa79b8f94666ce",
+      "9ae9929ad1f21de9bba1c6c7831986e8253da57bf9187683b66f27afbd7798b9"
+    ],
+    "R7/R7Part025.ltar": [
+      "4a5557df83cbeb10e98ad58572ae989d48fd110761db704f9dc25b83160af7c8",
+      "f828a1ca9204c4d7e7f75563054606ac9b089e76023fc05b9dea0493ca50b64f"
+    ],
+    "R7/R7Part026.ltar": [
+      "ee39a10f297b198977360ba2d0a636bfc495aba7215062f073980065ccf8c4aa",
+      "36794c755b6105144b466c1c6de0fae7db01b375fd2a065b9786d913f2f2077f"
+    ],
+    "R7/R7Part027.ltar": [
+      "931b1ea1a7c8edb2c94c18470018f2154507afd620dc8aaa5b34249fbb7076e9",
+      "7b0a2390252722b06dbe3d784f85c694b7340623407c63843bed319b0e615f08"
+    ],
+    "R7/R7Part028.ltar": [
+      "71cb53070019a16ddf0924062d7a8c513e33a8c693e199b11d35f06785ef55e2",
+      "58d373d921567bba2895b65fc74c2b0cbcb9be3cc6f8a3aafb931386e260cc10"
+    ],
+    "R7/R7Part029.ltar": [
+      "8b129ae4e43f7aeef5679294950ef2416e35c7170fa4b7e60e1545bff68fc55b",
+      "fab9bdef6fb85ca5d9ac1a658a4ef601429b7d1db322260265dcc5edeb35632a"
+    ],
+    "R7/R7Part030.ltar": [
+      "1827cfbebf8e3e71c269765fbc8b4333371adc7a8cb589caa3f1e278efbc2ce5",
+      "e41700f4bab90a0f604f54efd55aac9082050204c5c40f6a0c6128a41575bfad"
+    ],
+    "R7/R7Part031.ltar": [
+      "39cf385143e731e15b3ff9b8a9f6df1a9743eef738e6ff1a7f695667597aea71",
+      "e6acb64a9b9c488affa99de802898f4ea6444f09266d185701652efc1a059175"
+    ],
+    "R7/R7Part032.ltar": [
+      "9253456c1f0aac157b9a0331b200b83b96045aff1738bcc99856dc5df456d603",
+      "c693c88af47518faa6ed117c8b3fa07b117a80657000d3691724016358453541"
+    ],
+    "R7/R7Part033.ltar": [
+      "f27ed60b3a65547088e28a350ea68d201c253f01dbe26702d0c301055a1d2c0e",
+      "25972684c6781c2abf3ac9d6a75cafa74dafdd26da63307bfe4de0b71d5e2e3e"
+    ],
+    "R7/R7Part034.ltar": [
+      "e1a413618dce5be74a176b4556b9411be35284887a09b3fc8152320a51862bdc",
+      "fc66b7aeadf2c1f3a03f4012d46a2f3de8972d207125e2a195a8ca0b3defa011"
+    ],
+    "R7/R7Part035.ltar": [
+      "2a10677ce055e95addd17a219321abc5a804f0e8af80a7ba7d6cf5a3329b424d",
+      "ee8fec541c5f9d9bb788d2cb289f6feae0aa54153def27c5da09da2e123c21fd"
+    ],
+    "R7/R7Part036.ltar": [
+      "5bddfbcb374ae10814aac312b2673c97b880fcbdae6d16557c84b998a3804ba7",
+      "5d6b3fd875d4924faf8727f7894125816a710a387fa2c0edf13d3acb739fd734"
+    ],
+    "R7/R7Part037.ltar": [
+      "e4db4c7036a0d53128c5ec169dc041a7eec6debb0df28e5b5aea25f78c66908e",
+      "e9e037c688a040f79ef205748176264a665c1a6544013f6255f419bb02948f67"
+    ],
+    "R7/R7Part038.ltar": [
+      "ac42e7f9ef1aadbd791207ed2589376e15b320b8ac75ebaedae7e615d7e4d9cf",
+      "2d4fde49e6566a83042bf0875e353d8f90b2ce741b59230315bf218327648606"
+    ],
+    "R7/R7Part039.ltar": [
+      "552bc2b87486c6b6eb098744182a776482d7ffc34e9a73b1f34423d1325eac89",
+      "ec7570e5b0cc3661c9b5a5b807f320c30c2408ccbb2914e770f081c7a0e53b06"
+    ],
+    "R7/R7Part040.ltar": [
+      "6d61347213dda985ee6371e51147ae846e397e53dbde744ad73ad7e9478e7932",
+      "af576c75ec51e45b62621af5b08db8efa4b7640736498ee2189d4db6bd32d7d7"
+    ],
+    "R7/R7Part041.ltar": [
+      "46ae189425e9f07bbb410be407f511ad9cf48f3ef1cead3606fcbdcdda1897ca",
+      "d1bf9bd9790b08cb7ba426bf2b399ff89e205b572ccf61035a9ce5ce1363eaed"
+    ],
+    "R7/R7Part042.ltar": [
+      "892446197e4d9e55735938dda42e9e178024a28a54cfce1aa9940a8753b013e3",
+      "65461b5c115f851dcd82c4ee8cc30ebddecf6c93fe49c280030cda9e6285c84e"
+    ],
+    "R7/R7Part043.ltar": [
+      "537a7a37369adc2caa0dfee02646a4307da88abe494f106b1369a5856ecbc655",
+      "4db102517bdc036c6b46dc08ccbca1fd7c9df2eb1bf74a4406eef4362d1e5552"
+    ],
+    "R7/R7Part044.ltar": [
+      "82b2c58eae4515622b94c83b36bc46dbbbdac945f68e29f68b537ea2ed6109d6",
+      "9eeaed4aff3ad43591df4f0c9e864c674772c6c2d81031b8c0f122ccd60a480a"
+    ],
+    "R7/R7Part045.ltar": [
+      "4df21123f79e65e28eeef72c4a0ba9bf9f44999e9179e6439331cff949e1b8ce",
+      "bbea7ab165c11324026681668c4319a492e4bceb0766b2945b5226dc3e2368f2"
+    ],
+    "R7/R7Part046.ltar": [
+      "449e6ca99076c1f1ac568b09bf391c59daedb36148d7781c3ba3c2c7ad816a1d",
+      "f87bcd3c0682f62bbdf81e3601d24a44f9cdfeccb1ebe508223999234bb4aef7"
+    ],
+    "R7/R7Part047.ltar": [
+      "551ff763a71f241730fd47af1957a5b3f0a2184e6ac586b1661c22032c824b1e",
+      "c3025c7ede92a809a9ac412a4b4d4252b451a535736bd9c8db95ba66a2edf703"
+    ],
+    "R7/R7Part048.ltar": [
+      "a88eeb7b59485cfa669a88fd379512999a75e82112de8069c47eff8a33eb234e",
+      "6e71cf5c246f27d4e38ed63259eb36ac6c9dbc2cb454568a394a6fc48aa33bd6"
+    ],
+    "R7/R7Part049.ltar": [
+      "8b79e8571712e85820fed4f91c7bfcce9029ee7a920a6cc59cb6bf8f2f650826",
+      "edd9350d8ba47f0740980f2749a7a0f8874adb231456d9796882b44133fd9a96"
+    ],
+    "R7/R7Part050.ltar": [
+      "b0658da62dd5b83e0a332d73853b7dcc1db80643de0883f89d64bffa34842e37",
+      "11a1681c2857510218e1a5dc5dbd4277df52a6e8c8407b5e53f9b6819ccc020d"
+    ],
+    "R7/R7Part051.ltar": [
+      "8664ab00844513a56a80d93370d9507365fef954005d4e0d01efa2aa04933648",
+      "7bb1809cb9c897a26b1a0821cdb975499c8d7f30eb031a21327e261caa37588b"
+    ],
+    "R7/R7Part052.ltar": [
+      "637f4febb316e5baae65cae9e64c0bdc00843934b25538ed9d9ad58a347c00e9",
+      "50beb8e7348e998aca7c81abe672e3adfe4476f151cbab572bb27c85bb687ec2"
+    ],
+    "R7/R7Part053.ltar": [
+      "b671ccb7d61c9f693405b5f53cd40e38e8678ef93535a59220b0c900ceac8b74",
+      "2b6c5f6abe2e1cb46f99d9c94b010241e73ddc7444a9476bdc6272ed8dd95e81"
+    ],
+    "R7/R7Part054.ltar": [
+      "844ad2d34c39442a1e1d97f860d5297440b60a08f545b97332ac8700f61b9e0e",
+      "3993647b2adc0d3e0fdc1d1ebdeaeeea8d22a8a3fa3524f874c26c979c465ef5"
+    ],
+    "R7/R7Part055.ltar": [
+      "e5142cece042be61a75391074dacf2601f04d06b2e7d75eca3caae68a61ab378",
+      "755db65fa997416762656fd6eff6a42fae30915ade44da469e24ee1a602ce67c"
+    ],
+    "R7/R7Part056.ltar": [
+      "237ee467c44ac1792cb28a497fb237c079a3538f982446e20fada69e181e8c77",
+      "5c965abe4099ec90a2fd66f8c0a73ad5c328e7f1ba4eaa493b523f956616afbe"
+    ],
+    "R7/R7Part057.ltar": [
+      "276ae104e0fa987cd2a5624d802d1cd447461106f807f4b05523bcc19dd20fa8",
+      "4c3328be4eae9b67d008bfbf171f6f6f48a4ca9694bb99f47dca87eb49dc6d18"
+    ],
+    "R7/R7Part058.ltar": [
+      "16e5ada19b8fcbf245c02bb8c0c392da8f619bdb90239cc96937bc8f14b13229",
+      "1be847743cda42c98a44e5ef3076fe67b8b38864eaf31de49e3315a132c2b499"
+    ],
+    "R7/R7Part059.ltar": [
+      "df62b08ff6a2379eed80455bdd2428abb1e5c23ef5c5448092dfff6c9203551e",
+      "4155cc194d4c5398abf14426bec1c8dd200ca0b2b8b23dd35e2e75bfea9fb29c"
+    ],
+    "R7/R7Part060.ltar": [
+      "e24ac66f4fa21e9caa7b8a96e110da88b108f0f13c438690960fd5306b8fd773",
+      "75c2e4fa767f7239fed16b16dadeb6a4dafd0c7e658e9cefd37ceb8728736ae2"
+    ],
+    "R7/R7Part061.ltar": [
+      "b3d140b58287768370b3dd308fdd80491bbf9ad7bd450e19bd0d37c2e24e80fa",
+      "d419b42a48bf445682b01a747790753d4bfb1f602499583b2cfde24a53590c98"
+    ],
+    "R7/R7Part062.ltar": [
+      "de75e6f04aca5bdf259bc59ffe8f7a703aaefb7b75e27b172edae61b97125237",
+      "9eba7c3bcf7dae27d310cd71341311cda341a0e05401dcbfb5e9cb90d3068f4d"
+    ],
+    "R7/R7Part063.ltar": [
+      "e6bf640705fd32f1df78e4ead51859b064b8c8b27793185e79091ccd30a9c7b9",
+      "d9ba832459214d9a5738a4da6d592f10ac834f1a1eb7c54d61b85eb4e90548d8"
+    ],
+    "R7/R7Part064.ltar": [
+      "a5b6fe4a8b0dc2bff571b26672c3579445a0af7730b0919f73a3efa9111635b5",
+      "e8437432eb2094558dc1695c78bd9ba8240fea7bcf01cf64d56c1b5278dabf34"
+    ],
+    "R7/R7Part065.ltar": [
+      "5a05c6966080e2bb0ee04f64163aa649a77e4db0ef1293e211e67fc432fc8391",
+      "177dc0989f16b774c04d50a41816719f260d18e5ecf30e051c3b793768187d10"
+    ],
+    "R7/R7Part066.ltar": [
+      "cfb80a5ad4280c2b39d7dc78b5778abaab10696e46241c71401cd22f1a98c0f8",
+      "7a3d115ddc0971d93ff5efa1617eda5a215e2e356f233d1e9bbf4c7a3640e0cd"
+    ],
+    "R7/R7Part067.ltar": [
+      "f9c2cbf38ce0f2aedfef08e313f19b4f7d89aef110738b53582664159d3bb203",
+      "b461e00b406b54526c260d62afcd52a5f3def89e7df344b796a4db95ee9675d6"
+    ],
+    "R7/R7Part068.ltar": [
+      "0634a51920be80c1e36382915f58ceb3efd49e38db7715be44803dcdd5997c8f",
+      "ecbde35d23db3ef20776478055b99028878e338deb80c75e184736124ed23a64"
+    ],
+    "R7/R7Part069.ltar": [
+      "46e8f3922afa44922d90dfa954616592a62282d58d06b25515eeb14b52c2c86c",
+      "4467e84a152c4ba024c8a9c3bec4d19adc42f44f75f17358a0f2707d580b6eeb"
+    ],
+    "R7/R7Part070.ltar": [
+      "9c4f2410784092dd60a73bffe8d6bdca1d343fd5ace260ffe22ffde94c067ef6",
+      "3564dfe561e212470742e8a8f157e46ef3ef5cf10b015680a71068dd34f50808"
+    ],
+    "R7/R7Part071.ltar": [
+      "d315b7b73657324c1dd030bf209fc65c8d7e425cf1dced6daa6a98f1bc0275f6",
+      "4bee7c18466230b3c0dfcf9860b2e148bb3a6dd2daed15c1770785f92000ae07"
+    ],
+    "R7/R7Part072.ltar": [
+      "b00895de6aff671b6b686cf941c153601dea57cf69bf9b966ea8256edd8e877e",
+      "bea4a6955f58899901af460bedcef8497e774c30f338de0bb51017132328fd58"
+    ],
+    "R7/R7Part073.ltar": [
+      "6b23969da13bab61d3dc680390c34710ebc5073268304745c88bc2b8774f076b",
+      "83a11b1da10fca9a8ddb10861a0ee9036da4de3fb6f5e4945a17bf247dcfbc0e"
+    ],
+    "R7/R7Part074.ltar": [
+      "1bbd5953d24681e24a917ead165844a6b98ec98da0eb25af66c2aee6c617b95c",
+      "1870516dd7ea60a34b0f6b3dbcc23203633e66b01279a8a3e86125f38bf3fc95"
+    ],
+    "R7/R7Part075.ltar": [
+      "0822aee3ac5333e376b5231dd83a0f24cb7cd8f636b6e06435b5a80462edcaff",
+      "002742c304f3308a0eb86b217ab0a75cd16298a6612cabae62c363a5ed99c1f6"
+    ],
+    "R7/R7Part076.ltar": [
+      "a2df3a0da725c7b6004e7717f45d9c2d210cb8ef92460f062ad6a49bce6810b3",
+      "479dd6d80ae24de1d22679905ca7e3b07933c589b4ab70b8dcd057620e9f023b"
+    ],
+    "R7/R7Refutation.ltar": [
+      "90c54635030bcd55873eae4d0f4afabe8d4748848624692bb148ae33905071b1",
+      "5c2fb761754922780dc03b7021a49a64ce1640cc27d5ad4981325b1191d9cfd2"
+    ],
+    "R21/R21Base.ltar": [
+      "4be4c954dc379a544b259bb1e96ce2500dc46a6da28ee74f29b5581ab5cec74a",
+      "bcd9740bbdf20ecc6cb7fde258721bc478cce1855b053b09f162784998564b4e"
+    ],
+    "R21/R21Part001.ltar": [
+      "88b488ee3826e7c645db6f63e95a0ed3d636ebd4c4fbd985d702f4f57e8767f0",
+      "aa035681f16d76b5169e2cd381cf2250b9cf37f60d3685f07a5f09ba110adc69"
+    ],
+    "R21/R21Part002.ltar": [
+      "a908e1ef2163011120fc871b6e0ed5764b4fef7feb5b2c8f7495dff0753d3992",
+      "05f3aabfdfce137be6a349eefaf15cd81def42b08930caa3499b172010624926"
+    ],
+    "R21/R21Part003.ltar": [
+      "5a680f11f31ab2ad3ec4b15b544b8753d8ffd3fb73563fe4c6bc1cb07400157c",
+      "c4f3f893fabe4092202ec502be1f4f3a612ed8a58a59269663e2e7a3270ab3b1"
+    ],
+    "R21/R21Part004.ltar": [
+      "b361afe5a6266b7c31daf3c03f3be0bfeb04c30287bf4a33a3aadab892c534c0",
+      "0a37754b62d61b1795434d1269b28926354f516412c25cf66443feeb71ede1eb"
+    ],
+    "R21/R21Part005.ltar": [
+      "2af38b874de151267a39058956fd7edff7706cb04544d0c15df65050394601b2",
+      "0bcb45636cdd4ef65c2d47a865a5ce313a648062a89ae7d2a8cba68dd31d9b74"
+    ],
+    "R21/R21Part006.ltar": [
+      "dba4e981cca65eea7ead5083bbea463f7e474f25c94cf3f8ff42efd1722631a6",
+      "99a17100e46fdfc11a2f5ba1492642bd0c62d32965cc635a6f1169a222ea7168"
+    ],
+    "R21/R21Part007.ltar": [
+      "662ccc010c6afead86b918079e4e8478980e61ea8e0a4e8e83f20fe313dbfb05",
+      "316939a009700a96fd77b35c6404501023aa2f3dd86e5a9f128717489c10277a"
+    ],
+    "R21/R21Part008.ltar": [
+      "3217c39a9edee90eb30a6c9ae67d43de8647f54df7bfbfd2b35aeedf3e4a8119",
+      "02cde3decdc8b6768c7b807e2014c03fe669881d49ae30b8d51e3e6375daeac1"
+    ],
+    "R21/R21Part009.ltar": [
+      "a9de49d945063968c7e58f439ebdca32f64f23c3875626e5b6f576b571453578",
+      "c37f2dac70fe93562cdb2f2e59117f201e090e8bab64f7967c087bd0f0410505"
+    ],
+    "R21/R21Part010.ltar": [
+      "f538fa09f4ac3e85a99cded85210bb0539a0ff803e7137bd79d156f5b31a61b2",
+      "5a14a97ced881e550f8e87fca2160b7f8a69217eff4024e99f94c40ccd34cdd8"
+    ],
+    "R21/R21Part011.ltar": [
+      "a21f61e77e41155eced808e3c893a6d2270a494b1d609c2187d1658c8f196660",
+      "f4c78b63337372e07fdcb43f24bf00dd1ad3d725701c8f62751bb44fd99677f4"
+    ],
+    "R21/R21Part012.ltar": [
+      "a608220470e15f0571d7dbad105765734da35ee8c4e2cc4431101c30e391e7ab",
+      "1cbc1d3d986e957ab367d1d39516608eb92103de9d412370072562386a7ab59f"
+    ],
+    "R21/R21Part013.ltar": [
+      "5b1138f163271876bc86ed603e1385691827cdb4ae1410da0fa353c1effd7b81",
+      "e17018b684cfbdf141dffb1b90fc380916ce69f0f2bdabbee0b624376825924e"
+    ],
+    "R21/R21Part014.ltar": [
+      "9472210e5153d91d0c31d1c01d9128a076a2305be5b542f957c87824625b349f",
+      "71eecf3a0b77908e82f1db646be8b0e756062ab9951fe582ff62302dfe23ae30"
+    ],
+    "R21/R21Part015.ltar": [
+      "cc372c7c3d5e6b03edf2631c036fbdf523c8803e2e6bc0b68adfda6d8fc16e9d",
+      "17e86749f959dcbeff4cb7134b4e494155e960036d825eb354a0626db8826483"
+    ],
+    "R21/R21Part016.ltar": [
+      "51cc25c1c7d49787c917dab3d0c1643cd7fd92b0cfe0cf56e8fa0e30aa062a32",
+      "8bea643e1cb021c890b2cc0a6ec3b18a3a5e7208a1955055c66baed66e24179d"
+    ],
+    "R21/R21Part017.ltar": [
+      "5550e6e73f7dfa710be40c668a373c4d59df66b25abd7f5e33732d533a4c5572",
+      "ebba91fbec6a2366722b98fe61319ffca6ec2d6d7a50361e4ddb50afb7dc3ddc"
+    ],
+    "R21/R21Part018.ltar": [
+      "49579ac5007c7d95d22549d23c8c466ea4bc794f7b1fba98c5ae2a55b84abc10",
+      "b15912c19d93157335709328b460981e0996368d62f2afc501537f43f5ef2362"
+    ],
+    "R21/R21Part019.ltar": [
+      "6f3508993649042fbd0f2725e83719dec1603240c993e772c88b303a898baed9",
+      "0a7769f2dcc74bfdb71ea2126219b0ef385ebdbf855ae58129e8a5c300aba2df"
+    ],
+    "R21/R21Part020.ltar": [
+      "6efee3401827fb4ee635a598f787850fd1681c94d40162a0ac40fed7ab2827b2",
+      "1a37a01d159d28f428e520efdc3d6e0384fadf3c2c25ae809e1b532784017fd8"
+    ],
+    "R21/R21Part021.ltar": [
+      "1b174d8f11293ad03eba8d1563897b74f4abf94e6257e9a91a2176684b36b685",
+      "55fe877ae966a281df13b6abcc5e348ef2cde81b7dfa7d78a73b87660943dabe"
+    ],
+    "R21/R21Part022.ltar": [
+      "93557d79eac537e9ca9071765a689d570b305145cdabc601dd7e04c40cb93848",
+      "ee9bd8d57bfb579991ee71b07f2ea8061a16596a36698507ec2e23478a7bd89e"
+    ],
+    "R21/R21Part023.ltar": [
+      "86108a94d889e924e9233820a2b31f90ec2cce5bb8859026648f026a5c3e86d1",
+      "f01672eb8f3329bb674a1dbc0e75fe5f3dd932290901802e9e9271c82baf4fef"
+    ],
+    "R21/R21Part024.ltar": [
+      "83d6cf01d622635f349f4978b2e24f1553841280edfe1ea772642c8ff32f888d",
+      "1f6d594c8b59f27cfd01478b9520401e91e62e09bd0db41c4781f0d6e19fbabd"
+    ],
+    "R21/R21Part025.ltar": [
+      "ddba19909a591cd72e1fb143f779aa659e87363c5f827a12daaa1a2b4120090a",
+      "a29913b91a7a7516deeff0b77f426cece1ba83f224404e85ffa043ad3a5f208c"
+    ],
+    "R21/R21Part026.ltar": [
+      "972896968c8527c2d2492f4c55e1e311e64a833118f70fee36ee12f17c40c46b",
+      "b944b3e89232a911f5865143e6a04d22b25a361a13782c454d079be8ac3ca2e3"
+    ],
+    "R21/R21Part027.ltar": [
+      "083fee08adc4f3b5336c8d625b16e20c60dc67077d9c0f2a099c2e684442bdd8",
+      "cb8fee7a7e9a3b6e61ebdbd6645f6c0132d0c48da3bc7e818af7d9bb34c09a5b"
+    ],
+    "R21/R21Part028.ltar": [
+      "ea182c6381a0c87141f8bb64872078f2fa89c18cc047dc45fc70021ecd61b258",
+      "d78c6d9c702a3b6ec549b2f290c2361fc8b1a964e44e16f2ed32272069de7fde"
+    ],
+    "R21/R21Part029.ltar": [
+      "f93c6260fd4fadddacd728c7fd7e4114c8dd43e0fce0eba3fdee81bdb9480a8a",
+      "e4aa6bb8ccd02a7bf8ed32eebbb26175733481406ff46dd3d99e9cb26c7ebd7d"
+    ],
+    "R21/R21Part030.ltar": [
+      "1f114772d1fcf6b49d19e107eb366188a7f5579bd5c091aae317dc733259f19e",
+      "670ec9fa5c16733bde4ed32338abf8f6b28b6603ada250e7f0b5470475933da2"
+    ],
+    "R21/R21Part031.ltar": [
+      "5fca0de8a02859b2c4968060a5449d67626c2008131edf35bd8904b95456367f",
+      "d26a9a500c65e503cc45497d443c58dbfff8a5e40c5c79dd7d66297b0fe04bd9"
+    ],
+    "R21/R21Part032.ltar": [
+      "e6093feb89f9994da91a263e2a27d724228d0c064d039b8e6ada8177c5498945",
+      "296ca0d9ca9837918d76aa6ca3386b9b9090ab220f233810b18567ff5dac4050"
+    ],
+    "R21/R21Part033.ltar": [
+      "98b76ba4499b3bb65e09e6b71be97f02efee3e70af2a0bb00000cf5472d00369",
+      "7ae45b7750f3428d4255c764ad26513955109a5da9867381373b897f0e493943"
+    ],
+    "R21/R21Part034.ltar": [
+      "274a5d007eefed1daffb2874c8586e87a8ba945e0331bc5833c220dfd0503973",
+      "403eb2384a3c2f525a1c66958f92c3b0da3cc377f300527a6903d46721b9c04f"
+    ],
+    "R21/R21Part035.ltar": [
+      "6dd3b607e64e00179ed7df61016d2691bedf12f49da67d22b4351eb2d195c4e3",
+      "37da0945b1aad8298a9f9f35f028016ae6ddb58ff56bd8ae2d61a221741f4e49"
+    ],
+    "R21/R21Part036.ltar": [
+      "e641c287fba27d07489b1d20ae829052b1eb5e76c566d4385cc6974da4363e0a",
+      "fa70ce4066b6d7e9c8d70627b78ea42b1d86812666a17a4230910f9a2dbdab43"
+    ],
+    "R21/R21Part037.ltar": [
+      "b0761f8094889f79676759a4de2ba65cc8912344283b0bc77ca62d659dc1d428",
+      "a03b35e6a49abe466d9c6d1a31b4dc3d7f521d04b374e436d4f8f14d8c327200"
+    ],
+    "R21/R21Part038.ltar": [
+      "f705aad7376aa1ed1bf7ec2fca409245239b2be897236f0c663d5834f4620401",
+      "02fe202ca0d8f6d3cd7b2fab335702b86d9bbff7bad923048fd2ca49fe8964de"
+    ],
+    "R21/R21Part039.ltar": [
+      "1aff6a6c1ac123aca366e8f6459becf2deb0362dc0aa689841a6ac716f143787",
+      "5a4bd665267810a5fabc95e44415f9012cda925495399517f9b59e1bd1cd6642"
+    ],
+    "R21/R21Part040.ltar": [
+      "df363bbaf9c2e5c170e1bf0735b31a3336a1254a98b1e509c6ece402548b828a",
+      "592b67d3a0eb0a18733eb15ae43728806d4c626298c1d24ef4701aae70f0673c"
+    ],
+    "R21/R21Part041.ltar": [
+      "c474f6f0a663c6709ff757d943c93974da0ea87866391eecf76fb2a166acfbfd",
+      "31f4ce18bcc2921afa30fdaa2056907a36a246c591c7f17af5c82870faf36749"
+    ],
+    "R21/R21Part042.ltar": [
+      "e8d8d1a273265011405a6695dcfe34bf3651b733beffc416647a70e8fbd000bd",
+      "8766be4cd63304ba186bb00eb4fc173e6682156d876fa39828f889693fea7f2a"
+    ],
+    "R21/R21Part043.ltar": [
+      "85e2dbb072a1e8a572c1ac9ebf75ec353a9e5fc4dc716fe808ab966e3d11fa66",
+      "c9cfdab10502e9d3129ccb51ac0bff6b09a36e1d0e90e1995d3b0049c3aaf0d0"
+    ],
+    "R21/R21Part044.ltar": [
+      "49a8c1406fc92ba219a1724e8bafa01a64eeb9255e252bb5e5291993397d1c1d",
+      "bd8e226a6baac88b96526ff73639652a30889300209be14cc5a17445b56a05de"
+    ],
+    "R21/R21Part045.ltar": [
+      "cb52d5809413925be3516bae496fab96c379fd796805581dc2a9a691bd0f5ce1",
+      "0125903e9ea1099d3d12aa82da504c072d912571d10cf7b7a1c5dee8dfab1285"
+    ],
+    "R21/R21Part046.ltar": [
+      "126dc8298855f5f4e9d0e33dac3805c5df65f0f1bef393035b2d1f40b7b295de",
+      "0643e7f9871bdca3a443b3afa62e2536f68cdffb961f99f370720e1d5565a339"
+    ],
+    "R21/R21Part047.ltar": [
+      "9483c9d0f9ad57f4aca727102a5dc226c3cf06c1916a3843504e2faf52661806",
+      "feddfc34f7e46b7eb61f63b382172b65509e3a05f0a30a800ebeee6a5b3f3b3c"
+    ],
+    "R21/R21Part048.ltar": [
+      "6b823ed3163cde8ce2ecc530ddfaa48923d67c602c371d127bf4c73db47bd456",
+      "7a189f0f7d9c250615defb939710cdb694e69b16160ad267675f4e1b22ca34ed"
+    ],
+    "R21/R21Part049.ltar": [
+      "0c3d4cbf21f5883a2da23ffb645fd3f7aa40eb31e00472b09df95a0fb0934db7",
+      "ea0bf043037b499230286cb3b37a1bdacd55ca8801ea247b440a373a5eb45fec"
+    ],
+    "R21/R21Part050.ltar": [
+      "74e4dbdd14ba28ee63920bf9e9b6d350cff27c763429bbe437f84193021315ef",
+      "efe9ced3f0b998812ad857b6b8d992ee5866851d02b305cf756cd5eebfd6e039"
+    ],
+    "R21/R21Part051.ltar": [
+      "d76023077394bbd0503b5a1b6ced43fa587f96718f3e5bee5acf0ac089fd82b0",
+      "206264beff9a0d24ea47525abddd79fe1b506c312ac180e3a5dd1ac6501f23df"
+    ],
+    "R21/R21Part052.ltar": [
+      "d318e2e2e866dfefc62c486f2bd66918174d0668370f8e1c91922bf961de19af",
+      "0194f7bde4ca6fafbaee80749b25d98a709d2bf3af3f60525a5e8c1ae199f9c9"
+    ],
+    "R21/R21Part053.ltar": [
+      "b6cd3e0a63c3be1e9ed09c866cc04ded28154428f44a5a6787d5e64c2d12da32",
+      "63de6d943671fe66dd79c671cbfd49bd4753c57e4dc5808c6c0357d13663086a"
+    ],
+    "R21/R21Part054.ltar": [
+      "20cc4d8fb5eb9248517753d87a3e751d436bec83d1ba090c6ad59c711294b59a",
+      "6cf4e883742b2959cfd92c83fb64575e183d8c7c4f19f45198f51ec4aa48a83e"
+    ],
+    "R21/R21Part055.ltar": [
+      "804e4cfdc634aeeb939ceebf6dde9852bd9c9c2e2391a58f70b8fe34a802a660",
+      "b03396d3014c14b0fac393b15fa587ca083e6ab48259668623cfb0357c96f0f1"
+    ],
+    "R21/R21Part056.ltar": [
+      "33b40c9d9832002e4e52597f64942ed491000b1c8c238f82ae9176d4d6a5e27c",
+      "b52d77a7d82b900a0ffcc2053cb7f6df7d0436288f4bd1af1860550fe29cb848"
+    ],
+    "R21/R21Part057.ltar": [
+      "73a07ac4028327e152c18b1883f5fa67172775bf5ffb7541068434fde3f1ecbb",
+      "beef10bbc05fcbd0a38c9c651e233c0d7922a579f96feefe493f5591321eeea7"
+    ],
+    "R21/R21Part058.ltar": [
+      "dff1627463602687a31348c6e4a050c68c7ef78b7aa45c2e6d325698a32229f5",
+      "524451fac8040e6908f57065cd0b7eda5233e3733a044d11e75e88b0f562b889"
+    ],
+    "R21/R21Part059.ltar": [
+      "9d4ebfb5f5619f3dca5739e83d2b4a359649274f83aec4f3202bc13d6acdf69f",
+      "45a385660987816bc42969768206966e119aa14dfde18498e8700ff7e541618a"
+    ],
+    "R21/R21Part060.ltar": [
+      "ad51e9def9e2a4d331a0c3c1cd42e55f84f442c0f4d29ece90bc494257a76345",
+      "d40a2ba5a9f94e93a0e14b69e379820abfbeee5d0735a73e448a8edae2d2d87a"
+    ],
+    "R21/R21Part061.ltar": [
+      "7f68f26def68863fc846a48487978bfa8848ef6dc3de8d331ddcd4bcbfc54897",
+      "01e6f0e0cff91cb5b5eb357348fdab8ce25f3d158a6374ffe9e695eee8e96c85"
+    ],
+    "R21/R21Part062.ltar": [
+      "2497c65607597d30319b3a16cd312ef4e00d26313d5b040405248201a0eb637c",
+      "7e2e8c25a1dea4ebe7c91cd429fb30a388754c2e820a1b5336336d40d6dd4578"
+    ],
+    "R21/R21Part063.ltar": [
+      "e46594619e9f3ad76bba852bc3dcc41fbce2e4e12f589b6e76641c23abf8008c",
+      "f292130de06fa90f0c610d205c0a45a33059581f2eaa3554d12ee07b24aead07"
+    ],
+    "R21/R21Part064.ltar": [
+      "a540d23699e7f53dd9a125c35e057f84f59cfa8dc45b14883df7d56e79e3adbd",
+      "b3a46772a675cbebe8f4b224bfcae98ea59c6c0d264a9cf91ab073f31697bdc2"
+    ],
+    "R21/R21Part065.ltar": [
+      "1f41cab2cada24eed8963d9cc885277e9761ba67b4d89332a4d1765db909c895",
+      "7776187b9c03d00616c2328b898b005f990aa0cbcb4d64e320f5fbc023ba225b"
+    ],
+    "R21/R21Part066.ltar": [
+      "d3b283bb05b76f58cfdbb6580921ed43a113a930de1f659a296a3ee1d9ddc623",
+      "22c2922ca1a874e188e580da2e6534a8b1481cdaeac66f7952e7e69cccc46718"
+    ],
+    "R21/R21Part067.ltar": [
+      "8bdfedc8148ff5d77f6c2b7a39a6adb6ccd517da45792342c42b0395a23fbe00",
+      "f2b2f9b5cace814f3a86fc34458dde4125f45cafac797a0c1a1ac843d2a71236"
+    ],
+    "R21/R21Part068.ltar": [
+      "ab39f28242d1792389368d36455b6c32e685df9e56f17be1641db9a8c352c5c0",
+      "7ed8785dbb62eaba64884998d85c77e85a569f981d16ecd670589b13b6d09238"
+    ],
+    "R21/R21Part069.ltar": [
+      "2661ce7c19ed554f0926b013bfea328797f15caeb3999569d79f156f4caf1e14",
+      "32f59b5612d4f43f7687a893cb67f4869d185cf151bfd1d19f86742155df8046"
+    ],
+    "R21/R21Part070.ltar": [
+      "0a68ce416bb7d9d1bbccdddc7af2361983d7e47ecf43a9613775b2ff6be8cc87",
+      "32b5597c3c4bb83923a810de8082ce887b440fefb14a95d59e51d8fc707bef49"
+    ],
+    "R21/R21Part071.ltar": [
+      "c473ebd57203d6dea5fd6bc7e125f0f5c5949cdbae0f7b73ad44e56600536447",
+      "b4c51c11294be99c47a758d5e79bb19d1478a005f3b8bf92cbdc9e4efaafa44f"
+    ],
+    "R21/R21Part072.ltar": [
+      "2278c0fd309ed13f256a1b24e5967bc879505ffd14d1d193d15eb3e8f2c12eb8",
+      "1607c9f238ac4fdf93f782a27f8dad8cec5917b435961cb7369f122143d809e4"
+    ],
+    "R21/R21Part073.ltar": [
+      "483e130853c84e29241ea0195df777df1bd0135a71cd2712929b2b356500d9b1",
+      "9484277d65360a70eb3919718c79e645ee47a99fe546341e4a1b51540aa723c1"
+    ],
+    "R21/R21Part074.ltar": [
+      "c2c7500babd34146f5622546763f3de1ea4a48b30d74d2a54c177578ff7343c4",
+      "cf0ac53a607ad2c69a05a0bb2dd1793458ed71a06c80216596251af5d97d5c13"
+    ],
+    "R21/R21Part075.ltar": [
+      "b5463fc54e52e1bdb3e1f1edab1eb884bef1774d237abf1f53777679eaddf63d",
+      "251fb996dd49937a3257551731dbf0486b015597443b0bdac7a9150327a28209"
+    ],
+    "R21/R21Refutation.ltar": [
+      "dacb58fbd9462b694f0bfaa397d8dca6f45d6050902c270a8f70cb0b09df9a5c",
+      "8ea79ffcf1d62f9a9a568a82935d2b6e7add333a50570ac357a2656880c08731"
+    ]
+  },
+  "source_only_alternative": {
+    "revision": "8151d93b0b0f02869143dd32d1685fde2cd2edb1",
+    "R7_cnf_sha256": "b3f7eb0bdbd740628b4f218d60b65139f7fc97c3e5eb1bd1ba91352e2d73e9e5",
+    "R7_regenerated_lrat_sha256": "ee6b458682f9f8d18de2a944841e623295f9070f4bc99cf306ad84dc9585fa6c",
+    "R21_cnf_sha256": "9acab414dc84257b2dd05387e2055fff0763e8468bb1d0f16657e0961ac68a62",
+    "R21_lrat_sha256": "c8ae80fd718fab5a4f491f61fc8ea2fa4bf3caf7804e58d61001a7242488c91a",
+    "status": "Root bridge checked; full source package not rebuilt or kernel accepted with this alternate direct-RUP generator."
+  }
+}
