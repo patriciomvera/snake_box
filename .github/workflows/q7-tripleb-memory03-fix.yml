@@ -1,0 +1,47 @@
+name: Q7 TripleB memory03 three exact failed-only repairs
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-memory03-heartbeat-fix
+    paths:
+      - .github/workflows/q7-tripleb-memory03-fix.yml
+permissions:
+  contents: read
+jobs:
+  verify-three-exact-repaired-leaves:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/176bd4c94d31aeecb23001f24901ffd8f0d6cfc8/checkpoints/q7-tripleb-delivery/memory03-heartbeat-repairs/run-public-repairs.sh' -o "$RUNNER_TEMP/run-fix.sh"
+          printf '%s  %s\n' '035393fb5f0b4334595979a3ef9979fac9f0a379577e3183b5bb349cf42c345b' "$RUNNER_TEMP/run-fix.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify complete exact subtree with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-fix.sh" fix 2>&1 | tee "$RUNNER_TEMP/tripb-memory03-fix.log"
+      - name: Preserve complete exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-tripb-memory03-fix-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-memory03-fix.log
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/checked.sha256
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/check.log
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/lint.log
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/verdict.json
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/metrics.txt
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/tests/identifier
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/tests/ancestors.json
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/tests/lint.json
+            /tmp/q7-tripb-memory03-fix.*/results/tripb_memory_03_*/tests/lineage.json
