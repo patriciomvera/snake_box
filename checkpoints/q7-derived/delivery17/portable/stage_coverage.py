@@ -6,7 +6,7 @@ import sys
 
 here=Path(__file__).resolve().parent
 key="odd4_delivery42242"
-digest="28574607b36823de36319f14b5a5ec1d5a9ac932a793a479bc76cdd84202416a"
+digest="44186fc247de7d955e68a0a1fb5db88ee3195e9b0153602542267a138c474361"
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
