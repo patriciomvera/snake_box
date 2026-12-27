@@ -2,10 +2,10 @@ name: Q7 check direct proofs
 on:
   push:
     branches:
-      - checkpoint/q7-local-c4-c6-380ce65
+      - checkpoint/q7-even-six-source-verification
     paths:
       - .github/workflows/q7-terminal.yml
-      - checkpoints/q7-terminal/**
+      - checkpoints/q7-even-emergency/**
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [pair6_delivery2411112, pair6_delivery24111122, pair6_delivery2411113, pair6_delivery24111132, pair6_delivery2411114, pair6_delivery24111142, pair6_delivery2311112, pair6_delivery23111122, pair6_delivery2311113, pair6_delivery23111132, pair6_delivery2311114, pair6_delivery23111142, pair6_delivery24111131, pair6_delivery241111312, pair6_delivery24111141, pair6_delivery241111412, pair6_delivery24111121, pair6_delivery241111212, pair6_delivery23111141, pair6_delivery231111412, pair6_delivery23111121, pair6_delivery231111212, pair6_delivery23111131, pair6_delivery231111312]
+        group: [even4_delivery42422311442, even4_delivery42422311443, even4_delivery42422311444, even4_delivery424223114412, even4_delivery424223114413, even4_delivery424223114414]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
@@ -24,12 +24,12 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: checkpoints/q7-terminal
+        working-directory: checkpoints/q7-even-emergency
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          sparse-checkout: checkpoints/q7-terminal
+          sparse-checkout: checkpoints/q7-even-emergency
       - name: Verify checkpoint and install the pinned Lean toolchain
         run: |
           set -euo pipefail
@@ -63,7 +63,7 @@ jobs:
             export GROUP
             echo "Q7_BEGIN $GROUP"
             rc=0
-            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash cap3.sh 2>&1 | tee "$WORK/03-$GROUP.log" || rc=$?
+            sudo -n --preserve-env=WORK,GROUP,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GH_TOKEN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash check-leaves.sh check "$WORK" 2>&1 | tee "$WORK/03-$GROUP.log" || rc=$?
             echo "Q7_END $GROUP $rc"
             if (( rc != 0 )); then failed=1; fi
           done
