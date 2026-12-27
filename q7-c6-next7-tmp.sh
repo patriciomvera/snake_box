@@ -135,7 +135,7 @@ print('Exact seven sources and ordered ancestry verified')
 PY
 (cd "$pkg" && sha256sum --quiet -c SHA256SUMS && bash -n check-leaves.sh)
 
-for key in "\${keylist[@]}"; do
+for key in "${keylist[@]}"; do
   export GROUP="$key"
   cd "$repo"
   evidence="$repo/checkpoints/q7-derived/codespace-receipts/$key"
