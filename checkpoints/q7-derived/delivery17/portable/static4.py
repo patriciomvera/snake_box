@@ -42,7 +42,10 @@ def convert(k):
         (d/"p.lrat").write_bytes(lzma.decompress(z.read("p.lrat.xz")))
     assert sha(d/"p.lrat")==pins[k] and sha(d/"PARTS.sha256")==info["manifest"]
     src=(here/f"Bridge{k}.lean").read_text()
-    assert list(map(int,re.findall(r"Valid f (\d+)",src[src.index("def RootsL"):src.index("def Roots (f")])))==[int(s.split()[1]) for s in (d/"root_ids").read_text().splitlines()]
+    definitions=dict(re.findall(r'^def (Roots[LR]*) \(f : Nat → Bool\) : Prop := (.+)$',src,re.M))
+    def projection(name):
+        return re.sub(r'\b(Roots[LR]+) f\b',lambda m:'('+projection(m[1])+')',definitions[name])
+    assert list(map(int,re.findall(r"Valid f (\d+)",projection("Roots"))))==[int(s.split()[1]) for s in (d/"root_ids").read_text().splitlines()]
     start=src.index("namespace "+ns+"\ndef Valid")
     stop=src.index("end "+ns,src.index("def Roots (f",start))+len("end "+ns)
     base="Seed"+code
@@ -113,3 +116,5 @@ def convert(k):
     (d/"STATIC.sha256").write_text("".join(h+"  "+n+"\n" for n,h in manifest))
     print(k,goal,len(manifest),sum((d/n).stat().st_size for n,h in manifest),flush=True)
 for k in sys.argv[3:]:convert(k)
+
+
