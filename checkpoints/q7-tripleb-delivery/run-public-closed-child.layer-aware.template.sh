@@ -95,12 +95,15 @@ for key,k in zip(keys,groups[batch]):
 with concurrent.futures.ThreadPoolExecutor(4)as pool:list(pool.map(lambda x:fetch(x['ref'],x['path'],x['local'],x['sha256'],x['bytes']),pins.values()))
 oldterm='by unfold Q7.OrbitH7.layer at hs; split at hs <;> simp_all [p, Wedge.restore27]'
 newterm='by\n        have hne : (p i).1 ≠ (p 0).1 := by\n          intro he\n          simp [Q7.OrbitH7.layer, he] at hs\n        simpa only [p, Wedge.restore27] using hne'
+layer0term="by\n        have he : (p i).1 = (p 0).1 := by\n          by_contra hne\n          simp [Q7.OrbitH7.layer, hne] at hs\n        simpa only [p, Wedge.restore27] using he"
 head='open Wedge CertH7 Q7.OrbitH7 in\ntheorem OMA.solution'
 for k in groups[batch]:
  if k in v['nodes']:
   x=v['nodes'][k];ss=(pkg/x['file']).read_text('utf8')
-  assert ss.count(newterm)==x['physical_peel_replacements']
-  ss=ss.replace('set_option maxHeartbeats 4000000 in\n'+head,head,1).replace(newterm,oldterm)
+  assert ss.count(newterm)==x['layer1_unchanged'] and ss.count(layer0term)==x['layer0_fixed']
+  assert x['layer0_fixed']+x['layer1_unchanged']==x['physical_peel_replacements']
+  assert getsha(ss.replace(layer0term,newterm).encode('utf8'))==x['previous_variant_sha256']
+  ss=ss.replace('set_option maxHeartbeats 4000000 in\n'+head,head,1).replace(newterm,oldterm).replace(layer0term,oldterm)
   assert getsha(ss.encode('utf8'))==x['original_sha256']
 for key,x in cases.items():print('Q7_LINEAGE',key,x['sha256'],*(pins[f]['sha256']for f in x['inputs']),flush=True)
 (pkg/'cases.json').write_text(json.dumps(cases,indent=2)+'\n')
