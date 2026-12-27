@@ -189,6 +189,51 @@ theorem q7_signed_clause_word {f : Nat → Bool} {w : Nat} {c : List Int}
   obtain ⟨x,hx,hf⟩ := h
   exact q7_literal_word hf (hm x hx)
 
+theorem q7_array_getD_sound {f : Nat → Bool} {d : Nat} {st : Array Nat}
+    (hd : ∃ j, d.testBit j = true ∧ f (j/2) = (j%2 == 0))
+    (hs : ∀ x ∈ st, ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0))
+    (i : Nat) :
+    ∃ j, (st.getD i d).testBit j = true ∧ f (j/2) = (j%2 == 0) := by
+  by_cases h : i < st.size
+  · simpa [Array.getD,h] using hs st[i] (Array.getElem_mem h)
+  · simpa [Array.getD,h] using hd
+
+theorem q7_array_replay_sound {f : Nat → Bool} {d : Nat}
+    (hd : ∃ j, d.testBit j = true ∧ f (j/2) = (j%2 == 0))
+    (ops : List (Nat × Nat × Nat)) (st : Array Nat)
+    (hs : ∀ x ∈ st, ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0)) :
+    ∀ x ∈ ops.foldl (fun acc op =>
+      acc.push ((acc.getD op.1 d ^^^ (1 <<< (2*op.2.2))) |||
+        (acc.getD op.2.1 d ^^^ (1 <<< (2*op.2.2+1))))) st,
+      ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0) := by
+  induction ops generalizing st with
+  | nil => exact hs
+  | cons op ops ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    intro x hx
+    rw [Array.mem_push] at hx
+    rcases hx with h|rfl
+    · exact hs x h
+    · exact q7_clause_resolve_shift (q7_array_getD_sound hd hs op.1)
+        (q7_array_getD_sound hd hs op.2.1) op.2.2
+
+theorem q7_array_single_sound {f : Nat → Bool} {a : Nat}
+    (ha : ∃ j, a.testBit j = true ∧ f (j/2) = (j%2 == 0)) :
+    ∀ x ∈ (#[a] : Array Nat), ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0) := by
+  intro x hx
+  simp at hx
+  subst x
+  exact ha
+
+theorem q7_array_append_sound {f : Nat → Bool} {a b : Array Nat}
+    (ha : ∀ x ∈ a, ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0))
+    (hb : ∀ x ∈ b, ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0)) :
+    ∀ x ∈ a ++ b, ∃ j, x.testBit j = true ∧ f (j/2) = (j%2 == 0) := by
+  intro x hx
+  rw [Array.mem_append] at hx
+  exact hx.elim (ha x) (hb x)
+
 def H1 : Prop :=
 let p:List Nat:=[0,3,63]
 let N:=fun i:Nat=>(List.range 7).map (fun j=>1+(i^^^(1<<<j)))
