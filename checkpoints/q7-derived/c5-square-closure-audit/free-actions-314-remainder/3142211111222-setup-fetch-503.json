@@ -1,0 +1,51 @@
+{
+  "key": "square5_delivery3142211111222",
+  "job": 161322029666,
+  "run": 52169811783,
+  "workflowRef": "905c3f19f6b26987658a0bfa47ef2e989623d917",
+  "manifest": {
+    "ref": "187c7f06323d574be54a0959fbd3324013678c18",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/free-actions-314-remainder/manifest.json",
+    "sha": "392c6a2604a599fb907d2185858e8743ccbdb72117e62626a227a2383797a318"
+  },
+  "source": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+    "originalSourceSHA": "9b28e9ad984ad56b83bb729a82e4584634ee1faa523ace42ceaa13cad7ce34cf",
+    "actualSourceSHA": "448b32462293bbe4b1a0a7ff4053fdfe948ba03e2711d344cea001741d012b33",
+    "actualAncestorDigest": "d0fcf22e11327b871ee88ceff84d70f7ab3b387b66041e2035f1d1f45deed832",
+    "subgoals": 0,
+    "steps": 25575,
+    "bytes": 482727
+  },
+  "classification": "setup fetch HTTP503; no Lean/kernel/verdict; do not retry unapproved",
+  "logSHA": "ab88b6e4a218c657afb080387d6adc1d3d8c84af78c83595d47076e636758e8d",
+  "exactRelevantLines": [
+    "2026-12-27T20:52:23.8834212Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:25.9955349Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:27.0055960Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:30.1140652Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:30.1978918Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:30.7787471Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:31.1236925Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:31.2079725Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:31.7891817Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:33.8010594Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:34.6720067Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:34.9954229Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:36.0052592Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:36.9544845Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:37.8135853Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:38.0163253Z curl: (22) The requested URL returned error: 503",
+    "2026-12-27T20:52:42.8103003Z Traceback (most recent call last):",
+    "2026-12-27T20:52:42.8104484Z   File \"/home/runner/work/_temp/stage-packed-shard.py\", line 81, in <module>",
+    "2026-12-27T20:52:42.8106886Z   File \"/home/runner/work/_temp/stage-packed-shard.py\", line 51, in main",
+    "2026-12-27T20:52:42.8120074Z   File \"/home/runner/work/_temp/stage-packed-shard.py\", line 50, in retrieve",
+    "2026-12-27T20:52:42.8122245Z   File \"/home/runner/work/_temp/stage-packed-shard.py\", line 12, in get",
+    "2026-12-27T20:52:42.8124521Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T20:52:42.8127237Z subprocess.CalledProcessError: Command '['curl', '--proto', '=https', '--max-time', '120', '--retry', '3', '--retry-all-errors', '-fsSL', 'https://raw.githubusercontent.com/patriciomvera/snake_box/dc91bafac59e23dd16c4b63dc756612edd34c31c/checkpoints/q7-sq3-direct/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean', '-o', '/home/runner/work/_temp/packed-stage/v4/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean']' returned non-zero exit status 22.",
+    "2026-12-27T20:52:42.8843883Z Traceback (most recent call last):",
+    "2026-12-27T20:52:42.8849386Z     raise CalledProcessError(retcode, process.args,",
+    "2026-12-27T20:52:42.8852456Z subprocess.CalledProcessError: Command '['python3', '-B', '/home/runner/work/_temp/stage-packed-shard.py', '314', '/home/runner/work/_temp/packed-stage', 'square5_delivery3142211111222']' returned non-zero exit status 1.",
+    "2026-12-27T20:52:42.9018224Z ##[error]Process completed with exit code 1."
+  ]
+}
