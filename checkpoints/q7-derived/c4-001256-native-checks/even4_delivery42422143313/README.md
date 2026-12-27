@@ -1,0 +1,3 @@
+# Native unchanged official checker receipt — even4_delivery42422143313
+
+Exact source 887a867d8cfcd78a69721235609f4f1a63c16f96a1e2b1f702292477b5b6f761 at public 423048a; ordered 13 proposed ancestors and 15 pinned checker objects SHA-256 verified. Native Lean 4.33.1, pinned FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and clean dependency pins. Exact unchanged official check.sh at 26b4f6bc54ca49aa93a9f51111849daac01d9519 accepted using the same prewarmed exact common ancestors as 233414. Statement guard passed; OMA.solution axioms exactly propext, Classical.choice, Quot.sound. 196.09s elapsed / 100.00s Lean. No checker changes, no combinatorial rerun, no upstream merge implied.
