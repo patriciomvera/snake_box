@@ -1,0 +1,75 @@
+name: Q7 C6 exact Mathlib compatibility gate v2
+on:
+  push:
+    branches:
+      - checkpoint/q7-c6-mathlib-compat-gate-v2
+    paths:
+      - .github/workflows/q7-c6-mathlib-compat-gate-v2.yml
+      - checkpoints/q7-derived/c6-existing-originals/mathlib-compat-gate-v2-v2/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '2'
+    defaults:
+      run:
+        shell: bash
+        working-directory: checkpoints/q7-derived/c6-existing-originals/mathlib-compat-gate-v2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-existing-originals/mathlib-compat-gate-v2
+      - name: Verify exact source package and Lean version
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/q7"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          mkdir -p "$WORK"
+          sha256sum --check SHA256SUMS
+          df -h "$WORK"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$WORK/elan.tar.gz"
+          tar -xzf "$WORK/elan.tar.gz" -C "$WORK" elan-init
+          "$WORK/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | tee "$WORK/version.log"
+      - name: Probe pinned cache
+        timeout-minutes: 12
+        run: bash check-leaves.sh probe "$WORK" 2>&1 | tee "$WORK/01-probe.log"
+      - name: Warm pinned Mathlib and require readiness
+        timeout-minutes: 25
+        run: bash check-leaves.sh warm "$WORK" 2>&1 | tee "$WORK/02-warm.log"
+      - name: Check exact header and full literal H3 with pinned Mathlib
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          export LEAN_NUM_THREADS=1
+          for source in MathlibHeaderGate.lean ExactH3MathlibGate.lean; do
+            export Q7_GATE="$PWD/$source"
+            sudo -n --preserve-env=WORK,Q7_GATE,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash cap-gate.sh 2>&1 | tee "$WORK/gate-$source.log"
+            grep -F 'depends on axioms:' "$WORK/gate-$source.log"
+            if grep -F 'sorryAx' "$WORK/gate-$source.log"; then exit 1; fi
+            echo "GATE_ACCEPTED $source"
+          done
+      - name: Save raw logs and exact receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c6-mathlib-compat-gate-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7/*.log
+            ${{ runner.temp }}/q7/result.*/*.log
+            ${{ runner.temp }}/q7/result.*/*/*.json
+            ${{ runner.temp }}/q7/result.*/*/*.log
+            ${{ runner.temp }}/q7/result.*/*/checked.sha256
+            ${{ runner.temp }}/q7/result.*/*/tests/*.json
+            ${{ runner.temp }}/q7/result.*/*/tests/identifier
+            ${{ runner.temp }}/q7/result.*/*/tests/candidate
