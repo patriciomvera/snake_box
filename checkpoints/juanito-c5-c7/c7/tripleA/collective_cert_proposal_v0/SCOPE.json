@@ -1,0 +1,81 @@
+{
+  "proposal_version": "v0",
+  "status": "PROPOSED_NOT_ACCEPTED",
+  "accepted_count": 0,
+  "accepted_targets": [],
+  "checker_executed_on_real_targets": false,
+  "sat_search_executed": false,
+  "designed_for": "Future TripleA blocks (and future C7 branches with shared physical base clauses / resolution DAGs), subject to Kai's format sign-off and ID coordination.",
+  "demonstration_block": {
+    "ancestor_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1",
+    "leaf_indices_in_manifest": [
+      247,
+      248,
+      249
+    ],
+    "targets": [
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1",
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2",
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3.R1.H1"
+    ],
+    "overlap_with_kai_225_external_ids": 0,
+    "note": "All 3 demonstration leaves were already accepted locally in standalone form (LOCAL_CLAIMS.json at 841178034); they are used here strictly as a non-overlapping, read-only format prototype. Already-accepted ancestors and leaves are NOT modified or rerun."
+  },
+  "excluded_external_scope": {
+    "kai_external_tripleA_leaves": 225,
+    "kai_already_verified_receipts": {
+      "shard05": {
+        "commit": "7917819e864bca487157b13fff360aa461da01f7",
+        "ids": [
+          "0027",
+          "0038",
+          "0162",
+          "0192"
+        ]
+      },
+      "shard10": {
+        "commit": "7a4e95c0f87e05402c5b260820bf90b4e9ccff48",
+        "ids": [
+          "0049",
+          "0053",
+          "0092",
+          "0144",
+          "0217"
+        ]
+      },
+      "shard17": {
+        "commit": "a437b72347a8230535ad005b58ce7b731e1c91aa",
+        "ids": [
+          "0026",
+          "0112",
+          "0117",
+          "0142",
+          "0187",
+          "0220"
+        ]
+      }
+    },
+    "u60_scope": "Excluded (owned by Kai's archive agent).",
+    "tripleB_scope": "Excluded (owned by Kai)."
+  },
+  "accepted_ancestor_dependencies": {
+    "official_checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+    "lean_toolchain": "v4.33.1",
+    "tripleA_129_reductions_commit": "02827474b",
+    "tripleA_4_split_reductions_commit": "11b595b98",
+    "tripleA_pending_unverified_v1_commit": "88c9901f",
+    "tripleA_39_local_accepted_and_local_claims_commit": "8411780340ab6613b8be89c2799c9634797d6276"
+  },
+  "guards_and_constraints": {
+    "max_source_bytes_official": 524288,
+    "target_source_bytes": 500000,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "native_decide_allowed": false,
+    "token_packing_15bit_slot_cap": 8192,
+    "recommended_union_steps_cap_16gib_runner": 30000
+  }
+}
