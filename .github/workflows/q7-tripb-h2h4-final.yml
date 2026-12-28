@@ -14,7 +14,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H1-COMPLETE.json' -o "$RUNNER_TEMP/seal0.json"
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/138810710ca634ded122d5c0a52d9c738a526298/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-hf/H2-H4-H1-COMPLETE.json' -o "$RUNNER_TEMP/seal0.json"
           test "$(git hash-object "$RUNNER_TEMP/seal0.json")" = 'e8a5ae58d24375317c4d92abc2bf5bdc40057170'
           curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H2-COMPLETE.json' -o "$RUNNER_TEMP/seal1.json"
           test "$(git hash-object "$RUNNER_TEMP/seal1.json")" = '3c9bcc09eb86357b3293ea6aade23c2abae7f177'

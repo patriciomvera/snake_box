@@ -1,0 +1,85 @@
+﻿2026-12-28T17:51:04.8660707Z Current runner version: '2.338.2'
+2026-12-28T17:51:04.8679849Z ##[group]Runner Image Provisioner
+2026-12-28T17:51:04.8680479Z Hosted Compute Agent
+2026-12-28T17:51:04.8680884Z Version: 20261111.635
+2026-12-28T17:51:04.8681398Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T17:51:04.8682082Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T17:51:04.8683046Z Worker ID: {9af13054-7ee6-4d10-9f0c-d1b9dfc0b229}
+2026-12-28T17:51:04.8683787Z Region: us-east-1
+2026-12-28T17:51:04.8684182Z Cloud: AWS
+2026-12-28T17:51:04.8684602Z ##[endgroup]
+2026-12-28T17:51:04.8685660Z ##[group]Operating System
+2026-12-28T17:51:04.8686120Z Ubuntu
+2026-12-28T17:51:04.8686498Z 24.04.5
+2026-12-28T17:51:04.8686859Z LTS
+2026-12-28T17:51:04.8687258Z ##[endgroup]
+2026-12-28T17:51:04.8687688Z ##[group]Runner Image
+2026-12-28T17:51:04.8688123Z Image: ubuntu-24.04
+2026-12-28T17:51:04.8688527Z Version: 20261129.29.1
+2026-12-28T17:51:04.8689438Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T17:51:04.8690526Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T17:51:04.8691224Z ##[endgroup]
+2026-12-28T17:51:04.8691999Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T17:51:04.8694063Z Contents: read
+2026-12-28T17:51:04.8694486Z Metadata: read
+2026-12-28T17:51:04.8694898Z ##[endgroup]
+2026-12-28T17:51:04.8696490Z Secret source: Actions
+2026-12-28T17:51:04.8697147Z Cache mode: write
+2026-12-28T17:51:04.8697888Z Prepare workflow directory
+2026-12-28T17:51:04.8936091Z Prepare all required actions
+2026-12-28T17:51:04.8990388Z Getting action download info
+2026-12-28T17:51:05.1940041Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-28T17:51:06.5560073Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-28T17:51:06.7597227Z Complete job name: verify-final-exact-h2h4
+2026-12-28T17:51:06.8176121Z ##[group]Run set -euo pipefail
+2026-12-28T17:51:06.8176786Z [36;1mset -euo pipefail[0m
+2026-12-28T17:51:06.8178669Z [36;1mcurl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H1-COMPLETE.json' -o "$RUNNER_TEMP/seal0.json"[0m
+2026-12-28T17:51:06.8180745Z [36;1mtest "$(git hash-object "$RUNNER_TEMP/seal0.json")" = 'e8a5ae58d24375317c4d92abc2bf5bdc40057170'[0m
+2026-12-28T17:51:06.8182815Z [36;1mcurl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H2-COMPLETE.json' -o "$RUNNER_TEMP/seal1.json"[0m
+2026-12-28T17:51:06.8185249Z [36;1mtest "$(git hash-object "$RUNNER_TEMP/seal1.json")" = '3c9bcc09eb86357b3293ea6aade23c2abae7f177'[0m
+2026-12-28T17:51:06.8187331Z [36;1mcurl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H3-COMPLETE.json' -o "$RUNNER_TEMP/seal2.json"[0m
+2026-12-28T17:51:06.8189373Z [36;1mtest "$(git hash-object "$RUNNER_TEMP/seal2.json")" = 'ffb1edfa916a5e9315c6ffde24b3b658fd038a92'[0m
+2026-12-28T17:51:06.8191396Z [36;1mcurl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-H4-COMPLETE.json' -o "$RUNNER_TEMP/seal3.json"[0m
+2026-12-28T17:51:06.8193638Z [36;1mtest "$(git hash-object "$RUNNER_TEMP/seal3.json")" = '1ea4bb69bf55a432928afa26c1fd0d42570e7ef5'[0m
+2026-12-28T17:51:07.1979298Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T17:51:07.1980749Z ##[endgroup]
+2026-12-28T17:51:07.2959319Z curl: (22) The requested URL returned error: 404
+2026-12-28T17:51:08.2986822Z curl: (22) The requested URL returned error: 404
+2026-12-28T17:51:10.3038907Z curl: (22) The requested URL returned error: 404
+2026-12-28T17:51:14.3105361Z curl: (22) The requested URL returned error: 404
+2026-12-28T17:51:22.3207980Z curl: (22) The requested URL returned error: 404
+2026-12-28T17:51:22.3239200Z ##[error]Process completed with exit code 22.
+2026-12-28T17:51:22.3422323Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-28T17:51:22.3422876Z with:
+2026-12-28T17:51:22.3423148Z   name: tripb-h2h4-final-52351657328-1
+2026-12-28T17:51:22.3423789Z   if-no-files-found: warn
+2026-12-28T17:51:22.3424092Z   retention-days: 30
+2026-12-28T17:51:22.3425913Z   path: /home/runner/work/_temp/tripb-h2h4-final.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/checked.sha256
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/check.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/lint.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/verdict.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/metrics.txt
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/identifier
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/ancestors.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/lint.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/lineage.json
+
+2026-12-28T17:51:22.3427846Z   compression-level: 6
+2026-12-28T17:51:22.3428104Z   overwrite: false
+2026-12-28T17:51:22.3428395Z   include-hidden-files: false
+2026-12-28T17:51:22.3428701Z   archive: true
+2026-12-28T17:51:22.3429034Z ##[endgroup]
+2026-12-28T17:51:24.4944090Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-28T17:51:24.4947936Z The least common ancestor is /. This will be the root directory of the artifact
+2026-12-28T17:51:24.4962685Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/tripb-h2h4-final.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/checked.sha256
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/check.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/lint.log
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/verdict.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/metrics.txt
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/identifier
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/ancestors.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/lint.json
+/tmp/q7-tripb-h2h4-offline.*/results/tripb_h2h4_77_01/tests/lineage.json. No artifacts will be uploaded.
+2026-12-28T17:51:24.5118325Z Cleaning up orphan processes
