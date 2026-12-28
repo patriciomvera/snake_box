@@ -68,6 +68,7 @@ theorem lastC {p : Path} {d t r : List Nat} (h : Physical d t p) (sub : r ⊆ d)
       have ne_iv : i ≠ v := fun eq => xy (ci.symm.trans (eq ▸ cv))
       have ne_iu : i ≠ u := fun eq => xy (ci.symm.trans (eq ▸ cu))
       have ne_jv : j ≠ v := fun eq => xy (cj.symm.trans (eq ▸ cv))
+      unfold col at ci cj cu cv
       have a1 : wordAdj (p i).2 (p u).2 := (adj_pack _ _).mp (by rw [ci, cu]; exact ha)
       have a2 : wordAdj (p j).2 (p v).2 := (adj_pack _ _).mp (by rw [cj, cv]; exact ha)
       have a3 : wordAdj (p i).2 (p v).2 := (adj_pack _ _).mp (by rw [ci, cv]; exact ha)

@@ -2193,6 +2193,7 @@ theorem lastC {p : Path} {d t r : List Nat} (h : Physical d t p) (sub : r ⊆ d)
       have ne_iv : i ≠ v := fun eq => xy (ci.symm.trans (eq ▸ cv))
       have ne_iu : i ≠ u := fun eq => xy (ci.symm.trans (eq ▸ cu))
       have ne_jv : j ≠ v := fun eq => xy (cj.symm.trans (eq ▸ cv))
+      unfold col at ci cj cu cv
       have a1 : wordAdj (p i).2 (p u).2 := (adj_pack _ _).mp (by rw [ci, cu]; exact ha)
       have a2 : wordAdj (p j).2 (p v).2 := (adj_pack _ _).mp (by rw [cj, cv]; exact ha)
       have a3 : wordAdj (p i).2 (p v).2 := (adj_pack _ _).mp (by rw [ci, cv]; exact ha)
@@ -2234,7 +2235,7 @@ end Q7.FiveReach
 
 namespace F61BankH1H2Proof
 open Wedge Wedge.Glued CertFive Q7.FiveReach
-abbrev B : Nat → Nat := Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2
+noncomputable abbrev B : Nat → Nat := Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2
 theorem coord (q : Word 6) (x : Nat) (b : x < 64) :
     pack q = x ↔ q = (fun i : Fin 6 => x.testBit i.val) := by
   constructor

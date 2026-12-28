@@ -1,10 +1,10 @@
 {
   "schema": "c5_h2_h1_collective_v2",
-  "generated_at_utc": "2026-12-28T21:51:42.943Z",
+  "generated_at_utc": "2026-12-28T22:34:57.865Z",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
-  "accepted_count_total": 9,
+  "accepted_count_total": 18,
   "root_assembler": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
@@ -187,7 +187,7 @@
     }
   },
   "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
-  "updated_at_clt": "2026-12-28 18:52 -03",
+  "updated_at_clt": "2026-12-28 19:34:57 -03",
   "h1_3way_children": {
     "h1_R1_H1_v1": {
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
@@ -252,7 +252,7 @@
       "emitter": "scripts/emit_indexed_bank_f61.py",
       "already_accepted_preserved_untouched": 5,
       "depth3_rootbanks_emitted_and_linted": 16,
-      "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, compact H1=285454B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
+      "complete_subtree_ready": "F61.R1.H1.R1.H2: 9/9 COMPLETELY SEALED & ACCEPTED on 26b4f6bc (RootBank 46,848B + H1 phys->bank 292,231B + 2 bool reductions + 5 Store4 leaves [184KB-487KB], all <= 500KB, all axioms within {propext, Classical.choice, Quot.sound}, zero sorryAx).",
       "lint_26b4f6bc_tested": "45/45 PASS (all 16 depth-3 RootBanks + all 16 compact monolithic depth-3 H1 proofs [285KB-492KB] + H1.R1.H2 2 boolreds + 5 Store4 leaves + sample leaves)",
       "note_remaining_15_h1": "RESOLVED WITHOUT EXTRA REDUCTIONS: eliminated duplicate bankFn via Classical.choose_spec (B_eq) + compact match-page dispatch (page_size=64); all 16/16 F61 depth-3 H1 proofs are now 285,454B-492,496B (<= 500KB) and 16/16 lint PASS on 26b4f6bc.",
       "depth3_h1_phys_to_bank_emitted_and_linted": 16,
@@ -262,7 +262,7 @@
       ],
       "depth3_h1_sizes_bytes": {
         "H1.R1.H1": 389582,
-        "H1.R1.H2": 292185,
+        "H1.R1.H2": 292231,
         "H1.R1.H3": 443004,
         "H1.R1.H4": 488676,
         "H2.R1.H1": 398814,
@@ -340,19 +340,17 @@
       "ib_f61_H1R1H2_h1": {
         "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
         "kind": "proof",
-        "bytes": 292185,
-        "sha256": "ac408bb4ce5f0383176ae08e83bdd08450278ae694b5ddf5e7000109a7c3c4ee",
-        "elapsed_sec": 276.42,
-        "peak_tree_rss_mib": 10847.1,
-        "verdict": "rejected",
-        "reason": "does not compile",
+        "bytes": 292231,
+        "sha256": "66ddbdb819425991d0d14936e546d83d6ed8a160d844c81dcae7336931417a54",
+        "elapsed_sec": 262.85,
+        "peak_tree_rss_mib": 10820.6,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
         "axioms": [
           "propext",
-          "sorryAx",
           "Classical.choice",
           "Quot.sound"
-        ],
-        "diagnosis": "Fixed 4 defects in emit_indexed_bank_f61.py: (1) line 5695 incl newline; (2) closed unclosed namespace Q7.FiveReach.Reuse27 so OMA.solution lands in _root_.OMA; (3) removed typeless `theorem B_eq` and used `dsimp only [B]; rw [h_eq, Classical.choose_spec ...]` directly; (4) fixed `hv2` implicit `{d : List Nat} {x : Nat}` and disambiguated `Q7.FiveReach.assign`. Now OMA guard: ok and pg36..pg42 + OMA.solution elaborate cleanly (268s, 10.85 GiB), with only 1+ remaining sorryAx error in an earlier page (pg0..pg35) truncated above the 6000-char verdict log."
+        ]
       },
       "ib_f61_H1R1H2_leaf_H2H1": {
         "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
@@ -369,13 +367,94 @@
           "Quot.sound"
         ],
         "note": "First Store4 (ReplayFast) leaf ACCEPTED on pinned 26b4f6bc after fixing: (1) embedded namespace Replay (Sat/merge/correct) with abbrev Sat := Replay.Sat; (2) balanced 2x2 split in good4_build4; (3) fast explicit Bool.noConfusion (j_i.symm.trans hok) with dsimp only at hc replacing heartbeating simp_all. Remaining 4 leaves of F61.R1.H1.R1.H2 regenerated with the exact same fix and LINT OK."
+      },
+      "ib_f61_H1R1H2_leaf_H2H2H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+        "kind": "proof",
+        "bytes": 329095,
+        "sha256": "d96d6d800074b15fbcb9c5bcbf01c5c661ba818fc3d4e227cd7c50132fa714c2",
+        "elapsed_sec": 103.01,
+        "peak_tree_rss_mib": 10327.5,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_f61_H1R1H2_leaf_H2H3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3",
+        "kind": "proof",
+        "bytes": 369314,
+        "sha256": "6a40fee74a07f803230bbe64681c8d885a9f2abb330533321c36dbf29df1443c",
+        "elapsed_sec": 101.86,
+        "peak_tree_rss_mib": 10438.5,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_f61_H1R1H2_leaf_H2H2H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+        "kind": "proof",
+        "bytes": 402299,
+        "sha256": "5c487d8a56aea71920b1fcb384b5aa9f7a888036789192e4c1d39d3e93bd430f",
+        "elapsed_sec": 118.0,
+        "peak_tree_rss_mib": 10448.0,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_f61_H1R1H2_leaf_H2H4": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4",
+        "kind": "proof",
+        "bytes": 486613,
+        "sha256": "1dd58f421052847d77f4206ae307317404c49d22224e102051af976767d34859",
+        "elapsed_sec": 156.55,
+        "peak_tree_rss_mib": 10677.3,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
-    }
+    },
+    "f61_H1R1H2_sealed_9_of_9": true
   },
   "kai_reference_audit_2026_12_28": {
     "kai_14ed6c51": "R7 complete physical H1 accepted (source sha 5be9bd62..., lean 1141.88s). Signature is intro z w d h; dsimp only; intro f link i hi, specific to the R7 let-bound hypothesis; uses C6Projection.chooseAgree.",
     "kai_52e468e3": "U20a25 complete physical H1 accepted (source sha fe1363cc..., 517970 B, checker 604.2s). Signature intro d mem z inj adj ends l holes seen dbl _localSeen _localN orient; the let binders seen/N are introduced by name, no dsimp. Bank equality via Classical.choose_spec per 64-row page + decide +kernel, Replay.get store.",
     "kai_a2ac1b63": "U25 first transition tagged-output v3, SOURCE ONLY (no checker run). 2042 of 3091 output rows tagged as direct input-bank references (outRef even), 1049 derived rows read from Store4 s21; alternative to writes-only v2 whose 12G OOM raw is preserved.",
     "audit_ours": "F61.R1.H1.R1.H2 and ZH5.R1.H1 H1 proofs introduce their own signature (intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has _seen ...), with _seen binding the let seen, same pattern as the accepted reductions. R7 dsimp pattern does not apply. No Transport/chooseAgree use; bank identified by Classical.choose_spec (B_eq). Store4 leaves seed the store from bank indices via build4 bankFn idxTree and check the final mask by rfl, so they already reference input-bank rows instead of recomputing them. No source change made; no lint rerun needed."
-  }
+  },
+  "accepted_receipt_tags": [
+    "f61_R1",
+    "f61_R1_H1_R1",
+    "f61_R1_H2_R1",
+    "f61_R1_H3_R1",
+    "f61_R1_H4_R1",
+    "h1_R1",
+    "ib_f61_H1R1H2_h1",
+    "ib_f61_H1R1H2_leaf_H2H1",
+    "ib_f61_H1R1H2_leaf_H2H2H1",
+    "ib_f61_H1R1H2_leaf_H2H2H2",
+    "ib_f61_H1R1H2_leaf_H2H3",
+    "ib_f61_H1R1H2_leaf_H2H4",
+    "ib_f61_H1R1H2_rootbank",
+    "ib_f61_H2_R1",
+    "ib_f61_H2_R1_H2_R1",
+    "ib_zh5_H1_rootbank",
+    "root_R1",
+    "zh5_R1"
+  ]
 }

@@ -82,6 +82,28 @@ theorem good4_build4 {f : Nat → Bool} {b : Nat → Nat} {n : Nat}
       · exact hd (j / 4)
       · exact he (j / 4)
 
+def fits4 (s : Store4) : List (Nat × Nat) → Bool
+  | [] => true
+  | (i, v) :: t => (get4 s i == v) && fits4 s t
+
+def carry4 (depth : Nat) (s : Store4) : List (Nat × Nat) → Store4
+  | [] => s
+  | (i, v) :: t => put4 depth (carry4 depth s t) i v
+
+theorem splice4 {f : Nat → Bool} {depth n : Nat} {s : Store4} (hs : Good4 f s)
+    {p : Prog} {a : List (Nat × Nat)}
+    (ok : fits4 (runProg depth (evenMask n) (s, get4 s 0) p).1 a = true) :
+    Good4 f (carry4 depth s a) := by
+  have r := (runProg_sound (st := (s, get4 s 0)) depth n hs (hs 0) p).1
+  induction a with
+  | nil => exact hs
+  | cons hd tl ih =>
+    rcases hd with ⟨i, v⟩
+    simp only [fits4, Bool.and_eq_true, beq_iff_eq] at ok
+    apply put4_sound depth (ih ok.2) i
+    rw [← ok.1]
+    exact r i
+
 end ReplayFast"""
     body = body.replace("end ReplayFast", idx4_block, 1)
     return body
@@ -276,6 +298,102 @@ def compile_single_leaf_store4(roots_bidx_mask, steps, even_mask_val: int, max_s
         s0 = bidx_slot[roots_bidx_mask[0][1]][0]
         tokens.append((s0 << 2) | 1)
     return idx4_tree, tokens, depth, final_mask, max_used_slot
+
+
+def compile_single_leaf_store4_chunked(roots_bidx_mask, steps, even_mask_val: int, chunk_steps: int = 2000, max_slots: int = 8192):
+    unique_bidxs = []
+    seen_b = set()
+    for _, bidx, m in roots_bidx_mask:
+        if bidx not in seen_b:
+            seen_b.add(bidx)
+            unique_bidxs.append((bidx, m))
+    idx4_tree, bidx_slot = build_idx4_and_slots(unique_bidxs)
+    max_init_slot = max(s for s, _ in bidx_slot.values())
+    next_slot = max_init_slot + 1
+    last_use = {}
+    for pos, (lidx, a, b, k, m) in enumerate(steps):
+        last_use[a] = pos
+        last_use[b] = pos
+    loc_slot = {}
+    store = {}
+    slot_owner = {}
+    for lidx, bidx, m in roots_bidx_mask:
+        s, mm = bidx_slot[bidx]
+        assert mm == m
+        loc_slot[lidx] = s
+        store[s] = m
+        slot_owner[s] = lidx
+    free_slots = []
+    root_slots = set(s for s, _ in bidx_slot.values())
+    chunks = []
+    cur_tokens = []
+    written_in_chunk = set()
+    acc_slot = None
+    n_steps = len(steps)
+    for pos, (lidx, a, b, k, m) in enumerate(steps):
+        sa = loc_slot[a]
+        sb = loc_slot[b]
+        ma = store[sa]
+        mb = store[sb]
+        p1 = (ma & (mb >> 1)) & even_mask_val
+        p2 = (mb & (ma >> 1)) & even_mask_val
+        chosen = None
+        if p1 != 0:
+            b1 = p1 ^ (p1 & (p1 - 1))
+            r1 = (ma ^ b1) | (mb ^ (b1 << 1))
+            if r1 == m:
+                chosen = (sa, sb)
+        if chosen is None and p2 != 0:
+            b2 = p2 ^ (p2 & (p2 - 1))
+            r2 = (mb ^ b2) | (ma ^ (b2 << 1))
+            if r2 == m:
+                chosen = (sb, sa)
+        assert chosen is not None, f"ReplayFast.res mismatch at step {pos} (k={k})"
+        sx, sy = chosen
+        if acc_slot != sx:
+            cur_tokens.append((sx << 2) | 1)
+        cur_tokens.append((sy << 2) | 2)
+        if last_use.get(a, -1) == pos and sa not in root_slots:
+            free_slots.append(sa)
+        if b != a and last_use.get(b, -1) == pos and sb not in root_slots:
+            free_slots.append(sb)
+        if pos < n_steps - 1 and last_use.get(lidx, -1) > pos:
+            if free_slots:
+                dst = free_slots.pop()
+            else:
+                dst = next_slot
+                next_slot += 1
+            cur_tokens.append((dst << 2) | 3)
+            loc_slot[lidx] = dst
+            store[dst] = m
+            slot_owner[dst] = lidx
+            written_in_chunk.add(dst)
+            acc_slot = dst
+        else:
+            loc_slot[lidx] = -1
+            acc_slot = -1
+        # Chunk boundary (not on final step)
+        if chunk_steps > 0 and pos < n_steps - 1 and ((pos + 1) % chunk_steps == 0):
+            carry_list = [
+                (s, store[s])
+                for s in sorted(written_in_chunk)
+                if last_use.get(slot_owner.get(s, -1), -1) > pos
+            ]
+            chunks.append((cur_tokens, carry_list))
+            cur_tokens = []
+            written_in_chunk = set()
+            acc_slot = None
+    max_used_slot = max(max_init_slot, next_slot - 1)
+    assert max_used_slot < max_slots, f"slot overflow: {max_used_slot} >= {max_slots}"
+    depth = 1
+    while (4 ** depth) <= max_used_slot:
+        depth += 1
+    final_mask = steps[-1][4] if steps else roots_bidx_mask[0][2]
+    if not steps:
+        s0 = bidx_slot[roots_bidx_mask[0][1]][0]
+        cur_tokens.append((s0 << 2) | 1)
+    chunks.append((cur_tokens, []))
+    return idx4_tree, chunks, depth, final_mask, max_used_slot
 
 
 def load_zh5_data():
@@ -760,11 +878,11 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
                 "def pg := ReplayFast.packedGroup\n"
                 "def q := ReplayFast.Prog.seq\n\n"
                 f"def bankFn : Nat → Nat :=\n  {bank_fn_expr}\n\n"
-                f"set_option maxRecDepth 65536 in\ndef idxTree : Idx4 := {idx4_expr_str(idx4_tree)}\n\n"
+                f"set_option maxRecDepth 1000000 in\ndef idxTree : Idx4 := {idx4_expr_str(idx4_tree)}\n\n"
                 "def s0 : Store4 := build4 bankFn idxTree\n\n"
-                f"def prog : Prog := {prog_expr}\n\n"
-                f"theorem idx_ok : allLt {n_bank} idxTree = true := rfl\n\n"
-                "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 2000000000 in\n"
+                "set_option maxRecDepth 1000000 in\n" + f"def prog : Prog := {prog_expr}\n\n"
+                "set_option maxRecDepth 1000000 in\n" + f"theorem idx_ok : allLt {n_bank} idxTree = true := rfl\n\n"
+                "set_option maxRecDepth 1000000 in\nset_option maxHeartbeats 2000000000 in\n"
                 f"theorem bank_eval_ok : (runProg {depth} (evenMask {EVEN_MASK_N}) (s0, get4 s0 0) prog).2 = {final_mask} := rfl\n\n"
                 "end ZH5BoolLeaf\n\n"
                 "open ReplayFast ZH5BoolLeaf\n\n"
