@@ -1,0 +1,907 @@
+{
+  "schema": "q7.c7.triplea-and-u-audit.v1",
+  "audit_kind": "read-only inventory; no Lean run, no SAT search, no TripleA leaf touched",
+  "snapshot_local": "2026-12-28 14:49 America/Santiago",
+  "official_checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "lean": "4.33.1",
+  "source_size_limit_bytes": 524288,
+  "refs": {
+    "main": "63719f98a088e463daa4d100e1d7e040ce2d0972",
+    "checkpoint/juanito-c5-c7_before_this_audit": "e6a8fe4f673f47e8ba88d197c36c87c5ab06036e",
+    "checkpoint/q7-triplea-free-receiver": "f660dac1a50bc4ea26f11ba7cf461aa2897e6e1b",
+    "checkpoint/c7-tripleb-h1h2h4": "1a8c73c8bbcd33a4e84dbcf4b9fb9f62f0b736f4",
+    "checkpoint/q7-tripb-h3h3-h3h4-raw-20261228": "c328b9c3147d40bb91366aecd8f37f3b655de767",
+    "checkpoint/u60a21-source-delivery-v1": "d4e26af821048d890e48db8ca135e93f30125b98",
+    "checkpoint/c7-profile-h3-repair": "d1b37d2c82d5785968f3ddf16e68b1be07207ac0",
+    "tripleA_top_reduction_receipt_ref": "81b103cf0ade79f0d16acca9b7859cc25f79089d"
+  },
+  "fetch_note": "The working clone fetch refspec covers only checkpoint/juanito-c5-c7. Other heads were read with git ls-remote and the GitHub contents/tree API.",
+  "tripleA": {
+    "root": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+    "root_is_exactly": "H1 of accepted v22_R1_H2_R1 (triple split TripleA [6,40,48] / TripleB [0,3,63])",
+    "original_internal_leaves_in_seal_script": 264,
+    "major_children_original_internal_leaves": {
+      "H1": 61,
+      "H2": 72,
+      "H3": 103,
+      "H4": 28
+    },
+    "top_reduction": {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1",
+      "accepted": true,
+      "hypotheses": 4,
+      "receipt_ref": "81b103cf0ade79f0d16acca9b7859cc25f79089d"
+    },
+    "H3_reduction": {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1",
+      "accepted": true,
+      "hypotheses": 4,
+      "receipt_ref": "81b103cf0ade79f0d16acca9b7859cc25f79089d"
+    },
+    "majors": {
+      "H1": {
+        "status": "sealed",
+        "commit": "d6e4ed88183a",
+        "file": "checkpoints/q7-derived/triplea-free-receiver/whole-H1-complete-major.json",
+        "original_internal_leaves": 61,
+        "terminal_proofs": 96,
+        "reductions": 58
+      },
+      "H2": {
+        "status": "sealed",
+        "commit": "d0da2f3d8ca9",
+        "file": "checkpoints/q7-derived/triplea-free-receiver/whole-H2-complete-major.json",
+        "original_internal_leaves": 72,
+        "terminal_proofs": 111,
+        "reductions": 55
+      },
+      "H4": {
+        "status": "sealed",
+        "commit": "28177fdd39df",
+        "file": "checkpoints/q7-derived/triplea-free-receiver/whole-H4-complete-major.json",
+        "original_internal_leaves": 28
+      },
+      "H3": {
+        "status": "not sealed; blocked only by H3.H1",
+        "seal_script_present": "checkpoints/q7-derived/triplea-free-receiver/seal-H3-major.py",
+        "required_child_seals": [
+          "hf-H3H1-complete-parent.json (ABSENT)",
+          "hf-0164-xl-j1/hf-0164-xl-complete-parent.json (present, H3.H2, 9 leaves)",
+          "H3H3-bounded/hf-H3H3-complete-parent.json (present, fa5e806f0e)",
+          "H3H4-bounded/hf-H3H4-complete-parent.json (present, 24e05de18a)"
+        ],
+        "children": {
+          "H3.H1": {
+            "status": "open, exclusive to Kai HF",
+            "receipts_present": 47,
+            "receipts_expected": 60,
+            "missing_receipts": [
+              "repair_0131_03_00",
+              "repair_0131_06_00",
+              "repair_0133_00_00",
+              "repair_0133_03_00",
+              "repair_0133_04_00",
+              "repair_0140_05_00",
+              "repair_0141_00_00",
+              "repair_0141_03_00",
+              "repair_0141_04_00",
+              "repair_0145_01_00",
+              "repair_0156_14_00",
+              "repair_0156_15_00",
+              "repair_0156_16_00"
+            ],
+            "groups": [
+              "0131",
+              "0133",
+              "0140",
+              "0141",
+              "0145",
+              "0150",
+              "0156"
+            ],
+            "claim": "48c3c4bb4d5996f9e4e24101679d331dee91bb95",
+            "note": "tripa_0150 is 4/4 receipts present; parent seal hf-H3H1-complete-parent.json is still absent"
+          },
+          "H3.H2": {
+            "status": "sealed",
+            "file": "checkpoints/q7-derived/triplea-free-receiver/hf-0164-xl-j1/hf-0164-xl-complete-parent.json",
+            "original_internal_leaves": 9
+          },
+          "H3.H3": {
+            "status": "sealed",
+            "commit": "fa5e806f0e73",
+            "original_internal_leaves": 35,
+            "terminal_proofs": 64,
+            "reductions": 43
+          },
+          "H3.H4": {
+            "status": "sealed",
+            "commit": "24e05de18acd",
+            "original_internal_leaves": 32,
+            "terminal_proofs": 71,
+            "reductions": 53,
+            "receipts": "74/74"
+          }
+        }
+      }
+    },
+    "root_seal_file": "whole-TripleA-complete-root.json ABSENT",
+    "top_seal_script_present": "checkpoints/q7-derived/triplea-free-receiver/seal-TripleA-top.py",
+    "upward_glue_missing": false,
+    "upward_chain": [
+      "264 original internal leaves -> majors H1/H2/H3/H4",
+      "accepted top reduction SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1 joins H1,H2,H3,H4",
+      "TripleA root SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1 is H1 of accepted v22_R1_H2_R1",
+      "v22_R1 joins groups H1, triples H2, geometry H3 into vseven_delivery22",
+      "accepted parent reductions vseven_delivery0, vseven_delivery2 join delivery22 into C7.H1.H2"
+    ],
+    "conclusion": "Once Kai finishes the 13 missing H3.H1 receipts, the existing seal scripts assemble H3.H1, H3 major, and the TripleA root. No intermediate Lean glue file is missing between the TripleA root and C7. The seal script records that fixed-40 original C7 credit still requires the separate outer C7 tree (TripleB, U60a21 reconciliation, ten U groups)."
+  },
+  "c7_h1_h2": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2",
+    "closed": false,
+    "children": [
+      {
+        "id": "vseven_delivery1 / V36a33 sibling of delivery2",
+        "status": "closed 5/5",
+        "owner": "already closed"
+      },
+      {
+        "id": "vseven_delivery21 U60a21 parent",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1",
+        "status": "sealed COMPLETE for the donor parent21 subtree; not original C7 credit by itself",
+        "owner": "Kai / archive delivery; do not rerun",
+        "seal": "d4e26af821048d890e48db8ca135e93f30125b98:checkpoints/q7-derived/u60a21-211-receipts-v1/U60a21-COMPLETE.json",
+        "seal_sha256": "44942931d2721e031d3ae0acb45344b584ab4205d51513339832b379a735ffc9",
+        "children": {
+          "211": "closed 239 nodes",
+          "212": "closed 223 nodes",
+          "213": "closed 215 nodes",
+          "214": "closed 2097/2097"
+        }
+      },
+      {
+        "id": "vseven_delivery22",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2",
+        "status": "open",
+        "accepted_gates": [
+          "v22_R1",
+          "v22_R1_H3",
+          "v22_R1_H1_R1",
+          "v22_R1_H1_R1_H1 V36a33",
+          "v22_R1_H2_R1"
+        ]
+      }
+    ]
+  },
+  "obligations": [
+    {
+      "obligation": "C7.H1.H2",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2",
+      "status": "open",
+      "owner": "shared",
+      "backup": "outer reductions accepted",
+      "missing": "delivery22 children listed below, plus incorporation of sealed U60a21 parent21"
+    },
+    {
+      "obligation": "vseven_delivery1",
+      "status": "closed 5/5",
+      "owner": "closed",
+      "backup": "accepted receipts",
+      "missing": null
+    },
+    {
+      "obligation": "vseven_delivery21 / U60a21 parent",
+      "status": "sealed COMPLETE subtree; accepted_original_credit false",
+      "owner": "Kai; audit only",
+      "backup": "sealed official sources on checkpoint/u60a21-source-delivery-v1; local box certificate backup already consumed",
+      "missing": "maintainer-approved identical-statement reconciliation into v22 H2 and C7.H2.H2 donor H2; fallback retarget prototype is static only and not checker-tested"
+    },
+    {
+      "obligation": "211",
+      "status": "closed",
+      "owner": "Kai; audit only",
+      "backup": "seal 98ca5d06648c",
+      "missing": null
+    },
+    {
+      "obligation": "212",
+      "status": "closed",
+      "owner": "Kai; audit only",
+      "backup": "seal 703863d7903d",
+      "missing": null
+    },
+    {
+      "obligation": "213",
+      "status": "closed",
+      "owner": "Kai; audit only",
+      "backup": "seal 6b44163cce16",
+      "missing": null
+    },
+    {
+      "obligation": "214",
+      "status": "closed 2097/2097",
+      "owner": "Kai; audit only",
+      "backup": "seal b631a48a13e5",
+      "missing": null
+    },
+    {
+      "obligation": "v22 geometry H3",
+      "status": "accepted",
+      "owner": "closed",
+      "backup": "v22_R1_H3 sha256 8fadac5645b8285504ea5edf65fdad9d7fc2adc5cec80814057a951a0def8d92",
+      "missing": null
+    },
+    {
+      "obligation": "V36a33 group in v22",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "status": "accepted whole group",
+      "owner": "closed",
+      "backup": "470493 B source sha256 c0573dff08292d8085af5fef9e1ea2f289d114f20c20773b10ef5051e36115f1",
+      "missing": null
+    },
+    {
+      "obligation": "U60a21 group in v22 (H2 of v22_R1_H1_R1)",
+      "status": "statement identical to sealed parent21; not accepted at this ID",
+      "owner": "reconciliation, not a new search",
+      "backup": "sealed parent21",
+      "missing": "identical-statement reconciliation record, or checked retarget"
+    },
+    {
+      "obligation": "TripleA",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "status": "not root-sealed; H1 H2 H4 H3.H2 H3.H3 H3.H4 sealed; H3.H1 47/60",
+      "owner": "remaining H3.H1 exclusive to Kai",
+      "backup": "accepted top reductions and child seals; local box TripleA LRAT backup exists",
+      "missing": [
+        "repair_0131_03_00",
+        "repair_0131_06_00",
+        "repair_0133_00_00",
+        "repair_0133_03_00",
+        "repair_0133_04_00",
+        "repair_0140_05_00",
+        "repair_0141_00_00",
+        "repair_0141_03_00",
+        "repair_0141_04_00",
+        "repair_0145_01_00",
+        "repair_0156_14_00",
+        "repair_0156_15_00",
+        "repair_0156_16_00"
+      ]
+    },
+    {
+      "obligation": "TripleB",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "status": "root not sealed; many major children sealed; latest 1a8c73c8 sealed H2.H4.H4 and H4.H2.H2 children",
+      "owner": "Kai; audit only",
+      "backup": "child seals under checkpoints/q7-tripleb-delivery; local box TripleB LRAT backup exists",
+      "missing": "TripleB root seal and any still-open parent joins (no whole-TripleB complete-root file)"
+    },
+    {
+      "obligation": "U20a13",
+      "base": [
+        0,
+        20,
+        40,
+        48,
+        13
+      ],
+      "configurations": 17,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U20a13-Checked/next/Seven/U20a13/",
+      "part_stub_count": 65,
+      "historical_root_node": 5181787,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U20a13-Checked.zip",
+          "sha256": "1b7c6364d1beb4be2694c5f8fc3a887d04efe542d967305185a3b476fa7fac91"
+        },
+        {
+          "path": "seven/U20a13-Input.zip",
+          "sha256": "8ebd116e42f261c5a882b86a0cbeba7d1fae7bcedc72843acebf7f2c61b5c536"
+        },
+        {
+          "path": "seven/U20a13-Packets-01.zip",
+          "sha256": "297981378a9798c885c0553338103dba110ac3f729ee3f62f0af9d420453dd40"
+        },
+        {
+          "path": "seven/U20a13-Packets-02.zip",
+          "sha256": "963a99bfef3398ba338baee4e818103d53e3580300dba1f9c0f2006ae8904931"
+        },
+        {
+          "path": "seven/U20a13-Packets-03.zip",
+          "sha256": "f09a2954487d3be0a017a6285d3fa7a0abc7d82cce539ea7fd279af82d0c5ddf"
+        },
+        {
+          "path": "seven/U20a13.lrat.gz.001",
+          "sha256": "62bcbfb3beaf1f0835fce2baa532bf9c7a2b0828ff984756cb4809c61cec3620"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U20a19",
+      "base": [
+        0,
+        20,
+        40,
+        48,
+        19
+      ],
+      "configurations": 5,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U20a19-Checked/next/Seven/U20a19/",
+      "part_stub_count": 35,
+      "historical_root_node": 2798736,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U20a19-Checked.zip",
+          "sha256": "9c3c7f6062999fe83bf819a27f1cecadcf730027f36dd3ab992a842af5e853e1"
+        },
+        {
+          "path": "seven/U20a19-Input.zip",
+          "sha256": "9db0125ef9e4ae7da43347a2b2c34b73bfbd50fd99588d1713a1ad4a8501c8d1"
+        },
+        {
+          "path": "seven/U20a19-Packets-01.zip",
+          "sha256": "b8de7c148353218dadd19210fd5d002f0f4cab9e9e3a75b5367eca57c9c56c15"
+        },
+        {
+          "path": "seven/U20a19-Packets-02.zip",
+          "sha256": "e876fb222a1b11fe503a18d59a01759ac7b0ab60ae2bdafa4476a44e06547542"
+        },
+        {
+          "path": "seven/U20a19.lrat.gz.001",
+          "sha256": "3f20a3f189629c734dadc83f45fd9cabd44da66b36846868dfd38742805f0397"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U20a25",
+      "base": [
+        0,
+        20,
+        40,
+        48,
+        25
+      ],
+      "configurations": 6,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U20a25-Checked/next/Seven/U20a25/",
+      "part_stub_count": 27,
+      "historical_root_node": 2171460,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U20a25-Checked.zip",
+          "sha256": "5a7e9ffb7d3856c8229913ed29326cc431bdc112f54a829d5435ad979701d23e"
+        },
+        {
+          "path": "seven/U20a25-Input.zip",
+          "sha256": "8088915130a4aa8fabef1dae1a54ac62cbfa1b195a0dc9d4ed358c67ae0f9315"
+        },
+        {
+          "path": "seven/U20a25-Packets-01.zip",
+          "sha256": "8a0e1a83fdd4608f910eaaab4fee61ca14acd20ef594f3843ab1610a6219de91"
+        },
+        {
+          "path": "seven/U20a25-Packets-02.zip",
+          "sha256": "1e04c9e6de4a4283050e428971c946720984953307d8e53c930ec874a0c51424"
+        },
+        {
+          "path": "seven/U20a25.lrat.gz.001",
+          "sha256": "d405d5f958be210dfd14fed65344cbac0315ed98a780255b3c38bdbb18f3cda2"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U20a7",
+      "base": [
+        0,
+        20,
+        40,
+        48,
+        7
+      ],
+      "configurations": 52,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U20a7-Checked/next/Seven/U20a7/",
+      "part_stub_count": 174,
+      "historical_root_node": 13951794,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U20a7-Checked.zip",
+          "sha256": "a5cfc4568dfd0a0fe3e2f6086c7cb32e5b727cba31050163be06502b09ef45de"
+        },
+        {
+          "path": "seven/U20a7-Input.zip",
+          "sha256": "5b75dd8335db95462e3a4f101377b727ec037d7788df427f7d0074c8f5c8a0fb"
+        },
+        {
+          "path": "seven/U20a7-Packets-01.zip",
+          "sha256": "894a5ecb7ff80a757438cb6c2bafef26ffd89c5c82d6deb63454b3baf771475b"
+        },
+        {
+          "path": "seven/U20a7-Packets-02.zip",
+          "sha256": "fef24966b90f0d38c9eb8509c3e9196e458a18951b72fab11baec918829513ee"
+        },
+        {
+          "path": "seven/U20a7-Packets-03.zip",
+          "sha256": "d3d529b396a2dab1418ef48b12ef6f94b6bca1ecd7e30cbf91e7fafbc747117d"
+        },
+        {
+          "path": "seven/U20a7-Packets-04.zip",
+          "sha256": "1c13d4abaeb332307de2d6c078813a903145f940c8c925169cbcf0efbb7386ed"
+        },
+        {
+          "path": "seven/U20a7-Packets-05.zip",
+          "sha256": "807bc3536cead3bed8b53ff523005bf77a63d9cfeaeac3e10cf8c94a9f524029"
+        },
+        {
+          "path": "seven/U20a7-Packets-06.zip",
+          "sha256": "b59f044f3d43d52022f0fab9e27b872fc51c9aeb76987030e81cc84d081d5385"
+        },
+        {
+          "path": "seven/U20a7-Packets-07.zip",
+          "sha256": "7b774c22d74fb4bed41890b49408ad6d8fe038e211b41601aee2e7a3dc6a5650"
+        },
+        {
+          "path": "seven/U20a7-Packets-08.zip",
+          "sha256": "c42a8c4d7841b5b45a5ee41fd65d6cc4627f979330c3007f9b65c8c708d9a792"
+        },
+        {
+          "path": "seven/U20a7.lrat.gz.001",
+          "sha256": "bf757bdefcb7c88f3672ab84f7dc83a36a455f1424db54b1cdee5c5e7acf6bd5"
+        },
+        {
+          "path": "seven/U20a7.lrat.gz.002",
+          "sha256": "32fdb63d66d0483b62d34df9bf23c1c42581cfe6e0b4a0e9f95658ce1f7ce067"
+        },
+        {
+          "path": "seven/U20a7.lrat.gz.003",
+          "sha256": "23e72ddb9c8b7f717637e4e54ee2ece4e87874e93344639a9d73f4a22b9aea1a"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U24a11",
+      "base": [
+        0,
+        24,
+        40,
+        48,
+        11
+      ],
+      "configurations": 3,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U24a11-Checked/next/Seven/U24a11/",
+      "part_stub_count": 38,
+      "historical_root_node": 3053783,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U24a11-Checked.zip",
+          "sha256": "315949145fa49ad59635295b1546a50a646faa4d1e2d7086ff2d2f63dff1a0f2"
+        },
+        {
+          "path": "seven/U24a11-Input.zip",
+          "sha256": "ae8693cdb4409f5f65db059271b37151929291ece49ee49bf32b2027798438d4"
+        },
+        {
+          "path": "seven/U24a11-Packets-01.zip",
+          "sha256": "df5f66b17ad92261cb64ec6e1f669d360411c00447a1aa51a9af098995367588"
+        },
+        {
+          "path": "seven/U24a11-Packets-02.zip",
+          "sha256": "80a3991f3389f9aaa39743a5bc8da9594fd0b26bd2cb8f08e88409e2584f557c"
+        },
+        {
+          "path": "seven/U24a11.lrat.gz.001",
+          "sha256": "a20509b4681a29649085481d356193abf0c96f487a2d96a132fc54d903ec3029"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U24a7",
+      "base": [
+        0,
+        24,
+        40,
+        48,
+        7
+      ],
+      "configurations": 19,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U24a7-Checked/next/Seven/U24a7/",
+      "part_stub_count": 133,
+      "historical_root_node": 10626558,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U24a7-Checked.zip",
+          "sha256": "f847dce9aaa8eeface8d2fbb5d9cecb6f5e2aff68be6eea304819674f49b333c"
+        },
+        {
+          "path": "seven/U24a7-Input.zip",
+          "sha256": "995103529c777c936c585879e4a49b60b697db58b1bba2063480e14579b29fbb"
+        },
+        {
+          "path": "seven/U24a7-Packets-01.zip",
+          "sha256": "0c39778687ffa1048d6b3a8831e03b026b9f75dd952809168c5b9de0d2670cb7"
+        },
+        {
+          "path": "seven/U24a7-Packets-02.zip",
+          "sha256": "96a8958e2500930750ca02e968a0af6690301351c3adca8b5bd9a898d567070e"
+        },
+        {
+          "path": "seven/U24a7-Packets-03.zip",
+          "sha256": "e6bfd1cffaf561a6f92219bdb6e91aab64ada250ad827d611e32c356804a445e"
+        },
+        {
+          "path": "seven/U24a7-Packets-04.zip",
+          "sha256": "60c7db707da91dc1aaab05a969ae484d19dafcad19012c6307504633ce5786a3"
+        },
+        {
+          "path": "seven/U24a7-Packets-05.zip",
+          "sha256": "a358787e098db2a84570f28bef9f5ee29e02227f9436e645150b2f04e53fa567"
+        },
+        {
+          "path": "seven/U24a7-Packets-06.zip",
+          "sha256": "858848dbb3d11016505137da92bf1f9f388435a80b3fdfb3317a8a8f6d6a125e"
+        },
+        {
+          "path": "seven/U24a7.lrat.gz.001",
+          "sha256": "36f888b22d432ce7c9ff8365b2633f96f536472e96f534994cd193e2ada9ee20"
+        },
+        {
+          "path": "seven/U24a7.lrat.gz.002",
+          "sha256": "ada64803101f9a92603a8bb38bd32df79f5ce9ff03698649e97a2592c1fbaf66"
+        },
+        {
+          "path": "seven/U24a7.lrat.gz.003",
+          "sha256": "baf8aadf9e45b648b8cf9edeaafab63a1acd85d0040a21ea53f087e49708d779"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U24a9",
+      "base": [
+        0,
+        24,
+        40,
+        48,
+        9
+      ],
+      "configurations": 11,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U24a9-Checked/next/Seven/U24a9/",
+      "part_stub_count": 58,
+      "historical_root_node": 4638878,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U24a9-Checked.zip",
+          "sha256": "8465d3228231a6a030b86bea0b26af870fceff17abbf71c4b6b3c074150f9e19"
+        },
+        {
+          "path": "seven/U24a9-Input.zip",
+          "sha256": "89ff1157fceba504a17c36473fda058128d321c89fd1cf07fe8c3cf201acac9c"
+        },
+        {
+          "path": "seven/U24a9-Packets-01.zip",
+          "sha256": "35e16c7693b36ad83f406c24af043a075a5b942d0580fc6b3cd7f75beb2b1d8e"
+        },
+        {
+          "path": "seven/U24a9-Packets-02.zip",
+          "sha256": "2b9ad994b8de7996925addc43bd0a8e7781342cfe18551251ac5b12b3472ebff"
+        },
+        {
+          "path": "seven/U24a9-Packets-03.zip",
+          "sha256": "c5a8cfc9ee7e4828eb80e42d1b15b3a28a0e808698060a8acd46f5aa2acbe283"
+        },
+        {
+          "path": "seven/U24a9.lrat.gz.001",
+          "sha256": "0268f7ac88c80dece3ea5ec706c7188e7e4f39cc5b10724512024a671fb5eecf"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U36a13",
+      "base": [
+        0,
+        36,
+        40,
+        48,
+        13
+      ],
+      "configurations": 11,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U36a13-Checked/next/Seven/U36a13/",
+      "part_stub_count": 143,
+      "historical_root_node": 11449744,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U36a13-Checked.zip",
+          "sha256": "2ffc306ee7182130a8316e59ec9c530b68b1ca47018c61c48ac2bad29958cc88"
+        },
+        {
+          "path": "seven/U36a13-Input.zip",
+          "sha256": "cd1981d1936f45a6c008d89cf321518f0b5051334e87441a5d2451efa89301bb"
+        },
+        {
+          "path": "seven/U36a13-Packets-01.zip",
+          "sha256": "a66b9dc8060923e83a5816adfa4dfd13047b4b68c0deb3a977c6270eea608338"
+        },
+        {
+          "path": "seven/U36a13-Packets-02.zip",
+          "sha256": "cd1cad09f11a6fc954b712989159e6040f1f22f397651545b505830677521f42"
+        },
+        {
+          "path": "seven/U36a13-Packets-03.zip",
+          "sha256": "cec3a4c304e072ddae2a252b389b31ee229e2b6aaa30209ef91d02f9be10d00e"
+        },
+        {
+          "path": "seven/U36a13-Packets-04.zip",
+          "sha256": "e2b629622421b52d40c496c47ca32ac448a176b0eeab1b52a7d3a24996a5ff0d"
+        },
+        {
+          "path": "seven/U36a13-Packets-05.zip",
+          "sha256": "d9fa57248667292092e3e47e992fe569fa2e7e31f226865917d1385cf86be5de"
+        },
+        {
+          "path": "seven/U36a13-Packets-06.zip",
+          "sha256": "a67df5b0912d2757498b40687878a4f0252f1e98e27f19e20d22d8422bc1bd54"
+        },
+        {
+          "path": "seven/U36a13-Packets-07.zip",
+          "sha256": "65d4da7a5974a7e8f2364290f535b9099b26bffb40f20981da4ed9897fe522a0"
+        },
+        {
+          "path": "seven/U36a13.lrat.gz.001",
+          "sha256": "d0f8a162c366b835f99642eaf88ec863c7db31ef6ed377efd87744e2998d175f"
+        },
+        {
+          "path": "seven/U36a13.lrat.gz.002",
+          "sha256": "d4e5880f2c8e1d796852a3b66713e7bd4280f9e4fa1214eb2b4cc1116b63c3e0"
+        },
+        {
+          "path": "seven/U36a13.lrat.gz.003",
+          "sha256": "16f0ff11209a678ee90bfe7d104af54d4685653c9c720907df4a44e849831367"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U36a7",
+      "base": [
+        0,
+        36,
+        40,
+        48,
+        7
+      ],
+      "configurations": 25,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U36a7-Checked/next/Seven/U36a7/",
+      "part_stub_count": 217,
+      "historical_root_node": 17399724,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U36a7-Checked.zip",
+          "sha256": "c1ceacfc4869d5a7b58ca4a6c61a6848c58e9e466feb89c0b29e23ec0895196d"
+        },
+        {
+          "path": "seven/U36a7-Input.zip",
+          "sha256": "b0ea8a1538895b23e307b3f4259a5a964d749e8a177f16a7fba5d55a3dddb8ad"
+        },
+        {
+          "path": "seven/U36a7-Packets-01.zip",
+          "sha256": "99d13755e5f5ee1fdcc93402b500b9bd307cfec1a829a3bd8aaa43bb5e85e29f"
+        },
+        {
+          "path": "seven/U36a7-Packets-02.zip",
+          "sha256": "e3fc0421a8f4b65afbc7bd345a26edff3d144499213f57c76ca011f3161745da"
+        },
+        {
+          "path": "seven/U36a7-Packets-03.zip",
+          "sha256": "3781c09b1a6e210216892c51419b62f333bc7ed865f5711892d0bd95c46cea0d"
+        },
+        {
+          "path": "seven/U36a7-Packets-04.zip",
+          "sha256": "8b75d354c6631558c9af98b9de263e536d244bc7c9de2cb79e7b99bd89a73f2c"
+        },
+        {
+          "path": "seven/U36a7-Packets-05.zip",
+          "sha256": "5b1754c5cd78b89b5d3e35af8da027ab765338e05500cacdc4a2d494732e89ba"
+        },
+        {
+          "path": "seven/U36a7-Packets-06.zip",
+          "sha256": "173f87f31c4596f93cd7140c473a1f9e453303e9e2c02a340e0a69b915f2f77f"
+        },
+        {
+          "path": "seven/U36a7-Packets-07.zip",
+          "sha256": "672a06985f0a31916a2b526232f4c061497ead5b506956d564bc67572db8dc60"
+        },
+        {
+          "path": "seven/U36a7-Packets-08.zip",
+          "sha256": "971b0a4ba1c205e064db7730a28c2ea429a49c29c9b89dd1181ace6e91f7258e"
+        },
+        {
+          "path": "seven/U36a7-Packets-09.zip",
+          "sha256": "cef11c0dd1f380969b0743984b409425375dc0182df88d51726747cb81f76e7a"
+        },
+        {
+          "path": "seven/U36a7-Packets-10.zip",
+          "sha256": "8bcda96303008a3861c80dd666ac7b73d91607684f5852a12fe138a0a5ec4d31"
+        },
+        {
+          "path": "seven/U36a7.lrat.gz.001",
+          "sha256": "77f5eceb9dcd7a5b6c5b33dca9dcd65e3b375041c9f70b056e683390654c3a49"
+        },
+        {
+          "path": "seven/U36a7.lrat.gz.002",
+          "sha256": "dd4d351b4a03a06dfbaeb2f3ec063df084c97122aee2fa659d548199409309ef"
+        },
+        {
+          "path": "seven/U36a7.lrat.gz.003",
+          "sha256": "05b5b493c45c5098880e78811dd3bbecf12453c994ba7e159822c88b15c4aa56"
+        },
+        {
+          "path": "seven/U36a7.lrat.gz.004",
+          "sha256": "6fd0e7a2ad81f01661764fda1b8d286ce14ecd863c1fd2fd6ec66024cbdf61c6"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "U60a7",
+      "base": [
+        0,
+        60,
+        12,
+        48,
+        7
+      ],
+      "configurations": 12,
+      "status": "pending U; historical modular proof stubs in Git, not OMA-admissible",
+      "owner": "not exclusively assigned in the audited TripleA claims",
+      "git_source": "src/seven/U60a7-Checked/next/Seven/U60a7/",
+      "part_stub_count": 38,
+      "historical_root_node": 3036628,
+      "backup": "none located on the box or in Git",
+      "missing_archives": [
+        {
+          "path": "seven/U60a7-Checked.zip",
+          "sha256": "6c5d17f54ebec462fd9242cdb596daf9c53ce83c70716423ef85497b4c80cc4d"
+        },
+        {
+          "path": "seven/U60a7-Input.zip",
+          "sha256": "a6a2a1631e2e5d9c85658ae0ad90f6e0f69505f3697993ae2f53aa0e000b7f93"
+        },
+        {
+          "path": "seven/U60a7-Packets-01.zip",
+          "sha256": "b60d6094432cb5c34398de21de9f62e0d09f66e5189df1ae7b856696cb88bb8e"
+        },
+        {
+          "path": "seven/U60a7-Packets-02.zip",
+          "sha256": "429575ad37aa4cea784c2a59b55de755082fa53b03d21dae65a2d244e7020a5d"
+        },
+        {
+          "path": "seven/U60a7.lrat.gz.001",
+          "sha256": "d290293ab38c4f16e39c5458b6a4cd64b14b1f01db3000c883431835606f2089"
+        }
+      ],
+      "lean_limit": "historical Roots.lean files exceed 524288 B and Part files use run_cmd, so they cannot be submitted as-is"
+    },
+    {
+      "obligation": "C7.H2.H2",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2",
+      "status": "open",
+      "owner": "shared",
+      "backup": "H3 coverage accepted at receipt 0ea0568963cb; V36a33 whole donor accepted",
+      "missing": "donor groups U60a21 + ten U groups, and both tight triples, then parent joins"
+    },
+    {
+      "obligation": "C7.H2.H2 H3 coverage",
+      "status": "accepted",
+      "owner": "closed",
+      "backup": "receipt commit 0ea0568963cbf1876b9dda0bfa7f855c8338f69f; source sha256 6a233b06ce1367680f93dd2e7cb57f3aadc5815bd5cc8c44f1e85fa24bb44863",
+      "missing": null
+    },
+    {
+      "obligation": "C7.H2.H2 V36a33",
+      "status": "accepted whole-group donor",
+      "owner": "closed",
+      "backup": "receipt commit 9eaf3500b42250e6ffc8eaa2073ad75d13aa5498",
+      "missing": null
+    },
+    {
+      "obligation": "C7.H2.H2 U60a21 donor",
+      "status": "statement byte-identical to sealed parent21; not accepted at this ID",
+      "owner": "reconciliation",
+      "backup": "sealed parent21; statement sha256 7a9d378f6a4529973da6d4805a1c18c90c2a2f40940c23238759c2fc217ed957",
+      "missing": "identical-statement reconciliation or checked retarget"
+    },
+    {
+      "obligation": "C7.H2.H2 TripleA [6,40,48]",
+      "status": "statement byte-identical to C7.H1.H2 TripleA",
+      "statement_sha256": "77d0b75cc90f0aa68d18c19bd3a398e6049794f9ce768fb8d7fe73df0832b6b9",
+      "owner": "depends on TripleA closure plus reconciliation",
+      "backup": "same as TripleA",
+      "missing": "TripleA root seal, then identical-statement reconciliation"
+    },
+    {
+      "obligation": "C7.H2.H2 TripleB [0,3,63]",
+      "status": "statement byte-identical to C7.H1.H2 TripleB",
+      "statement_sha256": "0eaf0af6bdb045e0614e4d9718bae9e56890fd2772edac3200c6de6a5b484290",
+      "owner": "Kai TripleB plus reconciliation",
+      "backup": "TripleB child seals; local box LRAT backup",
+      "missing": "TripleB root seal, then identical-statement reconciliation"
+    },
+    {
+      "obligation": "C7.H2.H2 ten U groups",
+      "status": "same ten pending U groups; bucket statement byte-identical to v22 H3 of the group split",
+      "statement_sha256": "07d9390ec4cfc208",
+      "owner": "same as ten U groups",
+      "backup": "none located",
+      "missing": "the external archives listed per group"
+    }
+  ],
+  "certificate_search": {
+    "searched": [
+      "box workspace snake-in-the-box-q7",
+      "box workspace",
+      "/tmp",
+      "agent store",
+      "Git object names across fetched remotes",
+      "GitHub release q7-checkpoints-v1"
+    ],
+    "release_assets": 0,
+    "u_group_replay_archives_found": false,
+    "historical_u_sources_in_git": "src/seven/U*-Checked Lean stubs; every Part file is a run_cmd loader of external parts/NNN; parts payloads are not in Git",
+    "local_tripleA_lrat_backup": {
+      "present": true,
+      "bytes": 29672256,
+      "lines": 174521,
+      "sha256": "c24f73e945eb697bab2ec5fee410ad426f36d84cbb3a6f49c788ff93a32f3ed0",
+      "note": "local box certificate backup; not required for the remaining H3.H1 receipts, which are already emitted and being checked by Kai"
+    },
+    "local_tripleB_lrat_backup": {
+      "present": true,
+      "bytes": 82391563,
+      "lines": 433963,
+      "sha256": "0aec59cd74bdb9d2c73d27b1ebeac032bbe77368db7f232ed8c6af76bfc3aabe",
+      "note": "local box certificate backup; TripleB remains Kai-owned and was not rechecked"
+    },
+    "local_u60a21_backup": "local box certificate backup exists and was already used for the sealed U60a21 parent; contents not published"
+  },
+  "next_steps": [
+    "Do not run any TripleA leaf. Wait for Kai to publish the 13 missing H3.H1 receipts and hf-H3H1-complete-parent.json on checkpoint/q7-triplea-free-receiver.",
+    "Then run the already published seal-H3-major.py and seal-TripleA-top.py against that receipt set. They assemble existing receipts only.",
+    "The TripleA root is already the H1 premise of accepted v22_R1_H2_R1. No new glue source is required.",
+    "For U60a21 inside vseven_delivery22 and inside C7.H2.H2: obtain maintainer-approved identical-statement reconciliation of the sealed parent21, or, if required, lint and check the source-only retarget prototype. Do not rerun 211/212/213/214.",
+    "For the ten U groups: supply the external archives named in manifests/available.sha256 (Checked/Input/Packets/LRAT). They are absent from Git, from this box, and from the GitHub release. After SHA verification, emit compact source-only group packages under the 524288 B limit. No new SAT search.",
+    "TripleB root is not sealed. Leave it to Kai. Its statement is byte-identical between C7.H1.H2 and C7.H2.H2.",
+    "C7.H2.H2: H3 coverage and V36a33 are accepted. Remaining are the same donor groups and the two tight triples, reusable by identical statement once proved on the C7.H1.H2 side, subject to the same reconciliation rule."
+  ]
+}
