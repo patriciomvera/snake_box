@@ -1,0 +1,93 @@
+name: Q7 Square5 exact sole root32 parent closure
+on:
+  push:
+    branches: [checkpoint/c5-321-independent-seal]
+    paths: [".github/workflows/q7-c5-independent-parent32.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable source and exact stage
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 3d36e5cea1cfb24ff1f07e0e1c8bde1031fc31fc
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 9a6d2e566da5230b7e53b855c2f1057fccb92185
+          path: stage-pack
+          sparse-checkout: checkpoints/q7-derived/c5-square-closure-audit/root32-parent-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Stage one exact candidate and verify every source pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 3d36e5cea1cfb24ff1f07e0e1c8bde1031fc31fc
+          test "$(git -C stage-pack rev-parse HEAD)" = 9a6d2e566da5230b7e53b855c2f1057fccb92185
+          echo '66f5e0753c29732b7c8ae3e462d715a2745139c8cdf4b05db4c850775dbfb31a  source-pack/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          STAGE="$PWD/stage-pack/checkpoints/q7-derived/c5-square-closure-audit/root32-parent-stage"
+          echo 'bce35753af9ba7f69166f3416f8edd583c1c4eb72ac3acbe6948f08539dcdfb0  '"$STAGE/STAGE.json" | sha256sum -c -
+          PKG="$RUNNER_TEMP/parent32-pkg"
+          export STAGE PKG
+          python3 - <<'PY'
+          import json,pathlib,shutil,hashlib,os
+          p=pathlib.Path(os.environ['PKG']);p.mkdir()
+          stage=pathlib.Path(os.environ['STAGE'])
+          m=json.loads((stage/'STAGE.json').read_text())
+          src=pathlib.Path('source-pack/pkg')
+          for f,h in m['selectedSourceSHA'].items():
+              b=(src/f).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==h
+              out=p/f;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(b)
+          for f,k in [('cases.json','casesSHA'),('shards.json','shardsSHA'),('SHA256SUMS','packageSHA'),('run-warm-parent32.sh','runnerSHA')]:
+              b=(stage/f).read_bytes();assert hashlib.sha256(b).hexdigest()==m[k];(p/f).write_bytes(b)
+          assert list(json.loads((p/'cases.json').read_text()))==['square5_delivery32']
+          PY
+          (cd "$PKG"; sha256sum -c SHA256SUMS)
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "WORK=$RUNNER_TEMP/q7-parent32-complete" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm untouched official checker one parent32
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-warm-parent32.sh" "$PKG" "$WORK" 32parent-01
+      - name: Preserve exact raw parent32 receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c5-independent-parent32-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-parent32-complete/*.log
+            ${{ runner.temp }}/q7-parent32-complete/keys.txt
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/*.log
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-parent32-complete/receipts/*/tests/candidate
+            ${{ runner.temp }}/parent32-pkg/SHA256SUMS
+            ${{ runner.temp }}/parent32-pkg/cases.json
+            ${{ runner.temp }}/parent32-pkg/shards.json
+            stage-pack/checkpoints/q7-derived/c5-square-closure-audit/root32-parent-stage/STAGE.json
