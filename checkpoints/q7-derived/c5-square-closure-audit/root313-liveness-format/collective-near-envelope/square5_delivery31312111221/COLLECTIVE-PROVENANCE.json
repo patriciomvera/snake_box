@@ -1,0 +1,119 @@
+{
+  "originalResolutionOps": 36685,
+  "uniqueResolutionOps": 30297,
+  "commonPredecessorsOmitted": 6388,
+  "rootClauses": 1504,
+  "stores": 4017,
+  "loads": 3284,
+  "omittedStores": 26280,
+  "maxLive": 774,
+  "maxSlot": 4094,
+  "tokens": 37598,
+  "groups": 40,
+  "exactAllMasks": true,
+  "independentReplay": true,
+  "sourceSHA": "7c853b3e255d722fdfa46c18680bded8bb043f889ef9747515c4163d99d5a9f7",
+  "bytes": 389955,
+  "baselinePackedSHA": "72f46ddae1e801eb46c54b7412e692b0f96f845b4391d2e49e500c4f85f8962f",
+  "baselinePackedBytes": 444000,
+  "originalRoot": "square5_delivery31312111221",
+  "originalOldNodes": [
+    "square5_delivery31312111221111",
+    "square5_delivery31312111221112",
+    "square5_delivery3131211122111",
+    "square5_delivery3131211122112",
+    "square5_delivery313121112211",
+    "square5_delivery313121112212",
+    "square5_delivery31312111221"
+  ],
+  "leafMembershipAudit": [
+    {
+      "key": "square5_delivery31312111221111",
+      "mask": "2200020000400002000000000800400001000000008020020000000000000000",
+      "slot": 899,
+      "exactPreviousFinalExpression": "(neg 32 ||| neg 38 ||| neg 43 ||| pos 60 ||| pos 71 ||| neg 77 ||| neg 96 ||| pos 107 ||| neg 116 ||| neg 124 ||| neg 126)",
+      "oldReplayDeclarationSHA": "29b0fc708b9b23278fff7890eb943bedb6d71b27d9e667cc77fd6814954d6f03",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery31312111221112",
+      "mask": "2200010000400002000000000800400001000000008020020000000000000000",
+      "slot": 1297,
+      "exactPreviousFinalExpression": "(neg 32 ||| neg 38 ||| neg 43 ||| pos 60 ||| pos 71 ||| neg 77 ||| neg 96 ||| pos 107 ||| pos 116 ||| neg 124 ||| neg 126)",
+      "oldReplayDeclarationSHA": "ccbb711ee6f17dd0d8e40145de1d0507915a2a5d9078f6b9f9d9b454370b070d",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery3131211122112",
+      "mask": "10000000000000000",
+      "slot": 734,
+      "exactPreviousFinalExpression": "(pos 32)",
+      "oldReplayDeclarationSHA": "d36d47e4564e2b8442b7a1137a9192cd537557b5c90be7eef3f9bdfb6bd950eb",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery313121112212",
+      "mask": "2100000000400002000000000800400001000000008020000000000000000000",
+      "slot": 1227,
+      "exactPreviousFinalExpression": "(neg 38 ||| neg 43 ||| pos 60 ||| pos 71 ||| neg 77 ||| neg 96 ||| pos 107 ||| pos 124 ||| neg 126)",
+      "oldReplayDeclarationSHA": "5142601825f0d28b42ad7904da387048e52e3746eefff29896aa8de5adf65c89",
+      "membershipSetContains": true
+    }
+  ],
+  "identicalParentMains": true,
+  "identicalFinalOMAStatement": true,
+  "sourceOnly": true,
+  "checkerPending": true,
+  "within512KiB": true,
+  "outputs": [
+    {
+      "key": "square5_delivery31312111221111",
+      "final": "n10586",
+      "mask": "2200020000400002000000000800400001000000008020020000000000000000",
+      "oldOps": 10587,
+      "slot": 899
+    },
+    {
+      "key": "square5_delivery31312111221112",
+      "final": "n27128",
+      "mask": "2200010000400002000000000800400001000000008020020000000000000000",
+      "oldOps": 21355,
+      "slot": 1297
+    },
+    {
+      "key": "square5_delivery3131211122112",
+      "final": "r1448",
+      "mask": "10000000000000000",
+      "oldOps": 0,
+      "slot": 734
+    },
+    {
+      "key": "square5_delivery313121112212",
+      "final": "n30374",
+      "mask": "2100000000400002000000000800400001000000008020000000000000000000",
+      "oldOps": 4743,
+      "slot": 1227
+    }
+  ],
+  "physicalSignature": "private theorem link {f : Nat → Bool} (m : CertH5.Model f) (extraU0 : Valid f (neg 56)) (extraU1 : Valid f (neg 48)) (extraU2 : Valid f (pos 38)) (extraU3 : Valid f (neg 8)) :\n    Replay.Claims f s0 :=",
+  "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root313-liveness-format/collective-near-envelope/square5_delivery31312111221/proof.lean",
+  "sourceBlob": "b8fddb44c316e4c3ea04dcca539fc454bfef5e75",
+  "originalTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+  "orderedAncestorInputs": [
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean"
+  ],
+  "originalReductionSHA": "a9b5b2a04fccfbbd20c9414596a1beccdd1128414213d164bbf7805a72a2b5a1",
+  "priorScopeCount": 3
+}
