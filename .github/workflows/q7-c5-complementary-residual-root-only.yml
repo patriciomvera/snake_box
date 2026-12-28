@@ -1,0 +1,55 @@
+name: Q7 P40331 complementary remaining twelve root-only
+on:
+  push:
+    branches: [checkpoint/c5-p40331-complementary-full-residual]
+    paths: [".github/workflows/q7-c5-complementary-residual-root-only.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: ["G021ComplementaryRoots","G022ComplementaryRoots"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 77f0213e66038041cc2c914d86e313f04674c6ee
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" == G021ComplementaryRoots || "$GROUP" == G022ComplementaryRoots ]]
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/e472912e66e44e3853ddcbc236152b63b6f5ffa5/verify-complementary-residual-roots-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo '30e7cfcd5da1593b8fd7334a035eee57ede01e505540436f548f6a971b16a19d  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/COMPLEMENTARY-RESIDUAL-SHA256SUMS
+            source-pack/cases-complementary-residual.json
