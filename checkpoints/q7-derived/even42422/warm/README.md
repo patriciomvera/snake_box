@@ -33,3 +33,12 @@ cmp regenerated.lean 42422313112.lean
 ```
 
 [Job 161354087011](https://github.com/patriciomvera/snake_box/actions/runs/52179742838/job/161354087011) completed the whole 42422312 subtree. All sixteen raw receipt sets validate against the pinned graph.
+
+[Run 52190714157](https://github.com/patriciomvera/snake_box/actions/runs/52190714157) uses resume.sh at 53b5bc9f0fc47900caa58cd53df1c7832fd3cf8d. It excludes every accepted sibling. The resume field binds the alternative terminal and its recomputed ordered chain to the base graph. Only an actual matching receipt can move this key into evidence.
+
+[Job 161354086961](https://github.com/patriciomvera/snake_box/actions/runs/52179742838/job/161354086961) passed all 42422314 obligations except 42422314112 and 42422314121. Both hit the 1,800 second Lean timeout. The two exact alternative source files below passed static target lint. Neither has a kernel verdict. They use the same splice.py method. For the larger proof, the generator also removes redundant root-term parentheses and whitespace.
+
+| Key | Original SHA-256 | Alternative SHA-256 |
+|---|---|---|
+| 42422314112 | 88124d6c8a81ac17b37f5894b24f129046e82c87e5062a0c698e3d05a848a2df | 922e87fcfc722da7510e92f25f177dec7d8d431dd46548e4cc4b98532ed28710 |
+| 42422314121 | 282ed0acf8cfc57a86deb0200cec4d22d883fd977c895e99102c546a15b21135 | d76376955b53b4bdf5786a3153f081406f19e8ba35e9afa273c18283fa0a6b1c |

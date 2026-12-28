@@ -73,6 +73,8 @@ def cut(s):
  term=f'(init4 good) p{z} ok{z}'
  assert out.count(term)==1
  out=out.replace(term,f'(splice4 (n:=217) (p:=fstP) (a:=cutA) (depth:={depth}) (init4 good) fstOK) p{z} ok{z}')
+ if len(out.encode())>524288:
+  out=re.sub(r'(?m)^  have (Z\d+) := \((m\.\w+ .* \(by decide\))\)$',lambda m:'  have '+m[1]+':='+m[2].replace(', ',','),out)
  print(len(out.encode()),len(table),i,len(h),l)
  return out
 

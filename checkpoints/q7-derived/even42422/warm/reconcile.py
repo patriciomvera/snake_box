@@ -82,12 +82,23 @@ for r,groups in plan.items():
   assert k not in schedule and k not in ev
   schedule[k]=jobs[r]
 assert len(schedule)==71
-raw={}
-for r,job in jobs.items():
+resume=dict(workflow='8a736b3be37ccfe39c543576eb209d48287b88c5',run=52190714157,job=161389519265,keys=plan['42422313'][4:])
+assert sha((here/'resume.sh').read_bytes())=='e124056f8b58b6310d11ff3a7332b5aca719ae8b399dcadbb0cef6d053a11254'
+for r,job in [*jobs.items(),('42422313',resume['job'])]:
+ retry=job==resume['job']
+ if retry:
+  assert resume['keys']==[g for g in plan[r] if g.removeprefix(prefix) not in ev]
+  k='42422313112'
+  assert resume['keys'][0]==prefix+k and not nodes[k]['subgoals']
+  h=sha((here/(k+'.lean')).read_bytes())
+  assert h=='b13509b1505ad90026e09133edb6422193153769f3c6e80fb124d4e86def01ac'
+  resume['replacement']=dict(key=k,base=nodes[k]['sha256'],source_sha256=h,ordered_chain_sha256=sha(bytes.fromhex(chain[k[:-1]]+h)))
+  nodes[k]['sha256']=h
+  for g in resume['keys']:schedule[g.removeprefix(prefix)]=job
  path=here/(str(job)+'.json')
  if not path.exists():continue
  records=json.loads(path.read_bytes())
- assert set(records)==set(plan[r])
+ assert set(records)==set(resume['keys'] if retry else plan[r])
  for g,d in records.items():
   k=g.removeprefix(prefix);v=nodes[k]
   assert d['lineage']==[v['sha256']]+[files[p] for p in v['inputs']]
@@ -108,7 +119,7 @@ for r,job in jobs.items():
   assert b['tests/identifier'].decode().strip()==Path(v['file']).stem
   assert b'Client exit 0' in b['check.log']
   assert k not in ev and schedule[k]==job
-  ev[k]=['warm',52179742838,job,sha(b['verdict.json']),sha(b['checked.sha256'])]
+  ev[k]=['warm',resume['run'] if retry else 52179742838,job,sha(b['verdict.json']),sha(b['checked.sha256'])]
 
 def children(k):
  return [('' if k=='0' else k)+str(j+1) for j in range(nodes[k]['subgoals'])]
@@ -124,5 +135,5 @@ assert n==len(nodes) and a==len(ev)
 def frontier(k):
  if k not in ev:return [k]
  return [g for c in children(k) for g in frontier(c)]
-print(json.dumps(dict(original='C4.H2.H1',graph_sha256=digest,source_pin=src,checker=pin,supplement=ref,emergency_pin='04dd3487b7604677197bdd980a3e6db960f1a68a',run=52179742838,workflow='1ac95ec5af6f1edd0c61108ffa5f2f71abc0e1a2',jobs=jobs,summary=summary,unresolved_frontier=frontier('0'),evidence=ev),sort_keys=True,separators=(',',':')))
+print(json.dumps(dict(original='C4.H2.H1',graph_sha256=digest,source_pin=src,checker=pin,supplement=ref,emergency_pin='04dd3487b7604677197bdd980a3e6db960f1a68a',run=52179742838,workflow='1ac95ec5af6f1edd0c61108ffa5f2f71abc0e1a2',jobs=jobs,resume=resume,summary=summary,unresolved_frontier=frontier('0'),evidence=ev),sort_keys=True,separators=(',',':')))
 
