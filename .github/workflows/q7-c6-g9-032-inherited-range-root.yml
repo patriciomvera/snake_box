@@ -1,0 +1,44 @@
+name: Q7 C6 G9 exact inherited four-range root
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g9-032-inherited-range-root.yml']
+permissions:
+  contents: read
+jobs:
+  range_root:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ace220e13594ac77feef43b7ad8b5caf9ee7fb82
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G9-032-inherited-range4-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and actual indexed parent receipts
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-032-inherited-range4-ready'
+          test "$(sha256sum run-range-root.sh | cut -d' ' -f1)" = 92c43b8352ad0dee3fb7d6d682bee4987e4aabfe8dcf4892170218716673dcfb
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = d3f397394fd011fc4f44ac5af752a8ed7d7a16aefbe44ce0bc99a15aff67604b
+          sha256sum --quiet -c SHA256SUMS
+          bash run-range-root.sh --plan g9_032_inherited_range_root
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official range-root checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-032-inherited-range4-ready/run-range-root.sh' --run g9_032_inherited_range_root
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-032-range-root-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/check.log
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/lint.log
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/g9_032_inherited_range_root/tests/identifier
+          if-no-files-found: error
