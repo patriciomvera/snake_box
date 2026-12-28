@@ -3388,9 +3388,10 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
   classical
   intro z w d h
   obtain ⟨w',d',hs,hcross,sub⟩ := C6Projection.sheetZ z w d h
-  intro c hc
-  simp only [List.mem_cons,List.not_mem_nil,or_false] at hc
-  rcases hc with rfl
+  intro f c hc
+  change c ∈ ([[-188,-191]] : List (List Int)) at hc
+  have hc' : c = ([-188,-191] : List Int) := List.mem_singleton.mp hc
+  subst c
   · let r : DonorSeed.Rule := (.endpt 62 59)
     have hr := DonorSeed.Rule.sound hs hcross sub (by decide) (by decide) rfl r (by decide +kernel)
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x820000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 at hr

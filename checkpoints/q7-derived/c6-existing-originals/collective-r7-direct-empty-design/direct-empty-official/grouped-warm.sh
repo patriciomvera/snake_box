@@ -4,7 +4,7 @@ export LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 num="${1:?group index}"
 [[ "$num" =~ ^[0-2]$ ]] || exit 64
 mapfile -t groups < <(python3 -I -c 'import json,sys;print(*json.load(open("groups.json"))[int(sys.argv[1])],sep="\n")' "$num")
-test "${#groups[@]}" -ge 2
+test "${#groups[@]}" = 1
 work="$WORK"
 clean_generated() {
   local fc="$work/FC" save

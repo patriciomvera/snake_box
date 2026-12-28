@@ -1,5 +1,1 @@
-Exact alternative R3 of the full R7 donor parent, unchanged accepted R1 remains intact. Genuine H1 learned52 physical membership and H2 one actual physical root endpoint clause; exact 81 archived resolution steps to empty in theorem-only helper. Full archived proof is only570 distinct resolutions larger than collective32 (all collective32 dependencies are already inside the full refutation), avoiding the 103 residual membership claims of R2. This design has pinned static lint only; donor52 bank is unresolved and no official run activated. Root terminal uses exact previously validated typed model header. No checker changes, new search or private banks.
-
-Exact pure theorem-only suffix stock Lean4.33.1 kernel passed in9.338s, only permitted three axioms; actual R3 official source and physical root proof remain not kernel checked. Earlier bank remains open.
-
-Explicit physical f elaboration correction applied after accepted R2 root and its cut inference failure. Pure logical helper untouched, root proof unchanged, source/ordered ancestor pins updated. No official activation.
+Exact H2-only singleton membership normalization correction. Already accepted direct R3 remains byte-identical ancestor and is never selected. No mathematical change, no new search. Only H2 candidate is run; earlier52 bank still open.

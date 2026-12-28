@@ -1,0 +1,23 @@
+{
+  "old": "3c605e34020f0fc3eb07dac4d03f2365fce3021cecbee85db53a57631d92eeaa",
+  "new": "3021f99ba9de2503131e0f6a439c18225955359d216ad9642fd9fcab2d08bb5b",
+  "bytes": 229277,
+  "actual_accepted_root": "3c5f2375196ad81a56b445635a26eefd394e615012b5254a4155c93adf5907f1",
+  "actual_previous_run": 52197525234,
+  "previous_error": "OMASubmission_7031.lean:3392:2: simp made no progress",
+  "exact_edit": [
+    "  simp only [List.mem_cons,List.not_mem_nil,or_false] at hc\n  rcases hc with rfl\n",
+    "  change c \u2208 ([[-188,-191]] : List (List Int)) at hc\n  have hc' : c = ([-188,-191] : List Int) := List.mem_singleton.mp hc\n  subst c\n"
+  ],
+  "stock_check": "Explicit singleton change + List.mem_singleton.mp + subst and witness change passed Lean4.33.1, propext Quot.sound",
+  "actual_stock_full_theorem": "exactSingletonRoot",
+  "stock_full_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "stock_full_log_sha": "c773e9d647a922452401ef0e049254cd456fdddaa07a1e663ba4cb0ef7f10efb",
+  "stock_scope": "Existing public physical model + exact H2 Prop + exact corrected proof body",
+  "stock_first_error": "intro c hc selected local f binder; c : Nat \u2192 Prop",
+  "actual_edit": "intro f c hc; explicit membership change, List.mem_singleton.mp, subst c"
+}
