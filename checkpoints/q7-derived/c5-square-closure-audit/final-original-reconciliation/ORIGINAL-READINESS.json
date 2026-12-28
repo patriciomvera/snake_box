@@ -1,0 +1,84 @@
+{
+  "schema": "q7.C5.H2.H2.final-original-closure-readiness.v1",
+  "original": "C5.H2.H2",
+  "exactTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "root0": {
+    "sourceSHA": "f64c02bf333d46f320ac13f3db3fcb1da2b0907541db66bde9575783a41d462d",
+    "receiptStatus": "exact accepted historical raw, no rerun",
+    "children": [
+      {
+        "key": "square5_delivery1",
+        "type": "geometry",
+        "sourceSHA": "2c31a228b4b880ef8710634caa457b80a36749f2bd16f5ba9abb752a68abfc4b",
+        "closed": true
+      },
+      {
+        "key": "square5_delivery2",
+        "type": "port21",
+        "sourceSHA": "a75dd9c42979c8bdd179d48a5a9cc3e31385b1e18a1354258c83482f9c8bea71",
+        "closed": true,
+        "recursive921": {
+          "ref": "c4d14856cd96a3260577f2b4a938bc9f5db2a324",
+          "path": "checkpoints/q7-derived/c5-square-closure-audit/final-original-reconciliation/PORT21-921-COMPLETE.json"
+        }
+      },
+      {
+        "key": "square5_delivery3",
+        "type": "port31",
+        "sourceSHA": "b4211885393f843d48418d504ebaf90810d51da4e64bd621320739311a3ab50c",
+        "acceptedReduction": true,
+        "rawRun": 51954026463,
+        "rawJob": 160632166664,
+        "children": [
+          {
+            "key": "square5_delivery31",
+            "closed": true,
+            "sealRef": "47b1f125692043658f4b44a88cd3479824f2ae4e",
+            "sealPath": "checkpoints/q7-derived/c5-square-closure-audit/WHOLE31-FULL625-ACTUAL-CLOSED.json",
+            "old625": 625
+          },
+          {
+            "key": "square5_delivery32",
+            "closed": true,
+            "sealRef": "3a51fee741b80d7f34c0531551c281514ebfcd12",
+            "sealPath": "checkpoints/q7-derived/c5-square-closure-audit/root32-independent-complete/C5-ROOT32-COMPLETE.json",
+            "old419": 419,
+            "effective317": 317
+          },
+          {
+            "key": "square5_delivery33",
+            "closed": false,
+            "sourceSHA": "6560dd3360e343f1034d4bfadcbcbf92690f95e895b4cb6b185791178bae4778",
+            "sourceRef": "da9b2d9604fba6642c49e9bae4ba1ef4cff4e547",
+            "children": [
+              "square5_delivery331",
+              "square5_delivery332"
+            ],
+            "rule": "Only exact actual closure of both 331/332 then sole33 parent unless prior exact receipt found; no other runtime."
+          },
+          {
+            "key": "square5_delivery34",
+            "closed": true,
+            "sealRef": "795db606471d3e871214f258d5beeb3320193998",
+            "sealPath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/whole34-final/WHOLE34-FULL369-ACTUAL-CLOSED.json",
+            "old369": 369
+          }
+        ]
+      }
+    ]
+  },
+  "priorRaw": {
+    "ref": "6f960f6d628e5ec4e75d6ee71d02f4908269417d",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/final-original-reconciliation/C5-historical-root-chain-raw.json",
+    "sha256": "91b413380f1ebee9f08268ea2177970771fa7442a91c049eff0fcd39c22082ce"
+  },
+  "priorTopologyRef": "750e71d857bec7a5cba5fb142c0442b282e3bfef",
+  "note": "No root0/root3 rerun necessary. Once genuine root33 recursively closed, exact original C5.H2.H2 entire proof graph is complete under same checker; platform upstream acceptance remains separate. Not currently original credit.",
+  "remaining": [
+    "square5_delivery331",
+    "square5_delivery332",
+    "square5_delivery33"
+  ],
+  "originalClosed": false
+}
