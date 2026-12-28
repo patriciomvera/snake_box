@@ -1,0 +1,21 @@
+{
+  "emitter": {
+    "ref": "3066248ab2e53182a4c3b64dc66cfeb9683b45fa",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/shared-emitter-tools/materialize-exact-liveness-scope.mjs",
+    "sha": "4dbb0e2a8d1757db5e32e4d02896690b1a9bdcf27c02f173ada55fb8c70d16fe"
+  },
+  "status": "actual source-only materializer test passed",
+  "testedExactGroup": "square5_delivery33122112111211",
+  "candidateSHA": "189e3d295fba5f9302b66af9c803425674f64c4cde97206b6f32c919b71b15c9",
+  "actualScopes": 1,
+  "oldCovered": 9,
+  "files": 26,
+  "noLeanInvoked": true,
+  "noCheckerDispatched": true,
+  "sourcePlan": {
+    "ref": "4b277604304839936061155db0384c60275d5460",
+    "path": "checkpoints/q7-derived/c5-square-closure-audit/root33-liveness-format/FULL-ROOT33-EXACT-PACKING-PLAN.json",
+    "sha": "acc82a71582a90ba0adafa7a1671ad0ae5df94b49521e2a452a94d792eef22bd"
+  },
+  "usage": "node materialize-exact-liveness-scope.mjs V4_DIR original-manifest.json liveness-plan.json fresh-scope.json NEW_OUTPUT_DIR; scope has ledgerRef, acceptedOldKeys, activeOldKeys, selectedKeys. Copies only exact selected sources and ordered inputs, emits cases.json and SHA256SUMS; fresh disjoint scope required."
+}
