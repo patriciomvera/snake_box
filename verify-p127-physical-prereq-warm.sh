@@ -2,8 +2,8 @@
 # Offline transport only; official Lean/checker files unchanged. No submit or dispatch.
 set -euo pipefail
 umask 077
-[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK p127physPrereq'; exit 64; }
-mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == p127physPrereq ]]
+[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK p127physGeometryDirect'; exit 64; }
+mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == p127physGeometryDirect ]]
 [[ "$work" == /* && ! -e "$work" ]]
 pkg="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$work/receipts"
@@ -33,8 +33,8 @@ python3 - "$pkg" "$oma" "$work" "$mode" "$shard" <<'PY'
 import base64,gzip,hashlib,json,os,pathlib,re,shutil,subprocess,sys
 pkg,oma,work=map(pathlib.Path,sys.argv[1:4]);mode=sys.argv[4];shard=sys.argv[5]
 cases=json.loads((pkg/'cases-p127-physical-prereq.json').read_text())
-assert list(cases)==['p127physRoot','p127physGeometry','p127physRangeRoot']
-keys=list(cases);assert shard=='p127physPrereq'
+assert list(cases)==['p127physGeometryDirect']
+keys=list(cases);assert shard=='p127physGeometryDirect'
 cases={k:cases[k] for k in keys};print('EXACT_SELECTOR',shard,*cases,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for k,c in cases.items():
