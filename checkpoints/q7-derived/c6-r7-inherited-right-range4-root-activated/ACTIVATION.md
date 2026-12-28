@@ -1,0 +1,1 @@
+Only genuine 4-H range reduction for right inherited-only target. Existing new H2 accepted, no duplicate. All terminal source +2-space correction static only; blocked until actual root and allocation.
