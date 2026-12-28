@@ -1,0 +1,1 @@
+Exact three genuine G33 direct children. Actual accepted root and its two ancestor receipt gates required. All original archive source SHA and corrected ancestry match. No whole G33 credit until all successors close.
