@@ -1,0 +1,302 @@
+{
+  "status": "Exact eight next direct-map roots, four exact left parent reductions actual accepted; no runtime",
+  "parent_actual_receipts_ref": "1ce883d77fc7a49b34afddd527802c9456aecbe3",
+  "records": {
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1",
+      "parent_sha256": "b97930da00becb0dfa8c7e839e72b01b25346596d0019b8ed3fd53e56407c6a6",
+      "source_sha256": "9c5c719ac1ee8790699a0abebfb382731bb56df472ca73660731eed39c31ea56",
+      "bytes": 81668,
+      "old_sha256": "d2b399c9a0516777be1ea0a78de4f5d0f25652fe0c7353791a41e2ec165477b3",
+      "input_count": 5518,
+      "midpoint_count": 5710,
+      "inherited_count": 5026,
+      "fresh_unique": 684,
+      "midpoint_sha256": "379bccc499c97dfcd8f487276de319673ef0121c28b083d7e91ded125fb5df0d",
+      "old_subtree_ops": 55160,
+      "old_leaf_count": 4,
+      "H_chars": [
+        294,
+        411
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<5518, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1.c6RootBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<684, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<5711, \u2203 k, (if i<5710 then (Classical.choose c6MidBank) i else 0x22014020000000202198422949144411010000000000000000800010040100000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<833, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2_H1_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2_H1_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2.H1",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H2.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H2",
+      "parent_sha256": "b97930da00becb0dfa8c7e839e72b01b25346596d0019b8ed3fd53e56407c6a6",
+      "source_sha256": "8705a3efc1cf324c59ea82a3f2a47a3b06b417f94fe3d6105b77099ba60b1e33",
+      "bytes": 77181,
+      "old_sha256": "b37debf3ae763b81293cfd24547a5ed1b5d3e006e67a4ee318f7a949de16f1ff",
+      "input_count": 5847,
+      "midpoint_count": 5885,
+      "inherited_count": 5791,
+      "fresh_unique": 94,
+      "midpoint_sha256": "4ed79a5b40cd66e188fb2cbaa19d91607bf3ae0c3f589f9b3002c864c57dfe85",
+      "old_subtree_ops": 55161,
+      "old_leaf_count": 4,
+      "H_chars": [
+        408,
+        402
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H2.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H2.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<5847, \u2203 k, (if i<5846 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2.c6MidBank) i else 0x200000182000000000051000209000000000002110000004801814180000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<94, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<5886, \u2203 k, (if i<5885 then (Classical.choose c6MidBank) i else 0x40000000000000008441004048000080804000408000004040850180004000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<973, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2_H2_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2_H2_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H1_R2.H2",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1",
+      "parent_sha256": "49fc9ead0bdab6d47f7854591c6c595adc72ba3b746139b92fb08f1b25abecd8",
+      "source_sha256": "f23c28aff1d77d129b307a2e7d921b5501e3de53f19a5d568ad4e43a32e3126e",
+      "bytes": 83770,
+      "old_sha256": "7a4f9575d48a4ca0acf8b03a067383a0d89ef33fb1169144bab0c326eae56ee0",
+      "input_count": 5946,
+      "midpoint_count": 6135,
+      "inherited_count": 5901,
+      "fresh_unique": 234,
+      "midpoint_sha256": "671afeaebc8015f205da1196246d64799cac0fbcb98defe55f687c136406f654",
+      "old_subtree_ops": 55160,
+      "old_leaf_count": 4,
+      "H_chars": [
+        405,
+        428
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<5946, \u2203 k, (if i<5945 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2.c6MidBank) i else 0x12600000010000000080000000000000010000000000000000000000000000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<234, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6136, \u2203 k, (if i<6135 then (Classical.choose c6MidBank) i else 0x20000000000000001100a000200002100000000008000000100000000000001021800000110000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<1071, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2_H1_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2_H1_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2.H1",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2",
+      "parent_sha256": "49fc9ead0bdab6d47f7854591c6c595adc72ba3b746139b92fb08f1b25abecd8",
+      "source_sha256": "e2c55d0c613c617467287d3058febc7a05d1257d07ff3800bc885faff0d3fa41",
+      "bytes": 86734,
+      "old_sha256": "5d590f8350fcb717be4870f165a99487cb8e6db772ab8305e39b5da342a302bc",
+      "input_count": 6066,
+      "midpoint_count": 6246,
+      "inherited_count": 6015,
+      "fresh_unique": 231,
+      "midpoint_sha256": "dc680f767c2fbedc47276513dd7da6c4e3a5627facfd730569d1a5aab0f17155",
+      "old_subtree_ops": 55161,
+      "old_leaf_count": 4,
+      "H_chars": [
+        441,
+        423
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6066, \u2203 k, (if i<6065 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2.c6MidBank) i else 0x50000004000000004001000000000000100000000000000000010000000000102048001800040005901241004000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<231, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6247, \u2203 k, (if i<6246 then (Classical.choose c6MidBank) i else 0x1000000000000000000000004000000000000000000000001000000194400001441010005000200024100020 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<2216, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2_H2_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2_H2_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H1_R2_H2_R2.H2",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1",
+      "parent_sha256": "f71642be11cf954a3d637313387e122eb39e9ff1644391222c6bdb8643dcb963",
+      "source_sha256": "795f87389d31ea9c5a6698428b8f4e9f3968fcc6681097ed9f6c5eee4b8ce930",
+      "bytes": 87165,
+      "old_sha256": "69f94c5f54d9dba9fdafb6e9f0c43c7c414aa162f5ca152644198404b35b149d",
+      "input_count": 6333,
+      "midpoint_count": 6381,
+      "inherited_count": 6173,
+      "fresh_unique": 208,
+      "midpoint_sha256": "7c8154f15536bf95925e2ef46c96d651b8643bce44de3cc4d8ae59f02a6ca07b",
+      "old_subtree_ops": 55160,
+      "old_leaf_count": 4,
+      "H_chars": [
+        398,
+        460
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6333, \u2203 k, (if i<6332 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2.c6MidBank) i else 0x2040408000618000110402404196500000000040000000000000000000410000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<208, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6382, \u2203 k, (if i<6381 then (Classical.choose c6MidBank) i else 0x100000000000000000000000000000000000000000000000000100000100000000018062100000000102026011000000021181800080000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<325, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2_H1_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2_H1_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2.H1",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2",
+      "parent_sha256": "f71642be11cf954a3d637313387e122eb39e9ff1644391222c6bdb8643dcb963",
+      "source_sha256": "a10eeeae1bca6ed3e4be4c083179a3837ecce3c768d8a09abe86e25eacb518a3",
+      "bytes": 90051,
+      "old_sha256": "a347405231aa9437f1c50da7990ec00abe392d4c80904a9dc294435ad32c4498",
+      "input_count": 6423,
+      "midpoint_count": 6499,
+      "inherited_count": 6312,
+      "fresh_unique": 187,
+      "midpoint_sha256": "5c613943a610ffaf19888d773c8970c322c5854f406d872cfcd4727a91cb5203",
+      "old_subtree_ops": 55161,
+      "old_leaf_count": 4,
+      "H_chars": [
+        407,
+        789
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6423, \u2203 k, (if i<6422 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2.c6MidBank) i else 0x8100010000022100011040112400000000010000082001000000001000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<187, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6500, \u2203 k, (if i<6499 then (Classical.choose c6MidBank) i else 0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020008000200004002000000000000000180020000000060004881000000020000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<587, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2_H2_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2_H2_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H1_R2.H2",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1",
+      "parent_sha256": "91f24a02a0afdc8406e1cc911619819c727ab1e6a59e8c3c5b7dc4049c31b935",
+      "source_sha256": "81bc6620bdd47c232b144572441cf370dd3267e327e59195a5e20ac33340e149",
+      "bytes": 99822,
+      "old_sha256": "9f0d1f84ecaced4530158e6f62919a8f20be9d4752bf234607f7af10334d3abf",
+      "input_count": 6612,
+      "midpoint_count": 6936,
+      "inherited_count": 6532,
+      "fresh_unique": 404,
+      "midpoint_sha256": "10bc996e490e642c7f62b4c38968215b41e834ce6d0ce348ed048093d034fa91",
+      "old_subtree_ops": 55161,
+      "old_leaf_count": 4,
+      "H_chars": [
+        454,
+        796
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6612, \u2203 k, (if i<6611 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2.c6MidBank) i else 0x200000000000000000000000000000000000000000000000020002659000018021918550444102005100001000000000004040000000000000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<404, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6937, \u2203 k, (if i<6936 then (Classical.choose c6MidBank) i else 0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006020000000000004001040001000000000900000002014041221400010000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<464, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2_H1_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2_H1_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2.H1",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2"
+      }
+    },
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2.R2.lean": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2",
+      "parent_sha256": "91f24a02a0afdc8406e1cc911619819c727ab1e6a59e8c3c5b7dc4049c31b935",
+      "source_sha256": "663b197d67449c06fc5e9a556c30d7594da56af62595d0b772e6e8eb62cc09de",
+      "bytes": 97608,
+      "old_sha256": "b1bf1c410e3fd4983eaae173823e4f7644c4d5c5d76324722511ed61cb909dd6",
+      "input_count": 6986,
+      "midpoint_count": 7142,
+      "inherited_count": 6885,
+      "fresh_unique": 257,
+      "midpoint_sha256": "5c73f41c6d681ee67ee1a9718e87de849d28dcbc2737d859099a79888a3dfc23",
+      "old_subtree_ops": 55161,
+      "old_leaf_count": 4,
+      "H_chars": [
+        410,
+        443
+      ],
+      "lint": {
+        "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2.R2.lean",
+        "type": "reduction",
+        "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2.R2",
+        "hypotheses": [
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<6986, \u2203 k, (if i<6985 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2.c6MidBank) i else 0x8000000000000002004040000001001000000400000000000041200000010000 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<257, \u2203 k, ((Classical.choose c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)",
+          "\u2200 f : Nat \u2192 Bool, (\u2200 i<7143, \u2203 k, (if i<7142 then (Classical.choose c6MidBank) i else 0x100000000000000000000000000000000200001100000000000040000000000000080010000008000121840050008000021980204112200200 : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)) \u2192 \u2200 i<3184, \u2203 k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2.c6FreshBank) i : Nat).testBit k \u2227 f (k/2) = (k%2 == 0)"
+        ],
+        "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2_H2_R2",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2_H2_R2.main",
+        "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2",
+        "errors": [],
+        "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R2_H1_R2_H2_R2_H2_R2.H2",
+        "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.lean",
+        "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2"
+      }
+    }
+  }
+}
