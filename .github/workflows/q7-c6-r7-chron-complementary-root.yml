@@ -1,0 +1,52 @@
+name: Q7 C6 R7 exact complementary root only
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-chron-complementary-root-active"]
+    paths: [".github/workflows/q7-c6-r7-chron-complementary-root.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-chron-complementary-root-exact-f7ffcae2
+  cancel-in-progress: false
+jobs:
+  root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Checkout immutable source-only exact root package
+        uses: actions/checkout@v4
+        with:
+          ref: 4576edc9cec6c3c9cb8774e7c74231d43870224d
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-chron-complementary-split
+      - name: Exact one root unchanged official 12G checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 4576edc9cec6c3c9cb8774e7c74231d43870224d
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-chron-complementary-split"
+          mkdir -p "$RUNNER_TEMP/q7-c6-split-root-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 994f6aafad6a8ac8e702cf5002a761c3cef40e195e29477bc09a672f8106fc9f SHA256SUMS | sha256sum -c -; printf '%s  %s\n' c4f6285a865c12fee24c62336c1ec28543868217ff1685507de38f4551a6e4df run-exact-split.sh | sha256sum -c -; bash run-exact-split.sh --plan root)
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-exact-split.sh" --run root 2>&1 | tee "$RUNNER_TEMP/q7-c6-split-root-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-split-root-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-split-root-evidence" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log'
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/r7_complementary_root'):
+                      if d.is_dir(): shutil.copytree(d,p/'r7_complementary_root',dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-complementary-root-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-split-root-evidence
+          if-no-files-found: warn
