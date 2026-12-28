@@ -1,0 +1,1 @@
+Exact root actual accepted source/guard/lineage raw is embedded and independently checked; only old/new single terminal selectors activated. Root recheck impossible. All previously staged Lean bytes unchanged. No new proof math.
