@@ -3,16 +3,21 @@
   "kind": "proof",
   "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
-  "bytes": 285454,
-  "sha256": "8ee1483527461cf2556080545cefff6b08e4c12e2b567b20677d50590eb0b3d3",
+  "bytes": 292185,
+  "sha256": "ac408bb4ce5f0383176ae08e83bdd08450278ae694b5ddf5e7000109a7c3c4ee",
   "live_steps": 0,
   "lint_rc": 0,
   "check_rc": 1,
   "wait_lock_sec": 0.0,
-  "elapsed_sec": 75.5,
-  "peak_tree_rss_mib": 7758.7,
+  "elapsed_sec": 276.42,
+  "peak_tree_rss_mib": 10847.1,
   "verdict": "rejected",
   "reason": "does not compile",
-  "axioms": [],
+  "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "axioms_ok": false
 }

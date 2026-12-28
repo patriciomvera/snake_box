@@ -29,10 +29,25 @@ def build_standalone_replay_fast() -> str:
         if not skip:
             out.append(l.replace("Replay.Sat", "Sat"))
     body = "\n".join(out)
-    inject = """namespace ReplayFast
+    inject = """namespace Replay
+def Sat (f : Nat → Bool) (m : Nat) := ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+def merge (x y k : Nat) := (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
+theorem correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k) := by
+  obtain ⟨i,h,e⟩ := a
+  obtain ⟨j,g,d⟩ := b
+  by_cases u : 2*k=i
+  · by_cases v : 2*k+1=j
+    · subst i j
+      rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
+      rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
+      simp_all
+    · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
+  · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
+end Replay
 
-def Sat (f : Nat → Bool) (c : Nat) : Prop :=
-  ∃ k, c.testBit k = true ∧ f (k / 2) = (k % 2 == 0)
+namespace ReplayFast
+
+abbrev Sat := Replay.Sat
 """
     body = body.replace("namespace ReplayFast\n", inject, 1)
     idx4_block = """
@@ -60,12 +75,12 @@ theorem good4_build4 {f : Nat → Bool} {b : Nat → Nat} {n : Nat}
     intro j
     simp only [build4, get4]
     split
-    · exact ha (j / 4)
     · split
+      · exact ha (j / 4)
       · exact hc (j / 4)
-      · split
-        · exact hd (j / 4)
-        · exact he (j / 4)
+    · split
+      · exact hd (j / 4)
+      · exact he (j / 4)
 
 end ReplayFast"""
     body = body.replace("end ReplayFast", idx4_block, 1)
@@ -718,16 +733,24 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
             else:
                 top_bit = final_mask.bit_length()
                 disj = " ∨ ".join(f"z.val = {bt}" for bt, _, _, _ in final_bits)
-                cases_pat = " | ".join(f"h{i}" for i in range(len(final_bits)))
-                simp_args = ", ".join(f"j{ip}" for _, _, _, ip in final_bits)
+                if len(final_bits) == 1:
+                    _, _, _, ip0 = final_bits[0]
+                    close_tac = f"  rw [hc] at hok; exact Bool.noConfusion (j{ip0}.symm.trans hok)"
+                else:
+                    cases_pat = " | ".join(f"h{i}" for i in range(len(final_bits)))
+                    branches = "\n".join(
+                        f"  · rw [h{i}] at hok; exact Bool.noConfusion (j{ip}.symm.trans hok)"
+                        for i, (_, _, _, ip) in enumerate(final_bits)
+                    )
+                    close_tac = f"  rcases hc with {cases_pat}\n{branches}"
                 finish_body = (
                     "  obtain ⟨k, hk, hok⟩ := res\n"
                     f"  have hlo : k < {top_bit} := by\n"
                     "    by_contra! hge\n"
                     f"    rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le (show {final_mask} < 2^{top_bit} by decide +kernel) (Nat.pow_le_pow_right (by decide) hge))] at hk\n"
                     "    contradiction\n"
-                    f"  have hc := (show ∀ z : Fin {top_bit}, ({final_mask} : Nat).testBit z.val = true → {disj} by decide +kernel) ⟨k, hlo⟩ hk\n"
-                    f"  rcases hc with {cases_pat} <;> simp_all [{simp_args}]"
+                    f"  have hc := (show ∀ z : Fin {top_bit}, ({final_mask} : Nat).testBit z.val = true → {disj} by decide +kernel) ⟨k, hlo⟩ hk\n  dsimp only at hc\n"
+                    f"{close_tac}"
                 )
 
             leaf_src = (

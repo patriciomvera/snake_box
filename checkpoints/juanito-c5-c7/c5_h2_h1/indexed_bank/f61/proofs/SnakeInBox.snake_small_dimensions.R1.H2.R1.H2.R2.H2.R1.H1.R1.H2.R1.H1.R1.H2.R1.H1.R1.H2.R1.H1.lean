@@ -2163,7 +2163,7 @@ set_option maxRecDepth 65536 in
 set_option maxHeartbeats 90000000 in
 
 def s0 : Store := (leaf 16643981331)
-set_option maxRecDepth 65536 in
+end Q7.FiveReach.Reuse27
 
 namespace Q7.FiveReach
 open Wedge CertFive
@@ -2235,8 +2235,6 @@ end Q7.FiveReach
 namespace F61BankH1H2Proof
 open Wedge Wedge.Glued CertFive Q7.FiveReach
 abbrev B : Nat → Nat := Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2
-theorem B_eq := Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2
-
 theorem coord (q : Word 6) (x : Nat) (b : x < 64) :
     pack q = x ↔ q = (fun i : Fin 6 => x.testBit i.val) := by
   constructor
@@ -2247,9 +2245,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg0 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 0 ≤ i) (hhi : i < 64) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 0 + (i - 0) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2324,9 +2323,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg1 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 64 ≤ i) (hhi : i < 128) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 64 + (i - 64) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2401,9 +2401,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg2 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 128 ≤ i) (hhi : i < 192) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 128 + (i - 128) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2478,9 +2479,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg3 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 192 ≤ i) (hhi : i < 256) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 192 + (i - 192) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2555,9 +2557,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg4 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 256 ≤ i) (hhi : i < 320) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 256 + (i - 256) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2632,9 +2635,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg5 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 320 ≤ i) (hhi : i < 384) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 320 + (i - 320) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2709,9 +2713,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg6 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 384 ≤ i) (hhi : i < 448) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 384 + (i - 384) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2786,9 +2791,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg7 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 448 ≤ i) (hhi : i < 512) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 448 + (i - 448) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2863,9 +2869,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg8 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 512 ≤ i) (hhi : i < 576) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 512 + (i - 512) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -2940,9 +2947,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg9 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 576 ≤ i) (hhi : i < 640) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 576 + (i - 576) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3017,9 +3025,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg10 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 640 ≤ i) (hhi : i < 704) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 640 + (i - 640) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3094,9 +3103,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg11 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 704 ≤ i) (hhi : i < 768) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 704 + (i - 704) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3171,9 +3181,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg12 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 768 ≤ i) (hhi : i < 832) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 768 + (i - 768) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3248,9 +3259,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg13 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 832 ≤ i) (hhi : i < 896) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 832 + (i - 832) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3325,9 +3337,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg14 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 896 ≤ i) (hhi : i < 960) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 896 + (i - 896) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3402,9 +3415,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg15 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 960 ≤ i) (hhi : i < 1024) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 960 + (i - 960) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3479,9 +3493,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg16 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1024 ≤ i) (hhi : i < 1088) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1024 + (i - 1024) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3556,9 +3571,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg17 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1088 ≤ i) (hhi : i < 1152) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1088 + (i - 1088) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3633,9 +3649,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg18 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1152 ≤ i) (hhi : i < 1216) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1152 + (i - 1152) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3710,9 +3727,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg19 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1216 ≤ i) (hhi : i < 1280) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1216 + (i - 1216) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3787,9 +3805,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg20 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1280 ≤ i) (hhi : i < 1344) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1280 + (i - 1280) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3864,9 +3883,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg21 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1344 ≤ i) (hhi : i < 1408) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1344 + (i - 1344) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -3941,9 +3961,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg22 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1408 ≤ i) (hhi : i < 1472) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1408 + (i - 1408) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4018,9 +4039,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg23 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1472 ≤ i) (hhi : i < 1536) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1472 + (i - 1472) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4095,9 +4117,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg24 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1536 ≤ i) (hhi : i < 1600) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1536 + (i - 1536) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4172,9 +4195,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg25 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1600 ≤ i) (hhi : i < 1664) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1600 + (i - 1600) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4249,9 +4273,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg26 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1664 ≤ i) (hhi : i < 1728) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1664 + (i - 1664) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4326,9 +4351,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg27 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1728 ≤ i) (hhi : i < 1792) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1728 + (i - 1728) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4403,9 +4429,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg28 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1792 ≤ i) (hhi : i < 1856) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1792 + (i - 1792) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4480,9 +4507,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg29 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1856 ≤ i) (hhi : i < 1920) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1856 + (i - 1856) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4557,9 +4585,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg30 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1920 ≤ i) (hhi : i < 1984) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1920 + (i - 1920) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4634,9 +4663,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg31 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 1984 ≤ i) (hhi : i < 2048) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 1984 + (i - 1984) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4711,9 +4741,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg32 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2048 ≤ i) (hhi : i < 2112) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2048 + (i - 2048) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4788,9 +4819,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg33 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2112 ≤ i) (hhi : i < 2176) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2112 + (i - 2112) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4865,9 +4897,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg34 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2176 ≤ i) (hhi : i < 2240) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2176 + (i - 2176) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -4942,9 +4975,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg35 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2240 ≤ i) (hhi : i < 2304) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2240 + (i - 2240) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5019,9 +5053,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg36 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2304 ≤ i) (hhi : i < 2368) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2304 + (i - 2304) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5096,9 +5131,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg37 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2368 ≤ i) (hhi : i < 2432) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2368 + (i - 2368) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5173,9 +5209,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg38 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2432 ≤ i) (hhi : i < 2496) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2432 + (i - 2432) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5250,9 +5287,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg39 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2496 ≤ i) (hhi : i < 2560) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2496 + (i - 2496) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5327,9 +5365,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg40 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2560 ≤ i) (hhi : i < 2624) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2560 + (i - 2560) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5404,9 +5443,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg41 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2624 ≤ i) (hhi : i < 2688) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2624 + (i - 2624) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5481,9 +5521,10 @@ set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
 theorem pg42 {p : Wedge.Path} {d t} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : 2688 ≤ i) (hhi : i < 2696) :
     CertFive.Valid (total t p d) (B i) := by
   have h_eq : i = 2688 + (i - 2688) := by omega
-  rw [h_eq, B_eq]
+  dsimp only [B]
+  rw [h_eq, Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1.f61BankH1H2]
   let hv1 := total t
-  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b
+  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b
   let ct0 := counters (t:=t) (p:=p) (d:=d)
   let l3 := (labels (p:=p) (t:=t) (d:=d)).1
   let l5 := (labels (p:=p) (t:=t) (d:=d)).2
@@ -5692,7 +5733,9 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     rw [List.ofFn_succ] at i; rw [List.ofFn_succ_last, List.replicate_succ' (n:=f)] at j
     simp [List.replicate_succ] at i; simp [List.getLast?_append] at j; simp [i, j]
   have incl : ([0, 12, 48, 61] : List Nat) ⊆ u := by
-    intro x hx; have lt : x < 64 := by simp at hx; omega; exact Carries.port (has x hx) lt h
+    intro x hx
+    have lt : x < 64 := by simp at hx; omega
+    exact Carries.port (has x hx) lt h
   have hp : Physical u t p := ⟨g, h, ne, fun x hx => (h.ports x).mp (incl ((show CertFive.ports ⊆ [0, 12, 48, 61] by decide) hx))⟩
   have hb0 : total t p u 56 = true := by
     rw [beforeF (p:=p) (d:=u) (t:=t) (by decide)]

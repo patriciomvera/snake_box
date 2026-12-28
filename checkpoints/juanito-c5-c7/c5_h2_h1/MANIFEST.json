@@ -1,377 +1,381 @@
 {
- "schema": "c5_h2_h1_collective_v2",
- "generated_at_utc": "2026-12-28T20:43:20.831Z",
- "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
- "lean_toolchain": "leanprover/lean4:v4.33.1",
- "zero_sat_search": true,
- "accepted_count_total": 8,
- "root_assembler": {
-  "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
-  "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
-  "bytes": 6636,
-  "sha256": "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f",
-  "verdict": "accepted",
-  "elapsed_sec": 49.32,
-  "peak_tree_rss_mib": 7484.0,
-  "axioms": [
-   "propext"
-  ],
-  "shared_theorem_only_namespace": "C5H2H1Shared"
- },
- "geometry_cut_H1": {
-  "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1",
-  "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
-  "bytes": 74990,
-  "sha256": "68ee8981065847c176bbdaf8ee6468222bc96fdebee0374cf055747ac5825861",
-  "verdict": "rejected",
-  "reason": "timeout: over 30 minutes",
-  "elapsed_sec": 1817.72,
-  "peak_tree_rss_mib": 8145.7,
-  "diagnosis": "Hit 30-min timeout + implicit-s/cnt elaboration error at lines 1107-1108 in FixedS section (Map1231/Map1221/Map127 decide +kernel). Do not rerun unchanged; needs structural fix/split."
- },
- "donors_4way_collapsed": {
-  "F61": {
-   "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2",
-   "root_reduction": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1",
-    "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
-    "bytes": 4904,
-    "sha256": "e9c3db38e8f2639a048a71bd08d4378cdc91c9928af877bd94d1cf83b8e91fc6",
+  "schema": "c5_h2_h1_collective_v2",
+  "generated_at_utc": "2026-12-28T21:51:42.943Z",
+  "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "zero_sat_search": true,
+  "accepted_count_total": 9,
+  "root_assembler": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
+    "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+    "bytes": 6636,
+    "sha256": "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f",
     "verdict": "accepted",
-    "elapsed_sec": 15.18,
-    "peak_tree_rss_mib": 7509.9,
+    "elapsed_sec": 49.32,
+    "peak_tree_rss_mib": 7484,
     "axioms": [
-     "propext",
-     "Classical.choice",
-     "Quot.sound"
-    ]
-   },
-   "depth2_reductions_accepted": [
-    {
-     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1",
-     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
-     "bytes": 5105,
-     "sha256": "d52fcf2b6ff914ca13a2f798f6cf8296b8e11d0085a421af1000b5a7f572a78d",
-     "verdict": "accepted",
-     "elapsed_sec": 47.32,
-     "peak_tree_rss_mib": 7429.7,
-     "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-     ]
-    },
-    {
-     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1",
-     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
-     "bytes": 5112,
-     "sha256": "18bf3f6a7baf7068dcd68626f696b4ad379cf67f0aeeda2839e168a888a5f775",
-     "verdict": "accepted",
-     "elapsed_sec": 13.24,
-     "peak_tree_rss_mib": 7526.8,
-     "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-     ]
-    },
-    {
-     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1",
-     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
-     "bytes": 5116,
-     "sha256": "de91d5951a7a7654e80b9ff24bd9312a012698a9f458c4b7d7ca28bdb710a12f",
-     "verdict": "accepted",
-     "elapsed_sec": 13.52,
-     "peak_tree_rss_mib": 7531.0,
-     "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-     ]
-    },
-    {
-     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1",
-     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
-     "bytes": 5130,
-     "sha256": "d57a093825176e719b5ee82c4442d202e5eb728942149c489edeac949857594e",
-     "verdict": "accepted",
-     "elapsed_sec": 13.78,
-     "peak_tree_rss_mib": 7526.9,
-     "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-     ]
-    }
-   ],
-   "four_way_reductions_total": 799,
-   "four_way_reductions_accepted": 5,
-   "four_way_reductions_remaining": 794,
-   "leaves_total": 1591,
-   "leaves_accepted": 0,
-   "bottom_4way_merge_candidates": 362,
-   "store4_collective_prototype": {
-    "tag": "f61_coll_test1",
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
-    "bytes": 425920,
-    "union_steps": 23584,
-    "elapsed_sec": 707.29,
-    "peak_tree_rss_mib": 11286.2,
-    "verdict": "rejected",
-    "note": "outputs_ok (23,584 union steps on 5462-bit Nats in Store4+ReplayFast) passed by rfl under 12 GiB RSS (11,286.2 MiB); hv2 binder type & List.Mem.head/tail fixes applied to emit_f61_collective.py for next block."
-   }
-  },
-  "ZH5": {
-   "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
-   "root_reduction": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1",
-    "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
-    "bytes": 4934,
-    "sha256": "15a6efd4bbf88d0531ce66ed77460267d941019d85aed63a495eb3cbac439020",
-    "verdict": "accepted",
-    "elapsed_sec": 14.15,
-    "peak_tree_rss_mib": 7515.1,
-    "axioms": [
-     "propext",
-     "Classical.choice",
-     "Quot.sound"
-    ]
-   },
-   "four_way_reductions_total": 1147,
-   "four_way_reductions_accepted": 1,
-   "four_way_reductions_remaining": 1146,
-   "leaves_total": 2306,
-   "leaves_accepted": 0
-  }
- },
- "geometry_cut_H1_3way": {
-  "reduction": {
-   "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1",
-   "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
-   "bytes": 13306,
-   "sha256": "3b954e8fd3dbf86147d4a751e98a10a9647df641279dcac8a4247be944b71060",
-   "verdict": "accepted",
-   "elapsed_sec": 15.13,
-   "peak_tree_rss_mib": 7559.2,
-   "axioms": [
-    "propext",
-    "Quot.sound"
-   ],
-   "note": "Genuine 3-way reduction over n in [7,21,31,61]; case n=61 closed directly with original witness q. H1=1499, H2=1512, H3=1487 chars (all <=2000, no dummy H)."
-  },
-  "children": {
-   "H1": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
-    "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
-    "bytes": 41315,
-    "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
-    "lint": "ok",
-    "status": "in_progress_local"
-   },
-   "H2": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
-    "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
-    "bytes": 41015,
-    "sha256": "d35992ba57123610d3bd8702069fe63e86cd95d3eebb752a7c32164748bc7c6c",
-    "lint": "ok",
-    "status": "queued_after_H1"
-   },
-   "H3": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
-    "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
-    "bytes": 42399,
-    "sha256": "02505df97cfcb8376e604e7a9406193cfcb7ae9d6ef8c02c019787968dc1456e",
-    "lint": "ok",
-    "status": "queued_after_H1"
-   }
-  }
- },
- "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
- "updated_at_clt": "2026-12-28 18:17 CLT",
- "h1_3way_children": {
-  "h1_R1_H1_v1": {
-   "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
-   "verdict": "rejected",
-   "reason": "timeout: over 30 minutes",
-   "elapsed_sec": 1807.83,
-   "peak_tree_rss_mib": 7799.6,
-   "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
-   "diagnosis": "build_h1_3way_fast.py replaced decide +kernel with elaborator decide on nextSlots, 20x capacity cube.countP, and 12x inline fin_cases Iso proofs"
-  },
-  "h1_R1_H1_to_H3_v2_ready": {
-   "generator": "scripts/build_h1_3way_kernel.py",
-   "dir": "proofs_h1_v2/",
-   "fix": "Deduplicated top-level Iso definitions (4/7/13 Isos) + decide +kernel on pure Nat/Bool checks",
-   "lint_26b4f6bc": "3/3 PASS (H1=38915B, H2=40059B, H3=41400B)",
-   "status": "ready to run once active h1_R1_H2/H3 queue exits (never interrupted)"
-  },
-  "h1_R1_H2_v1": {
-   "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
-   "kind": "proof",
-   "bytes": 41015,
-   "sha256": "d35992ba57123610d3bd8702069fe63e86cd95d3eebb752a7c32164748bc7c6c",
-   "elapsed_sec": 1817.21,
-   "peak_tree_rss_mib": 7394.8,
-   "verdict": "rejected",
-   "reason": "timeout: over 30 minutes",
-   "axioms": [],
-   "note": "v1 timeout receipt preserved"
-  },
-  "h1_R1_H3_v1": {
-   "status": "queued behind h1_R1_H2"
-  },
-  "h1_R1_H3_v2": {
-   "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
-   "kind": "proof",
-   "bytes": 41400,
-   "sha256": "3703739d078a72a260a2b6148c210519ebab329ade56b31461569f0758fd2aed",
-   "elapsed_sec": 1819.36,
-   "peak_tree_rss_mib": 7482.5,
-   "verdict": "rejected",
-   "reason": "timeout: over 30 minutes",
-   "axioms": [],
-   "source": "proofs_h1_v2/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
-   "diagnosis": "v2 (Iso deduplicated + decide +kernel) still hit the 30-min wall (lean=1800.48s). Verdict log tail lists the same 8 errors as h1_R1_H1 v1 and h1_R1_H2 v1, all inside the shared Wedge.Fifth.FixedS Iso/transfer/capacity block (moveWord_inj 568, moveWord_adj 582, transfer 603/615/643, capacity 649/659 unknown identifier cnt). Not yet separated whether these are genuine proof errors or artifacts of the timeout kill. h1_R1_H1 v2 and h1_R1_H2 v2 NOT run, per instruction."
-  },
-  "coverage_C5_H2_H1_R1_H1": "NOT sealed"
- },
- "indexed_bank_v1_store4": {
-  "zh5": {
-   "emitter": "scripts/emit_indexed_bank_c5.py",
-   "rootbanks_emitted_and_linted": 4,
-   "h1_phys_to_bank_emitted_and_linted": 4,
-   "bool_4way_reductions_total": 1146,
-   "leaves_total": 2306,
-   "leaf_size_range_bytes": [
-    49706,
-    272992
-   ],
-   "lint_26b4f6bc_tested": "24/24 PASS (all 4 RootBanks, all 4 H1 proofs, boolreds, min/median/max-step Store4 leaves up to 19984 steps)"
-  },
-  "f61": {
-   "emitter": "scripts/emit_indexed_bank_f61.py",
-   "already_accepted_preserved_untouched": 5,
-   "depth3_rootbanks_emitted_and_linted": 16,
-   "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, compact H1=285454B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
-   "lint_26b4f6bc_tested": "45/45 PASS (all 16 depth-3 RootBanks + all 16 compact monolithic depth-3 H1 proofs [285KB-492KB] + H1.R1.H2 2 boolreds + 5 Store4 leaves + sample leaves)",
-   "note_remaining_15_h1": "RESOLVED WITHOUT EXTRA REDUCTIONS: eliminated duplicate bankFn via Classical.choose_spec (B_eq) + compact match-page dispatch (page_size=64); all 16/16 F61 depth-3 H1 proofs are now 285,454B-492,496B (<= 500KB) and 16/16 lint PASS on 26b4f6bc.",
-   "depth3_h1_phys_to_bank_emitted_and_linted": 16,
-   "depth3_h1_size_range_bytes": [
-    285454,
-    492496
-   ],
-   "depth3_h1_sizes_bytes": {
-    "H1.R1.H1": 389582,
-    "H1.R1.H2": 285454,
-    "H1.R1.H3": 443004,
-    "H1.R1.H4": 488676,
-    "H2.R1.H1": 398814,
-    "H2.R1.H2": 422550,
-    "H2.R1.H3": 442590,
-    "H2.R1.H4": 455310,
-    "H3.R1.H1": 445781,
-    "H3.R1.H2": 492496,
-    "H3.R1.H3": 331469,
-    "H3.R1.H4": 341398,
-    "H4.R1.H1": 438573,
-    "H4.R1.H2": 312562,
-    "H4.R1.H3": 452806,
-    "H4.R1.H4": 347261
-   }
-  },
-  "kernel_measurements_26b4f6bc": {
-   "ib_f61_H1R1H2_rootbank": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1",
-    "kind": "reduction",
-    "bytes": 46848,
-    "sha256": "67536ced21fe50254d3b1d33fe9067ca0f94c8b2902ad725d086626693ffb2f0",
-    "elapsed_sec": 15.77,
-    "peak_tree_rss_mib": 7123.9,
-    "verdict": "accepted",
-    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-    "axioms": [
-     "propext",
-     "Classical.choice"
-    ]
-   },
-   "ib_f61_H2_R1_boolred": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1",
-    "kind": "reduction",
-    "bytes": 2219,
-    "sha256": "8efdb5a05251e7ce5a2a7c914fcdf8a4281d3f652e9742017b673bc05410db69",
-    "elapsed_sec": 25.91,
-    "peak_tree_rss_mib": 7397.5,
-    "verdict": "accepted",
-    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-    "axioms": [
-     "propext",
-     "Classical.choice"
-    ]
-   },
-   "ib_f61_H2_R1_H2_R1_boolred": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1",
-    "kind": "reduction",
-    "bytes": 1410,
-    "sha256": "20646a1a21ec7d1565acfd4199760a8af5ce452ec3675b04b2fd8a0dfec9f3d3",
-    "elapsed_sec": 19.74,
-    "peak_tree_rss_mib": 7381.1,
-    "verdict": "accepted",
-    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-    "axioms": [
-     "propext",
-     "Classical.choice"
-    ]
-   },
-   "ib_zh5_H1_rootbank": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1",
-    "kind": "reduction",
-    "bytes": 39257,
-    "sha256": "99efe9f5c4e5b6d85e6806b9ee99908e9433f2ca6b5fe32e48126ada76e2a93b",
-    "elapsed_sec": 20.94,
-    "peak_tree_rss_mib": 7363.4,
-    "verdict": "accepted",
-    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-    "axioms": [
-     "propext",
-     "Classical.choice"
-    ]
-   },
-   "staging_note": "Ancestor reductions staged from an overlay: accepted F61.R1, F61.R1.H1.R1, ZH5.R1 plus the indexed-bank RootBank/bool reductions. The original 4-way reductions share file names with the indexed RootBanks (e.g. ...H2.R1.H1.R1.H2.R1) but differ in content, so the overlay selects the indexed-bank versions.",
-   "ib_f61_H1R1H2_h1": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
-    "kind": "proof",
-    "bytes": 285454,
-    "sha256": "8ee1483527461cf2556080545cefff6b08e4c12e2b567b20677d50590eb0b3d3",
-    "elapsed_sec": 75.5,
-    "peak_tree_rss_mib": 7758.7,
-    "verdict": "rejected",
-    "reason": "does not compile",
-    "axioms": [],
-    "diagnosis": "Line 5695: `have lt : x < 64 := by simp at hx; omega; exact Carries.port (has x hx) lt h` inside `have incl`. omega closes x<64, so the following `exact Carries.port ...` raises \"No goals to be solved\"; incl is left unsolved (goal x in u). Binders were introduced correctly (_seen is the let binder), so this is not a binder problem. Fix candidate: `(have lt : x < 64 := by simp at hx; omega); exact Carries.port (has x hx) lt h`. Not applied yet."
-   },
-   "ib_f61_H1R1H2_leaf_H2H1": {
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
-    "kind": "proof",
-    "bytes": 183309,
-    "sha256": "7d197489d7a63673ec9968f2cb79f4d3aa1b2558f1dd184f2e6a617c8cda5665",
-    "elapsed_sec": 281.09,
-    "peak_tree_rss_mib": 10533.4,
-    "verdict": "rejected",
-    "reason": "does not compile",
-    "axioms": [
-     "propext",
-     "sorryAx",
-     "Classical.choice",
-     "Quot.sound"
+      "propext"
     ],
-    "diagnosis": "Shared ReplayFast library defect in emitted Store4 leaves: lines 130/139 call Replay.correct but namespace Replay (Sat/merge/correct) is not included; good4_build4 (lines 300-303) splits get4 ifs in the wrong shape (type mismatch, split failed); line 357 simp_all max steps. OMA.solution depends on sorryAx. Static scan: 50/50 F61 and 36/36 ZH5 emitted Store4 files reference Replay.correct without namespace Replay. Lint does not elaborate, so lint PASS did not catch this."
-   }
+    "shared_theorem_only_namespace": "C5H2H1Shared"
+  },
+  "geometry_cut_H1": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+    "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+    "bytes": 74990,
+    "sha256": "68ee8981065847c176bbdaf8ee6468222bc96fdebee0374cf055747ac5825861",
+    "verdict": "rejected",
+    "reason": "timeout: over 30 minutes",
+    "elapsed_sec": 1817.72,
+    "peak_tree_rss_mib": 8145.7,
+    "diagnosis": "Hit 30-min timeout + implicit-s/cnt elaboration error at lines 1107-1108 in FixedS section (Map1231/Map1221/Map127 decide +kernel). Do not rerun unchanged; needs structural fix/split."
+  },
+  "donors_4way_collapsed": {
+    "F61": {
+      "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "root_reduction": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1",
+        "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+        "bytes": 4904,
+        "sha256": "e9c3db38e8f2639a048a71bd08d4378cdc91c9928af877bd94d1cf83b8e91fc6",
+        "verdict": "accepted",
+        "elapsed_sec": 15.18,
+        "peak_tree_rss_mib": 7509.9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "depth2_reductions_accepted": [
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "bytes": 5105,
+          "sha256": "d52fcf2b6ff914ca13a2f798f6cf8296b8e11d0085a421af1000b5a7f572a78d",
+          "verdict": "accepted",
+          "elapsed_sec": 47.32,
+          "peak_tree_rss_mib": 7429.7,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+          "bytes": 5112,
+          "sha256": "18bf3f6a7baf7068dcd68626f696b4ad379cf67f0aeeda2839e168a888a5f775",
+          "verdict": "accepted",
+          "elapsed_sec": 13.24,
+          "peak_tree_rss_mib": 7526.8,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
+          "bytes": 5116,
+          "sha256": "de91d5951a7a7654e80b9ff24bd9312a012698a9f458c4b7d7ca28bdb710a12f",
+          "verdict": "accepted",
+          "elapsed_sec": 13.52,
+          "peak_tree_rss_mib": 7531,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
+          "bytes": 5130,
+          "sha256": "d57a093825176e719b5ee82c4442d202e5eb728942149c489edeac949857594e",
+          "verdict": "accepted",
+          "elapsed_sec": 13.78,
+          "peak_tree_rss_mib": 7526.9,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "four_way_reductions_total": 799,
+      "four_way_reductions_accepted": 5,
+      "four_way_reductions_remaining": 794,
+      "leaves_total": 1591,
+      "leaves_accepted": 0,
+      "bottom_4way_merge_candidates": 362,
+      "store4_collective_prototype": {
+        "tag": "f61_coll_test1",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+        "bytes": 425920,
+        "union_steps": 23584,
+        "elapsed_sec": 707.29,
+        "peak_tree_rss_mib": 11286.2,
+        "verdict": "rejected",
+        "note": "outputs_ok (23,584 union steps on 5462-bit Nats in Store4+ReplayFast) passed by rfl under 12 GiB RSS (11,286.2 MiB); hv2 binder type & List.Mem.head/tail fixes applied to emit_f61_collective.py for next block."
+      }
+    },
+    "ZH5": {
+      "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
+      "root_reduction": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1",
+        "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+        "bytes": 4934,
+        "sha256": "15a6efd4bbf88d0531ce66ed77460267d941019d85aed63a495eb3cbac439020",
+        "verdict": "accepted",
+        "elapsed_sec": 14.15,
+        "peak_tree_rss_mib": 7515.1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "four_way_reductions_total": 1147,
+      "four_way_reductions_accepted": 1,
+      "four_way_reductions_remaining": 1146,
+      "leaves_total": 2306,
+      "leaves_accepted": 0
+    }
+  },
+  "geometry_cut_H1_3way": {
+    "reduction": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+      "bytes": 13306,
+      "sha256": "3b954e8fd3dbf86147d4a751e98a10a9647df641279dcac8a4247be944b71060",
+      "verdict": "accepted",
+      "elapsed_sec": 15.13,
+      "peak_tree_rss_mib": 7559.2,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "note": "Genuine 3-way reduction over n in [7,21,31,61]; case n=61 closed directly with original witness q. H1=1499, H2=1512, H3=1487 chars (all <=2000, no dummy H)."
+    },
+    "children": {
+      "H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "bytes": 41315,
+        "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
+        "lint": "ok",
+        "status": "in_progress_local"
+      },
+      "H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "bytes": 41015,
+        "sha256": "d35992ba57123610d3bd8702069fe63e86cd95d3eebb752a7c32164748bc7c6c",
+        "lint": "ok",
+        "status": "queued_after_H1"
+      },
+      "H3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "bytes": 42399,
+        "sha256": "02505df97cfcb8376e604e7a9406193cfcb7ae9d6ef8c02c019787968dc1456e",
+        "lint": "ok",
+        "status": "queued_after_H1"
+      }
+    }
+  },
+  "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
+  "updated_at_clt": "2026-12-28 18:52 -03",
+  "h1_3way_children": {
+    "h1_R1_H1_v1": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "verdict": "rejected",
+      "reason": "timeout: over 30 minutes",
+      "elapsed_sec": 1807.83,
+      "peak_tree_rss_mib": 7799.6,
+      "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
+      "diagnosis": "build_h1_3way_fast.py replaced decide +kernel with elaborator decide on nextSlots, 20x capacity cube.countP, and 12x inline fin_cases Iso proofs"
+    },
+    "h1_R1_H1_to_H3_v2_ready": {
+      "generator": "scripts/build_h1_3way_kernel.py",
+      "dir": "proofs_h1_v2/",
+      "fix": "Deduplicated top-level Iso definitions (4/7/13 Isos) + decide +kernel on pure Nat/Bool checks",
+      "lint_26b4f6bc": "3/3 PASS (H1=38915B, H2=40059B, H3=41400B)",
+      "status": "ready to run once active h1_R1_H2/H3 queue exits (never interrupted)"
+    },
+    "h1_R1_H2_v1": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+      "kind": "proof",
+      "bytes": 41015,
+      "sha256": "d35992ba57123610d3bd8702069fe63e86cd95d3eebb752a7c32164748bc7c6c",
+      "elapsed_sec": 1817.21,
+      "peak_tree_rss_mib": 7394.8,
+      "verdict": "rejected",
+      "reason": "timeout: over 30 minutes",
+      "axioms": [],
+      "note": "v1 timeout receipt preserved"
+    },
+    "h1_R1_H3_v1": {
+      "status": "queued behind h1_R1_H2"
+    },
+    "h1_R1_H3_v2": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+      "kind": "proof",
+      "bytes": 41400,
+      "sha256": "3703739d078a72a260a2b6148c210519ebab329ade56b31461569f0758fd2aed",
+      "elapsed_sec": 1819.36,
+      "peak_tree_rss_mib": 7482.5,
+      "verdict": "rejected",
+      "reason": "timeout: over 30 minutes",
+      "axioms": [],
+      "source": "proofs_h1_v2/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "diagnosis": "v2 (Iso deduplicated + decide +kernel) still hit the 30-min wall (lean=1800.48s). Verdict log tail lists the same 8 errors as h1_R1_H1 v1 and h1_R1_H2 v1, all inside the shared Wedge.Fifth.FixedS Iso/transfer/capacity block (moveWord_inj 568, moveWord_adj 582, transfer 603/615/643, capacity 649/659 unknown identifier cnt). Not yet separated whether these are genuine proof errors or artifacts of the timeout kill. h1_R1_H1 v2 and h1_R1_H2 v2 NOT run, per instruction."
+    },
+    "coverage_C5_H2_H1_R1_H1": "NOT sealed"
+  },
+  "indexed_bank_v1_store4": {
+    "zh5": {
+      "emitter": "scripts/emit_indexed_bank_c5.py",
+      "rootbanks_emitted_and_linted": 4,
+      "h1_phys_to_bank_emitted_and_linted": 4,
+      "bool_4way_reductions_total": 1146,
+      "leaves_total": 2306,
+      "leaf_size_range_bytes": [
+        49706,
+        272992
+      ],
+      "lint_26b4f6bc_tested": "24/24 PASS (all 4 RootBanks, all 4 H1 proofs, boolreds, min/median/max-step Store4 leaves up to 19984 steps)"
+    },
+    "f61": {
+      "emitter": "scripts/emit_indexed_bank_f61.py",
+      "already_accepted_preserved_untouched": 5,
+      "depth3_rootbanks_emitted_and_linted": 16,
+      "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, compact H1=285454B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
+      "lint_26b4f6bc_tested": "45/45 PASS (all 16 depth-3 RootBanks + all 16 compact monolithic depth-3 H1 proofs [285KB-492KB] + H1.R1.H2 2 boolreds + 5 Store4 leaves + sample leaves)",
+      "note_remaining_15_h1": "RESOLVED WITHOUT EXTRA REDUCTIONS: eliminated duplicate bankFn via Classical.choose_spec (B_eq) + compact match-page dispatch (page_size=64); all 16/16 F61 depth-3 H1 proofs are now 285,454B-492,496B (<= 500KB) and 16/16 lint PASS on 26b4f6bc.",
+      "depth3_h1_phys_to_bank_emitted_and_linted": 16,
+      "depth3_h1_size_range_bytes": [
+        285454,
+        492496
+      ],
+      "depth3_h1_sizes_bytes": {
+        "H1.R1.H1": 389582,
+        "H1.R1.H2": 292185,
+        "H1.R1.H3": 443004,
+        "H1.R1.H4": 488676,
+        "H2.R1.H1": 398814,
+        "H2.R1.H2": 422550,
+        "H2.R1.H3": 442590,
+        "H2.R1.H4": 455310,
+        "H3.R1.H1": 445781,
+        "H3.R1.H2": 492496,
+        "H3.R1.H3": 331469,
+        "H3.R1.H4": 341398,
+        "H4.R1.H1": 438573,
+        "H4.R1.H2": 312562,
+        "H4.R1.H3": 452806,
+        "H4.R1.H4": 347261
+      }
+    },
+    "kernel_measurements_26b4f6bc": {
+      "ib_f61_H1R1H2_rootbank": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1",
+        "kind": "reduction",
+        "bytes": 46848,
+        "sha256": "67536ced21fe50254d3b1d33fe9067ca0f94c8b2902ad725d086626693ffb2f0",
+        "elapsed_sec": 15.77,
+        "peak_tree_rss_mib": 7123.9,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_f61_H2_R1_boolred": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1",
+        "kind": "reduction",
+        "bytes": 2219,
+        "sha256": "8efdb5a05251e7ce5a2a7c914fcdf8a4281d3f652e9742017b673bc05410db69",
+        "elapsed_sec": 25.91,
+        "peak_tree_rss_mib": 7397.5,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_f61_H2_R1_H2_R1_boolred": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1",
+        "kind": "reduction",
+        "bytes": 1410,
+        "sha256": "20646a1a21ec7d1565acfd4199760a8af5ce452ec3675b04b2fd8a0dfec9f3d3",
+        "elapsed_sec": 19.74,
+        "peak_tree_rss_mib": 7381.1,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_zh5_H1_rootbank": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1",
+        "kind": "reduction",
+        "bytes": 39257,
+        "sha256": "99efe9f5c4e5b6d85e6806b9ee99908e9433f2ca6b5fe32e48126ada76e2a93b",
+        "elapsed_sec": 20.94,
+        "peak_tree_rss_mib": 7363.4,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "staging_note": "Ancestor reductions staged from an overlay: accepted F61.R1, F61.R1.H1.R1, ZH5.R1 plus the indexed-bank RootBank/bool reductions. The original 4-way reductions share file names with the indexed RootBanks (e.g. ...H2.R1.H1.R1.H2.R1) but differ in content, so the overlay selects the indexed-bank versions.",
+      "ib_f61_H1R1H2_h1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
+        "kind": "proof",
+        "bytes": 292185,
+        "sha256": "ac408bb4ce5f0383176ae08e83bdd08450278ae694b5ddf5e7000109a7c3c4ee",
+        "elapsed_sec": 276.42,
+        "peak_tree_rss_mib": 10847.1,
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "diagnosis": "Fixed 4 defects in emit_indexed_bank_f61.py: (1) line 5695 incl newline; (2) closed unclosed namespace Q7.FiveReach.Reuse27 so OMA.solution lands in _root_.OMA; (3) removed typeless `theorem B_eq` and used `dsimp only [B]; rw [h_eq, Classical.choose_spec ...]` directly; (4) fixed `hv2` implicit `{d : List Nat} {x : Nat}` and disambiguated `Q7.FiveReach.assign`. Now OMA guard: ok and pg36..pg42 + OMA.solution elaborate cleanly (268s, 10.85 GiB), with only 1+ remaining sorryAx error in an earlier page (pg0..pg35) truncated above the 6000-char verdict log."
+      },
+      "ib_f61_H1R1H2_leaf_H2H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+        "kind": "proof",
+        "bytes": 184294,
+        "sha256": "77fa26f5fb09e96ded4e12ca6474819c2bd97834dcd6b2f541ffbc591051f031",
+        "elapsed_sec": 229.19,
+        "peak_tree_rss_mib": 11738.2,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound (ZERO sorryAx)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "note": "First Store4 (ReplayFast) leaf ACCEPTED on pinned 26b4f6bc after fixing: (1) embedded namespace Replay (Sat/merge/correct) with abbrev Sat := Replay.Sat; (2) balanced 2x2 split in good4_build4; (3) fast explicit Bool.noConfusion (j_i.symm.trans hok) with dsimp only at hc replacing heartbeating simp_all. Remaining 4 leaves of F61.R1.H1.R1.H2 regenerated with the exact same fix and LINT OK."
+      }
+    }
+  },
+  "kai_reference_audit_2026_12_28": {
+    "kai_14ed6c51": "R7 complete physical H1 accepted (source sha 5be9bd62..., lean 1141.88s). Signature is intro z w d h; dsimp only; intro f link i hi, specific to the R7 let-bound hypothesis; uses C6Projection.chooseAgree.",
+    "kai_52e468e3": "U20a25 complete physical H1 accepted (source sha fe1363cc..., 517970 B, checker 604.2s). Signature intro d mem z inj adj ends l holes seen dbl _localSeen _localN orient; the let binders seen/N are introduced by name, no dsimp. Bank equality via Classical.choose_spec per 64-row page + decide +kernel, Replay.get store.",
+    "kai_a2ac1b63": "U25 first transition tagged-output v3, SOURCE ONLY (no checker run). 2042 of 3091 output rows tagged as direct input-bank references (outRef even), 1049 derived rows read from Store4 s21; alternative to writes-only v2 whose 12G OOM raw is preserved.",
+    "audit_ours": "F61.R1.H1.R1.H2 and ZH5.R1.H1 H1 proofs introduce their own signature (intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has _seen ...), with _seen binding the let seen, same pattern as the accepted reductions. R7 dsimp pattern does not apply. No Transport/chooseAgree use; bank identified by Classical.choose_spec (B_eq). Store4 leaves seed the store from bank indices via build4 bankFn idxTree and check the final mask by rfl, so they already reference input-bank rows instead of recomputing them. No source change made; no lint rerun needed."
   }
- },
- "kai_reference_audit_2026_12_28": {
-  "kai_14ed6c51": "R7 complete physical H1 accepted (source sha 5be9bd62..., lean 1141.88s). Signature is intro z w d h; dsimp only; intro f link i hi, specific to the R7 let-bound hypothesis; uses C6Projection.chooseAgree.",
-  "kai_52e468e3": "U20a25 complete physical H1 accepted (source sha fe1363cc..., 517970 B, checker 604.2s). Signature intro d mem z inj adj ends l holes seen dbl _localSeen _localN orient; the let binders seen/N are introduced by name, no dsimp. Bank equality via Classical.choose_spec per 64-row page + decide +kernel, Replay.get store.",
-  "kai_a2ac1b63": "U25 first transition tagged-output v3, SOURCE ONLY (no checker run). 2042 of 3091 output rows tagged as direct input-bank references (outRef even), 1049 derived rows read from Store4 s21; alternative to writes-only v2 whose 12G OOM raw is preserved.",
-  "audit_ours": "F61.R1.H1.R1.H2 and ZH5.R1.H1 H1 proofs introduce their own signature (intro s q inj adj a b c d e f l b2 c2 d2 e2 sh has _seen ...), with _seen binding the let seen, same pattern as the accepted reductions. R7 dsimp pattern does not apply. No Transport/chooseAgree use; bank identified by Classical.choose_spec (B_eq). Store4 leaves seed the store from bank indices via build4 bankFn idxTree and check the final mask by rfl, so they already reference input-bank rows instead of recomputing them. No source change made; no lint rerun needed."
- }
 }

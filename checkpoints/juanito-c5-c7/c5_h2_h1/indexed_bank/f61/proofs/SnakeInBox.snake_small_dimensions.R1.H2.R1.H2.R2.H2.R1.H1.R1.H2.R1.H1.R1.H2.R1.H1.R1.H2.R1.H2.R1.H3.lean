@@ -1,10 +1,25 @@
 import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2_R1_H2_R1
 import Mathlib
 
+namespace Replay
+def Sat (f : Nat → Bool) (m : Nat) := ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+def merge (x y k : Nat) := (x ^^^ 2^(2*k)) ||| (y ^^^ 2^(2*k+1))
+theorem correct {f : Nat → Bool} {x y : Nat} (a : Sat f x) (b : Sat f y) (k : Nat) : Sat f (merge x y k) := by
+  obtain ⟨i,h,e⟩ := a
+  obtain ⟨j,g,d⟩ := b
+  by_cases u : 2*k=i
+  · by_cases v : 2*k+1=j
+    · subst i j
+      rw [show 2*k/2=k by omega,show 2*k%2=0 by omega] at e
+      rw [show (2*k+1)/2=k by omega,show (2*k+1)%2=1 by omega] at d
+      simp_all
+    · exact ⟨j,by simp [merge,Nat.testBit_or,Nat.testBit_xor,v,g],d⟩
+  · exact ⟨i,by simp [merge,Nat.testBit_or,Nat.testBit_xor,u,h],e⟩
+end Replay
+
 namespace ReplayFast
 
-def Sat (f : Nat → Bool) (c : Nat) : Prop :=
-  ∃ k, c.testBit k = true ∧ f (k / 2) = (k % 2 == 0)
+abbrev Sat := Replay.Sat
 
 private theorem lsb_pow2 (m : Nat) (hm : m ≠ 0) :
     ∃ j, m.testBit j = true ∧ m ^^^ (m &&& (m - 1)) = 2 ^ j := by
@@ -297,12 +312,12 @@ theorem good4_build4 {f : Nat → Bool} {b : Nat → Nat} {n : Nat}
     intro j
     simp only [build4, get4]
     split
-    · exact ha (j / 4)
     · split
+      · exact ha (j / 4)
       · exact hc (j / 4)
-      · split
-        · exact hd (j / 4)
-        · exact he (j / 4)
+    · split
+      · exact hd (j / 4)
+      · exact he (j / 4)
 
 end ReplayFast
 
@@ -354,4 +369,11 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le (show 452312848583266394650425895576867903887635685402160909056386946075006730240 < 2^249 by decide +kernel) (Nat.pow_le_pow_right (by decide) hge))] at hk
     contradiction
   have hc := (show ∀ z : Fin 249, (452312848583266394650425895576867903887635685402160909056386946075006730240 : Nat).testBit z.val = true → z.val = 17 ∨ z.val = 49 ∨ z.val = 89 ∨ z.val = 113 ∨ z.val = 192 ∨ z.val = 248 by decide +kernel) ⟨k, hlo⟩ hk
-  rcases hc with h0 | h1 | h2 | h3 | h4 | h5 <;> simp_all [j1, j2, j5, j0, j3, j4]
+  dsimp only at hc
+  rcases hc with h0 | h1 | h2 | h3 | h4 | h5
+  · rw [h0] at hok; exact Bool.noConfusion (j1.symm.trans hok)
+  · rw [h1] at hok; exact Bool.noConfusion (j2.symm.trans hok)
+  · rw [h2] at hok; exact Bool.noConfusion (j5.symm.trans hok)
+  · rw [h3] at hok; exact Bool.noConfusion (j0.symm.trans hok)
+  · rw [h4] at hok; exact Bool.noConfusion (j3.symm.trans hok)
+  · rw [h5] at hok; exact Bool.noConfusion (j4.symm.trans hok)

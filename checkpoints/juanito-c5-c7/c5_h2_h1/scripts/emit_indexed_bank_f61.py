@@ -27,6 +27,8 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
     i0 = next(i for i, l in enumerate(hl) if l.strip() == "namespace ReplayFast")
     i1 = next(i for i in range(i0 + 1, len(hl)) if hl[i].strip() == "end ReplayFast")
     f61_phys_header = "\n".join(hl[:i0] + hl[i1 + 1:])
+    if "namespace Q7.FiveReach.Reuse27" in f61_phys_header and "end Q7.FiveReach.Reuse27" not in f61_phys_header:
+        f61_phys_header = f61_phys_header.replace("\nset_option maxRecDepth 65536 in\n\nnamespace Q7.FiveReach\n", "\nend Q7.FiveReach.Reuse27\n\nnamespace Q7.FiveReach\n", 1)
     rf_header = build_standalone_replay_fast()
 
     sys.path.insert(0, str(WORK / "unpacked/F61-checked"))
@@ -152,9 +154,9 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
                 f"set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in\ntheorem pg{pg_i} {{p : Wedge.Path}} {{d t}} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : {lo} ≤ i) (hhi : i < {hi}) :\n"
                 "    CertFive.Valid (total t p d) (B i) := by\n"
                 "  have h_eq : i = " + f"{lo}" + " + (i - " + f"{lo}" + ") := by omega\n"
-                "  rw [h_eq, B_eq]\n"
+                f"  dsimp only [B]\n  rw [h_eq, Classical.choose_spec {bank_ref}]\n"
                 "  let hv1 := total t\n"
-                "  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b\n"
+                "  let hv2 : ∀ {d : List Nat} {x : Nat}, x ≤ 280 → hv1 p d x = Q7.FiveReach.assign p x := fun b => beforeF (p:=p) (t:=t) b\n"
                 "  let ct0 := counters (t:=t) (p:=p) (d:=d)\n"
                 "  let l3 := (labels (p:=p) (t:=t) (d:=d)).1\n"
                 "  let l5 := (labels (p:=p) (t:=t) (d:=d)).2\n"
@@ -196,7 +198,7 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
             f"namespace F61Bank{tag_short}Proof\nopen Wedge Wedge.Glued CertFive Q7.FiveReach\n"
             ""
             f"abbrev B : Nat → Nat := Classical.choose {bank_ref}\n"
-            f"theorem B_eq := Classical.choose_spec {bank_ref}\n\n"
+            ""
             "theorem coord (q : Word 6) (x : Nat) (b : x < 64) :\n"
             "    pack q = x ↔ q = (fun i : Fin 6 => x.testBit i.val) := by\n"
             "  constructor\n  · intro e; funext i; rw [← e, pack_bit]\n"
@@ -220,7 +222,7 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
             + "  have ne : s 0 ≠ s 51 := by\n    have i := congrArg List.head? sh; have j := congrArg List.getLast? sh\n"
             + "    rw [List.ofFn_succ] at i; rw [List.ofFn_succ_last, List.replicate_succ' (n:=f)] at j\n"
             + "    simp [List.replicate_succ] at i; simp [List.getLast?_append] at j; simp [i, j]\n"
-            + "  have incl : ([0, 12, 48, 61] : List Nat) ⊆ u := by\n    intro x hx; have lt : x < 64 := by simp at hx; omega; exact Carries.port (has x hx) lt h\n"
+            + "  have incl : ([0, 12, 48, 61] : List Nat) ⊆ u := by\n    intro x hx\n    have lt : x < 64 := by simp at hx; omega\n    exact Carries.port (has x hx) lt h\n"
             + "  have hp : Physical u t p := ⟨g, h, ne, fun x hx => (h.ports x).mp (incl ((show CertFive.ports ⊆ [0, 12, 48, 61] by decide) hx))⟩\n"
             + "\n".join(bp_lines)
             + "\n  refine ⟨total t p u, ?_, hb0, hb1, hb2, hb3⟩\n  intro i hi\n  exact allBank hp incl i hi\n"
@@ -318,15 +320,23 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
             else:
                 top_bit = final_mask.bit_length()
                 disj = " ∨ ".join(f"z.val = {bt}" for bt, _, _, _ in final_bits)
-                cases_pat = " | ".join(f"h{i}" for i in range(len(final_bits)))
-                simp_args = ", ".join(f"j{ip}" for _, _, _, ip in final_bits)
+                if len(final_bits) == 1:
+                    _, _, _, ip0 = final_bits[0]
+                    close_tac = f"  rw [hc] at hok; exact Bool.noConfusion (j{ip0}.symm.trans hok)"
+                else:
+                    cases_pat = " | ".join(f"h{i}" for i in range(len(final_bits)))
+                    branches = "\n".join(
+                        f"  · rw [h{i}] at hok; exact Bool.noConfusion (j{ip}.symm.trans hok)"
+                        for i, (_, _, _, ip) in enumerate(final_bits)
+                    )
+                    close_tac = f"  rcases hc with {cases_pat}\n{branches}"
                 finish_body = (
                     "  obtain ⟨k, hk, hok⟩ := res\n"
                     f"  have hlo : k < {top_bit} := by\n    by_contra! hge\n"
                     f"    rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le (show {final_mask} < 2^{top_bit} by decide +kernel) (Nat.pow_le_pow_right (by decide) hge))] at hk\n"
                     "    contradiction\n"
-                    f"  have hc := (show ∀ z : Fin {top_bit}, ({final_mask} : Nat).testBit z.val = true → {disj} by decide +kernel) ⟨k, hlo⟩ hk\n"
-                    f"  rcases hc with {cases_pat} <;> simp_all [{simp_args}]"
+                    f"  have hc := (show ∀ z : Fin {top_bit}, ({final_mask} : Nat).testBit z.val = true → {disj} by decide +kernel) ⟨k, hlo⟩ hk\n  dsimp only at hc\n"
+                    f"{close_tac}"
                 )
             leaf_src = (
                 f"import OMAReductions.{p_mod}\nimport Mathlib\n\n{rf_header}\n\n"
