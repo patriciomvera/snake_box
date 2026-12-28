@@ -1,0 +1,1 @@
+Transport-only fix for G33 lower_2 pre-checker 503. Keep all exact archived source candidates and checker unchanged. Checkout original G33 archive plus public accepted receipt directories listed in RAW-RECEIPTS.json at immutable approved ref, install only local receipt verifier; all exact raw SHA verified. No automatic retry.
