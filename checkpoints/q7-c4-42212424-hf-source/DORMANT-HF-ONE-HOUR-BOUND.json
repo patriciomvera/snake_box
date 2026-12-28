@@ -1,0 +1,634 @@
+{
+  "status": "DORMANT SOURCE ONLY; provider launch requires explicit budget allocation and fresh dedup. One hour hard job timeout. Final root physically absent.",
+  "source": {
+    "ref": "51e92c7dcfcb1355d7d308d6646f79be87f324e3",
+    "tree": "90d17e12d03fcc8b23df4a416e3216c0a6a9f1dd",
+    "base": "checkpoints/q7-c4-42212424-hf-source"
+  },
+  "wrapper": "2fb474840f8305bfde9d78c4e852d356e2713521",
+  "wrapper_sha256": "d1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53",
+  "hardware": "cpu-upgrade 8vCPU 32GB",
+  "rate_usd_per_hour": 0.03,
+  "total_max_usd": 0.51,
+  "exact_independent": 66,
+  "root_pending": "odd4_delivery42212424",
+  "historical": {
+    "completed": 22,
+    "max_elapsed_seconds": 1883.418,
+    "max_sum_ops": 63896,
+    "max_sum_bytes": 1350106,
+    "max_single_ops": 28950,
+    "note": "One historical shard had a known independent recursion depth source fault, no timeout; duration including scheduling and preparation. 1h is a bounded cap not guarantee.",
+    "jobs": [
+      {
+        "shard": "hf-01",
+        "ops": 0,
+        "bytes": 11728,
+        "max_single_ops": 0,
+        "id": "6b3272e716600d2fc6ed2797",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:32:07.506Z",
+        "finished": "2026-12-28T14:50:43.737Z",
+        "upper": 0.009301925,
+        "elapsed_seconds": 1116.231
+      },
+      {
+        "shard": "hf-02",
+        "ops": 13265,
+        "bytes": 294606,
+        "max_single_ops": 13265,
+        "id": "6b3272dcde475a52db2f2ce7",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:31:56.140Z",
+        "finished": "2026-12-28T14:51:13.513Z",
+        "upper": 0.009644775,
+        "elapsed_seconds": 1157.373
+      },
+      {
+        "shard": "hf-03",
+        "ops": 63224,
+        "bytes": 1350106,
+        "max_single_ops": 25991,
+        "id": "6b327315de475a52db2f2df4",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:32:53.031Z",
+        "finished": "2026-12-28T15:04:16.449Z",
+        "upper": 0.015695149999999998,
+        "elapsed_seconds": 1883.418
+      },
+      {
+        "shard": "hf-04",
+        "ops": 27060,
+        "bytes": 673889,
+        "max_single_ops": 13748,
+        "id": "6b32731fde475a52db2f2e00",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:03.858Z",
+        "finished": "2026-12-28T14:58:08.353Z",
+        "upper": 0.012537458333333331,
+        "elapsed_seconds": 1504.495
+      },
+      {
+        "shard": "hf-05",
+        "ops": 0,
+        "bytes": 11981,
+        "max_single_ops": 0,
+        "id": "6b32730616600d2fc6ed288d",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:32:38.172Z",
+        "finished": "2026-12-28T14:50:47.091Z",
+        "upper": 0.009074325000000001,
+        "elapsed_seconds": 1088.919
+      },
+      {
+        "shard": "hf-06",
+        "ops": 25875,
+        "bytes": 557774,
+        "max_single_ops": 21305,
+        "id": "6b327323de475a52db2f2e03",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:07.509Z",
+        "finished": "2026-12-28T14:56:10.227Z",
+        "upper": 0.01152265,
+        "elapsed_seconds": 1382.718
+      },
+      {
+        "shard": "hf-07",
+        "ops": 7247,
+        "bytes": 208158,
+        "max_single_ops": 7247,
+        "id": "6b327309de475a52db2f2de8",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:32:41.395Z",
+        "finished": "2026-12-28T14:54:04.994Z",
+        "upper": 0.010696658333333331,
+        "elapsed_seconds": 1283.599
+      },
+      {
+        "shard": "hf-08",
+        "ops": 51557,
+        "bytes": 916846,
+        "max_single_ops": 28950,
+        "id": "6b327339de475a52db2f2e24",
+        "stage": "ERROR",
+        "created": "2026-12-28T14:33:29.209Z",
+        "finished": "2026-12-28T14:59:18.262Z",
+        "upper": 0.012908774999999999,
+        "elapsed_seconds": 1549.053
+      },
+      {
+        "shard": "hf-09",
+        "ops": 51693,
+        "bytes": 1099737,
+        "max_single_ops": 25614,
+        "id": "6b32732fde475a52db2f2e13",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:19.024Z",
+        "finished": "2026-12-28T15:01:57.589Z",
+        "upper": 0.014321375,
+        "elapsed_seconds": 1718.565
+      },
+      {
+        "shard": "hf-10",
+        "ops": 23514,
+        "bytes": 447332,
+        "max_single_ops": 23514,
+        "id": "6b32733dde475a52db2f2e2a",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:33.491Z",
+        "finished": "2026-12-28T14:55:28.789Z",
+        "upper": 0.010960816666666666,
+        "elapsed_seconds": 1315.298
+      },
+      {
+        "shard": "hf-11",
+        "ops": 9695,
+        "bytes": 231616,
+        "max_single_ops": 9695,
+        "id": "6b327348de475a52db2f2e30",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:44.154Z",
+        "finished": "2026-12-28T14:54:02.357Z",
+        "upper": 0.010151691666666667,
+        "elapsed_seconds": 1218.203
+      },
+      {
+        "shard": "hf-12",
+        "ops": 63896,
+        "bytes": 1262082,
+        "max_single_ops": 22909,
+        "id": "6b327351de475a52db2f2e3e",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:53.432Z",
+        "finished": "2026-12-28T15:03:19.095Z",
+        "upper": 0.014713858333333333,
+        "elapsed_seconds": 1765.663
+      },
+      {
+        "shard": "hf-13",
+        "ops": 9344,
+        "bytes": 230248,
+        "max_single_ops": 9344,
+        "id": "6b327369de475a52db2f2e4d",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:17.190Z",
+        "finished": "2026-12-28T14:53:26.868Z",
+        "upper": 0.009580650000000001,
+        "elapsed_seconds": 1149.678
+      },
+      {
+        "shard": "hf-14",
+        "ops": 20077,
+        "bytes": 475928,
+        "max_single_ops": 11231,
+        "id": "6b32735f16600d2fc6ed28bf",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:07.113Z",
+        "finished": "2026-12-28T14:56:32.495Z",
+        "upper": 0.011211516666666668,
+        "elapsed_seconds": 1345.382
+      },
+      {
+        "shard": "hf-15",
+        "ops": 39637,
+        "bytes": 746776,
+        "max_single_ops": 20627,
+        "id": "6b32737a16600d2fc6ed28f4",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:34.628Z",
+        "finished": "2026-12-28T14:59:04.049Z",
+        "upper": 0.012245175,
+        "elapsed_seconds": 1469.421
+      },
+      {
+        "shard": "hf-16",
+        "ops": 39252,
+        "bytes": 823757,
+        "max_single_ops": 19602,
+        "id": "6b32736fde475a52db2f2e62",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:23.021Z",
+        "finished": "2026-12-28T14:59:47.405Z",
+        "upper": 0.0127032,
+        "elapsed_seconds": 1524.384
+      },
+      {
+        "shard": "hf-17",
+        "ops": 59866,
+        "bytes": 1220483,
+        "max_single_ops": 20061,
+        "id": "6b327355de475a52db2f2e40",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:33:57.042Z",
+        "finished": "2026-12-28T14:59:03.297Z",
+        "upper": 0.012552125,
+        "elapsed_seconds": 1506.255
+      },
+      {
+        "shard": "hf-18",
+        "ops": 39915,
+        "bytes": 769582,
+        "max_single_ops": 25159,
+        "id": "6b32738716600d2fc6ed28ff",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:47.773Z",
+        "finished": "2026-12-28T15:01:04.682Z",
+        "upper": 0.013140908333333335,
+        "elapsed_seconds": 1576.909
+      },
+      {
+        "shard": "hf-19",
+        "ops": 0,
+        "bytes": 11940,
+        "max_single_ops": 0,
+        "id": "6b3273a3de475a52db2f2e8e",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:35:15.551Z",
+        "finished": "2026-12-28T14:53:11.275Z",
+        "upper": 0.008964366666666666,
+        "elapsed_seconds": 1075.724
+      },
+      {
+        "shard": "hf-20",
+        "ops": 22746,
+        "bytes": 465430,
+        "max_single_ops": 22746,
+        "id": "6b32739f16600d2fc6ed2921",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:35:11.531Z",
+        "finished": "2026-12-28T14:55:37.989Z",
+        "upper": 0.010220483333333334,
+        "elapsed_seconds": 1226.458
+      },
+      {
+        "shard": "hf-21",
+        "ops": 44638,
+        "bytes": 1076302,
+        "max_single_ops": 18014,
+        "id": "6b327393de475a52db2f2e81",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:59.315Z",
+        "finished": "2026-12-28T15:04:32.823Z",
+        "upper": 0.014779233333333332,
+        "elapsed_seconds": 1773.508
+      },
+      {
+        "shard": "hf-22",
+        "ops": 42275,
+        "bytes": 1002382,
+        "max_single_ops": 15086,
+        "id": "6b32738316600d2fc6ed28fb",
+        "stage": "COMPLETED",
+        "created": "2026-12-28T14:34:43.798Z",
+        "finished": "2026-12-28T15:02:07.703Z",
+        "upper": 0.013699208333333332,
+        "elapsed_seconds": 1643.905
+      }
+    ]
+  },
+  "new": {
+    "max_sum_ops": 55226,
+    "max_sum_bytes": 1088575,
+    "max_single_ops": 24292,
+    "jobs": [
+      {
+        "shard": "hf-01",
+        "keys": [
+          "odd4_delivery422124241",
+          "odd4_delivery4221242411",
+          "odd4_delivery42212424111",
+          "odd4_delivery422124241111"
+        ],
+        "ops": 0,
+        "bytes": 12080,
+        "max_single_ops": 0,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-01"
+        ]
+      },
+      {
+        "shard": "hf-02",
+        "keys": [
+          "odd4_delivery4221242411111",
+          "odd4_delivery42212424111111",
+          "odd4_delivery42212424111112",
+          "odd4_delivery422124241111121"
+        ],
+        "ops": 19834,
+        "bytes": 397331,
+        "max_single_ops": 19834,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-02"
+        ]
+      },
+      {
+        "shard": "hf-03",
+        "keys": [
+          "odd4_delivery4221242411111211",
+          "odd4_delivery42212424111112111",
+          "odd4_delivery42212424111112112",
+          "odd4_delivery422124241111121121"
+        ],
+        "ops": 10483,
+        "bytes": 260241,
+        "max_single_ops": 10483,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-03"
+        ]
+      },
+      {
+        "shard": "hf-04",
+        "keys": [
+          "odd4_delivery4221242411111211211",
+          "odd4_delivery42212424111112112111",
+          "odd4_delivery42212424111112112112",
+          "odd4_delivery422124241111121121121"
+        ],
+        "ops": 8233,
+        "bytes": 234763,
+        "max_single_ops": 8233,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-04"
+        ]
+      },
+      {
+        "shard": "hf-05",
+        "keys": [
+          "odd4_delivery4221242411111211211211",
+          "odd4_delivery42212424111112112112111",
+          "odd4_delivery42212424111112112112112",
+          "odd4_delivery4221242411111211211212"
+        ],
+        "ops": 40267,
+        "bytes": 845640,
+        "max_single_ops": 16766,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-05"
+        ]
+      },
+      {
+        "shard": "hf-06",
+        "keys": [
+          "odd4_delivery422124241111121121122",
+          "odd4_delivery4221242411111211212",
+          "odd4_delivery422124241111121122",
+          "odd4_delivery4221242411111212"
+        ],
+        "ops": 49593,
+        "bytes": 1013417,
+        "max_single_ops": 24292,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-06"
+        ]
+      },
+      {
+        "shard": "hf-07",
+        "keys": [
+          "odd4_delivery42212424111112121",
+          "odd4_delivery422124241111121211",
+          "odd4_delivery422124241111121212",
+          "odd4_delivery4221242411111212121"
+        ],
+        "ops": 6151,
+        "bytes": 204194,
+        "max_single_ops": 6151,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-07"
+        ]
+      },
+      {
+        "shard": "hf-08",
+        "keys": [
+          "odd4_delivery42212424111112121211",
+          "odd4_delivery422124241111121212111",
+          "odd4_delivery422124241111121212112",
+          "odd4_delivery42212424111112121212"
+        ],
+        "ops": 55226,
+        "bytes": 1088575,
+        "max_single_ops": 19378,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-08"
+        ]
+      },
+      {
+        "shard": "hf-09",
+        "keys": [
+          "odd4_delivery4221242411111212122",
+          "odd4_delivery42212424111112122",
+          "odd4_delivery422124241111122",
+          "odd4_delivery4221242411111221"
+        ],
+        "ops": 21682,
+        "bytes": 620907,
+        "max_single_ops": 10739,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-09"
+        ]
+      },
+      {
+        "shard": "hf-10",
+        "keys": [
+          "odd4_delivery4221242411111222",
+          "odd4_delivery42212424111112221",
+          "odd4_delivery422124241111122211",
+          "odd4_delivery4221242411111222111"
+        ],
+        "ops": 18359,
+        "bytes": 380473,
+        "max_single_ops": 18359,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-10"
+        ]
+      },
+      {
+        "shard": "hf-11",
+        "keys": [
+          "odd4_delivery4221242411111222112",
+          "odd4_delivery422124241111122212",
+          "odd4_delivery42212424111112222",
+          "odd4_delivery4221242411112"
+        ],
+        "ops": 31365,
+        "bytes": 739298,
+        "max_single_ops": 19952,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-11"
+        ]
+      },
+      {
+        "shard": "hf-12",
+        "keys": [
+          "odd4_delivery42212424111121",
+          "odd4_delivery422124241111211",
+          "odd4_delivery422124241111212",
+          "odd4_delivery42212424111122"
+        ],
+        "ops": 34083,
+        "bytes": 817776,
+        "max_single_ops": 20637,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-12"
+        ]
+      },
+      {
+        "shard": "hf-13",
+        "keys": [
+          "odd4_delivery422124241112",
+          "odd4_delivery42212424112",
+          "odd4_delivery422124241121",
+          "odd4_delivery4221242411211"
+        ],
+        "ops": 1268,
+        "bytes": 122525,
+        "max_single_ops": 1268,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-13"
+        ]
+      },
+      {
+        "shard": "hf-14",
+        "keys": [
+          "odd4_delivery42212424112111",
+          "odd4_delivery42212424112112",
+          "odd4_delivery4221242411212",
+          "odd4_delivery42212424112121"
+        ],
+        "ops": 40914,
+        "bytes": 932154,
+        "max_single_ops": 23966,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-14"
+        ]
+      },
+      {
+        "shard": "hf-15",
+        "keys": [
+          "odd4_delivery42212424112122",
+          "odd4_delivery422124241121221",
+          "odd4_delivery422124241121222",
+          "odd4_delivery4221242411212221"
+        ],
+        "ops": 20692,
+        "bytes": 514404,
+        "max_single_ops": 14068,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-15"
+        ]
+      },
+      {
+        "shard": "hf-16",
+        "keys": [
+          "odd4_delivery4221242411212222",
+          "odd4_delivery422124241122",
+          "odd4_delivery4221242412",
+          "odd4_delivery42212424121"
+        ],
+        "ops": 45823,
+        "bytes": 935701,
+        "max_single_ops": 23834,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-16"
+        ]
+      },
+      {
+        "shard": "hf-17",
+        "keys": [
+          "odd4_delivery42212424122",
+          "odd4_delivery422124242"
+        ],
+        "ops": 32614,
+        "bytes": 667336,
+        "max_single_ops": 22055,
+        "flavor": "cpu-upgrade",
+        "timeoutSeconds": 3600,
+        "max_usd": 0.03,
+        "command": [
+          "bash",
+          "-c",
+          "set -eu; apt-get update -qq && apt-get install -y -qq --no-install-recommends curl ca-certificates; curl -q --proto '=https' -fsSL --retry 3 https://raw.githubusercontent.com/patriciomvera/snake_box/2fb474840f8305bfde9d78c4e852d356e2713521/checkpoints/q7-c4-42212424-hf-source/run-hf-shard.sh -o /tmp/q7-c4-12424.sh; echo 'd1975a2bec4a93240f6b9ae7f96ca91c663ac66383b96eafee3aec42aab65f53  /tmp/q7-c4-12424.sh' | sha256sum -c -; bash /tmp/q7-c4-12424.sh hf-17"
+        ]
+      }
+    ]
+  }
+}
