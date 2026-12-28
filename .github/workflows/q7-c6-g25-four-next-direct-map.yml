@@ -1,0 +1,49 @@
+name: Q7 C6 G25 exact four next direct-map roots
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g25-four-next-direct-map.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        key: [G25_next_L1, G25_next_L2, G25_next_R1, G25_next_R2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: faca88eb0197a6b8bb8cf4f1c1005f7f02110e90
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G25-four-next-direct-map-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and both actual parent receipts
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-four-next-direct-map-ready'
+          test "$(sha256sum run-four-roots.sh | cut -d' ' -f1)" = 019a529d16522b395181602cee47aafcb2cbbd6461cdbd07376e6a1a94aa576d
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = bbdb539f66ff2edf8a88f5e7856672eca6ac4eb01ca028fb7609557610cb415d
+          sha256sum --quiet -c SHA256SUMS
+          bash run-four-roots.sh --plan '${{ matrix.key }}'
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official direct-map root checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-four-next-direct-map-ready/run-four-roots.sh' --run '${{ matrix.key }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g25-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/check.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/lint.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/identifier
+          if-no-files-found: error
