@@ -1,0 +1,98 @@
+# Exact original sibling subtree; collective proof-bank theorem. Unchanged checker.
+name: Q7 C4 collective indexed exact whole three-node pilot
+on:
+  push:
+    branches:
+      - checkpoint/c4-collective-indexed-pilot
+    paths:
+      - .github/workflows/q7-c4-collective-indexed-pilot.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - batch: collective-three
+            groups: 'odd4_delivery4223244112111111 odd4_delivery42232441121111111 odd4_delivery42232441121111112'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact immutable collective source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-collective-indexed-pilot
+      - name: Checkout pinned upstream OMA objects without raw URL transport
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 26b4f6bc54ca49aa93a9f51111849daac01d9519
+          path: q7-oma
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma.sh
+            /tools/check.sh
+            /tools/oma_guard.lean
+            /tools/oma_stage.lean
+            /tools/lint.py
+            /tools/oma_audit.lean
+            /tools/large_proofs.txt
+            /data/catalog.json
+            /data/twins.json
+            /reductions/SnakeInBox.snake_small_dimensions.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean
+            /.gitignore
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H1.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean
+      - name: Verify exact transport adapter and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-collective-indexed-pilot"
+          printf '%s  %s\n' '5133343827ea0a631e5fdb04925a6b8e020d4d419a25fd8ae465f874da72b924' run-local.sh '85e68f9316b4c6bd9681e21f32d28f986524a201ed2b4bdbf3417af4b973910b' SHA256SUMS | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact three-node whole subtree with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery4223244112111111[12]?$ ]] || exit 64; done
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-collective-indexed-pilot"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" 42232 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/collective-pilot.log"
+      - name: Preserve complete per-target checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-c4-collective-pilot-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/collective-pilot.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
