@@ -4,7 +4,7 @@ import json,base64,gzip,hashlib
 d=Path(__file__).resolve().parent
 load=lambda f:json.loads((d/f).read_bytes())
 a=load('checked.json')['rows'];p=load('plan.json');alias=load('alias.json')
-groups={};failures={};blocked=[];pending=[]
+groups={};failures={};blocked=[];ready=[];pending=[]
 for g,keys in p['groups'].items():
  groups[g]={'size':len(keys),'accepted':sum(a[k]['accepted'] for k in keys)}
  for k in keys:
@@ -13,7 +13,8 @@ for g,keys in p['groups'].items():
   if 'job' not in v:pending.append(k);continue
   raw=load(str(v['job'])+'.json')['even4_delivery'+k]
   if 'status' not in raw:
-   assert v['children'] and not all(a[c]['closed'] for c in v['children'])
+   assert v['children']
+   if all(a[c]['closed'] for c in v['children']):ready.append(k);continue
    blocked.append(k);continue
   assert raw['status']=='UNVERIFIED'
   size,h,chunks,n=raw['f']['verdict.json']
@@ -23,5 +24,5 @@ for g,keys in p['groups'].items():
   if 'Invalid field `poolC`' in verdict['log']:
    assert alias[k]['original_source']==v['source'];o.update(reason='unused poolC',candidate=alias[k])
   failures[k]=o
-assert sum(g['accepted']for g in groups.values())+len(pending)+len(blocked)+len(failures)==218
-print(json.dumps(dict(accepted=sum(v['accepted']for v in a.values()),groups=groups,failures=failures,blocked=blocked,pending=pending),sort_keys=True,separators=(',',':')))
+assert sum(g['accepted']for g in groups.values())+len(pending)+len(ready)+len(blocked)+len(failures)==218
+print(json.dumps(dict(accepted=sum(v['accepted']for v in a.values()),groups=groups,failures=failures,ready=ready,blocked=blocked,pending=pending),sort_keys=True,separators=(',',':')))
