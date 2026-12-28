@@ -1,0 +1,1 @@
+Dormant exact G9 indexed representative g9_032. Genuine root partitions inherited/new outputs; 3438 inherited no replay,43 new from10673 archived ops exactly once. Actual G9 physical and all higher prerequisite receipts bundled byte-exact, static lint3/3; no runtime without allocation. Runner root-only, children intentionally held.
