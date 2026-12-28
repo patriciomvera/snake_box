@@ -1,0 +1,87 @@
+name: Q7 U20a13 exact eight chronological midpoint reductions
+on:
+  push:
+    branches: [checkpoint/c7-tripleb-h1h2h4]
+    paths: [".github/workflows/q7-u20a13-chron-midpoints-only.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-eight-midpoints:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/chrono-midpoints-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Validate exact eight midpoint package and offline unchanged checker
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          S="$PWD/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/chrono-midpoints-only"
+          test "$(git -C scope-pack rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '6e9d9f1ca25bf964da1ad69a45f514c1f79c1eb88c76b461a9a2fa16a1bce97c' "$S/run-midpoints.sh"|sha256sum -c -
+          printf '%s  %s\n' 'e67e7f49567e9d7419d5677a981cd98c1a0be927dc18abafe2c4793f30542354' "$S/pkg/PILOT-SCOPE.json"|sha256sum -c -
+          PKG="$S/pkg"; RUN="$RUNNER_TEMP/u13-lean-run"; OMA="$RUNNER_TEMP/u13-oma"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          echo "S=$S" >> "$GITHUB_ENV"
+          (cd "$PKG" && sha256sum --quiet -c SHA256SUMS)
+          python3 -I - "$PKG" <<'PY'
+          import json,hashlib,pathlib,subprocess,sys
+          p=pathlib.Path(sys.argv[1]); m=json.loads((p/'PILOT-SCOPE.json').read_bytes())
+          assert m['selector']==[f'mid{i:02d}' for i in range(1,9)] and all(len(m['cases'][k]['inputs'])==7+i for i,k in enumerate(m['selector']))
+          for rel,pin in m['pins'].items():
+              f=p/rel
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==pin['sha'] and f.stat().st_size==pin['bytes']
+              assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin['blob']
+          print('EXACT_PINNED_MIDPOINTS',m['selector'])
+          PY
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' "$V/prepare-oma-offline.sh"|sha256sum -c -
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata"|tee "$RUNNER_TEMP/u13-offline.log"
+          PLAN_ONLY=1 bash "$S/run-midpoints.sh" "$PKG" "$RUNNER_TEMP/u13-dry-plan" "$OMA"
+          curl -q --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Eight exact chronological midpoint reductions unchanged checker
+        shell: bash
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          export GIT_HTTP_LOW_SPEED_LIMIT=1024 GIT_HTTP_LOW_SPEED_TIME=120
+          bash "$S/run-midpoints.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve raw success and failure receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u20a13-chron-midpoints-only-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u13-offline.log
+            ${{ runner.temp }}/u13-lean-run/*.log
+            ${{ runner.temp }}/u13-lean-run/keys.txt
+            ${{ runner.temp }}/u13-lean-run/receipts/*/*.log
+            ${{ runner.temp }}/u13-lean-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/u13-lean-run/receipts/*/verdict.json
+            ${{ runner.temp }}/u13-lean-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/u13-lean-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/u13-lean-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/u13-lean-run/receipts/*/tests/candidate
