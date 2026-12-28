@@ -1,0 +1,49 @@
+{
+  "run": 52195931318,
+  "status": "both setup-only failed",
+  "committed_source": "704e01e13e9f75b35abe08d45446d43b3d4b4d23",
+  "jobs": [
+    {
+      "job": 161406277294,
+      "sha256": "959c6d22f4ac402f1cdc0530f05b44fb459d60156e58e52db2c7640f5e204243",
+      "prefilled15": true,
+      "checkout_source_success": true,
+      "thin_metadata_fetch": "HTTP429",
+      "zero_checker": true,
+      "error_lines": [
+        "2026-12-28T00:35:07.1163276Z Verified and prefilled all 15 exact public upstream Git blobs",
+        "2026-12-28T00:35:15.9650786Z error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429",
+        "2026-12-28T00:35:15.9651091Z fatal: expected 'packfile'",
+        "2026-12-28T00:35:15.9681730Z ##[error]Process completed with exit code 128."
+      ]
+    },
+    {
+      "job": 161406277588,
+      "sha256": "0fa9ad21a2e92d97d3616031b5d8946dcb74fd0dc931285bad4916edbdbec83f",
+      "prefilled15": true,
+      "checkout_source_success": true,
+      "thin_metadata_fetch": "HTTP429",
+      "zero_checker": true,
+      "error_lines": [
+        "2026-12-28T00:35:07.5567522Z Verified and prefilled all 15 exact public upstream Git blobs",
+        "2026-12-28T00:35:16.3811321Z error: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429",
+        "2026-12-28T00:35:16.3812190Z fatal: expected 'packfile'",
+        "2026-12-28T00:35:16.3843400Z ##[error]Process completed with exit code 128."
+      ]
+    }
+  ],
+  "offline_probe": {
+    "pack_sha256": "6d4ae1488fa3ddb5f8cf3c4b5edf24e80292457702a71a0c07f1464825b19e47",
+    "bytes": 4521249,
+    "objects": {
+      "commit": 1,
+      "tree": 183,
+      "blob": 0
+    },
+    "strict_initial": "expected missing unrelated promisor blob 000078310ebc125146bcf29eb72765a225233483",
+    "partial_fsck": "index-pack --fsck-objects + verify-pack + fsck --connectivity-only --no-dangling exit0; exact HEAD/tree and 15 pinned working file SHA256 passed offline with nonexistent remote"
+  },
+  "accepted_42222": 384,
+  "remaining": 16,
+  "no_new_dispatch": true
+}
