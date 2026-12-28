@@ -1,0 +1,62 @@
+name: Q7 C6 R7 exact second chronological four-range terminals
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-second-chronological-range4-children-active"]
+    paths: [".github/workflows/q7-c6-r7-second-chronological-range4-children.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-second-range4-children-exact-625df4b6
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [h1, h2, h3, h4]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 986cceb4f1167d2c493b5f5935f8723f9e74394e
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-second-chronological-range4-children-activated
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == h1 || "$SCOPE" == h2 || "$SCOPE" == h3 || "$SCOPE" == h4 ]]
+          test "$(git -C source rev-parse HEAD)" = 986cceb4f1167d2c493b5f5935f8723f9e74394e
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-second-chronological-range4-children-activated"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-second-range4-children-evidence"
+          (cd "$pkg"; printf '%s  %s\n' f4d47a44492c0b1ea292e6c953a1d830a72ba33ebe189c00c3f9b67dd0767f8c SHA256SUMS | sha256sum -c -; printf '%s  %s\n' aa3f3552041079bfa64b3ca05f767e61e9ee2210f646cda9dd276f007bca8b6d run-r7-second-range4-children.sh | sha256sum -c -; bash run-r7-second-range4-children.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-second-range4-children.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-second-range4-children-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-second-range4-children-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-second-range4-children-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key='r7_second_range_'+sys.argv[2]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-second-range4-children-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-second-range4-children-evidence
+          if-no-files-found: warn
