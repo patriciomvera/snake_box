@@ -1,6 +1,6 @@
 # Fixed Q7 ledger
 
-**28/40 complete · 12 pending**
+**29/40 complete · 11 pending**
 
 Each row is one distinct proposition from d121e4410d. An accepted proof of an identical statement counts once. The [ID ledger](README.md#ledger) tracks each filing separately. The direct parent proofs replace the listed children without adding credit. Only accepted source proofs count.
 
@@ -37,7 +37,7 @@ Each row is one distinct proposition from d121e4410d. An accepted proof of an id
 | C5.H1.H1 | [C5.H1.H1](README.md#ledger) | Pending |  |  |
 | C5.H1.H2 | [C5.H1.H2](README.md#ledger) | Pending |  |  |
 | C5.H2.H1 | [C5.H2.H1](README.md#ledger) | Pending |  |  |
-| C5.H2.H2 | [C5.H2.H2](README.md#ledger) | Pending |  |  |
+| C5.H2.H2 | [C5.H2.H2](README.md#ledger) | Complete | [C5.H2.H2 (complete actual recursive checkout)](https://github.com/patriciomvera/snake_box/blob/297da8837e7b6c1b9b3248b4859e7708729e09d1/checkpoints/q7-derived/c5-square-closure-audit/final-original-reconciliation/C5-H2-H2-ORIGINAL-COMPLETE.json) |  |
 | C6.H1.H1 | [C6.H1.H1](README.md#ledger) | Pending |  |  |
 | C6.H1.H2 | [C6.H1.H2](README.md#ledger) | Pending |  |  |
 | C6.H2.H1 | [C6.H2.H1](README.md#ledger) | Pending |  |  |
