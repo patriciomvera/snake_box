@@ -1,0 +1,1 @@
+Dormant exact second original root. No activation before first root actual. Same physical donor collection, prior verified H1→H2 geometric transfer. Each source pinned static lint; no kernel verdict. One exact root only in cases.json.
