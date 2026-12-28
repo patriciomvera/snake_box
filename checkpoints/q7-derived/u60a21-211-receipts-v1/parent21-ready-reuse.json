@@ -1,0 +1,62 @@
+{
+  "status": "EXACT parent reduction already accepted; whole U60 awaits exact213 closure",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "receipt_commit": "91407315a0b260182aa62d0692da582fa8e865b7",
+  "receipt_path": "checkpoints/juanito-c5-c7/c7/reduction_receipts/vseven_delivery21/",
+  "source_path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+  "source_sha256": "bdefe5b348e8a4b7bf35a069dde375ca7257bf4bf60b017e58f66b179d1527d8",
+  "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1.H1",
+  "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H1_R1.main",
+  "guard": "ok",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "hypotheses": [
+    "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\nFalse",
+    "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\nFalse",
+    "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 False) \u2192\nFalse",
+    "\u2200 ls \u2208 ([[0,60,12,48,21,22,25],[0,60,12,48,21,25,37]] : List (List Nat)), \u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x,x \u2208 (ls:List Nat) \u2194 \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n let seen := fun x (b : Nat) => \u2203 i,(z i).2.val=x \u2227 (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (\u2200 x \u2208 N, seen x 1 \u2192 \u2203 y \u2208 N, y<x \u2227 seen y 0) \u2192 ((\u2203 i,(z i).2.val=50 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\n((\u2203 i,(z i).2.val=3 \u2227 (z i).1=(z 0).1) \u2194 True) \u2192\nFalse"
+  ],
+  "verified_ancestor_order": [
+    "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c",
+    "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9",
+    "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13",
+    "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417",
+    "76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89",
+    "cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721",
+    "244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a",
+    "326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892"
+  ],
+  "raw_receipt_sha256": {
+    "verdict.json": "35b9b33c9e660c72e7fc72a5189b0dc24d414db160c04d23e9155ab7db3bac5a",
+    "source_origin.json": "32ae07726e16ae418dba7c918275cea97f88390ec004da56350812a7d53c00a7",
+    "checked.sha256": "39a3f3f4bacd87ed23a19c719ee3caca0419c13d709de6e21a7732fafcf68a1b",
+    "lint.log": "31029e52217a4f2482453a1094ace99448815c4df6953a9cfa58cf5101f0f5a6",
+    "check.log": "5131424cfe3c31b9022c20b22baf684ed29fb8c19a406074bca147806c2f4aaf",
+    "tests/lint.json": "31a0ddfec4ce32087c71ce8d9d7cc438fb8c5b9b3f336e1fd8aec4ad044b39c6",
+    "tests/identifier": "d64cbff2ce3deadab0803f13cf506c9a9d1c41b22c0025e48ad2f5815345a331",
+    "tests/ancestors.json": "4a725c898ce9305a7aea3edd287b3b421d0925da64e9f2132c2a4974af56f30f",
+    "tests/lineage.json": "c027f007b55c24200675ee4838ffaef8c5dbbb5d2b57fd556b208a79472ce9ae"
+  },
+  "child_seals": {
+    "211": {
+      "commit": "98ca5d06648caeded0d6c5a8cc43d942f8e30682",
+      "path": "checkpoints/q7-derived/u60a21-211-receipts-v1/52203460339-bridge/CLOSURE.json",
+      "sha256": "b9fcee7892feb9a652a6994b402bdcae550d992dd94ec0bd578b5c372ef011ec"
+    },
+    "212": {
+      "commit": "703863d7903d28f314f19ac0a0550d1cd637fb81",
+      "path": "checkpoints/q7-derived/u60a21-212-receipts-v1/52211541085-bridge/CLOSURE.json",
+      "sha256": "c3eabac3d12b894fe2b4def261ab979b0d86a917dbf8bea8b79fd6653a4cdeb5"
+    },
+    "213": {
+      "status": "pending"
+    },
+    "214": {
+      "commit": "b631a48a13e5195c43f1b45e29aa426bbf5478f2",
+      "path": "checkpoints/q7-derived/c7-2141-final-ordinary/214-COMPLETE.json"
+    }
+  },
+  "whole_u60_closed": false
+}
