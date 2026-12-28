@@ -1,0 +1,193 @@
+[
+  {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
+    "sha256": "397bd796bc8d55935ac22795da2a9d6f38c694204b8f469d951fd9ec772545e7",
+    "lint": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
+      "type": "reduction",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1",
+      "hypotheses": [
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 False",
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 False"
+      ],
+      "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1.main",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1.H1",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.lean",
+    "sha256": "6ee0f93f8b939aa637f0a4bf9f3f6983139e7b4ee91bc2b0cc711f2d32d98ade",
+    "lint": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.lean",
+      "type": "reduction",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1",
+      "hypotheses": [
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 62 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 False",
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 62 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 False"
+      ],
+      "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1.main",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1.H1",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+    "sha256": "9c72f9bb641b227234277651bf93e9b7023d44d016c013841e8f557360950adc",
+    "lint": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1.H1",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+    "sha256": "07ce50db74a7609d197d557772a643aa6e5ec3b982d81d2f360559031da292f4",
+    "lint": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "type": "step",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H1_R1.H2",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+    "sha256": "d82611d98a4110cdfb29a1e07cbb15de3016553017f81f3e68d1631a5abf85d6",
+    "lint": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+      "type": "reduction",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1",
+      "hypotheses": [
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 False",
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 False"
+      ],
+      "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1.main",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1.H2",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+    "sha256": "14ea7ab4eb6aaa8bf24a7853b5f6dadd48ab1fb07874a0edf19c32d4113e09c4",
+    "lint": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1.H1",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+    "sha256": "2bfe2bbf456f5462cb8063ccf10680d1254d00cb4f261ecbcebbfa119a124c15",
+    "lint": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "type": "reduction",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1",
+      "hypotheses": [
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 13 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 False",
+        "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 61 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 21 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 29 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 59 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 45 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 51 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 28 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 13 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 False"
+      ],
+      "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1.main",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1.H2",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "sha256": "07ccec162d698d8312c1ce4cb9360a430bfc56b09e28b12e9e8436784237e14d",
+    "lint": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1.H1",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1"
+    },
+    "code": 0
+  },
+  {
+    "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+    "sha256": "5fb8bccd72b8e65ef9e75960d139743787626d47f378651b098cd093fedb23a6",
+    "lint": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+      "type": "step",
+      "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1_H2_R1.H2",
+      "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1"
+    },
+    "code": 0
+  }
+]
