@@ -1,0 +1,4 @@
+2026-12-28T20:54:43.4711413Z Q7_C6_BEGIN g33_045 Mon Dec 28 20:54:43 UTC 2026
+2026-12-28T20:58:59.6715507Z /home/runner/work/_temp/q7-g33-source/run-quarter.sh: line 120:  6283 Killed                  sudo -n --preserve-env=GROUP,RUN,PKG,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,OMA_PINNED_LOCAL,GIT_NO_LAZY_FETCH,GIT_TERMINAL_PROMPT systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" /usr/bin/time -v -o "$work/$key.metrics" bash "$pkg/check-leaves-local-transport.sh" check "$run" > "$work/$key.log" 2>&1
+2026-12-28T20:58:59.8394652Z Q7_C6_END g33_045 137
+2026-12-28T20:58:59.8454884Z ##[error]Process completed with exit code 137.
