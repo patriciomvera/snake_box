@@ -1,0 +1,58 @@
+{
+  "schema": "c5_h2_h1_collective_v1",
+  "generated_at_utc": "2026-12-28T18:44:10.188Z",
+  "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "zero_sat_search": true,
+  "root_assembler": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
+    "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+    "bytes": 6636,
+    "sha256": "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f",
+    "verdict": "accepted",
+    "elapsed_sec": 49.32,
+    "peak_tree_rss_mib": 7484.0,
+    "axioms": [
+      "propext"
+    ],
+    "shared_theorem_only_namespace": "C5H2H1Shared",
+    "hypotheses": {
+      "H1": "Geometry cut proof (Map1231 + Map1221 + Map127)",
+      "H2": "F61 ([0, 12, 48, 61] -> False)",
+      "H3": "ZH5 ([0, 12, 31, 47, 48] -> False)",
+      "H4": "square5 ([21, 31] with 60) or 15 residual pairs (traces missing; preserved untouched)"
+    }
+  },
+  "geometry_cut_H1": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+    "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+    "bytes": 74990,
+    "sha256": "68ee8981065847c176bbdaf8ee6468222bc96fdebee0374cf055747ac5825861",
+    "status": "IN_PROGRESS_LOCAL_CHECK_26B4F6BC",
+    "metrics": null
+  },
+  "donors_4way_collapsed": {
+    "F61": {
+      "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "root_reduction": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+      "root_reduction_bytes": 4893,
+      "root_reduction_sha256": "24885cc83c8a930f90194dc8c3a8b36cbabd3be4dc2ec0d0bad26160884c9f57",
+      "root_lint": "ok",
+      "binary_splits_original": 1590,
+      "four_way_reductions": 799,
+      "leaves": 1591,
+      "max_reduction_bytes": 6575
+    },
+    "ZH5": {
+      "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
+      "root_reduction": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+      "root_reduction_bytes": 4923,
+      "root_reduction_sha256": "3e1d83c3758f2378255d55503108171159818fa44872a9548c81e7c99dae66cb",
+      "root_lint": "ok",
+      "binary_splits_original": 2305,
+      "four_way_reductions": 1147,
+      "leaves": 2306,
+      "max_reduction_bytes": 6830
+    }
+  }
+}
