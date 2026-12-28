@@ -15,6 +15,11 @@ jobs={"g4":161539261196,"g7a":161539261482,"g8a":161539261498,"g6":161539261502,
 runs={j:52237549440 for j in jobs.values()}
 schedule={j:scope['groups'][g] for g,j in jobs.items()}
 assert len(set(sum(schedule.values(),[])))==sum(map(len,schedule.values()))
+delta=read(here/'alias.json','8c5241615483f3364c4f5f9a1e8f061e56f2570a612ee21e32440cb5b35d2ecd')
+fixes=[{"run":52256454758,"label":"pool1","head":"88afe0469251dc197797aac25f3beea6d044b2f3","jobs":{"161599640437":["424222113112","424222114111"],"161599640797":["42422211211112","4242221121113","424222112113"]}}]
+for wave in fixes:
+ for job,keys in wave['jobs'].items():
+  runs[int(job)]=wave['run'];schedule[int(job)]=keys
 for job,keys in schedule.items():
  p=here/(str(job)+'.json')
  if not p.exists():continue
@@ -22,6 +27,15 @@ for job,keys in schedule.items():
  assert list(records)==['even4_delivery'+k for k in keys]
  for k in keys:
   v=rows[k];d=records['even4_delivery'+k];h,*parents=d['lineage']
+  if runs[job]!=52237549440:
+   assert not v['accepted']
+   assert all(rows[c]['accepted'] for c in v['children'])
+   if k in delta:
+    patch=delta[k]
+    assert v['source']==patch['original_source'] and not v['children']
+    v.update(source=patch['source'],ordered_chain=patch['ordered_chain'])
+   if 'job' in v:v['previous_job']=v['job']
+   v.pop('reason',None)
   assert h==v['source']
   if k in tree:assert parents==tree[k]['ancestors']
   assert len(parents)==len(k)+2
