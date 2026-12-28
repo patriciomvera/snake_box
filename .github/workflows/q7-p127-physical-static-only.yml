@@ -1,0 +1,38 @@
+name: Q7 P127 physical same-f seven static only
+on:
+  push:
+    branches: [checkpoint/c5-p127-physical-static-only]
+    paths: [".github/workflows/q7-p127-physical-static-only.yml"]
+permissions:
+  contents: read
+jobs:
+  lint:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: d78139b9e6d4034a1ae145b08f1d62b5159a31b7
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact pinned lint only, no Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/d9b6472ea0122317824bed97dbdb535e6281c23c/verify-p127-physical-same-f-static-v2.sh' -o "$RUNNER_TEMP/q7-p127-static.sh"
+          echo '475e193aa35fc7b664b9083b72e48918d0552505f4b07604466c000610380504  '"$RUNNER_TEMP/q7-p127-static.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p127-static.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p127-static"
+      - name: Preserve exact static diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p127-static-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p127-static/*.log
+            ${{ runner.temp }}/q7-p127-static/*.json
+            source-pack/P127-PHYSICAL-SAME-F-SPLIT-MANIFEST.json
