@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";key="r7_physical_whole_v3"
+mode="${1:?--plan|--verify-only|--run}";key="r21_physical_whole_v3"
 test "$#" = 1
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
@@ -11,9 +11,9 @@ python3 -I - "$pkg" "$key" <<'PYPLAN'
 import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);key=sys.argv[2];c=json.loads((p/'cases.json').read_bytes())[key]
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert c['sha256']=='5be9bd62a3bfd9f70455e64bca272253cf359e2ed02ed82223a6f9c7904dcecd' and sha((p/c['file']).read_bytes())==c['sha256']
+assert c['sha256']=='ac257cba0dfd5dfc78af0188ba973f6c59e8e6eec606a68867c194178ac1cf4a' and sha((p/c['file']).read_bytes())==c['sha256']
 assert c['subgoals']==0 and (p/c['file']).stat().st_size<=524288
-parents=json.loads((p/'PARENTS.json').read_text());assert c['inputs']==[x['path']for x in parents] and parents[-1]['sha256']=='de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1'
+parents=json.loads((p/'PARENTS.json').read_text());assert c['inputs']==[x['path']for x in parents] and parents[-1]['sha256']=='e1e520f465fcd65e195322c84a0add735c6d607a246b1ff071e8644ca189309a'
 for i,x in enumerate(parents):
  b=(p/x['path']).read_bytes();assert sha(b)==x['sha256']
  if i:assert ('import OMAReductions.R_'+pathlib.Path(parents[i-1]['path']).stem.replace('.','_')+'\n').encode()in b
