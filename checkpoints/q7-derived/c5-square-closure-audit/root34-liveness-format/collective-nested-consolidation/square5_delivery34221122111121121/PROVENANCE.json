@@ -1,0 +1,67 @@
+{
+  "originalResolutionOps": 31842,
+  "uniqueResolutionOps": 25572,
+  "commonPredecessorsOmitted": 6270,
+  "rootClauses": 1363,
+  "stores": 3782,
+  "loads": 3110,
+  "omittedStores": 21790,
+  "maxLive": 728,
+  "maxSlot": 4094,
+  "tokens": 32464,
+  "groups": 35,
+  "exactAllMasks": true,
+  "independentReplay": true,
+  "sourceSHA": "806170545f20dfe1ee0657276b3738f437281d2dc9e5783b502648d811e011d4",
+  "bytes": 380545,
+  "baselinePackedSHA": "4099322e25d5e70d69b59f2899e0dccc5aa7abafbc9679636eb1c5cba109edfa",
+  "baselinePackedBytes": 428467,
+  "originalRoot": "square5_delivery34221122111121121",
+  "originalOldNodes": [
+    "square5_delivery342211221111211211",
+    "square5_delivery342211221111211212",
+    "square5_delivery34221122111121121"
+  ],
+  "leafMembershipAudit": [
+    {
+      "key": "square5_delivery342211221111211211",
+      "mask": "200000000900002000040000102000100028402006000020000000002000000",
+      "slot": 1337,
+      "exactPreviousFinalExpression": "(neg 12 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 55 ||| neg 56 ||| pos 64 ||| neg 72 ||| pos 76 ||| pos 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+      "oldReplayDeclarationSHA": "bcce2997ed5b2839ffa693420cc1287198d9581c7378b82a44046eebf582dcf7",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery342211221111211212",
+      "mask": "200000000900002000040000102000100024402006000020000000002000000",
+      "slot": 939,
+      "exactPreviousFinalExpression": "(neg 12 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| pos 55 ||| neg 56 ||| pos 64 ||| neg 72 ||| pos 76 ||| pos 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+      "oldReplayDeclarationSHA": "0eaf4e315c2d1bdb48d8ed506b6d4d13e9f91d4867fa8c54b6948a53746d6d83",
+      "membershipSetContains": true
+    }
+  ],
+  "identicalParentMains": true,
+  "identicalFinalOMAStatement": true,
+  "sourceOnly": true,
+  "checkerPending": true,
+  "within512KiB": true,
+  "outputs": [
+    {
+      "key": "square5_delivery342211221111211211",
+      "final": "n16614",
+      "mask": "200000000900002000040000102000100028402006000020000000002000000",
+      "oldOps": 16615,
+      "slot": 1337
+    },
+    {
+      "key": "square5_delivery342211221111211212",
+      "final": "n25571",
+      "mask": "200000000900002000040000102000100024402006000020000000002000000",
+      "oldOps": 15227,
+      "slot": 939
+    }
+  ],
+  "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+  "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective-nested-consolidation/square5_delivery34221122111121121/proof.lean",
+  "sourceBlob": "90b8e08849e9c28fa4cbca31d465cb5afc6de3ae"
+}
