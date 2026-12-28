@@ -1,0 +1,62 @@
+name: Q7 C6 R21 exact inherited four-range root
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r21-inherited-range4-active"]
+    paths: [".github/workflows/q7-c6-r21-inherited-range4.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r21-inherited-range4-exact-d7d44420
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [root]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 682927c4130e52aec5d22ac9c836892368c52153
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r21-inherited-range4-official
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == root ]]
+          test "$(git -C source rev-parse HEAD)" = 682927c4130e52aec5d22ac9c836892368c52153
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r21-inherited-range4-official"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-inherited-range4-evidence"
+          (cd "$pkg"; printf '%s  %s\n' c01e91fbc442609844005637bd721bf2f000752d0fed4cc2653d21d9278416f0 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 504756141c8c4707bdf36a53c74c03afefe57d2cdf2da3ed3fda985915dffdce run-r21-range-root.sh | sha256sum -c -; bash run-r21-range-root.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r21-range-root.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r21-inherited-range4-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-inherited-range4-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r21-inherited-range4-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'root':'r21_inherited_range_root'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r21-inherited-range4-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r21-inherited-range4-evidence
+          if-no-files-found: warn
