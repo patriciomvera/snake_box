@@ -1,0 +1,85 @@
+{
+  "run": 52197525234,
+  "artifact": 18010703028,
+  "digest": "9cd961ebb390b358a4e3446fd0b929b4d7a1eca60151cb81e53006cc2c5cf992",
+  "immutable_source": "e1d0a537444fca4f92503d70ca99149cf11d3d32",
+  "actual_results": [
+    {
+      "key": "collective_r7_direct_r3",
+      "source": "3c5f2375196ad81a56b445635a26eefd394e615012b5254a4155c93adf5907f1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1.H2",
+      "verdict": "accepted",
+      "guard": true,
+      "axioms": "propext,\n Classical.choice,\n Quot.sound",
+      "ancestors": [
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a"
+        ],
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+          "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc"
+        ],
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+          "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea"
+        ]
+      ],
+      "error": [],
+      "files": {
+        "check.log": "e68585334ca52fb5e26333df08109f26dc2f3ae8f7621a225cb7939a320d4215",
+        "checked.sha256": "e30b8733fd34dc05c282ab15314a857ae57d61a44546f7222c899d33bfe103fd",
+        "lint.log": "e7ac2a57915f64992ac10d1907e42f5851a4e6eae10824e56220cc08ac3c30f0",
+        "tests/ancestors.json": "0ad2a07571e9c57d4810070b2f3c9e39ab99e516b782f132fb0b13398c671e91",
+        "tests/candidate": "e10bbaa426bb97137fa3959336aade231170adcff31e313926564429a68f4ae2",
+        "tests/identifier": "202406b05f7599831319b47d15fb7ca7f3003af151fc792d73c24765ca3d1f5a",
+        "tests/lineage.json": "23e954224ab123855ec2467b76885388a73cc4235ee844851780ae7b47aa1f55",
+        "tests/lint.json": "7e62ea6ecf064a719a0a57f8e269825a49201a139031218169257ca41e883db5",
+        "verdict.json": "84fd45514b74a07d90844d5a890b7975b32da4b9378415b5a684911d68e25790"
+      }
+    },
+    {
+      "key": "collective_r7_direct_r3_root_h2",
+      "source": "3c605e34020f0fc3eb07dac4d03f2365fce3021cecbee85db53a57631d92eeaa",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R3.H2",
+      "verdict": "rejected",
+      "guard": true,
+      "axioms": "propext, sorryAx",
+      "ancestors": [
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a"
+        ],
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+          "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc"
+        ],
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+          "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea"
+        ],
+        [
+          "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R3.lean",
+          "3c5f2375196ad81a56b445635a26eefd394e615012b5254a4155c93adf5907f1"
+        ]
+      ],
+      "error": [
+        "OMASubmission_7031.lean:3392:2: error: `simp` made no progress"
+      ],
+      "files": {
+        "check.log": "f33f9a742202b5e023494765cae5c2c9610f2d15ce308c804d3ff2d7ec0a6c6d",
+        "lint.log": "7c8e3245fbba67cdaab9bc9b371f6c9aebaa7d5f26cce511d25ea7731efc2dab",
+        "tests/ancestors.json": "efd1e69af7432cc0afcbece33aba53148506f301faea7f972623ec9178515af8",
+        "tests/candidate": "4339dce37ad1c9c6eb431e8dd68c24e64810a74b0c3a027ca90dbd0bb37950f6",
+        "tests/identifier": "c724b93be65815e6eb0e8fd9ba6c72a61f9f41938b7dc3ede8e4106cbda0a840",
+        "tests/lineage.json": "57f09bf44993b560ef10e0b18407eac1619379153a4a70e4e40bd1aa050e4c63",
+        "tests/lint.json": "1ebb9ecb8f4955c5d5ebb1d91b81aa451a345ac04500cf2f6d6b4d95134f61bf",
+        "verdict.json": "3981c8a76d80244e0444fc18fd8de4a0ac1427633f494d2501353c2acd38d0cc"
+      }
+    }
+  ],
+  "unresolved": [
+    "R3.H1 earlier52 bank",
+    "R3.H2 singleton proof elaboration correction"
+  ]
+}
