@@ -1,0 +1,23 @@
+{
+  "old_sha256": "62f9cbf3f6fedd744f7428c54eb8d94653a7c73f9a7d16765c7069b8e58aa82e",
+  "new_sha256": "fcf7508dbf0d640b9e6c9ff1ad797df0ba29aa61569ab6a299ca467cf79a104f",
+  "source": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+  "rejected_run": 52363176679,
+  "rejected_artifact": 18079382541,
+  "rejected_verdict_sha256": "dc2b627651ca3700a883709baa817eb420fc4a8b434ace4fe5e95a3dd9b66ad0",
+  "changes": [
+    {
+      "old": "    contradiction\n  by_cases small : code<64",
+      "new": "    exact Bool.noConfusion py\n  by_cases small : code<64"
+    },
+    {
+      "old": "  rcases hz with hz|rfl|rfl\n  \u00b7 exact dbl _ hz\n  \u00b7 exact (h.ports x).mp hx\n  \u00b7 exact (h.ports y).mp hy",
+      "new": "  rcases hz with hz|hxz|hyz\n  \u00b7 exact dbl _ hz\n  \u00b7 subst z; exact (h.ports x).mp hx\n  \u00b7 subst z; exact (h.ports y).mp hy"
+    },
+    {
+      "old": "    exact Prod.ext (congrArg Prod.fst h) ((zeq i j).mp (congrArg Prod.snd h))",
+      "new": "    have hside : (z i).1 = (z j).1 := congrArg Prod.fst h\n    have hword : (z i).2 = (z j).2 := congrArg Prod.snd h\n    change (p i).1 = (p j).1 at hside\n    exact Prod.ext hside ((zeq i j).mp hword)"
+    }
+  ],
+  "status": "UNVERIFIED"
+}

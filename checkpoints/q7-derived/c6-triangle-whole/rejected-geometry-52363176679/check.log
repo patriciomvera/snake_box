@@ -1,0 +1,41 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.25 prepare=0.10 stage=0.49 build=107.01 lean=616.35 audit=0.10 total=724.29
+REJECTED: does not compile
+OMASubmission_6376.lean:1944:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_6376.lean:1944:51: warning: Unused tactic linter: `exact Nat.le_refl _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_6376.lean:2718:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMASubmission_6376.lean:2709:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMASubmission_6376.lean:2788:19: error: Unknown identifier `x`
+OMASubmission_6376.lean:2789:19: error: Unknown identifier `y`
+OMASubmission_6376.lean:2754:8: error: (kernel) unknown constant 'TriangleCover.testSound'
+OMASubmission_6376.lean:3105:38: error: Application type mismatch: The argument
+  h
+has type
+  z i = z j
+but is expected to have type
+  p i = p j
+in the application
+  congrArg Prod.fst h
+OMASubmission_6376.lean:3148:60: warning: This simp argument is unused:
+  Array.getElem?_eq_getElem i.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OMA guard: ok
+OMA_AUDIT_8eb763b3a7593b814c4b37c323ad1cbb
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, TriangleCover.finish]
+Client exit 1
