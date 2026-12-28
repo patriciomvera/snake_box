@@ -1,0 +1,55 @@
+name: Q7 C5 H4 exact P127 collective root
+on:
+  push:
+    branches: [checkpoint/c5-h4-p127-source]
+    paths: [".github/workflows/q7-c5-h4-p127-root.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ["p127root"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 071ba58f5b1e605982355f4504f4b4640f02fb51
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GROUP" = p127root
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/a6dbf0f85fc1bb308123d1bc65a1364460becc3d/verify-p127-root-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo 'ed83476b0ca820704d8f34e7d305c933436e912c81147cd32fc7552db2bc98a3  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c5-h4-p127root-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/P127-SHA256SUMS
+            source-pack/cases-p127.json
