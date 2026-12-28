@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Publish only actual accepted exact G005 public checker evidence. No source or worktree mutation.
+set -euo pipefail
+umask 077
+[[ $# == 0 ]] || exit 64
+export GIT_TERMINAL_PROMPT=0
+W=/tmp/q7-g033-native.xxV7rm
+R="$W/checkwork-g005/receipts"
+TMP="$(mktemp -d /tmp/q7-g005-native-publish.XXXXXXXX)"
+echo "Q7_NATIVE_UPLOAD_STAGE $TMP"
+curl --proto '=https' -fLsS --retry 3 --retry-delay 5 --retry-all-errors https://raw.githubusercontent.com/patriciomvera/snake_box/2f35b63d88281d0470ddf1d203d17324cfcbac19/harvest-g005-native-receipts.sh -o "$TMP/harvest.sh"
+echo '3a8333dd89a59878f868a014d88fd61b8a263312ffe7daadb6167b2cc9027b72  '"$TMP/harvest.sh" | sha256sum -c -
+bash "$TMP/harvest.sh" > "$TMP/verified.log"
+grep -Fx 'Q7_NATIVE_HARVEST_COUNT 2' "$TMP/verified.log" >/dev/null || { grep '^Q7_NATIVE_' "$TMP/verified.log"; echo 'Both exact actual receipts not ready; no upload'; exit 2; }
+grep '^Q7_NATIVE_HARVEST_ACCEPTED ' "$TMP/verified.log"
+mkdir "$TMP/repo"
+python3 - "$R" "$TMP/repo" <<'PY'
+import pathlib,sys,json,hashlib,shutil
+r,repo=map(pathlib.Path,sys.argv[1:]);allowed={'lineage.json','lint.json','lint.log','ancestors.json','ancestor-stage.log','ancestor-warm.log','verdict.json','check.log','checked.sha256'}
+keys={'R1221':'78d05c98b1d6f56510e5f6ecc88229f1c630bdcdc4922f20aca43c83a842852e','R1222':'db495edac4b2fa594d3469a6f72a3e605068a49d289a193cbaca79f6ae6f30cc'}
+sha=lambda b:hashlib.sha256(b).hexdigest()
+paths={}
+for k,h in keys.items():
+ d=r/k;f={x.name for x in d.iterdir() if x.is_file()}
+ assert {'lineage.json','lint.json','lint.log','verdict.json','check.log','checked.sha256'}<=f<=allowed
+ assert json.loads((d/'lineage.json').read_text())['sourceSHA']==h
+ idx={}
+ for line in (d/'checked.sha256').read_text().splitlines():
+  digest,n=line.split('  ',1);assert n in f and n not in idx;idx[n]=digest
+ assert set(idx)==f-{'checked.sha256'}
+ dest=repo/k;dest.mkdir()
+ for n in sorted(f):
+  p=d/n;assert not p.is_symlink() and p.stat().st_size<5*1024**2
+  data=p.read_bytes();assert n=='checked.sha256' or sha(data)==idx[n]
+  (dest/n).write_bytes(data);paths[k+'/'+n]=sha(data)
+manifest={'scope':'P40331 G005 exact native official accepted reduction receipts only','sourcePack':'c20c7d426dfc4ed1276e15438bab18a89226ebfb','checker':'26b4f6bc54ca49aa93a9f51111849daac01d9519','sourceSHA':keys,'files':paths}
+(repo/'MANIFEST.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+print('Q7_NATIVE_UPLOAD_FILES',len(paths)+1)
+PY
+cd "$TMP/repo"
+git init -q
+git checkout -q --orphan checkpoint/c5-g005-native-raw-v1
+git remote add origin https://github.com/patriciomvera/snake_box.git
+[[ "$(git remote get-url origin)" == https://github.com/patriciomvera/snake_box.git ]]
+ref=refs/heads/checkpoint/c5-g005-native-raw-v1
+old="$(git ls-remote --heads origin "$ref")" || { echo 'Remote read failed'; exit 2; }
+[[ -z "$old" ]] || { echo 'Exact receipt branch exists; no overwrite'; exit 2; }
+git add -- MANIFEST.json R1221 R1222
+python3 - <<'PY'
+import pathlib,subprocess,json,hashlib
+m=json.loads(pathlib.Path('MANIFEST.json').read_text());want=set(m['files'])|{'MANIFEST.json'}
+got={x.decode() for x in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if x}
+assert got==want and all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h for p,h in m['files'].items())
+PY
+git -c user.name='Q7 checker evidence' -c user.email='q7-checker@users.noreply.github.com' commit -q -m 'Preserve exact native G005 accepted checker receipts only'
+head="$(git rev-parse HEAD)"
+git push --porcelain origin "HEAD:$ref"
+[[ "$(git ls-remote --heads origin "$ref" | awk '{print $1}')" == "$head" ]]
+git fetch -q --depth=1 origin "$ref"
+[[ "$(git rev-parse FETCH_HEAD)" == "$head" ]]
+python3 - <<'PY'
+import pathlib,subprocess,json,hashlib
+m=json.loads(pathlib.Path('MANIFEST.json').read_text())
+assert subprocess.check_output(['git','show','FETCH_HEAD:MANIFEST.json'])==pathlib.Path('MANIFEST.json').read_bytes()
+for p,h in m['files'].items():assert hashlib.sha256(subprocess.check_output(['git','show','FETCH_HEAD:'+p])).hexdigest()==h
+print('Q7_NATIVE_UPLOAD_REMOTE_READBACK_OK',len(m['files'])+1)
+PY
+echo "Q7_NATIVE_UPLOAD_COMMIT $head $ref"
