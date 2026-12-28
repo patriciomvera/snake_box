@@ -9,6 +9,15 @@ d=checkpoints/q7-derived/even42422/warm
 python3 "$d/reconcile.py" 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 | cmp - "$d/closure.json"
 ```
 
+## Verified result
+
+The **4242231 subtree is closed at 165/165**. There are no unresolved descendants. [One standard job](https://github.com/patriciomvera/snake_box/actions/runs/52204401816/job/161433438304) accepted all four final replacements under the unchanged checker. Do not rerun them. The root C4.H2.H1 still has separate obligations.
+
+* recursive-4242231.json SHA-256 `dbc04f68a7ea503809f4bbc7257ca0d1f8bbd90726bd34b2dcb571ff380ff869`
+* 161433438304.json SHA-256 `c00339f2fd3f8e14efc52a3f0ad04438c547f08bcd9a14b7b56405bb5767f9ff`
+
+All 165 raw verdicts passed the guard and axiom audit. 114 use propext, Classical.choice and Quot.sound. The other 51 use propext and Quot.sound. The earlier snapshot and preparation notes below document provenance only. The recursive audit supersedes those counts.
+
 ## Evidence
 
 * registered uses the delivery17 receipt paths and SHA-256 plus raw verdict, target, guard and axiom audit at source_pin.
@@ -36,21 +45,21 @@ cmp regenerated.lean 42422313112.lean
 
 [Run 52190714157](https://github.com/patriciomvera/snake_box/actions/runs/52190714157) uses resume.sh at 53b5bc9f0fc47900caa58cd53df1c7832fd3cf8d. It excludes every accepted sibling. The resume field binds the alternative terminal and its recomputed ordered chain to the base graph. Only an actual matching receipt can move this key into evidence.
 
-[Job 161354086961](https://github.com/patriciomvera/snake_box/actions/runs/52179742838/job/161354086961) passed all 42422314 obligations except 42422314112 and 42422314121. Both hit the 1,800 second Lean timeout. The two exact alternative source files below passed static target lint. Neither has a kernel verdict. They use the same splice.py method. For the larger proof, the generator also removes redundant root-term parentheses and whitespace.
+[Job 161354086961](https://github.com/patriciomvera/snake_box/actions/runs/52179742838/job/161354086961) passed all 42422314 obligations except 42422314112 and 42422314121. Both hit the 1,800 second Lean timeout. The two exact alternative source files below passed static target lint. Both subsequently passed the final recovery run. They use the same splice.py method. For the larger proof, the generator also removes redundant root-term parentheses and whitespace.
 
 | Key | Original SHA-256 | Alternative SHA-256 |
 |---|---|---|
 | 42422314112 | 88124d6c8a81ac17b37f5894b24f129046e82c87e5062a0c698e3d05a848a2df | 922e87fcfc722da7510e92f25f177dec7d8d431dd46548e4cc4b98532ed28710 |
 | 42422314121 | 282ed0acf8cfc57a86deb0200cec4d22d883fd977c895e99102c546a15b21135 | d76376955b53b4bdf5786a3153f081406f19e8ba35e9afa273c18283fa0a6b1c |
 
-[Job 161389519265](https://github.com/patriciomvera/snake_box/actions/runs/52190714157/job/161389519265) returned ten accepted verdicts including the exact splice4 pilot. It closed 4242231311, 4242231322 and their dependencies. The two remaining 42422313 terminals were killed with exit 137. Their following SHA-256 replacements have target lint only. For 42422313121 the emitter additionally inlines single-use proof terms and locally aliases model projections to fit the cap.
+[Job 161389519265](https://github.com/patriciomvera/snake_box/actions/runs/52190714157/job/161389519265) returned ten accepted verdicts including the exact splice4 pilot. It closed 4242231311, 4242231322 and their dependencies. The two remaining 42422313 terminals were killed with exit 137. Their replacements subsequently passed the final recovery run. For 42422313121 the emitter additionally inlines single-use proof terms and locally aliases model projections to fit the cap.
 
 | Key | Original SHA-256 | Alternative SHA-256 |
 |---|---|---|
 | 42422313121 | 108b96441cfb6da4153d769e69420690bb0bb2038aa7eff5ae44ce95f06bad99 | 78624719ffec448088476fa137d7cef2bb1cb1caa53278763de1948caff1f535 |
 | 42422313213 | 5eb2e533cb0f5b261e52bef53ea1465dbd858214bf212034d9e940dade544e32 | f621c31947a962f227a05ab3502bbfef3d3cbf5f07f54207aace260a092c1dbf |
 
-## Remaining 4242231 replay
+## Historical 4242231 recovery command
 
 final-four.sh SHA-256 dbdecc07d452314c3a727bdf40c20c7fb6b3ce1796c804cb1b51fe7a089e91fb selects only the four unresolved terminal keys under 4242231. Run with no arguments. The public preparation check `VERIFY_ONLY=1 bash final-four.sh` passed, including comparison against the exact ordered ancestors of all four previous jobs. The worker must be a standard Linux runner under the same 12 GiB cap. Preparation does not establish acceptance. Never dispatch without rechecking current evidence for overlap.
 
