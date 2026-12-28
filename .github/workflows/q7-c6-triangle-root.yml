@@ -1,0 +1,64 @@
+name: Q7 C6 whole triangle root pilot
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole]
+    paths: [.github/workflows/q7-c6-triangle-root.yml]
+permissions:
+  contents: read
+jobs:
+  c6_triangle_root:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 213b9c10ce5112ac3b11a927d4a3bdf83e672bc2
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole
+      - name: Exact source and native readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 213b9c10ce5112ac3b11a927d4a3bdf83e672bc2
+          pkg=checkpoints/q7-derived/c6-triangle-whole
+          (cd "$pkg" && sha256sum --quiet --check SHA256SUMS)
+          bash "$pkg/run-triangle-root.sh" --plan c6_triangle_root
+          test -x /usr/bin/time
+          sudo -n true
+          free -m
+          df -h /tmp
+          findmnt -T /tmp
+      - name: One genuine original-root candidate through unchanged official checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/q7-triangle-evidence"
+          bash checkpoints/q7-derived/c6-triangle-whole/run-triangle-root.sh --run c6_triangle_root 2>&1 | tee "$RUNNER_TEMP/q7-triangle-evidence/runner.log"
+      - name: Preserve actual output even on failure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q7-triangle-evidence"
+          mkdir -p "$out"
+          [[ -f "$out/runner.log" ]] || exit 0
+          work="$(sed -n 's/^Q7_C6_WORK //p' "$out/runner.log" | head -1)"
+          [[ "$work" == /tmp/q7-c6-half.* && -d "$work" ]] || exit 0
+          for f in check.log metrics.txt; do
+            [[ ! -f "$work/$f" ]] || cp "$work/$f" "$out/$f"
+          done
+          for d in "$work"/run/result.*/c6_triangle_root; do
+            [[ -d "$d" ]] || continue
+            for f in verdict.json check.log lint.log checked.sha256 tests/identifier tests/ancestors.json tests/lint.json tests/lineage.json tests/candidate;do
+              [[ ! -f "$d/$f" ]] || { mkdir -p "$out/receipt/$(dirname "$f")"; cp "$d/$f" "$out/receipt/$f"; }
+            done
+          done
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Retain exact checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c6-triangle-root-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: ${{ runner.temp }}/q7-triangle-evidence
