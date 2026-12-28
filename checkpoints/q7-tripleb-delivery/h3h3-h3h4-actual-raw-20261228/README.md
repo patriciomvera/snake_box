@@ -7,3 +7,5 @@ Every raw ZIP is original GitHub artifact, exact API SHA256 + size verified; all
 Follow-up: original checkpoint c3679e0e23f421a0b18222109c1c8093e357b812 sealed groups H3H3 23–38 and H3H4 23–35. Additional groups H3H3 39–40 and H3H4 36–38 ingested only from completed immutable original artifacts. Updated actual scope and closure in summary; earlier raw unchanged.
 
 Second follow-up: efc91337ac474f5338029b0f38199efe6923d983 sealed H3.H4.H3 exactly. Additional H3.H3 41,42,43,44,48 and H3.H4 39–43 checked from completed original artifact ZIPs. No prior artifact repeated; current actual summary is authoritative.
+
+Third follow-up: f84fcfc1a755c07927364891914a1618e0bb5fb7 sealed previous raw scope. H3.H3 45–46 and H3.H4 44,45,47 newly ingested strict immutable original artifact evidence.
