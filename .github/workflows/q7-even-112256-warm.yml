@@ -1,4 +1,4 @@
-name: C4 even indexed 424222 exact6
+name: C4 even indexed 424222 exact32
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        batch: [joins, joins2, joins3]
+        batch: [joins, west, east, central]
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -20,8 +20,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/130f76b81fee6f6311f3732c17f9151fddd01a99/checkpoints/q7-derived/even42422/indexed/424222/exact6.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' '284b7ba954cfa55cf262a1c17ef32949c9390c9502399de9691096ae34578cc3' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/6338c0a39d6280ef2201bbfc2e5772b2f90b0e82/checkpoints/q7-derived/even42422/indexed/424222/exact32.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '6b71e534d4ac7ae6eec646a92cc0402bdace2d80c070acd308fbbd37b361351c' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
