@@ -1,0 +1,192 @@
+{
+  "schema": "q7-triplea-collective-cert-v1",
+  "status": "PROPOSED — NOT RUN — NOT ACCEPTED",
+  "target_coordination_status": "CANDIDATE — pending ID coordination with c6_triangle/Kai, not reserved",
+  "accepted_count": 0,
+  "checker_executed": false,
+  "lean_executed_on_real_targets": false,
+  "sat_search_executed": false,
+  "references": {
+    "v0_proposal_commit": "c762c60621000227ceaf1485b2812a8e80a254cd",
+    "v0_proposal_path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_proposal_v0/",
+    "c5_generic_emitter_commit": "9adaa95be62464cba66b390ac60edd715657cb4d",
+    "c5_accepted_pilot_seal_commit": "ea04d5a54292f56336eb228572afb0a9b99c2667",
+    "prototype_b_commit": "bfee823e7e4480476adc1a347e6b6f0ab9bc7ed8",
+    "triplea_free_receiver_checked_commit": "ba7d9a4dcabca6bfda48b1b248b19826571d6d31",
+    "official_checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+    "lean_toolchain": "v4.33.1"
+  },
+  "c5_compatibility_audit": {
+    "direct_reuse_possible": false,
+    "reason": "Physical signature and packed-program encoding differ between C5 and TripleA.",
+    "differences": {
+      "resolution_even_mask": {
+        "c5": "evenMask 8 (1024 bits, 512 vars)",
+        "tripleA": "evenMask 13 (1664 bits, 832 vars)"
+      },
+      "root_clause_encoding": {
+        "c5": "(leaf <decimal>), 40 digits base 8192 (13-bit literal indices)",
+        "tripleA": "(leaf 0x<hex>), Replay.readBits 16 (11-bit literal indices, <2048)"
+      },
+      "packed_token_width": {
+        "c5": "17-bit tokens (slot cap 32768), 68-bit words",
+        "tripleA": "15-bit tokens (slot cap 8192), 60-bit words"
+      },
+      "physical_bridge": {
+        "c5": "C5 square/Sinz physical axioms",
+        "tripleA": "Wedge + CertH7 + Q7.OrbitH7.Physical + safe s=1 layer peel"
+      }
+    },
+    "reused_architecture": "Same ReplayFast.runProg_sound -> Good4 finalStore -> outputs_ok (by rfl) -> collect (exact List.Mem via by decide) pattern proven ACCEPTED on C5 (ea04d5a5) and implemented for Q7.OrbitH7 in Prototype B (bfee823e)."
+  },
+  "candidate_parent": {
+    "leaf_idx_in_manifest": 258,
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2",
+    "original_standalone_steps": 53110,
+    "original_standalone_bytes": 484104,
+    "failure_evidence": "OOM-killed locally on 15 GiB box; shard_15 ran in triplea-free-receiver (ba7d9a4d, 7 accepted receipts) without accepting tripa_0258; not covered in oom-static/manifest.json.",
+    "sibling_status": "Sibling leaf[257] (...R1.H3.R1.H1) and cousins 256/259 are already accepted locally (841178034); closing leaf[258] closes the entire R1.H4.R1.H4 subtree.",
+    "reservation_status": "NOT RESERVED — pending coordination with c6_triangle/Kai."
+  },
+  "accepted_tripleA_ancestry": [
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1",
+      "sha256": "68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc",
+      "bytes": 3975,
+      "premises": 4,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1",
+      "sha256": "126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0",
+      "bytes": 4611,
+      "premises": 4,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1",
+      "sha256": "e53767be1f83c68ec21c2fa04923d4d619a729407bd1bc2e18cc1bf04d8e23af",
+      "bytes": 3941,
+      "premises": 3,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1",
+      "sha256": "c0f6b5a99ca8485d785e71021be22c1b4a2d3eb766a2b26babb286b6e4490708",
+      "bytes": 4428,
+      "premises": 3,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1",
+      "sha256": "bded11361ae686b74c9dbf4d99eeb1bb2dee3aa8bc00b44af8b4dcbdb4c09217",
+      "bytes": 3308,
+      "premises": 2,
+      "accepted_commit": "02827474b"
+    }
+  ],
+  "budget_caps": {
+    "max_live_steps": 30000,
+    "max_source_bytes_hard": 524288,
+    "max_source_bytes_target": 500000,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "native_decide_allowed": false
+  },
+  "emitted_artifacts": {
+    "reduction": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.lean",
+      "bytes": 5172,
+      "sha256": "69258a1cad1e9f81175937d648778da61f4aaacf433e178bb63794507738a612",
+      "premises": 3,
+      "split_vars": [
+        29,
+        78
+      ]
+    },
+    "proofs": {
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1": {
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+        "kind": "collective_single_terminal",
+        "split_var": 91,
+        "union_bases": 1813,
+        "sum_individual_bases": 2918,
+        "union_live_steps": 25575,
+        "sum_individual_steps": 28839,
+        "max_slot": 2934,
+        "depth": 6,
+        "packed_words": 8484,
+        "token_count": 33932,
+        "outputs": [
+          {
+            "branch": "F",
+            "slot": 1863,
+            "mask": "0x2000000000000000004002000200000100020002000000000620200000000000",
+            "bits": 11,
+            "individual_steps": 7215,
+            "individual_bases": 1224
+          },
+          {
+            "branch": "T",
+            "slot": 2544,
+            "mask": "0x2000000000000000008002000200000100020002000000000620200000000000",
+            "bits": 11,
+            "individual_steps": 21624,
+            "individual_bases": 1694
+          }
+        ],
+        "bytes": 342341,
+        "sha256": "f6700da28d288dd0aa6dafbb9904b75f5839d4a911fd84a9e3741657f45d3bed"
+      },
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2": {
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2.lean",
+        "kind": "compact_single_leaf",
+        "union_bases": 1770,
+        "union_live_steps": 26847,
+        "max_slot": 2853,
+        "depth": 6,
+        "packed_words": 8608,
+        "outputs": [
+          {
+            "slot": "acc",
+            "mask": "0x2000000000000000000002001200000100020002000000000a20200000000000",
+            "bits": 11
+          }
+        ],
+        "bytes": 328827,
+        "sha256": "209edc5aec718d98bf35075675989e6d45185cf97c21a8f641b30e0f98a6fac2"
+      },
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H3": {
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H3.lean",
+        "kind": "compact_single_leaf",
+        "union_bases": 1758,
+        "union_live_steps": 23425,
+        "max_slot": 2951,
+        "depth": 6,
+        "packed_words": 7872,
+        "outputs": [
+          {
+            "slot": "acc",
+            "mask": "0x2000000000000000000002002200000100020002000000000a20200000000000",
+            "bits": 11
+          }
+        ],
+        "bytes": 316747,
+        "sha256": "4deccd148f7e510ae9528affb4189fe083ad5c8f886eaf0a278338b3e1c7c5f7"
+      }
+    }
+  },
+  "python_validation_summary": {
+    "all_lint_code_ok": true,
+    "all_15bit_roundtrip_ok": true,
+    "all_outputs_exact_match": true,
+    "all_steps_le_30000": true,
+    "all_bytes_le_500000": true,
+    "zero_sorry_zero_native_decide": true,
+    "validator_max_rss_kib": 21116
+  }
+}
