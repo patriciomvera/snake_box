@@ -55,6 +55,7 @@ def write(k,s):
  (dest/(k+'.lean')).write_bytes(b)
 s=read(r);assert m[r]['subgoals'] in (2,3,4) and len(s.encode())==v['stats']['ancestor_bytes']
 write(r,s+head)
+if '--ancestor-only' in sys.argv:sys.exit(0)
 stats=dict(bank_bytes=len(head.encode()),ancestor_bytes=len((s+head).encode()),changed=0,skipped=0,applications=0,saved=-len(head.encode()))
 for k in sorted(x for x in m if x.startswith(r) and not m[x]['subgoals']):
  s=read(k)
