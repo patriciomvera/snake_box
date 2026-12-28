@@ -49,3 +49,7 @@ cmp regenerated.lean 42422313112.lean
 |---|---|---|
 | 42422313121 | 108b96441cfb6da4153d769e69420690bb0bb2038aa7eff5ae44ce95f06bad99 | 78624719ffec448088476fa137d7cef2bb1cb1caa53278763de1948caff1f535 |
 | 42422313213 | 5eb2e533cb0f5b261e52bef53ea1465dbd858214bf212034d9e940dade544e32 | f621c31947a962f227a05ab3502bbfef3d3cbf5f07f54207aace260a092c1dbf |
+
+## Remaining 4242231 replay
+
+final-four.sh SHA-256 dbdecc07d452314c3a727bdf40c20c7fb6b3ce1796c804cb1b51fe7a089e91fb selects only the four unresolved terminal keys under 4242231. Run with no arguments. The public preparation check `VERIFY_ONLY=1 bash final-four.sh` passed, including comparison against the exact ordered ancestors of all four previous jobs. The worker must be a standard Linux runner under the same 12 GiB cap. Preparation does not establish acceptance. Never dispatch without rechecking current evidence for overlap.
