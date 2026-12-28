@@ -1,10 +1,10 @@
 {
   "schema": "c5_h2_h1_collective_v2",
-  "generated_at_utc": "2026-12-28T19:14:13.296Z",
+  "generated_at_utc": "2026-12-28T19:47:43.069Z",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
-  "accepted_count_total": 7,
+  "accepted_count_total": 8,
   "root_assembler": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
@@ -143,5 +143,48 @@
       "leaves_total": 2306,
       "leaves_accepted": 0
     }
-  }
+  },
+  "geometry_cut_H1_3way": {
+    "reduction": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+      "bytes": 13306,
+      "sha256": "3b954e8fd3dbf86147d4a751e98a10a9647df641279dcac8a4247be944b71060",
+      "verdict": "accepted",
+      "elapsed_sec": 15.13,
+      "peak_tree_rss_mib": 7559.2,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "note": "Genuine 3-way reduction over n in [7,21,31,61]; case n=61 closed directly with original witness q. H1=1499, H2=1512, H3=1487 chars (all <=2000, no dummy H)."
+    },
+    "children": {
+      "H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "bytes": 41315,
+        "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
+        "lint": "ok",
+        "status": "in_progress_local"
+      },
+      "H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "bytes": 41015,
+        "sha256": "d35992ba57123610d3bd8702069fe63e86cd95d3eebb752a7c32164748bc7c6c",
+        "lint": "ok",
+        "status": "queued_after_H1"
+      },
+      "H3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+        "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "bytes": 42399,
+        "sha256": "02505df97cfcb8376e604e7a9406193cfcb7ae9d6ef8c02c019787968dc1456e",
+        "lint": "ok",
+        "status": "queued_after_H1"
+      }
+    }
+  },
+  "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md"
 }
