@@ -70,31 +70,22 @@
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H1",
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H3"
   ],
-  "local_active": {
+  "local_active": null,
+  "local_active_or_reserved": [],
+  "available_for_kai": 225,
+  "updated_at_utc": "2026-12-28T17:26:21.798Z",
+  "last_closure": {
     "leaf_id": "tripa_0147",
     "leaf_index": 147,
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
-    "cert_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0147",
-    "split": "3-way on v124 (heavy=T) + v102",
-    "claimed_at_utc": "2026-12-28T17:11:19.398Z"
-  },
-  "local_active_or_reserved": [
-    "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2"
-  ],
-  "available_for_kai": 225,
-  "updated_at_utc": "2026-12-28T17:11:19.398Z",
-  "last_closure": {
-    "leaf_id": "tripa_0213",
-    "leaf_index": 213,
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2",
-    "method": "collective_cert_0213 (3-way on v96 (heavy=T) + v64)",
-    "source_commit": "6c87b00b5d457f763ff7b7f42a2bcfeb4c6415e1",
+    "method": "collective_cert_0147 (3-way on v124 (heavy=T) + v102)",
+    "source_commit": "5e81c857e693f9e29a0c338fafd5e163237d48e2",
     "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
-    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0213/receipts/TRIPA_0213_CLOSURE.json",
-    "closed_at_utc": "2026-12-28T17:11:13.341Z"
+    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0147/receipts/TRIPA_0147_CLOSURE.json",
+    "closed_at_utc": "2026-12-28T17:26:21.764Z"
   },
   "excluded_kai_hf_priority8": {
-    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:56 CLT per t397u)",
+    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 14:14 CLT per t398u)",
     "closed_by_kai": [
       "tripa_0052",
       "tripa_0164",
@@ -121,7 +112,14 @@
       "tripa_0083",
       "tripa_0099",
       "tripa_0116",
+      "tripa_0131",
+      "tripa_0133",
+      "tripa_0140",
+      "tripa_0141",
+      "tripa_0145",
+      "tripa_0150",
       "tripa_0154",
+      "tripa_0156",
       "tripa_0175",
       "tripa_0176",
       "tripa_0184",
@@ -196,16 +194,34 @@
       "claims_commit": "c66b199591b3f73b7c413d5c8237b889f090fd0c",
       "workers": 19,
       "note": "All 8 remaining H3.H4 roots exclusively claimed by Kai on HF workers (excludes Juanito 0231, 0213, 0138, 0147); NEVER touch or run."
+    },
+    "h2_sealed_by_kai": {
+      "sealed": true,
+      "seal_commit": "d0da2f3d8",
+      "note": "Complete TripleA H2 major sealed (72 internal leaves, 111 terminal proofs, 55 reductions)."
+    },
+    "kai_exclusive_h3_h1": {
+      "leaf_ids": [
+        "tripa_0131",
+        "tripa_0133",
+        "tripa_0140",
+        "tripa_0141",
+        "tripa_0145",
+        "tripa_0150",
+        "tripa_0156"
+      ],
+      "claims_commit": "48c3c4bb4d5996f9e4e24101679d331dee91bb95",
+      "workers": 15,
+      "note": "Last 7 H3.H1 originals exclusively claimed by Kai on HF workers (excludes Juanito 0231, 0213, 0138, 0147); NEVER touch or run."
     }
   },
   "available_for_kai_collective_packages": {
     "manifest_path": "checkpoints/juanito-c5-c7/c7/tripleA/KAI_AVAILABLE_COLLECTIVE_MANIFEST.json",
-    "status": "AVAILABLE_FOR_KAI",
-    "leaf_ids": [
-      "tripa_0150"
-    ],
-    "count": 1,
-    "policy": "Keep tripa_0150 untouched and available for Kai (DO NOT run locally). tripa_0228 moved to Kai-exclusive H3.H4 per t397u (c66b19959).",
-    "updated_at_utc": "2026-12-28T17:00:06.168Z"
-  }
+    "status": "ALL_ASSIGNED_TO_KAI_OR_CLOSED",
+    "leaf_ids": [],
+    "count": 0,
+    "policy": "All remaining TripleA leaves are now closed or exclusively claimed by Kai (H1/H2/H4 sealed; H3.H1 48c3c4bb4, H3.H3 67f4ef21a, H3.H4 c66b19959). Zero unreserved TripleA leaves remain.",
+    "updated_at_utc": "2026-12-28T17:26:21.798Z"
+  },
+  "tripleA_assignment_complete": true
 }
