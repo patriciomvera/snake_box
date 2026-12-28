@@ -1,0 +1,1 @@
+Source-only exact next two disjoint gates for second chronological interval, actual root accepted. New-only H2 carries 23158 archive rows once; inherited 4-H R1 range root no replay. Terminal ranges blocked until root actual and allocated.
