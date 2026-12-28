@@ -518,25 +518,40 @@ open Replay ReplayFast
 theorem root : ∃ b : Nat → Nat, b = fun i => if i = 0 then 4 else 8 := ⟨_,rfl⟩
 theorem mid : ∃ b : Nat → Nat, b = fun i => if i = 64 then 0 else if i % 2 = 0 then 4 else 8 := ⟨_,rfl⟩
 def refAt (i : Nat) : Nat := i
-noncomputable def rhs (i : Nat) : Nat := (Classical.choose root) (refAt i)
-noncomputable def seedValue (i : Nat) : Nat := rhs (if i<2 then i else 0)
+def outRef (i : Nat) : Nat := if i = 64 then 5 else 2*(i%2)
+def newAt (i : Nat) : Nat := if i=2 then 64 else 65
+def seedCode (i : Nat) : Nat :=
+  let pair : Nat × Nat := (14,17180000256)
+  let k := i%64
+  let a := (pair.2 >>> (16*k)) &&& 65535
+  let b := (pair.2 >>> (16*(k+1))) &&& 65535
+  (pair.1 >>> a) &&& ((1 <<< (b-a))-1)
+def rawSeed (i : Nat) : Nat := mkLits 64 (seedCode i)
+def seedValue (i : Nat) : Nat := rawSeed (if i<2 then i else 0)
 def build4 : Nat → (Nat → Nat) → Store4
   | 0,v => .tip (v 0)
   | n+1,v => .node (build4 n (fun j => v (4*j))) (build4 n (fun j => v (4*j+1))) (build4 n (fun j => v (4*j+2))) (build4 n (fun j => v (4*j+3)))
-theorem seedEq : seedValue = (fun i => if refAt (if i<2 then i else 0) = 0 then 4 else 8) := by
-  funext i
-  unfold seedValue rhs
-  rw [Classical.choose_spec root]
-noncomputable def s0 : Store4 := build4 1 seedValue
+def s0 : Store4 := build4 1 seedValue
 theorem buildClaims (n : Nat) (f : Nat → Bool) (v : Nat → Nat) (h : ∀ i, Replay.Sat f (v i)) : Claims4 f (build4 n v) := by
   induction n generalizing v with
   | zero => exact h 0
   | succ n ih => exact ⟨ih _ (fun j => h (4*j)), ih _ (fun j => h (4*j+1)), ih _ (fun j => h (4*j+2)), ih _ (fun j => h (4*j+3))⟩
-theorem inEq (i : Nat) (hi : i<2) : refAt i<2 := hi
-theorem seedOk (f : Nat → Bool) (h : ∀ j<2, Replay.Sat f ((Classical.choose root) j))
-    (i : Nat) (iok : i<2) : Replay.Sat f (rhs i) := by
-  exact h _ (inEq i iok)
-theorem seedInit (f : Nat → Bool) (h : ∀ j<2, Replay.Sat f ((Classical.choose root) j)) : Good4 f s0 := by
+noncomputable def rootMask (i : Nat) : Nat := (Classical.choose root) i
+noncomputable def wantedMask (i : Nat) : Nat := (Classical.choose mid) i
+theorem seedPg0 : ∀ i : Fin 2, refAt (0+i.val)<2 ∧ rawSeed (0+i.val)=rootMask (refAt (0+i.val)) := by
+  unfold rootMask
+  rw [Classical.choose_spec root]
+  decide +kernel
+theorem seedEq (i : Nat) (hi : i<2) : refAt i<2 ∧ rawSeed i=rootMask (refAt i) := by
+  have h := seedPg0 ⟨i-0,by omega⟩
+  rw [show 0+(i-0)=i by omega] at h
+  exact h
+theorem seedOk (f : Nat → Bool) (h : ∀ j<2, Replay.Sat f (rootMask j))
+    (i : Nat) (iok : i<2) : Replay.Sat f (rawSeed i) := by
+  have e := seedEq i iok
+  rw [e.2]
+  exact h _ e.1
+theorem seedInit (f : Nat → Bool) (h : ∀ j<2, Replay.Sat f (rootMask j)) : Good4 f s0 := by
   apply init4
   apply buildClaims
   intro i
@@ -546,60 +561,55 @@ theorem seedInit (f : Nat → Bool) (h : ∀ j<2, Replay.Sat f ((Classical.choos
   · rw [if_neg e]; exact seedOk f h 0 (by decide)
 def p0 : Prog := .w4 188979347457 0 0 0
 def a0 : List (Nat × Nat) := [(2,0)]
-noncomputable def s1 := carry4 1 s0 a0
+def s1 := carry4 1 s0 a0
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 90000000 in
-theorem ok0 : fits4 (runProg 1 (evenMask 34) (s0,get4 s0 0) p0).1 a0 = true := by
-  simp only [s0]
-  rw [seedEq]
-  decide +kernel
+theorem ok0 : fits4 (runProg 1 (evenMask 34) (s0,get4 s0 0) p0).1 a0 = true := by decide +kernel
 theorem step0 {f : Nat → Bool} (h : Good4 f s0) : Good4 f s1 := splice4 h ok0
-def outRef (i : Nat) : Nat := if i = 64 then 5 else 2*(i%2)
-noncomputable def wantedMask (i : Nat) : Nat := (Classical.choose mid) i
-noncomputable def outRhs (i : Nat) : Nat :=
+def route (i : Nat) : Prop :=
   let r := outRef i
-  if r%2=0 then (Classical.choose root) (r/2) else get4 s1 (r/2)
+  if r%2=0 then r/2<2 ∧ wantedMask i=rootMask (r/2)
+  else r/2<3 ∧ newAt (r/2)=i
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 90000000 in
-theorem outPg0 : ∀ i : Fin 64, wantedMask (0+i.val)=outRhs (0+i.val) := by
-  unfold wantedMask outRhs
-  simp only [s1,s0]
-  rw [seedEq,(Classical.choose_spec root),(Classical.choose_spec mid)]
+theorem routePg0 : ∀ i : Fin 64, route (0+i.val) := by
+  unfold route wantedMask rootMask
+  rw [Classical.choose_spec root,Classical.choose_spec mid]
   decide +kernel
-theorem boundPg0 : ∀ i : Fin 64, outRef (0+i.val)%2=0 → outRef (0+i.val)/2<2 := by decide +kernel
-theorem outPg1 : ∀ i : Fin 1, wantedMask (64+i.val)=outRhs (64+i.val) := by
-  unfold wantedMask outRhs
-  simp only [s1,s0]
-  rw [seedEq,(Classical.choose_spec root),(Classical.choose_spec mid)]
+theorem routePg1 : ∀ i : Fin 1, route (64+i.val) := by
+  unfold route wantedMask rootMask
+  rw [Classical.choose_spec root,Classical.choose_spec mid]
   decide +kernel
-theorem boundPg1 : ∀ i : Fin 1, outRef (64+i.val)%2=0 → outRef (64+i.val)/2<2 := by decide +kernel
-theorem outEq (i : Nat) (hi : i<65) : wantedMask i=outRhs i := by
-  by_cases b : i<64
-  · have h := outPg0 ⟨i-0,by omega⟩
+theorem outRoute (i : Nat) (hi : i<65) : route i := by
+  by_cases h : i<64
+  · have h := routePg0 ⟨i-0,by omega⟩
     rw [show 0+(i-0)=i by omega] at h
     exact h
-  · have h := outPg1 ⟨i-64,by omega⟩
+  · have h := routePg1 ⟨i-64,by omega⟩
     rw [show 64+(i-64)=i by omega] at h
     exact h
-theorem outBound (i : Nat) (hi : i<65) : outRef i%2=0 → outRef i/2<2 := by
-  by_cases b : i<64
-  · have h := boundPg0 ⟨i-0,by omega⟩
-    rw [show 0+(i-0)=i by omega] at h
-    exact h
-  · have h := boundPg1 ⟨i-64,by omega⟩
-    rw [show 64+(i-64)=i by omega] at h
-    exact h
-theorem exactCore : ∀ f : Nat → Bool, (∀ j<2, Replay.Sat f ((Classical.choose root) j)) → ∀ i<65, Replay.Sat f (wantedMask i) := by
+theorem newPg0 : ∀ i : Fin 3, newAt (0+i.val)<65 → wantedMask (newAt (0+i.val))=get4 s1 (0+i.val) := by
+  unfold wantedMask
+  rw [Classical.choose_spec mid]
+  decide +kernel
+theorem newEq (i : Nat) (hi : i<3) : newAt i<65 → wantedMask (newAt i)=get4 s1 i := by
+  have h := newPg0 ⟨i-0,by omega⟩
+  rw [show 0+(i-0)=i by omega] at h
+  exact h
+theorem exactCore : ∀ f : Nat → Bool, (∀ j<2, Replay.Sat f (rootMask j)) → ∀ i<65, Replay.Sat f (wantedMask i) := by
   intro f h
   have good := step0 (seedInit f h)
   intro i hi
-  rw [outEq i hi]
-  unfold outRhs
-  dsimp only
+  have rr := outRoute i hi
+  unfold route at rr
+  dsimp only at rr
   by_cases e : outRef i % 2=0
-  · rw [if_pos e]
-    exact h _ (outBound i hi e)
-  · rw [if_neg e]
+  · rw [if_pos e] at rr
+    rw [rr.2]
+    exact h _ rr.1
+  · rw [if_neg e] at rr
+    have ne := newEq _ rr.1 (by rw [rr.2];exact hi)
+    rw [rr.2] at ne
+    rw [ne]
     exact good _
 #print axioms exactCore
 end Probe

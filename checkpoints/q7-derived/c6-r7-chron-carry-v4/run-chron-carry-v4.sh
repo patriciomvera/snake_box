@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";key="r7_chronological_08_carry_v3"
+mode="${1:?--plan|--verify-only|--run}";key="r7_chronological_08_carry_v4"
 test "$#" = 1
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
@@ -11,7 +11,7 @@ python3 -I - "$pkg" "$key" <<'PYPLAN'
 import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);key=sys.argv[2];c=json.loads((p/'cases.json').read_bytes())[key]
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert c['sha256']=='e14d01a1612857c7f8730f8d1c7ab055671816aa53fe5a6d3d8e48cda1fdfb63' and sha((p/c['file']).read_bytes())==c['sha256']
+assert c['sha256']=='923cae93deac5b1c07f9b5fc9e7ed65bf516f689bcc64326d5410dde458661f8' and sha((p/c['file']).read_bytes())==c['sha256']
 assert c['subgoals']==0 and (p/c['file']).stat().st_size<=524288
 parents=json.loads((p/'PARENTS.json').read_text());assert c['inputs']==[x['path']for x in parents] and len(parents)==11
 r=json.loads((p/'ACTUAL-ANCESTOR-PINS.json').read_bytes());assert r['root']['source']==parents[3]['sha256'];assert [x['source']for x in r['chronological'].values()]==[x['sha256']for x in parents[4:]]
@@ -20,7 +20,7 @@ for i,x in enumerate(parents):
  if i:assert ('import OMAReductions.R_'+pathlib.Path(parents[i-1]['path']).stem.replace('.','_')+'\n').encode()in b
 assert ('import OMAReductions.R_'+pathlib.Path(parents[-1]['path']).stem.replace('.','_')+'\n').encode()in (p/c['file']).read_bytes()
 l=json.loads((p/'batch-lint-only.json').read_bytes());assert l['ok']and l['file']==c['file']and not l.get('hypotheses')
-print('Q7_C6_CHRON_CARRY_V3_PLAN',key,c['sha256'],c['target'],*(x['sha256']for x in parents),flush=True)
+print('Q7_C6_CHRON_CARRY_V4_PLAN',key,c['sha256'],c['target'],*(x['sha256']for x in parents),flush=True)
 PYPLAN
 if [[ "$mode" == --plan ]];then exit 0;fi
 # no credentials, no shared checkout, dedicated public CPU worker
