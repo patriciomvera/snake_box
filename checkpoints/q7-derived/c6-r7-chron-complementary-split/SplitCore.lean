@@ -518,7 +518,8 @@ open Replay ReplayFast
 theorem root : ∃ b : Nat → Nat, b = fun i => if i = 0 then 4 else 8 := ⟨_,rfl⟩
 theorem mid : ∃ b : Nat → Nat, b = fun i => if i = 64 then 0 else if i % 2 = 0 then 4 else 8 := ⟨_,rfl⟩
 def refAt (i : Nat) : Nat := i
-def outRef (i : Nat) : Nat := if i = 64 then 5 else 2*(i%2)
+theorem c6OutRefBank : ∃ b : Nat→Nat, b = (fun i => if i=64 then 5 else 2*(i%2)) := ⟨_,rfl⟩
+noncomputable def outRef (i : Nat) : Nat := Classical.choose c6OutRefBank i
 def newAt (i : Nat) : Nat := if i=2 then 64 else 65
 def seedCode (i : Nat) : Nat :=
   let pair : Nat × Nat := (14,17180000256)
@@ -566,25 +567,37 @@ set_option maxRecDepth 65536 in
 set_option maxHeartbeats 90000000 in
 theorem ok0 : fits4 (runProg 1 (evenMask 34) (s0,get4 s0 0) p0).1 a0 = true := by decide +kernel
 theorem step0 {f : Nat → Bool} (h : Good4 f s0) : Good4 f s1 := splice4 h ok0
-def route (i : Nat) : Prop :=
-  let r := outRef i
-  if r%2=0 then r/2<2 ∧ wantedMask i=rootMask (r/2)
-  else r/2<3 ∧ newAt (r/2)=i
-set_option maxRecDepth 65536 in
-theorem routePg0 : ∀ i : Fin 64, route (0+i.val) := by
-  unfold route wantedMask rootMask
-  rw [Classical.choose_spec root,Classical.choose_spec mid]
+
+theorem oldPg0 : ∀ i : Fin 64, outRef (0+i.val)%2=0 → outRef (0+i.val)/2<2 ∧ wantedMask (0+i.val)=rootMask (outRef (0+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec c6OutRefBank,Classical.choose_spec root,Classical.choose_spec mid]
   decide +kernel
-theorem routePg1 : ∀ i : Fin 1, route (64+i.val) := by
-  unfold route wantedMask rootMask
-  rw [Classical.choose_spec root,Classical.choose_spec mid]
+theorem oldPg1 : ∀ i : Fin 1, outRef (64+i.val)%2=0 → outRef (64+i.val)/2<2 ∧ wantedMask (64+i.val)=rootMask (outRef (64+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec c6OutRefBank,Classical.choose_spec root,Classical.choose_spec mid]
   decide +kernel
-theorem outRoute (i : Nat) (hi : i<65) : route i := by
+theorem oldRoute (i : Nat) (hi : i<65) : outRef i%2=0 → outRef i/2<2 ∧ wantedMask i=rootMask (outRef i/2) := by
   by_cases h : i<64
-  · have h := routePg0 ⟨i-0,by omega⟩
+  · have h := oldPg0 ⟨i-0,by omega⟩
     rw [show 0+(i-0)=i by omega] at h
     exact h
-  · have h := routePg1 ⟨i-64,by omega⟩
+  · have h := oldPg1 ⟨i-64,by omega⟩
+    rw [show 64+(i-64)=i by omega] at h
+    exact h
+theorem newRoutePg0 : ∀ i : Fin 64, outRef (0+i.val)%2≠0 → outRef (0+i.val)/2<3 ∧ newAt (outRef (0+i.val)/2)=0+i.val := by
+  unfold outRef
+  rw [Classical.choose_spec c6OutRefBank]
+  decide +kernel
+theorem newRoutePg1 : ∀ i : Fin 1, outRef (64+i.val)%2≠0 → outRef (64+i.val)/2<3 ∧ newAt (outRef (64+i.val)/2)=64+i.val := by
+  unfold outRef
+  rw [Classical.choose_spec c6OutRefBank]
+  decide +kernel
+theorem newRoute (i : Nat) (hi : i<65) : outRef i%2≠0 → outRef i/2<3 ∧ newAt (outRef i/2)=i := by
+  by_cases h : i<64
+  · have h := newRoutePg0 ⟨i-0,by omega⟩
+    rw [show 0+(i-0)=i by omega] at h
+    exact h
+  · have h := newRoutePg1 ⟨i-64,by omega⟩
     rw [show 64+(i-64)=i by omega] at h
     exact h
 theorem newPg0 : ∀ i : Fin 3, newAt (0+i.val)<65 → wantedMask (newAt (0+i.val))=get4 s1 (0+i.val) := by
@@ -595,21 +608,32 @@ theorem newEq (i : Nat) (hi : i<3) : newAt i<65 → wantedMask (newAt i)=get4 s1
   have h := newPg0 ⟨i-0,by omega⟩
   rw [show 0+(i-0)=i by omega] at h
   exact h
-theorem exactCore : ∀ f : Nat → Bool, (∀ j<2, Replay.Sat f (rootMask j)) → ∀ i<65, Replay.Sat f (wantedMask i) := by
-  intro f h
+
+def H1 : Prop := ∀ f : Nat → Bool, (∀ j<2, ∃ k, (Classical.choose root j : Nat).testBit k ∧ f (k/2)=(k%2==0)) → ∀ i<65, Classical.choose c6OutRefBank i%2=0 → ∃ k,(Classical.choose mid i : Nat).testBit k ∧ f (k/2)=(k%2==0)
+def H2 : Prop := ∀ f : Nat → Bool, (∀ j<2, ∃ k, (Classical.choose root j : Nat).testBit k ∧ f (k/2)=(k%2==0)) → ∀ i<65, Classical.choose c6OutRefBank i%2≠0 → ∃ k,(Classical.choose mid i : Nat).testBit k ∧ f (k/2)=(k%2==0)
+theorem terminal1 : H1 := by
+  intro f h i hi e
+  have rr := oldRoute i hi e
+  change ∃ k, (wantedMask i).testBit k ∧ f (k/2) = (k%2 == 0)
+  rw [rr.2]
+  exact h _ rr.1
+theorem terminal2 : H2 := by
+  intro f h i hi e
   have good := step0 (seedInit f h)
-  intro i hi
-  have rr := outRoute i hi
-  unfold route at rr
-  dsimp only at rr
-  by_cases e : outRef i % 2=0
-  · rw [if_pos e] at rr
-    rw [rr.2]
-    exact h _ rr.1
-  · rw [if_neg e] at rr
-    have ne := newEq _ rr.1 (by rw [rr.2];exact hi)
-    rw [rr.2] at ne
-    rw [ne]
-    exact good _
+  change Replay.Sat f (wantedMask i)
+  have rr := newRoute i hi e
+  have ne := newEq _ rr.1 (by rw [rr.2];exact hi)
+  rw [rr.2] at ne
+  rw [ne]
+  exact good _
+theorem main : H1 → H2 → ∀ f : Nat → Bool, (∀ j<2, ∃ k, (Classical.choose root j : Nat).testBit k ∧ f (k/2)=(k%2==0)) → ∀ i<65, ∃ k,(Classical.choose mid i : Nat).testBit k ∧ f (k/2)=(k%2==0) := by
+  intro h1 h2 f hf i hi
+  by_cases e : Classical.choose c6OutRefBank i%2=0
+  · exact h1 f hf i hi e
+  · exact h2 f hf i hi e
+theorem exactCore := main terminal1 terminal2
+#print axioms main
+#print axioms terminal1
+#print axioms terminal2
 #print axioms exactCore
 end Probe

@@ -3,26 +3,47 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";key="r7_chronological_08_carry_v4"
-test "$#" = 1
+mode="${1:?--plan|--verify-only|--run}";grp="${2:?root|old|new|all}"
+test "$#" = 2
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
+case "$grp" in root|old|new|all) ;; *) exit 64;; esac
+# Child-only real runtime is deliberately disabled in this immutable source-only control.
+# Enable it only from a later exact root-acceptance seal after independent guard/source/ancestry audit.
+if [[ "$mode" == --run && ( "$grp" == old || "$grp" == new ) ]];then echo "Needs independently accepted root gate activation" >&2;exit 64;fi
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-python3 -I - "$pkg" "$key" <<'PYPLAN'
+mapfile -t keys < <(python3 -I - "$pkg" "$grp" <<'PYPLAN'
 import pathlib,json,sys,hashlib
-p=pathlib.Path(sys.argv[1]);key=sys.argv[2];c=json.loads((p/'cases.json').read_bytes())[key]
+p=pathlib.Path(sys.argv[1]);grp=sys.argv[2]
+C=json.loads((p/'cases.json').read_bytes());G=json.loads((p/'groups.json').read_bytes());P=json.loads((p/'PARENTS.json').read_bytes());L=json.loads((p/'SOURCE-LINT.json').read_bytes())
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert c['sha256']=='923cae93deac5b1c07f9b5fc9e7ed65bf516f689bcc64326d5410dde458661f8' and sha((p/c['file']).read_bytes())==c['sha256']
-assert c['subgoals']==0 and (p/c['file']).stat().st_size<=524288
-parents=json.loads((p/'PARENTS.json').read_text());assert c['inputs']==[x['path']for x in parents] and len(parents)==11
-r=json.loads((p/'ACTUAL-ANCESTOR-PINS.json').read_bytes());assert r['root']['source']==parents[3]['sha256'];assert [x['source']for x in r['chronological'].values()]==[x['sha256']for x in parents[4:]]
-for i,x in enumerate(parents):
- b=(p/x['path']).read_bytes();assert sha(b)==x['sha256']
- if i:assert ('import OMAReductions.R_'+pathlib.Path(parents[i-1]['path']).stem.replace('.','_')+'\n').encode()in b
-assert ('import OMAReductions.R_'+pathlib.Path(parents[-1]['path']).stem.replace('.','_')+'\n').encode()in (p/c['file']).read_bytes()
-l=json.loads((p/'batch-lint-only.json').read_bytes());assert l['ok']and l['file']==c['file']and not l.get('hypotheses')
-print('Q7_C6_CHRON_CARRY_V4_PLAN',key,c['sha256'],c['target'],*(x['sha256']for x in parents),flush=True)
+assert list(C)==['r7_complementary_root','r7_complementary_h1','r7_complementary_h2']
+assert G['all']==list(C) and G['root']+G['old']+G['new']==G['all']
+r=C['r7_complementary_root'];assert r['subgoals']==2 and len(r['inputs'])==11
+for key in ['r7_complementary_h1','r7_complementary_h2']:
+ assert C[key]['subgoals']==0 and C[key]['inputs']==r['inputs']+[r['file']]
+for key in G[grp]:
+ c=C[key];f=p/c['file'];assert sha(f.read_bytes())==c['sha256']==L[key]['sha256'] and f.stat().st_size<=524288 and L[key]['lint']['ok']
+ assert len(set(c['inputs']))==len(c['inputs'])
+ assert P[c['inputs'][3]]=='de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1'
+ assert pathlib.Path(c['inputs'][-1]).stem==c['target'].rsplit('.H',1)[0]
+ for i,rel in enumerate(c['inputs']):
+  b=(p/rel).read_bytes();assert sha(b)==P[rel]
+  if i:assert ('import OMAReductions.R_'+pathlib.Path(c['inputs'][i-1]).stem.replace('.','_')+'\n').encode() in b
+ assert ('import OMAReductions.R_'+pathlib.Path(c['inputs'][-1]).stem.replace('.','_')+'\n').encode() in f.read_bytes()
+ assert c['file']==('reductions/'+c['target']+'.R1.lean' if c['subgoals'] else 'proofs/'+c['target']+'.lean')
+ v=json.loads((p/f'{key}-batch-lint-only.json').read_bytes());assert v['ok'] and len(v.get('hypotheses')or[])==c['subgoals'] and v['file']==c['file']
+ print(key)
 PYPLAN
-if [[ "$mode" == --plan ]];then exit 0;fi
+)
+test "${#keys[@]}" = "$( [[ "$grp" == all ]] && echo 3 || echo 1 )"
+if [[ "$mode" == --plan ]];then
+ python3 -I - "$pkg" "${keys[@]}" <<'PYSHORT'
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1]);c=json.loads((p/'cases.json').read_bytes());h=json.loads((p/'PARENTS.json').read_bytes())
+for k in sys.argv[2:]:print('Q7_C6_SPLIT_PLAN',k,c[k]['sha256'],c[k]['target'],*(h[x]for x in c[k]['inputs']))
+PYSHORT
+ exit 0
+fi
 # no credentials, no shared checkout, dedicated public CPU worker
 unset GH_TOKEN GITHUB_TOKEN HF_TOKEN HUGGING_FACE_HUB_TOKEN HUGGINGFACEHUB_API_TOKEN GIT_ASKPASS SSH_ASKPASS OMA_PREVIEW_KEY
 export GIT_TERMINAL_PROMPT=0 LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
@@ -54,20 +75,21 @@ test "$(git -C "$offline" rev-parse HEAD)" = 26b4f6bc54ca49aa93a9f51111849daac01
 export OMA_PINNED_LOCAL="$offline"
 run="$work/run"
 if [[ "$mode" == --verify-only ]]; then
-  mkdir "$work/static"
-  cp -a "$offline" "$work/static/oma"
-  python3 -I - "$pkg" "$key" "$work/static/oma" <<'PYSTATIC'
+ for key in "${keys[@]}"; do
+  mkdir "$work/static-$key"
+  cp -a "$offline" "$work/static-$key/oma"
+  f="$(python3 -I - "$pkg" "$key" "$work/static-$key/oma" <<'PYSTATIC'
 import pathlib,sys,json,shutil
 p=pathlib.Path(sys.argv[1]);key=sys.argv[2];oma=pathlib.Path(sys.argv[3]);c=json.loads((p/'cases.json').read_text())[key]
-for f in c['inputs']:
- d=oma/'reductions'/pathlib.Path(f).name;assert not d.exists();shutil.copyfile(p/f,d)
-d=oma/c['file'];assert not d.exists();shutil.copyfile(p/c['file'],d)
-print(c['file'])
+for rel in c['inputs']:
+ d=oma/'reductions'/pathlib.Path(rel).name;assert not d.exists();shutil.copyfile(p/rel,d)
+d=oma/c['file'];d.parent.mkdir(exist_ok=True);assert not d.exists();shutil.copyfile(p/c['file'],d);print(c['file'])
 PYSTATIC
-  f="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]]["file"])' "$pkg/cases.json" "$key")"
-  (cd "$work/static/oma";OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519 OMA_LINT_MERGED=1 bash tools/check.sh "$f" "$work/static/lint.json" --batch-lint-only)
-  echo Q7_C6_OFFLINE_LINT_OK
-  exit 0
+)"
+  (cd "$work/static-$key/oma";OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519 OMA_LINT_MERGED=1 bash tools/check.sh "$f" "$work/static-$key/lint.json" --batch-lint-only)
+  echo Q7_C6_OFFLINE_LINT_OK "$key"
+ done
+ exit 0
 fi
 for c in git curl python3 tar gzip; do command -v "$c" >/dev/null || exit 69; done
 if ! command -v gh >/dev/null; then
@@ -83,10 +105,24 @@ lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
 # cold worker cache restored solely with official pinned commands; no duplicated prior proof roots.
 bash "$pkg/check-leaves-local-transport.sh" probe "$run"
 bash "$pkg/check-leaves-local-transport.sh" warm "$run"
-echo "Q7_C6_BEGIN $key $(date -u)"
-rc=0
-GROUP="$key" bash "$pkg/check-leaves-local-transport.sh" check "$run" >"$work/check.log" 2>&1 || rc=$?
-cat "$work/check.log"
+clean_generated() {
+ local fc="$run/FC" statuses save
+ statuses="$(git -C "$fc" status --porcelain)"
+ [[ -z "$statuses" ]] && return 0
+ if printf '%s\n' "$statuses" | grep -vE '^( M lakefile\.toml|\?\? OMA(Reductions|Statements)/)$' | grep -q .; then echo "Unexpected FC changes: $statuses";return 1;fi
+ save="$(mktemp -d "$work/generated.XXXXXXXX")"
+ git -C "$fc" diff -- lakefile.toml > "$save/lakefile.diff"
+ if [[ -n "$(git -C "$fc" diff -- lakefile.toml)" ]];then cp -a "$fc/lakefile.toml" "$save/lakefile.toml";git -C "$fc" restore --source=HEAD -- lakefile.toml;fi
+ for d in OMAReductions OMAStatements;do [[ ! -d "$fc/$d" ]] || mv "$fc/$d" "$save/$d";done
+ test -z "$(git -C "$fc" status --porcelain)"
+}
+for key in "${keys[@]}";do
+ clean_generated
+ echo "Q7_C6_BEGIN $key $(date -u)"
+ rc=0
+ GROUP="$key" bash "$pkg/check-leaves-local-transport.sh" check "$run" >"$work/$key.log" 2>&1 || rc=$?
+ grep -E 'check times:|ACCEPTED|REJECTED|kernel accepted|OMA guard:|Official lint and staged ancestry|Proposed ancestor' "$work/$key.log" | tail -25 || true
+ if [[ $rc != 0 ]];then tail -n 10 "$work/$key.log" | cut -c1-1000;fi
 python3 -I - "$run" "$key" "$rc" <<'PYRECEIPT'
 import pathlib,sys,gzip,base64,hashlib,json
 run=pathlib.Path(sys.argv[1]);key=sys.argv[2]
@@ -102,4 +138,5 @@ if dirs:
   for i,c in enumerate(chunks,1):print('Q7_C6_RAW_CHUNK',key,f,i,len(chunks),c,flush=True)
 print('Q7_C6_END',key,sys.argv[3],flush=True)
 PYRECEIPT
-exit "$rc"
+if [[ "$rc" != 0 ]];then exit "$rc";fi
+done
