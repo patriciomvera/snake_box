@@ -1,0 +1,86 @@
+name: Q7 TripleB Ultimate TripleB H1 final exact four-child reduction
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h1h2h4
+    paths:
+      - .github/workflows/q7-tripb-ultimate-h1-final.yml
+permissions:
+  contents: read
+jobs:
+  verify-exact-ultimate-h1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: [tripb_h1_final_01]
+    steps:
+      - name: Checkout exact selected whole-child proof package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5512a9195ea1d83dd1d09165bc7f8eb15618db14
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-tripleb-delivery/ultimate-h1-parent-offline
+      - name: Checkout exact previously verified offline upstream OMA objects
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-upstream
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42222-recovery
+      - name: Reconstruct unchanged pinned official checker offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-upstream/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact source transport adapter and pinned Lean
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/ultimate-h1-parent-offline"
+          printf '%s  %s\n' 'dc481308be7a70838c494761cc66858eb89ed0d6fe0ae17d781adedae0afdca6' run-local.sh | sha256sum -c -
+          (cd pkg && printf '%s  %s\n' '72ba3468700bdeeba0f0d1a58b0bbeb6f64b1638e271ec94af654e47fbb5793e' SHA256SUMS.offline | sha256sum -c - && sha256sum -c SHA256SUMS.offline)
+          Q7_LOCAL_PACKAGE="$PWD/pkg" VERIFY_ONLY=1 bash run-local.sh "$Q7_BATCH"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check only exact nonoverlapping complete-child targets
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/ultimate-h1-parent-offline"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src/pkg" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-ultimate-h1-final.log"
+      - name: Preserve exact raw evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tripb-ultimate-h1-final-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-ultimate-h1-final.log
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/checked.sha256
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/check.log
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/lint.log
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/verdict.json
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/metrics.txt
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/tests/identifier
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/tests/ancestors.json
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/tests/lint.json
+            /tmp/q7-tripb-h1-final-offline.*/results/tripb_h1_final_*/tests/lineage.json
