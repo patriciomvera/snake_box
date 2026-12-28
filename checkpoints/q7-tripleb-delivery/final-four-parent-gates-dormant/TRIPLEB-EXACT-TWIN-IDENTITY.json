@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL exact historical TripleB donor closed; byte-identical second target proven by direct comparison; maintainer identity reconciliation required for platform acceptance without re-execution",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "sameStatement": true,
+  "statement_bytes": 505,
+  "statement_sha256": "0eaf0af6bdb045e0614e4d9718bae9e56890fd2772edac3200c6de6a5b484290",
+  "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[0,3,63], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) → False",
+  "source_target": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+    "ref": "a7fb65d83f6ae6c5464fbe278bbe89a1bc87537e",
+    "immediate_parent_path": "checkpoints/q7-tripleb-delivery/final-four-parent-gates-dormant/pkg/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_sha256": "8ce9df29ff9fa22fb0dbcb7f599c419a512eef063f5352fbf07d9d53c576adff",
+    "final_source_sha256": "6afee0d09f01814eb73352477618d82153c1683be0b5c9deb3487a04633196ed",
+    "actual_run": 52367409153,
+    "actual_raw_blob": "c43f176a9ddab2506223fe564ae4c41e4305e98e"
+  },
+  "twin_target": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2",
+    "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+    "immediate_parent_path": "checkpoints/c7-shared-profile-coverage/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+    "parent_blob": "1da572581d876c5aa88e5916090dda0609664745",
+    "parent_sha256": "7de47b1182addc2b6e5b0ef29d9bee80874f86366b0f18fbccd1d46a1ec880aa"
+  },
+  "juanito_map": "6b0a8af83ab4a8797d4ede855bb9cb7fad594c72/checkpoints/juanito-c5-c7/c7/reconciliation/C7_EQUIVALENCE_MAP.json",
+  "method": "Extract exact UTF-8 H2 body from both immediate parent sources, trim outer whitespace only, compare bytes. No arbitrary sibling imports or rerun; authorized maintainer reconciliation needed for second ID."
+}
