@@ -6,7 +6,7 @@ namespace OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_
 open scoped Classical
 open OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H3_R1
 
-def H1:Prop :=
+def H1 : Prop :=
   let edge := fun x y:Fin 6→Bool =>
     ∃ i:Fin 6, x i≠y i∧∀ j, j≠i→x j=y j
   ∀ (s:Fin 52→Bool) (q:Fin 52→Fin 6→Bool),
@@ -43,7 +43,7 @@ def H1:Prop :=
   ∀ f:Nat→Bool, (∀ n, 0<n→(f n=true↔A n)) →
   ∀ (j:Nat),0≤j→j<1280→∃ k, (dec ((Classical.choose p127Roots) j):Nat).testBit k∧f (k/2)=(k%2 == 0)
 
-def H2:Prop :=
+def H2 : Prop :=
   let edge := fun x y:Fin 6→Bool =>
     ∃ i:Fin 6, x i≠y i∧∀ j, j≠i→x j=y j
   ∀ (s:Fin 52→Bool) (q:Fin 52→Fin 6→Bool),
@@ -80,7 +80,7 @@ def H2:Prop :=
   ∀ f:Nat→Bool, (∀ n, 0<n→(f n=true↔A n)) →
   ∀ (j:Nat),1280≤j→j<2560→∃ k, (dec ((Classical.choose p127Roots) j):Nat).testBit k∧f (k/2)=(k%2 == 0)
 
-def H3:Prop :=
+def H3 : Prop :=
   let edge := fun x y:Fin 6→Bool =>
     ∃ i:Fin 6, x i≠y i∧∀ j, j≠i→x j=y j
   ∀ (s:Fin 52→Bool) (q:Fin 52→Fin 6→Bool),
@@ -117,7 +117,7 @@ def H3:Prop :=
   ∀ f:Nat→Bool, (∀ n, 0<n→(f n=true↔A n)) →
   ∀ (j:Nat),2560≤j→j<3840→∃ k, (dec ((Classical.choose p127Roots) j):Nat).testBit k∧f (k/2)=(k%2 == 0)
 
-def H4:Prop :=
+def H4 : Prop :=
   let edge := fun x y:Fin 6→Bool =>
     ∃ i:Fin 6, x i≠y i∧∀ j, j≠i→x j=y j
   ∀ (s:Fin 52→Bool) (q:Fin 52→Fin 6→Bool),
