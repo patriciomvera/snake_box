@@ -1,0 +1,70 @@
+{
+  "job": {
+    "kind": "job",
+    "id": "6b32a76686e388ed32e67a86",
+    "namespace": "MrPatoVera",
+    "url": "https://huggingface.co/jobs/MrPatoVera/6b32a76686e388ed32e67a86",
+    "createdAt": "2026-12-28T18:16:06.202Z",
+    "dockerImage": "python:3.12",
+    "command": [
+      "bash",
+      "-lc",
+      "set -euo pipefail\nif ! command -v /usr/bin/time >/dev/null; then apt-get update -qq && apt-get install -y -qq time; fi\ncurl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/d2fb13769c57c3cd310f10c12bf5be0d40fbd0f7/checkpoints/q7-derived/c5-triangle/P40331-balanced-right-spine/verify-right-final-v2-hf.sh' -o /tmp/verify-right-final-v2-hf.sh\necho 'b1b403675ef5b6bd3aad113f376040e8da4af9f4d19e6fe9c31027fb2b808f5a  /tmp/verify-right-final-v2-hf.sh' | sha256sum -c -\nbash /tmp/verify-right-final-v2-hf.sh final /tmp/q7-p40331-right-final-v2\n"
+    ],
+    "arguments": [],
+    "environmentVariableNames": [],
+    "secretNames": [],
+    "flavor": "cpu-upgrade",
+    "arch": "amd64",
+    "status": {
+      "stage": "CANCELED",
+      "message": null
+    },
+    "owner": "MrPatoVera",
+    "createdBy": "MrPatoVera",
+    "labels": {
+      "project": "q7",
+      "scope": "c5-p40331-right-final-v2",
+      "pin": "708aef06",
+      "shard": "final"
+    },
+    "timeoutSeconds": 3600
+  },
+  "canceledBeforeActualLean": true,
+  "sourceCommit": "708aef06974e097968897afc50d98ba15a29db4a",
+  "sourceSHA": "a592f3430e016475c19482a2af8220431ebf40a3919264c7eed497d5203e21bc",
+  "reason": "Actual G051 exact failure revealed split on let; alternate seedOk contains same demonstrated structural tactic before replay. Canceled during FC warming, no claimed verdict.",
+  "sourceFailedPattern": "unfold rhs; split (rhs contains let r := refAt i)",
+  "knownDiagnostic": "1b3e5e0617e74d17958e244c037712c5934ff00e",
+  "retainedPrecancelLogs": [
+    "debconf: unable to initialize frontend: Dialog",
+    "debconf: (TERM is not set, so the dialog frontend is not usable.)",
+    "debconf: falling back to frontend: Readline",
+    "debconf: unable to initialize frontend: Readline",
+    "debconf: (This frontend requires a controlling tty.)",
+    "debconf: falling back to frontend: Teletype",
+    "debconf: unable to initialize frontend: Teletype",
+    "debconf: (This frontend requires a controlling tty.)",
+    "debconf: falling back to frontend: Noninteractive",
+    "Selecting previously unselected package time.",
+    "(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 26779 files and directories currently installed.)",
+    "Preparing to unpack .../time_1.9-0.2_amd64.deb ...",
+    "Unpacking time (1.9-0.2) ...",
+    "Setting up time (1.9-0.2) ...",
+    "/tmp/verify-right-final-v2-hf.sh: OK",
+    "SHA256SUMS: OK",
+    "verify-triangle-offline-warm.sh: OK",
+    "Q7_TRI_PACKAGE_READY final 708aef06974e097968897afc50d98ba15a29db4a",
+    "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "info: installing /root/.elan/toolchains/leanprover--lean4---v4.33.1",
+    "",
+    "leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "",
+    "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "From https://github.com/google-deepmind/formal-conjectures",
+    " * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD",
+    "Q7_TRI_PINNED_FC_READY final"
+  ],
+  "elapsedSeconds": null,
+  "costUpperUSD": null
+}
