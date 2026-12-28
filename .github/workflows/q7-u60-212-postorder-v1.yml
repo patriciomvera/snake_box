@@ -1,0 +1,145 @@
+# Authorized final 212 assembly: exactly 37 nonduplicate remaining bridge targets; each gate requires accepted children.
+name: Q7 U60a21 212 final dependency-gated postorder
+on:
+  push:
+    branches:
+      - checkpoint/u60a21-source-delivery-v1
+    paths:
+      - .github/workflows/q7-u60-212-postorder-v1.yml
+permissions:
+  contents: read
+jobs:
+  verify-final-postorder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact immutable bridge source objects
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: patriciomvera/snake_box
+          ref: 91407315a0b260182aa62d0692da582fa8e865b7
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/u60a21-212-heavy-v1/manifest212.json
+            /checkpoints/q7-derived/u60a21-212-heavy-v1/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean
+            /checkpoints/q7-derived/u60a21-source-delivery-v2/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+      - name: Checkout exact immutable helper inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: patriciomvera/snake_box
+          ref: 1bad48cf51f521b85ebc401a9e80a0de29611089
+          path: q7-tools
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-terminal/check-leaves.sh
+            /checkpoints/q7-terminal/validate.py
+            /checkpoints/q7-terminal/fetch-inputs.py
+            /checkpoints/q7-terminal/pins.py
+            /checkpoints/q7-terminal/oma-main.txt
+            /checkpoints/q7-terminal/oma-objects.txt
+      - name: Checkout exact public offline OMA metadata and 15 blobs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-offline
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-c4-42222-recovery/prepare-oma-offline.sh
+            /checkpoints/q7-c4-42222-recovery/oma-metadata/
+            /checkpoints/q7-c4-42222-recovery/oma-vendor/
+            /checkpoints/q7-c4-42222-recovery/oma-objects.txt
+      - name: Checkout exact immutable postorder wrapper
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: patriciomvera/snake_box
+          ref: 803cf075e30537175f3f96da46aca8ac727556c1
+          path: q7-runner
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/u60a21-212-receipts-v1/postorder212-v1/run-local.sh
+      - name: Reconstitute exact offline pinned checker and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          v="$GITHUB_WORKSPACE/q7-offline/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' "$v/prepare-oma-offline.sh" 'eb898a5c6d1c3cd0a6071c53658fe510aebb5ebc3799ad153a425a9b5b2ede07' "$GITHUB_WORKSPACE/q7-runner/checkpoints/q7-derived/u60a21-212-receipts-v1/postorder212-v1/run-local.sh" | sha256sum -c -
+          cmp "$v/oma-objects.txt" "$GITHUB_WORKSPACE/q7-tools/checkpoints/q7-terminal/oma-objects.txt"
+          bash "$v/prepare-oma-offline.sh" "$v/oma-vendor" "$v/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$v/oma-metadata"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact dependency-gated postorder with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_SOURCE="$GITHUB_WORKSPACE/q7-source" Q7_LOCAL_TOOLS="$GITHUB_WORKSPACE/q7-tools" Q7_LOCAL_OMA="$GITHUB_WORKSPACE/q7-oma" bash "$GITHUB_WORKSPACE/q7-runner/checkpoints/q7-derived/u60a21-212-receipts-v1/postorder212-v1/run-local.sh" bridge 2>&1 | tee "$RUNNER_TEMP/u60-212-postorder.log"
+      - name: Preserve complete per-target evidence and dependency acceptance keys
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-u60-212-postorder-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/u60-212-postorder.log
+            /tmp/q7-u60-212-postorder.*/results/accepted-bridge-keys.txt
+            /tmp/q7-u60-212-postorder.*/results/u60_*/checked.sha256
+            /tmp/q7-u60-212-postorder.*/results/u60_*/check.log
+            /tmp/q7-u60-212-postorder.*/results/u60_*/lint.log
+            /tmp/q7-u60-212-postorder.*/results/u60_*/verdict.json
+            /tmp/q7-u60-212-postorder.*/results/u60_*/metrics.txt
+            /tmp/q7-u60-212-postorder.*/results/u60_*/tests/identifier
+            /tmp/q7-u60-212-postorder.*/results/u60_*/tests/ancestors.json
+            /tmp/q7-u60-212-postorder.*/results/u60_*/tests/lint.json
+            /tmp/q7-u60-212-postorder.*/results/u60_*/tests/lineage.json
