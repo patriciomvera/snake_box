@@ -1,0 +1,5 @@
+2026-12-28T20:49:39.5066051Z Q7_C6_BEGIN g33_075 Mon Dec 28 20:49:39 UTC 2026
+2026-12-28T20:53:33.9643416Z /home/runner/work/_temp/q7-g33-source/run-quarter.sh: line 120:  6130 Killed                  sudo -n --preserve-env=GROUP,RUN,PKG,ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,OMA_PINNED_LOCAL,GIT_NO_LAZY_FETCH,GIT_TERMINAL_PROMPT systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" /usr/bin/time -v -o "$work/$key.metrics" bash "$pkg/check-leaves-local-transport.sh" check "$run" > "$work/$key.log" 2>&1
+2026-12-28T20:53:34.1036873Z Q7_C6_END g33_075 137
+2026-12-28T20:53:34.1769453Z ##[error]Process completed with exit code 137.
+2026-12-28T20:53:35.6281581Z Artifact q7-c6-triangle-G33-quarter-G33_upper_1-52381496315-1 successfully finalized. Artifact ID 18085609040
