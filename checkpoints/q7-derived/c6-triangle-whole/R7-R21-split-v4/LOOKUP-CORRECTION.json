@@ -1,0 +1,11 @@
+{
+  "old_sha256": "c0becd5a5e6ed8d1f844f3d09137fdcadc443a152a5a15043354a4a3fca763f7",
+  "new_sha256": "89a1251564fd11ca9b04355d2847a22650cfe1396f6972708cb0eb481da42852",
+  "previous_rejected_run": 52370182593,
+  "old_verdict_sha256": "cfc46e5a5b4afb21de66e654aac51b4640d6a8dbe79c5ba0112e1a6345dcef84",
+  "only_failed_second_branch": {
+    "old": "  \u00b7 have h : ([0,12,48,21] : List Nat) \u2286 d := by simpa only [e] using sub",
+    "new": "  \u00b7 have eq : ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1.donorSet)[1]?.getD []) = [0,12,48,21] := by\n      rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1.donorSet]\n      decide +kernel\n    rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1.donorSet] at eq\n    rw [e,eq] at sub\n    have h : ([0,12,48,21] : List Nat) \u2286 d := sub"
+  },
+  "status": "source-only correction"
+}
