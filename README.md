@@ -1,2 +1,3 @@
-# Exact C5 triangle normalization prerequisites
-Four original R2 and H4 candidates only, unchanged from be1eb6b94cc459b1416bf130e152140ddee8309d. No original closure: each still requires the same 30 triangle + four shared donor + F61 hypotheses. Offline OMA public exact pin transport reused at 618dd9f339fd497b0e42d5f1ad7c861c523f9081. `--dry` is static checker lint; `--check` requires a dedicated already warm exact FC checkout. Do not dispatch without owner capacity approval. All four exact candidate SHA and ordered ancestors in cases.json.
+# P40331 exact complete source delivery tree (no original ledger credit)
+
+Four exact prerequisites already accepted by unchanged checker26b4f6bc. New candidate set: 5 physical root-bank proofs/reduction and 126 pure internal reductions + 128 terminal proofs (259). All candidate sources within 512KiB and pinned static lint. Actual new kernel checks pending; 12 exact physical/right scopes in HF. Outputs use inherited root-bank validity with genuine ancestor imports. No raw LRAT/CNF included.
