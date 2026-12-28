@@ -1,0 +1,1 @@
+Four exact distinct group reductions, unchanged candidate sources. Actual root and corrected group guard receipts required. No ancestor/body modification, no original credit until all descendants close.
