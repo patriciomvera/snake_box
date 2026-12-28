@@ -32,7 +32,17 @@ for k in sorted(graph):
  rows[k]=dict(source=h,ordered_chain=ch,target=t,file=f,children=[k+str(i+1) for i in range(n)],accepted=False)
 schedule={161450426052:scope['plan']['left'],161450426451:scope['plan']['right'],161354086607:[k for k in rows if k.startswith('4242234')]}
 assert sorted(sum(schedule.values(),[]))==sorted(rows)
+alts=read(here/'recovery/timeouts.json','915246ec633b343aa253bf33069e35eb2ec5741e44ae164a3d7d4872697e171d')
+schedule[161478001562]=sorted(alts)
 for job,keys in schedule.items():
+ if job==161478001562:
+  assert set(keys)=={k for k,v in rows.items() if k.startswith('4242234') and not v['accepted']}
+  for k in keys:
+   v=rows[k];u=alts[k]
+   assert v['reason']=='timeout: over 30 minutes' and v['source']==u['previous'] and not v['children']
+   assert sha(bytes.fromhex(rows[k[:-1]]['ordered_chain']+u['replacement']))==u['chain']
+   v['prior']=dict(job=v.pop('job'),source=v['source'],reason=v.pop('reason'),run=v.pop('run'))
+   v.update(source=u['replacement'],ordered_chain=u['chain'])
  p=here/(str(job)+'.json')
  if not p.exists():continue
  records=json.loads(p.read_bytes())
@@ -50,7 +60,7 @@ for job,keys in schedule.items():
    assert len(chunks)==count
    b[f]=gzip.decompress(base64.b64decode(''.join(chunks),validate=True))
    assert len(b[f])==n and sha(b[f])==checksum
-  v.update(job=job,run=52179742838 if job==161354086607 else 52209681300)
+  v.update(job=job,run=52218301554 if job==161478001562 else 52179742838 if job==161354086607 else 52209681300)
   if d.get('status')!='ACCEPTED':
    v['reason']=json.loads(b.get('verdict.json',b'{}')).get('reason','no accepted verdict')
    continue
