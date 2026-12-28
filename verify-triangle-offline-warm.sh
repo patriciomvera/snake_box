@@ -2,8 +2,8 @@
 # Offline transport only; official Lean/checker files unchanged. No submit or dispatch.
 set -euo pipefail
 umask 077
-[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK H1|H2|both'; exit 64; }
-mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == H1 || "$shard" == H2 || "$shard" == both ]]
+[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK all'; exit 64; }
+mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == all ]]
 [[ "$work" == /* && ! -e "$work" ]]
 pkg="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$work/receipts"
@@ -33,8 +33,8 @@ python3 - "$pkg" "$oma" "$work" "$mode" "$shard" <<'PY'
 import base64,gzip,hashlib,json,os,pathlib,re,shutil,subprocess,sys
 pkg,oma,work=map(pathlib.Path,sys.argv[1:4]);mode=sys.argv[4];shard=sys.argv[5]
 cases=json.loads((pkg/'cases.json').read_text())
-assert len(cases)==4 and list(cases)==['C5.H1.H1-R2','C5.H1.H1-R2-H4','C5.H1.H2-R2','C5.H1.H2-R2-H4']
-keys=list(cases) if shard=='both' else ['C5.H1.'+shard+'-R2','C5.H1.'+shard+'-R2-H4'];assert all(k in cases for k in keys)
+assert list(cases)==['P40331-isolation', 'P40331-model', 'P40331-geometry', 'P40331-joint']
+keys=list(cases);assert shard=='all'
 cases={k:cases[k] for k in keys};print('EXACT_SELECTOR',shard,*cases,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for k,c in cases.items():
