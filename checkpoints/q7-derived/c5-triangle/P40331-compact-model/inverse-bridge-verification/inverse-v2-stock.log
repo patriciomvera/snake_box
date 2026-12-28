@@ -1,0 +1,51 @@
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:1440:27: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:1920:0: warning: automatically included section variable(s) unused in theorem `Q7.KReach.bitC`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:2231:79: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 6
+  0 ≤ a ≤ 63
+where
+ a := ↑x
+ b := ↑k
+ c := ↑?m.54
+ d := ↑?m.55
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:2291:6: error: Type mismatch
+  za i j
+has type
+  (let x := ↑(z i);
+    let y := ↑(z j);
+    x / 64 = y / 64 ∧ x % 64 ^^^ y % 64 ∈ [1, 2, 4, 8, 16, 32] ∨ x / 64 ≠ y / 64 ∧ x % 64 = y % 64) ↔
+    ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+but is expected to have type
+  ↑(z i) / 64 = ↑(z j) / 64 ∧ ↑(z i) % 64 ^^^ ↑(z j) % 64 ∈ [1, 2, 4, 8, 16, 32] ∨
+      (p i).fst ≠ (p j).fst ∧ ↑(z i) % 64 = ↑(z j) % 64 ↔
+    ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:2446:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable
+    (if n ≤ 128 then Seen p ((n - 1) % 64) ((n - 1) / 64)
+    else
+      if n ≤ 256 then endCol p ((n - 129) / 64) = (n - 129) % 64 else ∃ s i, s < 2 ∧ i < 6 ∧ digit (endCol p s) s i = n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/q7-p40331-modelbridge.SfMbl2pW/CompactModel-Inverse-v2.lean:2401:24: warning: This simp argument is unused:
+  pc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'p40331ReverseGeometry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'p40331TotalEq' depends on axioms: [propext, Classical.choice, Quot.sound]
