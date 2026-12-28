@@ -1,4 +1,4 @@
-name: C4 even indexed 424222 exact32
+name: C4 even indexed 424222 exact32 central setup recovery
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -10,9 +10,9 @@ jobs:
     name: verify (${{ matrix.batch }})
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 1
       matrix:
-        batch: [joins, west, east, central]
+        batch: [central]
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -22,7 +22,7 @@ jobs:
           set -euo pipefail
           curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/6338c0a39d6280ef2201bbfc2e5772b2f90b0e82/checkpoints/q7-derived/even42422/indexed/424222/exact32.sh' -o "$RUNNER_TEMP/verify-even112.sh"
           printf '%s  %s\n' '6b71e534d4ac7ae6eec646a92cc0402bdace2d80c070acd308fbbd37b361351c' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
-          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          curl --proto '=https' -fsSL --connect-timeout 25 --retry 6 --retry-all-errors https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
