@@ -1,0 +1,74 @@
+name: Q7 entire root34 final genuine 227 scopes
+on:
+  push:
+    branches: [checkpoint/q7-free-34-final-complete]
+    paths: [".github/workflows/q7-free-34-final-complete.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ["34final-01","34final-02","34final-03","34final-04","34final-05","34final-06","34final-07","34final-08","34final-09","34final-10","34final-11","34final-12","34final-13","34final-14","34final-15","34final-16","34final-17","34final-18","34final-19","34final-20","34final-21","34final-22","34final-23","34final-24","34final-25","34final-26","34final-27","34final-28","34final-29","34final-30","34final-31","34final-32","34final-33","34final-34"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout one immutable exact public proof source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 3ee9983fc8c3049d7dcb5d5eb71d337eaaa0e513
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify complete source pack and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 3ee9983fc8c3049d7dcb5d5eb71d337eaaa0e513
+          echo '9719d974dcd2d7ebb1891dfe1d249a25d857e0a1653dfd6586178112b52b8323  source-pack/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7-34-final-complete"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/bd009e3fe52c209ab3a8c97d27ab25d08fe0a5be/checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/verify-whole34-final-warm.sh' -o "$RUNNER_TEMP/verify-warm-shard.sh"
+          echo 'ab652cadbed51e0a1fbe14c1897c0ed477d4331903e50b152ce3a002e42622a9  '"$RUNNER_TEMP/verify-warm-shard.sh" | sha256sum -c -
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm OMA checker, each actual candidate independently 12GiB
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/verify-warm-shard.sh" "$GITHUB_WORKSPACE/source-pack/pkg" "$WORK" "$SHARD"
+      - name: Persist every exact per-candidate raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-312-warm-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-34-final-complete/*.log
+            ${{ runner.temp }}/q7-34-final-complete/keys.txt
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/*.log
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-34-final-complete/receipts/*/tests/candidate
+            source-pack/SOURCE-PACK-INDEX.json
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            source-pack/pkg/shards.json
