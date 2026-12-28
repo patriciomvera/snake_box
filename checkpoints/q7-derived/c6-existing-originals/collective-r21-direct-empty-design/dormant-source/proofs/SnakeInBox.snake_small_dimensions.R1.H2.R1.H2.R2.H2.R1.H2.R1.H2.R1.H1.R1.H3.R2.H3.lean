@@ -3397,7 +3397,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x8000020000000000000000000000000000000000000000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x8000020000000000000000000000000000000000000000000000000000000000000000000000 : Nat) = (2^281) ||| (2^303) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl
     · refine ⟨(-140 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 140 = false at he
@@ -3426,7 +3426,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x200000000020000000000000000000000000000000000000000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x200000000020000000000000000000000000000000000000000000000000000000000000000000000 : Nat) = (2^281) ||| (2^321) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl
     · refine ⟨(-140 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 140 = false at he
@@ -3455,7 +3455,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x2800280000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x2800280000000000000000000 : Nat) = (2^79) ||| (2^81) ||| (2^95) ||| (2^97) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-39 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 39 = false at he
@@ -3490,7 +3490,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x20002000280000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x20002000280000000000000000000 : Nat) = (2^79) ||| (2^81) ||| (2^97) ||| (2^113) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-39 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 39 = false at he
@@ -3525,7 +3525,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x80000002800080000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x80000002800080000000000000000000 : Nat) = (2^79) ||| (2^95) ||| (2^97) ||| (2^127) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-39 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 39 = false at he
@@ -3560,7 +3560,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x20000000000000000020000000000000000000000000000000000000000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x20000000000000000020000000000000000000000000000000000000000000000000000000000000000000000 : Nat) = (2^281) ||| (2^353) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl
     · refine ⟨(-140 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 140 = false at he
@@ -3589,7 +3589,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x80000002808000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x80000002808000000000000000000000000000000000 : Nat) = (2^135) ||| (2^143) ||| (2^145) ||| (2^175) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-67 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 67 = false at he
@@ -3624,7 +3624,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x8000000000000002808000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x8000000000000002808000000000000000000000000000000000 : Nat) = (2^135) ||| (2^143) ||| (2^145) ||| (2^207) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-67 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 67 = false at he
@@ -3659,7 +3659,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x2808000000000000000000000000000008000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x2808000000000000000000000000000008000 : Nat) = (2^15) ||| (2^135) ||| (2^143) ||| (2^145) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-7 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 7 = false at he
@@ -3694,7 +3694,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
     change Replay.Sat (Higher.Six.model (C6Projection.ofZ z) d' w') 0x22200000000000002000000000000000000000000000000000000 at hr
     obtain ⟨k,hk,he⟩ := hr
     rw [show (0x22200000000000002000000000000000000000000000000000000 : Nat) = (2^145) ||| (2^201) ||| (2^205) ||| (2^209) by decide +kernel] at hk
-    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at hk
+    simp only [Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq,or_assoc] at hk
     rcases hk with rfl|rfl|rfl|rfl
     · refine ⟨(-72 : Int), by decide, ?_⟩
       change Higher.Six.model (C6Projection.ofZ z) d' w' 72 = false at he
