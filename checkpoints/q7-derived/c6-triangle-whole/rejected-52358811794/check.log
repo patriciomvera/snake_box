@@ -1,0 +1,43 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.12 prepare=0.10 stage=0.48 build=103.80 lean=3.95 audit=0.06 total=108.51
+REJECTED: does not compile
+OMASubmission_6408.lean:30:97: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+geo : H1
+excluded : H2
+edge : Fin 52 → Bool
+s : Fin 52 → Fin 6 → Bool
+q : ∀ (i j : Fin 52), edge i = edge j → s i = s j → i = j
+inj :
+  ∀ (i j : Fin 52),
+    edge i = edge j ∧ (fun x y => ∃ i, x i ≠ y i ∧ ∀ (j : Fin 6), j ≠ i → x j = y j) (s i) (s j) ∨
+        edge i ≠ edge j ∧ s i = s j ↔
+      ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+adj a b c d e f : ℕ
+g : adj + a + b + c + d + e + f = 45
+sum : 2 ≤ a
+hb : 2 ≤ b
+hc : 2 ≤ c
+hd : 2 ≤ d
+he : 2 ≤ e
+hf :
+  List.ofFn edge =
+    List.replicate (adj + 1) false ++ List.replicate (a + 1) true ++ List.replicate (b + 1) false ++
+            List.replicate (c + 1) true ++
+          List.replicate (d + 1) false ++
+        List.replicate (e + 1) true ++
+      List.replicate (f + 1) false
+shape : ℕ → Prop := fun n => ∃ i j, edge i ≠ edge j ∧ (s i = fun h => n.testBit ↑h) ∧ s j = fun h => n.testBit ↑h
+has : shape 0
+p0 : shape 40
+p40 : shape 48
+p48 : ℕ
+n : p48 ∈ [7, 9, 11, 25, 33]
+hn : shape p48
+⊢ False
+OMA guard: ok
+OMA_AUDIT_c22a2abfe04c9abc57fa6362e416c70c
+'OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1.main' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice]
+Client exit 1
