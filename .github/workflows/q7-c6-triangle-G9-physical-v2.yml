@@ -1,0 +1,42 @@
+name: Q7 C6 triangle G9 physical v2
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-physical-v2.yml']
+permissions:
+  contents: read
+jobs:
+  G9_physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1648169e8fd7548e2df6c9dde3c40b7ffaf7726e
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-physical-v2
+      - name: Exact pinned candidate preflight
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-physical-v2'
+          echo '8ab1877b4ac94565f0c0922b647bb7763394799571020cfd34704e60c6878e7c  run-G9-physical-v2.sh' | sha256sum -c -
+          bash run-G9-physical-v2.sh --plan G9_physical
+          test -x /usr/bin/time
+      - name: Exact unchanged official checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-physical-v2/run-G9-physical-v2.sh' --run G9_physical
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-triangle-G9-physical-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/check.log
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/lint.log
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/tests/identifier
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/tests/ancestors.json
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/tests/lint.json
+            /tmp/q7-c6-half.*/run/result.*/G9_physical/tests/lineage.json
+          if-no-files-found: warn
+          retention-days: 30
