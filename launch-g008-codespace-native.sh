@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# Verify distinct light G008 genuine reductions; preserve all prior G033 setup failures.
+set -euo pipefail
+umask 077
+[[ $# == 0 ]] || exit 64
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 LEAN_NUM_THREADS=1 LEAN_STACK_SIZE_KB=65536 MALLOC_ARENA_MAX=2 GIT_TERMINAL_PROMPT=0
+export PATH="$HOME/.elan/bin:$PATH"
+for x in python3 git sha256sum timeout lean lake taskset; do command -v "$x" >/dev/null || exit 2; done
+lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+# No touching existing checkout or old FC. Require realistic no-swap and at least 14 GiB available cgroup total.
+python3 - <<'PY'
+import pathlib
+m={x.split(':')[0]:int(x.split()[1])*1024 for x in open('/proc/meminfo') if ':' in x and x.split()[1].isdigit()}
+cg=next((x.strip().split(':',2)[2] for x in open('/proc/self/cgroup') if x.startswith('0::')),None)
+assert cg is not None,'cgroup v2 required for resource evidence'
+p=pathlib.Path('/sys/fs/cgroup')/cg.lstrip('/')
+if not (p/'memory.max').is_file():p=pathlib.Path('/sys/fs/cgroup')
+mx=(p/'memory.max').read_text().strip();cur=int((p/'memory.current').read_text());sw=(p/'memory.swap.max').read_text().strip()
+assert (sw=='0' or m.get('SwapTotal',1)==0),'No guaranteed no-swap envelope; no candidate started'
+if mx=='max':
+ assert m.get('MemTotal',0)>=14*1024**3 and m.get('MemAvailable',0)>=12*1024**3,'Insufficient actual VM memory; no candidate started'
+else:
+ assert int(mx)>=14*1024**3 and int(mx)-cur>=12*1024**3,'Insufficient cgroup memory; no candidate started'
+print('Q7_NATIVE_RESOURCE_ENVELOPE',str(p),mx,cur,sw,'swap_total',m.get('SwapTotal'),'mem_total',m.get('MemTotal'),'mem_available',m.get('MemAvailable'))
+PY
+
+
+W=/tmp/q7-g033-native.xxV7rm
+[[ -d "$W/pkg" && -d "$W/FC/.lake" && -f "$W/runner-g005.log" && -d "$W/checkwork-g005/receipts" && ! -e "$W/checkwork-g008" && ! -e "$W/runner-g008.log" && ! -e "$W/native-run-g008.sh" ]] || { echo 'Missing exact G005 stage or already attempted G008'; exit 2; }
+grep -Fx 'ALL_EXACT_ACTUAL_ACCEPTED 2' "$W/runner-g005.log" >/dev/null
+# Require full exact G005 raw validation locally; no upload, regardless of publication status.
+curl --proto '=https' -fLsS --retry 3 --retry-delay 5 --retry-all-errors https://raw.githubusercontent.com/patriciomvera/snake_box/2f35b63d88281d0470ddf1d203d17324cfcbac19/harvest-g005-native-receipts.sh -o "$W/harvest-g005-for-g008.sh"
+echo '3a8333dd89a59878f868a014d88fd61b8a263312ffe7daadb6167b2cc9027b72  '"$W/harvest-g005-for-g008.sh" | sha256sum -c -
+bash "$W/harvest-g005-for-g008.sh" > "$W/verified-g005-for-g008.log"
+grep -Fx 'Q7_NATIVE_HARVEST_COUNT 2' "$W/verified-g005-for-g008.log"
+grep '^Q7_NATIVE_HARVEST_ACCEPTED ' "$W/verified-g005-for-g008.log"
+test "$(git -C "$W/pkg" rev-parse HEAD)" = c20c7d426dfc4ed1276e15438bab18a89226ebfb
+test "$(git -C "$W/FC" rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+test "$(git -C "$W/FC/.lake/packages/mathlib" rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+(cd "$W/pkg"; sha256sum --quiet -c SHA256SUMS)
+echo '4fdbf599a96bdd2c0aba846e6e325edf8db86c10f3748c4c37ce1a4253ffa818  '"$W/pkg/verify-dormant-group-warm.sh" | sha256sum -c -
+echo 'a8ba59a34702c9b09c66001905f926483532be54b6cb9bcb2223bc6cf0353a7d  '"$W/pkg/native-time.py" | sha256sum -c -
+python3 - "$W/pkg" <<'PY'
+import pathlib,json,hashlib,sys,shutil
+p=pathlib.Path(sys.argv[1]);c=json.loads((p/'cases.json').read_text());group=json.loads((p/'GROUPS.json').read_text())['groups']['G008'];expected={"R12211":"5afb6777d2fe4ed3718d5b836c1bd9a3db2d2ab2b177b8464dbbcd8e94953c7d","R12212":"6f849fcf53884e3e72dea8115a4a838367d1d51345ce6fc4e7770c4adfdf3e63","R12221":"59d21f378b3cc9f9eb4be8bc44f9bc5e2c528b530ba21f6a07d6132a92d1dad0","R12222":"3e3371570e5386d1555abec4b00713d15fe13349ea07b97869a1801c54cb1ce4"}
+assert group['keys']==list(expected) and group['kind']=='reduction' and group['rows']==400
+for k in expected:
+ assert c[k]['sha']==expected[k] and c[k]['type']=='reduction' and len(c[k]['ancestors'])==14
+ for rel,h in [[c[k]['file'],c[k]['sha']]]+c[k]['ancestors']:assert hashlib.sha256((p/rel).read_bytes()).hexdigest()==h
+assert shutil.disk_usage('/tmp').free>=2*1024**3
+print('EXACT_G008_NATIVE',*expected,flush=True)
+PY
+python3 - "$W" <<'PY'
+import os,pathlib,sys
+w=os.path.realpath(sys.argv[1]);me={os.getpid(),os.getppid()}
+for p in pathlib.Path('/proc').iterdir():
+ if not p.name.isdigit() or int(p.name) in me:continue
+ try:
+  cwd=os.readlink(p/'cwd');cmd=(p/'cmdline').read_bytes().replace(b'\0',b' ').decode(errors='replace')
+  assert not (cwd==w or cwd.startswith(w+'/') or w in cmd),f'Prior work still in use by PID {p.name}; stop'
+ except (FileNotFoundError,PermissionError,ProcessLookupError):pass
+PY
+# Preserve exact generated source overlay in the isolated FC, restore only own generated lakefile stanza.
+fc="$W/FC";statuses="$(git -C "$fc" status --porcelain)"
+if [[ -n "$statuses" ]]; then
+ if printf '%s\n' "$statuses" | grep -vE '^( M lakefile\.toml|\?\? OMA(Reductions|Statements)/)$' | grep -q .; then echo 'Unexpected isolated FC changes; fail closed'; exit 2; fi
+ mkdir "$W/generated-g005-preserved"
+ git -C "$fc" diff -- lakefile.toml > "$W/generated-g005-preserved/lakefile.diff"
+ if [[ -n "$(git -C "$fc" diff -- lakefile.toml)" ]]; then
+  python3 - "$fc" <<'PY'
+import pathlib,subprocess,sys
+p=pathlib.Path(sys.argv[1]);old=subprocess.check_output(['git','show','HEAD:lakefile.toml'],cwd=p)
+assert (p/'lakefile.toml').read_bytes()==old+b'\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n'
+PY
+  cp "$fc/lakefile.toml" "$W/generated-g005-preserved/lakefile.toml";git -C "$fc" restore --source=HEAD -- lakefile.toml
+ fi
+ for d in OMAReductions OMAStatements; do [[ ! -d "$fc/$d" ]] || mv "$fc/$d" "$W/generated-g005-preserved/$d";done
+fi
+test -z "$(git -C "$fc" status --porcelain)"
+# Exact two time transport substitutions; pinned native timer, unchanged official checker.
+python3 - "$W/pkg" <<'PY'
+import pathlib,sys
+p=pathlib.Path(sys.argv[1]);src=p/'verify-dormant-group-warm.sh';new=p/'verify-dormant-group-warm-native-g008.sh'
+a=b"'/usr/bin/time','-v',";b=b"'python3',str(pkg/'native-time.py'),";orig=src.read_bytes();assert orig.count(a)==2 and b not in orig
+patched=orig.replace(a,b);assert patched.replace(b,a)==orig
+with new.open('xb') as f:f.write(patched)
+print('Q7_NATIVE_TRANSPORT_EXACT',new.name)
+PY
+cat > "$W/native-run-g008.sh" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+W="$1"; export LEAN_NUM_THREADS=1 LEAN_STACK_SIZE_KB=65536
+(cd "$W/FC"; lake build --no-build +Mathlib FormalConjectures.Wikipedia.SnakeInTheBox) > "$W/native-no-build-g008.log" 2>&1 || { tail -c 12000 "$W/native-no-build-g008.log"; exit 2; }
+echo Q7_G008_NATIVE_WARM_NO_BUILD_PASSED
+bash "$W/pkg/verify-dormant-group-warm-native-g008.sh" --dry /dev/null "$W/static-dry-g008" G008
+bash "$W/pkg/verify-dormant-group-warm-native-g008.sh" --check "$W/FC" "$W/checkwork-g008" G008
+SH
+# Native dedicated process session, conservative actual aggregate RSS/available-memory watchdog.
+# Native VM physical memory or hard cgroup envelope is verified above; no-swap is required.
+# This is not systemd-run. RSS, VM available and swap are independently monitored.
+python3 - "$W" <<'PY'
+import pathlib,os,sys,resource,subprocess,time,signal
+w=pathlib.Path(sys.argv[1]); limit=0 # no artificial address-space limit; RSS and actual headroom monitored
+grp_limit=12*1024**3; cap=3600; start=time.monotonic()
+cg=next(x.strip().split(':',2)[2] for x in open('/proc/self/cgroup') if x.startswith('0::'))
+cg=pathlib.Path('/sys/fs/cgroup')/cg.lstrip('/')
+if not (cg/'memory.max').is_file():cg=pathlib.Path('/sys/fs/cgroup')
+mxraw=(cg/'memory.max').read_text().strip();mx=None if mxraw=='max' else int(mxraw)
+print('Q7_NATIVE_GROUP_WATCHDOG',limit,grp_limit,cap,flush=True)
+def limits():
+ resource.setrlimit(resource.RLIMIT_CPU,(3300,3400))
+log=open(w/'runner-g008.log','xb',buffering=0)
+cpu=min(os.sched_getaffinity(0));print('Q7_NATIVE_G008_CPU_AFFINITY',cpu,flush=True)
+p=subprocess.Popen(['taskset','-c',str(cpu),'bash',str(w/'native-run-g008.sh'),str(w)],stdout=log,stderr=subprocess.STDOUT,start_new_session=True,preexec_fn=limits)
+def stats():
+ rss=sw=0; members=[]
+ for q in pathlib.Path('/proc').iterdir():
+  if not q.name.isdigit():continue
+  try:
+   a=(q/'stat').read_text().rsplit(')',1)[1].split()
+   if int(a[3])!=p.pid:continue
+   members.append(int(q.name))
+   d={x.split(':')[0]:x.split()[1] for x in (q/'status').read_text().splitlines() if x.startswith(('VmRSS:','VmSwap:'))}
+   rss+=1024*int(d.get('VmRSS',0));sw+=1024*int(d.get('VmSwap',0))
+  except (OSError,ValueError,IndexError):pass
+ return rss,sw,members
+peak=0; reason=''
+while p.poll() is None:
+ rss,sw,members=stats();peak=max(rss,peak);cur=int((cg/'memory.current').read_text())
+ m={x.split(':')[0]:int(x.split()[1])*1024 for x in open('/proc/meminfo') if ':' in x and x.split()[1].isdigit()}
+ avail=m.get('MemAvailable',0); swap_used=m.get('SwapTotal',0)-m.get('SwapFree',0)
+ if rss>grp_limit or sw or (mx is not None and cur>mx-1024**3) or avail<2*1024**3 or swap_used>0 or time.monotonic()-start>cap:
+  reason=f'RSS={rss} swap={sw} cgroup_current={cur} mem_available={avail} swap_used={swap_used} elapsed={time.monotonic()-start:.1f}'
+  print('Q7_NATIVE_STOP',reason,flush=True)
+  for pid in members:
+   try:os.kill(pid,signal.SIGTERM)
+   except ProcessLookupError:pass
+  deadline=time.monotonic()+10
+  while time.monotonic()<deadline:
+   _,_,members=stats()
+   if not members:break
+   time.sleep(.25)
+  for pid in stats()[2]:
+   try:os.kill(pid,signal.SIGKILL)
+   except ProcessLookupError:pass
+  break
+ time.sleep(.1)
+rc=p.wait();log.close()
+print('Q7_NATIVE_EXIT',rc,'PEAK_SUM_RSS',peak,'RAW_DIR',w,flush=True)
+if reason:sys.exit(2)
+sys.exit(rc)
+PY
+
+
