@@ -55,11 +55,11 @@ def H4 : Prop :=
   ¬seen 19 false → ¬seen 23 false → False
 theorem main : H1 → H2 → H3 → H4 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1.H3 := by
   intro h1 h2 h3 h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has
-  by_cases e0 : ∃ i, q i = (fun h : Fin 6 => (19 : Nat).testBit h.val) ∧ (s i == s 0) = false
-  · by_cases e1 : ∃ i, q i = (fun h : Fin 6 => (51 : Nat).testBit h.val) ∧ (s i == s 0) = false
-    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has e0 e1
-    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has e0 e1
-  · by_cases e2 : ∃ i, q i = (fun h : Fin 6 => (23 : Nat).testBit h.val) ∧ (s i == s 0) = false
-    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has e0 e2
-    · exact h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has e0 e2
+  by_cases bc0 : ∃ i, q i = (fun h : Fin 6 => (19 : Nat).testBit h.val) ∧ (s i == s 0) = false
+  · by_cases bc1 : ∃ i, q i = (fun h : Fin 6 => (51 : Nat).testBit h.val) ∧ (s i == s 0) = false
+    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has bc0 bc1
+    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has bc0 bc1
+  · by_cases bc2 : ∃ i, q i = (fun h : Fin 6 => (23 : Nat).testBit h.val) ∧ (s i == s 0) = false
+    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has bc0 bc2
+    · exact h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has bc0 bc2
 end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H3_R1

@@ -1,9 +1,10 @@
 {
-  "schema": "c5_h2_h1_collective_v1",
-  "generated_at_utc": "2026-12-28T18:44:10.188Z",
+  "schema": "c5_h2_h1_collective_v2",
+  "generated_at_utc": "2026-12-28T19:14:13.296Z",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
+  "accepted_count_total": 7,
   "root_assembler": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
@@ -15,44 +16,132 @@
     "axioms": [
       "propext"
     ],
-    "shared_theorem_only_namespace": "C5H2H1Shared",
-    "hypotheses": {
-      "H1": "Geometry cut proof (Map1231 + Map1221 + Map127)",
-      "H2": "F61 ([0, 12, 48, 61] -> False)",
-      "H3": "ZH5 ([0, 12, 31, 47, 48] -> False)",
-      "H4": "square5 ([21, 31] with 60) or 15 residual pairs (traces missing; preserved untouched)"
-    }
+    "shared_theorem_only_namespace": "C5H2H1Shared"
   },
   "geometry_cut_H1": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1",
     "path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
     "bytes": 74990,
     "sha256": "68ee8981065847c176bbdaf8ee6468222bc96fdebee0374cf055747ac5825861",
-    "status": "IN_PROGRESS_LOCAL_CHECK_26B4F6BC",
-    "metrics": null
+    "verdict": "rejected",
+    "reason": "timeout: over 30 minutes",
+    "elapsed_sec": 1817.72,
+    "peak_tree_rss_mib": 8145.7,
+    "diagnosis": "Hit 30-min timeout + implicit-s/cnt elaboration error at lines 1107-1108 in FixedS section (Map1231/Map1221/Map127 decide +kernel). Do not rerun unchanged; needs structural fix/split."
   },
   "donors_4way_collapsed": {
     "F61": {
       "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2",
-      "root_reduction": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
-      "root_reduction_bytes": 4893,
-      "root_reduction_sha256": "24885cc83c8a930f90194dc8c3a8b36cbabd3be4dc2ec0d0bad26160884c9f57",
-      "root_lint": "ok",
-      "binary_splits_original": 1590,
-      "four_way_reductions": 799,
-      "leaves": 1591,
-      "max_reduction_bytes": 6575
+      "root_reduction": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1",
+        "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+        "bytes": 4904,
+        "sha256": "e9c3db38e8f2639a048a71bd08d4378cdc91c9928af877bd94d1cf83b8e91fc6",
+        "verdict": "accepted",
+        "elapsed_sec": 15.18,
+        "peak_tree_rss_mib": 7509.9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "depth2_reductions_accepted": [
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "bytes": 5105,
+          "sha256": "d52fcf2b6ff914ca13a2f798f6cf8296b8e11d0085a421af1000b5a7f572a78d",
+          "verdict": "accepted",
+          "elapsed_sec": 47.32,
+          "peak_tree_rss_mib": 7429.7,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+          "bytes": 5112,
+          "sha256": "18bf3f6a7baf7068dcd68626f696b4ad379cf67f0aeeda2839e168a888a5f775",
+          "verdict": "accepted",
+          "elapsed_sec": 13.24,
+          "peak_tree_rss_mib": 7526.8,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
+          "bytes": 5116,
+          "sha256": "de91d5951a7a7654e80b9ff24bd9312a012698a9f458c4b7d7ca28bdb710a12f",
+          "verdict": "accepted",
+          "elapsed_sec": 13.52,
+          "peak_tree_rss_mib": 7531.0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1",
+          "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean",
+          "bytes": 5130,
+          "sha256": "d57a093825176e719b5ee82c4442d202e5eb728942149c489edeac949857594e",
+          "verdict": "accepted",
+          "elapsed_sec": 13.78,
+          "peak_tree_rss_mib": 7526.9,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "four_way_reductions_total": 799,
+      "four_way_reductions_accepted": 5,
+      "four_way_reductions_remaining": 794,
+      "leaves_total": 1591,
+      "leaves_accepted": 0,
+      "bottom_4way_merge_candidates": 362,
+      "store4_collective_prototype": {
+        "tag": "f61_coll_test1",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+        "bytes": 425920,
+        "union_steps": 23584,
+        "elapsed_sec": 707.29,
+        "peak_tree_rss_mib": 11286.2,
+        "verdict": "rejected",
+        "note": "outputs_ok (23,584 union steps on 5462-bit Nats in Store4+ReplayFast) passed by rfl under 12 GiB RSS (11,286.2 MiB); hv2 binder type & List.Mem.head/tail fixes applied to emit_f61_collective.py for next block."
+      }
     },
     "ZH5": {
       "root_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
-      "root_reduction": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
-      "root_reduction_bytes": 4923,
-      "root_reduction_sha256": "3e1d83c3758f2378255d55503108171159818fa44872a9548c81e7c99dae66cb",
-      "root_lint": "ok",
-      "binary_splits_original": 2305,
-      "four_way_reductions": 1147,
-      "leaves": 2306,
-      "max_reduction_bytes": 6830
+      "root_reduction": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1",
+        "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+        "bytes": 4934,
+        "sha256": "15a6efd4bbf88d0531ce66ed77460267d941019d85aed63a495eb3cbac439020",
+        "verdict": "accepted",
+        "elapsed_sec": 14.15,
+        "peak_tree_rss_mib": 7515.1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "four_way_reductions_total": 1147,
+      "four_way_reductions_accepted": 1,
+      "four_way_reductions_remaining": 1146,
+      "leaves_total": 2306,
+      "leaves_accepted": 0
     }
   }
 }

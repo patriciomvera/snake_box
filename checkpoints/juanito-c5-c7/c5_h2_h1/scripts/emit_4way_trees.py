@@ -64,6 +64,7 @@ def build_tree(name: str, plan_path: Path, old_root: str, new_root_target: str, 
         r_mod = "R_" + r_target.replace(".", "_")
         j_names = [f"j{i}" for i in range(len(path))]
         j_str = (" " + " ".join(j_names)) if j_names else ""
+        intro_seen = " _seen" if j_names else ""
 
         c1_is_split = c1 in splits
         c2_is_split = c2 in splits
@@ -77,14 +78,14 @@ def build_tree(name: str, plan_path: Path, old_root: str, new_root_target: str, 
                 (4, c2 + ".R1.H2", path + [(v0, 0), (v2, 0)]),
             ]
             body = [
-                f"  intro h1 h2 h3 h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str}",
-                f"  by_cases e0 : {pred_expr(v0)}",
-                f"  · by_cases e1 : {pred_expr(v1)}",
-                f"    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e1",
-                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e1",
-                f"  · by_cases e2 : {pred_expr(v2)}",
-                f"    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e2",
-                f"    · exact h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e2",
+                f"  intro h1 h2 h3 h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{intro_seen}{j_str}",
+                f"  by_cases bc0 : {pred_expr(v0)}",
+                f"  · by_cases bc1 : {pred_expr(v1)}",
+                f"    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc1",
+                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc1",
+                f"  · by_cases bc2 : {pred_expr(v2)}",
+                f"    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc2",
+                f"    · exact h4 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc2",
             ]
         elif c1_is_split:
             v1 = splits[c1]
@@ -94,12 +95,12 @@ def build_tree(name: str, plan_path: Path, old_root: str, new_root_target: str, 
                 (3, c2, path + [(v0, 0)]),
             ]
             body = [
-                f"  intro h1 h2 h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str}",
-                f"  by_cases e0 : {pred_expr(v0)}",
-                f"  · by_cases e1 : {pred_expr(v1)}",
-                f"    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e1",
-                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e1",
-                f"  · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0",
+                f"  intro h1 h2 h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{intro_seen}{j_str}",
+                f"  by_cases bc0 : {pred_expr(v0)}",
+                f"  · by_cases bc1 : {pred_expr(v1)}",
+                f"    · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc1",
+                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc1",
+                f"  · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0",
             ]
         elif c2_is_split:
             v2 = splits[c2]
@@ -109,12 +110,12 @@ def build_tree(name: str, plan_path: Path, old_root: str, new_root_target: str, 
                 (3, c2 + ".R1.H2", path + [(v0, 0), (v2, 0)]),
             ]
             body = [
-                f"  intro h1 h2 h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str}",
-                f"  by_cases e0 : {pred_expr(v0)}",
-                f"  · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0",
-                f"  · by_cases e2 : {pred_expr(v2)}",
-                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e2",
-                f"    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0 e2",
+                f"  intro h1 h2 h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{intro_seen}{j_str}",
+                f"  by_cases bc0 : {pred_expr(v0)}",
+                f"  · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0",
+                f"  · by_cases bc2 : {pred_expr(v2)}",
+                f"    · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc2",
+                f"    · exact h3 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0 bc2",
             ]
         else:
             children = [
@@ -122,10 +123,10 @@ def build_tree(name: str, plan_path: Path, old_root: str, new_root_target: str, 
                 (2, c2, path + [(v0, 0)]),
             ]
             body = [
-                f"  intro h1 h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str}",
-                f"  by_cases e0 : {pred_expr(v0)}",
-                f"  · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0",
-                f"  · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} e0",
+                f"  intro h1 h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{intro_seen}{j_str}",
+                f"  by_cases bc0 : {pred_expr(v0)}",
+                f"  · exact h1 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0",
+                f"  · exact h2 s q inj adj a b c d e f l b2 c2 d2 e2 sh has{j_str} bc0",
             ]
 
         h_defs = []
