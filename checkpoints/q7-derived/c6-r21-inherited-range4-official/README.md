@@ -1,0 +1,1 @@
+Exact source-only genuine 4-range alternative for first R21 old-only H1. All 121 original finite-page proofs reused exactly once; zero resolutions, four disjoint index ranges. All 5 sources pinned lint; only root enabled until actual guard/lineage receipt.
