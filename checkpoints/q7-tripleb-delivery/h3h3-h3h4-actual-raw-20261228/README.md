@@ -5,3 +5,5 @@ H3.H4 run52299842892 workflow head05ef600fefc7a35dea7f59303ae089b68cd126f4, arti
 Every raw ZIP is original GitHub artifact, exact API SHA256 + size verified; all 9 raw files checked against archived manifest and compressed log markers, exact source+ordered ancestor SHA, original target, file/arity/identifier, pinned checker, guard, allowed axioms, and client exit0. See ARTIFACTS.json, ACTUAL-CLOSURE-SUMMARY.json, EXACT-RECEIPT-AUDIT.json.gz and audit.py. Prior separately accepted subtrees are not counted a second time. No private proof bank, credentials, source modifications, dispatch or rerun.
 
 Follow-up: original checkpoint c3679e0e23f421a0b18222109c1c8093e357b812 sealed groups H3H3 23–38 and H3H4 23–35. Additional groups H3H3 39–40 and H3H4 36–38 ingested only from completed immutable original artifacts. Updated actual scope and closure in summary; earlier raw unchanged.
+
+Second follow-up: efc91337ac474f5338029b0f38199efe6923d983 sealed H3.H4.H3 exactly. Additional H3.H3 41,42,43,44,48 and H3.H4 39–43 checked from completed original artifact ZIPs. No prior artifact repeated; current actual summary is authoritative.
