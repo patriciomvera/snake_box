@@ -70,31 +70,22 @@
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H1",
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H3"
   ],
-  "local_active": {
+  "local_active": null,
+  "local_active_or_reserved": [],
+  "available_for_kai": 225,
+  "updated_at_utc": "2026-12-28T17:00:06.168Z",
+  "last_closure": {
     "leaf_id": "tripa_0138",
     "leaf_index": 138,
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3",
-    "cert_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0138",
-    "split": "3-way on v84 (heavy=T) + v96",
-    "claimed_at_utc": "2026-12-28T16:48:48.478Z"
-  },
-  "local_active_or_reserved": [
-    "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3"
-  ],
-  "available_for_kai": 225,
-  "updated_at_utc": "2026-12-28T16:48:48.478Z",
-  "last_closure": {
-    "leaf_id": "tripa_0231",
-    "leaf_index": 231,
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H3",
-    "method": "collective_cert_0231 (3-way on v76 (heavy=F) + v84)",
-    "source_commit": "8c8687d996030b363414dc14f894b3b6599787d0",
+    "method": "collective_cert_0138 (3-way on v84 (heavy=T) + v96)",
+    "source_commit": "8e9a9be3e70d0f9d42641b02baa8cc5551741e31",
     "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
-    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0231/receipts/TRIPA_0231_CLOSURE.json",
-    "closed_at_utc": "2026-12-28T16:46:04.009Z"
+    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0138/receipts/TRIPA_0138_CLOSURE.json",
+    "closed_at_utc": "2026-12-28T17:00:06.140Z"
   },
   "excluded_kai_hf_priority8": {
-    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:41 CLT per t396u)",
+    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:56 CLT per t397u)",
     "closed_by_kai": [
       "tripa_0052",
       "tripa_0164",
@@ -126,7 +117,15 @@
       "tripa_0176",
       "tripa_0184",
       "tripa_0185",
-      "tripa_0197"
+      "tripa_0197",
+      "tripa_0201",
+      "tripa_0205",
+      "tripa_0208",
+      "tripa_0215",
+      "tripa_0219",
+      "tripa_0222",
+      "tripa_0223",
+      "tripa_0228"
     ],
     "kai_h1h1h4_prep_commit": "681be0cf37ece01874e0893326c6fb6425848d5e",
     "released_to_juanito": [
@@ -172,17 +171,32 @@
       ],
       "claims_commit": "67f4ef21a1a5b7f4a9dff92684637c82b832aeed",
       "note": "Entire H3.H3 (49 targets) exclusively claimed by Kai on HF workers; NEVER touch or run."
+    },
+    "kai_exclusive_h3_h4": {
+      "leaf_ids": [
+        "tripa_0201",
+        "tripa_0205",
+        "tripa_0208",
+        "tripa_0215",
+        "tripa_0219",
+        "tripa_0222",
+        "tripa_0223",
+        "tripa_0228"
+      ],
+      "tripa_1001_note": "Key tripa_1001 in KAI_EXCLUSIVE_CLAIMS.json targets tripa_0208.R1.H1 (...H3.R1.H4.R1.H1.R1.H4.R1.H1.R1.H1.R1.H1); entire tripa_0208 is treated as Kai-exclusive.",
+      "claims_commit": "c66b199591b3f73b7c413d5c8237b889f090fd0c",
+      "workers": 19,
+      "note": "All 8 remaining H3.H4 roots exclusively claimed by Kai on HF workers (excludes Juanito 0231, 0213, 0138, 0147); NEVER touch or run."
     }
   },
   "available_for_kai_collective_packages": {
     "manifest_path": "checkpoints/juanito-c5-c7/c7/tripleA/KAI_AVAILABLE_COLLECTIVE_MANIFEST.json",
     "status": "AVAILABLE_FOR_KAI",
     "leaf_ids": [
-      "tripa_0150",
-      "tripa_0228"
+      "tripa_0150"
     ],
-    "count": 2,
-    "policy": "Leave available for Kai (DO NOT run locally). 0083/0099/0116 and 0184/0197 moved to Kai-exclusive per t396u.",
-    "updated_at_utc": "2026-12-28T16:46:04.036Z"
+    "count": 1,
+    "policy": "Keep tripa_0150 untouched and available for Kai (DO NOT run locally). tripa_0228 moved to Kai-exclusive H3.H4 per t397u (c66b19959).",
+    "updated_at_utc": "2026-12-28T17:00:06.168Z"
   }
 }
