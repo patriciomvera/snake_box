@@ -1,0 +1,114 @@
+name: Q7 U20a19 genuine H4 split and indexed bank root
+on:
+  push:
+    branches: [checkpoint/c7-u-nine-new-certified-roots-v1]
+    paths: [".github/workflows/q7-u20a19-two-genuine-roots.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-two:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: daa5af58212674ae4d461c17c874349f57b1a6cd
+          path: source-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9
+          path: ancestor-pack
+          sparse-checkout: checkpoints/c7-shared-profile-coverage
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 1bad48cf51f521b85ebc401a9e80a0de29611089
+          path: tool-pack
+          sparse-checkout: checkpoints/q7-terminal
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 797d6bf7601910715b21307958de700b4d00f822
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/genuine-root-source/two-root-stage-v1
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 82d8cf4b5f3e096fc1098a90e8f051fe3a902a53
+          path: u19-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/genuine-root-source
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Stage exact two root sources and pinned offline checker
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          S="$PWD/scope-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/genuine-root-source/two-root-stage-v1"
+          test "$(git -C scope-pack rev-parse HEAD)" = 797d6bf7601910715b21307958de700b4d00f822
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' 'c2ebc1f5ed5a37476dce20831d30ba28401590095789828bc32418871f16aeca' "$S/stage-two-roots.py" | sha256sum -c -
+          printf '%s  %s\n' '74ed9f91d10d5c4e2ae9e7a299c730e19c27fc8f6116f0ca8507ba07747c9863' "$S/run-two-root-pilot.sh" | sha256sum -c -
+          echo '163ef67802a0aa33aec48f7ba0501f587d7075742dc914ae50342b3a340d66c2  '"$S/PILOT-SCOPE.json" |sha256sum -c -
+          PKG="$RUNNER_TEMP/u19-pkg";RUN="$RUNNER_TEMP/u19-lean-run";OMA="$RUNNER_TEMP/u19-oma-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          echo "S=$S" >> "$GITHUB_ENV"
+          python3 -I "$S/stage-two-roots.py" "$S/PILOT-SCOPE.json" "$PKG" "$PWD/source-pack" "$PWD/ancestor-pack" "$PWD/tool-pack" "$PWD/u19-pack" |tee "$RUNNER_TEMP/u19-stage.log"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/u19-offline.log"
+          PLAN_ONLY=1 bash "$S/run-two-root-pilot.sh" "$PKG" "$RUNNER_TEMP/u19-dry-plan" "$OMA"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Two exact sequential unchanged checker root gates, fail-stop
+        shell: bash
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          bash "$S/run-two-root-pilot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve raw success and failure receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u20a19-two-genuine-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u19-stage.log
+            ${{ runner.temp }}/u19-offline.log
+            ${{ runner.temp }}/u19-pkg/PILOT-SCOPE.json
+            ${{ runner.temp }}/u19-pkg/cases.json
+            ${{ runner.temp }}/u19-pkg/SHA256SUMS
+            ${{ runner.temp }}/u19-lean-run/*.log
+            ${{ runner.temp }}/u19-lean-run/keys.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/*.log
+            ${{ runner.temp }}/u19-lean-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/verdict.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/candidate
