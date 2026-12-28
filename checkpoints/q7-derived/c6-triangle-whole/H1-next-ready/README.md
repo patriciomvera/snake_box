@@ -1,0 +1,1 @@
+Dormant true child package: exact corrected root proposed ancestor. --run refuses unless ROOT-ACCEPTED.json points to independently audited immutable raw acceptance. Only two cases; no activation, no paid compute.
