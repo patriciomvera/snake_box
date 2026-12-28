@@ -16,7 +16,7 @@ runs={j:52237549440 for j in jobs.values()}
 schedule={j:scope['groups'][g] for g,j in jobs.items()}
 assert len(set(sum(schedule.values(),[])))==sum(map(len,schedule.values()))
 delta=read(here/'alias.json','8c5241615483f3364c4f5f9a1e8f061e56f2570a612ee21e32440cb5b35d2ecd')
-fixes=[{"run":52256454758,"label":"pool1","head":"88afe0469251dc197797aac25f3beea6d044b2f3","jobs":{"161599640437":["424222113112","424222114111"],"161599640797":["42422211211112","4242221121113","424222112113"]}},{"run":52261972344,"label":"join1","head":"a1f83b51c228210a4d9385580850bb8cce4ca5ba","jobs":{"161617837842":["42422211411"]}}]
+fixes=[{"run":52256454758,"label":"pool1","head":"88afe0469251dc197797aac25f3beea6d044b2f3","jobs":{"161599640437":["424222113112","424222114111"],"161599640797":["42422211211112","4242221121113","424222112113"]}},{"run":52261972344,"label":"join1","head":"a1f83b51c228210a4d9385580850bb8cce4ca5ba","jobs":{"161617837842":["42422211411"]}},{"run":52264277855,"label":"join2","head":"5a62d434f33ad651164be00014d01cdf8e64a148","jobs":{"161625407924":["4242221141"]}}]
 for wave in fixes:
  for job,keys in wave['jobs'].items():
   runs[int(job)]=wave['run'];schedule[int(job)]=keys
