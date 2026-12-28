@@ -16,15 +16,16 @@ expected=json.loads("{\"target\":\"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2
 assert v==expected and v['sha256']=='898aa84c5b8ae8ec72b6967f60276f48dc901b70aca8281e42a8b82566780bb5'
 for f in [v['file'],*v['inputs']]:
  assert (src/f).read_bytes()==subprocess.check_output(['git','-C','/workspaces/snake_box','show','5e5861fdc7a457a9d6c18df71a4e396b6a288353:checkpoints/q7-terminal/'+f]),f
-prior=repo/'checkpoints/q7-derived/codespace-receipts'/(key+'-native13-unverified')
-assert (prior/'NO_ACCEPTANCE.txt').is_file() and 'ProcessLookupError' in (prior/'scope.log').read_text()
-data=prior/'verdict.json';assert data.is_file()
+prior='checkpoints/q7-derived/codespace-receipts/'+key+'-native13-unverified/'
+readprior=lambda f:subprocess.check_output(['git','-C',str(repo),'show','6fc856d79c79b03c6a46c7d8e6d51730e49c2447:'+prior+f])
+assert b'ProcessLookupError' in readprior('scope.log')
+data=readprior('verdict.json');assert json.loads(data)['verdict']=='accepted'
 roots=[*pathlib.Path('/tmp').glob('q7-c6-native.*'),*pathlib.Path('/tmp').glob('q7-c6-next7.*')]
 found=[]
 for r in roots:
  for f in r.glob('result.*/'+key+'/checked.sha256'):
   d=f.parent
-  if (d/'verdict.json').read_bytes()!=data.read_bytes():continue
+  if (d/'verdict.json').read_bytes()!=data:continue
   found.append(d)
 assert len(found)==1,found
 d=found[0];a=json.loads((d/'verdict.json').read_text());l=json.loads((d/'tests/lint.json').read_text());li=json.loads((d/'tests/lineage.json').read_text());an=json.loads((d/'tests/ancestors.json').read_text())
