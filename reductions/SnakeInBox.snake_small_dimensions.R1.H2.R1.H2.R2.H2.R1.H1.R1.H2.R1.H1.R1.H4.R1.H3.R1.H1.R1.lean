@@ -71,7 +71,6 @@ theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2
     else hit ((n-2091)%128+1) ∧ rk ((n-2091)%128+1)%5=(n-2091)/128
   let v : Nat → Bool := fun n => decide (A n)
   refine ⟨v,?_⟩
-  dsimp only
   intro j hj
   exact h v (fun n hn => decide_eq_true_eq) j hj
 
