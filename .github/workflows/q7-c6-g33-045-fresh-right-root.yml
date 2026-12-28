@@ -1,0 +1,49 @@
+name: Q7 C6 G33 045 exact fresh and right root
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g33-045-fresh-right-root.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: [g33_045_fresh, g33_045_right_root]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec8bc5e93ee6810c1771948024e4a78fdc6c1aef
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G33-045-fresh-right-root-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and actual R2 parent receipt
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G33-045-fresh-right-root-ready'
+          test "$(sha256sum run-fresh-right.sh | cut -d' ' -f1)" = c8b5d2cc2b50cbbae290c949779479aec452a9813a204874d1716a1220772128
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 9a80092742a0a7e44b15f809b69452adabf526f2bc9f1ff646dae19d81d9967e
+          sha256sum --quiet -c SHA256SUMS
+          bash run-fresh-right.sh --plan '${{ matrix.key }}'
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G33-045-fresh-right-root-ready/run-fresh-right.sh' --run '${{ matrix.key }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g33-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/check.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/lint.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/identifier
+          if-no-files-found: error
