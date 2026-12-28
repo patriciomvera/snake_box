@@ -1,0 +1,86 @@
+name: Q7 TripleB major H2 sole final genuine parent gate
+on:
+  push:
+    branches: [checkpoint/c7-tripleb-h1h2h4]
+    paths: [.github/workflows/q7-tripb-final-major-h2.yml]
+permissions:
+  contents: read
+jobs:
+  verify-final-exact-major-h2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Verify all four complete exact child seals before parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/644ba58f14fd7a88b91b3463154ed0fdb66e60ee/checkpoints/q7-tripleb-delivery/whole-h2h1/H2-H1-COMPLETE.json' -o "$RUNNER_TEMP/seal0"
+          test "$(git hash-object "$RUNNER_TEMP/seal0")" = 'c604cab5134fed18e7bb9ce54826485c9f5e92ad'
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/d202d42a2a5678cf78dd3182160a0b441dc33ee3/checkpoints/q7-tripleb-delivery/second-major-smallest-layer-aware/H2-H2-COMPLETE.json' -o "$RUNNER_TEMP/seal1"
+          test "$(git hash-object "$RUNNER_TEMP/seal1")" = '11891b3a61eb85ba1d7ad3febf7ce7f1b7dd1522'
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/f17a9d63e6e260aee7989056ed8a8ffcb0140743/checkpoints/q7-tripleb-delivery/whole-h2h3/H2-H3-COMPLETE.json' -o "$RUNNER_TEMP/seal2"
+          test "$(git hash-object "$RUNNER_TEMP/seal2")" = '56c1427f9a1b8aa0a57d68b77cb5e571661253a3'
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/41ed9f7c23684fd44f82397b5d04cfd31a6e9de5/checkpoints/q7-tripleb-delivery/whole-h2h4/provider-split-github/H2-H4-COMPLETE.json' -o "$RUNNER_TEMP/seal3"
+          test "$(git hash-object "$RUNNER_TEMP/seal3")" = '27c05bfee8be28d45700634a5a17aa7d1d8bc919'
+      - name: Checkout exact source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a7fb65d83f6ae6c5464fbe278bbe89a1bc87537e
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-tripleb-delivery/final-four-parent-gates-dormant
+      - name: Checkout pinned public upstream OMA objects
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-upstream
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42222-recovery
+      - name: Reconstruct unchanged pinned official checker offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-upstream/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact parent runner and ordered source
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/final-four-parent-gates-dormant"
+          curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL "https://raw.githubusercontent.com/patriciomvera/snake_box/$GITHUB_SHA/checkpoints/q7-tripleb-delivery/final-four-parent-gates-dormant/run-final-02-sealed.sh" -o "$RUNNER_TEMP/final.sh"
+          printf '%s  %s\n' '66e3ea21a69090d8a776ce4a91ec0ccc3afd6318189f5162ab6c1f14d7b34cdf' "$RUNNER_TEMP/final.sh" | sha256sum -c -
+          Q7_LOCAL_PACKAGE="$src/pkg" VERIFY_ONLY=1 bash "$RUNNER_TEMP/final.sh" tripb_final_02
+          curl -q --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check solely exact genuine parent under 12GiB
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/final-four-parent-gates-dormant"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src/pkg" Q7_LOCAL_OMA="$GITHUB_WORKSPACE/q7-oma" Q7_SEAL_DIR="$RUNNER_TEMP" bash "$RUNNER_TEMP/final.sh" tripb_final_02 2>&1 | tee "$RUNNER_TEMP/tripb-final-major-h2.log"
+      - name: Preserve exact raw official evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tripb-final-major-h2-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-final-major-h2.log
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/checked.sha256
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/check.log
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/lint.log
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/verdict.json
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/metrics.txt
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/tests/identifier
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/tests/ancestors.json
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/tests/lint.json
+            /tmp/q7-tripb-final-offline.*/results/tripb_final_02_01/tests/lineage.json
