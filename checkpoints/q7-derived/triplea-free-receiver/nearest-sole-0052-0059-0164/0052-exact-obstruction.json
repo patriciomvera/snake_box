@@ -1,0 +1,103 @@
+{
+  "schema": "q7-sole0052-proof-format-obstruction-v1",
+  "key": "tripa_0052",
+  "source_ref": "88c9901f4f13422d8c7757fcabe3c54d4f8aae8e",
+  "source_sha256": "bafe1c1f09e2734c13fd82d6130f1a3216de20ccdc151f248ba7295611f13cdb",
+  "raw_failure": {
+    "verdict.json": {
+      "sha256": "5157efe974e7efc111ced194d7cf6d9342d77038ef381f13ed9b616a48683dc0",
+      "bytes": 1057,
+      "text": "{\"file\": \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean\", \"type\": \"step\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H4_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H4_R1.H2\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1\", \"verdict\": \"rejected\", \"reason\": \"timeout: over 30 minutes\", \"log\": \"\"}\n"
+    },
+    "metrics.txt": {
+      "sha256": "275d6b76a846f329df774a304ac1cd8637920813081e93f849ed6fa03f40937b",
+      "bytes": 926,
+      "text": "Command exited with non-zero status 1\n\tCommand being timed: \"bash tools/oma.sh check SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2\"\n\tUser time (seconds): 8.73\n\tSystem time (seconds): 5.19\n\tPercent of CPU this job got: 0%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 30:33.77\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 6881308\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 59340\n\tMinor (reclaiming a frame) page faults: 366779\n\tVoluntary context switches: 268474\n\tInvoluntary context switches: 308\n\tSwaps: 0\n\tFile system inputs: 14035176\n\tFile system outputs: 14120\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n"
+    },
+    "check.log": {
+      "sha256": "42d9730b6a03048044d088f27ffc1edd6713d458258a2f6ca23eb8cbae129c7d",
+      "bytes": 238,
+      "text": "oma: compiling without a sandbox (bubblewrap not available); merged files are linted first\ncheck times: lint=0.48 prepare=0.11 stage=0.52 build=32.22 lean=1800.35 audit=0.04 total=1833.71\nREJECTED: timeout: over 30 minutes\n\nClient exit 1\n"
+    },
+    "tests/lint.json": {
+      "sha256": "ae0082c0c14ddc20d0335e0eca0e657ef11a22a55ee47ed72878b923ec27b5e1",
+      "bytes": 985,
+      "text": "{\"file\": \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean\", \"type\": \"step\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H4_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H4_R1.H2\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1\"}\n"
+    },
+    "tests/lineage.json": {
+      "sha256": "b479374e5b849fede8c150b227f7f9bb25695a8091fbfad86195ce8e775ea2f4",
+      "bytes": 1740,
+      "text": "{\n  \"rev\": \"26b4f6bc54ca49aa93a9f51111849daac01d9519\",\n  \"sha256\": \"bafe1c1f09e2734c13fd82d6130f1a3216de20ccdc151f248ba7295611f13cdb\",\n  \"queried\": [\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.lean\"\n  ],\n  \"present\": []\n}\n"
+    },
+    "tests/ancestors.json": {
+      "sha256": "d5e1cc8f24db32ca478f2b2b9baf4e4a3c985df5d9566f782748e5d0ce85fe17",
+      "bytes": 1585,
+      "text": "{\"ok\": true, \"checked\": [\"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H4_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1.lean\"], \"errors\": []}\n"
+    }
+  },
+  "bounded_projection": "Actual source-only 5m41s, max4 genuine occupancy splits, top3 deterministic projected candidates each, no complete <=15k leaf package, stopped",
+  "exact_cut": {
+    "steps": 54272,
+    "goal": "0x2002000000000000120020000000000000010000000000001180000001000000",
+    "source_sha256": "bafe1c1f09e2734c13fd82d6130f1a3216de20ccdc151f248ba7295611f13cdb",
+    "min_frontier": [
+      {
+        "offset": 1001,
+        "frontier": 477,
+        "literals": 1914,
+        "hexchars": 36803
+      },
+      {
+        "offset": 19996,
+        "frontier": 1642,
+        "literals": 11448,
+        "hexchars": 145157
+      },
+      {
+        "offset": 28006,
+        "frontier": 1413,
+        "literals": 9619,
+        "hexchars": 125356
+      },
+      {
+        "offset": 34196,
+        "frontier": 1309,
+        "literals": 9413,
+        "hexchars": 115862
+      },
+      {
+        "offset": 49956,
+        "frontier": 693,
+        "literals": 6677,
+        "hexchars": 67565
+      },
+      {
+        "offset": 52997,
+        "frontier": 357,
+        "literals": 3477,
+        "hexchars": 29944
+      }
+    ],
+    "global_min": {
+      "offset": 53243,
+      "frontier": 310,
+      "literals": 3051,
+      "hexchars": 27198
+    },
+    "scope": "exact original archived program dependency width only, no search"
+  },
+  "same_mask_canonical": {
+    "original": 54272,
+    "canonical_nodes": 55717,
+    "subsuming_candidates": 1,
+    "best": [
+      [
+        53416,
+        55716,
+        55572,
+        "0x2002000000000000120020000000000000010000000000001180000001000000"
+      ]
+    ]
+  },
+  "status": "No direct explicit compact collection <=2k available; original timeout had CPU0%/major IO faults. No runtime or new SAT."
+}
