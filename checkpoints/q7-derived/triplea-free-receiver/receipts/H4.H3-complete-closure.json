@@ -1,0 +1,77 @@
+{
+  "schema": "q7-triplea-complete-H4.H3-closure-v1",
+  "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3",
+  "prerequisites": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3",
+    "leaves": [
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1",
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2",
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H3"
+    ],
+    "cloud_sibling_receipts": {
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H3": {
+        "key": "tripa_0253",
+        "source_sha256": "95f0fb618b5fb99f43c3e76c5936adca94858519dfd6e3e1f8857767fc15064c",
+        "receipt_sha256": "905b3bed8fc0d56485446c93c92c684df34fa876c8fe87df24c76bc098a540ee",
+        "job": 161378123825
+      }
+    },
+    "local_sibling_receipts": [
+      {
+        "kind": "proof",
+        "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1",
+        "source_sha256": "e555b2f85e1602990b5cbd0cdef1d05eee407b799954f00cf9ccdfe83f392cbd",
+        "verdict_sha256": "3b84b7e623cd50201476f8e019254b459d3490cd42fae2aa6c81ca467c8cebe2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "hypotheses": [],
+        "receipt_ref": "81b103cf0ade79f0d16acca9b7859cc25f79089d",
+        "verdict_path": "checkpoints/juanito-c5-c7/c7/tripleA/accepted_leaves/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1/verdict.json",
+        "import": "import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H3_R1"
+      }
+    ],
+    "parent_reduction_receipts": [
+      {
+        "kind": "reduction",
+        "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1",
+        "source_sha256": "9daef79e58604db37857f05878f13f1dacef6d24ecaaaaadad80dc0fb94765fb",
+        "verdict_sha256": "54af812b6de3cf4567f33286707b5957d9f1cde888cbda8e4e77b8ee49f45d42",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "hypotheses": [
+          "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 \u2260 (z 0).1) \u2194 False) \u2192 False",
+          "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 False",
+          "\u2200 z : Fin 52 \u2192 Bool \u00d7 Fin 64, Function.Injective z \u2192\n (\u2200 i j, ((z i).1=(z j).1 \u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) \u2228\n ((z i).1\u2260(z j).1 \u2227 (z i).2=(z j).2) \u2194 i.val+1=j.val \u2228 j.val+1=i.val) \u2192\n (z 0).1 \u2260 (z 51).1 \u2192\n \u2200 l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 \u2192\n (\u2200 x,x \u2208 l \u2194 \u2203 i,(z i).2.val=x) \u2192\n (\u2200 x\u2208[6,40,48], \u2203 i j : Fin 52,i.val+1=j.val \u2227 (z i).2.val=x \u2227 (z j).2.val=x \u2227 (z i).1\u2260(z j).1) \u2192\n ((\u2203 i : Fin 52, (z i).2.val = 55 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 27 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 25 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 47 \u2227 (z i).1 = (z 0).1) \u2194 False) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 19 \u2227 (z i).1 \u2260 (z 0).1) \u2194 True) \u2192 ((\u2203 i : Fin 52, (z i).2.val = 11 \u2227 (z i).1 = (z 0).1) \u2194 True) \u2192 False"
+        ],
+        "receipt_ref": "81b103cf0ade79f0d16acca9b7859cc25f79089d",
+        "verdict_path": "checkpoints/juanito-c5-c7/c7/tripleA/accepted_reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1/verdict.json",
+        "import": "import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1"
+      }
+    ],
+    "closed_collective_258": null,
+    "conditional_missing": [
+      "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2"
+    ]
+  },
+  "prior_receipt_commit": "4024c94bb32671a63407937be2785b1401a5c82a",
+  "repair_receipt_commit": "c8039f652bfaeb496c42e872d1ed936fe68356d2",
+  "prior_scope_keys": [
+    "h4_0252_00",
+    "h4_0252_01",
+    "h4_0252_02",
+    "h4_0252_03"
+  ],
+  "repair_scope_keys": [
+    "repair_0252_04_00",
+    "repair_0252_04_01",
+    "repair_0252_04_02",
+    "repair_0252_04_03",
+    "repair_0252_04_04"
+  ],
+  "status": "CLOSED all exact parent/local/cloud/collective dependency evidence; not original C7 credit"
+}
