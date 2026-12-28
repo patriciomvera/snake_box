@@ -1,0 +1,49 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.30 prepare=0.11 stage=0.57 build=118.84 lean=679.35 audit=0.08 total=799.26
+REJECTED: does not compile
+OMASubmission_6600.lean:1944:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMASubmission_6600.lean:1944:51: warning: Unused tactic linter: `exact Nat.le_refl _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OMASubmission_6600.lean:2718:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMASubmission_6600.lean:2709:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMASubmission_6600.lean:2788:19: error: Unknown identifier `x`
+OMASubmission_6600.lean:2789:19: error: Unknown identifier `y`
+OMASubmission_6600.lean:2754:8: error: (kernel) unknown constant 'TriangleCover.testSound'
+OMASubmission_6600.lean:3105:38: error: Application type mismatch: The argument
+  h
+has type
+  z i = z j
+but is expected to have type
+  p i = p j
+in the application
+  congrArg Prod.fst h
+OMASubmission_6600.lean:3135:29: error: Missing name after `end`: Expected the current scope name `Triangle6`
+
+Hint: To end the current scope `Triangle6`, specify its name:
+  i̵n̵e̲n̲d̲ ̲T̲r̲i̲a̲n̲g̲l̲e̲6̲
+OMASubmission_6600.lean:3134:34: error: Missing name after `end`: Expected the current scope name `Triangle6`
+
+Hint: To end the current scope `Triangle6`, specify its name:
+  i̵n̵e̲n̲d̲ ̲T̲r̲i̲a̲n̲g̲l̲e̲6̲
+OMASubmission_6600.lean:3509:60: warning: This simp argument is unused:
+  Array.getElem?_eq_getElem i.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OMA guard: ok
+OMA_AUDIT_52d80a3dc202da27b4d7ec807e9d9d54
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, TriangleCover.finish]
+Client exit 1

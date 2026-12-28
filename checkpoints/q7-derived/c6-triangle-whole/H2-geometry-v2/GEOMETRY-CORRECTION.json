@@ -1,0 +1,25 @@
+{
+  "status": "UNVERIFIED corrected only exact observed errors; prior actual reject 52365480440",
+  "old_sha256": "eab6efb873dbc7da29493ceb691f1f70140b2eb3d304ddcf8882e44926570eac",
+  "new_sha256": "c7887e6274cd69a56effaba63fee22c05b47c9d96cd6366966868fdf86a9abe3",
+  "changes": [
+    {
+      "old": "    contradiction\n  by_cases small : code<64",
+      "new": "    exact Bool.noConfusion py\n  by_cases small : code<64"
+    },
+    {
+      "old": "  rcases hz with hz|rfl|rfl\n  \u00b7 exact dbl _ hz\n  \u00b7 exact (h.ports x).mp hx\n  \u00b7 exact (h.ports y).mp hy",
+      "new": "  rcases hz with hz|hxz|hyz\n  \u00b7 exact dbl _ hz\n  \u00b7 subst z; exact (h.ports x).mp hx\n  \u00b7 subst z; exact (h.ports y).mp hy"
+    },
+    {
+      "old": "    exact Prod.ext (congrArg Prod.fst h) ((zeq i j).mp (congrArg Prod.snd h))",
+      "new": "    have hside : (z i).1 = (z j).1 := congrArg Prod.fst h\n    have hword : (z i).2 = (z j).2 := congrArg Prod.snd h\n    change (p i).1 = (p j).1 at hside\n    exact Prod.ext hside ((zeq i j).mp hword)"
+    },
+    {
+      "old": "set_option maxHeartbeats 16000000 in\nset_option maxRecDepth 32768 in\nnamespace Triangle6\n",
+      "new": "namespace Triangle6\n"
+    }
+  ],
+  "rejected_run": 52365480440,
+  "rejected_verdict_sha256": "d6319d6a9e4469ea7e1170b47331dfa8ad168375df109c73fd8cba0ebcb82c00"
+}
