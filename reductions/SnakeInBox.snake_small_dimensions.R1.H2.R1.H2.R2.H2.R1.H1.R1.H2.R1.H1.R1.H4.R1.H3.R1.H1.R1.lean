@@ -72,6 +72,8 @@ theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2
   let v : Nat → Bool := fun n => decide (A n)
   refine ⟨v,?_⟩
   intro j hj
-  exact h v (fun n hn => decide_eq_true_eq) j hj
+  exact h v (fun n hn => by
+    change decide (A n) = true ↔ A n
+    exact Iff.of_eq decide_eq_true_eq) j hj
 
 end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H3_R1_H1_R1
