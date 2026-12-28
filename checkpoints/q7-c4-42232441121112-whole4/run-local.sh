@@ -20,7 +20,7 @@ for k; do
  assigned+=("$k")
 done
 keys=("${assigned[@]/#/odd4_delivery}")
-[[ "${keys[*]}" == "odd4_delivery4223244112111313" ]] || exit 64
+[[ "${keys[*]}" == "odd4_delivery422324411211132" ]] || exit 64
 printf 'Q7_PLAN %s %s\n' "$shard" "${keys[*]}"
 if [[ ${PLAN_ONLY:-0} == 1 ]]; then exit 0; fi
 work=$(mktemp -d /tmp/q7-odd422.XXXXXXXX)
