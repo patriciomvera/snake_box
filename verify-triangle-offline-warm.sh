@@ -30,7 +30,7 @@ PY
   mkdir -p "$OMA_FC/OMAReductions"
 fi
 python3 - "$pkg" "$oma" "$work" "$mode" "$shard" <<'PY'
-import hashlib,json,os,pathlib,re,shutil,subprocess,sys
+import base64,gzip,hashlib,json,os,pathlib,re,shutil,subprocess,sys
 pkg,oma,work=map(pathlib.Path,sys.argv[1:4]);mode=sys.argv[4];shard=sys.argv[5]
 cases=json.loads((pkg/'cases.json').read_text())
 assert len(cases)==4 and list(cases)==['C5.H1.H1-R2','C5.H1.H1-R2-H4','C5.H1.H2-R2','C5.H1.H2-R2-H4']
@@ -81,6 +81,11 @@ for k,c in cases.items():
     with (dest/'checked.sha256').open('w') as h:
       for p in sorted(dest.iterdir()):
         if p.name!='checked.sha256':h.write(sha(p)+'  '+p.name+'\n')
+    if mode=='--check':
+      raw={p.name:base64.b64encode(p.read_bytes()).decode() for p in sorted(dest.iterdir()) if p.is_file()}
+      payload=gzip.compress(json.dumps(raw,sort_keys=True,separators=(',',':')).encode(),mtime=0)
+      digest=hashlib.sha256(payload).hexdigest();enc=base64.b64encode(payload).decode();chunks=[enc[i:i+3000] for i in range(0,len(enc),3000)]
+      for i,ch in enumerate(chunks,1):print('Q7_TRI_RECEIPT',k,digest,f'{i}/{len(chunks)}',ch,flush=True)
   finally:
     for f in staged:f.unlink()
 print('ALL_EXACT_'+('ACTUAL_ACCEPTED' if mode=='--check' else 'STATIC_LINT_OK'),len(cases),flush=True)
