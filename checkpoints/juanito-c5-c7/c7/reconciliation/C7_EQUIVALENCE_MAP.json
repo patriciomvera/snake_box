@@ -1,0 +1,183 @@
+{
+  "schema": "q7.c7.identical-statement-equivalence-map.v1",
+  "generated_local_date": "2026-12-28 (UTC-3)",
+  "official_checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "checker_cross_branch_import_allowed": false,
+  "checker_rule_citation": "tools/lint.py:1025-1040 (first line must be immediate parent OMAReductions.*; subsequent imports must match ^import Mathlib(\\.[A-Za-z0-9_]+)*$); tools/check.sh:113 (proofs/*.lean are not built as an importable library)",
+  "maintainer_reconciliation_required_for_zero_reexecution": true,
+  "verified_minimal_u60a21_root_bridges": [
+    {
+      "branch": "C7.H1.H2 (vseven_delivery22)",
+      "target_reduction_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1",
+      "source_file": "u60a21_minimal_bridges/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+      "source_sha256": "81f36d722aac4c537af692ba2121ba2c30bf4e79874238d0e85a2b34ae013029",
+      "source_bytes": 4750,
+      "origin": "d4e26af821:checkpoints/q7-derived/u60a21-reconciliation-v2/retarget-prototype-v22-root.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "children_not_rerun": [
+        "211 (239 nodes)",
+        "212 (223 nodes)",
+        "213 (215 nodes)",
+        "214 (2097 nodes)"
+      ],
+      "total_avoided_recheck_nodes": 2774
+    },
+    {
+      "branch": "C7.H2.H2",
+      "target_reduction_id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1",
+      "source_file": "u60a21_minimal_bridges/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+      "source_sha256": "7b2c9ec3c08115208d57114eef460e85c66977f605b8bc1424565515d3d9a99f",
+      "source_bytes": 4702,
+      "origin": "deterministic namespace/import retarget of d4e26af821",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "children_not_rerun": [
+        "211 (239 nodes)",
+        "212 (223 nodes)",
+        "213 (215 nodes)",
+        "214 (2097 nodes)"
+      ],
+      "total_avoided_recheck_nodes": 2774
+    }
+  ],
+  "equivalence_classes": [
+    {
+      "name": "U60a21_group_root",
+      "byte_identical": true,
+      "statement_sha256": "7a9d378f6a4529973da6d4805a1c18c90c2a2f40940c23238759c2fc217ed957",
+      "statement_bytes": 777,
+      "status": "sealed COMPLETE under parent21 (d4e26af821, 2774 nodes); minimal root bridges accepted under v22 and C7.H2.H2",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2"
+      ]
+    },
+    {
+      "name": "U60a21_child_211_50F_3F",
+      "byte_identical": true,
+      "statement_sha256": "97f712ae730267e9894cb87fe093b85a8554fd32e1d994eece6a1fb812f2c118",
+      "statement_bytes": 894,
+      "status": "sealed COMPLETE under parent21.H1 (98ca5d06648c, 239 nodes)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1"
+      ]
+    },
+    {
+      "name": "U60a21_child_212_50F_3T",
+      "byte_identical": true,
+      "statement_sha256": "a6dd4253ae82ad8cd909d7f99a0920875e97206f92e0474988988d73b9dc56af",
+      "statement_bytes": 893,
+      "status": "sealed COMPLETE under parent21.H2 (703863d7903d, 223 nodes)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2"
+      ]
+    },
+    {
+      "name": "U60a21_child_213_50T_3F",
+      "byte_identical": true,
+      "statement_sha256": "165bdce8146410ffaa093b00fa1e390b3321864e9c6c9ca7edc91e0e7cb4fcb2",
+      "statement_bytes": 893,
+      "status": "sealed COMPLETE under parent21.H3 (6b44163cce16, 215 nodes)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3"
+      ]
+    },
+    {
+      "name": "U60a21_child_214_50T_3T",
+      "byte_identical": true,
+      "statement_sha256": "bdbe090be29a22fc5d80fcdcbc6a97a46c9c5bfdc65ed353334fd2f25c12d9ff",
+      "statement_bytes": 892,
+      "status": "sealed COMPLETE under parent21.H4 (b631a48a13e5, 2097 nodes)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4"
+      ]
+    },
+    {
+      "name": "all_12_donor_groups_bucket",
+      "byte_identical": true,
+      "statement_sha256": "2f86ad612d3655cc81bf469378be9fa1ca523b6d46bb1b9d3d3e243a6dd10195",
+      "statement_bytes": 1799,
+      "status": "open (splits into V36a33 + U60a21 + 10 pending U)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1"
+      ]
+    },
+    {
+      "name": "tight_triples_bucket",
+      "byte_identical": true,
+      "statement_sha256": "bf26bd6d31037817e98eb319c8d1baa446748edaf98080b998f481728b9c71c1",
+      "statement_bytes": 551,
+      "status": "open (splits into TripleA + TripleB)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2"
+      ]
+    },
+    {
+      "name": "geometric_coverage_H3",
+      "byte_identical": true,
+      "statement_sha256": "e4e5d72870003f25cf8dd8013f5b1d1282bb66e28625483016d6448d2ac08fbd",
+      "statement_bytes": 2128,
+      "status": "accepted on BOTH C7.H1.H2 (v22_R1_H3) and C7.H2.H2 (0ea0568963cb)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H3"
+      ]
+    },
+    {
+      "name": "V36a33_group",
+      "byte_identical": true,
+      "statement_sha256": "215508ae51fc0e49e0122bc1491afb1247d316c5d202e1b7f776f5ecb6457702",
+      "statement_bytes": 718,
+      "status": "accepted on BOTH C7.H1.H2 (vseven_delivery1 + v22_R1_H1_R1.H1) and C7.H2.H2",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1"
+      ]
+    },
+    {
+      "name": "ten_pending_U_groups_bucket",
+      "byte_identical": true,
+      "statement_sha256": "07d9390ec4cfc20867e749213cb2a658ebf3784f0fdee7332db4d5f902fb3a71",
+      "statement_bytes": 1744,
+      "status": "open (161 non-isometric 7-sets across 10 U groups; external archives required)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3"
+      ]
+    },
+    {
+      "name": "TripleA_6_40_48",
+      "byte_identical": true,
+      "statement_sha256": "77d0b75cc90f0aa68d18c19bd3a398e6049794f9ce768fb8d7fe73df0832b6b9",
+      "statement_bytes": 506,
+      "status": "in progress (H1/H2/H4/H3.H2/H3.H3/H3.H4 sealed; H3.H1 55/60 on Kai HF)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1"
+      ]
+    },
+    {
+      "name": "TripleB_0_3_63",
+      "byte_identical": true,
+      "statement_sha256": "0eaf0af6bdb045e0614e4d9718bae9e56890fd2772edac3200c6de6a5b484290",
+      "statement_bytes": 505,
+      "status": "Kai-owned (audit only; children sealed, root pending)",
+      "step_ids": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2"
+      ]
+    }
+  ]
+}
