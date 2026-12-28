@@ -1,0 +1,985 @@
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:413:128: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:419:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:420:4: error: failed to compile definition, compiler IR check failed at `P40331FinalPureReplay.s11._closed_0`. Error: unknown join point 'block_0'
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType+0x6d2) [0x7f091efef732]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType [private]+0x73c) [0x7f091eff02bc]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x78) [0x7f091eff2d68]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.visitLet+0x6de) [0x7f091eff132e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x4e4) [0x7f091eff31d4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x4db) [0x7f091f01e52b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f091f0224c9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1fa) [0x7f091f022f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f091f023348]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x68a) [0x7f0923ef6d5a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f091f0229a0]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f091f023508]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f091f023759]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0x172) [0x7f091ec035e2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f091ec03b0c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x903) [0x7f0923ef6fd3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x151a) [0x7f091f01f56a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f091f0224c9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1fa) [0x7f091f022f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f091f023348]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x68a) [0x7f0923ef6d5a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f091f0229a0]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f091f023508]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f091f023759]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0x172) [0x7f091ec035e2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f091ec03b0c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x903) [0x7f0923ef6fd3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.getJoinPointValue [arity↓]+0x37) [0x7f091eacf5c7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerCode+0xb8d) [0x7f091ead49cd]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl+0x43c) [0x7f091eadb90c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl [boxed]+0x13) [0x7f091eadbd83]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0xbc7) [0x7f0923ef3fc7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.M.run [arity↓]+0x7f) [0x7f091eace93f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.IR.toIR+0xab) [0x7f091eadbeab]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f091ebb636d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f091ebb65fd]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xe2e) [0x7f0923eee99e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x457) [0x7f091ebb6d57]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:423:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:423:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:428:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:429:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:430:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's11', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:433:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:433:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:438:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:439:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:440:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's12', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:443:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:443:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:448:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:449:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:450:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's13', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:453:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:453:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:458:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:459:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:460:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's14', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:463:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:463:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:468:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:469:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:470:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's15', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:473:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:473:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:478:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:479:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:480:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's16', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:483:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:483:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:488:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:489:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:490:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's17', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:493:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:493:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:498:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:499:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:500:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's18', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:503:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:503:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:508:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:510:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's19', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:513:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:513:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:518:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:519:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:520:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's20', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:523:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:523:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:528:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:529:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:530:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's21', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:533:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:533:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:538:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:539:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:540:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's22', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:543:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:543:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:548:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:550:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:553:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:553:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:556:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:558:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:559:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:560:4: error: failed to compile definition, compiler IR check failed at `P40331FinalPureReplay.s25._closed_0`. Error: unknown join point 'block_0'
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType+0x6d2) [0x7f091efef732]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType [private]+0x73c) [0x7f091eff02bc]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x78) [0x7f091eff2d68]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType+0x6d2) [0x7f091efef732]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType [private]+0x73c) [0x7f091eff02bc]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x78) [0x7f091eff2d68]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x29a) [0x7f091eff2f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.visitLet+0x6de) [0x7f091eff132e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x4e4) [0x7f091eff31d4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x29a) [0x7f091eff2f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.visitLet+0x6de) [0x7f091eff132e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x4e4) [0x7f091eff31d4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x95) [0x7f091eff6125]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x384) [0x7f091effa7e4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x3e) [0x7f091effaf2e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f091effb01d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x4db) [0x7f091f01e52b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f091f0224c9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1fa) [0x7f091f022f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f091f023348]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x68a) [0x7f0923ef6d5a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f091f0229a0]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f091f023508]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f091f023759]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0x172) [0x7f091ec035e2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f091ec03b0c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x903) [0x7f0923ef6fd3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x151a) [0x7f091f01f56a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f091f0224c9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [λ, private]+0x1fa) [0x7f091f022f8a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, λ, private]+0x28) [0x7f091f023348]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x68a) [0x7f0923ef6d5a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity↓] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f091f0229a0]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f091f023508]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f091f023759]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x1ac) [0x7f0923ef687c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0x172) [0x7f091ec035e2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, λ]+0x2c) [0x7f091ec03b0c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/6>+0x903) [0x7f0923ef6fd3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x94) [0x7f091ebae1c4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x3d8) [0x7f091ebb0908]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [λ, private]+0x2e) [0x7f091ebb238e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, λ, private]+0x6e) [0x7f091ebb277e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xf09) [0x7f0923eeea79]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x1dd) [0x7f091ebb6add]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table
+backtrace:
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96eaa55) [0x7f0923eeaa55]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e20a7) [0x7f0923ee20a7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f0923ee218b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.getJoinPointValue [arity↓]+0x37) [0x7f091eacf5c7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerCode+0xb8d) [0x7f091ead49cd]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl+0x43c) [0x7f091eadb90c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl [boxed]+0x13) [0x7f091eadbd83]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0xbc7) [0x7f0923ef3fc7]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.M.run [arity↓]+0x7f) [0x7f091eace93f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.IR.toIR+0xab) [0x7f091eadbeab]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f091ebb636d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, λ, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f091ebb65fd]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xe2e) [0x7f0923eee99e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f091e39e8db]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f0923eee6ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f0923ec0b03]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity↓]+0x82) [0x7f091e39eaa2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x457) [0x7f091ebb6d57]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x23fc) [0x7f091ebbd29c]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f091ebbdb5d]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x87a) [0x7f0923ef56ca]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity↓]+0xb5) [0x7f091eb0c475]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f091ebc0e2f]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/5>+0x189) [0x7f0923ef4fd9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [λ, private]+0x107) [0x7f091e4b4987]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, λ, private]+0x15) [0x7f091e4b4d05]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f0923ef20ff]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [λ]+0x41) [0x7f091e4b78b1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, λ]+0x24) [0x7f091e4b7bd4]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x115e) [0x7f0923ef455e]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x43a) [0x7f091e4accaa]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4adbd2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4adf8b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae5c2]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f091e4ae97b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.withStdin [arity↓] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f091e4ae112]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity↓] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f091e4aeae6]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x7d) [0x7f091e4aefed]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/4>+0x1194) [0x7f0923ef4594]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x34) [0x7f091e4a0e84]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f0923ef2170]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity↓] spec at Lean.Core.wrapAsync+0x6) [0x7f091e4a0c16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [λ, arity↓]+0x468) [0x7f091e4a1328]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, λ, arity↓]+0x6a) [0x7f091e4a189a]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x305) [0x7f0923eefb45]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [λ, arity↓]+0x1b) [0x7f091e4af06b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, λ, arity↓]+0x9) [0x7f091e4af3f9]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/2>+0x1293) [0x7f0923ef0ad3]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x970e8cb) [0x7f0923f0e8cb]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x120b) [0x7f0923eeed7b]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(<apply/1>+0x11a6) [0x7f0923eeed16]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ec4ae) [0x7f0923eec4ae]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96ed5e1) [0x7f0923eed5e1]
+/workspace/scratch/756ef7190fc4/lean-4.33.1-linux/bin/../lib/lean/libleanshared.so(+0x96e00c5) [0x7f0923ee00c5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9273b) [0x7f091a69e73b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x1104f8) [0x7f091a71c4f8]
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:563:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:563:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:568:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:569:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:570:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's25', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:573:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) application type mismatch
+    id (Eq.refl true)
+  argument has type
+    true = true
+  but function has type
+    failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:573:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:578:4: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:580:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 's26', which is 'noncomputable'
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:583:133: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:583:8: error: (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:619:32: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+/tmp/q7-p40331-modelbridge.SfMbl2pW/P40331-FinalLeaf-PureReplay-v2.lean:590:8: error: (kernel) excessive memory consumption detected
+'P40331FinalPureReplay.exactFinal' depends on axioms: [propext, P40331FinalPureReplay.exactFinal]
