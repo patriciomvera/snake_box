@@ -80,4 +80,4 @@ for k in sorted(rows,reverse=True):
  if k in base['scope'] or v['children'] and v['closed'] and k not in before:
   z=[x for x in rows if x.startswith(k)]
   summary[k]=dict(accepted=sum(rows[x]['accepted'] for x in z),total=len(z),closed=v['closed'])
-print(json.dumps(dict(scope=summary,checker=pin,rows=rows,run=52297037075,raw=evidence,new_subtrees=sorted(k for k in summary if k not in before and summary[k]['closed']),remaining=sorted(k for k,v in rows.items() if not v['accepted'])),sort_keys=True,separators=(',',':')))
+print(json.dumps(dict(scope=summary,checker=pin,rows=rows,runs=[52297037075,52301036603,hf],raw=evidence,new_subtrees=sorted(k for k in summary if k not in before and rows[k]['children'] and summary[k]['closed']),remaining=sorted(k for k,v in rows.items() if not v['accepted'])),sort_keys=True,separators=(',',':')))
