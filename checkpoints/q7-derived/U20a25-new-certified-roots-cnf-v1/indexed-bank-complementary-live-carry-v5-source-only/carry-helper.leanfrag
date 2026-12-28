@@ -1,0 +1,29 @@
+def fitsCarry (s : Store4) : List (Nat × Nat) → Bool
+  | [] => true
+  | (i,w)::t => (get4 s i == val w) && fitsCarry s t
+
+def carry (depth : Nat) (s : Store4) : List (Nat × Nat) → Store4
+  | [] => s
+  | (i,w)::t => put4 depth (carry depth s t) i (val w)
+
+def checkCarry (depth : Nat) (s : Store4) (ts : List Step) (a : List (Nat × Nat)) : Bool :=
+  let z := run depth s ts
+  z.1 && fitsCarry z.2 a
+
+theorem carrySound {f : Nat → Bool} {depth : Nat} {s r : Store4}
+    (hs : Good4 f s) (hr : Good4 f r) {a : List (Nat × Nat)}
+    (ok : fitsCarry r a = true) : Good4 f (carry depth s a) := by
+  induction a with
+  | nil => exact hs
+  | cons hd tl ih =>
+    rcases hd with ⟨i,w⟩
+    simp only [fitsCarry, Bool.and_eq_true, beq_iff_eq] at ok
+    apply put4_sound depth (ih ok.2) i
+    rw [← ok.1]
+    exact hr i
+
+theorem checkedCarry {f : Nat → Bool} (depth : Nat) (s : Store4) (hs : Good4 f s)
+    (ts : List Step) (a : List (Nat × Nat)) (ok : checkCarry depth s ts a = true) :
+    Good4 f (carry depth s a) := by
+  simp only [checkCarry, Bool.and_eq_true] at ok
+  exact carrySound hs (run_good depth s hs ts ok.1) ok.2

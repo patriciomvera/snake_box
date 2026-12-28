@@ -1,0 +1,186 @@
+{
+  "status": "SOURCE_ONLY_FEASIBILITY_NO_KERNEL_EXECUTION",
+  "sourceCurrentSHA": "afe7f393dcde75b6ae1f1fe930a69170797a01812e66cbf1a4e3eeb368ae1804",
+  "exact21ProgramsUnchanged": true,
+  "programSHA": "5160c49c1ec6ee4151b48590ffd96621de9b2601b9401b89f5d0d6c79b36ee57",
+  "initialRows": 3259,
+  "requiredSeedRows": 1776,
+  "unusedSeedRows": 1483,
+  "derivedOutputs": 1049,
+  "inheritedOutputs": 2042,
+  "allWrites": 1773,
+  "carryChangedRows": 1360,
+  "chunks": [
+    {
+      "chunk": 1,
+      "rows": 337,
+      "hints": 799,
+      "liveIn": 1776,
+      "liveOut": 1776,
+      "carryChanged": 337
+    },
+    {
+      "chunk": 2,
+      "rows": 367,
+      "hints": 799,
+      "liveIn": 1776,
+      "liveOut": 1627,
+      "carryChanged": 285
+    },
+    {
+      "chunk": 3,
+      "rows": 400,
+      "hints": 800,
+      "liveIn": 1627,
+      "liveOut": 1528,
+      "carryChanged": 375
+    },
+    {
+      "chunk": 4,
+      "rows": 162,
+      "hints": 782,
+      "liveIn": 1528,
+      "liveOut": 1508,
+      "carryChanged": 137
+    },
+    {
+      "chunk": 5,
+      "rows": 27,
+      "hints": 791,
+      "liveIn": 1508,
+      "liveOut": 1499,
+      "carryChanged": 8
+    },
+    {
+      "chunk": 6,
+      "rows": 35,
+      "hints": 787,
+      "liveIn": 1499,
+      "liveOut": 1505,
+      "carryChanged": 15
+    },
+    {
+      "chunk": 7,
+      "rows": 26,
+      "hints": 771,
+      "liveIn": 1505,
+      "liveOut": 1502,
+      "carryChanged": 10
+    },
+    {
+      "chunk": 8,
+      "rows": 34,
+      "hints": 785,
+      "liveIn": 1502,
+      "liveOut": 1501,
+      "carryChanged": 22
+    },
+    {
+      "chunk": 9,
+      "rows": 26,
+      "hints": 776,
+      "liveIn": 1501,
+      "liveOut": 1492,
+      "carryChanged": 10
+    },
+    {
+      "chunk": 10,
+      "rows": 39,
+      "hints": 799,
+      "liveIn": 1492,
+      "liveOut": 1486,
+      "carryChanged": 23
+    },
+    {
+      "chunk": 11,
+      "rows": 43,
+      "hints": 771,
+      "liveIn": 1486,
+      "liveOut": 1482,
+      "carryChanged": 19
+    },
+    {
+      "chunk": 12,
+      "rows": 39,
+      "hints": 797,
+      "liveIn": 1482,
+      "liveOut": 1461,
+      "carryChanged": 12
+    },
+    {
+      "chunk": 13,
+      "rows": 27,
+      "hints": 742,
+      "liveIn": 1461,
+      "liveOut": 1452,
+      "carryChanged": 12
+    },
+    {
+      "chunk": 14,
+      "rows": 23,
+      "hints": 783,
+      "liveIn": 1452,
+      "liveOut": 1436,
+      "carryChanged": 12
+    },
+    {
+      "chunk": 15,
+      "rows": 26,
+      "hints": 787,
+      "liveIn": 1436,
+      "liveOut": 1397,
+      "carryChanged": 12
+    },
+    {
+      "chunk": 16,
+      "rows": 33,
+      "hints": 784,
+      "liveIn": 1397,
+      "liveOut": 1365,
+      "carryChanged": 17
+    },
+    {
+      "chunk": 17,
+      "rows": 33,
+      "hints": 747,
+      "liveIn": 1365,
+      "liveOut": 1320,
+      "carryChanged": 16
+    },
+    {
+      "chunk": 18,
+      "rows": 28,
+      "hints": 797,
+      "liveIn": 1320,
+      "liveOut": 1264,
+      "carryChanged": 10
+    },
+    {
+      "chunk": 19,
+      "rows": 34,
+      "hints": 774,
+      "liveIn": 1264,
+      "liveOut": 1215,
+      "carryChanged": 16
+    },
+    {
+      "chunk": 20,
+      "rows": 24,
+      "hints": 753,
+      "liveIn": 1215,
+      "liveOut": 1137,
+      "carryChanged": 5
+    },
+    {
+      "chunk": 21,
+      "rows": 10,
+      "hints": 357,
+      "liveIn": 1137,
+      "liveOut": 1049,
+      "carryChanged": 7
+    }
+  ],
+  "deterministicReplayExactAllHintValues": true,
+  "allNewOutputsExact": true,
+  "mechanism": "C6 actual complementary inherited/new separation + sparse live changed carry; RUP-specific certificate let z=run ...; z.1 && fits z.2 rows. Kernel must prove every bool, then writes/put4 soundness."
+}
