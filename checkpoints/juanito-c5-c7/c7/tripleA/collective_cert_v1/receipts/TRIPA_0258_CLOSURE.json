@@ -1,0 +1,162 @@
+{
+  "schema": "tripa_leaf_closure_v1",
+  "status": "CLOSED",
+  "closed_at_utc": "2026-12-28T00:46:40.986Z",
+  "leaf_id": "tripa_0258",
+  "leaf_index": 258,
+  "shard": "shard_15",
+  "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2",
+  "authorization": {
+    "authorized_by": "Kai (c6_triangle confirmed FREE & INACTIVE at 2026-12-27 21:30 UTC-3)",
+    "claim_commit": "db772bd94aab4348a3442b77395d6c4a5f2dfc92",
+    "source_commit": "4a0f0f890054ea8f0a5ad7bfd231b9259f3b0f02",
+    "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+    "compute": "single local warm checker (LEAN_NUM_THREADS=1, flock /tmp/q7_lean_slot.lock, zero paid compute, zero Actions)",
+    "runs_per_target": 1
+  },
+  "ordered_ancestry": [
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1",
+      "sha256": "68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc",
+      "bytes": 3975,
+      "premises": 4,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1",
+      "sha256": "126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0",
+      "bytes": 4611,
+      "premises": 4,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1",
+      "sha256": "e53767be1f83c68ec21c2fa04923d4d619a729407bd1bc2e18cc1bf04d8e23af",
+      "bytes": 3941,
+      "premises": 3,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1",
+      "sha256": "c0f6b5a99ca8485d785e71021be22c1b4a2d3eb766a2b26babb286b6e4490708",
+      "bytes": 4428,
+      "premises": 3,
+      "accepted_commit": "02827474b"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1",
+      "sha256": "bded11361ae686b74c9dbf4d99eeb1bb2dee3aa8bc00b44af8b4dcbdb4c09217",
+      "bytes": 3308,
+      "premises": 2,
+      "accepted_commit": "02827474b"
+    }
+  ],
+  "summary": {
+    "all_four_accepted": true,
+    "all_axioms_clean": true,
+    "total_check_elapsed_sec": 773.66,
+    "max_peak_tree_rss_mib": 12433.9,
+    "collective_proof": "H1 (2 branches separated by v91 closed in 1 runProg, 25575 unique union live steps vs 28839 separate)"
+  },
+  "targets": {
+    "R1": {
+      "kind": "reduction",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1",
+      "source_path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.lean",
+      "source_bytes": 5172,
+      "source_sha256": "69258a1cad1e9f81175937d648778da61f4aaacf433e178bb63794507738a612",
+      "live_steps": 0,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "elapsed_sec": 38.9,
+      "peak_tree_rss_mib": null,
+      "check_times_line": "check times: lint=0.17 prepare=0.14 stage=1.23 build=16.22 lean=21.07 audit=0.07 total=38.90",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "axioms_ok": true,
+      "receipts": {
+        "verdict": "receipts/R1/verdict.json",
+        "lint": "receipts/R1/lint.json",
+        "check_log": "receipts/R1/check.log",
+        "metrics": "receipts/R1/metrics.json"
+      }
+    },
+    "H1": {
+      "kind": "proof",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1",
+      "source_path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+      "source_bytes": 342341,
+      "source_sha256": "f6700da28d288dd0aa6dafbb9904b75f5839d4a911fd84a9e3741657f45d3bed",
+      "live_steps": 25575,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "elapsed_sec": 261.14,
+      "peak_tree_rss_mib": 12433.9,
+      "check_times_line": "check times: lint=0.45 prepare=0.14 stage=0.83 build=12.94 lean=246.71 audit=0.07 total=261.13",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true,
+      "receipts": {
+        "verdict": "receipts/H1/verdict.json",
+        "lint": "receipts/H1/lint.json",
+        "check_log": "receipts/H1/check.log",
+        "metrics": "receipts/H1/metrics.json"
+      }
+    },
+    "H2": {
+      "kind": "proof",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2",
+      "source_path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2.lean",
+      "source_bytes": 328827,
+      "source_sha256": "209edc5aec718d98bf35075675989e6d45185cf97c21a8f641b30e0f98a6fac2",
+      "live_steps": 26847,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "elapsed_sec": 253.66,
+      "peak_tree_rss_mib": 12149.2,
+      "check_times_line": "check times: lint=0.43 prepare=0.15 stage=2.29 build=9.79 lean=240.92 audit=0.07 total=253.65",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true,
+      "receipts": {
+        "verdict": "receipts/H2/verdict.json",
+        "lint": "receipts/H2/lint.json",
+        "check_log": "receipts/H2/check.log",
+        "metrics": "receipts/H2/metrics.json"
+      }
+    },
+    "H3": {
+      "kind": "proof",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H3",
+      "source_path": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H2.R1.H3.lean",
+      "source_bytes": 316747,
+      "source_sha256": "4deccd148f7e510ae9528affb4189fe083ad5c8f886eaf0a278338b3e1c7c5f7",
+      "live_steps": 23425,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "elapsed_sec": 219.96,
+      "peak_tree_rss_mib": 11913.3,
+      "check_times_line": "check times: lint=0.42 prepare=0.12 stage=1.08 build=9.08 lean=209.18 audit=0.07 total=219.95",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true,
+      "receipts": {
+        "verdict": "receipts/H3/verdict.json",
+        "lint": "receipts/H3/lint.json",
+        "check_log": "receipts/H3/check.log",
+        "metrics": "receipts/H3/metrics.json"
+      }
+    }
+  }
+}
