@@ -1,0 +1,157 @@
+name: Q7 U20a25 NEW certified-roots LRAT pilot
+on:
+  push:
+    branches: [checkpoint/u60a21-source-delivery-v1]
+    paths: [".github/workflows/q7-u20a25-new-lrat-pilot.yml"]
+permissions:
+  contents: read
+jobs:
+  one-pilot:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 8dfa466773733ed8081a31d4df94dbd15c45de68
+          path: proof-input
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: arminbiere/cadical
+          ref: 14593f819cb242082b127396218bd60889409737
+          path: solver-src
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: verifier-src
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact input and build pinned public tools
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/u20a25-new"
+          W="$RUNNER_TEMP/u20a25-new"
+          echo "W=$W" >> "$GITHUB_ENV"
+          test "$(git -C proof-input rev-parse HEAD)" = 8dfa466773733ed8081a31d4df94dbd15c45de68
+          test "$(git -C solver-src rev-parse HEAD)" = 14593f819cb242082b127396218bd60889409737
+          test "$(git -C verifier-src rev-parse HEAD)" = 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          test -z "$(git -C solver-src status --porcelain)"
+          test -z "$(git -C verifier-src status --porcelain)"
+          cp proof-input/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/U20a25-NEW-certified-roots.cnf "$W/"
+          cp proof-input/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/NEW-CNF-EXACT-AUDIT.json "$W/"
+          cd "$W"
+          echo '4fcae84591e5916e7f13d3cdadebe38870ddc425d2a595cda438946f7a658231  U20a25-NEW-certified-roots.cnf' | sha256sum -c -
+          test "$(head -n1 U20a25-NEW-certified-roots.cnf)" = 'p cnf 3564 3573'
+          test "$(wc -l < U20a25-NEW-certified-roots.cnf)" = 3574
+          test -x /usr/bin/gcc-13
+          test -x /usr/bin/g++-13
+          {
+            uname -a
+            cat /etc/os-release
+            printf 'ImageOS=%s ImageVersion=%s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            /usr/bin/gcc-13 --version
+            /usr/bin/g++-13 --version
+            sha256sum "$(readlink -f /usr/bin/gcc-13)" "$(readlink -f /usr/bin/g++-13)"
+            dpkg-query -W gcc-13 g++-13 || true
+            git -C "$GITHUB_WORKSPACE/solver-src" rev-parse HEAD HEAD^{tree}
+            git -C "$GITHUB_WORKSPACE/verifier-src" rev-parse HEAD HEAD^{tree}
+            free -m
+            df -h "$W"
+          } > provenance.log
+          cd "$GITHUB_WORKSPACE/solver-src"
+          CC=/usr/bin/gcc-13 CXX=/usr/bin/g++-13 ./configure > "$W/solver-build.log" 2>&1
+          make -j2 >> "$W/solver-build.log" 2>&1
+          cp build/cadical "$W/cadical"
+          /usr/bin/gcc-13 "$GITHUB_WORKSPACE/verifier-src/lrat-check.c" -std=c99 -DLONGTYPE -O2 -o "$W/lrat-check" > "$W/verifier-build.log" 2>&1
+          cd "$W"
+          ./cadical --version >> provenance.log
+          ./cadical --help > solver-help.log
+          grep -q -- '--lrat' solver-help.log
+          grep -q -- '--binary' solver-help.log
+          grep -q -- '--seed' solver-help.log
+          sha256sum cadical lrat-check U20a25-NEW-certified-roots.cnf > inputs-tools.sha256
+      - name: One bounded new LRAT run, maximum 900 seconds
+        shell: bash
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          cd "$W"
+          sha256sum -c inputs-tools.sha256
+          test ! -e U20a25-NEW.lrat
+          printf '%s\n' 'NEW TRACE from source-derived roots, not historical LRAT or path search' > status.txt
+          set +e
+          (
+            ulimit -v 8388608
+            ulimit -f 1048576
+            timeout --signal=TERM --kill-after=10s 890s /usr/bin/time -v ./cadical --lrat --binary=false --seed=0 U20a25-NEW-certified-roots.cnf U20a25-NEW.lrat
+          ) > solver.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > solver.exit
+          if test -e U20a25-NEW.lrat; then
+            sha256sum U20a25-NEW.lrat > new-trace.sha256
+            wc -c U20a25-NEW.lrat > new-trace.bytes
+          fi
+          test "$rc" = 20
+          grep -qx 's UNSATISFIABLE' solver.log
+          test -s U20a25-NEW.lrat
+      - name: Independent pinned verifier, actual checked empty clause
+        shell: bash
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          cd "$W"
+          sha256sum -c inputs-tools.sha256
+          sha256sum -c new-trace.sha256
+          set +e
+          (
+            ulimit -v 8388608
+            timeout --signal=TERM --kill-after=10s 890s /usr/bin/time -v ./lrat-check U20a25-NEW-certified-roots.cnf U20a25-NEW.lrat
+          ) > verifier.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > verifier.exit
+          test "$rc" = 0
+          grep -qx 'c VERIFIED' verifier.log
+          sha256sum -c new-trace.sha256
+          printf '%s\n' 'Independent LRAT verifier validated empty clause; no Lean or OMA acceptance yet.' >> status.txt
+      - name: Preserve exact new-trace bytes and receipt
+        if: always()
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/u20a25-new"
+          test -d "$W" || exit 0
+          cd "$W"
+          if test -s U20a25-NEW.lrat; then
+            gzip -1 -n -c U20a25-NEW.lrat > U20a25-NEW.lrat.gz
+            gzip -t U20a25-NEW.lrat.gz
+            sha256sum U20a25-NEW.lrat.gz > compressed-trace.sha256
+          fi
+          find . -maxdepth 1 -type f ! -name receipt.sha256 \( -name '*.log' -o -name '*.exit' -o -name '*.sha256' -o -name '*.bytes' -o -name '*.json' -o -name '*.txt' -o -name '*.cnf' -o -name '*.lrat.gz' \) -print0 | sort -z | xargs -0r sha256sum > receipt.sha256
+      - name: Upload source-derived NEW trace and audit (no historical banks)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u20a25-NEW-certified-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u20a25-new/*.log
+            ${{ runner.temp }}/u20a25-new/*.exit
+            ${{ runner.temp }}/u20a25-new/*.sha256
+            ${{ runner.temp }}/u20a25-new/*.bytes
+            ${{ runner.temp }}/u20a25-new/*.json
+            ${{ runner.temp }}/u20a25-new/*.txt
+            ${{ runner.temp }}/u20a25-new/*.cnf
+            ${{ runner.temp }}/u20a25-new/*.lrat.gz
