@@ -1,0 +1,11 @@
+# C4 even subtree 42422442
+
+The required children are 001247 (424224421, sealed in 9db2de9e420953f6fe47d67f7c917b7f8c8edb5d), 003356 (424224422), and 012347 (424224423). This source-only plan excludes 001247 and all of 4242244234 to prevent overlapping evidence. The latter has its own exact public kits, with parent source caee7092ae24a40b2883471b2465e3c6cd7820d3. Do not accept a join unless every immediate child has a recursive seal using that parent source.
+
+For each ID in checksums.txt concatenate the matching rows.json.NNN and meta.json.NNN parts separately in lexical order. Check both byte length and SHA-256. Each row lists the candidate SHA-256, ordered lineage digest including candidate, bytes, child count, and prior theorem-bank source SHA-256. The lineage folds the binary SHA-256 digests from outermost ancestor to candidate using SHA-256 of the previous digest followed by the next. Metadata records exact replay token hashes and checked split locations. These are candidate bindings, not checker receipts.
+
+Use checkpoints/q7-even-42422-42422442 at f9a7c8eb3b70ddf8307c4ad54dbd7913ab89fad8, tree 4c15463f9d1b69c51fcb95706494feeab38a450c as build/42422442/package. Check SHA256SUMS against 135d7342070493a3abdafb8ca518b75e609676348b0a6c2f50bbb70941a28702 and restore the indices with restore-index.py. Use ../banks.jsonl at cefad09ac58ecc11e2c282f9d0296dbc6d0d60e2. Each invocation requires a fresh directory. For example
+
+    python3 materialize.py ../banks.jsonl build fresh 424224423 4242244233 --emit
+
+The last two arguments before --emit are the nine-digit donor and the requested descendant prefix. Omit --emit for hashes only. For 003356 use 424224422 twice. For the other 012347 branches select 4242244231 or 4242244232. Never count repeated ancestor rows twice. Use cases.json paths and preserve the input order. Reconcile every generated row against this manifest and require an empty issues.json. The working root for 012347 has SHA-256 825c60f0a6d3792bb8f67b2a9269b283082abcf8fdb491a076320ba8576d9c2d. It must be identical across all four children. The source cap, arities, ordered hashes, and encoded program round trips were checked. New emit outputs still require official lint and kernel verdicts.
