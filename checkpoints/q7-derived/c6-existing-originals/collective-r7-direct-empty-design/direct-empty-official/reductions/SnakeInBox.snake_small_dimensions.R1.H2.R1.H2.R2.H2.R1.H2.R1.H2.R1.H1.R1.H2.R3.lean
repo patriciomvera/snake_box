@@ -1037,5 +1037,8 @@ def H2 : Prop :=
 theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1.H2 := by
   intro hl hr ex
   obtain ⟨z,w,d,h⟩ := ex
-  exact tail _ (hl z w d h) (hr z w d h)
+  let f := fun n : Nat => if n ≤ 128 then
+    ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
+   else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
+  exact tail f (hl z w d h) (hr z w d h)
 end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R3

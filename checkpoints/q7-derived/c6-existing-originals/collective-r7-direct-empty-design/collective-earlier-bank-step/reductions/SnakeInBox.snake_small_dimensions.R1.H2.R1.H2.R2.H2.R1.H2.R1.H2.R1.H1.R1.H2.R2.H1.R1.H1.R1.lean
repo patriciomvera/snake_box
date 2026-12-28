@@ -1856,5 +1856,8 @@ def H2 : Prop :=
  ∀ c∈([[-43,-47,-48,-63],[-166,-176],[-176,-188],[-54,-58,-61,-62],[-48,-60,-62,-64],[-67,-75,-76,-79],[-34,-98,-100,-114],[-67,-99,-100,-103],[27,36,91,100],[36,38,100,102],[38,42,102,106]]:List (List Int)), ∃ n∈c,if 0<n then f n.natAbs else ¬f n.natAbs
 theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R2_H1_R1.H1 := by
   intro hl hr z w d h
-  exact tail _ (hl z w d h) (hr z w d h)
+  let f := fun n : Nat => if n ≤ 128 then
+    ∃ i, (z i).2.val=(n-1)%64 ∧ (if (z i).1=(z 0).1 then 0 else 1 : Nat)=(n-1)/64
+   else if n ≤ 192 then n-129=(z 0).2.val ∨ n-129=(z 51).2.val else n-193 ∈ d
+  exact tail f (hl z w d h) (hr z w d h)
 end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R2_H1_R1_H1_R1
