@@ -1,0 +1,54 @@
+name: Q7 C6 triangle G33 lower2 offline receipt transport
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G33-quarter-lower2-offline.yml']
+permissions:
+  contents: read
+jobs:
+  lower2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 720172b1d588b9b060070c5e8fb08204e32711e8
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G33-quarter-groups
+            checkpoints/q7-derived/c6-triangle-whole/G33-quarter-offline-transport
+            checkpoints/q7-derived/c6-triangle-whole/accepted-52361094899
+            checkpoints/q7-derived/c6-triangle-whole/accepted-groups-52366063270
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33-root-52370182593
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33-lower-52372305028
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33_lower_1-52378273468
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33_physical-52376650990
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33_lower_2-52378273468
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33-upper-52372305028
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33_upper_1-52378273468
+            checkpoints/q7-derived/c6-triangle-whole/accepted-G33_upper_2-52378273468
+      - name: Exact archive plus offline prerequisite receipts
+        shell: bash
+        run: |
+          python3 'checkpoints/q7-derived/c6-triangle-whole/G33-quarter-groups/unpack.py' "$RUNNER_TEMP/q7-g33-source"
+          python3 'checkpoints/q7-derived/c6-triangle-whole/G33-quarter-offline-transport/install-offline-gate.py' "$RUNNER_TEMP/q7-g33-source"
+          export Q7_G33_PREREQUISITE_DIR="$GITHUB_WORKSPACE/checkpoints/q7-derived/c6-triangle-whole"
+          cd "$RUNNER_TEMP/q7-g33-source"
+          sha256sum --quiet -c SHA256SUMS
+          python3 -I verify-prerequisites.py "$PWD" G33_lower_2
+          bash run-quarter.sh --plan G33_lower_2
+          test -x /usr/bin/time
+      - name: Complete lower2 exact official postorder
+        shell: bash
+        run: |
+          export Q7_G33_PREREQUISITE_DIR="$GITHUB_WORKSPACE/checkpoints/q7-derived/c6-triangle-whole"
+          export Q7_RECEIPTS_DIR="$RUNNER_TEMP/q7-g33-receipts"
+          mkdir -p "$Q7_RECEIPTS_DIR"
+          bash "$RUNNER_TEMP/q7-g33-source/run-quarter.sh" --run G33_lower_2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-triangle-G33-quarter-G33_lower_2-offline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-g33-receipts/
+          if-no-files-found: warn
+          retention-days: 30

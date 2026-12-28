@@ -1,0 +1,42 @@
+name: Q7 C6 triangle G25 whole physical catalogue
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G25-physical.yml']
+permissions:
+  contents: read
+jobs:
+  G25_physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7cc063ceff34defc9ea94d8599cb148a7e29a40e
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G25-physical-source-only
+      - name: Exact pinned candidate preflight
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-physical-source-only'
+          sha256sum --quiet -c SHA256SUMS
+          bash run-G25-physical.sh --plan G25_physical
+          test -x /usr/bin/time
+      - name: Exact unchanged official checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-physical-source-only/run-G25-physical.sh' --run G25_physical
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-triangle-G25-physical-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/check.log
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/lint.log
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/tests/identifier
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/tests/ancestors.json
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/tests/lint.json
+            /tmp/q7-c6-half.*/run/result.*/G25_physical/tests/lineage.json
+          if-no-files-found: warn
+          retention-days: 30
