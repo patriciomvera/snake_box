@@ -70,31 +70,22 @@
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H1",
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H3"
   ],
-  "local_active": {
+  "local_active": null,
+  "local_active_or_reserved": [],
+  "available_for_kai": 225,
+  "updated_at_utc": "2026-12-28T16:46:04.036Z",
+  "last_closure": {
     "leaf_id": "tripa_0231",
     "leaf_index": 231,
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H3",
-    "cert_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0231",
-    "split": "3-way on v76 (heavy=F) + v84",
-    "claimed_at_utc": "2026-12-28T16:33:28.044Z"
-  },
-  "local_active_or_reserved": [
-    "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H3"
-  ],
-  "available_for_kai": 225,
-  "updated_at_utc": "2026-12-28T16:33:28.044Z",
-  "last_closure": {
-    "leaf_id": "tripa_0110",
-    "leaf_index": 110,
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1",
-    "method": "collective_cert_0110 (3-way on v90 (heavy=F) + v118)",
-    "source_commit": "b01be2806172478abcbae25432cf5d11cb242d20",
+    "method": "collective_cert_0231 (3-way on v76 (heavy=F) + v84)",
+    "source_commit": "8c8687d996030b363414dc14f894b3b6599787d0",
     "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
-    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0110/receipts/TRIPA_0110_CLOSURE.json",
-    "closed_at_utc": "2026-12-28T16:33:04.744Z"
+    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0231/receipts/TRIPA_0231_CLOSURE.json",
+    "closed_at_utc": "2026-12-28T16:46:04.009Z"
   },
   "excluded_kai_hf_priority8": {
-    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:03 CLT per t395u)",
+    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:41 CLT per t396u)",
     "closed_by_kai": [
       "tripa_0052",
       "tripa_0164",
@@ -109,16 +100,24 @@
       "tripa_0127"
     ],
     "kai_active_hf_and_cpuxl": [
+      "tripa_0007",
       "tripa_0011",
       "tripa_0014",
-      "tripa_0154",
       "tripa_0036",
       "tripa_0042",
-      "tripa_0007",
       "tripa_0070",
       "tripa_0071",
       "tripa_0073",
-      "tripa_0076"
+      "tripa_0076",
+      "tripa_0083",
+      "tripa_0099",
+      "tripa_0116",
+      "tripa_0154",
+      "tripa_0175",
+      "tripa_0176",
+      "tripa_0184",
+      "tripa_0185",
+      "tripa_0197"
     ],
     "kai_h1h1h4_prep_commit": "681be0cf37ece01874e0893326c6fb6425848d5e",
     "released_to_juanito": [
@@ -142,18 +141,39 @@
         "branch": "H2.H3.H1",
         "sealed_commit": "cff603f25"
       }
-    ]
+    ],
+    "h1_sealed_by_kai": true,
+    "tripa_0110_integrated_by_kai": true,
+    "kai_exclusive_all_7_h2": [
+      "tripa_0070",
+      "tripa_0071",
+      "tripa_0073",
+      "tripa_0076",
+      "tripa_0083",
+      "tripa_0099",
+      "tripa_0116"
+    ],
+    "kai_exclusive_h3_h3": {
+      "leaf_ids": [
+        "tripa_0175",
+        "tripa_0176",
+        "tripa_0184",
+        "tripa_0185",
+        "tripa_0197"
+      ],
+      "claims_commit": "67f4ef21a1a5b7f4a9dff92684637c82b832aeed",
+      "note": "Entire H3.H3 (49 targets) exclusively claimed by Kai on HF workers; NEVER touch or run."
+    }
   },
   "available_for_kai_collective_packages": {
     "manifest_path": "checkpoints/juanito-c5-c7/c7/tripleA/KAI_AVAILABLE_COLLECTIVE_MANIFEST.json",
     "status": "AVAILABLE_FOR_KAI",
     "leaf_ids": [
-      "tripa_0083",
-      "tripa_0099",
-      "tripa_0116"
+      "tripa_0150",
+      "tripa_0228"
     ],
-    "count": 3,
-    "policy": "Do not run locally without coordinating with Kai",
-    "updated_at_utc": "2026-12-28T16:16:13.526Z"
+    "count": 2,
+    "policy": "Leave available for Kai (DO NOT run locally). 0083/0099/0116 and 0184/0197 moved to Kai-exclusive per t396u.",
+    "updated_at_utc": "2026-12-28T16:46:04.036Z"
   }
 }

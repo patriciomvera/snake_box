@@ -1,9 +1,9 @@
 {
   "schema": "q7-triplea-available-for-kai-collective-v2",
-  "generated_at_utc": "2026-12-28T16:23:03.718Z",
+  "generated_at_utc": "2026-12-28T16:46:04.036Z",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "status": "AVAILABLE_FOR_KAI",
-  "note": "7 Python-validated collective packages AVAILABLE_FOR_KAI: 3 H2 (0083, 0099, 0116) untouched + 4 H3 single-residual parents (0184, 0150, 0197, 0228, all branches <= 20,711 steps and <= 303,317 B), deduped against checkpoint/q7-triplea-free-receiver cd8694709. Disjoint from Juanito local queue (0110, 0231, 0138, 0213, 0147) and all Kai exclusives.",
+  "note": "2 Python-validated H3 collective packages remaining AVAILABLE_FOR_KAI: tripa_0150 and tripa_0228 (DO NOT run locally). Previously listed H2 packages (0083, 0099, 0116) and H3.H3 packages (0184, 0197) are now Kai-exclusive per t396u (67f4ef21a1a5b7f4a9dff92684637c82b832aeed).",
   "previously_claimed_by_kai_batch1": [
     "tripa_0005",
     "tripa_0118",
@@ -12,222 +12,15 @@
     "tripa_0226"
   ],
   "juanito_local_queue_excluded": [
-    "tripa_0110",
     "tripa_0231",
     "tripa_0138",
     "tripa_0213",
-    "tripa_0147"
+    "tripa_0147",
+    "tripa_0222",
+    "tripa_0140"
   ],
-  "package_count": 7,
+  "package_count": 2,
   "packages": [
-    {
-      "leaf_id": "tripa_0083",
-      "leaf_index": 83,
-      "branch": "H2",
-      "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3",
-      "original_sub_steps": 52296,
-      "split_description": "4-way balanced on v20 (F->v122, T->v78)",
-      "package_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083",
-      "available_for_kai": true,
-      "local_claimed": false,
-      "guards_passed": true,
-      "max_branch_steps": 17933,
-      "max_file_bytes": 282745,
-      "reduction": {
-        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1",
-        "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean",
-        "bytes": 6479,
-        "sha256": "1959a4df1964ae07001d4b06016ca8b987ff70193db5e1e08c9533901f61bfab"
-      },
-      "proofs": [
-        {
-          "tag": "H1",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.lean",
-          "bytes": 282745,
-          "sha256": "f3c6163cd5dc34a280560a1159d7f91162352b9c12e820cdd5fd2bf266000096",
-          "live_steps": 17933
-        },
-        {
-          "tag": "H2",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.lean",
-          "bytes": 268924,
-          "sha256": "660a6f021f65c5a02de734cfa6cb637dad12e3c1d77ac74b946e2fb636d0f47d",
-          "live_steps": 16680
-        },
-        {
-          "tag": "H3",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.lean",
-          "bytes": 247583,
-          "sha256": "ea6e5e9ee71aaf15f0b1abab4e8c7782cb3a83ae742a9b80c9d8f3f646ce687f",
-          "live_steps": 13622
-        },
-        {
-          "tag": "H4",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0083/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-          "bytes": 265787,
-          "sha256": "b157b2dad97818e4c3f390f422d77015821d1a151825e7f258166f20cb4edd8f",
-          "live_steps": 16605
-        }
-      ]
-    },
-    {
-      "leaf_id": "tripa_0099",
-      "leaf_index": 99,
-      "branch": "H2",
-      "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
-      "original_sub_steps": 52507,
-      "split_description": "4-way balanced on v86 (F->v63, T->v63)",
-      "package_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099",
-      "available_for_kai": true,
-      "local_claimed": false,
-      "guards_passed": true,
-      "max_branch_steps": 19374,
-      "max_file_bytes": 288353,
-      "reduction": {
-        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1",
-        "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
-        "bytes": 7123,
-        "sha256": "de9ca6a4ddd0e99d5008ee1f63a9bd7a7fb54997e786ac81c827d7f2ba92c995"
-      },
-      "proofs": [
-        {
-          "tag": "H1",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean",
-          "bytes": 285756,
-          "sha256": "9776e1fdb902e3e577a4bc0c1319c8b8d614ca53839e3052b8b92fb5e999e5da",
-          "live_steps": 19004
-        },
-        {
-          "tag": "H2",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
-          "bytes": 284932,
-          "sha256": "8e8ded9ae6fe8b7501148d1f88e8909454c90ce7be449f351bd2c870dae51d21",
-          "live_steps": 19235
-        },
-        {
-          "tag": "H3",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.lean",
-          "bytes": 288353,
-          "sha256": "7987bd633ee6b287ef8e1de8a370caf9797d9f3ef61d1a8e7218b57a049a0901",
-          "live_steps": 19374
-        },
-        {
-          "tag": "H4",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0099/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.lean",
-          "bytes": 272212,
-          "sha256": "759c4fe483d1addbb0519d1711229548db4df69e59b9d6abeb05b3e9f91ea640",
-          "live_steps": 16228
-        }
-      ]
-    },
-    {
-      "leaf_id": "tripa_0116",
-      "leaf_index": 116,
-      "branch": "H2",
-      "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3",
-      "original_sub_steps": 52499,
-      "split_description": "4-way balanced on v95 (F->v78, T->v124)",
-      "package_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116",
-      "available_for_kai": true,
-      "local_claimed": false,
-      "guards_passed": true,
-      "max_branch_steps": 21581,
-      "max_file_bytes": 300691,
-      "reduction": {
-        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1",
-        "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
-        "bytes": 5839,
-        "sha256": "337433350f8f25d33d2b4f29d9ae2867b6eac013b6c5f66dadaebce059cec9af"
-      },
-      "proofs": [
-        {
-          "tag": "H1",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.lean",
-          "bytes": 227531,
-          "sha256": "144d2b477454926346ecd3ada110794a32f08eca43afc067678667fb75c80ed8",
-          "live_steps": 13970
-        },
-        {
-          "tag": "H2",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.lean",
-          "bytes": 300691,
-          "sha256": "c9b4e43ad0e7420381d6128832b9336722c94b177335b0c8b4251cfe342ac015",
-          "live_steps": 21442
-        },
-        {
-          "tag": "H3",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.lean",
-          "bytes": 293883,
-          "sha256": "5aa6642ae0ccbea4914cdaa0ec7d3af1809c5ea5c5fec9fdb45cea5f68d8724e",
-          "live_steps": 21581
-        },
-        {
-          "tag": "H4",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H4",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0116/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H4.lean",
-          "bytes": 247559,
-          "sha256": "e7525d717abc0cbbd2e6ceee5a487529351616742e671bcdb6d18a8f2fd59842",
-          "live_steps": 13620
-        }
-      ]
-    },
-    {
-      "leaf_id": "tripa_0184",
-      "leaf_index": 184,
-      "branch": "H3",
-      "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3",
-      "original_sub_steps": 48173,
-      "split_description": "3-way on v62 (heavy=F) + v118",
-      "package_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0184",
-      "available_for_kai": true,
-      "local_claimed": false,
-      "guards_passed": true,
-      "max_branch_steps": 20711,
-      "max_file_bytes": 303317,
-      "reduction": {
-        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1",
-        "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0184/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
-        "bytes": 6370,
-        "sha256": "d3e6a5ec5d30fb4f949a4fc30c43a79e06e3e650204b3385f91e110fcadc2af7"
-      },
-      "proofs": [
-        {
-          "tag": "H1",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0184/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.lean",
-          "bytes": 263035,
-          "sha256": "15cf879b9c5ee34f5c6d557649b7e3dc09ae783c891307ddfb64e89f605e9127",
-          "live_steps": 15833
-        },
-        {
-          "tag": "H2",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0184/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.lean",
-          "bytes": 271572,
-          "sha256": "06f1f04b75150e562f21432da318425a926a256cf52647aadd5178ca0ab5132d",
-          "live_steps": 17703
-        },
-        {
-          "tag": "H3",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0184/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1.R1.H3.R1.H3.lean",
-          "bytes": 303317,
-          "sha256": "8d25905cdbe63f4997c7f0e36ef17decd0c50dddd3595ba3740d19538028acba",
-          "live_steps": 20711
-        }
-      ]
-    },
     {
       "leaf_id": "tripa_0150",
       "leaf_index": 150,
@@ -271,52 +64,6 @@
           "bytes": 280563,
           "sha256": "1675c0973c3efd057d9e10fadc250bdb2bc893c9870e57fa8d43847457234e1f",
           "live_steps": 17113
-        }
-      ]
-    },
-    {
-      "leaf_id": "tripa_0197",
-      "leaf_index": 197,
-      "branch": "H3",
-      "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2",
-      "original_sub_steps": 49316,
-      "split_description": "3-way on v90 (heavy=F) + v127",
-      "package_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0197",
-      "available_for_kai": true,
-      "local_claimed": false,
-      "guards_passed": true,
-      "max_branch_steps": 20668,
-      "max_file_bytes": 296446,
-      "reduction": {
-        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1",
-        "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0197/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.lean",
-        "bytes": 5637,
-        "sha256": "f0ea10687b710185f48bf327ea82e786c09ae84f980362f4b5069a3722c7c647"
-      },
-      "proofs": [
-        {
-          "tag": "H1",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H1",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0197/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H1.lean",
-          "bytes": 281726,
-          "sha256": "f8fcd4388faea508f6462a10123546937210607efffe4561b23dc9ec5dcfde1a",
-          "live_steps": 19160
-        },
-        {
-          "tag": "H2",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H2",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0197/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H2.lean",
-          "bytes": 296446,
-          "sha256": "17b29d54a5e2c57af760cf72d435ba6a468d283ad7c51709620616a2fdd4eeef",
-          "live_steps": 20668
-        },
-        {
-          "tag": "H3",
-          "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H3",
-          "path": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0197/proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H1.R1.H2.R1.H3.lean",
-          "bytes": 282044,
-          "sha256": "dd6336880cab75752c662bc9d5dfaa7e5d5ed28350fb04027fbc018a577494c9",
-          "live_steps": 18580
         }
       ]
     },
@@ -392,5 +139,24 @@
     ],
     "tripa_0076_repair_commit": "3e5b3bc399b6c58e064542098a3a98cfc3f8d4df",
     "note": "Exclusive to Kai to close H2.H1.H2 complete"
+  },
+  "moved_to_kai_exclusive_t396u": {
+    "h2_all_7_on_hf": [
+      "tripa_0070",
+      "tripa_0071",
+      "tripa_0073",
+      "tripa_0076",
+      "tripa_0083",
+      "tripa_0099",
+      "tripa_0116"
+    ],
+    "h3_h3_on_hf": [
+      "tripa_0175",
+      "tripa_0176",
+      "tripa_0184",
+      "tripa_0185",
+      "tripa_0197"
+    ],
+    "h3_h3_claims_commit": "67f4ef21a1a5b7f4a9dff92684637c82b832aeed"
   }
 }
