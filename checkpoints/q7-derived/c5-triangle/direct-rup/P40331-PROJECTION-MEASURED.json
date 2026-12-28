@@ -1,0 +1,49 @@
+{
+  "group": "P40331",
+  "targetPorts": [
+    0,
+    40,
+    48,
+    33,
+    34
+  ],
+  "sourceRevision": "be1eb6b94cc459b1416bf130e152140ddee8309d",
+  "recoveredCNFSHA": "de0e8e9d3e0dc093fd407ea73ee76ded35254d979e322b0146e677819c57d85e",
+  "recoveredLRATGZSHA": "f14f267b19691d3fb09325b339a8330517c0a2f18db73484d3871f1b4fcf6469",
+  "archiveSHA": "9cf0f9876b85e5815b8dc43cda6147dca1ca8f46cb86cbccf112efb2b88c25b7",
+  "boundedSourceArchiveSHA": "cd15263b6988992ed66ff11fc40cbb5236edcfc144ec4374872d6868a9c16821",
+  "baseline": {
+    "rupAdditions": 161018,
+    "binary": 4288725,
+    "reachable": 3508379,
+    "roots": 4907,
+    "finalMask": "0x0"
+  },
+  "projectionVariable": 2,
+  "physicalCell": {
+    "vertex": 1,
+    "layer": 0
+  },
+  "falseBranch": {
+    "binary": 3610973,
+    "reachable": 2796428,
+    "roots": 4870,
+    "finalMask": "0x10",
+    "seconds": 22.03
+  },
+  "trueBranch": {
+    "binary": 2399009,
+    "reachable": 1107150,
+    "roots": 3645,
+    "finalMask": "0x20",
+    "seconds": 20.29
+  },
+  "combinedReachable": 3903578,
+  "ratio": 1.1126443294752364,
+  "verifiedBy": "independent ordered RUP expansion, exact unique-pivot check and projected clauses under false fixed literals; backwards live slice",
+  "status": "source format unresolved, no checker acceptance",
+  "reason": "Both resulting physical branches are over an order of magnitude beyond demonstrated source/ops envelope and use thousands of roots. Do not repeat speculative occupancy splitting; actual cut/collective source encoding or approved modular route necessary.",
+  "noSAT": true,
+  "noLeanExecution": true,
+  "noPaidCompute": true
+}
