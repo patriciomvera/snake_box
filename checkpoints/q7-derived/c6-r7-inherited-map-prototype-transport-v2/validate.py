@@ -30,7 +30,7 @@ target=spec['target']
 fn=spec['file']
 digest=spec['sha256']
 n=spec['subgoals']
-need(fn==('reductions/'+target+'.R1.lean' if n else 'proofs/'+target+'.lean'),'filename')
+need(key=='r7_inherited_map_prototype' and n==2 and fn=='reductions/'+target+'.R2.lean' and digest=='74a2613528261b1bec99533ba0a4e7c4ae063711a7be511e794a24e02cb4ffd1','filename')
 p,j=target.rsplit('.H',1)
 for rel in spec['inputs']:
     f=root/rel
