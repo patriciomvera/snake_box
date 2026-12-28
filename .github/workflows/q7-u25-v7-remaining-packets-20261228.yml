@@ -1,0 +1,104 @@
+name: Q7 U20a25 ten exact remaining independent V7 packets
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-v7-remaining-packets-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  packet02:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: bb1dcd6a1771e9228af678b8be2c6129ef2f577d
+          path: packet-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify all actual parent gates and run exact independent packet selector
+        shell: bash
+        env:
+          SCOPE: p02
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C packet-pack rev-parse HEAD)" = bb1dcd6a1771e9228af678b8be2c6129ef2f577d
+          cd packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage
+          printf '%s  %s\n' c82bd8e26002c5a13b15f8fb5c2d31c1334df2ec5d89e117de0c6de531532933 SHA256SUMS | sha256sum -c -
+          bash run-packets.sh --plan "$SCOPE"
+          bash run-packets.sh --run "$SCOPE"
+      - name: Preserve exact raw packet receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-v7-packets-p02-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/*.log
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-v7-packets-p02/receipts/*/tests/identifier
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/SHA256SUMS
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/cases.json
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/SELECTORS.json
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/CHAIN-PINS.json
+  packets03to11:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [gA, gB, gC, gD]
+    name: ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: bb1dcd6a1771e9228af678b8be2c6129ef2f577d
+          path: packet-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify all actual parent gates and run exact independent packet selector
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C packet-pack rev-parse HEAD)" = bb1dcd6a1771e9228af678b8be2c6129ef2f577d
+          cd packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage
+          printf '%s  %s\n' c82bd8e26002c5a13b15f8fb5c2d31c1334df2ec5d89e117de0c6de531532933 SHA256SUMS | sha256sum -c -
+          bash run-packets.sh --plan "$SCOPE"
+          bash run-packets.sh --run "$SCOPE"
+      - name: Preserve exact raw packet receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-v7-packets-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-v7-packets-${{ matrix.group }}/receipts/*/tests/identifier
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/SHA256SUMS
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/cases.json
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/SELECTORS.json
+            packet-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-packet-stage/CHAIN-PINS.json
