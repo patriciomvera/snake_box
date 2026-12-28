@@ -1,4 +1,4 @@
-import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H3_R1_H1_R1_H2_R1
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H3_R1_H1_R2_H2_R1
 import Mathlib
 namespace Wedge
 def adjacent (p x: Nat): Bool:= [1,2,4,8,16,32].contains (p ^^^ x)
