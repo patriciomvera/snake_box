@@ -1,0 +1,172 @@
+{
+  "schema": "q7.U20a25.genuine-group-split.static.v1",
+  "source": {
+    "ref": "2a0d24ecff968196e862963c4475f8b2c4c258aa",
+    "path": "checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/group-extraction/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+    "git_blob": "148e76a1f46f43c89178bb1914c706c3576c29c7"
+  },
+  "source_sha256": "bcffab7817d4330666e59e62f563c84439d0158ecf80e0dce82b44d3542c53ba",
+  "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1.H3",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "static_lint": {
+    "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+    "type": "reduction",
+    "problem": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1",
+    "hypotheses": [
+      "∀ ls ∈ ([[0,20,40,48,25,12,26],[0,20,40,48,25,12,37],[0,20,40,48,25,12,38],[0,20,40,48,25,12,60],[0,20,40,48,25,26,31],[0,20,40,48,25,31,47]] : List (List Nat)), ∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x,x ∈ (ls:List Nat) ↔ ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n let seen := fun x (b : Nat) => ∃ i,(z i).2.val=x ∧ (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (∀ x ∈ N, seen x 1 → ∃ y ∈ N, y<x ∧ seen y 0) → False",
+      "let groups : List (List Nat × List Nat) := [([0,24,40,48,7],[590,593,595,598,607,631,633,635,638,717,723,725,735,759,761,763,764,2031,3710]),([0,24,40,48,9],[913,915,918,1121,1123,1237,1238,1251,1253,1254,1446]),([0,24,40,48,11],[846,851,1251])]\n∀ (b : List Nat) (cs : List Nat), (b,cs) ∈ groups → ∀ k ∈ cs,\n  ∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x,x ∈ b ++ [k/64,k%64] ↔ ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n let seen := fun x (b : Nat) => ∃ i,(z i).2.val=x ∧ (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (∀ x ∈ N, seen x 1 → ∃ y ∈ N, y<x ∧ seen y 0) → False",
+      "let groups : List (List Nat × List Nat) := [([0,36,40,48,7],[717,723,725,735,737,739,751,759,846,853,854,857,860,863,865,867,1631,1633,1634,1823,2017,2019,2043,2146,2299]),([0,36,40,48,13],[917,924,927,1369,1372,1375,1377,1436,1439,1823,2017]),([0,20,40,48,7],[716,717,723,729,735,759,764,793,799,803,805,815,827,828,829,846,851,857,863,867,869,870,879,887,892,893,1241,1247,1251,1253,1263,1271,1275,1631,1660,2019,2021,2031,2039,2043,2045,2277,2287,2295,2406,2415,2423,2428,2429,3063,3068,3069])]\n∀ (b : List Nat) (cs : List Nat), (b,cs) ∈ groups → ∀ k ∈ cs,\n  ∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x,x ∈ b ++ [k/64,k%64] ↔ ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n let seen := fun x (b : Nat) => ∃ i,(z i).2.val=x ∧ (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (∀ x ∈ N, seen x 1 → ∃ y ∈ N, y<x ∧ seen y 0) → False",
+      "let groups : List (List Nat × List Nat) := [([0,20,40,48,13],[921,927,956,957,1241,1247,1626,1631,1637,1647,1660,1661,1695,1724,2031,2045,2046]),([0,20,40,48,19],[1626,1631,1635,2019,2031]),([0,60,12,48,7],[723,725,759,1237,1241,1247,1263,1366,1369,1381,1382,1399])]\n∀ (b : List Nat) (cs : List Nat), (b,cs) ∈ groups → ∀ k ∈ cs,\n  ∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x,x ∈ b ++ [k/64,k%64] ↔ ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n let seen := fun x (b : Nat) => ∃ i,(z i).2.val=x ∧ (if (z i).1=(z 0).1 then 0 else 1)=b\n let N := [1,2,4,8,16,32]\n (∀ x ∈ N, seen x 1 → ∃ y ∈ N, y<x ∧ seen y 0) → False"
+    ],
+    "module": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1.main",
+    "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1",
+    "errors": [],
+    "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1.H3",
+    "prerequisite": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+    "needsReduction": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1"
+  },
+  "ordered_ancestors": [
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1",
+      "repository": "patriciomvera/snake_box",
+      "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+      "path": "checkpoints/c7-shared-profile-coverage/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+      "blob": "37a055574ce10c49066c8dbc42d062b399f2c64f",
+      "sha256": "2031f187b83386ee461c651f1cc605c5d09ecd85b7b192379ab7ac8acd195301"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1",
+      "repository": "patriciomvera/snake_box",
+      "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+      "path": "checkpoints/c7-shared-profile-coverage/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.lean",
+      "blob": "6f1895fba28011b739c6cb330f27162540cb43a3",
+      "sha256": "19d4edcadcbe75a7c1c066393eb29ba17130641ed412dab26abb68862b0840f3"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1",
+      "repository": "patriciomvera/snake_box",
+      "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+      "path": "checkpoints/c7-shared-profile-coverage/ancestors/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.lean",
+      "blob": "c498ae41971c3157111410966f36cef7b6fe4d56",
+      "sha256": "583314427162c7a1aaee52b4e6cf2812a2273690883df26801903f9571858a05"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1",
+      "repository": "patriciomvera/snake_box",
+      "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+      "path": "checkpoints/c7-shared-profile-coverage/ancestors/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean",
+      "blob": "6f4f6adaee2f5e26e299f5baea4acb3186749684",
+      "sha256": "76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1",
+      "repository": "lefttosolve2/open-math-agents",
+      "ref": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+      "blob": "a42330fc051b9958c617dd959eb33045c8eb72d5",
+      "sha256": "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2",
+      "repository": "lefttosolve2/open-math-agents",
+      "ref": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+      "blob": "62b2449cfdae13a164b4ca4815c8403d1dc67cb0",
+      "sha256": "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1.H2.R1",
+      "repository": "lefttosolve2/open-math-agents",
+      "ref": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+      "blob": "43ebea3128ca7a748e32e0ba2f67082489510a21",
+      "sha256": "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+    },
+    {
+      "id": "SnakeInBox.snake_small_dimensions.R1",
+      "repository": "lefttosolve2/open-math-agents",
+      "ref": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.lean",
+      "blob": "1d8e64f980b03065776c6cdd55e1532b3fdfa7db",
+      "sha256": "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+    }
+  ],
+  "group_partition": {
+    "H1": [
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        12,
+        26
+      ],
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        12,
+        37
+      ],
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        12,
+        38
+      ],
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        12,
+        60
+      ],
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        26,
+        31
+      ],
+      [
+        0,
+        20,
+        40,
+        48,
+        25,
+        31,
+        47
+      ]
+    ],
+    "H2": [
+      "([0,24,40,48,7],[590,593,595,598,607,631,633,635,638,717,723,725,735,759,761,763,764,2031,3710])",
+      "([0,24,40,48,9],[913,915,918,1121,1123,1237,1238,1251,1253,1254,1446])",
+      "([0,24,40,48,11],[846,851,1251])"
+    ],
+    "H3": [
+      "([0,36,40,48,7],[717,723,725,735,737,739,751,759,846,853,854,857,860,863,865,867,1631,1633,1634,1823,2017,2019,2043,2146,2299])",
+      "([0,36,40,48,13],[917,924,927,1369,1372,1375,1377,1436,1439,1823,2017])",
+      "([0,20,40,48,7],[716,717,723,729,735,759,764,793,799,803,805,815,827,828,829,846,851,857,863,867,869,870,879,887,892,893,1241,1247,1251,1253,1263,1271,1275,1631,1660,2019,2021,2031,2039,2043,2045,2277,2287,2295,2406,2415,2423,2428,2429,3063,3068,3069])"
+    ],
+    "H4": [
+      "([0,20,40,48,13],[921,927,956,957,1241,1247,1626,1631,1637,1647,1660,1661,1695,1724,2031,2045,2046])",
+      "([0,20,40,48,19],[1626,1631,1635,2019,2031])",
+      "([0,60,12,48,7],[723,725,759,1237,1241,1247,1263,1366,1369,1381,1382,1399])"
+    ]
+  },
+  "status": "static lint only, no kernel verdict yet"
+}
