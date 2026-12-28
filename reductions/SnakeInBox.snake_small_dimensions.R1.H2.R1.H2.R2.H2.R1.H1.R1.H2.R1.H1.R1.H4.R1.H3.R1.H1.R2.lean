@@ -30,7 +30,7 @@ def H1 : Prop :=
     s 0 ≠ s 51 ∧ (∀ x, x∈u ↔ x∈[0,12,48,7,y]) ∧
     (∀ i : Fin 52, (z i).val=col i + 64*layer i)
 
-def H2:Prop :=
+def H2 : Prop :=
   let edge := fun x y:Fin 6→Bool =>
     ∃ i:Fin 6, x i≠y i∧∀ j, j≠i→x j=y j
   ∀ (s:Fin 52→Bool) (q:Fin 52→Fin 6→Bool),
