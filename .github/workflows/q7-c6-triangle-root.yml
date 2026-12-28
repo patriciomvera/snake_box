@@ -1,4 +1,4 @@
-name: Q7 C6 whole triangle root pilot
+name: Q7 C6 whole triangle root corrected pilot
 on:
   push:
     branches: [checkpoint/q7-c6-triangle-whole]
@@ -12,15 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: 213b9c10ce5112ac3b11a927d4a3bdf83e672bc2
+          ref: 1a0dac99de37ba93daf7f9ef1c538af2e5752891
           persist-credentials: false
-          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/H1-pilot-v2
       - name: Exact source and native readiness
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 213b9c10ce5112ac3b11a927d4a3bdf83e672bc2
-          pkg=checkpoints/q7-derived/c6-triangle-whole
+          test "$(git rev-parse HEAD)" = 1a0dac99de37ba93daf7f9ef1c538af2e5752891
+          pkg=checkpoints/q7-derived/c6-triangle-whole/H1-pilot-v2
           (cd "$pkg" && sha256sum --quiet --check SHA256SUMS)
           bash "$pkg/run-triangle-root.sh" --plan c6_triangle_root
           test -x /usr/bin/time
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/q7-triangle-evidence"
-          bash checkpoints/q7-derived/c6-triangle-whole/run-triangle-root.sh --run c6_triangle_root 2>&1 | tee "$RUNNER_TEMP/q7-triangle-evidence/runner.log"
+          bash checkpoints/q7-derived/c6-triangle-whole/H1-pilot-v2/run-triangle-root.sh --run c6_triangle_root 2>&1 | tee "$RUNNER_TEMP/q7-triangle-evidence/runner.log"
       - name: Preserve actual output even on failure
         if: always()
         shell: bash
@@ -58,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: q7-c6-triangle-root-${{ github.run_id }}-${{ github.run_attempt }}
+          name: q7-c6-triangle-root-v2-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
           retention-days: 30
           path: ${{ runner.temp }}/q7-triangle-evidence
