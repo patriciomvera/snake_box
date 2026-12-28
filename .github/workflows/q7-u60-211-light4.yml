@@ -1,0 +1,54 @@
+# Authorized 39 complete measured-light groups, exactly 47 nonduplicate new check targets.
+# Four disjoint standard public warm workers, each 12 GiB/no swap.
+name: Q7 U60a21 211 measured-light groups
+on:
+  push:
+    branches:
+      - checkpoint/u60a21-source-delivery-v1
+    paths:
+      - .github/workflows/q7-u60-211-light4.yml
+permissions:
+  contents: read
+jobs:
+  verify-measured-light-groups:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        worker: [w1, w2, w3, w4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/b89ab75e0e2476560009fcecff665786da186758/checkpoints/q7-derived/u60a21-source-delivery-v2/run-211-light4.sh' -o "$RUNNER_TEMP/run-211-light4.sh"
+          printf '%s  %s\n' '69c9df6822f62012562f679526181dde6f2ba6aed0ba7b6b4668dd1e895e8636' "$RUNNER_TEMP/run-211-light4.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify complete exact subtree with unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-211-light4.sh" "${{ matrix.worker }}" 2>&1 | tee "$RUNNER_TEMP/u60-211-light.log"
+      - name: Preserve complete exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-u60-211-light-${{ matrix.worker }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/u60-211-light.log
+            /tmp/q7-u60-211-light.*/results/u60_*/checked.sha256
+            /tmp/q7-u60-211-light.*/results/u60_*/check.log
+            /tmp/q7-u60-211-light.*/results/u60_*/lint.log
+            /tmp/q7-u60-211-light.*/results/u60_*/verdict.json
+            /tmp/q7-u60-211-light.*/results/u60_*/metrics.txt
+            /tmp/q7-u60-211-light.*/results/u60_*/tests/identifier
+            /tmp/q7-u60-211-light.*/results/u60_*/tests/ancestors.json
+            /tmp/q7-u60-211-light.*/results/u60_*/tests/lint.json
+            /tmp/q7-u60-211-light.*/results/u60_*/tests/lineage.json
