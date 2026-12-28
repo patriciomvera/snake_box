@@ -187,7 +187,7 @@ PY
   if [[ $rc == 0 ]] && (cd "$dest" && sha256sum --quiet -c checked.sha256); then
     echo "Q7_HF_ACCEPTED $key"
   else
-    echo "Q7_HF_UNVERIFIED $key exit=$rc";tail -c 800 "$out/$key.txt";echo;exit "$rc"
+    echo "Q7_HF_UNVERIFIED $key exit=$rc";tail -c 800 "$out/$key.txt";echo;exit 1
   fi
 done
 exit "$result"
