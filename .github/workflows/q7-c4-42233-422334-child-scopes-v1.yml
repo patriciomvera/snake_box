@@ -1,0 +1,244 @@
+# Exact 205 independent children; own genuine final root and outer 42233 join held. Pilot reserved3 absent.
+name: Q7 C4 odd 422334 exact205 independent original child scopes
+on:
+  push:
+    branches:
+      - checkpoint/c4-42233-full-original-route-v1
+    paths:
+      - .github/workflows/q7-c4-42233-422334-child-scopes-v1.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: '422334-child-1-01'
+            package: '422334'
+            groups: 'odd4_delivery4223341 odd4_delivery42233411 odd4_delivery422334111 odd4_delivery4223341111 odd4_delivery42233411111 odd4_delivery42233411112 odd4_delivery42233411113 odd4_delivery4223341112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-1-02'
+            package: '422334'
+            groups: 'odd4_delivery422334112 odd4_delivery42233412 odd4_delivery422334121 odd4_delivery4223341211 odd4_delivery42233412111 odd4_delivery422334121111 odd4_delivery4223341211111 odd4_delivery4223341211112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-1-03'
+            package: '422334'
+            groups: 'odd4_delivery42233412111121 odd4_delivery42233412111122 odd4_delivery4223341211113 odd4_delivery422334121112 odd4_delivery422334121113 odd4_delivery42233412112 odd4_delivery42233412113 odd4_delivery422334122'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-1-04'
+            package: '422334'
+            groups: 'odd4_delivery4223341221 odd4_delivery42233412211 odd4_delivery42233412212 odd4_delivery42233412213 odd4_delivery4223341222'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-01'
+            package: '422334'
+            groups: 'odd4_delivery4223342 odd4_delivery42233421 odd4_delivery422334211 odd4_delivery4223342111 odd4_delivery42233421111 odd4_delivery422334211111 odd4_delivery422334211112 odd4_delivery422334211113'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-02'
+            package: '422334'
+            groups: 'odd4_delivery42233421112 odd4_delivery42233421113 odd4_delivery422334211131 odd4_delivery422334211132 odd4_delivery422334211133 odd4_delivery42233421114 odd4_delivery4223342112 odd4_delivery422334212'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-03'
+            package: '422334'
+            groups: 'odd4_delivery42233422 odd4_delivery422334221 odd4_delivery4223342211 odd4_delivery42233422111 odd4_delivery422334221111 odd4_delivery4223342211111 odd4_delivery42233422111111 odd4_delivery422334221111111'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-04'
+            package: '422334'
+            groups: 'odd4_delivery422334221111112 odd4_delivery422334221111113 odd4_delivery42233422111112 odd4_delivery42233422111113 odd4_delivery4223342211112 odd4_delivery4223342211113 odd4_delivery422334221112 odd4_delivery4223342211121'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-05'
+            package: '422334'
+            groups: 'odd4_delivery4223342211122 odd4_delivery422334221113 odd4_delivery422334221114 odd4_delivery42233422112 odd4_delivery422334221121 odd4_delivery422334221122 odd4_delivery4223342211221 odd4_delivery42233422112211'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-06'
+            package: '422334'
+            groups: 'odd4_delivery42233422112212 odd4_delivery42233422112213 odd4_delivery4223342211222 odd4_delivery4223342211223 odd4_delivery422334221123 odd4_delivery422334221124 odd4_delivery42233422113 odd4_delivery42233422114'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-2-07'
+            package: '422334'
+            groups: 'odd4_delivery422334221141 odd4_delivery422334221142 odd4_delivery422334221143 odd4_delivery4223342212 odd4_delivery422334222'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-01'
+            package: '422334'
+            groups: 'odd4_delivery4223343 odd4_delivery42233431 odd4_delivery422334311 odd4_delivery4223343111 odd4_delivery42233431111 odd4_delivery422334311111 odd4_delivery4223343111111 odd4_delivery4223343111112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-02'
+            package: '422334'
+            groups: 'odd4_delivery42233431111121 odd4_delivery42233431111122 odd4_delivery4223343111113 odd4_delivery422334311112 odd4_delivery422334311113 odd4_delivery422334311114 odd4_delivery42233431112 odd4_delivery422334311121'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-03'
+            package: '422334'
+            groups: 'odd4_delivery422334311122 odd4_delivery4223343111221 odd4_delivery4223343111222 odd4_delivery4223343111223 odd4_delivery422334311123 odd4_delivery422334311124 odd4_delivery42233431113 odd4_delivery4223343112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-04'
+            package: '422334'
+            groups: 'odd4_delivery42233431121 odd4_delivery42233431122 odd4_delivery422334311221 odd4_delivery422334311222 odd4_delivery42233431123 odd4_delivery422334312 odd4_delivery42233432 odd4_delivery422334321'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-05'
+            package: '422334'
+            groups: 'odd4_delivery4223343211 odd4_delivery42233432111 odd4_delivery422334321111 odd4_delivery4223343211111 odd4_delivery42233432111111 odd4_delivery422334321111111 odd4_delivery422334321111112 odd4_delivery42233432111112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-06'
+            package: '422334'
+            groups: 'odd4_delivery42233432111113 odd4_delivery4223343211112 odd4_delivery4223343211113 odd4_delivery4223343211114 odd4_delivery422334321112 odd4_delivery422334321113 odd4_delivery422334321114 odd4_delivery42233432112'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-07'
+            package: '422334'
+            groups: 'odd4_delivery422334321121 odd4_delivery4223343211211 odd4_delivery42233432112111 odd4_delivery42233432112112 odd4_delivery42233432112113 odd4_delivery4223343211212 odd4_delivery4223343211213 odd4_delivery422334321122'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-08'
+            package: '422334'
+            groups: 'odd4_delivery422334321123 odd4_delivery4223343211231 odd4_delivery4223343211232 odd4_delivery4223343211233 odd4_delivery422334321124 odd4_delivery42233432113 odd4_delivery422334321131 odd4_delivery422334321132'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-3-09'
+            package: '422334'
+            groups: 'odd4_delivery422334321133 odd4_delivery42233432114 odd4_delivery4223343212 odd4_delivery422334322'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-01'
+            package: '422334'
+            groups: 'odd4_delivery4223344 odd4_delivery42233441 odd4_delivery422334411 odd4_delivery4223344111 odd4_delivery42233441111 odd4_delivery422334411111 odd4_delivery4223344111111 odd4_delivery42233441111111'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-02'
+            package: '422334'
+            groups: 'odd4_delivery42233441111112 odd4_delivery422334411111121 odd4_delivery4223344111111211 odd4_delivery4223344111111212 odd4_delivery422334411111122 odd4_delivery4223344111111221 odd4_delivery4223344111111222 odd4_delivery422334411111123'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-03'
+            package: '422334'
+            groups: 'odd4_delivery42233441111113 odd4_delivery422334411111131 odd4_delivery422334411111132 odd4_delivery422334411111133 odd4_delivery42233441111114 odd4_delivery4223344111112 odd4_delivery4223344111113 odd4_delivery4223344111114'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-04'
+            package: '422334'
+            groups: 'odd4_delivery422334411112 odd4_delivery4223344111121 odd4_delivery42233441111211 odd4_delivery42233441111212 odd4_delivery42233441111213 odd4_delivery4223344111122 odd4_delivery4223344111123 odd4_delivery422334411113'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-05'
+            package: '422334'
+            groups: 'odd4_delivery422334411114 odd4_delivery42233441112 odd4_delivery42233441113 odd4_delivery42233441114 odd4_delivery422334411141 odd4_delivery4223344111411 odd4_delivery4223344111412 odd4_delivery4223344111413'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-06'
+            package: '422334'
+            groups: 'odd4_delivery422334411142 odd4_delivery422334411143 odd4_delivery4223344112 odd4_delivery422334412 odd4_delivery42233442 odd4_delivery422334421 odd4_delivery4223344211 odd4_delivery42233442111'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+          - batch: '422334-child-4-07'
+            package: '422334'
+            groups: 'odd4_delivery42233442112 odd4_delivery422334421121 odd4_delivery422334421122 odd4_delivery422334421123 odd4_delivery42233442113 odd4_delivery4223344212 odd4_delivery422334422'
+            runner: '50149cdb6c76492d796db569de4320fa569683542579b26ead27634c74e2fe4b'
+            sums: 'd9a2c63e6805336d9175307ba4f89d64511f2f9ea6f23afddea54ce5802b856c'
+            plan: 'f57c9d70aabc18f9668bb618c16a23b900255b8812c8a43dca10b83dbcd68bc9'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact immutable recovery source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42233-complete-route/${{ matrix.package }}
+      - name: Reconstruct exact original OMA checkout entirely offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42233-complete-route/${{ matrix.package }}"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact transport adapter and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42233-complete-route/${{ matrix.package }}"
+          printf '%s  %s\n' '${{ matrix.runner }}' run-local.sh '${{ matrix.sums }}' SHA256SUMS | sha256sum -c -
+          printf '%s  %s\n' '${{ matrix.plan }}' EXACT-PLAN.json | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact independent required child scopes with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          root='${{ matrix.package }}'
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery${root}[1-4]+$ ]] || exit 64; done
+          PLAN_ONLY=1 bash "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42233-complete-route/$root/run-local.sh" 42233 "${groups[@]}"
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42233-complete-route/${{ matrix.package }}"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" 42233 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/42233-422334-child-scopes-v1.log"
+      - name: Preserve complete per-target checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-c4-42233-422334-child-scopes-v1-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/42233-422334-child-scopes-v1.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
