@@ -84,7 +84,20 @@ for r,groups in plan.items():
 assert len(schedule)==71
 resume=dict(workflow='8a736b3be37ccfe39c543576eb209d48287b88c5',run=52190714157,job=161389519265,keys=plan['42422313'][4:])
 assert sha((here/'resume.sh').read_bytes())=='e124056f8b58b6310d11ff3a7332b5aca719ae8b399dcadbb0cef6d053a11254'
-for r,job in [*jobs.items(),('42422313',resume['job'])]:
+final=dict(run=52204401816,job=161433438304,workflow='207eb67418bc2eb0ceb50afda2519a3209504da9',runner_pin='6bead1b241bac0b5e5936fa98436f4cfa7cb95a8',replacements={})
+assert sha((here/'final-four.sh').read_bytes())=='dbdecc07d452314c3a727bdf40c20c7fb6b3ce1796c804cb1b51fe7a089e91fb'
+for r,job in [*jobs.items(),('42422313',resume['job']),('4242231',final['job'])]:
+ if job==final['job']:
+  snapshot=json.loads((here/'parent-4242231.json').read_bytes())
+  assert sha((here/'parent-4242231.json').read_bytes())=='740edcdd455d76b708b683adf4fd877030812193f8234c5562f7a6da61d6ecc8'
+  assert set(snapshot['remaining'])=={k for k in nodes if k.startswith(r) and k not in ev}
+  for k,u in snapshot['remaining'].items():
+   assert nodes[k]['sha256']==u['previous_source'] and not nodes[k]['subgoals']
+   h=sha((here/(k+'.lean')).read_bytes())
+   assert h==u['replacement'] and sha(bytes.fromhex(chain[k[:-1]]+h))==u['replacement_chain']
+   final['replacements'][k]=dict(source_sha256=h,ordered_chain_sha256=u['replacement_chain'])
+   nodes[k]['sha256']=h;schedule[k]=job
+  plan[r]=[prefix+k for k in final['replacements']]
  retry=job==resume['job']
  if retry:
   assert resume['keys']==[g for g in plan[r] if g.removeprefix(prefix) not in ev]
@@ -119,7 +132,7 @@ for r,job in [*jobs.items(),('42422313',resume['job'])]:
   assert b['tests/identifier'].decode().strip()==Path(v['file']).stem
   assert b'Client exit 0' in b['check.log']
   assert k not in ev and schedule[k]==job
-  ev[k]=['warm',resume['run'] if retry else 52179742838,job,sha(b['verdict.json']),sha(b['checked.sha256'])]
+  ev[k]=['warm',final['run'] if job==final['job'] else resume['run'] if retry else 52179742838,job,sha(b['verdict.json']),sha(b['checked.sha256'])]
 
 def children(k):
  return [('' if k=='0' else k)+str(j+1) for j in range(nodes[k]['subgoals'])]
@@ -135,5 +148,5 @@ assert n==len(nodes) and a==len(ev)
 def frontier(k):
  if k not in ev:return [k]
  return [g for c in children(k) for g in frontier(c)]
-print(json.dumps(dict(original='C4.H2.H1',graph_sha256=digest,source_pin=src,checker=pin,supplement=ref,emergency_pin='04dd3487b7604677197bdd980a3e6db960f1a68a',run=52179742838,workflow='1ac95ec5af6f1edd0c61108ffa5f2f71abc0e1a2',jobs=jobs,resume=resume,summary=summary,unresolved_frontier=frontier('0'),evidence=ev),sort_keys=True,separators=(',',':')))
+print(json.dumps(dict(original='C4.H2.H1',graph_sha256=digest,source_pin=src,checker=pin,supplement=ref,emergency_pin='04dd3487b7604677197bdd980a3e6db960f1a68a',run=52179742838,workflow='1ac95ec5af6f1edd0c61108ffa5f2f71abc0e1a2',jobs=jobs,resume=resume,summary=summary,final=final,unresolved_frontier=frontier('0'),evidence=ev),sort_keys=True,separators=(',',':')))
 

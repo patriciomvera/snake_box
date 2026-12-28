@@ -54,6 +54,17 @@ cmp regenerated.lean 42422313112.lean
 
 final-four.sh SHA-256 dbdecc07d452314c3a727bdf40c20c7fb6b3ce1796c804cb1b51fe7a089e91fb selects only the four unresolved terminal keys under 4242231. Run with no arguments. The public preparation check `VERIFY_ONLY=1 bash final-four.sh` passed, including comparison against the exact ordered ancestors of all four previous jobs. The worker must be a standard Linux runner under the same 12 GiB cap. Preparation does not establish acceptance. Never dispatch without rechecking current evidence for overlap.
 
-## Parent snapshot
+## Earlier parent snapshot
 
 parent-4242231.json includes the exact raw public verdict bytes for all 43 warm acceptances under 4242231. Decode rawVerdictBase64 and verify verdictSHA256. It also binds the four exact unresolved terminal source alternatives and ordered chain hashes to the earlier rejection records. Of the 165 obligations, 161 have matching evidence. The largest closed child is 42422311, with 117 nodes including 85 audited successful checker jobs. The largest new subtree with all raw verdicts from this run is 42422312, with 16 of 16 accepted. The full 424221 chain is separately reconciled in closure.json with evidence tiers explicit. The sibling 4242234 has a separate live job and is outside 4242231.
+
+## Recursive 4242231 audit
+
+[Run 52204401816](https://github.com/patriciomvera/snake_box/actions/runs/52204401816) is the one-worker check of the four replacements. The final field of closure.json records the exact source overlay. The previous parent snapshot stays immutable for comparison.
+
+The 85 earlier checker verdicts from run 51948786863 are now recovered in 51948786863-verdicts.json. Each row contains the exact job ID, group and gzip/base64 raw PUBLIC_VERDICT. The job evidence tier in closure.json retains the original references. The stronger audit in recursive-4242231.json verifies the raw verdict bytes for each supported node in the parent, including these 85, and records the exact source and ordered chain hashes. Each internal node requires its own accepted verdict and all children recursively.
+
+```sh
+d=checkpoints/q7-derived/even42422/warm
+python3 "$d/seal.py" 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 | cmp - "$d/recursive-4242231.json"
+```
