@@ -128,7 +128,7 @@ def walk_accepted(k):
  kids=[walk_accepted(c) for c in children(k)]
  n=1+sum(c[0] for c in kids)
  a=int(k in ev)+sum(c[1] for c in kids)
- if k in jobs or len(k)<=7 or k in ('42422311','42422441','42422442','42422443','42422444'):summary[k]=dict(nodes=n,accepted=a,closed=n==a)
+ if k.startswith('4242231') or k in jobs or len(k)<=7 or k in ('42422311','42422441','42422442','42422443','42422444'):summary[k]=dict(nodes=n,accepted=a,closed=n==a)
  return n,a
 n,a=walk_accepted('0')
 assert n==len(nodes) and a==len(ev)

@@ -25,7 +25,7 @@ python3 "$d/reconcile.py" 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 | cmp - "$d/c
 
 Numbered job JSON files retain the public Q7_LINEAGE and Q7_HF receipt fields. The lineage array begins with the candidate hash followed by every ancestor in import order. Each f entry contains byte length, SHA-256, ordered gzip/base64 chunks and chunk count. Join chunks before base64 decoding. The reconciler checks every available file and requires the complete eight-file set plus the acceptance marker, exact verdict, guard, allowed axioms, merged lint and successful client exit for warm evidence. A planned lineage alone earns no credit.
 
-Job 161354086855 exited 137 after starting 42422313112. Its earlier four verdicts remain valid. The optional 42422313112.lean candidate separates two definitional checks using the source's existing splice4 theorem. The first segment ends immediately before a load, and its 1,044 live changed slots are checked by fits4. The second uses carry4 with the same table. The destination theorem, antecedents and all 38,169 resolution operations stay unchanged. Pinned lint passed for SHA-256 b13509b1505ad90026e09133edb6422193153769f3c6e80fb124d4e86def01ac. No kernel or memory verdict is claimed for this alternative. It does not overwrite any scheduled source or enter the accepted graph. Reproduce from the original candidate given by cases.json.
+Job 161354086855 exited 137 after starting 42422313112. Its earlier four verdicts remain valid. The accepted 42422313112.lean candidate separates two definitional checks using the source's existing splice4 theorem. The first segment ends immediately before a load, and its 1,044 live changed slots are checked by fits4. The second uses carry4 with the same table. The destination theorem, antecedents and all 38,169 resolution operations stay unchanged. Pinned lint passed for SHA-256 b13509b1505ad90026e09133edb6422193153769f3c6e80fb124d4e86def01ac. The resumed job accepted it after 433.31 s Lean and 588.87 s total. The replacement is recorded in the overlay, leaving the base graph untouched. Reproduce from the original candidate given by cases.json.
 
 ```sh
 python3 splice.py "$original" 12475e91d4439f204f4d009e5137a294f214a907d6ca8a3f6aa2c3ecf9a8c985 regenerated.lean
@@ -42,3 +42,10 @@ cmp regenerated.lean 42422313112.lean
 |---|---|---|
 | 42422314112 | 88124d6c8a81ac17b37f5894b24f129046e82c87e5062a0c698e3d05a848a2df | 922e87fcfc722da7510e92f25f177dec7d8d431dd46548e4cc4b98532ed28710 |
 | 42422314121 | 282ed0acf8cfc57a86deb0200cec4d22d883fd977c895e99102c546a15b21135 | d76376955b53b4bdf5786a3153f081406f19e8ba35e9afa273c18283fa0a6b1c |
+
+[Job 161389519265](https://github.com/patriciomvera/snake_box/actions/runs/52190714157/job/161389519265) returned ten accepted verdicts including the exact splice4 pilot. It closed 4242231311, 4242231322 and their dependencies. The two remaining 42422313 terminals were killed with exit 137. Their following SHA-256 replacements have target lint only. For 42422313121 the emitter additionally inlines single-use proof terms and locally aliases model projections to fit the cap.
+
+| Key | Original SHA-256 | Alternative SHA-256 |
+|---|---|---|
+| 42422313121 | 108b96441cfb6da4153d769e69420690bb0bb2038aa7eff5ae44ce95f06bad99 | 78624719ffec448088476fa137d7cef2bb1cb1caa53278763de1948caff1f535 |
+| 42422313213 | 5eb2e533cb0f5b261e52bef53ea1465dbd858214bf212034d9e940dade544e32 | f621c31947a962f227a05ab3502bbfef3d3cbf5f07f54207aace260a092c1dbf |

@@ -75,6 +75,23 @@ def cut(s):
  out=out.replace(term,f'(splice4 (n:=217) (p:=fstP) (a:=cutA) (depth:={depth}) (init4 good) fstOK) p{z} ok{z}')
  if len(out.encode())>524288:
   out=re.sub(r'(?m)^  have (Z\d+) := \((m\.\w+ .* \(by decide\))\)$',lambda m:'  have '+m[1]+':='+m[2].replace(', ',','),out)
+ if len(out.encode())>524288:
+  import collections
+  cnt=collections.Counter(re.findall(r'\bZ\d+',out))
+  ins={}
+  def short(m):
+   if cnt[m[1]]!=2:return m[0]
+   ins[m[1]]='('+m[2]+')'
+   return ''
+  out=re.sub(r'(?m)^  have (Z\d+):=(m\.\w+ .* \(by decide\))\n',short,out)
+  out=re.sub(r'\bZ\d+',lambda m:ins.get(m[0],m[0]),out)
+  a,b=out.split('  have m := witness.model cut\n')
+  binds=''
+  for rule,alias in [('upC','zu'),('poolC','zp'),('lowC','zl'),('bitC','zb')]:
+   assert not re.search(r'\b'+alias+r'\b',b)
+   binds+='  have '+alias+' := m.'+rule+'\n'
+   b=b.replace('m.'+rule+' ',alias+' ')
+  out=a+'  have m := witness.model cut\n'+binds+b
  print(len(out.encode()),len(table),i,len(h),l)
  return out
 
