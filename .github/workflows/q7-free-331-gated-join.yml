@@ -1,0 +1,82 @@
+name: Q7 root331 gated join after both complete actual child trees
+on:
+  push:
+    branches: [checkpoint/q7-free-331-gated-join]
+    paths: [".github/workflows/q7-free-331-gated-join.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: ["331-gated"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout exact activation driver and gated selector
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout one immutable exact public proof source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 89832177225076df722182f2b11dc41376ad97cd
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify complete source package and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 89832177225076df722182f2b11dc41376ad97cd
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          echo 'b31903a21a461625245b901e5b0c953ef7ad9da8019bfd663a9aae0ee2627879  source-pack/pkg/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          echo '0311815161afca77d407b31fbb3e38f289ff86d68ee1c895c36edac43c846c20  control/activation/verify-gate.sh' | sha256sum -c -
+          echo '9b43d52c718050454415ad20fcf627912fb5686d7d24c1e43351abd9a1b16f91  control/activation/GATE-PREREQUISITES.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7-331-gate"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm OMA checker, each actual candidate independently 12GiB
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$GITHUB_WORKSPACE/control/activation/verify-gate.sh" "$GITHUB_WORKSPACE/source-pack/pkg" "$WORK" "$SHARD" "$GITHUB_WORKSPACE/control/activation/GATE-PREREQUISITES.json"
+      - name: Persist every exact per-candidate raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-331-gate-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-331-gate/*.log
+            ${{ runner.temp }}/q7-331-gate/keys.txt
+            ${{ runner.temp }}/q7-331-gate/receipts/*/*.log
+            ${{ runner.temp }}/q7-331-gate/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-331-gate/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-331-gate/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-331-gate/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-331-gate/receipts/*/tests/candidate
+            source-pack/pkg/SOURCE-PACK-INDEX.json
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            control/activation/GATE-PREREQUISITES.json
