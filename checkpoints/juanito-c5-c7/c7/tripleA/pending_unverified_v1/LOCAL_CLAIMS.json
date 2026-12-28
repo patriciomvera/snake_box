@@ -70,31 +70,22 @@
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3.R1.H1",
     "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H4.R1.H3"
   ],
-  "local_active": {
+  "local_active": null,
+  "local_active_or_reserved": [],
+  "available_for_kai": 225,
+  "updated_at_utc": "2026-12-28T16:16:13.526Z",
+  "last_closure": {
     "leaf_id": "tripa_0044",
     "leaf_index": 44,
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2",
-    "cert_dir": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0044",
-    "split": "3-way on v60 (heavy=F) + v32",
-    "claimed_at_utc": "2026-12-28T16:01:05.677Z"
-  },
-  "local_active_or_reserved": [
-    "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2"
-  ],
-  "available_for_kai": 225,
-  "updated_at_utc": "2026-12-28T16:01:05.677Z",
-  "last_closure": {
-    "leaf_id": "tripa_0101",
-    "leaf_index": 101,
-    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2",
-    "method": "collective_cert_0101 (3-way on v22 (heavy=T) + v90)",
-    "source_commit": "af0bd3878b740976e9433bbdf39d6a65e9299924",
+    "method": "collective_cert_0044 (3-way on v60 (heavy=F) + v32)",
+    "source_commit": "aa0f8c87e16d7bf3f04005a3769ef5e0751f8377",
     "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
-    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0101/receipts/TRIPA_0101_CLOSURE.json",
-    "closed_at_utc": "2026-12-28T16:00:44.083Z"
+    "closure_record": "checkpoints/juanito-c5-c7/c7/tripleA/collective_cert_0044/receipts/TRIPA_0044_CLOSURE.json",
+    "closed_at_utc": "2026-12-28T16:16:13.490Z"
   },
   "excluded_kai_hf_priority8": {
-    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 12:44 CLT per t394u)",
+    "owner": "Kai (HF 32GB & CPU XL exclusive, updated 2026-12-28 13:03 CLT per t395u)",
     "closed_by_kai": [
       "tripa_0052",
       "tripa_0164",
@@ -114,27 +105,46 @@
       "tripa_0154",
       "tripa_0036",
       "tripa_0042",
-      "tripa_0007"
+      "tripa_0007",
+      "tripa_0070",
+      "tripa_0071",
+      "tripa_0073",
+      "tripa_0076"
     ],
     "kai_h1h1h4_prep_commit": "681be0cf37ece01874e0893326c6fb6425848d5e",
     "released_to_juanito": [
       "tripa_0063 (CLOSED)",
-      "tripa_0101 (staged ready)",
-      "tripa_0044 (staged ready)"
+      "tripa_0101 (CLOSED)",
+      "tripa_0044 (CLOSED)"
     ],
-    "policy": "DO NOT run, reserve, or dispatch any closed_by_kai or kai_active_hf_and_cpuxl target locally or on Actions."
+    "policy": "DO NOT run, reserve, or dispatch any closed_by_kai or kai_active_hf_and_cpuxl target locally or on Actions.",
+    "kai_exclusive_h2_h1_h2": {
+      "leaf_ids": [
+        "tripa_0070",
+        "tripa_0071",
+        "tripa_0073",
+        "tripa_0076"
+      ],
+      "tripa_0076_repair_commit": "3e5b3bc399b6c58e064542098a3a98cfc3f8d4df"
+    },
+    "excluded_already_sealed": [
+      {
+        "leaf_id": "tripa_0119",
+        "branch": "H2.H3.H1",
+        "sealed_commit": "cff603f25"
+      }
+    ]
   },
   "available_for_kai_collective_packages": {
     "manifest_path": "checkpoints/juanito-c5-c7/c7/tripleA/KAI_AVAILABLE_COLLECTIVE_MANIFEST.json",
     "status": "AVAILABLE_FOR_KAI",
     "leaf_ids": [
-      "tripa_0005",
-      "tripa_0178",
-      "tripa_0154",
-      "tripa_0118",
-      "tripa_0226"
+      "tripa_0083",
+      "tripa_0099",
+      "tripa_0116"
     ],
-    "count": 5,
-    "updated_at_utc": "2026-12-28T13:43:12.205Z"
+    "count": 3,
+    "policy": "Do not run locally without coordinating with Kai",
+    "updated_at_utc": "2026-12-28T16:16:13.526Z"
   }
 }
