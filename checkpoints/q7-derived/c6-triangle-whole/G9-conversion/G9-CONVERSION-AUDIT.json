@@ -1,0 +1,22 @@
+{
+  "status": "G9 source-only exact archived conversion completed in memory; downstream writer intentionally stopped at 180MiB disk gate, no new proof accepted, no rerun G9 local",
+  "input_archive_sha256": "4c1bd18f6fcac5ad68e4126e7d268c2dc157143c215c0c4678e18afb8d6aa131",
+  "source_module_archive_sha256": "afd6bac87067dd07d5e46fc02a9d60b4cce654c1e8cb9f5f4dbe038fb2b29494",
+  "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+  "physical_statement_sha256": "aa53cbbd69a388abbc1d1b6d4e982b1ea8aeed462a46a270e892710ebacb6094",
+  "physical_statement": "\u2200 (z : Fin 52 \u2192 Bool \u00d7 Fin 64) (w d : List Nat), (Function.Injective z\u2227\n (\u2200 i j, ((z i).1=(z j).1\u2227 [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val))\u2228\n ((z i).1\u2260(z j).1\u2227 (z i).2=(z j).2)\u2194i.val+1=j.val\u2228 j.val+1=i.val)\u2227\n (z 0).1=(z 51).1\u2227 w.Nodup\u2227 d.Nodup\u2227 w.length=46\u2227 d.length=6\u2227\n (\u2200 x,x \u2208 w\u2194\u2203 i,(z i).2.val=x)\u2227\n (\u2200 x,x \u2208 d\u2194\u2203 i j : Fin 52,i.val+1=j.val\u2227 (z i).2.val=x\u2227 (z j).2.val=x\u2227 (z i).1\u2260(z j).1)\u2227\n (\u2200 x \u2208 d,w.countP (fun y => [1,2,4,8,16,32].contains (x ^^^ y))\u22642)\u2227\n (\u2200 b : Bool, ((List.range 64).filter fun x => !w.contains x).countP\n   (fun x => (((List.range 6).countP x.testBit % 2 == 1) == b)) = 9)\u2227 ([0,40,48,9] : List Nat) \u2286 d\u2227 (\u2203 q \u2208 ([(17,24),(17,57),(24,55),(31,55)] : List (Nat \u00d7 Nat)), d.Perm ([0,40,48,9]++[q.1,q.2]))) \u2192 False",
+  "converter_sha256": "f03c9effe905a714fd3d6a0c6340a1ec582e0062a15171b25bb4a044b33b0250",
+  "emitter_sha256": "b811aaac442367af1f4454125a2992fa385b6e667bf677aa379f439821916ed5",
+  "cnf_sha256": "d00a9c8c52ffae7f895c9f22e61e1061b5ebdb0fa4f94908d713433f57ec9c5b",
+  "lrat_sha256": "c9f94ac02aa2d567564f028699bdf8ab0afe49d63f16a2cb1b9935def2321673",
+  "exact_ops": 682183,
+  "exact_roots": 3197,
+  "unique_pivots": true,
+  "goal_empty": true,
+  "root_mask_sha256": "b988ee0373308582a51dd450af6e3a18a7ce014f5fe0c49fbb3ff7725a43eb4d",
+  "dag_sha256": "b6c127e5d10605dc75d4578c20a1eae9d5d74ba8b960d8981387cde5b48072ed",
+  "cap": 1,
+  "exact_root_descriptor_match": true,
+  "prior_verified_local": "be3bee47b5dc0a91a3ebe8dbe1f2b68775501d98",
+  "disk_gate_MiB": 180
+}
