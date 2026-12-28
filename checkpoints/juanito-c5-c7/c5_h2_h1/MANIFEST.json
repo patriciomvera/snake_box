@@ -187,7 +187,7 @@
   }
  },
  "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
- "updated_at_clt": "2026-12-28 18:11 CLT",
+ "updated_at_clt": "2026-12-28 18:17 CLT",
  "h1_3way_children": {
   "h1_R1_H1_v1": {
    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
@@ -336,7 +336,36 @@
      "Classical.choice"
     ]
    },
-   "staging_note": "Ancestor reductions staged from an overlay: accepted F61.R1, F61.R1.H1.R1, ZH5.R1 plus the indexed-bank RootBank/bool reductions. The original 4-way reductions share file names with the indexed RootBanks (e.g. ...H2.R1.H1.R1.H2.R1) but differ in content, so the overlay selects the indexed-bank versions."
+   "staging_note": "Ancestor reductions staged from an overlay: accepted F61.R1, F61.R1.H1.R1, ZH5.R1 plus the indexed-bank RootBank/bool reductions. The original 4-way reductions share file names with the indexed RootBanks (e.g. ...H2.R1.H1.R1.H2.R1) but differ in content, so the overlay selects the indexed-bank versions.",
+   "ib_f61_H1R1H2_h1": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1",
+    "kind": "proof",
+    "bytes": 285454,
+    "sha256": "8ee1483527461cf2556080545cefff6b08e4c12e2b567b20677d50590eb0b3d3",
+    "elapsed_sec": 75.5,
+    "peak_tree_rss_mib": 7758.7,
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "axioms": [],
+    "diagnosis": "Line 5695: `have lt : x < 64 := by simp at hx; omega; exact Carries.port (has x hx) lt h` inside `have incl`. omega closes x<64, so the following `exact Carries.port ...` raises \"No goals to be solved\"; incl is left unsolved (goal x in u). Binders were introduced correctly (_seen is the let binder), so this is not a binder problem. Fix candidate: `(have lt : x < 64 := by simp at hx; omega); exact Carries.port (has x hx) lt h`. Not applied yet."
+   },
+   "ib_f61_H1R1H2_leaf_H2H1": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+    "kind": "proof",
+    "bytes": 183309,
+    "sha256": "7d197489d7a63673ec9968f2cb79f4d3aa1b2558f1dd184f2e6a617c8cda5665",
+    "elapsed_sec": 281.09,
+    "peak_tree_rss_mib": 10533.4,
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "diagnosis": "Shared ReplayFast library defect in emitted Store4 leaves: lines 130/139 call Replay.correct but namespace Replay (Sat/merge/correct) is not included; good4_build4 (lines 300-303) splits get4 ifs in the wrong shape (type mismatch, split failed); line 357 simp_all max steps. OMA.solution depends on sorryAx. Static scan: 50/50 F61 and 36/36 ZH5 emitted Store4 files reference Replay.correct without namespace Replay. Lint does not elaborate, so lint PASS did not catch this."
+   }
   }
  },
  "kai_reference_audit_2026_12_28": {
