@@ -1,0 +1,55 @@
+name: Q7 TripleB H1.H3 immediate-use projected pilot (three exact)
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h1h3
+    paths:
+      - .github/workflows/q7-tripb-fourth-immediate-use-pilot.yml
+permissions:
+  contents: read
+jobs:
+  verify-fourth-immediate-use-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: [tripb_fourth_pilot]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/8992daa5caa00a7b996e1f256222492609190de4/checkpoints/q7-tripleb-delivery/fourth-major-h1h3/run-warm.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' '36e1e3dc480e853dcdcd24e0eb3290822a682e4bccfb2d6738cf1da9a2f57859' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in tripb_fourth_pilot) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-fourth-immediate-use-pilot.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tripb-fourth-immediate-use-pilot-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-fourth-immediate-use-pilot.log
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/checked.sha256
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/check.log
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/lint.log
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/verdict.json
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/metrics.txt
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/tests/identifier
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/tests/ancestors.json
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/tests/lint.json
+            /tmp/q7-tripb-fourth.*/results/tripb_fourth_pilot_*/tests/lineage.json
