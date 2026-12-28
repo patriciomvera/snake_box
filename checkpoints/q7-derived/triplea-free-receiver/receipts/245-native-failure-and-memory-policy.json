@@ -1,0 +1,69 @@
+{
+  "schema": "q7-tripa-245-native-retry-failure-v1",
+  "run": 52208704432,
+  "job": 161447203659,
+  "source_sha256": "2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791",
+  "plan": "f3e19b165c38376bd616f1073782702125f02d5c",
+  "runner": "1381f6adc31f5e8c13ef4df35b580b40831fa868",
+  "actual_log": [
+    "2026-12-28T02:20:16.3148534Z Q7_A_LINEAGE tripa_0245 2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791 76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89 cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721 244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892 0162133dd98f9d5f7c18acf3afdb202f24af2689429ae3dab20abb3654cc99e8 8ce9df29ff9fa22fb0dbcb7f599c419a512eef063f5352fbf07d9d53c576adff 68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc 126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0 7e5ae910e994ca30c4071b76f1a0f8940374331e9d2a4ca417e57a031dd57fc9 60757dfc0a2026ee518116b6231cd2cdc2a18b9386477f007bcf677fd58cd1ab 5ea33aa9c28b2351a27b7f53fd0607800fc7cc827ce3b7458aea48660c0c86e1",
+    "2026-12-28T02:20:16.3344779Z Q7_NATIVE_HOST run=52208704432 runner=GitHub Actions 1000009811 host=runnervmdxvd2 fs=/dev/nvme0n1p1:ext4 available_kib=15501032",
+    "2026-12-28T02:27:25.1288407Z Q7_NATIVE_CACHE_HEALTH {\"mathlib_rev\": \"0df444a360eaa60ab8c11dca51a86af692955474\", \"bytes\": 68847288, \"files\": 26, \"elapsed_sec\": 0.12190902999998343, \"mib_per_sec\": 538.5810248825139, \"sample_sha256\": \"8d5d3f8be52c89f6b57aa9752581308ba83a040133daae6c3bb220d57c004359\"}",
+    "2026-12-28T02:27:35.9060792Z Q7_A_BEGIN tripa_0245 Mon Dec 28 02:27:35 UTC 2026",
+    "2026-12-28T02:35:27.5230502Z /home/runner/work/_temp/226a6c07-c3cf-4b54-ae5c-53bda18fcd6c.sh: line 3:  1992 Killed                  sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid=\"$(id -u)\" --gid=\"$(id -g)\" -- env HOME=\"$HOME\" PATH=\"$PATH\" GITHUB_RUN_ID=\"$GITHUB_RUN_ID\" RUNNER_NAME=\"$RUNNER_NAME\" bash \"$RUNNER_TEMP/triplea-run.sh\" --run \"$RUNNER_TEMP/triplea-plan.json\" '80d563f58e0c21a5593cd42a9756b58c7a8f4bc8ef362ba21de0554d7b1067d0' \"$Q7_SHARD\" 2>&1",
+    "2026-12-28T02:35:27.5268911Z ##[error]Process completed with exit code 137."
+  ],
+  "artifact": {
+    "artifact_id": 18016181613,
+    "artifact_sha256": "81b8e8cc8bf96bddb11deae15406a3acb0799c7d75ae508d4726c55043a09c5c",
+    "artifact_bytes": 12658,
+    "results": {
+      "tripa_0245/lint.log": {
+        "sha256": "f945ed3c00b5c156b3d95df18c5d6a7efa82e458d4b753bef5dc7e0cbdeefd79",
+        "bytes": 2246,
+        "text": "Official repository base 26b4f6bc54ca49aa93a9f51111849daac01d9519\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean 76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean 244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean 0162133dd98f9d5f7c18acf3afdb202f24af2689429ae3dab20abb3654cc99e8\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean 8ce9df29ff9fa22fb0dbcb7f599c419a512eef063f5352fbf07d9d53c576adff\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean 68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean 126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean 7e5ae910e994ca30c4071b76f1a0f8940374331e9d2a4ca417e57a031dd57fc9\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.lean 60757dfc0a2026ee518116b6231cd2cdc2a18b9386477f007bcf677fd58cd1ab\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean 5ea33aa9c28b2351a27b7f53fd0607800fc7cc827ce3b7458aea48660c0c86e1\ncheck times: lint=0.42 total=0.42\nOfficial lint and staged ancestry passed proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\n"
+      },
+      "tripa_0245/check.log": {
+        "sha256": "1c738cc13eee2b39f66b03cdc8e11ad0c52f561f0146b2033e35cf481b4de4fd",
+        "bytes": 91,
+        "text": "oma: compiling without a sandbox (bubblewrap not available); merged files are linted first\n"
+      },
+      "tripa_0245/metrics.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "text": ""
+      },
+      "tripa_0245/tests/ancestors.json": {
+        "sha256": "7a749cadec799bd2b83845636a20008f2d3cbe9b463ca9c982f6a07e5797fdbc",
+        "bytes": 1585,
+        "text": "{\"ok\": true, \"checked\": [\"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1.lean\"], \"errors\": []}\n"
+      },
+      "tripa_0245/tests/identifier": {
+        "sha256": "aeea5ecc639a3fb5e71dd23cb7016b5056df0d83f5e85dd63df218b3406b0864",
+        "bytes": 124,
+        "text": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\n"
+      },
+      "tripa_0245/tests/lineage.json": {
+        "sha256": "c92ee6a96d1ef1e19c5abc58305f97cf0f1cfa86c3727feaebd2b7a0e0162304",
+        "bytes": 1740,
+        "text": "{\n  \"rev\": \"26b4f6bc54ca49aa93a9f51111849daac01d9519\",\n  \"sha256\": \"2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791\",\n  \"queried\": [\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.lean\"\n  ],\n  \"present\": []\n}\n"
+      },
+      "tripa_0245/tests/lint.json": {
+        "sha256": "b37990a85120c5d32d21b1f21cfaffb39fd5365cc4201b925b61631a3e15bc82",
+        "bytes": 985,
+        "text": "{\"file\": \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\", \"type\": \"step\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1.H3\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1\"}\n"
+      },
+      "tripa_0245.txt": {
+        "sha256": "81813e902f1e878261d8d6fec5adab8cf4a4db50fa48639c8df68f86e8c6e3f6",
+        "bytes": 2337,
+        "text": "Official repository base 26b4f6bc54ca49aa93a9f51111849daac01d9519\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean 76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean 244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean 0162133dd98f9d5f7c18acf3afdb202f24af2689429ae3dab20abb3654cc99e8\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean 8ce9df29ff9fa22fb0dbcb7f599c419a512eef063f5352fbf07d9d53c576adff\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean 68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean 126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean 7e5ae910e994ca30c4071b76f1a0f8940374331e9d2a4ca417e57a031dd57fc9\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.lean 60757dfc0a2026ee518116b6231cd2cdc2a18b9386477f007bcf677fd58cd1ab\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean 5ea33aa9c28b2351a27b7f53fd0607800fc7cc827ce3b7458aea48660c0c86e1\ncheck times: lint=0.42 total=0.42\nOfficial lint and staged ancestry passed proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\noma: compiling without a sandbox (bubblewrap not available); merged files are linted first\n"
+      }
+    }
+  },
+  "official_memory_policy": {
+    "ref": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+    "batch": "tools/batch_check.sh:590-598 default CHECK_MEM_ALONE 13G, 6G shared; check-proof.yml uses same16GB runner uncapped",
+    "checker": "tools/check.sh:291 timeout1800 lake env lean, no hard 12GiB cap. External wrapper12GiB."
+  },
+  "status": "Actual native filesystem and cache health passed; exact source lint and ordered ancestry passed; external cgroup kill137 at12GiB during checker. No Lean theorem verdict. No further repeat on12GiB. A 14GiB cap on this observed host leaves <0.8GiB available headroom; prefer independent 32GiB if authorized."
+}
