@@ -186,5 +186,52 @@
       }
     }
   },
-  "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md"
+  "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
+  "updated_at_clt": "2026-12-28 17:10 CLT",
+  "h1_3way_children": {
+    "h1_R1_H1_v1": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "verdict": "rejected",
+      "reason": "timeout: over 30 minutes",
+      "elapsed_sec": 1807.83,
+      "peak_tree_rss_mib": 7799.6,
+      "sha256": "55fd355f73851a497d525596e6662a97924fc35b33bb4b7d4b969fe071735f79",
+      "diagnosis": "build_h1_3way_fast.py replaced decide +kernel with elaborator decide on nextSlots, 20x capacity cube.countP, and 12x inline fin_cases Iso proofs"
+    },
+    "h1_R1_H1_to_H3_v2_ready": {
+      "generator": "scripts/build_h1_3way_kernel.py",
+      "dir": "proofs_h1_v2/",
+      "fix": "Deduplicated top-level Iso definitions (4/7/13 Isos) + decide +kernel on pure Nat/Bool checks",
+      "lint_26b4f6bc": "3/3 PASS (H1=38915B, H2=40059B, H3=41400B)",
+      "status": "ready to run once active h1_R1_H2/H3 queue exits (never interrupted)"
+    },
+    "h1_R1_H2_v1": {
+      "status": "running (PID 3663806, started 17:08:17 CLT, not interrupted)"
+    },
+    "h1_R1_H3_v1": {
+      "status": "queued behind h1_R1_H2"
+    }
+  },
+  "indexed_bank_v1_store4": {
+    "zh5": {
+      "emitter": "scripts/emit_indexed_bank_c5.py",
+      "rootbanks_emitted_and_linted": 4,
+      "h1_phys_to_bank_emitted_and_linted": 4,
+      "bool_4way_reductions_total": 1146,
+      "leaves_total": 2306,
+      "leaf_size_range_bytes": [
+        49706,
+        272992
+      ],
+      "lint_26b4f6bc_tested": "24/24 PASS (all 4 RootBanks, all 4 H1 proofs, boolreds, min/median/max-step Store4 leaves up to 19984 steps)"
+    },
+    "f61": {
+      "emitter": "scripts/emit_indexed_bank_f61.py",
+      "already_accepted_preserved_untouched": 5,
+      "depth3_rootbanks_emitted_and_linted": 16,
+      "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, H1=451053B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
+      "lint_26b4f6bc_tested": "29/29 PASS (all 16 depth-3 RootBanks + H1.R1.H2 H1 + boolreds + Store4 leaves)",
+      "note_remaining_15_h1": "H1 proofs for the other 15 depth-3 subtrees are 502-846KB monolithic; split H1 2-way by index range [0, N/2) and [N/2, N) to stay <= 425KB each"
+    }
+  }
 }
