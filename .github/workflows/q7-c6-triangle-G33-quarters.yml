@@ -1,0 +1,47 @@
+name: Q7 C6 triangle G33 complete quarters
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G33-quarters.yml']
+permissions:
+  contents: read
+jobs:
+  quarter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [G33_lower_1, G33_lower_2, G33_upper_1, G33_upper_2]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: f8dae7977bd139a4ae782d325971f232ad45649d
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G33-quarter-groups
+      - name: Exact pinned source archive and all quarter selectors
+        shell: bash
+        env:
+          GROUP_KEY: ${{ matrix.group }}
+        run: |
+          python3 'checkpoints/q7-derived/c6-triangle-whole/G33-quarter-groups/unpack.py' "$RUNNER_TEMP/q7-g33-source"
+          cd "$RUNNER_TEMP/q7-g33-source"
+          sha256sum --quiet -c SHA256SUMS
+          bash run-quarter.sh --plan "$GROUP_KEY"
+          test -x /usr/bin/time
+      - name: Complete quarter exact official postorder
+        shell: bash
+        env:
+          GROUP_KEY: ${{ matrix.group }}
+        run: |
+          export Q7_RECEIPTS_DIR="$RUNNER_TEMP/q7-g33-receipts"
+          mkdir -p "$Q7_RECEIPTS_DIR"
+          bash "$RUNNER_TEMP/q7-g33-source/run-quarter.sh" --run "$GROUP_KEY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-triangle-G33-quarter-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-g33-receipts/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,51 @@
+name: Q7 C6 triangle G25 genuine halves
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G25-halves.yml']
+permissions:
+  contents: read
+jobs:
+  half:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: [G25_lower_half, G25_upper_half]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: d240a68d1401b56c8d7f1bedb84f3949eeb73f9b
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G25-halves-dormant
+      - name: Exact pinned candidate preflight
+        env:
+          CASE_KEY: ${{ matrix.key }}
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-halves-dormant'
+          sha256sum --quiet -c SHA256SUMS
+          bash run-G25-halves.sh --plan "$CASE_KEY"
+          test -x /usr/bin/time
+      - name: Exact unchanged official checker
+        env:
+          CASE_KEY: ${{ matrix.key }}
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-halves-dormant/run-G25-halves.sh' --run "$CASE_KEY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-triangle-G25-half-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/check.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/lint.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/identifier
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/ancestors.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/lint.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/lineage.json
+          if-no-files-found: warn
+          retention-days: 30
