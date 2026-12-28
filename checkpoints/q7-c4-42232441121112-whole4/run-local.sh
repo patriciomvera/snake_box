@@ -10,7 +10,7 @@ case "${1:-}" in
   42213|42222|42223|42224|42232|42233|42234|422411|422412|422413|422414) shard=$1; shift ;;
   *) exit 64;;
 esac
-(( $#==1 )) || exit 64
+(( $#==3 )) || exit 64
 declare -A keep=()
 assigned=()
 for k; do
@@ -20,7 +20,7 @@ for k; do
  assigned+=("$k")
 done
 keys=("${assigned[@]/#/odd4_delivery}")
-[[ "${keys[*]}" == "odd4_delivery422324411211132" ]] || exit 64
+[[ "${keys[*]}" == "odd4_delivery4223244112111332 odd4_delivery42232441121113321 odd4_delivery42232441121113322" ]] || exit 64
 printf 'Q7_PLAN %s %s\n' "$shard" "${keys[*]}"
 if [[ ${PLAN_ONLY:-0} == 1 ]]; then exit 0; fi
 work=$(mktemp -d /tmp/q7-odd422.XXXXXXXX)
