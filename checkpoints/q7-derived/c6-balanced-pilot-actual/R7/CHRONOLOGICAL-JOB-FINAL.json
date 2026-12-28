@@ -1,0 +1,22 @@
+{
+  "id": "6b329f8786e388ed32e66f7a",
+  "flavor": "cpu-upgrade",
+  "createdAt": "2026-12-28T17:42:31.422Z",
+  "finishedAt": "2026-12-28T18:21:56.330Z",
+  "timeoutSeconds": 3600,
+  "status": {
+    "stage": "ERROR",
+    "message": "Job failed with exit code: 137. Reason: OOMKilled"
+  },
+  "labels": {
+    "project": "q7",
+    "scope": "c6-r7-balanced-pilot",
+    "shard": "chronological",
+    "pin": "b9690a4d"
+  },
+  "command": [
+    "/bin/bash",
+    "-lc",
+    "set -euo pipefail; git clone -q --depth 1 --branch checkpoint/q7-c6-r7-balanced-first-pilots https://github.com/patriciomvera/snake_box.git /tmp/c6pilot; cd /tmp/c6pilot; test \"$(git rev-parse HEAD)\" = b9690a4d2d7b9711b59b954d6fd014b66b05e34f; cd checkpoints/q7-derived/c6-r7-balanced-first-pilots; printf '%s  %s\\n' 213c05d9f0ffa6c08c75fa46ee10615acf9963e0cc022ec9c46d8def0a70ab87 SHA256SUMS | sha256sum -c -; bash run-exact-pilot.sh --run chronological"
+  ]
+}
