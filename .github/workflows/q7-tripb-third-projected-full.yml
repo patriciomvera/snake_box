@@ -33,7 +33,7 @@ jobs:
           Q7_BATCH: ${{ matrix.batch }}
         run: |
           set -euo pipefail
-          case "$Q7_BATCH" in tripb_third_01|tripb_third_02|tripb_third_03|tripb_third_04|tripb_third_05|tripb_third_06|tripb_third_07|tripb_third_08|tripb_third_09|tripb_third_10|tripb_third_11|tripb_third_12|tripb_third_13;; *) exit 64;; esac
+          case "$Q7_BATCH" in tripb_third_01|tripb_third_02|tripb_third_03|tripb_third_04|tripb_third_05|tripb_third_06|tripb_third_07|tripb_third_08|tripb_third_09|tripb_third_10|tripb_third_11|tripb_third_12|tripb_third_13) ;; *) exit 64;; esac
           sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-third-projected-full.log"
       - name: Preserve exact per-target evidence
         if: always()
