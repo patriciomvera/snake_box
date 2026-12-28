@@ -1,0 +1,69 @@
+name: Q7 U20a25 exact new-only V6 and genuine inherited range root
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-v6-and-inherited-root-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-child:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - key: newonly_v6
+            work: q7-u25-newonly-v6
+            path: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-appendonly-bounded-v6-source-only/standard-newonly-stage
+            manifest: 48da786c9e703f8905a0ec04727e88ec2a0e5ad86640e8957948342ae3e9b138
+          - key: inherited_range_root
+            work: q7-u25-inherited-range-root
+            path: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-range-root-stage
+            manifest: 3f3b7f9a37f1ed57cc5bc4e88d5cb2c1510c44c61f181a2320dd06e9ea4e8b08
+    name: ${{ matrix.key }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 24669e999a1d56149f9510569e438a14ae657cb0
+          path: child-pack
+          sparse-checkout: ${{ matrix.path }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify and run one exact authorized child, unchanged pinned checker
+        shell: bash
+        timeout-minutes: 110
+        env:
+          PKG: ${{ matrix.path }}
+          MANIFEST: ${{ matrix.manifest }}
+          KEY: ${{ matrix.key }}
+        run: |
+          set -euo pipefail
+          test "$(git -C child-pack rev-parse HEAD)" = 24669e999a1d56149f9510569e438a14ae657cb0
+          cd "child-pack/$PKG"
+          printf '%s  %s\n' "$MANIFEST" SHA256SUMS | sha256sum -c -
+          python -c 'import json,os;assert list(json.load(open("cases.json")))==[os.environ["KEY"]]'
+          bash run-exact.sh --plan
+          bash run-exact.sh --run
+      - name: Preserve exact raw scoped verdict
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/${{ matrix.work }}/check.log
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/verdict.json
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/check.log
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/lint.log
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/checked.sha256
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/tests/*.json
+            ${{ runner.temp }}/${{ matrix.work }}/run/result.*/${{ matrix.key }}/tests/identifier
+            child-pack/${{ matrix.path }}/SHA256SUMS
+            child-pack/${{ matrix.path }}/cases.json
+            child-pack/${{ matrix.path }}/PARENTS.json
