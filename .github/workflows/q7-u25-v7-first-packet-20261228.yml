@@ -1,0 +1,50 @@
+name: Q7 U20a25 V7 exact first bounded RUP packet
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-v7-first-packet-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-v7-packet:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 59968ece83feb0461d0bc349472a5e5f2f2d9f1f
+          path: root-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/first-packet-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify and run sole bounded first packet, unchanged pinned checker
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C root-pack rev-parse HEAD)" = 59968ece83feb0461d0bc349472a5e5f2f2d9f1f
+          cd root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/first-packet-stage
+          printf '%s  %s\n' fbe4cf904962516c3f13d392d934925587dae9136004a8c780e78faeb714c9a5 SHA256SUMS | sha256sum -c -
+          bash run-exact.sh --plan
+          bash run-exact.sh --run
+      - name: Preserve exact packet verdict and checks
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-v7-first-packet-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-v7-first-packet/check.log
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/verdict.json
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/check.log
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/lint.log
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/checked.sha256
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/tests/*.json
+            ${{ runner.temp }}/q7-u25-v7-first-packet/run/result.*/v7_first_packet/tests/identifier
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/first-packet-stage/SHA256SUMS
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/first-packet-stage/cases.json
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/first-packet-stage/PARENTS.json
