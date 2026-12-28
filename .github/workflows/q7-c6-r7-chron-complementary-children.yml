@@ -1,0 +1,62 @@
+name: Q7 C6 R7 exact complementary child terminals
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-chron-complementary-children-active"]
+    paths: [".github/workflows/q7-c6-r7-chron-complementary-children.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-complementary-children-exact-ebe8ebd9
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [old, new]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: b26f9995961f69990434159ff7f7f250b1edeeac
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-chron-complementary-children
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == old || "$SCOPE" == new ]]
+          test "$(git -C source rev-parse HEAD)" = b26f9995961f69990434159ff7f7f250b1edeeac
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-chron-complementary-children"
+          mkdir -p "$RUNNER_TEMP/q7-c6-split-child-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 9256b99f36e72fdddd75320e3b8e28a16d390a029d2433ee02b8e0395285b1c6 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 4734e5dbe285798be8117c088f9e17c7113ae1d620c991fd14bfbb8979e980bf run-exact-children.sh | sha256sum -c -; bash run-exact-children.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-exact-children.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-split-child-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-split-child-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-split-child-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'old':'r7_complementary_h1','new':'r7_complementary_h2'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-complementary-terminal-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-split-child-evidence
+          if-no-files-found: warn
