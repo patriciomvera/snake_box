@@ -1,0 +1,973 @@
+{
+  "schema": "q7.new-source-derived-certified-cnf.v1",
+  "group": "U20a13",
+  "historical_input": false,
+  "new_lrat_not_generated": true,
+  "solver_invoked": false,
+  "source_commit": "380ce655d7e755c415bd973c3cccb572d789b1cc",
+  "source_files": {
+    "U20a13Closed.lean": {
+      "path": "src/seven/U20a13-Checked/next/Seven/U20a13/U20a13Closed.lean",
+      "git_blob": "deea98f0e72c1e46d66de40b7415755413fb8eee",
+      "sha256": "0c6022719a5a0025fae3478e4410279e03d4acc7b598a317721bc485a2041ddd",
+      "bytes": 476
+    },
+    "U20a13Link.lean": {
+      "path": "src/seven/U20a13-Checked/next/Seven/U20a13/U20a13Link.lean",
+      "git_blob": "7d3c5829152179f0e6be6e5b671eb974cf0dfc5e",
+      "sha256": "36ce78b649907b5d90cd1e328bceacb4804d648d4b3b528978c4d620e1bbf7c2",
+      "bytes": 452395
+    },
+    "U20a13Refutation.lean": {
+      "path": "src/seven/U20a13-Checked/next/Seven/U20a13/U20a13Refutation.lean",
+      "git_blob": "e164d72ecf6c7ca42d94e686efd3dc4ccc85e4c1",
+      "sha256": "e87238fc6d74ac104c3594559da734d3c57559bd20f67ce4dcb4fbb8e09b480d",
+      "bytes": 168
+    },
+    "U20a13Roots.lean": {
+      "path": "src/seven/U20a13-Checked/next/Seven/U20a13/U20a13Roots.lean",
+      "git_blob": "3215309cad9b941793df0272f5326958ca14e1e3",
+      "sha256": "143acb0c46b46ea0a74b9f713e757501737092761af0d0060ef45b6405fee87a",
+      "bytes": 1290159
+    }
+  },
+  "common": {
+    "path": "src/seven/Seven-Coverage-v1/next/Seven/VCommon.lean",
+    "git_blob": "23efafb9fcba907599ea0d52abaec62d5024a199",
+    "sha256": "eaf292f9594d18d4c3d3eb848c5c3aa3a8e380f1818d717cc2b063d4a0a168fe",
+    "valid_definition": "∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)",
+    "mapping": "set bit 2*x positive DIMACS x; 2*x+1 negative DIMACS -x; no variable zero"
+  },
+  "physical_bridge": {
+    "theorem": "Q7.VReach.U20a13Link.linkRoots",
+    "type": "{p : Path} {d t} (h : Physical d t p) (ori : oriented p) (sub : [0, 20, 40, 48, 13] ⊆ d) (fit : Fit [0, 20, 40, 48, 13] [(14, 25), (14, 31), (14, 60), (14, 61), (19, 25), (19, 31), (25, 26), (25, 31), (25, 37), (25, 47), (25, 60), (25, 61), (26, 31), (26, 60), (31, 47), (31, 61), (31, 62)] d) : Roots (plus t p d)",
+    "root_link_terms": 255,
+    "leaf_terms": 128,
+    "leaf_proof_mapping": [
+      {
+        "definition": "RootsLLLLLLL",
+        "theorem": "linkRootsLLLLLLL",
+        "rows": 28,
+        "first": 1,
+        "last": 28
+      },
+      {
+        "definition": "RootsLLLLLLR",
+        "theorem": "linkRootsLLLLLLR",
+        "rows": 28,
+        "first": 29,
+        "last": 56
+      },
+      {
+        "definition": "RootsLLLLLRL",
+        "theorem": "linkRootsLLLLLRL",
+        "rows": 28,
+        "first": 57,
+        "last": 84
+      },
+      {
+        "definition": "RootsLLLLLRR",
+        "theorem": "linkRootsLLLLLRR",
+        "rows": 29,
+        "first": 85,
+        "last": 113
+      },
+      {
+        "definition": "RootsLLLLRLL",
+        "theorem": "linkRootsLLLLRLL",
+        "rows": 28,
+        "first": 114,
+        "last": 141
+      },
+      {
+        "definition": "RootsLLLLRLR",
+        "theorem": "linkRootsLLLLRLR",
+        "rows": 28,
+        "first": 142,
+        "last": 169
+      },
+      {
+        "definition": "RootsLLLLRRL",
+        "theorem": "linkRootsLLLLRRL",
+        "rows": 28,
+        "first": 170,
+        "last": 197
+      },
+      {
+        "definition": "RootsLLLLRRR",
+        "theorem": "linkRootsLLLLRRR",
+        "rows": 29,
+        "first": 198,
+        "last": 226
+      },
+      {
+        "definition": "RootsLLLRLLL",
+        "theorem": "linkRootsLLLRLLL",
+        "rows": 28,
+        "first": 227,
+        "last": 254
+      },
+      {
+        "definition": "RootsLLLRLLR",
+        "theorem": "linkRootsLLLRLLR",
+        "rows": 28,
+        "first": 255,
+        "last": 282
+      },
+      {
+        "definition": "RootsLLLRLRL",
+        "theorem": "linkRootsLLLRLRL",
+        "rows": 28,
+        "first": 283,
+        "last": 310
+      },
+      {
+        "definition": "RootsLLLRLRR",
+        "theorem": "linkRootsLLLRLRR",
+        "rows": 29,
+        "first": 311,
+        "last": 339
+      },
+      {
+        "definition": "RootsLLLRRLL",
+        "theorem": "linkRootsLLLRRLL",
+        "rows": 28,
+        "first": 340,
+        "last": 367
+      },
+      {
+        "definition": "RootsLLLRRLR",
+        "theorem": "linkRootsLLLRRLR",
+        "rows": 29,
+        "first": 368,
+        "last": 396
+      },
+      {
+        "definition": "RootsLLLRRRL",
+        "theorem": "linkRootsLLLRRRL",
+        "rows": 28,
+        "first": 397,
+        "last": 424
+      },
+      {
+        "definition": "RootsLLLRRRR",
+        "theorem": "linkRootsLLLRRRR",
+        "rows": 29,
+        "first": 425,
+        "last": 453
+      },
+      {
+        "definition": "RootsLLRLLLL",
+        "theorem": "linkRootsLLRLLLL",
+        "rows": 28,
+        "first": 454,
+        "last": 481
+      },
+      {
+        "definition": "RootsLLRLLLR",
+        "theorem": "linkRootsLLRLLLR",
+        "rows": 28,
+        "first": 482,
+        "last": 509
+      },
+      {
+        "definition": "RootsLLRLLRL",
+        "theorem": "linkRootsLLRLLRL",
+        "rows": 28,
+        "first": 510,
+        "last": 537
+      },
+      {
+        "definition": "RootsLLRLLRR",
+        "theorem": "linkRootsLLRLLRR",
+        "rows": 29,
+        "first": 538,
+        "last": 566
+      },
+      {
+        "definition": "RootsLLRLRLL",
+        "theorem": "linkRootsLLRLRLL",
+        "rows": 28,
+        "first": 567,
+        "last": 594
+      },
+      {
+        "definition": "RootsLLRLRLR",
+        "theorem": "linkRootsLLRLRLR",
+        "rows": 29,
+        "first": 595,
+        "last": 623
+      },
+      {
+        "definition": "RootsLLRLRRL",
+        "theorem": "linkRootsLLRLRRL",
+        "rows": 28,
+        "first": 624,
+        "last": 651
+      },
+      {
+        "definition": "RootsLLRLRRR",
+        "theorem": "linkRootsLLRLRRR",
+        "rows": 29,
+        "first": 652,
+        "last": 680
+      },
+      {
+        "definition": "RootsLLRRLLL",
+        "theorem": "linkRootsLLRRLLL",
+        "rows": 28,
+        "first": 681,
+        "last": 708
+      },
+      {
+        "definition": "RootsLLRRLLR",
+        "theorem": "linkRootsLLRRLLR",
+        "rows": 28,
+        "first": 709,
+        "last": 736
+      },
+      {
+        "definition": "RootsLLRRLRL",
+        "theorem": "linkRootsLLRRLRL",
+        "rows": 28,
+        "first": 737,
+        "last": 764
+      },
+      {
+        "definition": "RootsLLRRLRR",
+        "theorem": "linkRootsLLRRLRR",
+        "rows": 29,
+        "first": 765,
+        "last": 793
+      },
+      {
+        "definition": "RootsLLRRRLL",
+        "theorem": "linkRootsLLRRRLL",
+        "rows": 28,
+        "first": 794,
+        "last": 821
+      },
+      {
+        "definition": "RootsLLRRRLR",
+        "theorem": "linkRootsLLRRRLR",
+        "rows": 29,
+        "first": 822,
+        "last": 850
+      },
+      {
+        "definition": "RootsLLRRRRL",
+        "theorem": "linkRootsLLRRRRL",
+        "rows": 28,
+        "first": 851,
+        "last": 878
+      },
+      {
+        "definition": "RootsLLRRRRR",
+        "theorem": "linkRootsLLRRRRR",
+        "rows": 29,
+        "first": 879,
+        "last": 907
+      },
+      {
+        "definition": "RootsLRLLLLL",
+        "theorem": "linkRootsLRLLLLL",
+        "rows": 28,
+        "first": 908,
+        "last": 935
+      },
+      {
+        "definition": "RootsLRLLLLR",
+        "theorem": "linkRootsLRLLLLR",
+        "rows": 28,
+        "first": 936,
+        "last": 963
+      },
+      {
+        "definition": "RootsLRLLLRL",
+        "theorem": "linkRootsLRLLLRL",
+        "rows": 28,
+        "first": 964,
+        "last": 991
+      },
+      {
+        "definition": "RootsLRLLLRR",
+        "theorem": "linkRootsLRLLLRR",
+        "rows": 29,
+        "first": 992,
+        "last": 1020
+      },
+      {
+        "definition": "RootsLRLLRLL",
+        "theorem": "linkRootsLRLLRLL",
+        "rows": 28,
+        "first": 1021,
+        "last": 1048
+      },
+      {
+        "definition": "RootsLRLLRLR",
+        "theorem": "linkRootsLRLLRLR",
+        "rows": 28,
+        "first": 1049,
+        "last": 1076
+      },
+      {
+        "definition": "RootsLRLLRRL",
+        "theorem": "linkRootsLRLLRRL",
+        "rows": 28,
+        "first": 1077,
+        "last": 1104
+      },
+      {
+        "definition": "RootsLRLLRRR",
+        "theorem": "linkRootsLRLLRRR",
+        "rows": 29,
+        "first": 1105,
+        "last": 1133
+      },
+      {
+        "definition": "RootsLRLRLLL",
+        "theorem": "linkRootsLRLRLLL",
+        "rows": 28,
+        "first": 1134,
+        "last": 1161
+      },
+      {
+        "definition": "RootsLRLRLLR",
+        "theorem": "linkRootsLRLRLLR",
+        "rows": 28,
+        "first": 1162,
+        "last": 1189
+      },
+      {
+        "definition": "RootsLRLRLRL",
+        "theorem": "linkRootsLRLRLRL",
+        "rows": 28,
+        "first": 1190,
+        "last": 1217
+      },
+      {
+        "definition": "RootsLRLRLRR",
+        "theorem": "linkRootsLRLRLRR",
+        "rows": 29,
+        "first": 1218,
+        "last": 1246
+      },
+      {
+        "definition": "RootsLRLRRLL",
+        "theorem": "linkRootsLRLRRLL",
+        "rows": 28,
+        "first": 1247,
+        "last": 1274
+      },
+      {
+        "definition": "RootsLRLRRLR",
+        "theorem": "linkRootsLRLRRLR",
+        "rows": 29,
+        "first": 1275,
+        "last": 1303
+      },
+      {
+        "definition": "RootsLRLRRRL",
+        "theorem": "linkRootsLRLRRRL",
+        "rows": 28,
+        "first": 1304,
+        "last": 1331
+      },
+      {
+        "definition": "RootsLRLRRRR",
+        "theorem": "linkRootsLRLRRRR",
+        "rows": 29,
+        "first": 1332,
+        "last": 1360
+      },
+      {
+        "definition": "RootsLRRLLLL",
+        "theorem": "linkRootsLRRLLLL",
+        "rows": 28,
+        "first": 1361,
+        "last": 1388
+      },
+      {
+        "definition": "RootsLRRLLLR",
+        "theorem": "linkRootsLRRLLLR",
+        "rows": 28,
+        "first": 1389,
+        "last": 1416
+      },
+      {
+        "definition": "RootsLRRLLRL",
+        "theorem": "linkRootsLRRLLRL",
+        "rows": 28,
+        "first": 1417,
+        "last": 1444
+      },
+      {
+        "definition": "RootsLRRLLRR",
+        "theorem": "linkRootsLRRLLRR",
+        "rows": 29,
+        "first": 1445,
+        "last": 1473
+      },
+      {
+        "definition": "RootsLRRLRLL",
+        "theorem": "linkRootsLRRLRLL",
+        "rows": 28,
+        "first": 1474,
+        "last": 1501
+      },
+      {
+        "definition": "RootsLRRLRLR",
+        "theorem": "linkRootsLRRLRLR",
+        "rows": 29,
+        "first": 1502,
+        "last": 1530
+      },
+      {
+        "definition": "RootsLRRLRRL",
+        "theorem": "linkRootsLRRLRRL",
+        "rows": 28,
+        "first": 1531,
+        "last": 1558
+      },
+      {
+        "definition": "RootsLRRLRRR",
+        "theorem": "linkRootsLRRLRRR",
+        "rows": 29,
+        "first": 1559,
+        "last": 1587
+      },
+      {
+        "definition": "RootsLRRRLLL",
+        "theorem": "linkRootsLRRRLLL",
+        "rows": 28,
+        "first": 1588,
+        "last": 1615
+      },
+      {
+        "definition": "RootsLRRRLLR",
+        "theorem": "linkRootsLRRRLLR",
+        "rows": 28,
+        "first": 1616,
+        "last": 1643
+      },
+      {
+        "definition": "RootsLRRRLRL",
+        "theorem": "linkRootsLRRRLRL",
+        "rows": 28,
+        "first": 1644,
+        "last": 1671
+      },
+      {
+        "definition": "RootsLRRRLRR",
+        "theorem": "linkRootsLRRRLRR",
+        "rows": 29,
+        "first": 1672,
+        "last": 1700
+      },
+      {
+        "definition": "RootsLRRRRLL",
+        "theorem": "linkRootsLRRRRLL",
+        "rows": 28,
+        "first": 1701,
+        "last": 1728
+      },
+      {
+        "definition": "RootsLRRRRLR",
+        "theorem": "linkRootsLRRRRLR",
+        "rows": 29,
+        "first": 1729,
+        "last": 1757
+      },
+      {
+        "definition": "RootsLRRRRRL",
+        "theorem": "linkRootsLRRRRRL",
+        "rows": 28,
+        "first": 1758,
+        "last": 1785
+      },
+      {
+        "definition": "RootsLRRRRRR",
+        "theorem": "linkRootsLRRRRRR",
+        "rows": 29,
+        "first": 1786,
+        "last": 1814
+      },
+      {
+        "definition": "RootsRLLLLLL",
+        "theorem": "linkRootsRLLLLLL",
+        "rows": 28,
+        "first": 1815,
+        "last": 1842
+      },
+      {
+        "definition": "RootsRLLLLLR",
+        "theorem": "linkRootsRLLLLLR",
+        "rows": 28,
+        "first": 1843,
+        "last": 1870
+      },
+      {
+        "definition": "RootsRLLLLRL",
+        "theorem": "linkRootsRLLLLRL",
+        "rows": 28,
+        "first": 1871,
+        "last": 1898
+      },
+      {
+        "definition": "RootsRLLLLRR",
+        "theorem": "linkRootsRLLLLRR",
+        "rows": 29,
+        "first": 1899,
+        "last": 1927
+      },
+      {
+        "definition": "RootsRLLLRLL",
+        "theorem": "linkRootsRLLLRLL",
+        "rows": 28,
+        "first": 1928,
+        "last": 1955
+      },
+      {
+        "definition": "RootsRLLLRLR",
+        "theorem": "linkRootsRLLLRLR",
+        "rows": 28,
+        "first": 1956,
+        "last": 1983
+      },
+      {
+        "definition": "RootsRLLLRRL",
+        "theorem": "linkRootsRLLLRRL",
+        "rows": 28,
+        "first": 1984,
+        "last": 2011
+      },
+      {
+        "definition": "RootsRLLLRRR",
+        "theorem": "linkRootsRLLLRRR",
+        "rows": 29,
+        "first": 2012,
+        "last": 2040
+      },
+      {
+        "definition": "RootsRLLRLLL",
+        "theorem": "linkRootsRLLRLLL",
+        "rows": 28,
+        "first": 2041,
+        "last": 2068
+      },
+      {
+        "definition": "RootsRLLRLLR",
+        "theorem": "linkRootsRLLRLLR",
+        "rows": 28,
+        "first": 2069,
+        "last": 2096
+      },
+      {
+        "definition": "RootsRLLRLRL",
+        "theorem": "linkRootsRLLRLRL",
+        "rows": 28,
+        "first": 2097,
+        "last": 2124
+      },
+      {
+        "definition": "RootsRLLRLRR",
+        "theorem": "linkRootsRLLRLRR",
+        "rows": 29,
+        "first": 2125,
+        "last": 2153
+      },
+      {
+        "definition": "RootsRLLRRLL",
+        "theorem": "linkRootsRLLRRLL",
+        "rows": 28,
+        "first": 2154,
+        "last": 2181
+      },
+      {
+        "definition": "RootsRLLRRLR",
+        "theorem": "linkRootsRLLRRLR",
+        "rows": 29,
+        "first": 2182,
+        "last": 2210
+      },
+      {
+        "definition": "RootsRLLRRRL",
+        "theorem": "linkRootsRLLRRRL",
+        "rows": 28,
+        "first": 2211,
+        "last": 2238
+      },
+      {
+        "definition": "RootsRLLRRRR",
+        "theorem": "linkRootsRLLRRRR",
+        "rows": 29,
+        "first": 2239,
+        "last": 2267
+      },
+      {
+        "definition": "RootsRLRLLLL",
+        "theorem": "linkRootsRLRLLLL",
+        "rows": 28,
+        "first": 2268,
+        "last": 2295
+      },
+      {
+        "definition": "RootsRLRLLLR",
+        "theorem": "linkRootsRLRLLLR",
+        "rows": 28,
+        "first": 2296,
+        "last": 2323
+      },
+      {
+        "definition": "RootsRLRLLRL",
+        "theorem": "linkRootsRLRLLRL",
+        "rows": 28,
+        "first": 2324,
+        "last": 2351
+      },
+      {
+        "definition": "RootsRLRLLRR",
+        "theorem": "linkRootsRLRLLRR",
+        "rows": 29,
+        "first": 2352,
+        "last": 2380
+      },
+      {
+        "definition": "RootsRLRLRLL",
+        "theorem": "linkRootsRLRLRLL",
+        "rows": 28,
+        "first": 2381,
+        "last": 2408
+      },
+      {
+        "definition": "RootsRLRLRLR",
+        "theorem": "linkRootsRLRLRLR",
+        "rows": 29,
+        "first": 2409,
+        "last": 2437
+      },
+      {
+        "definition": "RootsRLRLRRL",
+        "theorem": "linkRootsRLRLRRL",
+        "rows": 28,
+        "first": 2438,
+        "last": 2465
+      },
+      {
+        "definition": "RootsRLRLRRR",
+        "theorem": "linkRootsRLRLRRR",
+        "rows": 29,
+        "first": 2466,
+        "last": 2494
+      },
+      {
+        "definition": "RootsRLRRLLL",
+        "theorem": "linkRootsRLRRLLL",
+        "rows": 28,
+        "first": 2495,
+        "last": 2522
+      },
+      {
+        "definition": "RootsRLRRLLR",
+        "theorem": "linkRootsRLRRLLR",
+        "rows": 28,
+        "first": 2523,
+        "last": 2550
+      },
+      {
+        "definition": "RootsRLRRLRL",
+        "theorem": "linkRootsRLRRLRL",
+        "rows": 28,
+        "first": 2551,
+        "last": 2578
+      },
+      {
+        "definition": "RootsRLRRLRR",
+        "theorem": "linkRootsRLRRLRR",
+        "rows": 29,
+        "first": 2579,
+        "last": 2607
+      },
+      {
+        "definition": "RootsRLRRRLL",
+        "theorem": "linkRootsRLRRRLL",
+        "rows": 28,
+        "first": 2608,
+        "last": 2635
+      },
+      {
+        "definition": "RootsRLRRRLR",
+        "theorem": "linkRootsRLRRRLR",
+        "rows": 29,
+        "first": 2636,
+        "last": 2664
+      },
+      {
+        "definition": "RootsRLRRRRL",
+        "theorem": "linkRootsRLRRRRL",
+        "rows": 28,
+        "first": 2665,
+        "last": 2692
+      },
+      {
+        "definition": "RootsRLRRRRR",
+        "theorem": "linkRootsRLRRRRR",
+        "rows": 29,
+        "first": 2693,
+        "last": 2721
+      },
+      {
+        "definition": "RootsRRLLLLL",
+        "theorem": "linkRootsRRLLLLL",
+        "rows": 28,
+        "first": 2722,
+        "last": 2749
+      },
+      {
+        "definition": "RootsRRLLLLR",
+        "theorem": "linkRootsRRLLLLR",
+        "rows": 28,
+        "first": 2750,
+        "last": 2777
+      },
+      {
+        "definition": "RootsRRLLLRL",
+        "theorem": "linkRootsRRLLLRL",
+        "rows": 28,
+        "first": 2778,
+        "last": 2805
+      },
+      {
+        "definition": "RootsRRLLLRR",
+        "theorem": "linkRootsRRLLLRR",
+        "rows": 29,
+        "first": 2806,
+        "last": 2834
+      },
+      {
+        "definition": "RootsRRLLRLL",
+        "theorem": "linkRootsRRLLRLL",
+        "rows": 28,
+        "first": 2835,
+        "last": 2862
+      },
+      {
+        "definition": "RootsRRLLRLR",
+        "theorem": "linkRootsRRLLRLR",
+        "rows": 28,
+        "first": 2863,
+        "last": 2890
+      },
+      {
+        "definition": "RootsRRLLRRL",
+        "theorem": "linkRootsRRLLRRL",
+        "rows": 28,
+        "first": 2891,
+        "last": 2918
+      },
+      {
+        "definition": "RootsRRLLRRR",
+        "theorem": "linkRootsRRLLRRR",
+        "rows": 29,
+        "first": 2919,
+        "last": 2947
+      },
+      {
+        "definition": "RootsRRLRLLL",
+        "theorem": "linkRootsRRLRLLL",
+        "rows": 28,
+        "first": 2948,
+        "last": 2975
+      },
+      {
+        "definition": "RootsRRLRLLR",
+        "theorem": "linkRootsRRLRLLR",
+        "rows": 28,
+        "first": 2976,
+        "last": 3003
+      },
+      {
+        "definition": "RootsRRLRLRL",
+        "theorem": "linkRootsRRLRLRL",
+        "rows": 28,
+        "first": 3004,
+        "last": 3031
+      },
+      {
+        "definition": "RootsRRLRLRR",
+        "theorem": "linkRootsRRLRLRR",
+        "rows": 29,
+        "first": 3032,
+        "last": 3060
+      },
+      {
+        "definition": "RootsRRLRRLL",
+        "theorem": "linkRootsRRLRRLL",
+        "rows": 28,
+        "first": 3061,
+        "last": 3088
+      },
+      {
+        "definition": "RootsRRLRRLR",
+        "theorem": "linkRootsRRLRRLR",
+        "rows": 29,
+        "first": 3089,
+        "last": 3117
+      },
+      {
+        "definition": "RootsRRLRRRL",
+        "theorem": "linkRootsRRLRRRL",
+        "rows": 28,
+        "first": 3118,
+        "last": 3145
+      },
+      {
+        "definition": "RootsRRLRRRR",
+        "theorem": "linkRootsRRLRRRR",
+        "rows": 29,
+        "first": 3146,
+        "last": 3174
+      },
+      {
+        "definition": "RootsRRRLLLL",
+        "theorem": "linkRootsRRRLLLL",
+        "rows": 28,
+        "first": 3175,
+        "last": 3202
+      },
+      {
+        "definition": "RootsRRRLLLR",
+        "theorem": "linkRootsRRRLLLR",
+        "rows": 28,
+        "first": 3203,
+        "last": 3230
+      },
+      {
+        "definition": "RootsRRRLLRL",
+        "theorem": "linkRootsRRRLLRL",
+        "rows": 28,
+        "first": 3231,
+        "last": 3258
+      },
+      {
+        "definition": "RootsRRRLLRR",
+        "theorem": "linkRootsRRRLLRR",
+        "rows": 29,
+        "first": 3259,
+        "last": 3287
+      },
+      {
+        "definition": "RootsRRRLRLL",
+        "theorem": "linkRootsRRRLRLL",
+        "rows": 28,
+        "first": 3288,
+        "last": 3315
+      },
+      {
+        "definition": "RootsRRRLRLR",
+        "theorem": "linkRootsRRRLRLR",
+        "rows": 29,
+        "first": 3316,
+        "last": 3344
+      },
+      {
+        "definition": "RootsRRRLRRL",
+        "theorem": "linkRootsRRRLRRL",
+        "rows": 28,
+        "first": 3345,
+        "last": 3372
+      },
+      {
+        "definition": "RootsRRRLRRR",
+        "theorem": "linkRootsRRRLRRR",
+        "rows": 29,
+        "first": 3373,
+        "last": 3401
+      },
+      {
+        "definition": "RootsRRRRLLL",
+        "theorem": "linkRootsRRRRLLL",
+        "rows": 28,
+        "first": 3402,
+        "last": 3429
+      },
+      {
+        "definition": "RootsRRRRLLR",
+        "theorem": "linkRootsRRRRLLR",
+        "rows": 28,
+        "first": 3430,
+        "last": 3457
+      },
+      {
+        "definition": "RootsRRRRLRL",
+        "theorem": "linkRootsRRRRLRL",
+        "rows": 28,
+        "first": 3458,
+        "last": 3485
+      },
+      {
+        "definition": "RootsRRRRLRR",
+        "theorem": "linkRootsRRRRLRR",
+        "rows": 29,
+        "first": 3486,
+        "last": 3514
+      },
+      {
+        "definition": "RootsRRRRRLL",
+        "theorem": "linkRootsRRRRRLL",
+        "rows": 28,
+        "first": 3515,
+        "last": 3542
+      },
+      {
+        "definition": "RootsRRRRRLR",
+        "theorem": "linkRootsRRRRRLR",
+        "rows": 29,
+        "first": 3543,
+        "last": 3571
+      },
+      {
+        "definition": "RootsRRRRRRL",
+        "theorem": "linkRootsRRRRRRL",
+        "rows": 28,
+        "first": 3572,
+        "last": 3599
+      },
+      {
+        "definition": "RootsRRRRRRR",
+        "theorem": "linkRootsRRRRRRR",
+        "rows": 29,
+        "first": 3600,
+        "last": 3628
+      }
+    ],
+    "closed_theorem": "Higher.checkedU20a13",
+    "closed_statement": "theorem Higher.checkedU20a13 : Higher.Seven.Done [0, 20, 40, 48, 13] [(14, 25), (14, 31), (14, 60), (14, 61), (19, 25), (19, 31), (25, 26), (25, 31), (25, 37), (25, 47), (25, 60), (25, 61), (26, 31), (26, 60), (31, 47), (31, 61), (31, 62)] := by",
+    "old_refutation": "node5181787",
+    "shape_verified": "Each ordered mask conjunction tree exactly matches proof term constructor-pair tree; atomic proof terms retained via existing verified Lean source."
+  },
+  "historical_verified": {
+    "source_path": "src/seven/Seven-Final/next/Seven/FinalSeven.lean",
+    "git_blob": "d7444e15e7351482c246d8355c872ef8ad843ae6",
+    "final_lean_sha256": "dcac52942f175a0ea95752fde3eefc4e436eac22402671b8233006b64fb58e9c",
+    "prior_verified_audit": "8dfa466773733ed8081a31d4df94dbd15c45de68/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/NEW-CNF-EXACT-AUDIT.json",
+    "actual_final_archive_log_reference": "Seven-Final.zip::next/Seven/FinalSeven.log (historical authorized backup, verified by archive-recovery agent; not redistributed)",
+    "consequence": "Actual archived Lean 4.33.1 audit of sevenParents and seven_crossings_impossible with permitted axioms; exact FinalSeven public source SHA matched. FinalSeven imports and applies this existing checked theorem twice. Not a current OMA verdict."
+  },
+  "cnf": {
+    "bytes": 64826,
+    "clauses": 3628,
+    "distinct_clauses": 3618,
+    "literals": 13982,
+    "min_var": 1,
+    "max_var": 3564,
+    "tautologies": 0,
+    "empty_roots": 0,
+    "visited_definitions": 255,
+    "roundtrip_exact": 3628,
+    "roundtrip_mismatches": 0,
+    "sha256": "5066969264c90f45010f504b287a0fd75103ed61ea5b8387455a26acf55bd8c9",
+    "masks_ordered_sha256": "d4f8bb5f8287aa64aa999159dd68366a156a02c7fd1014ad52e109db55800b76"
+  },
+  "status": "DORMANT: no solver or proof conversion; independently refute these NEW clauses only after approved U20a25 actual Lean acceptance and explicit runtime allocation."
+}
