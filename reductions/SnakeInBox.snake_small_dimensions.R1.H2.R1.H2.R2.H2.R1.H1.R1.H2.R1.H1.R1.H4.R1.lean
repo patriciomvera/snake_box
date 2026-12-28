@@ -42,6 +42,7 @@ def H3 : Prop :=
 theorem main : H1 → H2 → H3 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1.H4 := by
   intro h31 h21 h7
   unfold OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1.H4
+  dsimp only
   intro s q inj adj a b c d e f sum b2 c2 d2 e2 shape hcase
   rcases hcase with ⟨y, hy, hp⟩ | ⟨p, hp, hports⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
