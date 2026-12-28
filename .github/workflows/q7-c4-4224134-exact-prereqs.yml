@@ -1,0 +1,136 @@
+# Exact independent prerequisites; final root intentionally held. Source efcc9e851eb81a75407647ef6171136a7918e708.
+name: Q7 C4 odd 4224134 exact61 prerequisites
+on:
+  push:
+    branches:
+      - checkpoint/c4-422413-full-route-v1
+    paths:
+      - .github/workflows/q7-c4-4224134-exact-prereqs.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: 'prereq-01'
+            package: '4224134'
+            groups: 'odd4_delivery42241341 odd4_delivery42241342 odd4_delivery422413421 odd4_delivery422413422 odd4_delivery42241343 odd4_delivery422413431 odd4_delivery4224134311 odd4_delivery42241343111'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-02'
+            package: '4224134'
+            groups: 'odd4_delivery422413431111 odd4_delivery4224134311111 odd4_delivery42241343111111 odd4_delivery422413431111111 odd4_delivery422413431111112 odd4_delivery4224134311111121 odd4_delivery4224134311111122 odd4_delivery422413431111113'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-03'
+            package: '4224134'
+            groups: 'odd4_delivery42241343111112 odd4_delivery42241343111113 odd4_delivery4224134311112 odd4_delivery4224134311113'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-04'
+            package: '4224134'
+            groups: 'odd4_delivery422413431112 odd4_delivery422413431113 odd4_delivery42241343112 odd4_delivery42241343113 odd4_delivery4224134312 odd4_delivery422413432 odd4_delivery42241344 odd4_delivery422413441'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-05'
+            package: '4224134'
+            groups: 'odd4_delivery4224134411 odd4_delivery42241344111 odd4_delivery422413441111 odd4_delivery422413441112 odd4_delivery422413441113 odd4_delivery4224134411131 odd4_delivery4224134411132 odd4_delivery42241344111321'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-06'
+            package: '4224134'
+            groups: 'odd4_delivery42241344111322 odd4_delivery4224134411133 odd4_delivery422413441114 odd4_delivery42241344112 odd4_delivery422413441121 odd4_delivery422413441122 odd4_delivery42241344113 odd4_delivery422413441131'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-07'
+            package: '4224134'
+            groups: 'odd4_delivery422413441132 odd4_delivery42241344114 odd4_delivery4224134412 odd4_delivery42241344121 odd4_delivery422413441211 odd4_delivery422413441212 odd4_delivery42241344122 odd4_delivery42241344123'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-08'
+            package: '4224134'
+            groups: 'odd4_delivery422413442 odd4_delivery4224134421 odd4_delivery42241344211 odd4_delivery422413442111 odd4_delivery422413442112 odd4_delivery422413442113 odd4_delivery42241344212 odd4_delivery42241344213'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+          - batch: 'prereq-09'
+            package: '4224134'
+            groups: 'odd4_delivery4224134422'
+            runner: '9b442012add56f2c594da87ebea5e659528b71062f2fb859dbb3ac4a08cb3d2d'
+            sums: '6ce81edd1817a0201f73d4a518c8af9ad1fb8d8d86be54fbda3f12dfea764942'
+            plan: '323235ec47453feaf7d80e2f92f5f70cc13aaccda95c000557a815485984fed9'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact immutable recovery source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-422413-complete-route/${{ matrix.package }}
+      - name: Reconstruct exact original OMA checkout entirely offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-422413-complete-route/${{ matrix.package }}"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact transport adapter and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-422413-complete-route/${{ matrix.package }}"
+          printf '%s  %s\n' '${{ matrix.runner }}' run-local.sh '${{ matrix.sums }}' SHA256SUMS | sha256sum -c -
+          printf '%s  %s\n' '${{ matrix.plan }}' EXACT-PLAN.json | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact independent required child scopes with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          root='${{ matrix.package }}'
+          for k in "${groups[@]}"; do [[ "$k" =~ ^odd4_delivery4224134[1-4]+$ ]] || exit 64; done
+          PLAN_ONLY=1 bash "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-422413-complete-route/$root/run-local.sh" 422413 "${groups[@]}"
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-422413-complete-route/${{ matrix.package }}"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" 422413 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/4224134-exact-prereqs.log"
+      - name: Preserve complete per-target checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-c4-4224134-exact-prereqs-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/4224134-exact-prereqs.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
