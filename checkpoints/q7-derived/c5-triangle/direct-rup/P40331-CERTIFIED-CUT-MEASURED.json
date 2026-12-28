@@ -1,0 +1,60 @@
+{
+  "group": "P40331",
+  "baselineLiveBinary": 3508379,
+  "rootCount": 4907,
+  "exactFinalUnitParents": [
+    {
+      "mask": "0x400000",
+      "reachable": 3508357
+    },
+    {
+      "mask": "0x800000",
+      "reachable": 3508350
+    }
+  ],
+  "chronologicalCutFrontier": [
+    {
+      "tail": 85000,
+      "incoming": 2992
+    },
+    {
+      "tail": 30000,
+      "incoming": 1781
+    },
+    {
+      "tail": 5000,
+      "incoming": 510
+    },
+    {
+      "tail": 1000,
+      "incoming": 184
+    },
+    {
+      "tail": 100,
+      "incoming": 44
+    }
+  ],
+  "largestSingleDominator": [
+    {
+      "exclusive": 436259,
+      "node": 3941534
+    },
+    {
+      "exclusive": 231657,
+      "node": 2490531
+    },
+    {
+      "exclusive": 218573,
+      "node": 1022554
+    },
+    {
+      "exclusive": 171865,
+      "node": 469223
+    }
+  ],
+  "maxDepth": 632,
+  "projectionMeasurement": "d01cfd911f424699513330190b7b63ac8134c7a2",
+  "noNewSAT": true,
+  "noLeanDispatch": true,
+  "conclusion": "Naive occupancy splits and separate single-unit proof replay are inefficient; chronological cut frontiers require indexed collective membership. A genuine source-only certificate-cut reduction may expose a proved existential cut-soundness theorem (exact set and proved implication from validity of that set to the target) and H hypotheses prove validity for distinct actual indexed subsets via Classical.choose_spec; no arbitrary data-only defs or dummy hypotheses. Exact pinned lint permits theorem-only helper. Need actual proof-format/kernel test before adopting, no ledger claim."
+}
