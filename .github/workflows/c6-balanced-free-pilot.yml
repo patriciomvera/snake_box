@@ -1,0 +1,77 @@
+name: Q7 C6 exact balanced free pilot (dormant)
+on:
+  workflow_dispatch:
+    inputs:
+      plan_ref:
+        description: Immutable activation commit containing exact accepted ancestors and selected one/two keys
+        required: true
+        type: string
+      plan_path:
+        description: Activation JSON repository path
+        required: true
+        type: string
+      plan_sha256:
+        description: Exact SHA256 of activation JSON
+        required: true
+        type: string
+      source_ref:
+        description: Immutable source commit for existing exact selected group
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout dormant runner
+        uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - name: Checkout exact authorized activation
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.plan_ref }}
+          path: activation
+          persist-credentials: false
+      - name: Checkout exact public source-only group
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-balanced-full-source
+      - name: Checkout exact previously verified offline upstream OMA input objects
+        uses: actions/checkout@v4
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: vendor
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+      - name: Exact gated source, root receipt and ancestor receipt validation
+        env:
+          PLAN_REF: ${{ inputs.plan_ref }}
+          PLAN_PATH: ${{ inputs.plan_path }}
+          PLAN_SHA: ${{ inputs.plan_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PLAN_REF" =~ ^[0-9a-f]{40}$ && "$PLAN_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$PLAN_PATH" =~ ^checkpoints/q7-derived/c6-balanced-activation/[A-Za-z0-9_.-]+\.json$ ]]
+          test "$(git -C activation rev-parse HEAD)" = "$PLAN_REF"
+          mkdir -p "$RUNNER_TEMP/q7-c6-gate"
+          python3 -I control/runner/stage-gated.py "activation/$PLAN_PATH" "$PLAN_SHA" source "$RUNNER_TEMP/q7-c6-gate/pkg" control/runner
+      - name: Exact unchanged official 12G checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash control/runner/run-gated.sh "$RUNNER_TEMP/q7-c6-gate/pkg" "$RUNNER_TEMP/q7-c6-gate" vendor/checkpoints/q7-c4-42222-recovery/oma-vendor vendor/checkpoints/q7-c4-42222-recovery/oma-metadata vendor/checkpoints/q7-c4-42222-recovery/prepare-oma-offline.sh
+      - name: Preserve exact raw proof evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-balanced-free-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-gate/evidence
+          if-no-files-found: warn
