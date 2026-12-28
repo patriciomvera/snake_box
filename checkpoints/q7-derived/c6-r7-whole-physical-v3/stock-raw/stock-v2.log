@@ -1,0 +1,81 @@
+physical-dependent-choice-stock-v3/TransportV2.lean:83:6: error: Type mismatch
+  e
+has type
+  f n = true ↔ ↑(Classical.choose hh) / 2 % 2 = 1
+but is expected to have type
+  f n = true ↔
+    (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = n - 980 then ↑(Classical.choose h)
+          else 0) /
+          2 %
+        2 =
+      1
+physical-dependent-choice-stock-v3/TransportV2.lean:85:6: error: Type mismatch
+  e
+has type
+  f n = true ↔ 0 / 2 % 2 = 1
+but is expected to have type
+  f n = true ↔
+    (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = n - 980 then ↑(Classical.choose h)
+          else 0) /
+          2 %
+        2 =
+      1
+physical-dependent-choice-stock-v3/TransportV2.lean:91:6: error: Type mismatch
+  e
+has type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1) ∧
+      ↑(Classical.choose hh) % 3 = (n - 1109) / 128
+but is expected to have type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1) ∧
+      (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1 then
+            ↑(Classical.choose h)
+          else 0) %
+          3 =
+        (n - 1109) / 128
+physical-dependent-choice-stock-v3/TransportV2.lean:93:6: error: Type mismatch
+  e
+has type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1) ∧
+      0 % 3 = (n - 1109) / 128
+but is expected to have type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1) ∧
+      (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1109) % 128 + 1 then
+            ↑(Classical.choose h)
+          else 0) %
+          3 =
+        (n - 1109) / 128
+physical-dependent-choice-stock-v3/TransportV2.lean:97:4: error: Type mismatch
+  e
+has type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1) ∧
+      ↑(Classical.choose hh) % 5 = (n - 1493) / 128
+but is expected to have type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1) ∧
+      (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1 then
+            ↑(Classical.choose h)
+          else 0) %
+          5 =
+        (n - 1493) / 128
+physical-dependent-choice-stock-v3/TransportV2.lean:99:4: error: Type mismatch
+  e
+has type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1) ∧
+      0 % 5 = (n - 1493) / 128
+but is expected to have type
+  f n = true ↔
+    (∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1) ∧
+      (if h : ∃ i, (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = (n - 1493) % 128 + 1 then
+            ↑(Classical.choose h)
+          else 0) %
+          5 =
+        (n - 1493) / 128
+'chooseAgree' depends on axioms: [Classical.choice]
+'rankCompactEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linkTest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

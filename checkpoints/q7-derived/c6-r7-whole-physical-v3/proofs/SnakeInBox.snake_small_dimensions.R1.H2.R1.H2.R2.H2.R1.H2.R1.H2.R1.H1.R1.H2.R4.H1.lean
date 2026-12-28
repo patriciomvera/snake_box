@@ -3318,10 +3318,20 @@ theorem assignCompact (z : Fin 52 → Bool × Fin 64) (n : Nat) (lo : 0<n) (hi :
   rw [Higher.Glued.hit (show Higher.Glued.inside n from ⟨by omega,hi⟩)]
   simp only [idAtZ,hitCompact]
 
+theorem chooseAgree (P Q : Fin 52 → Prop) (dP : Decidable (∃ i, P i)) (dQ : Decidable (∃ i, Q i))
+    (e : P = Q) :
+    @dite Nat (∃ i, P i) dP (fun h => (Classical.choose h).val) (fun _ => 0) =
+    @dite Nat (∃ i, Q i) dQ (fun h => (Classical.choose h).val) (fun _ => 0) := by
+  subst Q
+  have ds : dP = dQ := Subsingleton.elim _ _
+  subst dQ
+  rfl
 theorem rankCompactEq (z : Fin 52 → Bool × Fin 64) (n : Nat) :
     Higher.Glued.rank (ofZ z) n = rankCompact z n := by
   unfold Higher.Glued.rank rankCompact hitCompact
-  simp only [idAtZ]
+  apply chooseAgree
+  funext i
+  rw [idAtZ]
 
 set_option maxHeartbeats 8000000 in
 theorem modelCompact (z : Fin 52 → Bool × Fin 64) (w d w' d' : List Nat)
@@ -4580,7 +4590,52 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
   have eq : ∀ n,0<n → f n=Higher.Six.model (C6Projection.ofZ z) d' w' n := by
     intro n hn
     apply C6Projection.boolAgree
-    exact (link n hn).trans (C6Projection.modelCompact z w d w' d' wm' dm' n hn).symm
+    have lc : f n=true ↔ C6Projection.ACompact z w d n := by
+      have e := link n hn
+      simp only [C6Projection.ACompact,C6Projection.hitCompact,C6Projection.rankCompact]
+      by_cases h128 : n≤128
+      · simp only [if_pos h128] at e ⊢
+        exact e
+      simp only [if_neg h128] at e ⊢
+      by_cases h192 : n≤192
+      · simp only [if_pos h192] at e ⊢
+        exact e
+      simp only [if_neg h192] at e ⊢
+      by_cases h256 : n≤256
+      · simp only [if_pos h256] at e ⊢
+        exact e
+      simp only [if_neg h256] at e ⊢
+      by_cases h320 : n≤320
+      · simp only [if_pos h320] at e ⊢
+        exact e
+      simp only [if_neg h320] at e ⊢
+      by_cases h980 : n≤980
+      · simp only [if_pos h980] at e ⊢
+        exact e
+      simp only [if_neg h980] at e ⊢
+    
+      by_cases h1108 : n≤1108
+      · simp only [if_pos h1108] at e ⊢
+        refine e.trans ?_
+        apply Iff.of_eq
+        apply congrArg (fun r : Nat => r/2%2=1)
+        apply C6Projection.chooseAgree
+        rfl
+      simp only [if_neg h1108] at e ⊢
+      by_cases h1492 : n≤1492
+      · simp only [if_pos h1492] at e ⊢
+        refine e.trans ?_
+        apply Iff.of_eq
+        apply congrArg (fun r : Nat => (∃ i : Fin 52, (z i).2.val+64*(if (z i).1=(z 0).1 then 0 else 1)+1=(n-1109)%128+1) ∧ r%3=(n-1109)/128)
+        apply C6Projection.chooseAgree
+        rfl
+      simp only [if_neg h1492] at e ⊢
+      refine e.trans ?_
+      apply Iff.of_eq
+      apply congrArg (fun r : Nat => (∃ i : Fin 52, (z i).2.val+64*(if (z i).1=(z 0).1 then 0 else 1)+1=(n-1493)%128+1) ∧ r%5=(n-1493)/128)
+      apply C6Projection.chooseAgree
+      rfl
+    exact lc.trans (C6Projection.modelCompact z w d w' d' wm' dm' n hn).symm
   let r := C6WholePhysical.row i
   have good := C6WholePhysical.checked i hi
   change r.good [0,12,48,7] ∧ r.val &&& 3 = 0 ∧ r.val = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4.c6RootBank) i at good

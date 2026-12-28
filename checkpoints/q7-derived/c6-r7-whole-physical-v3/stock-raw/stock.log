@@ -1,0 +1,9 @@
+physical-dependent-choice-stock-v3/Transport.lean:26:2: error: 'change' tactic failed, pattern
+  (cr fun i => idAt z i = n) = cr fun i => (↑(z i).snd + 64 * if (z i).fst = (z 0).fst then 0 else 1) + 1 = n
+is not definitionally equal to target
+  rankOrig z n = rankCompact z n
+physical-dependent-choice-stock-v3/Transport.lean:47:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'rankCompactEq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'linkTest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
