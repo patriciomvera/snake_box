@@ -3,10 +3,10 @@
   "closed_at_utc": "2026-12-28T01:15:10.523Z",
   "parent_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1",
   "total_leaves": 9,
-  "verified_receipts_located_here": 7,
-  "siblings_reported_accepted_by_c6_triangle_pending_receipt_ref": 2,
-  "closure_status": "RESIDUAL_0170_CLOSED_7_OF_9_RECEIPTS_VERIFIED_IN_GIT_2_EXTERNAL_REFS_NOT_IN_d1eb36b3",
-  "note": "tripa_0170 (sole residual) is CLOSED with 4/4 official 26b4f6bc receipts. Six siblings have exact verified receipts located in Git (3 local + 3 in checkpoint/q7-triplea-free-receiver@d1eb36b3). Two siblings (tripa_0171, tripa_0172) were confirmed accepted by c6_triangle/Kai, but their receipt files were not present in checkpoint/q7-triplea-free-receiver@d1eb36b3 or checkpoint/juanito-c5-c7; no refs were invented.",
+  "verified_receipts_located_here": 9,
+  "siblings_reported_accepted_by_c6_triangle_pending_receipt_ref": 0,
+  "closure_status": "COMPLETE_9_OF_9_VERIFIED_RECEIPTS_IN_GIT",
+  "note": "All 9 leaves of the 9-leaf parent are CLOSED with exact verified official 26b4f6bc receipts in Git (3 local accepted_leaves + 5 cloud shard receipts in checkpoint/q7-triplea-free-receiver + tripa_0170 via collective_cert_0170).",
   "leaves": [
     {
       "leaf_id": "tripa_0166",
@@ -40,7 +40,10 @@
       "source": "checkpoint/q7-triplea-free-receiver@d1eb36b3fa3f72e70119f2962cbfe65f5012238f",
       "shard": "shard_03",
       "receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/settled-original-11-shards.json",
-      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187159791-shard_03.json"
+      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187159791-shard_03.json",
+      "source_sha256": "eda2276e6bca8011518fcc786d12cbfeecd8b83e453141f4e7737c7d23f6d64a",
+      "receipt_commit": "e31b90b996a731ed89ad07ea3875d0510a835bfd",
+      "receipt_sha256": "b45a8c298348ce2a207dc3663b686886e2ae831287077e0f5fe6929d688cf457"
     },
     {
       "leaf_id": "tripa_0170",
@@ -54,17 +57,25 @@
       "leaf_id": "tripa_0171",
       "leaf_index": 171,
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H2",
-      "verdict": "reported_accepted_by_c6_triangle",
-      "receipt_path": null,
-      "note": "Receipt file not present in checkpoint/q7-triplea-free-receiver@d1eb36b3 or checkpoint/juanito-c5-c7; not invented."
+      "verdict": "accepted",
+      "receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187159791-shard_08.json",
+      "source": "checkpoint/q7-triplea-free-receiver@ad5d27963f0b8998c6607e55f5bc7b3aa6c2924b",
+      "shard": "shard_08",
+      "source_sha256": "3721ed0f1df89df95b63c5eac74bd7d5f5acf735edcc1b32365680ba71b3766d",
+      "receipt_commit": "ad5d27963f0b8998c6607e55f5bc7b3aa6c2924b",
+      "receipt_sha256": "2572d47db47a81b2f31db1a69bd3c7049eba16b9ae2a7ecead8ca9bb25b45640"
     },
     {
       "leaf_id": "tripa_0172",
       "leaf_index": 172,
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1",
-      "verdict": "reported_accepted_by_c6_triangle",
-      "receipt_path": null,
-      "note": "Receipt file not present in checkpoint/q7-triplea-free-receiver@d1eb36b3 or checkpoint/juanito-c5-c7; not invented."
+      "verdict": "accepted",
+      "receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187159791-shard_08.json",
+      "source": "checkpoint/q7-triplea-free-receiver@ad5d27963f0b8998c6607e55f5bc7b3aa6c2924b",
+      "shard": "shard_08",
+      "source_sha256": "0d48a91604e01a4cf4cbc5f6a1c6e007327bff827b578b2bce70c7dc3e6a93b6",
+      "receipt_commit": "ad5d27963f0b8998c6607e55f5bc7b3aa6c2924b",
+      "receipt_sha256": "b9ed4b436500bd5ba9cc85b6392ce09eb063ff7ac0b5867862751dd42682a318"
     },
     {
       "leaf_id": "tripa_0173",
@@ -74,7 +85,10 @@
       "source": "checkpoint/q7-triplea-free-receiver@d1eb36b3fa3f72e70119f2962cbfe65f5012238f",
       "shard": "shard_14",
       "receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/settled-original-11-shards.json",
-      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187210816-shard_14.json"
+      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187210816-shard_14.json",
+      "source_sha256": "e36ce7b953b0c0a586cae14c85c9e106316f6355b5c3e9e04b198108affdb118",
+      "receipt_commit": "8948b63ef87d5f8ccf8c7795ed7989676c7d801c",
+      "receipt_sha256": "d78927e1ac597bf5cce23ee6d6611897dbc2a644d727ecad4acb89d064365788"
     },
     {
       "leaf_id": "tripa_0174",
@@ -84,7 +98,12 @@
       "source": "checkpoint/q7-triplea-free-receiver@d1eb36b3fa3f72e70119f2962cbfe65f5012238f",
       "shard": "shard_16",
       "receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/settled-original-11-shards.json",
-      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187210816-shard_16.json"
+      "shard_receipt_path": "checkpoints/q7-derived/triplea-free-receiver/receipts/52187210816-shard_16.json",
+      "source_sha256": "4a64bdbdf34204c567b6e5733d9495845706c51885deefce8b2e364c59d629d0",
+      "receipt_commit": "ba7d9a4dcabca6bfda48b1b248b19826571d6d31",
+      "receipt_sha256": "6d68ffb8518e18246a6045b21811307053efa3c837d8ff10f937790c79921242"
     }
-  ]
+  ],
+  "reconciled_at_utc": "2026-12-28T11:57:57.522Z",
+  "independent_audit_ref": "checkpoint/q7-triplea-free-receiver@2547ebaa3102de795fab453e279ba7ef37ab181e:checkpoints/q7-derived/triplea-free-receiver/receipts/juanito-0170-independent-9leaf-closure.json"
 }
