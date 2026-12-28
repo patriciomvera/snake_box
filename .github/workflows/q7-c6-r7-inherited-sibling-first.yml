@@ -1,0 +1,62 @@
+name: Q7 C6 R7 exact inherited sibling first gates
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-inherited-sibling-first-active"]
+    paths: [".github/workflows/q7-c6-r7-inherited-sibling-first.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-inherited-sibling-first-exact-5c6e5abe
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [left, right]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: c80ea5a35e494cda0dcc418a57232a89c2d687a5
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-inherited-sibling-first-activated
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == left || "$SCOPE" == right ]]
+          test "$(git -C source rev-parse HEAD)" = c80ea5a35e494cda0dcc418a57232a89c2d687a5
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-inherited-sibling-first-activated"
+          mkdir -p "$RUNNER_TEMP/q7-c6-inherited-first-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 8315d602358389ffa0e1f30d6ee6f863a1d91555c38e4afd19a31f93a4461b38 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' bcc77e4789580d9f73a1f5f85f492271eeb32755a0e73e7ade4de45bddadaa07 run-inherited-sibling-first.sh | sha256sum -c -; bash run-inherited-sibling-first.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-inherited-sibling-first.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-inherited-first-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-inherited-first-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-inherited-first-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'left':'r7_inherited_left','right':'r7_inherited_right_split'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-inherited-first-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-inherited-first-evidence
+          if-no-files-found: warn
