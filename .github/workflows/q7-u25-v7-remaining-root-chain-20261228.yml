@@ -1,0 +1,52 @@
+name: Q7 U20a25 V7 eleven exact remaining genuine roots
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-v7-remaining-root-chain-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-v7-root-chain:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: c724ae38f49b96c17b58b1a4dd36df51d73754ce
+          path: chain-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact remaining genuine roots in one warmed fail-stop worker
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C chain-pack rev-parse HEAD)" = c724ae38f49b96c17b58b1a4dd36df51d73754ce
+          cd chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage
+          printf '%s  %s\n' 3489a4c676c55fd961075d2d75a66a72b97962ee9ceca84fcf9e576a2bf21ac6 SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+          bash run-chain.sh --run
+      - name: Preserve exact accepted or failed root receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-v7-root-chain-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-v7-root-chain/*.log
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-v7-root-chain/receipts/*/tests/identifier
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage/SHA256SUMS
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage/cases.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage/PARENTS.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage/CHAIN-PINS.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-bounded-chronological-v7-source-only/remaining-root-chain-stage/CHAIN-SCOPE.json
