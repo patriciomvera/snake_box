@@ -1,0 +1,257 @@
+{
+  "schema": "q7-triplea-priority8-hf-admitted-v1",
+  "release_claim_ref": "7a9d8d6c7a7de5f2d1b4143dbf2421fa30925b40",
+  "source_ref": "bb989483d2b830690ead8865f77026e779d346f0",
+  "maximum_cost_usd": 0.36,
+  "all_running": true,
+  "jobs": [
+    {
+      "kind": "job",
+      "id": "6b3256d8de475a52db2ef458",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256d8de475a52db2ef458",
+      "createdAt": "2026-12-28T12:32:24.665Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0063"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0063",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b3256cfde475a52db2ef44a",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256cfde475a52db2ef44a",
+      "createdAt": "2026-12-28T12:32:15.943Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0121"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0121",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b3256c616600d2fc6eceacd",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256c616600d2fc6eceacd",
+      "createdAt": "2026-12-28T12:32:06.084Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0101"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0101",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b3256bcde475a52db2ef43e",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256bcde475a52db2ef43e",
+      "createdAt": "2026-12-28T12:31:56.311Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0125"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0125",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b3256b216600d2fc6eceaac",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256b216600d2fc6eceaac",
+      "createdAt": "2026-12-28T12:31:46.513Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0127"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0127",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b3256a416600d2fc6eceaa4",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b3256a416600d2fc6eceaa4",
+      "createdAt": "2026-12-28T12:31:32.813Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0059"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0059",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b32569ade475a52db2ef406",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b32569ade475a52db2ef406",
+      "createdAt": "2026-12-28T12:31:22.445Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0164"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0164",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b32565116600d2fc6ecea12",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b32565116600d2fc6ecea12",
+      "createdAt": "2026-12-28T12:30:09.087Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; base=https://raw.githubusercontent.com/patriciomvera/snake_box/bb989483d2b830690ead8865f77026e779d346f0/checkpoints/q7-derived/triplea-free-receiver/hf-priority8-fixed; curl -fsSL --retry 3 \"$base/run-triplea-hf-priority8-fixed.sh\" -o /tmp/q7runner.sh; echo \"4e5e71515d62b09e3cf6950c8c5949119611b39dd3150c2fb1c5f2c351508ac7  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-priority8-fixed-plan.json\" -o /tmp/q7plan.json; echo \"74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 74a31877a1c38ff7ebcacb1f5c4ca784bc186aa2165063d75930e5e79b9a931d tripa_0052"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0052",
+        "scope": "priority8-fixed"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    }
+  ]
+}
