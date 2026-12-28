@@ -1,0 +1,42 @@
+{
+  "run": 52193850392,
+  "job": 161399604785,
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "actual_accepted": 1,
+  "actual_fault": 2,
+  "whole3_complete": false,
+  "source": "d22f0a7c562d3920bc54f5d52f95374f53673b41",
+  "details": [
+    {
+      "key": "odd4_delivery4223244112111111",
+      "source_sha256": "4e759ab417ecc763d73f708cdfd5303d850ffe34c8c354a8ce481e77aefc4a64",
+      "ordered_chain_digest": "aafed8648b8b58576cf8c9507e31abca5ff1c8ea1ae986fce2d3eca046f853e3",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "guard": true,
+      "check_times": "check times: lint=0.38 prepare=0.10 stage=0.62 build=184.80 lean=1164.11 audit=0.06 total=1350.07",
+      "raw_sha256": "55a97097efce7b44650d0d59a6dace4a5c250471ee0b98957889b215aa95ff25"
+    },
+    {
+      "key": "odd4_delivery42232441121111111",
+      "source_sha256": "4f36a40c2b599ea3dc93ea1af3f8aeaa5349b812504fa26438c7b60de5a70ae0",
+      "ordered_chain_digest": "33f7123d0351230eaa7c69f60f81ea3eb64e3fe7037632e52ea253fc06e691ce",
+      "verdict": "fault",
+      "reason": "could not build imported module OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+      "guard": false,
+      "check_times": "check times: lint=0.42 prepare=0.10 stage=0.91 build=1200.08 total=1201.51",
+      "raw_sha256": "cb341e01d110c8dfbd7de9eba2612ffd8e4eef6c1d70fbbd810c3d5d7f5fce22"
+    },
+    {
+      "key": "odd4_delivery42232441121111112",
+      "source_sha256": "919c1a3fd7ae0039fc5d261505e2ae5a547f75eb0f23d20ac0496be70c32df26",
+      "ordered_chain_digest": "68e83627b86964eb41cf614429b17b416a5e57c262c5dad807e7014bc3f5d9e7",
+      "verdict": "fault",
+      "reason": "could not build imported module OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H1_R1_H3_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+      "guard": false,
+      "check_times": "check times: lint=0.41 prepare=0.11 stage=0.90 build=1200.07 total=1201.49",
+      "raw_sha256": "9ed466c16217baa8dcda12d520994936f3a4d2262e860d1b13b72e36e52a343d"
+    }
+  ],
+  "diagnosis": "Parent bank accepted; both descendant checks faulted at unchanged 1200-second imported module build, no terminal proof verdict. Parent actual Lean1164.11s and ancestor build184.80s. Preserve lineage, no unchanged rerun; exact import-cache prewarm proposed."
+}
