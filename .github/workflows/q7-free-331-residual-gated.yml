@@ -42,7 +42,7 @@ jobs:
           test "$(git -C source-pack rev-parse HEAD)" = 89832177225076df722182f2b11dc41376ad97cd
           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
           echo 'b31903a21a461625245b901e5b0c953ef7ad9da8019bfd663a9aae0ee2627879  source-pack/pkg/SOURCE-PACK-INDEX.json' | sha256sum -c -
-          echo '691ee2a03f71767479f381dc28909c5d2458d9aa65440ca8c267a101d626c884  control/activation/verify-warm-shard.sh' | sha256sum -c -
+          echo '9caa3eeb2081b5e6531c3f5d77f7118c220efdbf60bee290e65fd5f834af3385  control/activation/verify-warm-shard.sh' | sha256sum -c -
           echo '2fa01e40eaa6cb5da95895ab47b8464cda1cfe2153471c52fb4cb02501a75da2  control/activation/active-shards.json' | sha256sum -c -
           (cd source-pack/pkg; sha256sum -c SHA256SUMS)
           WORK="$RUNNER_TEMP/q7-331-residual"
