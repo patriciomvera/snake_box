@@ -1,0 +1,50 @@
+name: Q7 U20a25 V5 exact genuine complementary root
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-v5-complementary-root-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-v5-root:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 0e3c574a410bad129a58045ecfe090aed04c026b
+          path: root-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/standard-root-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify and run sole genuine root, unchanged pinned checker
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C root-pack rev-parse HEAD)" = 0e3c574a410bad129a58045ecfe090aed04c026b
+          cd root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/standard-root-stage
+          printf '%s  %s\n' ebf310468285a37cbae7cee6c666e694fd96fbabc3097a705284f6acbd55100c SHA256SUMS | sha256sum -c -
+          bash run-complementary-root.sh --plan
+          bash run-complementary-root.sh --run
+      - name: Preserve exact root verdict and checks
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-v5-root-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/check.log
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/verdict.json
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/check.log
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/lint.log
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/checked.sha256
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/tests/*.json
+            ${{ runner.temp }}/q7-u25-complementary-root-v5/run/result.*/complementary_root_v5/tests/identifier
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/standard-root-stage/SHA256SUMS
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/standard-root-stage/cases.json
+            root-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/standard-root-stage/PARENTS.json
