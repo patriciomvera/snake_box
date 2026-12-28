@@ -1,0 +1,122 @@
+{
+  "originalResolutionOps": 40306,
+  "uniqueResolutionOps": 29754,
+  "commonPredecessorsOmitted": 10552,
+  "rootClauses": 1342,
+  "stores": 4726,
+  "loads": 3812,
+  "omittedStores": 25028,
+  "maxLive": 1020,
+  "maxSlot": 4094,
+  "tokens": 38292,
+  "groups": 40,
+  "exactAllMasks": true,
+  "independentReplay": true,
+  "sourceSHA": "72483c0f869c5ce9789d7360b28d11db5e64a38f34619e80e4876dcd2d131e79",
+  "bytes": 423396,
+  "baselinePackedSHA": "2a7db9d91b4119917044cd03e971f310e02435fef2a57d675f6a4991e9c02e80",
+  "baselinePackedBytes": 499372,
+  "originalRoot": "square5_delivery332211211112112",
+  "originalOldNodes": [
+    "square5_delivery33221121111211211",
+    "square5_delivery332211211112112121",
+    "square5_delivery332211211112112122",
+    "square5_delivery33221121111211212",
+    "square5_delivery3322112111121121",
+    "square5_delivery3322112111121122",
+    "square5_delivery332211211112112"
+  ],
+  "leafMembershipAudit": [
+    {
+      "key": "square5_delivery33221121111211211",
+      "mask": "20280020000000000",
+      "slot": 0,
+      "exactPreviousFinalExpression": "(neg 20 ||| neg 27 ||| neg 28 ||| neg 32)",
+      "oldReplayDeclarationSHA": "6b1e15845c2498984ddf2f9d84b485e59d8e50875f3dfc6c5ae242431f553b62",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery332211211112112121",
+      "mask": "20000000000040020000010000010000000200080400a0020180020000020100",
+      "slot": 1533,
+      "exactPreviousFinalExpression": "(pos 4 ||| neg 8 ||| neg 20 ||| neg 27 ||| pos 28 ||| neg 32 ||| neg 38 ||| neg 39 ||| pos 45 ||| neg 49 ||| neg 56 ||| pos 72 ||| pos 84 ||| neg 96 ||| pos 103 ||| neg 126)",
+      "oldReplayDeclarationSHA": "ca33628edb355c87487514ad7e12073579029e76899f5a607672da6c268df11f",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery332211211112112122",
+      "mask": "10000000000040020000010000010000000200080400a0020180020000020100",
+      "slot": 1959,
+      "exactPreviousFinalExpression": "(pos 4 ||| neg 8 ||| neg 20 ||| neg 27 ||| pos 28 ||| neg 32 ||| neg 38 ||| neg 39 ||| pos 45 ||| neg 49 ||| neg 56 ||| pos 72 ||| pos 84 ||| neg 96 ||| pos 103 ||| pos 126)",
+      "oldReplayDeclarationSHA": "ae02b2414b2c3245f4d72d14c50eabe7aa634f4a567ee75b77ae037fd799629e",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery3322112111121122",
+      "mask": "1000000000000000000000000000000000000000000000000",
+      "slot": 4094,
+      "exactPreviousFinalExpression": "(pos 96)",
+      "oldReplayDeclarationSHA": "7a60542f856ae6b3ff7edf423e77659b16471270cb51e0229316bdb56c53e12f",
+      "membershipSetContains": true
+    }
+  ],
+  "identicalParentMains": true,
+  "identicalFinalOMAStatement": true,
+  "sourceOnly": true,
+  "checkerPending": true,
+  "within512KiB": true,
+  "outputs": [
+    {
+      "key": "square5_delivery33221121111211211",
+      "final": "r0",
+      "mask": "20280020000000000",
+      "oldOps": 0,
+      "slot": 0
+    },
+    {
+      "key": "square5_delivery332211211112112121",
+      "final": "n20015",
+      "mask": "20000000000040020000010000010000000200080400a0020180020000020100",
+      "oldOps": 20016,
+      "slot": 1533
+    },
+    {
+      "key": "square5_delivery332211211112112122",
+      "final": "n29753",
+      "mask": "10000000000040020000010000010000000200080400a0020180020000020100",
+      "oldOps": 20290,
+      "slot": 1959
+    },
+    {
+      "key": "square5_delivery3322112111121122",
+      "final": "r1341",
+      "mask": "1000000000000000000000000000000000000000000000000",
+      "oldOps": 0,
+      "slot": 4094
+    }
+  ],
+  "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root33-liveness-format/collective-next-safe/square5_delivery332211211112112/proof.lean",
+  "sourceBlob": "ddb7045c1fc1bd18580e568c8997a28f70a27330",
+  "originalTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+  "orderedAncestorInputs": [
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+    "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+    "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean"
+  ],
+  "originalReductionSHA": "65a16033001360be505d596fecd015d93fe7c5e0b5cd0e1868a48ede249062ec",
+  "priorScopeCount": 7
+}
