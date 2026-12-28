@@ -3,10 +3,10 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";grp="${2:?root|old|new|all}"
+mode="${1:?--plan|--verify-only|--run}";grp="${2:?ancestors|old|new|all}"
 test "$#" = 2
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
-case "$grp" in root|old|new|all) ;; *) exit 64;; esac
+case "$grp" in ancestors|old|new|all) ;; *) exit 64;; esac
 # Child-only real runtime is deliberately disabled in this immutable source-only control.
 # Enable it only from a later exact root-acceptance seal after independent guard/source/ancestry audit.
 if [[ "$mode" == --run && ( "$grp" == old || "$grp" == new ) ]];then echo "Needs independently accepted root gate activation" >&2;exit 64;fi
@@ -16,15 +16,15 @@ import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);grp=sys.argv[2]
 C=json.loads((p/'cases.json').read_bytes());G=json.loads((p/'groups.json').read_bytes());P=json.loads((p/'PARENTS.json').read_bytes());L=json.loads((p/'SOURCE-LINT.json').read_bytes())
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert list(C)==['r7_complementary_root','r7_complementary_h1','r7_complementary_h2']
-assert G['all']==list(C) and G['root']+G['old']+G['new']==G['all']
-r=C['r7_complementary_root'];assert r['subgoals']==2 and len(r['inputs'])==11
-for key in ['r7_complementary_h1','r7_complementary_h2']:
+assert list(C)==[f'r21_complementary_ancestor_{i:02d}'for i in range(1,8)]+['r21_complementary_root','r21_complementary_h1','r21_complementary_h2']
+assert G['all']==list(C) and G['ancestors']+G['old']+G['new']==G['all']
+r=C['r21_complementary_root'];assert r['subgoals']==2 and len(r['inputs'])==11
+for key in ['r21_complementary_h1','r21_complementary_h2']:
  assert C[key]['subgoals']==0 and C[key]['inputs']==r['inputs']+[r['file']]
 for key in G[grp]:
  c=C[key];f=p/c['file'];assert sha(f.read_bytes())==c['sha256']==L[key]['sha256'] and f.stat().st_size<=524288 and L[key]['lint']['ok']
  assert len(set(c['inputs']))==len(c['inputs'])
- assert P[c['inputs'][3]]=='de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1'
+ assert P[c['inputs'][3]]=='e1e520f465fcd65e195322c84a0add735c6d607a246b1ff071e8644ca189309a'
  assert pathlib.Path(c['inputs'][-1]).stem==c['target'].rsplit('.H',1)[0]
  for i,rel in enumerate(c['inputs']):
   b=(p/rel).read_bytes();assert sha(b)==P[rel]
@@ -35,7 +35,7 @@ for key in G[grp]:
  print(key)
 PYPLAN
 )
-test "${#keys[@]}" = "$( [[ "$grp" == all ]] && echo 3 || echo 1 )"
+case "$grp" in all) test "${#keys[@]}" = 10;; ancestors) test "${#keys[@]}" = 8;; *) test "${#keys[@]}" = 1;; esac
 if [[ "$mode" == --plan ]];then
  python3 -I - "$pkg" "${keys[@]}" <<'PYSHORT'
 import json,pathlib,sys
