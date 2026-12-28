@@ -1,0 +1,55 @@
+{
+  "group": "P127",
+  "sha256Archive": "3b9f52609c10b569701fb51b452b85787d58f55f61136f529dd64886bd0f0439",
+  "rootMasksExactOrder": true,
+  "variables": 2730,
+  "roots": 5122,
+  "rupAdditions": 113958,
+  "unitPropagations": 3173369,
+  "deletions": 24291,
+  "emptyClauseId": 119080,
+  "effectiveHintsTotal": 3287327,
+  "reachableRupAdditions": 101905,
+  "reachableRoots": 4934,
+  "reachableEffectiveHints": 3007337,
+  "maxLiveClauseFrontier": 9109,
+  "method": "One independently replayed exact archived replacement LRAT, trim by effective ordered RUP hint dependency; no binary expansion or SAT search; source-only packet plan",
+  "packetPlans": [
+    {
+      "capHints": 1800,
+      "packetCount": 1693,
+      "maxRows": 609,
+      "maxHints": 1800,
+      "maxSeeds": 813,
+      "maxLearnedFrontier": 6096,
+      "maxNewOutputs": 594,
+      "maxNewOutputLiterals": 4388,
+      "maxTargetLiterals": 4599
+    },
+    {
+      "capHints": 20000,
+      "packetCount": 151,
+      "maxRows": 1391,
+      "maxHints": 20000,
+      "maxSeeds": 3127,
+      "maxLearnedFrontier": 6083,
+      "maxNewOutputs": 825,
+      "maxNewOutputLiterals": 6303,
+      "maxTargetLiterals": 14218
+    },
+    {
+      "capHints": 30000,
+      "packetCount": 101,
+      "maxRows": 1773,
+      "maxHints": 29999,
+      "maxSeeds": 3629,
+      "maxLearnedFrontier": 6062,
+      "maxNewOutputs": 825,
+      "maxNewOutputLiterals": 5753,
+      "maxTargetLiterals": 21268
+    }
+  ],
+  "privatePlanSHA256": "0b9b74611f3352e2af0c4b314d254588e32d44455e7b7150aa4fbb4d73241c43",
+  "claim": "Source-only liveness and packet bounds, independently validated exact target; no Lean acceptance of these whole packets. 1800 effective-hint actual stock blocks were previously measured; 20k/30k plans are candidates only.",
+  "h4Group": "H3 of exact 15fd7ef3 three-donor H4 source; no path search/no new SAT/no raw certificate data published"
+}
