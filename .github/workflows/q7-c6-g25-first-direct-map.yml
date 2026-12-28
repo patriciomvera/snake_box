@@ -1,0 +1,44 @@
+name: Q7 C6 G25 first direct inherited-map root
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g25-first-direct-map.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: da56da7e38c7a521b3896c4d63aee701ba617b38
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G25-first-direct-map-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and six actual prerequisites
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-first-direct-map-ready'
+          test "$(sha256sum run-first-map.sh | cut -d' ' -f1)" = 7d59ac99118b132a8c896064e20ba7312027b9bf2b463d48fc1be3ca3ac48767
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 4d3a857f594043e330f058534a79149563c7f05dcdb615dfdcc8d992afea444c
+          sha256sum --quiet -c SHA256SUMS
+          bash run-first-map.sh --plan G25_first_map
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official root checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-first-direct-map-ready/run-first-map.sh' --run G25_first_map
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g25-first-map-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/check.log
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/lint.log
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/G25_first_map/tests/identifier
+          if-no-files-found: error
