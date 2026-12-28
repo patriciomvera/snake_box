@@ -1,0 +1,55 @@
+{
+  "status": "DORMANT_SOURCE_ONLY_NO_RUNTIME",
+  "root": "42232441121",
+  "original_required": 694,
+  "prior_476_expected": "pending final actual join",
+  "prior62_and20_closed": true,
+  "residual_old": 136,
+  "planned_gates": 132,
+  "packed_safe": [
+    "odd4_delivery4223244112132323",
+    "odd4_delivery42232441121344"
+  ],
+  "held_high": [
+    "odd4_delivery42232441121343"
+  ],
+  "packages": [
+    {
+      "package": "422324411213",
+      "actual_gates": 131,
+      "covered_old": 135,
+      "groups": 19,
+      "max_group": 8,
+      "sha256sums": "de1f2c73cdec57467a0b04c19e888fc6c132f69d9c7e673d28c34ea348120b8a",
+      "runner_sha256": "ec3f620f01ae55985fee2a0ec6eb7dab9fd0a1928832a06aefb1cbcedf36eee3",
+      "exact_plan_sha256": "7c08f49f1dca5616ecb5764bae9e72245084fb0c1e1d65422af43114eb774a18",
+      "file_count": 156,
+      "join_groups": [
+        "final-root"
+      ],
+      "tree": "71c6c7d29ebbccad392e8771c13b5b5ced5a53d4",
+      "path": "checkpoints/q7-c4-next694-complete-plan/422324411213",
+      "verified_only": 19
+    },
+    {
+      "package": "outer-join694",
+      "actual_gates": 1,
+      "covered_old": 1,
+      "groups": 1,
+      "max_group": 1,
+      "sha256sums": "26acea759907fea04349d3fe510a1ade9c6fd7c7be8a01391012ab063c64594a",
+      "runner_sha256": "b9840611249cc8dc6392ce88bb3ab07d5aa146809be7670911099020905ad8e3",
+      "exact_plan_sha256": "f9c5abda8d27039369bc86314e5477d725f5b33b26f355d350d56b1a9f67fffb",
+      "file_count": 25,
+      "join_groups": [
+        "join-694"
+      ],
+      "tree": "ebcc0dadde04e2ea6f01ab0ff2c0254efb3ceed5",
+      "path": "checkpoints/q7-c4-next694-complete-plan/outer-join694",
+      "verified_only": 1
+    }
+  ],
+  "prior476_expected": "gated exact run52299557630 pending actual verdict",
+  "prior97_exact_seal": "9ba69f6ad979e5f31d938d4904f6073bfe7017c8/checkpoints/q7-derived/c4-odd-hf-recovered/422324-actions/all97-exact-closure.json",
+  "constraints": "131 actual gates cover135 old, safe 28530 and29389 packed only; 30549 held/original. Independent130 child gates before sole sibling213 root; 694 join only after prior476/213/62/20 complete raw seals. No runtime in this commit."
+}
