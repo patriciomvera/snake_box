@@ -2,8 +2,8 @@
 # Offline transport only; official Lean/checker files unchanged. No submit or dispatch.
 set -euo pipefail
 umask 077
-[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK physical|right|all'; exit 64; }
-mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == all || "$shard" == physical || "$shard" == right ]]
+[[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK final'; exit 64; }
+mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == final ]]
 [[ "$work" == /* && ! -e "$work" ]]
 pkg="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$work/receipts"
@@ -33,8 +33,8 @@ python3 - "$pkg" "$oma" "$work" "$mode" "$shard" <<'PY'
 import base64,gzip,hashlib,json,os,pathlib,re,shutil,subprocess,sys
 pkg,oma,work=map(pathlib.Path,sys.argv[1:4]);mode=sys.argv[4];shard=sys.argv[5]
 cases=json.loads((pkg/'cases.json').read_text())
-assert list(cases)==['physical-range', 'physical-H1', 'physical-H2', 'physical-H3', 'physical-H4', 'right-1', 'right-2', 'right-3', 'right-4', 'right-5', 'right-6', 'right-leaf']
-keys=[k for k in cases if shard=='all' or k.startswith(shard+'-')];assert len(keys)=={'all':12,'physical':5,'right':7}[shard]
+assert list(cases)==['right-leaf-v2']
+keys=list(cases);assert shard=='final'
 cases={k:cases[k] for k in keys};print('EXACT_SELECTOR',shard,*cases,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for k,c in cases.items():
@@ -75,9 +75,11 @@ for k,c in cases.items():
       v=dest/'verdict.json'
       with (dest/'check.log').open('wb') as log:
         rc=subprocess.run(['/usr/bin/time','-v','bash','tools/check.sh',c['file'],str(v)],cwd=oma,stdout=log,stderr=subprocess.STDOUT).returncode
-      j=json.loads(v.read_text());m=re.search(re.escape("'"+j['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',j.get('log',''))
-      assert sha(out)==c['sha'] and rc==0 and j['verdict']=='accepted' and j['ok'] and j['target']==c['target'] and 'OMA guard: ok' in j['log'] and m and set(filter(None,re.split(r',\s*',m[1].strip())))<= {'propext','Classical.choice','Quot.sound'},(k,j)
-      print('ACTUAL_ACCEPTED',k,c['sha'],sha(v),flush=True)
+      j=json.loads(v.read_text()) if v.is_file() else {}
+      m=re.search(re.escape("'"+j.get('theorem','')+"' depends on axioms:")+r'\s*\[([^\]]*)\]',j.get('log',''))
+      accepted=(sha(out)==c['sha'] and rc==0 and j.get('verdict')=='accepted' and j.get('ok') and j.get('target')==c['target'] and 'OMA guard: ok' in j.get('log','') and m and set(filter(None,re.split(r',\s*',m[1].strip())))<= {'propext','Classical.choice','Quot.sound'})
+      (dest/'actual-result.json').write_text(json.dumps({'accepted':bool(accepted),'exit':rc,'sourceSHA':c['sha'],'target':c['target'],'verdictPresent':v.is_file()},indent=2)+'\n')
+      if accepted: print('ACTUAL_ACCEPTED',k,c['sha'],sha(v),flush=True)
     with (dest/'checked.sha256').open('w') as h:
       for p in sorted(dest.iterdir()):
         if p.name!='checked.sha256':h.write(sha(p)+'  '+p.name+'\n')
@@ -85,7 +87,15 @@ for k,c in cases.items():
       raw={p.name:base64.b64encode(p.read_bytes()).decode() for p in sorted(dest.iterdir()) if p.is_file()}
       payload=gzip.compress(json.dumps(raw,sort_keys=True,separators=(',',':')).encode(),mtime=0)
       digest=hashlib.sha256(payload).hexdigest();enc=base64.b64encode(payload).decode();chunks=[enc[i:i+3000] for i in range(0,len(enc),3000)]
-      for i,ch in enumerate(chunks,1):print('Q7_TRI_RECEIPT',k,digest,f'{i}/{len(chunks)}',ch,flush=True)
+      marker='Q7_TRI_RECEIPT' if accepted else 'Q7_TRI_REJECTED'
+      for i,ch in enumerate(chunks,1):print(marker,k,digest,f'{i}/{len(chunks)}',ch,flush=True)
+      if not accepted:
+        print('Q7_TRI_FAILURE_REASON',str(j.get('reason','missing verdict'))[:3000],flush=True)
+        errors=[z for z in j.get('log','').splitlines() if 'error:' in z or 'error(' in z or 'panic' in z.lower() or 'memory' in z.lower()]
+        for z in (errors[:12]+errors[-12:] if len(errors)>24 else errors):print('Q7_TRI_FAILURE_DETAIL',z[:3000],flush=True)
+        print('Q7_TRI_FAILURE_LOG_HEAD',j.get('log','')[:2500],flush=True)
+        print('Q7_TRI_FAILURE_LOG_TAIL',j.get('log','')[-2500:],flush=True)
+        raise SystemExit('exact candidate not accepted; raw failure emitted')
   finally:
     for f in staged:f.unlink()
 print('ALL_EXACT_'+('ACTUAL_ACCEPTED' if mode=='--check' else 'STATIC_LINT_OK'),len(cases),flush=True)
