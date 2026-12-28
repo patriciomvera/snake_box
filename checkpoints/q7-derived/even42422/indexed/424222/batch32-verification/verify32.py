@@ -10,9 +10,13 @@ assert sha(old)=='1b48a36745a97c54d9ad0975a52b30f6d70fecda00a56adedc74784ad347bb
 assert sha(batch)=='41840e8704cf31e5bc11393c14d140b4986ea6cc7111eee1268d769a9b3e256e'
 base=json.loads(old);rows=base['rows'];spec=json.loads(batch);pin=spec['checker']
 assert base['checker']==pin=='26b4f6bc54ca49aa93a9f51111849daac01d9519'
-schedule={"161734300318":["42422231121","424222311131","42422231211","424222322","42422221212","42422222111","42422222112","4242223212","42422222113"],"161734300618":["424222112","424222113","424222141","4242221211","4242221311"],"161734300658":["42422221121","424222311124","42422231212","4242223211","42422221211","42422231123","42422231122","42422221114","4242222212"],"161734300832":["42422221113","424222222","4242223122","42422231114","4242222122","42422221123","42422221122","424222311132","42422231213"]}
+hf='6b325664de475a52db2ef3e7'
+hb=(here.parent/'bounded41113/bounded41113.json').read_bytes()
+assert sha(hb)=='7e5c2ec79b369130d43dbc1777c5e5c31a6dbd80dc79fa2b161b4ed53bf72f02'
+spec['rows']['42422241113']=json.loads(hb)['rows']['42422241113']
+schedule={"161734300618":["424222112","424222113","424222141","4242221211","4242221311"],"161734300658":["42422221121","424222311124","42422231212","4242223211","42422221211","42422231123","42422231122","42422221114","4242222212"],"161734300832":["42422221113","424222222","4242223122","42422231114","4242222122","42422221123","42422221122","424222311132","42422231213"],"161747700345":["42422231121","424222311131","42422231211","424222322","42422221212","42422222111","42422222112","4242223212","42422222113"],"6b325664de475a52db2ef3e7":["42422241113"]}
 names=sum(schedule.values(),[])
-assert sorted(names)==sorted(spec['rows']) and len(names)==32
+assert sorted(names)==sorted(spec['rows']) and len(names)==33
 before={k for k,v in rows.items() if v['closed']}
 prior={k for k,v in rows.items() if v['accepted']}
 assert len(prior)==183 and prior.isdisjoint(names)
@@ -27,7 +31,7 @@ for k in names:
   assert all(c[t]==p[t] for t in ('job','run','source','ordered_chain'))
 evidence={}
 for j,keys in schedule.items():
- job=int(j)
+ job=int(j) if j!=hf else hf
  p=here/(j+'.json')
  if not p.exists():continue
  raw=p.read_bytes();records=json.loads(raw)
@@ -46,7 +50,7 @@ for j,keys in schedule.items():
    assert len(chunks)==count
    b[f]=gzip.decompress(base64.b64decode(''.join(chunks),validate=True))
    assert len(b[f])==n and sha(b[f])==checksum
-  v.update(job=job,run=52297037075)
+  v.update(job=job,run=(hf if j==hf else 52301036603 if job==161747700345 else 52297037075))
   if d.get('status')!='ACCEPTED':
    v['reason']=json.loads(b.get('verdict.json',b'{}')).get('reason','no accepted verdict')
    continue
@@ -61,6 +65,11 @@ for j,keys in schedule.items():
   assert b'Client exit 0' in b['check.log'] and 'OMA guard: ok' in y['log'] and 'sorryAx' not in y['log']
   m=re.search(re.escape("'"+y['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',y['log'])
   assert m and set(re.split(r',\s*',m[1]))<={'propext','Classical.choice','Quot.sound'}
+  assert b['tests/identifier'].decode().strip()==Path(v['file']).stem
+  assert re.findall(r'(?m)^Proposed ancestor (\S+) ([a-f0-9]{64})$',b['lint.log'].decode())==[(Path(path).name,digest) for path,digest in s['parents']]
+  if j==hf:
+   assert sha(b['verdict.json'])=='e010608fbce499b5aaec3fa888f449cd1333bb69d9c68cb35d0e896f96953320'
+   assert h=='3fdb4331746dbb3395cae177e8f9c7541fc9af26ece3c9f143f61f91c03a3b54'
   v.update(accepted=True,verdict=sha(b['verdict.json']),guard='ok',axioms=m[1])
 summary={}
 for k in sorted(rows,reverse=True):
