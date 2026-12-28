@@ -1,0 +1,34 @@
+check times: lint=0.15 prepare=0.11 stage=1.64 build=204.47 lean=499.98 audit=0.06 total=706.42
+REJECTED: does not compile
+OMASubmission_2.lean:215:39: error: unexpected token ')'; expected term
+OMASubmission_2.lean:338:7: error: failed to infer `have` declaration type
+OMASubmission_2.lean:336:168: error: unsolved goals
+f : ℕ → Bool
+h :
+  ∀ j < 6647,
+    ∃ k,
+      (Classical.choose R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4.c6RootBank
+                j).testBit
+            k =
+          true ∧
+        f (k / 2) = (k % 2 == 0)
+i : ℕ
+hl : 1856 ≤ i
+hi : i < 3712
+e :
+  Classical.choose
+        R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.c6OutRefBank
+        i %
+      2 =
+    0
+⊢ ∃ k,
+    (Classical.choose
+              R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.c6MidBank
+              i).testBit
+          k =
+        true ∧
+      f (k / 2) = (k % 2 == 0)
+OMA guard: ok
+OMA_AUDIT_d76459214b80220b53e22215f125fa03
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice]
+Client exit 1
