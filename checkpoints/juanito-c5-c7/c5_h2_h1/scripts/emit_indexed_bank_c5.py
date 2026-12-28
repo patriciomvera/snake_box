@@ -440,11 +440,14 @@ def load_zh5_data():
             s = ln.strip()
             if s.startswith("set_option ") and not s.endswith(" in"):
                 continue
-            ln = ln.replace("open Q7.Orbit001247", "open Wedge")
-            ln = ln.replace("open Q7.OrbitH5 Q7.Orbit001247", "open Wedge Q7.OrbitH5")
             ln = ln.replace("open Q7.Orbit001247 Higher", "open Wedge")
+            ln = ln.replace("open Q7.OrbitH5 Q7.Orbit001247", "open Wedge Q7.OrbitH5")
+            ln = ln.replace("open Q7.Orbit001247", "open Wedge")
             ln = ln.replace("open SnakeCut SnakeOneCrossing SnakePairPacking CertH5", "open Wedge CertH5")
             ln = ln.replace("Higher.Sheet", "Wedge.Sheet")
+            ln = ln.replace("Higher.close", "Wedge.close")
+            ln = ln.replace("xs.filter (near x)", "xs.filter (CertH5.near x)")
+            ln = ln.replace("unfold near at edge", "unfold CertH5.near at edge")
             out.append(ln)
         return "\n".join(out)
 
@@ -501,7 +504,7 @@ def bool_hyp(bank_ref: str, n_bank: int, path: list[tuple[int, int]]) -> str:
     )
 
 
-def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub: int):
+def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub: int, chunk_steps: int = 3500):
     t0 = time.time()
     C_zh5, clause_call, zh5_phys_header = load_zh5_data()
     rf_header = build_standalone_replay_fast()
@@ -606,22 +609,23 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
         assert len(rb_bytes) <= 500000, f"RootBank too big: {len(rb_bytes)}"
         (red_dir / f"{rb_target}.lean").write_bytes(rb_bytes)
 
-        page_size = 16
+        page_size = 64
         n_pages = (n_bank + page_size - 1) // page_size
         page_lemmas = []
         for p in range(n_pages):
             lo = p * page_size
             hi = min(n_bank, lo + page_size)
             cnt = hi - lo
-            arms = [f"  · exact (m.{clause_call(oids[lo + k] - 1)} (by decide))" for k in range(cnt)]
-            disj = " ∨ ".join(f"i = {lo + k}" for k in range(cnt))
-            cases_pat = " | ".join(["rfl"] * cnt)
+            arms = [f"  | {k} => exact (m.{clause_call(oids[lo + k] - 1)} (by decide))" for k in range(cnt)]
             page_lemmas.append(
+                f"set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in\n"
                 f"theorem pg{p} {{f : Nat → Bool}} (m : CertH5.Model f) (i : Nat) (hlo : {lo} ≤ i) (hhi : i < {hi}) :\n"
                 f"    CertH5.Valid f (bankFn i) := by\n"
-                f"  have h : {disj} := by omega\n"
-                f"  rcases h with {cases_pat}\n"
+                f"  have h_eq : i = {lo} + (i - {lo}) := by omega\n"
+                f"  rw [h_eq]\n"
+                f"  match h_k : i - {lo} with\n"
                 + "\n".join(arms)
+                + f"\n  | _ + {cnt} => omega"
             )
 
         def dispatch_tree(lo_p: int, hi_p: int, indent: str = "  ") -> str:
@@ -645,16 +649,17 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
                     f"    change assign p (slot {col} {lay}) = true\n"
                     f"    rw [Q7.OrbitH5.cell (p:=p) (by decide) (by decide)]\n"
                     f"    obtain ⟨i, hq, hs⟩ := j{idx_p}\n"
-                    f"    exact ⟨i, (coord (q i) {col} (by decide)).mpr hq, by unfold Q7.OrbitH5.layer; simp [p]; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩"
+                    f"    exact ⟨i, (coord (q i) {col} (by decide)).mpr hq, by unfold Q7.OrbitH5.layer; dsimp only [p]; by_cases h1 : s i = s 0 <;> simp [h1] at hs ⊢⟩"
                 )
             else:
                 bp_lines.append(
                     f"  have hb{idx_p} : assign p {var} = false := by\n"
                     f"    change assign p (slot {col} {lay}) = false\n"
-                    f"    rw [Bool.eq_false_iff, Q7.OrbitH5.cell (p:=p) (by decide) (by decide)]\n"
-                    f"    rintro ⟨i, hq, hl⟩\n"
+                    f"    rw [Bool.eq_false_iff]; intro htr\n"
+                    f"    rw [Q7.OrbitH5.cell (p:=p) (by decide) (by decide)] at htr\n"
+                    f"    obtain ⟨i, hq, hl⟩ := htr\n"
                     f"    apply j{idx_p}\n"
-                    f"    exact ⟨i, (coord (q i) {col} (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩"
+                    f"    exact ⟨i, (coord (q i) {col} (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; dsimp only [p] at hl; by_cases h1 : s i = s 0 <;> simp [h1] at hl ⊢⟩"
                 )
 
         h1_target = f"{rb_target}.H1"
@@ -827,8 +832,38 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
                 else:
                     steps.append((idx, a, b, k, m))
 
-            idx4_tree, tokens, depth, final_mask, max_slot = compile_single_leaf_store4(roots, steps, EVEN562)
-            prog_expr, n_words = encode_store4_prog(tokens)
+            chosen_cs = chunk_steps
+            for cs_try in [chunk_steps, 5000, 7000, 10000, 0]:
+                idx4_tree, chunks, depth, final_mask, max_slot = compile_single_leaf_store4_chunked(
+                    roots, steps, EVEN562, chunk_steps=cs_try
+                )
+                chunk_defs = []
+                step_calls = []
+                n_words = 0
+                for ci, (ctoks, clist) in enumerate(chunks):
+                    pexpr, nw = encode_store4_prog(ctoks)
+                    n_words += nw
+                    chunk_defs.append(f"set_option maxRecDepth 65536 in\ndef p{ci} : Prog := {pexpr}")
+                    if ci < len(chunks) - 1:
+                        carry_str = "[" + ", ".join(f"({s}, {hex(m)})" for s, m in clist) + "]"
+                        chunk_defs.append(f"set_option maxRecDepth 65536 in\ndef a{ci} : List (Nat × Nat) := {carry_str}")
+                        chunk_defs.append(f"def s{ci+1} : Store4 := carry4 {depth} s{ci} a{ci}")
+                        chunk_defs.append(
+                            "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 200000000 in\n"
+                            f"theorem ok{ci} : fits4 (runProg {depth} (evenMask {EVEN_MASK_N}) (s{ci}, get4 s{ci} 0) p{ci}).1 a{ci} = true := by decide +kernel\n"
+                            f"theorem step{ci} {{f : Nat → Bool}} (h : Good4 f s{ci}) : Good4 f s{ci+1} := splice4 h ok{ci}"
+                        )
+                        step_calls.append(f"  have hs{ci+1} := step{ci} hs{ci}")
+                last_ci = len(chunks) - 1
+                chunk_defs.append(
+                    "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 200000000 in\n"
+                    f"theorem bank_eval_ok : (runProg {depth} (evenMask {EVEN_MASK_N}) (s{last_ci}, get4 s{last_ci} 0) p{last_ci}).2 = {final_mask} := by decide +kernel"
+                )
+                chunk_block = "\n\n".join(chunk_defs)
+                step_block = ("\n".join(step_calls) + "\n") if step_calls else ""
+                chosen_cs = cs_try
+                if len(chunk_block) + len(bank_fn_expr) + len(rf_header) + len(idx4_expr_str(idx4_tree)) < 485000 or cs_try == 0:
+                    break
 
             path_map = {var: (val, ip) for ip, (var, val) in enumerate(bpath)}
             final_bits = []
@@ -878,20 +913,19 @@ def emit_zh5_indexed_bank(out_dir: Path, subtrees: list[int], max_leaves_per_sub
                 "def pg := ReplayFast.packedGroup\n"
                 "def q := ReplayFast.Prog.seq\n\n"
                 f"def bankFn : Nat → Nat :=\n  {bank_fn_expr}\n\n"
-                f"set_option maxRecDepth 1000000 in\ndef idxTree : Idx4 := {idx4_expr_str(idx4_tree)}\n\n"
+                f"set_option maxRecDepth 65536 in\ndef idxTree : Idx4 := {idx4_expr_str(idx4_tree)}\n\n"
                 "def s0 : Store4 := build4 bankFn idxTree\n\n"
-                "set_option maxRecDepth 1000000 in\n" + f"def prog : Prog := {prog_expr}\n\n"
-                "set_option maxRecDepth 1000000 in\n" + f"theorem idx_ok : allLt {n_bank} idxTree = true := rfl\n\n"
-                "set_option maxRecDepth 1000000 in\nset_option maxHeartbeats 2000000000 in\n"
-                f"theorem bank_eval_ok : (runProg {depth} (evenMask {EVEN_MASK_N}) (s0, get4 s0 0) prog).2 = {final_mask} := rfl\n\n"
+                f"set_option maxRecDepth 65536 in\ntheorem idx_ok : allLt {n_bank} idxTree = true := by decide +kernel\n\n"
+                f"{chunk_block}\n\n"
                 "end ZH5BoolLeaf\n\n"
                 "open ReplayFast ZH5BoolLeaf\n\n"
-                "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 2000000000 in\n"
+                "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 200000000 in\n"
                 f"theorem OMA.solution : OMA.{p_mod}.{p_field} := by\n"
                 f"  intro f hf{j_intro}\n"
                 f"  have hb : Classical.choose {bank_ref} = bankFn := Classical.choose_spec {bank_ref}\n"
                 "  have hs0 : Good4 f s0 := by\n    unfold s0\n    rw [← hb]\n    exact good4_build4 hf idxTree idx_ok\n"
-                f"  have res : Sat f {final_mask} := finish_target {depth} {EVEN_MASK_N} hs0 prog bank_eval_ok\n"
+                f"{step_block}"
+                f"  have res : Sat f {final_mask} := finish_target {depth} {EVEN_MASK_N} hs{last_ci} p{last_ci} bank_eval_ok\n"
                 f"{finish_body}\n"
             )
             lb = leaf_src.encode()
@@ -925,7 +959,8 @@ if __name__ == "__main__":
     ap.add_argument("--donor", choices=["zh5"], default="zh5")
     ap.add_argument("--subtrees", default="1,2,3,4")
     ap.add_argument("--max-leaves", type=int, default=5)
+    ap.add_argument("--chunk-steps", type=int, default=3500)
     ap.add_argument("--out-dir", type=Path, default=COL / "indexed_bank" / "zh5")
     args = ap.parse_args()
     subs = [int(x) for x in args.subtrees.split(",") if x.strip()]
-    emit_zh5_indexed_bank(args.out_dir, subs, args.max_leaves)
+    emit_zh5_indexed_bank(args.out_dir, subs, args.max_leaves, chunk_steps=args.chunk_steps)

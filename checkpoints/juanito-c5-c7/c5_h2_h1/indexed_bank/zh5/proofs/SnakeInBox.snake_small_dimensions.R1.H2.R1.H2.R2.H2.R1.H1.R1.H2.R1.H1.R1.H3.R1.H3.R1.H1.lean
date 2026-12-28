@@ -586,7 +586,7 @@ theorem empty (f : Nat → Bool) (h : Valid f 0) : False := by
   simp at hk
 end CertH5
 namespace Q7.OrbitH5
-open Wedge Higher
+open Wedge
 private theorem subsetCount (s w : List Nat) (p : Nat → Bool) (ns : s.Nodup) :
     (s.filter w.contains).countP p ≤ w.countP p := by
   simp only [List.countP_eq_length_filter]
@@ -670,7 +670,7 @@ def sheet (x : Nat) := (x-1)/64
 def near (x y : Nat) : Bool :=
   if sheet x = sheet y then adjacent (project x) (project y) else project x == project y
 def cycleOK (xs : List Nat) := xs ≠ [] ∧ xs.Nodup ∧
-    ∀ x ∈ xs, 1 ≤ x ∧ x ≤ 128 ∧ 2 ≤ (xs.filter (near x)).length
+    ∀ x ∈ xs, 1 ≤ x ∧ x ≤ 128 ∧ 2 ≤ (xs.filter (CertH5.near x)).length
 instance (xs) : Decidable (cycleOK xs) := by unfold cycleOK; infer_instance
 
 def eligible (x s : Nat) := x ∈ columns true ∧ s<2 ∧ mult x ≠ 1
@@ -959,7 +959,7 @@ theorem Physical.lower (h : Physical t p) (x s : Nat) (ns : List Nat)
   have re : i.val+1=r.val := rfl
   have lr : col p l ≠ col p r := by
     intro eq
-    have := Higher.close h.ord eq
+    have := Wedge.close h.ord eq
     omega
   apply Classical.byContradiction
   intro no
@@ -1023,13 +1023,13 @@ theorem Physical.forest (h : Physical t p) (xs : List Nat) (ok : cycleOK xs)
     | succ n ih =>
       intro i hi x hx ci li
       let r : Fin 52 := ⟨(i.val+1)%52,by omega⟩
-      have sub : xs.filter (near x) ⊆ [slot (col p r) (layer p r)] := by
+      have sub : xs.filter (CertH5.near x) ⊆ [slot (col p r) (layer p r)] := by
         intro y hy
         obtain ⟨mem,edge⟩ := List.mem_filter.mp hy
         obtain ⟨j,cj,lj⟩ := seen y mem
         have close : i.val+1=j.val ∨ j.val+1=i.val := by
           apply (h.ord.2 i j).mp
-          unfold near at edge
+          unfold CertH5.near at edge
           rw [← ci,← cj,← li,← lj] at edge
           split at edge
           · rename_i eq
@@ -1140,3972 +1140,3021 @@ theorem coord (q : Word 6) (x : Nat) (b : x < 64) :
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 90000000 in
-theorem pg0 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 0 ≤ i) (hhi : i < 16) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 ∨ i = 10 ∨ i = 11 ∨ i = 12 ∨ i = 13 ∨ i = 14 ∨ i = 15 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pinC 0 0 (by decide))
-  · exact (m.pinC 0 1 (by decide))
-  · exact (m.upC 0 0 [1, 2] (by decide))
-  · exact (m.upC 0 0 [1, 4] (by decide))
-  · exact (m.upC 0 0 [1, 8] (by decide))
-  · exact (m.upC 0 0 [1, 16] (by decide))
-  · exact (m.upC 0 0 [1, 32] (by decide))
-  · exact (m.upC 0 0 [2, 4] (by decide))
-  · exact (m.upC 0 0 [2, 8] (by decide))
-  · exact (m.upC 0 0 [2, 16] (by decide))
-  · exact (m.upC 0 0 [2, 32] (by decide))
-  · exact (m.lowC 0 0 [1, 2, 4, 8, 16, 32] (by decide))
-  · exact (m.upC 0 1 [1, 2] (by decide))
-  · exact (m.upC 0 1 [1, 4] (by decide))
-  · exact (m.upC 0 1 [1, 8] (by decide))
-  · exact (m.upC 0 1 [1, 16] (by decide))
-
-theorem pg1 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 16 ≤ i) (hhi : i < 32) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 16 ∨ i = 17 ∨ i = 18 ∨ i = 19 ∨ i = 20 ∨ i = 21 ∨ i = 22 ∨ i = 23 ∨ i = 24 ∨ i = 25 ∨ i = 26 ∨ i = 27 ∨ i = 28 ∨ i = 29 ∨ i = 30 ∨ i = 31 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 0 1 [1, 32] (by decide))
-  · exact (m.upC 0 1 [2, 4] (by decide))
-  · exact (m.upC 0 1 [2, 8] (by decide))
-  · exact (m.upC 0 1 [2, 16] (by decide))
-  · exact (m.upC 0 1 [2, 32] (by decide))
-  · exact (m.lowC 0 1 [1, 2, 4, 8, 16, 32] (by decide))
-  · exact (m.sepC 1 (by decide))
-  · exact (m.upC 1 0 [0, 3, 5] (by decide))
-  · exact (m.upC 1 0 [0, 3, 9] (by decide))
-  · exact (m.upC 1 0 [0, 3, 17] (by decide))
-  · exact (m.upC 1 0 [0, 3, 33] (by decide))
-  · exact (m.upC 1 0 [0, 5, 9] (by decide))
-  · exact (m.upC 1 0 [0, 5, 17] (by decide))
-  · exact (m.upC 1 0 [0, 5, 33] (by decide))
-  · exact (m.upC 1 0 [0, 9, 17] (by decide))
-  · exact (m.upC 1 0 [0, 9, 33] (by decide))
-
-theorem pg2 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 32 ≤ i) (hhi : i < 48) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 32 ∨ i = 33 ∨ i = 34 ∨ i = 35 ∨ i = 36 ∨ i = 37 ∨ i = 38 ∨ i = 39 ∨ i = 40 ∨ i = 41 ∨ i = 42 ∨ i = 43 ∨ i = 44 ∨ i = 45 ∨ i = 46 ∨ i = 47 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 1 0 [0, 17, 33] (by decide))
-  · exact (m.lowC 1 0 [3, 5, 9, 17, 33] (by decide))
-  · exact (m.upC 1 1 [0, 3, 5] (by decide))
-  · exact (m.upC 1 1 [0, 3, 9] (by decide))
-  · exact (m.upC 1 1 [0, 3, 17] (by decide))
-  · exact (m.upC 1 1 [0, 3, 33] (by decide))
-  · exact (m.upC 1 1 [0, 5, 9] (by decide))
-  · exact (m.upC 1 1 [0, 5, 17] (by decide))
-  · exact (m.upC 1 1 [0, 5, 33] (by decide))
-  · exact (m.upC 1 1 [0, 9, 17] (by decide))
-  · exact (m.upC 1 1 [0, 9, 33] (by decide))
-  · exact (m.upC 1 1 [0, 17, 33] (by decide))
-  · exact (m.lowC 1 1 [3, 5, 9, 17, 33] (by decide))
-  · exact (m.sepC 2 (by decide))
-  · exact (m.upC 2 0 [3, 0, 6] (by decide))
-  · exact (m.upC 2 0 [3, 0, 10] (by decide))
-
-theorem pg3 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 48 ≤ i) (hhi : i < 64) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 48 ∨ i = 49 ∨ i = 50 ∨ i = 51 ∨ i = 52 ∨ i = 53 ∨ i = 54 ∨ i = 55 ∨ i = 56 ∨ i = 57 ∨ i = 58 ∨ i = 59 ∨ i = 60 ∨ i = 61 ∨ i = 62 ∨ i = 63 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 2 0 [3, 0, 18] (by decide))
-  · exact (m.upC 2 0 [3, 0, 34] (by decide))
-  · exact (m.upC 2 0 [0, 6, 10] (by decide))
-  · exact (m.upC 2 0 [0, 6, 18] (by decide))
-  · exact (m.upC 2 0 [0, 6, 34] (by decide))
-  · exact (m.upC 2 0 [0, 10, 18] (by decide))
-  · exact (m.upC 2 0 [0, 10, 34] (by decide))
-  · exact (m.upC 2 0 [0, 18, 34] (by decide))
-  · exact (m.lowC 2 0 [3, 6, 10, 18, 34] (by decide))
-  · exact (m.upC 2 1 [3, 0, 6] (by decide))
-  · exact (m.upC 2 1 [3, 0, 10] (by decide))
-  · exact (m.upC 2 1 [3, 0, 18] (by decide))
-  · exact (m.upC 2 1 [3, 0, 34] (by decide))
-  · exact (m.upC 2 1 [0, 6, 10] (by decide))
-  · exact (m.upC 2 1 [0, 6, 18] (by decide))
-  · exact (m.upC 2 1 [0, 6, 34] (by decide))
-
-theorem pg4 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 64 ≤ i) (hhi : i < 80) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 64 ∨ i = 65 ∨ i = 66 ∨ i = 67 ∨ i = 68 ∨ i = 69 ∨ i = 70 ∨ i = 71 ∨ i = 72 ∨ i = 73 ∨ i = 74 ∨ i = 75 ∨ i = 76 ∨ i = 77 ∨ i = 78 ∨ i = 79 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 2 1 [0, 10, 18] (by decide))
-  · exact (m.upC 2 1 [0, 10, 34] (by decide))
-  · exact (m.upC 2 1 [0, 18, 34] (by decide))
-  · exact (m.lowC 2 1 [3, 6, 10, 18, 34] (by decide))
-  · exact (m.sepC 3 (by decide))
-  · exact (m.upC 3 0 [2, 7, 11] (by decide))
-  · exact (m.upC 3 0 [2, 7, 19] (by decide))
-  · exact (m.upC 3 0 [2, 7, 35] (by decide))
-  · exact (m.upC 3 0 [2, 11, 19] (by decide))
-  · exact (m.upC 3 0 [2, 11, 35] (by decide))
-  · exact (m.upC 3 0 [2, 19, 35] (by decide))
-  · exact (m.upC 3 0 [1, 7, 11] (by decide))
-  · exact (m.upC 3 0 [1, 7, 19] (by decide))
-  · exact (m.upC 3 0 [1, 7, 35] (by decide))
-  · exact (m.upC 3 0 [1, 11, 19] (by decide))
-  · exact (m.upC 3 0 [1, 11, 35] (by decide))
-
-theorem pg5 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 80 ≤ i) (hhi : i < 96) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 80 ∨ i = 81 ∨ i = 82 ∨ i = 83 ∨ i = 84 ∨ i = 85 ∨ i = 86 ∨ i = 87 ∨ i = 88 ∨ i = 89 ∨ i = 90 ∨ i = 91 ∨ i = 92 ∨ i = 93 ∨ i = 94 ∨ i = 95 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 3 0 [1, 19, 35] (by decide))
-  · exact (m.upC 3 0 [7, 11, 19] (by decide))
-  · exact (m.upC 3 0 [7, 11, 35] (by decide))
-  · exact (m.upC 3 0 [7, 19, 35] (by decide))
-  · exact (m.upC 3 0 [11, 19, 35] (by decide))
-  · exact (m.lowC 3 0 [2, 1, 7, 11, 19] (by decide))
-  · exact (m.lowC 3 0 [2, 1, 7, 11, 35] (by decide))
-  · exact (m.lowC 3 0 [2, 1, 7, 19, 35] (by decide))
-  · exact (m.lowC 3 0 [2, 1, 11, 19, 35] (by decide))
-  · exact (m.lowC 3 0 [2, 7, 11, 19, 35] (by decide))
-  · exact (m.lowC 3 0 [1, 7, 11, 19, 35] (by decide))
-  · exact (m.upC 3 1 [2, 7, 11] (by decide))
-  · exact (m.upC 3 1 [2, 7, 35] (by decide))
-  · exact (m.upC 3 1 [2, 11, 35] (by decide))
-  · exact (m.upC 3 1 [1, 7, 11] (by decide))
-  · exact (m.upC 3 1 [1, 7, 35] (by decide))
-
-theorem pg6 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 96 ≤ i) (hhi : i < 112) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 96 ∨ i = 97 ∨ i = 98 ∨ i = 99 ∨ i = 100 ∨ i = 101 ∨ i = 102 ∨ i = 103 ∨ i = 104 ∨ i = 105 ∨ i = 106 ∨ i = 107 ∨ i = 108 ∨ i = 109 ∨ i = 110 ∨ i = 111 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 3 1 [1, 11, 35] (by decide))
-  · exact (m.upC 3 1 [7, 11, 35] (by decide))
-  · exact (m.lowC 3 1 [2, 1, 7, 11, 19] (by decide))
-  · exact (m.lowC 3 1 [2, 1, 7, 11, 35] (by decide))
-  · exact (m.lowC 3 1 [2, 1, 7, 19, 35] (by decide))
-  · exact (m.lowC 3 1 [2, 1, 11, 19, 35] (by decide))
-  · exact (m.lowC 3 1 [2, 7, 11, 19, 35] (by decide))
-  · exact (m.lowC 3 1 [1, 7, 11, 19, 35] (by decide))
-  · exact (m.sepC 4 (by decide))
-  · exact (m.upC 4 0 [5, 0, 12] (by decide))
-  · exact (m.upC 4 0 [6, 0, 12] (by decide))
-  · exact (m.upC 4 0 [0, 12, 20] (by decide))
-  · exact (m.upC 4 0 [0, 12, 36] (by decide))
-  · exact (m.upC 4 1 [5, 0, 12] (by decide))
-  · exact (m.upC 4 1 [6, 0, 12] (by decide))
-  · exact (m.upC 4 1 [0, 12, 20] (by decide))
-
-theorem pg7 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 112 ≤ i) (hhi : i < 128) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 112 ∨ i = 113 ∨ i = 114 ∨ i = 115 ∨ i = 116 ∨ i = 117 ∨ i = 118 ∨ i = 119 ∨ i = 120 ∨ i = 121 ∨ i = 122 ∨ i = 123 ∨ i = 124 ∨ i = 125 ∨ i = 126 ∨ i = 127 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 4 1 [0, 12, 36] (by decide))
-  · exact (m.sepC 5 (by decide))
-  · exact (m.upC 5 0 [7, 1, 13] (by decide))
-  · exact (m.upC 5 0 [7, 1, 21] (by decide))
-  · exact (m.upC 5 0 [7, 1, 37] (by decide))
-  · exact (m.upC 5 0 [7, 13, 21] (by decide))
-  · exact (m.upC 5 0 [7, 13, 37] (by decide))
-  · exact (m.upC 5 0 [7, 21, 37] (by decide))
-  · exact (m.upC 5 0 [1, 13, 21] (by decide))
-  · exact (m.upC 5 0 [1, 13, 37] (by decide))
-  · exact (m.upC 5 0 [1, 21, 37] (by decide))
-  · exact (m.upC 5 0 [13, 21, 37] (by decide))
-  · exact (m.lowC 5 0 [4, 7, 1, 13, 21] (by decide))
-  · exact (m.lowC 5 0 [4, 7, 1, 13, 37] (by decide))
-  · exact (m.lowC 5 0 [4, 7, 1, 21, 37] (by decide))
-  · exact (m.lowC 5 0 [4, 7, 13, 21, 37] (by decide))
-
-theorem pg8 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 128 ≤ i) (hhi : i < 144) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 128 ∨ i = 129 ∨ i = 130 ∨ i = 131 ∨ i = 132 ∨ i = 133 ∨ i = 134 ∨ i = 135 ∨ i = 136 ∨ i = 137 ∨ i = 138 ∨ i = 139 ∨ i = 140 ∨ i = 141 ∨ i = 142 ∨ i = 143 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 5 0 [4, 1, 13, 21, 37] (by decide))
-  · exact (m.upC 5 1 [7, 1, 13] (by decide))
-  · exact (m.upC 5 1 [7, 1, 21] (by decide))
-  · exact (m.upC 5 1 [7, 1, 37] (by decide))
-  · exact (m.upC 5 1 [7, 13, 37] (by decide))
-  · exact (m.upC 5 1 [7, 21, 37] (by decide))
-  · exact (m.upC 5 1 [1, 13, 37] (by decide))
-  · exact (m.upC 5 1 [1, 21, 37] (by decide))
-  · exact (m.upC 5 1 [13, 21, 37] (by decide))
-  · exact (m.lowC 5 1 [4, 7, 1, 13, 21] (by decide))
-  · exact (m.lowC 5 1 [4, 7, 1, 13, 37] (by decide))
-  · exact (m.lowC 5 1 [4, 7, 1, 21, 37] (by decide))
-  · exact (m.lowC 5 1 [4, 7, 13, 21, 37] (by decide))
-  · exact (m.lowC 5 1 [4, 1, 13, 21, 37] (by decide))
-  · exact (m.sepC 6 (by decide))
-  · exact (m.upC 6 0 [7, 2, 14] (by decide))
-
-theorem pg9 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 144 ≤ i) (hhi : i < 160) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 144 ∨ i = 145 ∨ i = 146 ∨ i = 147 ∨ i = 148 ∨ i = 149 ∨ i = 150 ∨ i = 151 ∨ i = 152 ∨ i = 153 ∨ i = 154 ∨ i = 155 ∨ i = 156 ∨ i = 157 ∨ i = 158 ∨ i = 159 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 6 0 [7, 2, 22] (by decide))
-  · exact (m.upC 6 0 [7, 2, 38] (by decide))
-  · exact (m.upC 6 0 [7, 14, 22] (by decide))
-  · exact (m.upC 6 0 [7, 14, 38] (by decide))
-  · exact (m.upC 6 0 [7, 22, 38] (by decide))
-  · exact (m.upC 6 0 [2, 14, 22] (by decide))
-  · exact (m.upC 6 0 [2, 14, 38] (by decide))
-  · exact (m.upC 6 0 [2, 22, 38] (by decide))
-  · exact (m.upC 6 0 [14, 22, 38] (by decide))
-  · exact (m.lowC 6 0 [7, 4, 2, 14, 22] (by decide))
-  · exact (m.lowC 6 0 [7, 4, 2, 14, 38] (by decide))
-  · exact (m.lowC 6 0 [7, 4, 2, 22, 38] (by decide))
-  · exact (m.lowC 6 0 [7, 4, 14, 22, 38] (by decide))
-  · exact (m.lowC 6 0 [4, 2, 14, 22, 38] (by decide))
-  · exact (m.upC 6 1 [7, 2, 14] (by decide))
-  · exact (m.upC 6 1 [7, 2, 22] (by decide))
-
-theorem pg10 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 160 ≤ i) (hhi : i < 176) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 160 ∨ i = 161 ∨ i = 162 ∨ i = 163 ∨ i = 164 ∨ i = 165 ∨ i = 166 ∨ i = 167 ∨ i = 168 ∨ i = 169 ∨ i = 170 ∨ i = 171 ∨ i = 172 ∨ i = 173 ∨ i = 174 ∨ i = 175 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 6 1 [7, 2, 38] (by decide))
-  · exact (m.upC 6 1 [7, 14, 38] (by decide))
-  · exact (m.upC 6 1 [7, 22, 38] (by decide))
-  · exact (m.upC 6 1 [2, 14, 22] (by decide))
-  · exact (m.upC 6 1 [2, 14, 38] (by decide))
-  · exact (m.upC 6 1 [2, 22, 38] (by decide))
-  · exact (m.upC 6 1 [14, 22, 38] (by decide))
-  · exact (m.lowC 6 1 [7, 4, 2, 14, 22] (by decide))
-  · exact (m.lowC 6 1 [7, 4, 2, 14, 38] (by decide))
-  · exact (m.lowC 6 1 [7, 4, 2, 22, 38] (by decide))
-  · exact (m.lowC 6 1 [7, 4, 14, 22, 38] (by decide))
-  · exact (m.lowC 6 1 [4, 2, 14, 22, 38] (by decide))
-  · exact (m.sepC 7 (by decide))
-  · exact (m.upC 7 0 [6, 5, 3] (by decide))
-  · exact (m.upC 7 0 [6, 5, 39] (by decide))
-  · exact (m.upC 7 0 [6, 3, 39] (by decide))
-
-theorem pg11 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 176 ≤ i) (hhi : i < 192) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 176 ∨ i = 177 ∨ i = 178 ∨ i = 179 ∨ i = 180 ∨ i = 181 ∨ i = 182 ∨ i = 183 ∨ i = 184 ∨ i = 185 ∨ i = 186 ∨ i = 187 ∨ i = 188 ∨ i = 189 ∨ i = 190 ∨ i = 191 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 7 0 [6, 23, 39] (by decide))
-  · exact (m.upC 7 0 [5, 3, 39] (by decide))
-  · exact (m.lowC 7 0 [6, 5, 3, 15, 23] (by decide))
-  · exact (m.lowC 7 0 [6, 5, 3, 15, 39] (by decide))
-  · exact (m.lowC 7 0 [6, 5, 15, 23, 39] (by decide))
-  · exact (m.lowC 7 0 [6, 3, 15, 23, 39] (by decide))
-  · exact (m.lowC 7 0 [5, 3, 15, 23, 39] (by decide))
-  · exact (m.upC 7 1 [6, 5, 3] (by decide))
-  · exact (m.upC 7 1 [6, 5, 23] (by decide))
-  · exact (m.upC 7 1 [6, 3, 23] (by decide))
-  · exact (m.upC 7 1 [6, 23, 39] (by decide))
-  · exact (m.upC 7 1 [5, 3, 23] (by decide))
-  · exact (m.upC 7 1 [5, 23, 39] (by decide))
-  · exact (m.upC 7 1 [3, 23, 39] (by decide))
-  · exact (m.lowC 7 1 [6, 5, 3, 15, 39] (by decide))
-  · exact (m.sepC 8 (by decide))
-
-theorem pg12 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 192 ≤ i) (hhi : i < 208) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 192 ∨ i = 193 ∨ i = 194 ∨ i = 195 ∨ i = 196 ∨ i = 197 ∨ i = 198 ∨ i = 199 ∨ i = 200 ∨ i = 201 ∨ i = 202 ∨ i = 203 ∨ i = 204 ∨ i = 205 ∨ i = 206 ∨ i = 207 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 8 0 [9, 12, 0] (by decide))
-  · exact (m.upC 8 0 [10, 12, 0] (by decide))
-  · exact (m.upC 8 0 [12, 0, 24] (by decide))
-  · exact (m.upC 8 0 [12, 0, 40] (by decide))
-  · exact (m.upC 8 1 [9, 12, 0] (by decide))
-  · exact (m.upC 8 1 [10, 12, 0] (by decide))
-  · exact (m.upC 8 1 [12, 0, 24] (by decide))
-  · exact (m.upC 8 1 [12, 0, 40] (by decide))
-  · exact (m.sepC 9 (by decide))
-  · exact (m.upC 9 0 [11, 13, 1] (by decide))
-  · exact (m.upC 9 0 [11, 13, 25] (by decide))
-  · exact (m.upC 9 0 [11, 13, 41] (by decide))
-  · exact (m.upC 9 0 [11, 1, 25] (by decide))
-  · exact (m.upC 9 0 [11, 1, 41] (by decide))
-  · exact (m.upC 9 0 [11, 25, 41] (by decide))
-  · exact (m.upC 9 0 [13, 1, 25] (by decide))
-
-theorem pg13 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 208 ≤ i) (hhi : i < 224) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 208 ∨ i = 209 ∨ i = 210 ∨ i = 211 ∨ i = 212 ∨ i = 213 ∨ i = 214 ∨ i = 215 ∨ i = 216 ∨ i = 217 ∨ i = 218 ∨ i = 219 ∨ i = 220 ∨ i = 221 ∨ i = 222 ∨ i = 223 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 9 0 [13, 1, 41] (by decide))
-  · exact (m.upC 9 0 [13, 25, 41] (by decide))
-  · exact (m.upC 9 0 [1, 25, 41] (by decide))
-  · exact (m.lowC 9 0 [8, 11, 13, 1, 25] (by decide))
-  · exact (m.lowC 9 0 [8, 11, 13, 1, 41] (by decide))
-  · exact (m.lowC 9 0 [8, 11, 13, 25, 41] (by decide))
-  · exact (m.lowC 9 0 [8, 11, 1, 25, 41] (by decide))
-  · exact (m.lowC 9 0 [8, 13, 1, 25, 41] (by decide))
-  · exact (m.upC 9 1 [11, 13, 1] (by decide))
-  · exact (m.upC 9 1 [11, 13, 25] (by decide))
-  · exact (m.upC 9 1 [11, 13, 41] (by decide))
-  · exact (m.upC 9 1 [11, 1, 25] (by decide))
-  · exact (m.upC 9 1 [11, 1, 41] (by decide))
-  · exact (m.upC 9 1 [11, 25, 41] (by decide))
-  · exact (m.upC 9 1 [13, 1, 25] (by decide))
-  · exact (m.upC 9 1 [13, 1, 41] (by decide))
-
-theorem pg14 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 224 ≤ i) (hhi : i < 240) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 224 ∨ i = 225 ∨ i = 226 ∨ i = 227 ∨ i = 228 ∨ i = 229 ∨ i = 230 ∨ i = 231 ∨ i = 232 ∨ i = 233 ∨ i = 234 ∨ i = 235 ∨ i = 236 ∨ i = 237 ∨ i = 238 ∨ i = 239 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 9 1 [13, 25, 41] (by decide))
-  · exact (m.upC 9 1 [1, 25, 41] (by decide))
-  · exact (m.lowC 9 1 [8, 11, 13, 1, 25] (by decide))
-  · exact (m.lowC 9 1 [8, 11, 13, 1, 41] (by decide))
-  · exact (m.lowC 9 1 [8, 13, 1, 25, 41] (by decide))
-  · exact (m.sepC 10 (by decide))
-  · exact (m.upC 10 0 [11, 14, 2] (by decide))
-  · exact (m.upC 10 0 [11, 14, 26] (by decide))
-  · exact (m.upC 10 0 [11, 14, 42] (by decide))
-  · exact (m.upC 10 0 [11, 2, 26] (by decide))
-  · exact (m.upC 10 0 [11, 2, 42] (by decide))
-  · exact (m.upC 10 0 [11, 26, 42] (by decide))
-  · exact (m.upC 10 0 [14, 2, 26] (by decide))
-  · exact (m.upC 10 0 [14, 2, 42] (by decide))
-  · exact (m.upC 10 0 [14, 26, 42] (by decide))
-  · exact (m.upC 10 0 [2, 26, 42] (by decide))
-
-theorem pg15 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 240 ≤ i) (hhi : i < 256) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 240 ∨ i = 241 ∨ i = 242 ∨ i = 243 ∨ i = 244 ∨ i = 245 ∨ i = 246 ∨ i = 247 ∨ i = 248 ∨ i = 249 ∨ i = 250 ∨ i = 251 ∨ i = 252 ∨ i = 253 ∨ i = 254 ∨ i = 255 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 10 0 [11, 8, 14, 2, 26] (by decide))
-  · exact (m.lowC 10 0 [11, 8, 14, 2, 42] (by decide))
-  · exact (m.lowC 10 0 [11, 8, 14, 26, 42] (by decide))
-  · exact (m.lowC 10 0 [11, 8, 2, 26, 42] (by decide))
-  · exact (m.lowC 10 0 [8, 14, 2, 26, 42] (by decide))
-  · exact (m.upC 10 1 [11, 14, 2] (by decide))
-  · exact (m.upC 10 1 [11, 14, 26] (by decide))
-  · exact (m.upC 10 1 [11, 14, 42] (by decide))
-  · exact (m.upC 10 1 [11, 2, 26] (by decide))
-  · exact (m.upC 10 1 [11, 2, 42] (by decide))
-  · exact (m.upC 10 1 [11, 26, 42] (by decide))
-  · exact (m.upC 10 1 [14, 2, 26] (by decide))
-  · exact (m.upC 10 1 [14, 2, 42] (by decide))
-  · exact (m.upC 10 1 [14, 26, 42] (by decide))
-  · exact (m.upC 10 1 [2, 26, 42] (by decide))
-  · exact (m.lowC 10 1 [11, 8, 14, 2, 26] (by decide))
-
-theorem pg16 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 256 ≤ i) (hhi : i < 272) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 256 ∨ i = 257 ∨ i = 258 ∨ i = 259 ∨ i = 260 ∨ i = 261 ∨ i = 262 ∨ i = 263 ∨ i = 264 ∨ i = 265 ∨ i = 266 ∨ i = 267 ∨ i = 268 ∨ i = 269 ∨ i = 270 ∨ i = 271 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 10 1 [11, 8, 14, 2, 42] (by decide))
-  · exact (m.lowC 10 1 [8, 14, 2, 26, 42] (by decide))
-  · exact (m.sepC 11 (by decide))
-  · exact (m.upC 11 0 [10, 9, 3] (by decide))
-  · exact (m.upC 11 0 [10, 9, 27] (by decide))
-  · exact (m.upC 11 0 [10, 9, 43] (by decide))
-  · exact (m.upC 11 0 [10, 3, 43] (by decide))
-  · exact (m.upC 11 0 [10, 27, 43] (by decide))
-  · exact (m.upC 11 0 [9, 3, 43] (by decide))
-  · exact (m.upC 11 0 [3, 27, 43] (by decide))
-  · exact (m.lowC 11 0 [10, 9, 15, 3, 27] (by decide))
-  · exact (m.lowC 11 0 [10, 9, 15, 3, 43] (by decide))
-  · exact (m.lowC 11 0 [10, 9, 15, 27, 43] (by decide))
-  · exact (m.lowC 11 0 [10, 15, 3, 27, 43] (by decide))
-  · exact (m.lowC 11 0 [9, 15, 3, 27, 43] (by decide))
-  · exact (m.upC 11 1 [10, 9, 3] (by decide))
-
-theorem pg17 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 272 ≤ i) (hhi : i < 288) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 272 ∨ i = 273 ∨ i = 274 ∨ i = 275 ∨ i = 276 ∨ i = 277 ∨ i = 278 ∨ i = 279 ∨ i = 280 ∨ i = 281 ∨ i = 282 ∨ i = 283 ∨ i = 284 ∨ i = 285 ∨ i = 286 ∨ i = 287 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 11 1 [10, 9, 27] (by decide))
-  · exact (m.upC 11 1 [9, 3, 27] (by decide))
-  · exact (m.lowC 11 1 [10, 9, 15, 3, 27] (by decide))
-  · exact (m.lowC 11 1 [10, 9, 15, 3, 43] (by decide))
-  · exact (m.lowC 11 1 [10, 9, 15, 27, 43] (by decide))
-  · exact (m.lowC 11 1 [10, 15, 3, 27, 43] (by decide))
-  · exact (m.lowC 11 1 [9, 15, 3, 27, 43] (by decide))
-  · exact (m.pinC 12 0 (by decide))
-  · exact (m.pinC 12 1 (by decide))
-  · exact (m.upC 12 0 [13, 14] (by decide))
-  · exact (m.upC 12 0 [13, 8] (by decide))
-  · exact (m.upC 12 0 [13, 4] (by decide))
-  · exact (m.upC 12 0 [13, 28] (by decide))
-  · exact (m.upC 12 0 [13, 44] (by decide))
-  · exact (m.upC 12 0 [14, 8] (by decide))
-  · exact (m.upC 12 0 [14, 4] (by decide))
-
-theorem pg18 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 288 ≤ i) (hhi : i < 304) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 288 ∨ i = 289 ∨ i = 290 ∨ i = 291 ∨ i = 292 ∨ i = 293 ∨ i = 294 ∨ i = 295 ∨ i = 296 ∨ i = 297 ∨ i = 298 ∨ i = 299 ∨ i = 300 ∨ i = 301 ∨ i = 302 ∨ i = 303 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 12 0 [14, 28] (by decide))
-  · exact (m.upC 12 0 [14, 44] (by decide))
-  · exact (m.upC 12 0 [8, 28] (by decide))
-  · exact (m.upC 12 0 [8, 44] (by decide))
-  · exact (m.upC 12 0 [4, 28] (by decide))
-  · exact (m.upC 12 0 [4, 44] (by decide))
-  · exact (m.upC 12 0 [28, 44] (by decide))
-  · exact (m.lowC 12 0 [13, 14, 8, 4, 28, 44] (by decide))
-  · exact (m.upC 12 1 [13, 14] (by decide))
-  · exact (m.upC 12 1 [13, 8] (by decide))
-  · exact (m.upC 12 1 [13, 4] (by decide))
-  · exact (m.upC 12 1 [13, 28] (by decide))
-  · exact (m.upC 12 1 [13, 44] (by decide))
-  · exact (m.upC 12 1 [14, 8] (by decide))
-  · exact (m.upC 12 1 [14, 4] (by decide))
-  · exact (m.upC 12 1 [14, 28] (by decide))
-
-theorem pg19 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 304 ≤ i) (hhi : i < 320) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 304 ∨ i = 305 ∨ i = 306 ∨ i = 307 ∨ i = 308 ∨ i = 309 ∨ i = 310 ∨ i = 311 ∨ i = 312 ∨ i = 313 ∨ i = 314 ∨ i = 315 ∨ i = 316 ∨ i = 317 ∨ i = 318 ∨ i = 319 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 12 1 [14, 44] (by decide))
-  · exact (m.upC 12 1 [8, 28] (by decide))
-  · exact (m.upC 12 1 [8, 44] (by decide))
-  · exact (m.upC 12 1 [4, 28] (by decide))
-  · exact (m.upC 12 1 [4, 44] (by decide))
-  · exact (m.upC 12 1 [28, 44] (by decide))
-  · exact (m.lowC 12 1 [13, 14, 8, 4, 28, 44] (by decide))
-  · exact (m.sepC 13 (by decide))
-  · exact (m.upC 13 0 [12, 9, 5] (by decide))
-  · exact (m.upC 13 0 [12, 9, 29] (by decide))
-  · exact (m.upC 13 0 [12, 9, 45] (by decide))
-  · exact (m.upC 13 0 [12, 5, 29] (by decide))
-  · exact (m.upC 13 0 [12, 5, 45] (by decide))
-  · exact (m.upC 13 0 [12, 29, 45] (by decide))
-  · exact (m.lowC 13 0 [15, 9, 5, 29, 45] (by decide))
-  · exact (m.upC 13 1 [12, 9, 5] (by decide))
-
-theorem pg20 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 320 ≤ i) (hhi : i < 336) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 320 ∨ i = 321 ∨ i = 322 ∨ i = 323 ∨ i = 324 ∨ i = 325 ∨ i = 326 ∨ i = 327 ∨ i = 328 ∨ i = 329 ∨ i = 330 ∨ i = 331 ∨ i = 332 ∨ i = 333 ∨ i = 334 ∨ i = 335 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 13 1 [12, 9, 29] (by decide))
-  · exact (m.upC 13 1 [12, 9, 45] (by decide))
-  · exact (m.upC 13 1 [12, 5, 45] (by decide))
-  · exact (m.lowC 13 1 [15, 9, 5, 29, 45] (by decide))
-  · exact (m.sepC 14 (by decide))
-  · exact (m.upC 14 0 [12, 10, 6] (by decide))
-  · exact (m.upC 14 0 [12, 10, 30] (by decide))
-  · exact (m.upC 14 0 [12, 10, 46] (by decide))
-  · exact (m.upC 14 0 [12, 6, 30] (by decide))
-  · exact (m.upC 14 0 [12, 6, 46] (by decide))
-  · exact (m.upC 14 0 [12, 30, 46] (by decide))
-  · exact (m.lowC 14 0 [15, 10, 6, 30, 46] (by decide))
-  · exact (m.upC 14 1 [12, 10, 6] (by decide))
-  · exact (m.upC 14 1 [12, 10, 30] (by decide))
-  · exact (m.upC 14 1 [12, 10, 46] (by decide))
-  · exact (m.upC 14 1 [12, 6, 30] (by decide))
-
-theorem pg21 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 336 ≤ i) (hhi : i < 352) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 336 ∨ i = 337 ∨ i = 338 ∨ i = 339 ∨ i = 340 ∨ i = 341 ∨ i = 342 ∨ i = 343 ∨ i = 344 ∨ i = 345 ∨ i = 346 ∨ i = 347 ∨ i = 348 ∨ i = 349 ∨ i = 350 ∨ i = 351 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 14 1 [12, 6, 46] (by decide))
-  · exact (m.upC 14 1 [12, 30, 46] (by decide))
-  · exact (m.lowC 14 1 [15, 10, 6, 30, 46] (by decide))
-  · exact (m.sepC 15 (by decide))
-  · exact (m.upC 15 0 [14, 31, 47] (by decide))
-  · exact (m.upC 15 0 [13, 31, 47] (by decide))
-  · exact (m.upC 15 0 [11, 31, 47] (by decide))
-  · exact (m.upC 15 0 [7, 31, 47] (by decide))
-  · exact (m.upC 15 1 [14, 31, 47] (by decide))
-  · exact (m.upC 15 1 [13, 31, 47] (by decide))
-  · exact (m.upC 15 1 [11, 31, 47] (by decide))
-  · exact (m.upC 15 1 [7, 31, 47] (by decide))
-  · exact (m.sepC 16 (by decide))
-  · exact (m.upC 16 0 [17, 0, 48] (by decide))
-  · exact (m.upC 16 0 [18, 0, 48] (by decide))
-  · exact (m.upC 16 0 [20, 0, 48] (by decide))
-
-theorem pg22 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 352 ≤ i) (hhi : i < 368) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 352 ∨ i = 353 ∨ i = 354 ∨ i = 355 ∨ i = 356 ∨ i = 357 ∨ i = 358 ∨ i = 359 ∨ i = 360 ∨ i = 361 ∨ i = 362 ∨ i = 363 ∨ i = 364 ∨ i = 365 ∨ i = 366 ∨ i = 367 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 16 0 [24, 0, 48] (by decide))
-  · exact (m.upC 16 1 [17, 0, 48] (by decide))
-  · exact (m.upC 16 1 [18, 0, 48] (by decide))
-  · exact (m.upC 16 1 [20, 0, 48] (by decide))
-  · exact (m.upC 16 1 [24, 0, 48] (by decide))
-  · exact (m.sepC 17 (by decide))
-  · exact (m.upC 17 0 [19, 21, 25] (by decide))
-  · exact (m.upC 17 0 [19, 21, 1] (by decide))
-  · exact (m.upC 17 0 [19, 21, 49] (by decide))
-  · exact (m.upC 17 0 [19, 25, 1] (by decide))
-  · exact (m.upC 17 0 [19, 25, 49] (by decide))
-  · exact (m.upC 17 0 [19, 1, 49] (by decide))
-  · exact (m.upC 17 0 [21, 25, 1] (by decide))
-  · exact (m.upC 17 0 [21, 25, 49] (by decide))
-  · exact (m.upC 17 0 [21, 1, 49] (by decide))
-  · exact (m.upC 17 0 [25, 1, 49] (by decide))
-
-theorem pg23 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 368 ≤ i) (hhi : i < 384) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 368 ∨ i = 369 ∨ i = 370 ∨ i = 371 ∨ i = 372 ∨ i = 373 ∨ i = 374 ∨ i = 375 ∨ i = 376 ∨ i = 377 ∨ i = 378 ∨ i = 379 ∨ i = 380 ∨ i = 381 ∨ i = 382 ∨ i = 383 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 17 0 [16, 19, 21, 25, 49] (by decide))
-  · exact (m.lowC 17 0 [16, 19, 21, 1, 49] (by decide))
-  · exact (m.lowC 17 0 [16, 19, 25, 1, 49] (by decide))
-  · exact (m.lowC 17 0 [16, 21, 25, 1, 49] (by decide))
-  · exact (m.upC 17 1 [21, 25, 1] (by decide))
-  · exact (m.upC 17 1 [21, 25, 49] (by decide))
-  · exact (m.upC 17 1 [21, 1, 49] (by decide))
-  · exact (m.upC 17 1 [25, 1, 49] (by decide))
-  · exact (m.lowC 17 1 [16, 19, 21, 25, 1] (by decide))
-  · exact (m.lowC 17 1 [16, 19, 21, 25, 49] (by decide))
-  · exact (m.lowC 17 1 [16, 19, 21, 1, 49] (by decide))
-  · exact (m.lowC 17 1 [16, 19, 25, 1, 49] (by decide))
-  · exact (m.lowC 17 1 [16, 21, 25, 1, 49] (by decide))
-  · exact (m.sepC 18 (by decide))
-  · exact (m.upC 18 0 [19, 22, 26] (by decide))
-  · exact (m.upC 18 0 [19, 22, 2] (by decide))
-
-theorem pg24 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 384 ≤ i) (hhi : i < 400) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 384 ∨ i = 385 ∨ i = 386 ∨ i = 387 ∨ i = 388 ∨ i = 389 ∨ i = 390 ∨ i = 391 ∨ i = 392 ∨ i = 393 ∨ i = 394 ∨ i = 395 ∨ i = 396 ∨ i = 397 ∨ i = 398 ∨ i = 399 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 18 0 [19, 22, 50] (by decide))
-  · exact (m.upC 18 0 [19, 26, 2] (by decide))
-  · exact (m.upC 18 0 [19, 26, 50] (by decide))
-  · exact (m.upC 18 0 [19, 2, 50] (by decide))
-  · exact (m.upC 18 0 [22, 26, 2] (by decide))
-  · exact (m.upC 18 0 [22, 26, 50] (by decide))
-  · exact (m.upC 18 0 [22, 2, 50] (by decide))
-  · exact (m.upC 18 0 [26, 2, 50] (by decide))
-  · exact (m.lowC 18 0 [19, 16, 22, 26, 50] (by decide))
-  · exact (m.lowC 18 0 [19, 16, 22, 2, 50] (by decide))
-  · exact (m.lowC 18 0 [19, 16, 26, 2, 50] (by decide))
-  · exact (m.lowC 18 0 [16, 22, 26, 2, 50] (by decide))
-  · exact (m.upC 18 1 [22, 26, 2] (by decide))
-  · exact (m.upC 18 1 [22, 26, 50] (by decide))
-  · exact (m.upC 18 1 [22, 2, 50] (by decide))
-  · exact (m.upC 18 1 [26, 2, 50] (by decide))
-
-theorem pg25 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 400 ≤ i) (hhi : i < 416) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 400 ∨ i = 401 ∨ i = 402 ∨ i = 403 ∨ i = 404 ∨ i = 405 ∨ i = 406 ∨ i = 407 ∨ i = 408 ∨ i = 409 ∨ i = 410 ∨ i = 411 ∨ i = 412 ∨ i = 413 ∨ i = 414 ∨ i = 415 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 18 1 [19, 16, 22, 26, 2] (by decide))
-  · exact (m.lowC 18 1 [19, 16, 22, 26, 50] (by decide))
-  · exact (m.lowC 18 1 [19, 16, 22, 2, 50] (by decide))
-  · exact (m.lowC 18 1 [19, 16, 26, 2, 50] (by decide))
-  · exact (m.lowC 18 1 [16, 22, 26, 2, 50] (by decide))
-  · exact (m.upC 19 0 [18, 17, 27] (by decide))
-  · exact (m.upC 19 0 [18, 17, 3] (by decide))
-  · exact (m.upC 19 0 [18, 17, 51] (by decide))
-  · exact (m.upC 19 0 [18, 23, 3] (by decide))
-  · exact (m.upC 19 0 [18, 23, 51] (by decide))
-  · exact (m.upC 19 0 [18, 27, 3] (by decide))
-  · exact (m.upC 19 0 [18, 27, 51] (by decide))
-  · exact (m.upC 19 0 [18, 3, 51] (by decide))
-  · exact (m.upC 19 0 [17, 23, 51] (by decide))
-  · exact (m.upC 19 0 [17, 27, 3] (by decide))
-  · exact (m.upC 19 0 [17, 27, 51] (by decide))
-
-theorem pg26 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 416 ≤ i) (hhi : i < 432) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 416 ∨ i = 417 ∨ i = 418 ∨ i = 419 ∨ i = 420 ∨ i = 421 ∨ i = 422 ∨ i = 423 ∨ i = 424 ∨ i = 425 ∨ i = 426 ∨ i = 427 ∨ i = 428 ∨ i = 429 ∨ i = 430 ∨ i = 431 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 19 0 [17, 3, 51] (by decide))
-  · exact (m.upC 19 0 [27, 3, 51] (by decide))
-  · exact (m.lowC 19 0 [18, 17, 23, 27, 3] (by decide))
-  · exact (m.lowC 19 0 [18, 17, 23, 27, 51] (by decide))
-  · exact (m.lowC 19 0 [18, 17, 23, 3, 51] (by decide))
-  · exact (m.lowC 19 0 [18, 17, 27, 3, 51] (by decide))
-  · exact (m.lowC 19 0 [18, 23, 27, 3, 51] (by decide))
-  · exact (m.lowC 19 0 [17, 23, 27, 3, 51] (by decide))
-  · exact (m.sepC 20 (by decide))
-  · exact (m.upC 20 0 [21, 22, 28] (by decide))
-  · exact (m.upC 20 0 [21, 22, 52] (by decide))
-  · exact (m.upC 20 0 [21, 28, 52] (by decide))
-  · exact (m.upC 20 0 [22, 28, 52] (by decide))
-  · exact (m.lowC 20 0 [21, 22, 16, 28, 4] (by decide))
-  · exact (m.lowC 20 0 [21, 22, 16, 4, 52] (by decide))
-  · exact (m.lowC 20 0 [21, 16, 28, 4, 52] (by decide))
-
-theorem pg27 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 432 ≤ i) (hhi : i < 448) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 432 ∨ i = 433 ∨ i = 434 ∨ i = 435 ∨ i = 436 ∨ i = 437 ∨ i = 438 ∨ i = 439 ∨ i = 440 ∨ i = 441 ∨ i = 442 ∨ i = 443 ∨ i = 444 ∨ i = 445 ∨ i = 446 ∨ i = 447 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 20 0 [22, 16, 28, 4, 52] (by decide))
-  · exact (m.upC 20 1 [21, 22, 52] (by decide))
-  · exact (m.upC 20 1 [21, 28, 52] (by decide))
-  · exact (m.upC 20 1 [22, 28, 52] (by decide))
-  · exact (m.lowC 20 1 [21, 22, 16, 28, 4] (by decide))
-  · exact (m.lowC 20 1 [21, 22, 16, 4, 52] (by decide))
-  · exact (m.lowC 20 1 [21, 16, 28, 4, 52] (by decide))
-  · exact (m.lowC 20 1 [22, 16, 28, 4, 52] (by decide))
-  · exact (m.sepC 21 (by decide))
-  · exact (m.upC 21 0 [20, 23, 17] (by decide))
-  · exact (m.upC 21 0 [20, 17, 29] (by decide))
-  · exact (m.upC 21 0 [20, 17, 5] (by decide))
-  · exact (m.upC 21 0 [20, 17, 53] (by decide))
-  · exact (m.upC 21 0 [20, 29, 5] (by decide))
-  · exact (m.upC 21 0 [20, 29, 53] (by decide))
-  · exact (m.upC 21 0 [20, 5, 53] (by decide))
-
-theorem pg28 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 448 ≤ i) (hhi : i < 464) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 448 ∨ i = 449 ∨ i = 450 ∨ i = 451 ∨ i = 452 ∨ i = 453 ∨ i = 454 ∨ i = 455 ∨ i = 456 ∨ i = 457 ∨ i = 458 ∨ i = 459 ∨ i = 460 ∨ i = 461 ∨ i = 462 ∨ i = 463 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 21 0 [23, 17, 5] (by decide))
-  · exact (m.upC 21 0 [23, 17, 53] (by decide))
-  · exact (m.upC 21 0 [23, 5, 53] (by decide))
-  · exact (m.upC 21 0 [17, 29, 5] (by decide))
-  · exact (m.upC 21 0 [17, 29, 53] (by decide))
-  · exact (m.upC 21 0 [17, 5, 53] (by decide))
-  · exact (m.upC 21 0 [29, 5, 53] (by decide))
-  · exact (m.lowC 21 0 [20, 23, 17, 29, 5] (by decide))
-  · exact (m.lowC 21 0 [20, 23, 17, 29, 53] (by decide))
-  · exact (m.lowC 21 0 [20, 23, 17, 5, 53] (by decide))
-  · exact (m.lowC 21 0 [20, 23, 29, 5, 53] (by decide))
-  · exact (m.lowC 21 0 [20, 17, 29, 5, 53] (by decide))
-  · exact (m.lowC 21 0 [23, 17, 29, 5, 53] (by decide))
-  · exact (m.upC 21 1 [20, 23, 5] (by decide))
-  · exact (m.upC 21 1 [20, 23, 53] (by decide))
-  · exact (m.upC 21 1 [23, 17, 5] (by decide))
-
-theorem pg29 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 464 ≤ i) (hhi : i < 480) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 464 ∨ i = 465 ∨ i = 466 ∨ i = 467 ∨ i = 468 ∨ i = 469 ∨ i = 470 ∨ i = 471 ∨ i = 472 ∨ i = 473 ∨ i = 474 ∨ i = 475 ∨ i = 476 ∨ i = 477 ∨ i = 478 ∨ i = 479 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 21 1 [23, 17, 53] (by decide))
-  · exact (m.upC 21 1 [23, 5, 53] (by decide))
-  · exact (m.lowC 21 1 [20, 17, 29, 5, 53] (by decide))
-  · exact (m.sepC 22 (by decide))
-  · exact (m.upC 22 0 [23, 18, 6] (by decide))
-  · exact (m.upC 22 0 [23, 18, 54] (by decide))
-  · exact (m.upC 22 0 [20, 18, 30] (by decide))
-  · exact (m.upC 22 0 [20, 18, 6] (by decide))
-  · exact (m.upC 22 0 [20, 18, 54] (by decide))
-  · exact (m.upC 22 0 [20, 30, 6] (by decide))
-  · exact (m.upC 22 0 [20, 30, 54] (by decide))
-  · exact (m.upC 22 0 [20, 6, 54] (by decide))
-  · exact (m.upC 22 0 [18, 30, 6] (by decide))
-  · exact (m.upC 22 0 [18, 30, 54] (by decide))
-  · exact (m.upC 22 0 [18, 6, 54] (by decide))
-  · exact (m.upC 22 0 [30, 6, 54] (by decide))
-
-theorem pg30 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 480 ≤ i) (hhi : i < 496) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 480 ∨ i = 481 ∨ i = 482 ∨ i = 483 ∨ i = 484 ∨ i = 485 ∨ i = 486 ∨ i = 487 ∨ i = 488 ∨ i = 489 ∨ i = 490 ∨ i = 491 ∨ i = 492 ∨ i = 493 ∨ i = 494 ∨ i = 495 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 22 0 [23, 20, 18, 30, 6] (by decide))
-  · exact (m.lowC 22 0 [23, 20, 18, 30, 54] (by decide))
-  · exact (m.lowC 22 0 [23, 20, 18, 6, 54] (by decide))
-  · exact (m.lowC 22 0 [23, 20, 30, 6, 54] (by decide))
-  · exact (m.lowC 22 0 [23, 18, 30, 6, 54] (by decide))
-  · exact (m.lowC 22 0 [20, 18, 30, 6, 54] (by decide))
-  · exact (m.upC 22 1 [23, 20, 6] (by decide))
-  · exact (m.upC 22 1 [23, 20, 54] (by decide))
-  · exact (m.upC 22 1 [23, 18, 6] (by decide))
-  · exact (m.upC 22 1 [23, 18, 54] (by decide))
-  · exact (m.upC 22 1 [23, 6, 54] (by decide))
-  · exact (m.lowC 22 1 [20, 18, 30, 6, 54] (by decide))
-  · exact (m.sepC 23 (by decide))
-  · exact (m.upC 23 0 [22, 21, 31] (by decide))
-  · exact (m.upC 23 0 [22, 19, 31] (by decide))
-  · exact (m.upC 23 0 [22, 31, 7] (by decide))
-
-theorem pg31 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 496 ≤ i) (hhi : i < 512) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 496 ∨ i = 497 ∨ i = 498 ∨ i = 499 ∨ i = 500 ∨ i = 501 ∨ i = 502 ∨ i = 503 ∨ i = 504 ∨ i = 505 ∨ i = 506 ∨ i = 507 ∨ i = 508 ∨ i = 509 ∨ i = 510 ∨ i = 511 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 23 0 [22, 31, 55] (by decide))
-  · exact (m.upC 23 0 [21, 19, 31] (by decide))
-  · exact (m.upC 23 0 [21, 31, 7] (by decide))
-  · exact (m.upC 23 0 [21, 31, 55] (by decide))
-  · exact (m.upC 23 0 [19, 31, 7] (by decide))
-  · exact (m.upC 23 0 [19, 31, 55] (by decide))
-  · exact (m.upC 23 0 [31, 7, 55] (by decide))
-  · exact (m.lowC 23 0 [22, 21, 19, 7, 55] (by decide))
-  · exact (m.upC 23 1 [22, 21, 31] (by decide))
-  · exact (m.upC 23 1 [22, 31, 7] (by decide))
-  · exact (m.upC 23 1 [22, 31, 55] (by decide))
-  · exact (m.upC 23 1 [21, 31, 7] (by decide))
-  · exact (m.upC 23 1 [21, 31, 55] (by decide))
-  · exact (m.upC 23 1 [31, 7, 55] (by decide))
-  · exact (m.lowC 23 1 [22, 21, 19, 7, 55] (by decide))
-  · exact (m.sepC 24 (by decide))
-
-theorem pg32 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 512 ≤ i) (hhi : i < 528) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 512 ∨ i = 513 ∨ i = 514 ∨ i = 515 ∨ i = 516 ∨ i = 517 ∨ i = 518 ∨ i = 519 ∨ i = 520 ∨ i = 521 ∨ i = 522 ∨ i = 523 ∨ i = 524 ∨ i = 525 ∨ i = 526 ∨ i = 527 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 24 0 [25, 26, 28] (by decide))
-  · exact (m.upC 24 0 [25, 26, 56] (by decide))
-  · exact (m.upC 24 0 [25, 28, 56] (by decide))
-  · exact (m.upC 24 0 [26, 28, 56] (by decide))
-  · exact (m.lowC 24 0 [25, 26, 28, 16, 8] (by decide))
-  · exact (m.lowC 24 0 [25, 26, 16, 8, 56] (by decide))
-  · exact (m.lowC 24 0 [25, 28, 16, 8, 56] (by decide))
-  · exact (m.lowC 24 0 [26, 28, 16, 8, 56] (by decide))
-  · exact (m.upC 24 1 [25, 26, 28] (by decide))
-  · exact (m.upC 24 1 [25, 26, 56] (by decide))
-  · exact (m.upC 24 1 [25, 28, 56] (by decide))
-  · exact (m.upC 24 1 [26, 28, 56] (by decide))
-  · exact (m.lowC 24 1 [25, 26, 16, 8, 56] (by decide))
-  · exact (m.lowC 24 1 [25, 28, 16, 8, 56] (by decide))
-  · exact (m.lowC 24 1 [26, 28, 16, 8, 56] (by decide))
-  · exact (m.sepC 25 (by decide))
-
-theorem pg33 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 528 ≤ i) (hhi : i < 544) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 528 ∨ i = 529 ∨ i = 530 ∨ i = 531 ∨ i = 532 ∨ i = 533 ∨ i = 534 ∨ i = 535 ∨ i = 536 ∨ i = 537 ∨ i = 538 ∨ i = 539 ∨ i = 540 ∨ i = 541 ∨ i = 542 ∨ i = 543 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 25 0 [24, 27, 9] (by decide))
-  · exact (m.upC 25 0 [24, 29, 17] (by decide))
-  · exact (m.upC 25 0 [24, 29, 9] (by decide))
-  · exact (m.upC 25 0 [24, 29, 57] (by decide))
-  · exact (m.upC 25 0 [24, 17, 9] (by decide))
-  · exact (m.upC 25 0 [24, 17, 57] (by decide))
-  · exact (m.upC 25 0 [24, 9, 57] (by decide))
-  · exact (m.upC 25 0 [27, 17, 9] (by decide))
-  · exact (m.upC 25 0 [27, 17, 57] (by decide))
-  · exact (m.upC 25 0 [27, 9, 57] (by decide))
-  · exact (m.upC 25 0 [29, 17, 9] (by decide))
-  · exact (m.upC 25 0 [29, 17, 57] (by decide))
-  · exact (m.upC 25 0 [29, 9, 57] (by decide))
-  · exact (m.upC 25 0 [17, 9, 57] (by decide))
-  · exact (m.lowC 25 0 [24, 27, 29, 17, 9] (by decide))
-  · exact (m.lowC 25 0 [24, 27, 29, 17, 57] (by decide))
-
-theorem pg34 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 544 ≤ i) (hhi : i < 560) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 544 ∨ i = 545 ∨ i = 546 ∨ i = 547 ∨ i = 548 ∨ i = 549 ∨ i = 550 ∨ i = 551 ∨ i = 552 ∨ i = 553 ∨ i = 554 ∨ i = 555 ∨ i = 556 ∨ i = 557 ∨ i = 558 ∨ i = 559 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 25 0 [24, 27, 29, 9, 57] (by decide))
-  · exact (m.lowC 25 0 [24, 27, 17, 9, 57] (by decide))
-  · exact (m.lowC 25 0 [24, 29, 17, 9, 57] (by decide))
-  · exact (m.lowC 25 0 [27, 29, 17, 9, 57] (by decide))
-  · exact (m.upC 25 1 [24, 29, 57] (by decide))
-  · exact (m.upC 25 1 [24, 17, 9] (by decide))
-  · exact (m.upC 25 1 [24, 17, 57] (by decide))
-  · exact (m.upC 25 1 [24, 9, 57] (by decide))
-  · exact (m.upC 25 1 [27, 9, 57] (by decide))
-  · exact (m.upC 25 1 [29, 17, 9] (by decide))
-  · exact (m.upC 25 1 [17, 9, 57] (by decide))
-  · exact (m.lowC 25 1 [24, 27, 29, 17, 9] (by decide))
-  · exact (m.lowC 25 1 [24, 27, 29, 17, 57] (by decide))
-  · exact (m.lowC 25 1 [24, 27, 29, 9, 57] (by decide))
-  · exact (m.lowC 25 1 [24, 27, 17, 9, 57] (by decide))
-  · exact (m.lowC 25 1 [24, 29, 17, 9, 57] (by decide))
-
-theorem pg35 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 560 ≤ i) (hhi : i < 576) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 560 ∨ i = 561 ∨ i = 562 ∨ i = 563 ∨ i = 564 ∨ i = 565 ∨ i = 566 ∨ i = 567 ∨ i = 568 ∨ i = 569 ∨ i = 570 ∨ i = 571 ∨ i = 572 ∨ i = 573 ∨ i = 574 ∨ i = 575 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 25 1 [27, 29, 17, 9, 57] (by decide))
-  · exact (m.sepC 26 (by decide))
-  · exact (m.upC 26 0 [27, 24, 58] (by decide))
-  · exact (m.upC 26 0 [27, 18, 58] (by decide))
-  · exact (m.upC 26 0 [27, 10, 58] (by decide))
-  · exact (m.upC 26 0 [24, 30, 18] (by decide))
-  · exact (m.upC 26 0 [24, 30, 10] (by decide))
-  · exact (m.upC 26 0 [24, 30, 58] (by decide))
-  · exact (m.upC 26 0 [24, 18, 10] (by decide))
-  · exact (m.upC 26 0 [24, 18, 58] (by decide))
-  · exact (m.upC 26 0 [24, 10, 58] (by decide))
-  · exact (m.upC 26 0 [30, 18, 10] (by decide))
-  · exact (m.upC 26 0 [30, 18, 58] (by decide))
-  · exact (m.upC 26 0 [30, 10, 58] (by decide))
-  · exact (m.upC 26 0 [18, 10, 58] (by decide))
-  · exact (m.lowC 26 0 [27, 24, 30, 18, 10] (by decide))
-
-theorem pg36 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 576 ≤ i) (hhi : i < 592) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 576 ∨ i = 577 ∨ i = 578 ∨ i = 579 ∨ i = 580 ∨ i = 581 ∨ i = 582 ∨ i = 583 ∨ i = 584 ∨ i = 585 ∨ i = 586 ∨ i = 587 ∨ i = 588 ∨ i = 589 ∨ i = 590 ∨ i = 591 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 26 0 [27, 24, 30, 18, 58] (by decide))
-  · exact (m.lowC 26 0 [27, 24, 30, 10, 58] (by decide))
-  · exact (m.lowC 26 0 [27, 24, 18, 10, 58] (by decide))
-  · exact (m.lowC 26 0 [27, 30, 18, 10, 58] (by decide))
-  · exact (m.lowC 26 0 [24, 30, 18, 10, 58] (by decide))
-  · exact (m.upC 26 1 [24, 30, 10] (by decide))
-  · exact (m.upC 26 1 [24, 30, 58] (by decide))
-  · exact (m.upC 26 1 [24, 18, 10] (by decide))
-  · exact (m.upC 26 1 [24, 18, 58] (by decide))
-  · exact (m.upC 26 1 [24, 10, 58] (by decide))
-  · exact (m.upC 26 1 [30, 10, 58] (by decide))
-  · exact (m.upC 26 1 [18, 10, 58] (by decide))
-  · exact (m.lowC 26 1 [27, 24, 30, 18, 10] (by decide))
-  · exact (m.lowC 26 1 [27, 24, 30, 18, 58] (by decide))
-  · exact (m.lowC 26 1 [27, 24, 30, 10, 58] (by decide))
-  · exact (m.lowC 26 1 [27, 24, 18, 10, 58] (by decide))
-
-theorem pg37 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 592 ≤ i) (hhi : i < 608) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 592 ∨ i = 593 ∨ i = 594 ∨ i = 595 ∨ i = 596 ∨ i = 597 ∨ i = 598 ∨ i = 599 ∨ i = 600 ∨ i = 601 ∨ i = 602 ∨ i = 603 ∨ i = 604 ∨ i = 605 ∨ i = 606 ∨ i = 607 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 26 1 [27, 30, 18, 10, 58] (by decide))
-  · exact (m.lowC 26 1 [24, 30, 18, 10, 58] (by decide))
-  · exact (m.sepC 27 (by decide))
-  · exact (m.upC 27 0 [26, 25, 31] (by decide))
-  · exact (m.upC 27 0 [26, 31, 19] (by decide))
-  · exact (m.upC 27 0 [26, 31, 11] (by decide))
-  · exact (m.upC 27 0 [26, 31, 59] (by decide))
-  · exact (m.upC 27 0 [25, 31, 19] (by decide))
-  · exact (m.upC 27 0 [25, 31, 11] (by decide))
-  · exact (m.upC 27 0 [25, 31, 59] (by decide))
-  · exact (m.upC 27 0 [31, 19, 11] (by decide))
-  · exact (m.upC 27 0 [31, 19, 59] (by decide))
-  · exact (m.upC 27 0 [31, 11, 59] (by decide))
-  · exact (m.lowC 27 0 [26, 25, 19, 11, 59] (by decide))
-  · exact (m.upC 27 1 [26, 25, 31] (by decide))
-  · exact (m.upC 27 1 [26, 31, 11] (by decide))
-
-theorem pg38 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 608 ≤ i) (hhi : i < 624) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 608 ∨ i = 609 ∨ i = 610 ∨ i = 611 ∨ i = 612 ∨ i = 613 ∨ i = 614 ∨ i = 615 ∨ i = 616 ∨ i = 617 ∨ i = 618 ∨ i = 619 ∨ i = 620 ∨ i = 621 ∨ i = 622 ∨ i = 623 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 27 1 [26, 31, 59] (by decide))
-  · exact (m.upC 27 1 [25, 31, 11] (by decide))
-  · exact (m.upC 27 1 [25, 31, 59] (by decide))
-  · exact (m.upC 27 1 [31, 11, 59] (by decide))
-  · exact (m.sepC 28 (by decide))
-  · exact (m.upC 28 0 [29, 24, 12] (by decide))
-  · exact (m.upC 28 0 [29, 20, 12] (by decide))
-  · exact (m.upC 28 0 [29, 12, 60] (by decide))
-  · exact (m.upC 28 0 [30, 24, 12] (by decide))
-  · exact (m.upC 28 0 [30, 20, 12] (by decide))
-  · exact (m.upC 28 0 [30, 12, 60] (by decide))
-  · exact (m.upC 28 0 [24, 20, 12] (by decide))
-  · exact (m.upC 28 0 [24, 12, 60] (by decide))
-  · exact (m.upC 28 0 [20, 12, 60] (by decide))
-  · exact (m.lowC 28 0 [29, 30, 24, 20, 60] (by decide))
-  · exact (m.upC 28 1 [29, 24, 12] (by decide))
-
-theorem pg39 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 624 ≤ i) (hhi : i < 640) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 624 ∨ i = 625 ∨ i = 626 ∨ i = 627 ∨ i = 628 ∨ i = 629 ∨ i = 630 ∨ i = 631 ∨ i = 632 ∨ i = 633 ∨ i = 634 ∨ i = 635 ∨ i = 636 ∨ i = 637 ∨ i = 638 ∨ i = 639 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 28 1 [29, 20, 12] (by decide))
-  · exact (m.upC 28 1 [29, 12, 60] (by decide))
-  · exact (m.upC 28 1 [30, 24, 12] (by decide))
-  · exact (m.upC 28 1 [30, 12, 60] (by decide))
-  · exact (m.upC 28 1 [24, 20, 12] (by decide))
-  · exact (m.upC 28 1 [24, 12, 60] (by decide))
-  · exact (m.upC 28 1 [20, 12, 60] (by decide))
-  · exact (m.lowC 28 1 [29, 30, 24, 20, 60] (by decide))
-  · exact (m.sepC 29 (by decide))
-  · exact (m.upC 29 0 [28, 31, 25] (by decide))
-  · exact (m.upC 29 0 [28, 31, 21] (by decide))
-  · exact (m.upC 29 0 [28, 31, 61] (by decide))
-  · exact (m.upC 29 0 [31, 25, 21] (by decide))
-  · exact (m.upC 29 0 [31, 25, 13] (by decide))
-  · exact (m.upC 29 0 [31, 25, 61] (by decide))
-  · exact (m.upC 29 0 [31, 21, 13] (by decide))
-
-theorem pg40 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 640 ≤ i) (hhi : i < 656) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 640 ∨ i = 641 ∨ i = 642 ∨ i = 643 ∨ i = 644 ∨ i = 645 ∨ i = 646 ∨ i = 647 ∨ i = 648 ∨ i = 649 ∨ i = 650 ∨ i = 651 ∨ i = 652 ∨ i = 653 ∨ i = 654 ∨ i = 655 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 29 0 [31, 21, 61] (by decide))
-  · exact (m.upC 29 0 [31, 13, 61] (by decide))
-  · exact (m.lowC 29 0 [28, 25, 21, 13, 61] (by decide))
-  · exact (m.upC 29 1 [28, 31, 25] (by decide))
-  · exact (m.upC 29 1 [28, 31, 21] (by decide))
-  · exact (m.upC 29 1 [28, 31, 61] (by decide))
-  · exact (m.upC 29 1 [31, 25, 21] (by decide))
-  · exact (m.upC 29 1 [31, 25, 13] (by decide))
-  · exact (m.upC 29 1 [31, 25, 61] (by decide))
-  · exact (m.upC 29 1 [31, 21, 13] (by decide))
-  · exact (m.upC 29 1 [31, 21, 61] (by decide))
-  · exact (m.upC 29 1 [31, 13, 61] (by decide))
-  · exact (m.sepC 30 (by decide))
-  · exact (m.upC 30 0 [31, 28, 26] (by decide))
-  · exact (m.upC 30 0 [31, 28, 22] (by decide))
-  · exact (m.upC 30 0 [31, 28, 62] (by decide))
-
-theorem pg41 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 656 ≤ i) (hhi : i < 672) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 656 ∨ i = 657 ∨ i = 658 ∨ i = 659 ∨ i = 660 ∨ i = 661 ∨ i = 662 ∨ i = 663 ∨ i = 664 ∨ i = 665 ∨ i = 666 ∨ i = 667 ∨ i = 668 ∨ i = 669 ∨ i = 670 ∨ i = 671 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 30 0 [31, 26, 22] (by decide))
-  · exact (m.upC 30 0 [31, 26, 14] (by decide))
-  · exact (m.upC 30 0 [31, 26, 62] (by decide))
-  · exact (m.upC 30 0 [31, 22, 14] (by decide))
-  · exact (m.upC 30 0 [31, 22, 62] (by decide))
-  · exact (m.upC 30 0 [31, 14, 62] (by decide))
-  · exact (m.lowC 30 0 [28, 26, 22, 14, 62] (by decide))
-  · exact (m.upC 30 1 [31, 28, 26] (by decide))
-  · exact (m.upC 30 1 [31, 28, 22] (by decide))
-  · exact (m.upC 30 1 [31, 28, 62] (by decide))
-  · exact (m.upC 30 1 [31, 26, 22] (by decide))
-  · exact (m.upC 30 1 [31, 26, 14] (by decide))
-  · exact (m.upC 30 1 [31, 26, 62] (by decide))
-  · exact (m.upC 30 1 [31, 22, 14] (by decide))
-  · exact (m.upC 30 1 [31, 22, 62] (by decide))
-  · exact (m.upC 30 1 [31, 14, 62] (by decide))
-
-theorem pg42 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 672 ≤ i) (hhi : i < 688) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 672 ∨ i = 673 ∨ i = 674 ∨ i = 675 ∨ i = 676 ∨ i = 677 ∨ i = 678 ∨ i = 679 ∨ i = 680 ∨ i = 681 ∨ i = 682 ∨ i = 683 ∨ i = 684 ∨ i = 685 ∨ i = 686 ∨ i = 687 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pinC 31 0 (by decide))
-  · exact (m.pinC 31 1 (by decide))
-  · exact (m.upC 31 0 [30, 29] (by decide))
-  · exact (m.upC 31 0 [30, 27] (by decide))
-  · exact (m.upC 31 0 [30, 23] (by decide))
-  · exact (m.upC 31 0 [30, 15] (by decide))
-  · exact (m.upC 31 0 [30, 63] (by decide))
-  · exact (m.upC 31 0 [29, 27] (by decide))
-  · exact (m.upC 31 0 [29, 23] (by decide))
-  · exact (m.upC 31 0 [29, 15] (by decide))
-  · exact (m.upC 31 0 [29, 63] (by decide))
-  · exact (m.upC 31 0 [27, 23] (by decide))
-  · exact (m.upC 31 0 [27, 15] (by decide))
-  · exact (m.upC 31 0 [27, 63] (by decide))
-  · exact (m.upC 31 0 [23, 15] (by decide))
-  · exact (m.upC 31 0 [23, 63] (by decide))
-
-theorem pg43 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 688 ≤ i) (hhi : i < 704) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 688 ∨ i = 689 ∨ i = 690 ∨ i = 691 ∨ i = 692 ∨ i = 693 ∨ i = 694 ∨ i = 695 ∨ i = 696 ∨ i = 697 ∨ i = 698 ∨ i = 699 ∨ i = 700 ∨ i = 701 ∨ i = 702 ∨ i = 703 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 31 0 [30, 29, 27, 23, 15, 63] (by decide))
-  · exact (m.upC 31 1 [30, 29] (by decide))
-  · exact (m.upC 31 1 [30, 27] (by decide))
-  · exact (m.upC 31 1 [30, 23] (by decide))
-  · exact (m.upC 31 1 [30, 15] (by decide))
-  · exact (m.upC 31 1 [30, 63] (by decide))
-  · exact (m.upC 31 1 [29, 27] (by decide))
-  · exact (m.upC 31 1 [29, 23] (by decide))
-  · exact (m.upC 31 1 [29, 15] (by decide))
-  · exact (m.upC 31 1 [29, 63] (by decide))
-  · exact (m.upC 31 1 [27, 23] (by decide))
-  · exact (m.upC 31 1 [27, 15] (by decide))
-  · exact (m.upC 31 1 [27, 63] (by decide))
-  · exact (m.upC 31 1 [23, 15] (by decide))
-  · exact (m.upC 31 1 [23, 63] (by decide))
-  · exact (m.upC 31 1 [15, 63] (by decide))
-
-theorem pg44 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 704 ≤ i) (hhi : i < 720) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 704 ∨ i = 705 ∨ i = 706 ∨ i = 707 ∨ i = 708 ∨ i = 709 ∨ i = 710 ∨ i = 711 ∨ i = 712 ∨ i = 713 ∨ i = 714 ∨ i = 715 ∨ i = 716 ∨ i = 717 ∨ i = 718 ∨ i = 719 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.sepC 32 (by decide))
-  · exact (m.upC 32 0 [33, 48, 0] (by decide))
-  · exact (m.upC 32 0 [34, 48, 0] (by decide))
-  · exact (m.upC 32 0 [36, 48, 0] (by decide))
-  · exact (m.upC 32 0 [40, 48, 0] (by decide))
-  · exact (m.upC 32 1 [33, 48, 0] (by decide))
-  · exact (m.upC 32 1 [34, 48, 0] (by decide))
-  · exact (m.upC 32 1 [36, 48, 0] (by decide))
-  · exact (m.upC 32 1 [40, 48, 0] (by decide))
-  · exact (m.sepC 33 (by decide))
-  · exact (m.upC 33 0 [35, 37, 41] (by decide))
-  · exact (m.upC 33 0 [35, 37, 49] (by decide))
-  · exact (m.upC 33 0 [35, 37, 1] (by decide))
-  · exact (m.upC 33 0 [35, 41, 49] (by decide))
-  · exact (m.upC 33 0 [35, 41, 1] (by decide))
-  · exact (m.upC 33 0 [35, 49, 1] (by decide))
-
-theorem pg45 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 720 ≤ i) (hhi : i < 736) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 720 ∨ i = 721 ∨ i = 722 ∨ i = 723 ∨ i = 724 ∨ i = 725 ∨ i = 726 ∨ i = 727 ∨ i = 728 ∨ i = 729 ∨ i = 730 ∨ i = 731 ∨ i = 732 ∨ i = 733 ∨ i = 734 ∨ i = 735 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 33 0 [37, 41, 49] (by decide))
-  · exact (m.upC 33 0 [37, 41, 1] (by decide))
-  · exact (m.upC 33 0 [37, 49, 1] (by decide))
-  · exact (m.upC 33 0 [41, 49, 1] (by decide))
-  · exact (m.lowC 33 0 [32, 35, 37, 41, 49] (by decide))
-  · exact (m.lowC 33 0 [32, 35, 37, 41, 1] (by decide))
-  · exact (m.lowC 33 0 [32, 35, 37, 49, 1] (by decide))
-  · exact (m.lowC 33 0 [32, 35, 41, 49, 1] (by decide))
-  · exact (m.lowC 33 0 [32, 37, 41, 49, 1] (by decide))
-  · exact (m.upC 33 1 [35, 37, 41] (by decide))
-  · exact (m.upC 33 1 [35, 37, 49] (by decide))
-  · exact (m.upC 33 1 [35, 37, 1] (by decide))
-  · exact (m.upC 33 1 [35, 41, 49] (by decide))
-  · exact (m.upC 33 1 [35, 41, 1] (by decide))
-  · exact (m.upC 33 1 [35, 49, 1] (by decide))
-  · exact (m.upC 33 1 [37, 41, 49] (by decide))
-
-theorem pg46 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 736 ≤ i) (hhi : i < 752) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 736 ∨ i = 737 ∨ i = 738 ∨ i = 739 ∨ i = 740 ∨ i = 741 ∨ i = 742 ∨ i = 743 ∨ i = 744 ∨ i = 745 ∨ i = 746 ∨ i = 747 ∨ i = 748 ∨ i = 749 ∨ i = 750 ∨ i = 751 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 33 1 [37, 41, 1] (by decide))
-  · exact (m.upC 33 1 [37, 49, 1] (by decide))
-  · exact (m.upC 33 1 [41, 49, 1] (by decide))
-  · exact (m.lowC 33 1 [32, 35, 37, 41, 1] (by decide))
-  · exact (m.lowC 33 1 [32, 35, 37, 49, 1] (by decide))
-  · exact (m.lowC 33 1 [32, 35, 41, 49, 1] (by decide))
-  · exact (m.lowC 33 1 [32, 37, 41, 49, 1] (by decide))
-  · exact (m.sepC 34 (by decide))
-  · exact (m.upC 34 0 [35, 38, 42] (by decide))
-  · exact (m.upC 34 0 [35, 38, 50] (by decide))
-  · exact (m.upC 34 0 [35, 38, 2] (by decide))
-  · exact (m.upC 34 0 [35, 42, 50] (by decide))
-  · exact (m.upC 34 0 [35, 42, 2] (by decide))
-  · exact (m.upC 34 0 [35, 50, 2] (by decide))
-  · exact (m.upC 34 0 [38, 42, 50] (by decide))
-  · exact (m.upC 34 0 [38, 42, 2] (by decide))
-
-theorem pg47 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 752 ≤ i) (hhi : i < 768) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 752 ∨ i = 753 ∨ i = 754 ∨ i = 755 ∨ i = 756 ∨ i = 757 ∨ i = 758 ∨ i = 759 ∨ i = 760 ∨ i = 761 ∨ i = 762 ∨ i = 763 ∨ i = 764 ∨ i = 765 ∨ i = 766 ∨ i = 767 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 34 0 [38, 50, 2] (by decide))
-  · exact (m.upC 34 0 [42, 50, 2] (by decide))
-  · exact (m.lowC 34 0 [35, 32, 38, 42, 50] (by decide))
-  · exact (m.lowC 34 0 [35, 32, 38, 42, 2] (by decide))
-  · exact (m.lowC 34 0 [35, 32, 38, 50, 2] (by decide))
-  · exact (m.lowC 34 0 [35, 32, 42, 50, 2] (by decide))
-  · exact (m.lowC 34 0 [32, 38, 42, 50, 2] (by decide))
-  · exact (m.upC 34 1 [35, 38, 42] (by decide))
-  · exact (m.upC 34 1 [35, 38, 50] (by decide))
-  · exact (m.upC 34 1 [35, 38, 2] (by decide))
-  · exact (m.upC 34 1 [35, 42, 50] (by decide))
-  · exact (m.upC 34 1 [35, 42, 2] (by decide))
-  · exact (m.upC 34 1 [35, 50, 2] (by decide))
-  · exact (m.upC 34 1 [38, 42, 50] (by decide))
-  · exact (m.upC 34 1 [38, 42, 2] (by decide))
-  · exact (m.upC 34 1 [38, 50, 2] (by decide))
-
-theorem pg48 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 768 ≤ i) (hhi : i < 784) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 768 ∨ i = 769 ∨ i = 770 ∨ i = 771 ∨ i = 772 ∨ i = 773 ∨ i = 774 ∨ i = 775 ∨ i = 776 ∨ i = 777 ∨ i = 778 ∨ i = 779 ∨ i = 780 ∨ i = 781 ∨ i = 782 ∨ i = 783 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 34 1 [42, 50, 2] (by decide))
-  · exact (m.lowC 34 1 [35, 32, 38, 42, 50] (by decide))
-  · exact (m.lowC 34 1 [35, 32, 38, 50, 2] (by decide))
-  · exact (m.lowC 34 1 [35, 32, 42, 50, 2] (by decide))
-  · exact (m.lowC 34 1 [32, 38, 42, 50, 2] (by decide))
-  · exact (m.sepC 35 (by decide))
-  · exact (m.upC 35 0 [34, 33, 39] (by decide))
-  · exact (m.upC 35 0 [34, 33, 43] (by decide))
-  · exact (m.upC 35 0 [34, 33, 51] (by decide))
-  · exact (m.upC 35 0 [34, 33, 3] (by decide))
-  · exact (m.upC 35 0 [34, 39, 51] (by decide))
-  · exact (m.upC 35 0 [34, 39, 3] (by decide))
-  · exact (m.upC 35 0 [34, 43, 51] (by decide))
-  · exact (m.upC 35 0 [34, 51, 3] (by decide))
-  · exact (m.upC 35 0 [33, 39, 51] (by decide))
-  · exact (m.upC 35 0 [33, 39, 3] (by decide))
-
-theorem pg49 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 784 ≤ i) (hhi : i < 800) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 784 ∨ i = 785 ∨ i = 786 ∨ i = 787 ∨ i = 788 ∨ i = 789 ∨ i = 790 ∨ i = 791 ∨ i = 792 ∨ i = 793 ∨ i = 794 ∨ i = 795 ∨ i = 796 ∨ i = 797 ∨ i = 798 ∨ i = 799 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 35 0 [33, 43, 51] (by decide))
-  · exact (m.upC 35 0 [33, 43, 3] (by decide))
-  · exact (m.upC 35 0 [33, 51, 3] (by decide))
-  · exact (m.upC 35 0 [43, 51, 3] (by decide))
-  · exact (m.lowC 35 0 [34, 33, 39, 43, 51] (by decide))
-  · exact (m.lowC 35 0 [34, 33, 39, 43, 3] (by decide))
-  · exact (m.lowC 35 0 [34, 33, 39, 51, 3] (by decide))
-  · exact (m.lowC 35 0 [34, 33, 43, 51, 3] (by decide))
-  · exact (m.lowC 35 0 [34, 39, 43, 51, 3] (by decide))
-  · exact (m.lowC 35 0 [33, 39, 43, 51, 3] (by decide))
-  · exact (m.upC 35 1 [34, 33, 39] (by decide))
-  · exact (m.upC 35 1 [34, 33, 43] (by decide))
-  · exact (m.upC 35 1 [34, 33, 51] (by decide))
-  · exact (m.upC 35 1 [34, 33, 3] (by decide))
-  · exact (m.upC 35 1 [34, 39, 51] (by decide))
-  · exact (m.upC 35 1 [34, 39, 3] (by decide))
-
-theorem pg50 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 800 ≤ i) (hhi : i < 816) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 800 ∨ i = 801 ∨ i = 802 ∨ i = 803 ∨ i = 804 ∨ i = 805 ∨ i = 806 ∨ i = 807 ∨ i = 808 ∨ i = 809 ∨ i = 810 ∨ i = 811 ∨ i = 812 ∨ i = 813 ∨ i = 814 ∨ i = 815 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 35 1 [34, 43, 51] (by decide))
-  · exact (m.upC 35 1 [34, 43, 3] (by decide))
-  · exact (m.upC 35 1 [34, 51, 3] (by decide))
-  · exact (m.upC 35 1 [33, 39, 51] (by decide))
-  · exact (m.upC 35 1 [33, 39, 3] (by decide))
-  · exact (m.upC 35 1 [33, 43, 51] (by decide))
-  · exact (m.upC 35 1 [33, 51, 3] (by decide))
-  · exact (m.upC 35 1 [39, 51, 3] (by decide))
-  · exact (m.upC 35 1 [43, 51, 3] (by decide))
-  · exact (m.lowC 35 1 [34, 33, 39, 43, 51] (by decide))
-  · exact (m.lowC 35 1 [34, 33, 39, 43, 3] (by decide))
-  · exact (m.lowC 35 1 [34, 33, 39, 51, 3] (by decide))
-  · exact (m.lowC 35 1 [34, 33, 43, 51, 3] (by decide))
-  · exact (m.lowC 35 1 [34, 39, 43, 51, 3] (by decide))
-  · exact (m.lowC 35 1 [33, 39, 43, 51, 3] (by decide))
-  · exact (m.sepC 36 (by decide))
-
-theorem pg51 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 816 ≤ i) (hhi : i < 832) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 816 ∨ i = 817 ∨ i = 818 ∨ i = 819 ∨ i = 820 ∨ i = 821 ∨ i = 822 ∨ i = 823 ∨ i = 824 ∨ i = 825 ∨ i = 826 ∨ i = 827 ∨ i = 828 ∨ i = 829 ∨ i = 830 ∨ i = 831 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 36 0 [37, 38, 44] (by decide))
-  · exact (m.upC 36 0 [37, 38, 52] (by decide))
-  · exact (m.upC 36 0 [37, 44, 52] (by decide))
-  · exact (m.upC 36 0 [38, 44, 52] (by decide))
-  · exact (m.lowC 36 0 [37, 38, 32, 44, 4] (by decide))
-  · exact (m.lowC 36 0 [37, 38, 32, 52, 4] (by decide))
-  · exact (m.lowC 36 0 [37, 32, 44, 52, 4] (by decide))
-  · exact (m.lowC 36 0 [38, 32, 44, 52, 4] (by decide))
-  · exact (m.upC 36 1 [37, 38, 44] (by decide))
-  · exact (m.upC 36 1 [37, 38, 52] (by decide))
-  · exact (m.upC 36 1 [37, 44, 52] (by decide))
-  · exact (m.upC 36 1 [38, 44, 52] (by decide))
-  · exact (m.lowC 36 1 [37, 38, 32, 44, 4] (by decide))
-  · exact (m.lowC 36 1 [37, 32, 44, 52, 4] (by decide))
-  · exact (m.lowC 36 1 [38, 32, 44, 52, 4] (by decide))
-  · exact (m.sepC 37 (by decide))
-
-theorem pg52 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 832 ≤ i) (hhi : i < 848) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 832 ∨ i = 833 ∨ i = 834 ∨ i = 835 ∨ i = 836 ∨ i = 837 ∨ i = 838 ∨ i = 839 ∨ i = 840 ∨ i = 841 ∨ i = 842 ∨ i = 843 ∨ i = 844 ∨ i = 845 ∨ i = 846 ∨ i = 847 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 37 0 [36, 39, 5] (by decide))
-  · exact (m.upC 37 0 [36, 33, 45] (by decide))
-  · exact (m.upC 37 0 [36, 33, 53] (by decide))
-  · exact (m.upC 37 0 [36, 33, 5] (by decide))
-  · exact (m.upC 37 0 [36, 45, 53] (by decide))
-  · exact (m.upC 37 0 [36, 45, 5] (by decide))
-  · exact (m.upC 37 0 [36, 53, 5] (by decide))
-  · exact (m.upC 37 0 [33, 45, 53] (by decide))
-  · exact (m.upC 37 0 [33, 45, 5] (by decide))
-  · exact (m.upC 37 0 [33, 53, 5] (by decide))
-  · exact (m.upC 37 0 [45, 53, 5] (by decide))
-  · exact (m.lowC 37 0 [36, 39, 33, 45, 53] (by decide))
-  · exact (m.lowC 37 0 [36, 39, 33, 45, 5] (by decide))
-  · exact (m.lowC 37 0 [36, 39, 33, 53, 5] (by decide))
-  · exact (m.lowC 37 0 [36, 39, 45, 53, 5] (by decide))
-  · exact (m.lowC 37 0 [36, 33, 45, 53, 5] (by decide))
-
-theorem pg53 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 848 ≤ i) (hhi : i < 864) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 848 ∨ i = 849 ∨ i = 850 ∨ i = 851 ∨ i = 852 ∨ i = 853 ∨ i = 854 ∨ i = 855 ∨ i = 856 ∨ i = 857 ∨ i = 858 ∨ i = 859 ∨ i = 860 ∨ i = 861 ∨ i = 862 ∨ i = 863 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 37 0 [39, 33, 45, 53, 5] (by decide))
-  · exact (m.upC 37 1 [36, 33, 45] (by decide))
-  · exact (m.upC 37 1 [36, 33, 53] (by decide))
-  · exact (m.upC 37 1 [36, 33, 5] (by decide))
-  · exact (m.upC 37 1 [36, 45, 53] (by decide))
-  · exact (m.upC 37 1 [36, 45, 5] (by decide))
-  · exact (m.upC 37 1 [36, 53, 5] (by decide))
-  · exact (m.upC 37 1 [39, 33, 53] (by decide))
-  · exact (m.upC 37 1 [39, 33, 5] (by decide))
-  · exact (m.upC 37 1 [33, 45, 53] (by decide))
-  · exact (m.upC 37 1 [33, 45, 5] (by decide))
-  · exact (m.upC 37 1 [33, 53, 5] (by decide))
-  · exact (m.lowC 37 1 [36, 39, 33, 45, 53] (by decide))
-  · exact (m.lowC 37 1 [36, 39, 33, 45, 5] (by decide))
-  · exact (m.lowC 37 1 [36, 39, 33, 53, 5] (by decide))
-  · exact (m.lowC 37 1 [36, 39, 45, 53, 5] (by decide))
-
-theorem pg54 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 864 ≤ i) (hhi : i < 880) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 864 ∨ i = 865 ∨ i = 866 ∨ i = 867 ∨ i = 868 ∨ i = 869 ∨ i = 870 ∨ i = 871 ∨ i = 872 ∨ i = 873 ∨ i = 874 ∨ i = 875 ∨ i = 876 ∨ i = 877 ∨ i = 878 ∨ i = 879 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 37 1 [36, 33, 45, 53, 5] (by decide))
-  · exact (m.lowC 37 1 [39, 33, 45, 53, 5] (by decide))
-  · exact (m.sepC 38 (by decide))
-  · exact (m.upC 38 0 [39, 36, 34] (by decide))
-  · exact (m.upC 38 0 [39, 36, 54] (by decide))
-  · exact (m.upC 38 0 [39, 34, 6] (by decide))
-  · exact (m.upC 38 0 [36, 34, 46] (by decide))
-  · exact (m.upC 38 0 [36, 34, 54] (by decide))
-  · exact (m.upC 38 0 [36, 34, 6] (by decide))
-  · exact (m.upC 38 0 [36, 46, 54] (by decide))
-  · exact (m.upC 38 0 [36, 46, 6] (by decide))
-  · exact (m.upC 38 0 [36, 54, 6] (by decide))
-  · exact (m.upC 38 0 [34, 46, 54] (by decide))
-  · exact (m.upC 38 0 [34, 46, 6] (by decide))
-  · exact (m.upC 38 0 [34, 54, 6] (by decide))
-  · exact (m.upC 38 0 [46, 54, 6] (by decide))
-
-theorem pg55 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 880 ≤ i) (hhi : i < 896) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 880 ∨ i = 881 ∨ i = 882 ∨ i = 883 ∨ i = 884 ∨ i = 885 ∨ i = 886 ∨ i = 887 ∨ i = 888 ∨ i = 889 ∨ i = 890 ∨ i = 891 ∨ i = 892 ∨ i = 893 ∨ i = 894 ∨ i = 895 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 38 0 [39, 36, 34, 46, 54] (by decide))
-  · exact (m.lowC 38 0 [39, 36, 34, 46, 6] (by decide))
-  · exact (m.lowC 38 0 [39, 36, 34, 54, 6] (by decide))
-  · exact (m.lowC 38 0 [39, 36, 46, 54, 6] (by decide))
-  · exact (m.lowC 38 0 [39, 34, 46, 54, 6] (by decide))
-  · exact (m.lowC 38 0 [36, 34, 46, 54, 6] (by decide))
-  · exact (m.upC 38 1 [39, 34, 54] (by decide))
-  · exact (m.upC 38 1 [36, 34, 46] (by decide))
-  · exact (m.upC 38 1 [36, 34, 54] (by decide))
-  · exact (m.upC 38 1 [36, 34, 6] (by decide))
-  · exact (m.upC 38 1 [36, 46, 54] (by decide))
-  · exact (m.upC 38 1 [36, 46, 6] (by decide))
-  · exact (m.upC 38 1 [36, 54, 6] (by decide))
-  · exact (m.upC 38 1 [34, 46, 54] (by decide))
-  · exact (m.upC 38 1 [34, 46, 6] (by decide))
-  · exact (m.upC 38 1 [34, 54, 6] (by decide))
-
-theorem pg56 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 896 ≤ i) (hhi : i < 912) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 896 ∨ i = 897 ∨ i = 898 ∨ i = 899 ∨ i = 900 ∨ i = 901 ∨ i = 902 ∨ i = 903 ∨ i = 904 ∨ i = 905 ∨ i = 906 ∨ i = 907 ∨ i = 908 ∨ i = 909 ∨ i = 910 ∨ i = 911 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 38 1 [39, 36, 34, 46, 54] (by decide))
-  · exact (m.lowC 38 1 [39, 36, 34, 46, 6] (by decide))
-  · exact (m.lowC 38 1 [39, 36, 34, 54, 6] (by decide))
-  · exact (m.lowC 38 1 [39, 36, 46, 54, 6] (by decide))
-  · exact (m.lowC 38 1 [39, 34, 46, 54, 6] (by decide))
-  · exact (m.lowC 38 1 [36, 34, 46, 54, 6] (by decide))
-  · exact (m.sepC 39 (by decide))
-  · exact (m.upC 39 0 [38, 37, 47] (by decide))
-  · exact (m.upC 39 0 [38, 35, 47] (by decide))
-  · exact (m.upC 39 0 [38, 47, 55] (by decide))
-  · exact (m.upC 39 0 [38, 47, 7] (by decide))
-  · exact (m.upC 39 0 [37, 35, 47] (by decide))
-  · exact (m.upC 39 0 [37, 47, 55] (by decide))
-  · exact (m.upC 39 0 [37, 47, 7] (by decide))
-  · exact (m.upC 39 0 [35, 47, 55] (by decide))
-  · exact (m.upC 39 0 [35, 47, 7] (by decide))
-
-theorem pg57 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 912 ≤ i) (hhi : i < 928) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 912 ∨ i = 913 ∨ i = 914 ∨ i = 915 ∨ i = 916 ∨ i = 917 ∨ i = 918 ∨ i = 919 ∨ i = 920 ∨ i = 921 ∨ i = 922 ∨ i = 923 ∨ i = 924 ∨ i = 925 ∨ i = 926 ∨ i = 927 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 39 0 [47, 55, 7] (by decide))
-  · exact (m.lowC 39 0 [38, 37, 35, 55, 7] (by decide))
-  · exact (m.upC 39 1 [38, 37, 47] (by decide))
-  · exact (m.upC 39 1 [38, 35, 47] (by decide))
-  · exact (m.upC 39 1 [38, 47, 55] (by decide))
-  · exact (m.upC 39 1 [38, 47, 7] (by decide))
-  · exact (m.upC 39 1 [37, 35, 47] (by decide))
-  · exact (m.upC 39 1 [37, 47, 55] (by decide))
-  · exact (m.upC 39 1 [37, 47, 7] (by decide))
-  · exact (m.upC 39 1 [35, 47, 55] (by decide))
-  · exact (m.upC 39 1 [35, 47, 7] (by decide))
-  · exact (m.upC 39 1 [47, 55, 7] (by decide))
-  · exact (m.lowC 39 1 [38, 37, 35, 55, 7] (by decide))
-  · exact (m.sepC 40 (by decide))
-  · exact (m.upC 40 0 [41, 42, 44] (by decide))
-  · exact (m.upC 40 0 [41, 42, 56] (by decide))
-
-theorem pg58 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 928 ≤ i) (hhi : i < 944) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 928 ∨ i = 929 ∨ i = 930 ∨ i = 931 ∨ i = 932 ∨ i = 933 ∨ i = 934 ∨ i = 935 ∨ i = 936 ∨ i = 937 ∨ i = 938 ∨ i = 939 ∨ i = 940 ∨ i = 941 ∨ i = 942 ∨ i = 943 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 40 0 [41, 44, 56] (by decide))
-  · exact (m.upC 40 0 [42, 44, 56] (by decide))
-  · exact (m.lowC 40 0 [41, 42, 44, 32, 8] (by decide))
-  · exact (m.lowC 40 0 [41, 42, 32, 56, 8] (by decide))
-  · exact (m.lowC 40 0 [41, 44, 32, 56, 8] (by decide))
-  · exact (m.lowC 40 0 [42, 44, 32, 56, 8] (by decide))
-  · exact (m.upC 40 1 [41, 42, 44] (by decide))
-  · exact (m.upC 40 1 [41, 42, 56] (by decide))
-  · exact (m.lowC 40 1 [41, 42, 44, 32, 8] (by decide))
-  · exact (m.lowC 40 1 [41, 42, 32, 56, 8] (by decide))
-  · exact (m.lowC 40 1 [41, 44, 32, 56, 8] (by decide))
-  · exact (m.lowC 40 1 [42, 44, 32, 56, 8] (by decide))
-  · exact (m.sepC 41 (by decide))
-  · exact (m.upC 41 0 [40, 43, 57] (by decide))
-  · exact (m.upC 41 0 [40, 43, 9] (by decide))
-  · exact (m.upC 41 0 [40, 45, 33] (by decide))
-
-theorem pg59 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 944 ≤ i) (hhi : i < 960) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 944 ∨ i = 945 ∨ i = 946 ∨ i = 947 ∨ i = 948 ∨ i = 949 ∨ i = 950 ∨ i = 951 ∨ i = 952 ∨ i = 953 ∨ i = 954 ∨ i = 955 ∨ i = 956 ∨ i = 957 ∨ i = 958 ∨ i = 959 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 41 0 [40, 45, 57] (by decide))
-  · exact (m.upC 41 0 [40, 45, 9] (by decide))
-  · exact (m.upC 41 0 [40, 33, 57] (by decide))
-  · exact (m.upC 41 0 [40, 33, 9] (by decide))
-  · exact (m.upC 41 0 [40, 57, 9] (by decide))
-  · exact (m.upC 41 0 [43, 33, 57] (by decide))
-  · exact (m.upC 41 0 [43, 33, 9] (by decide))
-  · exact (m.upC 41 0 [43, 57, 9] (by decide))
-  · exact (m.upC 41 0 [45, 33, 57] (by decide))
-  · exact (m.upC 41 0 [45, 33, 9] (by decide))
-  · exact (m.upC 41 0 [45, 57, 9] (by decide))
-  · exact (m.upC 41 0 [33, 57, 9] (by decide))
-  · exact (m.lowC 41 0 [40, 43, 45, 33, 57] (by decide))
-  · exact (m.lowC 41 0 [40, 43, 45, 33, 9] (by decide))
-  · exact (m.lowC 41 0 [40, 43, 45, 57, 9] (by decide))
-  · exact (m.lowC 41 0 [40, 43, 33, 57, 9] (by decide))
-
-theorem pg60 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 960 ≤ i) (hhi : i < 976) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 960 ∨ i = 961 ∨ i = 962 ∨ i = 963 ∨ i = 964 ∨ i = 965 ∨ i = 966 ∨ i = 967 ∨ i = 968 ∨ i = 969 ∨ i = 970 ∨ i = 971 ∨ i = 972 ∨ i = 973 ∨ i = 974 ∨ i = 975 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 41 0 [40, 45, 33, 57, 9] (by decide))
-  · exact (m.lowC 41 0 [43, 45, 33, 57, 9] (by decide))
-  · exact (m.upC 41 1 [40, 45, 33] (by decide))
-  · exact (m.upC 41 1 [40, 45, 57] (by decide))
-  · exact (m.upC 41 1 [40, 45, 9] (by decide))
-  · exact (m.upC 41 1 [40, 33, 57] (by decide))
-  · exact (m.upC 41 1 [40, 33, 9] (by decide))
-  · exact (m.upC 41 1 [40, 57, 9] (by decide))
-  · exact (m.upC 41 1 [45, 33, 57] (by decide))
-  · exact (m.upC 41 1 [45, 33, 9] (by decide))
-  · exact (m.upC 41 1 [45, 57, 9] (by decide))
-  · exact (m.upC 41 1 [33, 57, 9] (by decide))
-  · exact (m.lowC 41 1 [40, 43, 45, 33, 57] (by decide))
-  · exact (m.lowC 41 1 [40, 43, 45, 33, 9] (by decide))
-  · exact (m.lowC 41 1 [40, 43, 45, 57, 9] (by decide))
-  · exact (m.lowC 41 1 [40, 43, 33, 57, 9] (by decide))
-
-theorem pg61 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 976 ≤ i) (hhi : i < 992) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 976 ∨ i = 977 ∨ i = 978 ∨ i = 979 ∨ i = 980 ∨ i = 981 ∨ i = 982 ∨ i = 983 ∨ i = 984 ∨ i = 985 ∨ i = 986 ∨ i = 987 ∨ i = 988 ∨ i = 989 ∨ i = 990 ∨ i = 991 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 41 1 [40, 45, 33, 57, 9] (by decide))
-  · exact (m.lowC 41 1 [43, 45, 33, 57, 9] (by decide))
-  · exact (m.sepC 42 (by decide))
-  · exact (m.upC 42 0 [43, 40, 58] (by decide))
-  · exact (m.upC 42 0 [43, 34, 58] (by decide))
-  · exact (m.upC 42 0 [43, 34, 10] (by decide))
-  · exact (m.upC 42 0 [43, 58, 10] (by decide))
-  · exact (m.upC 42 0 [40, 46, 34] (by decide))
-  · exact (m.upC 42 0 [40, 46, 58] (by decide))
-  · exact (m.upC 42 0 [40, 46, 10] (by decide))
-  · exact (m.upC 42 0 [40, 34, 58] (by decide))
-  · exact (m.upC 42 0 [40, 34, 10] (by decide))
-  · exact (m.upC 42 0 [40, 58, 10] (by decide))
-  · exact (m.upC 42 0 [46, 34, 58] (by decide))
-  · exact (m.upC 42 0 [46, 34, 10] (by decide))
-  · exact (m.upC 42 0 [46, 58, 10] (by decide))
-
-theorem pg62 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 992 ≤ i) (hhi : i < 1008) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 992 ∨ i = 993 ∨ i = 994 ∨ i = 995 ∨ i = 996 ∨ i = 997 ∨ i = 998 ∨ i = 999 ∨ i = 1000 ∨ i = 1001 ∨ i = 1002 ∨ i = 1003 ∨ i = 1004 ∨ i = 1005 ∨ i = 1006 ∨ i = 1007 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 42 0 [34, 58, 10] (by decide))
-  · exact (m.lowC 42 0 [43, 40, 46, 34, 58] (by decide))
-  · exact (m.lowC 42 0 [43, 40, 46, 34, 10] (by decide))
-  · exact (m.lowC 42 0 [43, 40, 46, 58, 10] (by decide))
-  · exact (m.lowC 42 0 [43, 40, 34, 58, 10] (by decide))
-  · exact (m.lowC 42 0 [43, 46, 34, 58, 10] (by decide))
-  · exact (m.lowC 42 0 [40, 46, 34, 58, 10] (by decide))
-  · exact (m.upC 42 1 [43, 34, 58] (by decide))
-  · exact (m.upC 42 1 [43, 58, 10] (by decide))
-  · exact (m.upC 42 1 [40, 46, 34] (by decide))
-  · exact (m.upC 42 1 [40, 46, 58] (by decide))
-  · exact (m.upC 42 1 [40, 46, 10] (by decide))
-  · exact (m.upC 42 1 [40, 34, 58] (by decide))
-  · exact (m.upC 42 1 [40, 34, 10] (by decide))
-  · exact (m.upC 42 1 [40, 58, 10] (by decide))
-  · exact (m.upC 42 1 [46, 34, 58] (by decide))
-
-theorem pg63 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1008 ≤ i) (hhi : i < 1024) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1008 ∨ i = 1009 ∨ i = 1010 ∨ i = 1011 ∨ i = 1012 ∨ i = 1013 ∨ i = 1014 ∨ i = 1015 ∨ i = 1016 ∨ i = 1017 ∨ i = 1018 ∨ i = 1019 ∨ i = 1020 ∨ i = 1021 ∨ i = 1022 ∨ i = 1023 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 42 1 [46, 34, 10] (by decide))
-  · exact (m.upC 42 1 [46, 58, 10] (by decide))
-  · exact (m.upC 42 1 [34, 58, 10] (by decide))
-  · exact (m.lowC 42 1 [43, 40, 46, 34, 58] (by decide))
-  · exact (m.lowC 42 1 [43, 40, 46, 34, 10] (by decide))
-  · exact (m.lowC 42 1 [43, 40, 46, 58, 10] (by decide))
-  · exact (m.lowC 42 1 [43, 40, 34, 58, 10] (by decide))
-  · exact (m.lowC 42 1 [43, 46, 34, 58, 10] (by decide))
-  · exact (m.lowC 42 1 [40, 46, 34, 58, 10] (by decide))
-  · exact (m.sepC 43 (by decide))
-  · exact (m.upC 43 0 [42, 41, 47] (by decide))
-  · exact (m.upC 43 0 [42, 47, 35] (by decide))
-  · exact (m.upC 43 0 [42, 47, 59] (by decide))
-  · exact (m.upC 43 0 [42, 47, 11] (by decide))
-  · exact (m.upC 43 0 [41, 47, 35] (by decide))
-  · exact (m.upC 43 0 [41, 47, 59] (by decide))
-
-theorem pg64 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1024 ≤ i) (hhi : i < 1040) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1024 ∨ i = 1025 ∨ i = 1026 ∨ i = 1027 ∨ i = 1028 ∨ i = 1029 ∨ i = 1030 ∨ i = 1031 ∨ i = 1032 ∨ i = 1033 ∨ i = 1034 ∨ i = 1035 ∨ i = 1036 ∨ i = 1037 ∨ i = 1038 ∨ i = 1039 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 43 0 [41, 47, 11] (by decide))
-  · exact (m.upC 43 0 [47, 35, 59] (by decide))
-  · exact (m.upC 43 0 [47, 35, 11] (by decide))
-  · exact (m.upC 43 0 [47, 59, 11] (by decide))
-  · exact (m.lowC 43 0 [42, 41, 35, 59, 11] (by decide))
-  · exact (m.upC 43 1 [42, 41, 47] (by decide))
-  · exact (m.upC 43 1 [42, 47, 35] (by decide))
-  · exact (m.upC 43 1 [42, 47, 59] (by decide))
-  · exact (m.upC 43 1 [42, 47, 11] (by decide))
-  · exact (m.upC 43 1 [41, 47, 35] (by decide))
-  · exact (m.upC 43 1 [41, 47, 59] (by decide))
-  · exact (m.upC 43 1 [41, 47, 11] (by decide))
-  · exact (m.upC 43 1 [47, 35, 59] (by decide))
-  · exact (m.upC 43 1 [47, 35, 11] (by decide))
-  · exact (m.upC 43 1 [47, 59, 11] (by decide))
-  · exact (m.lowC 43 1 [42, 41, 35, 59, 11] (by decide))
-
-theorem pg65 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1040 ≤ i) (hhi : i < 1056) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1040 ∨ i = 1041 ∨ i = 1042 ∨ i = 1043 ∨ i = 1044 ∨ i = 1045 ∨ i = 1046 ∨ i = 1047 ∨ i = 1048 ∨ i = 1049 ∨ i = 1050 ∨ i = 1051 ∨ i = 1052 ∨ i = 1053 ∨ i = 1054 ∨ i = 1055 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.sepC 44 (by decide))
-  · exact (m.upC 44 0 [45, 40, 12] (by decide))
-  · exact (m.upC 44 0 [45, 36, 12] (by decide))
-  · exact (m.upC 44 0 [45, 60, 12] (by decide))
-  · exact (m.upC 44 0 [46, 40, 12] (by decide))
-  · exact (m.upC 44 0 [46, 36, 12] (by decide))
-  · exact (m.upC 44 0 [46, 60, 12] (by decide))
-  · exact (m.upC 44 0 [40, 36, 12] (by decide))
-  · exact (m.upC 44 0 [40, 60, 12] (by decide))
-  · exact (m.upC 44 0 [36, 60, 12] (by decide))
-  · exact (m.lowC 44 0 [45, 46, 40, 36, 60] (by decide))
-  · exact (m.upC 44 1 [45, 40, 12] (by decide))
-  · exact (m.upC 44 1 [45, 36, 12] (by decide))
-  · exact (m.upC 44 1 [45, 60, 12] (by decide))
-  · exact (m.upC 44 1 [46, 40, 12] (by decide))
-  · exact (m.upC 44 1 [46, 36, 12] (by decide))
-
-theorem pg66 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1056 ≤ i) (hhi : i < 1072) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1056 ∨ i = 1057 ∨ i = 1058 ∨ i = 1059 ∨ i = 1060 ∨ i = 1061 ∨ i = 1062 ∨ i = 1063 ∨ i = 1064 ∨ i = 1065 ∨ i = 1066 ∨ i = 1067 ∨ i = 1068 ∨ i = 1069 ∨ i = 1070 ∨ i = 1071 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 44 1 [46, 60, 12] (by decide))
-  · exact (m.upC 44 1 [40, 36, 12] (by decide))
-  · exact (m.upC 44 1 [40, 60, 12] (by decide))
-  · exact (m.upC 44 1 [36, 60, 12] (by decide))
-  · exact (m.lowC 44 1 [45, 46, 40, 36, 60] (by decide))
-  · exact (m.sepC 45 (by decide))
-  · exact (m.upC 45 0 [44, 47, 41] (by decide))
-  · exact (m.upC 45 0 [44, 47, 37] (by decide))
-  · exact (m.upC 45 0 [44, 47, 61] (by decide))
-  · exact (m.upC 45 0 [47, 41, 37] (by decide))
-  · exact (m.upC 45 0 [47, 41, 61] (by decide))
-  · exact (m.upC 45 0 [47, 41, 13] (by decide))
-  · exact (m.upC 45 0 [47, 37, 61] (by decide))
-  · exact (m.upC 45 0 [47, 37, 13] (by decide))
-  · exact (m.upC 45 0 [47, 61, 13] (by decide))
-  · exact (m.lowC 45 0 [44, 41, 37, 61, 13] (by decide))
-
-theorem pg67 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1072 ≤ i) (hhi : i < 1088) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1072 ∨ i = 1073 ∨ i = 1074 ∨ i = 1075 ∨ i = 1076 ∨ i = 1077 ∨ i = 1078 ∨ i = 1079 ∨ i = 1080 ∨ i = 1081 ∨ i = 1082 ∨ i = 1083 ∨ i = 1084 ∨ i = 1085 ∨ i = 1086 ∨ i = 1087 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 45 1 [44, 47, 41] (by decide))
-  · exact (m.upC 45 1 [44, 47, 37] (by decide))
-  · exact (m.upC 45 1 [44, 47, 61] (by decide))
-  · exact (m.upC 45 1 [47, 41, 37] (by decide))
-  · exact (m.upC 45 1 [47, 41, 61] (by decide))
-  · exact (m.upC 45 1 [47, 41, 13] (by decide))
-  · exact (m.upC 45 1 [47, 37, 61] (by decide))
-  · exact (m.upC 45 1 [47, 37, 13] (by decide))
-  · exact (m.upC 45 1 [47, 61, 13] (by decide))
-  · exact (m.upC 45 1 [41, 37, 61] (by decide))
-  · exact (m.lowC 45 1 [44, 41, 37, 61, 13] (by decide))
-  · exact (m.sepC 46 (by decide))
-  · exact (m.upC 46 0 [47, 44, 42] (by decide))
-  · exact (m.upC 46 0 [47, 44, 38] (by decide))
-  · exact (m.upC 46 0 [47, 44, 62] (by decide))
-  · exact (m.upC 46 0 [47, 42, 38] (by decide))
-
-theorem pg68 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1088 ≤ i) (hhi : i < 1104) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1088 ∨ i = 1089 ∨ i = 1090 ∨ i = 1091 ∨ i = 1092 ∨ i = 1093 ∨ i = 1094 ∨ i = 1095 ∨ i = 1096 ∨ i = 1097 ∨ i = 1098 ∨ i = 1099 ∨ i = 1100 ∨ i = 1101 ∨ i = 1102 ∨ i = 1103 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 46 0 [47, 42, 62] (by decide))
-  · exact (m.upC 46 0 [47, 42, 14] (by decide))
-  · exact (m.upC 46 0 [47, 38, 62] (by decide))
-  · exact (m.upC 46 0 [47, 38, 14] (by decide))
-  · exact (m.upC 46 0 [47, 62, 14] (by decide))
-  · exact (m.lowC 46 0 [44, 42, 38, 62, 14] (by decide))
-  · exact (m.upC 46 1 [47, 44, 42] (by decide))
-  · exact (m.upC 46 1 [47, 44, 38] (by decide))
-  · exact (m.upC 46 1 [47, 44, 62] (by decide))
-  · exact (m.upC 46 1 [47, 42, 38] (by decide))
-  · exact (m.upC 46 1 [47, 42, 62] (by decide))
-  · exact (m.upC 46 1 [47, 42, 14] (by decide))
-  · exact (m.upC 46 1 [47, 38, 62] (by decide))
-  · exact (m.upC 46 1 [47, 38, 14] (by decide))
-  · exact (m.upC 46 1 [47, 62, 14] (by decide))
-  · exact (m.lowC 46 1 [44, 42, 38, 62, 14] (by decide))
-
-theorem pg69 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1104 ≤ i) (hhi : i < 1120) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1104 ∨ i = 1105 ∨ i = 1106 ∨ i = 1107 ∨ i = 1108 ∨ i = 1109 ∨ i = 1110 ∨ i = 1111 ∨ i = 1112 ∨ i = 1113 ∨ i = 1114 ∨ i = 1115 ∨ i = 1116 ∨ i = 1117 ∨ i = 1118 ∨ i = 1119 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pinC 47 0 (by decide))
-  · exact (m.pinC 47 1 (by decide))
-  · exact (m.upC 47 0 [46, 45] (by decide))
-  · exact (m.upC 47 0 [46, 43] (by decide))
-  · exact (m.upC 47 0 [46, 39] (by decide))
-  · exact (m.upC 47 0 [46, 63] (by decide))
-  · exact (m.upC 47 0 [46, 15] (by decide))
-  · exact (m.upC 47 0 [45, 43] (by decide))
-  · exact (m.upC 47 0 [45, 39] (by decide))
-  · exact (m.upC 47 0 [45, 63] (by decide))
-  · exact (m.upC 47 0 [45, 15] (by decide))
-  · exact (m.upC 47 0 [43, 39] (by decide))
-  · exact (m.upC 47 0 [43, 63] (by decide))
-  · exact (m.upC 47 0 [43, 15] (by decide))
-  · exact (m.upC 47 0 [39, 63] (by decide))
-  · exact (m.upC 47 0 [39, 15] (by decide))
-
-theorem pg70 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1120 ≤ i) (hhi : i < 1136) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1120 ∨ i = 1121 ∨ i = 1122 ∨ i = 1123 ∨ i = 1124 ∨ i = 1125 ∨ i = 1126 ∨ i = 1127 ∨ i = 1128 ∨ i = 1129 ∨ i = 1130 ∨ i = 1131 ∨ i = 1132 ∨ i = 1133 ∨ i = 1134 ∨ i = 1135 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 47 0 [46, 45, 43, 39, 63, 15] (by decide))
-  · exact (m.upC 47 1 [46, 45] (by decide))
-  · exact (m.upC 47 1 [46, 43] (by decide))
-  · exact (m.upC 47 1 [46, 39] (by decide))
-  · exact (m.upC 47 1 [46, 15] (by decide))
-  · exact (m.upC 47 1 [45, 43] (by decide))
-  · exact (m.upC 47 1 [45, 39] (by decide))
-  · exact (m.upC 47 1 [45, 63] (by decide))
-  · exact (m.upC 47 1 [45, 15] (by decide))
-  · exact (m.upC 47 1 [43, 39] (by decide))
-  · exact (m.upC 47 1 [43, 63] (by decide))
-  · exact (m.upC 47 1 [43, 15] (by decide))
-  · exact (m.upC 47 1 [39, 63] (by decide))
-  · exact (m.upC 47 1 [39, 15] (by decide))
-  · exact (m.lowC 47 1 [46, 45, 43, 39, 63, 15] (by decide))
-  · exact (m.pinC 48 0 (by decide))
-
-theorem pg71 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1136 ≤ i) (hhi : i < 1152) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1136 ∨ i = 1137 ∨ i = 1138 ∨ i = 1139 ∨ i = 1140 ∨ i = 1141 ∨ i = 1142 ∨ i = 1143 ∨ i = 1144 ∨ i = 1145 ∨ i = 1146 ∨ i = 1147 ∨ i = 1148 ∨ i = 1149 ∨ i = 1150 ∨ i = 1151 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pinC 48 1 (by decide))
-  · exact (m.upC 48 0 [49, 50] (by decide))
-  · exact (m.upC 48 0 [49, 52] (by decide))
-  · exact (m.upC 48 0 [49, 56] (by decide))
-  · exact (m.upC 48 0 [49, 32] (by decide))
-  · exact (m.upC 48 0 [49, 16] (by decide))
-  · exact (m.upC 48 0 [50, 52] (by decide))
-  · exact (m.upC 48 0 [50, 56] (by decide))
-  · exact (m.upC 48 0 [50, 32] (by decide))
-  · exact (m.upC 48 0 [50, 16] (by decide))
-  · exact (m.upC 48 0 [52, 56] (by decide))
-  · exact (m.upC 48 0 [52, 32] (by decide))
-  · exact (m.upC 48 0 [52, 16] (by decide))
-  · exact (m.upC 48 0 [56, 32] (by decide))
-  · exact (m.upC 48 0 [56, 16] (by decide))
-  · exact (m.lowC 48 0 [49, 50, 52, 56, 32, 16] (by decide))
-
-theorem pg72 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1152 ≤ i) (hhi : i < 1168) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1152 ∨ i = 1153 ∨ i = 1154 ∨ i = 1155 ∨ i = 1156 ∨ i = 1157 ∨ i = 1158 ∨ i = 1159 ∨ i = 1160 ∨ i = 1161 ∨ i = 1162 ∨ i = 1163 ∨ i = 1164 ∨ i = 1165 ∨ i = 1166 ∨ i = 1167 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 48 1 [49, 50] (by decide))
-  · exact (m.upC 48 1 [49, 52] (by decide))
-  · exact (m.upC 48 1 [49, 56] (by decide))
-  · exact (m.upC 48 1 [49, 32] (by decide))
-  · exact (m.upC 48 1 [49, 16] (by decide))
-  · exact (m.upC 48 1 [50, 52] (by decide))
-  · exact (m.upC 48 1 [50, 56] (by decide))
-  · exact (m.upC 48 1 [50, 32] (by decide))
-  · exact (m.upC 48 1 [50, 16] (by decide))
-  · exact (m.upC 48 1 [52, 56] (by decide))
-  · exact (m.upC 48 1 [52, 32] (by decide))
-  · exact (m.upC 48 1 [52, 16] (by decide))
-  · exact (m.upC 48 1 [56, 32] (by decide))
-  · exact (m.upC 48 1 [56, 16] (by decide))
-  · exact (m.lowC 48 1 [49, 50, 52, 56, 32, 16] (by decide))
-  · exact (m.sepC 49 (by decide))
-
-theorem pg73 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1168 ≤ i) (hhi : i < 1184) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1168 ∨ i = 1169 ∨ i = 1170 ∨ i = 1171 ∨ i = 1172 ∨ i = 1173 ∨ i = 1174 ∨ i = 1175 ∨ i = 1176 ∨ i = 1177 ∨ i = 1178 ∨ i = 1179 ∨ i = 1180 ∨ i = 1181 ∨ i = 1182 ∨ i = 1183 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 49 0 [48, 51, 53] (by decide))
-  · exact (m.upC 49 0 [48, 51, 57] (by decide))
-  · exact (m.upC 49 0 [48, 51, 33] (by decide))
-  · exact (m.upC 49 0 [48, 51, 17] (by decide))
-  · exact (m.upC 49 0 [48, 53, 57] (by decide))
-  · exact (m.upC 49 0 [48, 53, 33] (by decide))
-  · exact (m.upC 49 0 [48, 53, 17] (by decide))
-  · exact (m.upC 49 0 [48, 57, 33] (by decide))
-  · exact (m.upC 49 0 [48, 57, 17] (by decide))
-  · exact (m.upC 49 0 [48, 33, 17] (by decide))
-  · exact (m.lowC 49 0 [51, 53, 57, 33, 17] (by decide))
-  · exact (m.upC 49 1 [48, 51, 53] (by decide))
-  · exact (m.upC 49 1 [48, 51, 57] (by decide))
-  · exact (m.upC 49 1 [48, 51, 33] (by decide))
-  · exact (m.upC 49 1 [48, 51, 17] (by decide))
-  · exact (m.upC 49 1 [48, 53, 57] (by decide))
-
-theorem pg74 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1184 ≤ i) (hhi : i < 1200) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1184 ∨ i = 1185 ∨ i = 1186 ∨ i = 1187 ∨ i = 1188 ∨ i = 1189 ∨ i = 1190 ∨ i = 1191 ∨ i = 1192 ∨ i = 1193 ∨ i = 1194 ∨ i = 1195 ∨ i = 1196 ∨ i = 1197 ∨ i = 1198 ∨ i = 1199 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 49 1 [48, 53, 33] (by decide))
-  · exact (m.upC 49 1 [48, 53, 17] (by decide))
-  · exact (m.upC 49 1 [48, 57, 33] (by decide))
-  · exact (m.upC 49 1 [48, 57, 17] (by decide))
-  · exact (m.upC 49 1 [48, 33, 17] (by decide))
-  · exact (m.lowC 49 1 [51, 53, 57, 33, 17] (by decide))
-  · exact (m.sepC 50 (by decide))
-  · exact (m.upC 50 0 [51, 48, 54] (by decide))
-  · exact (m.upC 50 0 [51, 48, 58] (by decide))
-  · exact (m.upC 50 0 [51, 48, 34] (by decide))
-  · exact (m.upC 50 0 [51, 48, 18] (by decide))
-  · exact (m.upC 50 0 [48, 54, 58] (by decide))
-  · exact (m.upC 50 0 [48, 54, 34] (by decide))
-  · exact (m.upC 50 0 [48, 54, 18] (by decide))
-  · exact (m.upC 50 0 [48, 58, 34] (by decide))
-  · exact (m.upC 50 0 [48, 58, 18] (by decide))
-
-theorem pg75 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1200 ≤ i) (hhi : i < 1216) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1200 ∨ i = 1201 ∨ i = 1202 ∨ i = 1203 ∨ i = 1204 ∨ i = 1205 ∨ i = 1206 ∨ i = 1207 ∨ i = 1208 ∨ i = 1209 ∨ i = 1210 ∨ i = 1211 ∨ i = 1212 ∨ i = 1213 ∨ i = 1214 ∨ i = 1215 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 50 0 [48, 34, 18] (by decide))
-  · exact (m.lowC 50 0 [51, 54, 58, 34, 18] (by decide))
-  · exact (m.upC 50 1 [51, 48, 54] (by decide))
-  · exact (m.upC 50 1 [51, 48, 58] (by decide))
-  · exact (m.upC 50 1 [51, 48, 34] (by decide))
-  · exact (m.upC 50 1 [51, 48, 18] (by decide))
-  · exact (m.upC 50 1 [48, 54, 58] (by decide))
-  · exact (m.upC 50 1 [48, 54, 34] (by decide))
-  · exact (m.upC 50 1 [48, 54, 18] (by decide))
-  · exact (m.upC 50 1 [48, 58, 34] (by decide))
-  · exact (m.upC 50 1 [48, 58, 18] (by decide))
-  · exact (m.upC 50 1 [48, 34, 18] (by decide))
-  · exact (m.lowC 50 1 [51, 54, 58, 34, 18] (by decide))
-  · exact (m.sepC 51 (by decide))
-  · exact (m.upC 51 0 [50, 55, 59] (by decide))
-  · exact (m.upC 51 0 [50, 55, 35] (by decide))
-
-theorem pg76 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1216 ≤ i) (hhi : i < 1232) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1216 ∨ i = 1217 ∨ i = 1218 ∨ i = 1219 ∨ i = 1220 ∨ i = 1221 ∨ i = 1222 ∨ i = 1223 ∨ i = 1224 ∨ i = 1225 ∨ i = 1226 ∨ i = 1227 ∨ i = 1228 ∨ i = 1229 ∨ i = 1230 ∨ i = 1231 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 51 0 [50, 55, 19] (by decide))
-  · exact (m.upC 51 0 [50, 59, 35] (by decide))
-  · exact (m.upC 51 0 [50, 59, 19] (by decide))
-  · exact (m.upC 51 0 [50, 35, 19] (by decide))
-  · exact (m.upC 51 0 [49, 55, 59] (by decide))
-  · exact (m.upC 51 0 [49, 55, 35] (by decide))
-  · exact (m.upC 51 0 [49, 55, 19] (by decide))
-  · exact (m.upC 51 0 [49, 59, 35] (by decide))
-  · exact (m.upC 51 0 [49, 59, 19] (by decide))
-  · exact (m.upC 51 0 [49, 35, 19] (by decide))
-  · exact (m.upC 51 0 [55, 59, 35] (by decide))
-  · exact (m.upC 51 0 [55, 59, 19] (by decide))
-  · exact (m.upC 51 0 [55, 35, 19] (by decide))
-  · exact (m.upC 51 0 [59, 35, 19] (by decide))
-  · exact (m.lowC 51 0 [50, 49, 55, 59, 35] (by decide))
-  · exact (m.lowC 51 0 [50, 49, 55, 59, 19] (by decide))
-
-theorem pg77 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1232 ≤ i) (hhi : i < 1248) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1232 ∨ i = 1233 ∨ i = 1234 ∨ i = 1235 ∨ i = 1236 ∨ i = 1237 ∨ i = 1238 ∨ i = 1239 ∨ i = 1240 ∨ i = 1241 ∨ i = 1242 ∨ i = 1243 ∨ i = 1244 ∨ i = 1245 ∨ i = 1246 ∨ i = 1247 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 51 0 [50, 49, 55, 35, 19] (by decide))
-  · exact (m.lowC 51 0 [50, 49, 59, 35, 19] (by decide))
-  · exact (m.lowC 51 0 [50, 55, 59, 35, 19] (by decide))
-  · exact (m.lowC 51 0 [49, 55, 59, 35, 19] (by decide))
-  · exact (m.upC 51 1 [50, 55, 59] (by decide))
-  · exact (m.upC 51 1 [50, 55, 35] (by decide))
-  · exact (m.upC 51 1 [50, 59, 35] (by decide))
-  · exact (m.upC 51 1 [49, 55, 59] (by decide))
-  · exact (m.upC 51 1 [49, 55, 35] (by decide))
-  · exact (m.upC 51 1 [49, 59, 35] (by decide))
-  · exact (m.upC 51 1 [55, 59, 35] (by decide))
-  · exact (m.lowC 51 1 [50, 49, 55, 59, 35] (by decide))
-  · exact (m.lowC 51 1 [50, 49, 55, 59, 19] (by decide))
-  · exact (m.lowC 51 1 [50, 49, 55, 35, 19] (by decide))
-  · exact (m.lowC 51 1 [50, 49, 59, 35, 19] (by decide))
-  · exact (m.lowC 51 1 [50, 55, 59, 35, 19] (by decide))
-
-theorem pg78 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1248 ≤ i) (hhi : i < 1264) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1248 ∨ i = 1249 ∨ i = 1250 ∨ i = 1251 ∨ i = 1252 ∨ i = 1253 ∨ i = 1254 ∨ i = 1255 ∨ i = 1256 ∨ i = 1257 ∨ i = 1258 ∨ i = 1259 ∨ i = 1260 ∨ i = 1261 ∨ i = 1262 ∨ i = 1263 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 51 1 [49, 55, 59, 35, 19] (by decide))
-  · exact (m.sepC 52 (by decide))
-  · exact (m.upC 52 0 [53, 54, 48] (by decide))
-  · exact (m.upC 52 0 [53, 48, 60] (by decide))
-  · exact (m.upC 52 0 [53, 48, 36] (by decide))
-  · exact (m.upC 52 0 [53, 48, 20] (by decide))
-  · exact (m.upC 52 0 [54, 48, 60] (by decide))
-  · exact (m.upC 52 0 [54, 48, 36] (by decide))
-  · exact (m.upC 52 0 [54, 48, 20] (by decide))
-  · exact (m.upC 52 0 [48, 60, 36] (by decide))
-  · exact (m.upC 52 0 [48, 60, 20] (by decide))
-  · exact (m.upC 52 0 [48, 36, 20] (by decide))
-  · exact (m.lowC 52 0 [53, 54, 60, 36, 20] (by decide))
-  · exact (m.upC 52 1 [53, 54, 48] (by decide))
-  · exact (m.upC 52 1 [53, 48, 60] (by decide))
-  · exact (m.upC 52 1 [53, 48, 36] (by decide))
-
-theorem pg79 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1264 ≤ i) (hhi : i < 1280) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1264 ∨ i = 1265 ∨ i = 1266 ∨ i = 1267 ∨ i = 1268 ∨ i = 1269 ∨ i = 1270 ∨ i = 1271 ∨ i = 1272 ∨ i = 1273 ∨ i = 1274 ∨ i = 1275 ∨ i = 1276 ∨ i = 1277 ∨ i = 1278 ∨ i = 1279 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 52 1 [53, 48, 20] (by decide))
-  · exact (m.upC 52 1 [54, 48, 60] (by decide))
-  · exact (m.upC 52 1 [54, 48, 36] (by decide))
-  · exact (m.upC 52 1 [54, 48, 20] (by decide))
-  · exact (m.upC 52 1 [48, 60, 36] (by decide))
-  · exact (m.upC 52 1 [48, 60, 20] (by decide))
-  · exact (m.upC 52 1 [48, 36, 20] (by decide))
-  · exact (m.lowC 52 1 [53, 54, 60, 36, 20] (by decide))
-  · exact (m.sepC 53 (by decide))
-  · exact (m.upC 53 0 [52, 55, 61] (by decide))
-  · exact (m.upC 53 0 [52, 55, 37] (by decide))
-  · exact (m.upC 53 0 [52, 55, 21] (by decide))
-  · exact (m.upC 53 0 [52, 61, 37] (by decide))
-  · exact (m.upC 53 0 [52, 61, 21] (by decide))
-  · exact (m.upC 53 0 [52, 37, 21] (by decide))
-  · exact (m.upC 53 0 [55, 49, 61] (by decide))
-
-theorem pg80 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1280 ≤ i) (hhi : i < 1296) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1280 ∨ i = 1281 ∨ i = 1282 ∨ i = 1283 ∨ i = 1284 ∨ i = 1285 ∨ i = 1286 ∨ i = 1287 ∨ i = 1288 ∨ i = 1289 ∨ i = 1290 ∨ i = 1291 ∨ i = 1292 ∨ i = 1293 ∨ i = 1294 ∨ i = 1295 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 53 0 [55, 49, 37] (by decide))
-  · exact (m.upC 53 0 [55, 49, 21] (by decide))
-  · exact (m.upC 53 0 [55, 61, 37] (by decide))
-  · exact (m.upC 53 0 [55, 61, 21] (by decide))
-  · exact (m.upC 53 0 [55, 37, 21] (by decide))
-  · exact (m.upC 53 0 [49, 61, 37] (by decide))
-  · exact (m.upC 53 0 [49, 61, 21] (by decide))
-  · exact (m.upC 53 0 [49, 37, 21] (by decide))
-  · exact (m.upC 53 0 [61, 37, 21] (by decide))
-  · exact (m.lowC 53 0 [52, 55, 49, 61, 37] (by decide))
-  · exact (m.lowC 53 0 [52, 55, 49, 61, 21] (by decide))
-  · exact (m.lowC 53 0 [52, 55, 49, 37, 21] (by decide))
-  · exact (m.lowC 53 0 [52, 55, 61, 37, 21] (by decide))
-  · exact (m.lowC 53 0 [52, 49, 61, 37, 21] (by decide))
-  · exact (m.lowC 53 0 [55, 49, 61, 37, 21] (by decide))
-  · exact (m.upC 53 1 [52, 55, 61] (by decide))
-
-theorem pg81 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1296 ≤ i) (hhi : i < 1312) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1296 ∨ i = 1297 ∨ i = 1298 ∨ i = 1299 ∨ i = 1300 ∨ i = 1301 ∨ i = 1302 ∨ i = 1303 ∨ i = 1304 ∨ i = 1305 ∨ i = 1306 ∨ i = 1307 ∨ i = 1308 ∨ i = 1309 ∨ i = 1310 ∨ i = 1311 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 53 1 [52, 55, 37] (by decide))
-  · exact (m.upC 53 1 [52, 55, 21] (by decide))
-  · exact (m.upC 53 1 [52, 61, 37] (by decide))
-  · exact (m.upC 53 1 [52, 61, 21] (by decide))
-  · exact (m.upC 53 1 [52, 37, 21] (by decide))
-  · exact (m.upC 53 1 [55, 49, 61] (by decide))
-  · exact (m.upC 53 1 [55, 49, 37] (by decide))
-  · exact (m.upC 53 1 [55, 61, 37] (by decide))
-  · exact (m.upC 53 1 [55, 61, 21] (by decide))
-  · exact (m.upC 53 1 [55, 37, 21] (by decide))
-  · exact (m.upC 53 1 [49, 61, 37] (by decide))
-  · exact (m.upC 53 1 [49, 61, 21] (by decide))
-  · exact (m.upC 53 1 [49, 37, 21] (by decide))
-  · exact (m.upC 53 1 [61, 37, 21] (by decide))
-  · exact (m.lowC 53 1 [52, 55, 49, 61, 37] (by decide))
-  · exact (m.lowC 53 1 [52, 55, 49, 61, 21] (by decide))
-
-theorem pg82 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1312 ≤ i) (hhi : i < 1328) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1312 ∨ i = 1313 ∨ i = 1314 ∨ i = 1315 ∨ i = 1316 ∨ i = 1317 ∨ i = 1318 ∨ i = 1319 ∨ i = 1320 ∨ i = 1321 ∨ i = 1322 ∨ i = 1323 ∨ i = 1324 ∨ i = 1325 ∨ i = 1326 ∨ i = 1327 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 53 1 [52, 55, 49, 37, 21] (by decide))
-  · exact (m.lowC 53 1 [52, 49, 61, 37, 21] (by decide))
-  · exact (m.lowC 53 1 [55, 49, 61, 37, 21] (by decide))
-  · exact (m.sepC 54 (by decide))
-  · exact (m.upC 54 0 [55, 52, 62] (by decide))
-  · exact (m.upC 54 0 [55, 52, 38] (by decide))
-  · exact (m.upC 54 0 [55, 52, 22] (by decide))
-  · exact (m.upC 54 0 [55, 50, 62] (by decide))
-  · exact (m.upC 54 0 [55, 50, 38] (by decide))
-  · exact (m.upC 54 0 [55, 50, 22] (by decide))
-  · exact (m.upC 54 0 [55, 62, 38] (by decide))
-  · exact (m.upC 54 0 [55, 62, 22] (by decide))
-  · exact (m.upC 54 0 [55, 38, 22] (by decide))
-  · exact (m.upC 54 0 [52, 62, 38] (by decide))
-  · exact (m.upC 54 0 [52, 62, 22] (by decide))
-  · exact (m.upC 54 0 [52, 38, 22] (by decide))
-
-theorem pg83 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1328 ≤ i) (hhi : i < 1344) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1328 ∨ i = 1329 ∨ i = 1330 ∨ i = 1331 ∨ i = 1332 ∨ i = 1333 ∨ i = 1334 ∨ i = 1335 ∨ i = 1336 ∨ i = 1337 ∨ i = 1338 ∨ i = 1339 ∨ i = 1340 ∨ i = 1341 ∨ i = 1342 ∨ i = 1343 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 54 0 [50, 62, 38] (by decide))
-  · exact (m.upC 54 0 [50, 62, 22] (by decide))
-  · exact (m.upC 54 0 [50, 38, 22] (by decide))
-  · exact (m.upC 54 0 [62, 38, 22] (by decide))
-  · exact (m.lowC 54 0 [55, 52, 50, 62, 38] (by decide))
-  · exact (m.lowC 54 0 [55, 52, 50, 62, 22] (by decide))
-  · exact (m.lowC 54 0 [55, 52, 50, 38, 22] (by decide))
-  · exact (m.lowC 54 0 [55, 52, 62, 38, 22] (by decide))
-  · exact (m.lowC 54 0 [55, 50, 62, 38, 22] (by decide))
-  · exact (m.lowC 54 0 [52, 50, 62, 38, 22] (by decide))
-  · exact (m.upC 54 1 [55, 52, 62] (by decide))
-  · exact (m.upC 54 1 [55, 52, 38] (by decide))
-  · exact (m.upC 54 1 [55, 52, 22] (by decide))
-  · exact (m.upC 54 1 [55, 50, 62] (by decide))
-  · exact (m.upC 54 1 [55, 50, 38] (by decide))
-  · exact (m.upC 54 1 [55, 62, 38] (by decide))
-
-theorem pg84 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1344 ≤ i) (hhi : i < 1360) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1344 ∨ i = 1345 ∨ i = 1346 ∨ i = 1347 ∨ i = 1348 ∨ i = 1349 ∨ i = 1350 ∨ i = 1351 ∨ i = 1352 ∨ i = 1353 ∨ i = 1354 ∨ i = 1355 ∨ i = 1356 ∨ i = 1357 ∨ i = 1358 ∨ i = 1359 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 54 1 [55, 62, 22] (by decide))
-  · exact (m.upC 54 1 [55, 38, 22] (by decide))
-  · exact (m.upC 54 1 [52, 62, 38] (by decide))
-  · exact (m.upC 54 1 [52, 62, 22] (by decide))
-  · exact (m.upC 54 1 [52, 38, 22] (by decide))
-  · exact (m.upC 54 1 [50, 62, 38] (by decide))
-  · exact (m.upC 54 1 [50, 62, 22] (by decide))
-  · exact (m.upC 54 1 [50, 38, 22] (by decide))
-  · exact (m.upC 54 1 [62, 38, 22] (by decide))
-  · exact (m.lowC 54 1 [55, 52, 50, 62, 38] (by decide))
-  · exact (m.lowC 54 1 [55, 52, 50, 62, 22] (by decide))
-  · exact (m.lowC 54 1 [55, 52, 50, 38, 22] (by decide))
-  · exact (m.lowC 54 1 [55, 52, 62, 38, 22] (by decide))
-  · exact (m.lowC 54 1 [55, 50, 62, 38, 22] (by decide))
-  · exact (m.lowC 54 1 [52, 50, 62, 38, 22] (by decide))
-  · exact (m.sepC 55 (by decide))
-
-theorem pg85 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1360 ≤ i) (hhi : i < 1376) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1360 ∨ i = 1361 ∨ i = 1362 ∨ i = 1363 ∨ i = 1364 ∨ i = 1365 ∨ i = 1366 ∨ i = 1367 ∨ i = 1368 ∨ i = 1369 ∨ i = 1370 ∨ i = 1371 ∨ i = 1372 ∨ i = 1373 ∨ i = 1374 ∨ i = 1375 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 55 0 [54, 53, 51] (by decide))
-  · exact (m.upC 55 0 [54, 53, 39] (by decide))
-  · exact (m.upC 55 0 [54, 53, 23] (by decide))
-  · exact (m.upC 55 0 [54, 51, 39] (by decide))
-  · exact (m.upC 55 0 [54, 51, 23] (by decide))
-  · exact (m.upC 55 0 [53, 51, 39] (by decide))
-  · exact (m.lowC 55 0 [54, 53, 51, 63, 39] (by decide))
-  · exact (m.lowC 55 0 [54, 53, 51, 63, 23] (by decide))
-  · exact (m.lowC 55 0 [54, 53, 63, 39, 23] (by decide))
-  · exact (m.lowC 55 0 [54, 51, 63, 39, 23] (by decide))
-  · exact (m.lowC 55 0 [53, 51, 63, 39, 23] (by decide))
-  · exact (m.upC 55 1 [54, 53, 51] (by decide))
-  · exact (m.upC 55 1 [54, 53, 23] (by decide))
-  · exact (m.upC 55 1 [54, 51, 39] (by decide))
-  · exact (m.upC 55 1 [54, 51, 23] (by decide))
-  · exact (m.upC 55 1 [54, 39, 23] (by decide))
-
-theorem pg86 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1376 ≤ i) (hhi : i < 1392) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1376 ∨ i = 1377 ∨ i = 1378 ∨ i = 1379 ∨ i = 1380 ∨ i = 1381 ∨ i = 1382 ∨ i = 1383 ∨ i = 1384 ∨ i = 1385 ∨ i = 1386 ∨ i = 1387 ∨ i = 1388 ∨ i = 1389 ∨ i = 1390 ∨ i = 1391 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 55 1 [53, 51, 39] (by decide))
-  · exact (m.upC 55 1 [53, 51, 23] (by decide))
-  · exact (m.upC 55 1 [53, 39, 23] (by decide))
-  · exact (m.upC 55 1 [51, 39, 23] (by decide))
-  · exact (m.lowC 55 1 [54, 53, 51, 63, 39] (by decide))
-  · exact (m.sepC 56 (by decide))
-  · exact (m.upC 56 0 [57, 58, 48] (by decide))
-  · exact (m.upC 56 0 [57, 60, 48] (by decide))
-  · exact (m.upC 56 0 [57, 48, 40] (by decide))
-  · exact (m.upC 56 0 [57, 48, 24] (by decide))
-  · exact (m.upC 56 0 [58, 60, 48] (by decide))
-  · exact (m.upC 56 0 [58, 48, 40] (by decide))
-  · exact (m.upC 56 0 [58, 48, 24] (by decide))
-  · exact (m.upC 56 0 [60, 48, 40] (by decide))
-  · exact (m.upC 56 0 [60, 48, 24] (by decide))
-  · exact (m.upC 56 0 [48, 40, 24] (by decide))
-
-theorem pg87 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1392 ≤ i) (hhi : i < 1408) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1392 ∨ i = 1393 ∨ i = 1394 ∨ i = 1395 ∨ i = 1396 ∨ i = 1397 ∨ i = 1398 ∨ i = 1399 ∨ i = 1400 ∨ i = 1401 ∨ i = 1402 ∨ i = 1403 ∨ i = 1404 ∨ i = 1405 ∨ i = 1406 ∨ i = 1407 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 56 0 [57, 58, 60, 40, 24] (by decide))
-  · exact (m.upC 56 1 [57, 58, 48] (by decide))
-  · exact (m.upC 56 1 [57, 60, 48] (by decide))
-  · exact (m.upC 56 1 [57, 48, 40] (by decide))
-  · exact (m.upC 56 1 [57, 48, 24] (by decide))
-  · exact (m.upC 56 1 [58, 60, 48] (by decide))
-  · exact (m.upC 56 1 [58, 48, 40] (by decide))
-  · exact (m.upC 56 1 [58, 48, 24] (by decide))
-  · exact (m.upC 56 1 [60, 48, 40] (by decide))
-  · exact (m.upC 56 1 [60, 48, 24] (by decide))
-  · exact (m.upC 56 1 [48, 40, 24] (by decide))
-  · exact (m.lowC 56 1 [57, 58, 60, 40, 24] (by decide))
-  · exact (m.sepC 57 (by decide))
-  · exact (m.upC 57 0 [56, 59, 61] (by decide))
-  · exact (m.upC 57 0 [56, 59, 41] (by decide))
-  · exact (m.upC 57 0 [56, 59, 25] (by decide))
-
-theorem pg88 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1408 ≤ i) (hhi : i < 1424) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1408 ∨ i = 1409 ∨ i = 1410 ∨ i = 1411 ∨ i = 1412 ∨ i = 1413 ∨ i = 1414 ∨ i = 1415 ∨ i = 1416 ∨ i = 1417 ∨ i = 1418 ∨ i = 1419 ∨ i = 1420 ∨ i = 1421 ∨ i = 1422 ∨ i = 1423 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 57 0 [56, 61, 41] (by decide))
-  · exact (m.upC 57 0 [56, 61, 25] (by decide))
-  · exact (m.upC 57 0 [56, 41, 25] (by decide))
-  · exact (m.upC 57 0 [59, 61, 49] (by decide))
-  · exact (m.upC 57 0 [59, 61, 41] (by decide))
-  · exact (m.upC 57 0 [59, 61, 25] (by decide))
-  · exact (m.upC 57 0 [59, 49, 41] (by decide))
-  · exact (m.upC 57 0 [59, 49, 25] (by decide))
-  · exact (m.upC 57 0 [59, 41, 25] (by decide))
-  · exact (m.upC 57 0 [61, 49, 41] (by decide))
-  · exact (m.upC 57 0 [61, 49, 25] (by decide))
-  · exact (m.upC 57 0 [61, 41, 25] (by decide))
-  · exact (m.upC 57 0 [49, 41, 25] (by decide))
-  · exact (m.lowC 57 0 [56, 59, 61, 49, 41] (by decide))
-  · exact (m.lowC 57 0 [56, 59, 61, 49, 25] (by decide))
-  · exact (m.lowC 57 0 [56, 59, 61, 41, 25] (by decide))
-
-theorem pg89 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1424 ≤ i) (hhi : i < 1440) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1424 ∨ i = 1425 ∨ i = 1426 ∨ i = 1427 ∨ i = 1428 ∨ i = 1429 ∨ i = 1430 ∨ i = 1431 ∨ i = 1432 ∨ i = 1433 ∨ i = 1434 ∨ i = 1435 ∨ i = 1436 ∨ i = 1437 ∨ i = 1438 ∨ i = 1439 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 57 0 [56, 59, 49, 41, 25] (by decide))
-  · exact (m.lowC 57 0 [56, 61, 49, 41, 25] (by decide))
-  · exact (m.lowC 57 0 [59, 61, 49, 41, 25] (by decide))
-  · exact (m.upC 57 1 [56, 59, 61] (by decide))
-  · exact (m.upC 57 1 [56, 59, 41] (by decide))
-  · exact (m.upC 57 1 [56, 59, 25] (by decide))
-  · exact (m.upC 57 1 [56, 61, 41] (by decide))
-  · exact (m.upC 57 1 [56, 61, 25] (by decide))
-  · exact (m.upC 57 1 [56, 41, 25] (by decide))
-  · exact (m.upC 57 1 [59, 61, 49] (by decide))
-  · exact (m.upC 57 1 [59, 61, 41] (by decide))
-  · exact (m.upC 57 1 [59, 61, 25] (by decide))
-  · exact (m.upC 57 1 [59, 49, 41] (by decide))
-  · exact (m.upC 57 1 [59, 49, 25] (by decide))
-  · exact (m.upC 57 1 [59, 41, 25] (by decide))
-  · exact (m.upC 57 1 [61, 49, 41] (by decide))
-
-theorem pg90 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1440 ≤ i) (hhi : i < 1456) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1440 ∨ i = 1441 ∨ i = 1442 ∨ i = 1443 ∨ i = 1444 ∨ i = 1445 ∨ i = 1446 ∨ i = 1447 ∨ i = 1448 ∨ i = 1449 ∨ i = 1450 ∨ i = 1451 ∨ i = 1452 ∨ i = 1453 ∨ i = 1454 ∨ i = 1455 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 57 1 [61, 49, 25] (by decide))
-  · exact (m.upC 57 1 [61, 41, 25] (by decide))
-  · exact (m.upC 57 1 [49, 41, 25] (by decide))
-  · exact (m.lowC 57 1 [56, 59, 61, 49, 41] (by decide))
-  · exact (m.lowC 57 1 [56, 59, 61, 49, 25] (by decide))
-  · exact (m.lowC 57 1 [56, 59, 61, 41, 25] (by decide))
-  · exact (m.lowC 57 1 [56, 59, 49, 41, 25] (by decide))
-  · exact (m.lowC 57 1 [56, 61, 49, 41, 25] (by decide))
-  · exact (m.lowC 57 1 [59, 61, 49, 41, 25] (by decide))
-  · exact (m.sepC 58 (by decide))
-  · exact (m.upC 58 0 [59, 56, 62] (by decide))
-  · exact (m.upC 58 0 [59, 56, 42] (by decide))
-  · exact (m.upC 58 0 [59, 56, 26] (by decide))
-  · exact (m.upC 58 0 [59, 62, 50] (by decide))
-  · exact (m.upC 58 0 [59, 62, 42] (by decide))
-  · exact (m.upC 58 0 [59, 62, 26] (by decide))
-
-theorem pg91 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1456 ≤ i) (hhi : i < 1472) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1456 ∨ i = 1457 ∨ i = 1458 ∨ i = 1459 ∨ i = 1460 ∨ i = 1461 ∨ i = 1462 ∨ i = 1463 ∨ i = 1464 ∨ i = 1465 ∨ i = 1466 ∨ i = 1467 ∨ i = 1468 ∨ i = 1469 ∨ i = 1470 ∨ i = 1471 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 58 0 [59, 50, 42] (by decide))
-  · exact (m.upC 58 0 [59, 50, 26] (by decide))
-  · exact (m.upC 58 0 [59, 42, 26] (by decide))
-  · exact (m.upC 58 0 [56, 62, 42] (by decide))
-  · exact (m.upC 58 0 [56, 62, 26] (by decide))
-  · exact (m.upC 58 0 [56, 42, 26] (by decide))
-  · exact (m.upC 58 0 [62, 50, 42] (by decide))
-  · exact (m.upC 58 0 [62, 50, 26] (by decide))
-  · exact (m.upC 58 0 [62, 42, 26] (by decide))
-  · exact (m.upC 58 0 [50, 42, 26] (by decide))
-  · exact (m.lowC 58 0 [59, 56, 62, 50, 42] (by decide))
-  · exact (m.lowC 58 0 [59, 56, 62, 50, 26] (by decide))
-  · exact (m.lowC 58 0 [59, 56, 62, 42, 26] (by decide))
-  · exact (m.lowC 58 0 [59, 56, 50, 42, 26] (by decide))
-  · exact (m.lowC 58 0 [59, 62, 50, 42, 26] (by decide))
-  · exact (m.lowC 58 0 [56, 62, 50, 42, 26] (by decide))
-
-theorem pg92 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1472 ≤ i) (hhi : i < 1488) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1472 ∨ i = 1473 ∨ i = 1474 ∨ i = 1475 ∨ i = 1476 ∨ i = 1477 ∨ i = 1478 ∨ i = 1479 ∨ i = 1480 ∨ i = 1481 ∨ i = 1482 ∨ i = 1483 ∨ i = 1484 ∨ i = 1485 ∨ i = 1486 ∨ i = 1487 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 58 1 [59, 56, 62] (by decide))
-  · exact (m.upC 58 1 [59, 56, 42] (by decide))
-  · exact (m.upC 58 1 [59, 56, 26] (by decide))
-  · exact (m.upC 58 1 [59, 62, 50] (by decide))
-  · exact (m.upC 58 1 [59, 62, 42] (by decide))
-  · exact (m.upC 58 1 [59, 62, 26] (by decide))
-  · exact (m.upC 58 1 [59, 50, 42] (by decide))
-  · exact (m.upC 58 1 [59, 50, 26] (by decide))
-  · exact (m.upC 58 1 [59, 42, 26] (by decide))
-  · exact (m.upC 58 1 [56, 62, 42] (by decide))
-  · exact (m.upC 58 1 [56, 62, 26] (by decide))
-  · exact (m.upC 58 1 [56, 42, 26] (by decide))
-  · exact (m.upC 58 1 [62, 50, 42] (by decide))
-  · exact (m.upC 58 1 [62, 50, 26] (by decide))
-  · exact (m.upC 58 1 [62, 42, 26] (by decide))
-  · exact (m.upC 58 1 [50, 42, 26] (by decide))
-
-theorem pg93 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1488 ≤ i) (hhi : i < 1504) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1488 ∨ i = 1489 ∨ i = 1490 ∨ i = 1491 ∨ i = 1492 ∨ i = 1493 ∨ i = 1494 ∨ i = 1495 ∨ i = 1496 ∨ i = 1497 ∨ i = 1498 ∨ i = 1499 ∨ i = 1500 ∨ i = 1501 ∨ i = 1502 ∨ i = 1503 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 58 1 [59, 56, 62, 50, 42] (by decide))
-  · exact (m.lowC 58 1 [59, 56, 62, 50, 26] (by decide))
-  · exact (m.lowC 58 1 [59, 56, 62, 42, 26] (by decide))
-  · exact (m.lowC 58 1 [59, 56, 50, 42, 26] (by decide))
-  · exact (m.lowC 58 1 [56, 62, 50, 42, 26] (by decide))
-  · exact (m.sepC 59 (by decide))
-  · exact (m.upC 59 0 [58, 57, 51] (by decide))
-  · exact (m.upC 59 0 [58, 57, 43] (by decide))
-  · exact (m.upC 59 0 [58, 57, 27] (by decide))
-  · exact (m.upC 59 0 [58, 51, 43] (by decide))
-  · exact (m.upC 59 0 [58, 51, 27] (by decide))
-  · exact (m.upC 59 0 [58, 43, 27] (by decide))
-  · exact (m.upC 59 0 [57, 51, 43] (by decide))
-  · exact (m.upC 59 0 [57, 51, 27] (by decide))
-  · exact (m.upC 59 0 [57, 43, 27] (by decide))
-  · exact (m.lowC 59 0 [58, 57, 63, 51, 43] (by decide))
-
-theorem pg94 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1504 ≤ i) (hhi : i < 1520) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1504 ∨ i = 1505 ∨ i = 1506 ∨ i = 1507 ∨ i = 1508 ∨ i = 1509 ∨ i = 1510 ∨ i = 1511 ∨ i = 1512 ∨ i = 1513 ∨ i = 1514 ∨ i = 1515 ∨ i = 1516 ∨ i = 1517 ∨ i = 1518 ∨ i = 1519 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 59 0 [58, 57, 63, 51, 27] (by decide))
-  · exact (m.lowC 59 0 [58, 57, 63, 43, 27] (by decide))
-  · exact (m.lowC 59 0 [58, 63, 51, 43, 27] (by decide))
-  · exact (m.lowC 59 0 [57, 63, 51, 43, 27] (by decide))
-  · exact (m.upC 59 1 [58, 57, 51] (by decide))
-  · exact (m.upC 59 1 [58, 57, 43] (by decide))
-  · exact (m.upC 59 1 [58, 57, 27] (by decide))
-  · exact (m.upC 59 1 [58, 51, 43] (by decide))
-  · exact (m.upC 59 1 [58, 51, 27] (by decide))
-  · exact (m.upC 59 1 [58, 43, 27] (by decide))
-  · exact (m.upC 59 1 [57, 51, 27] (by decide))
-  · exact (m.lowC 59 1 [58, 57, 63, 51, 43] (by decide))
-  · exact (m.lowC 59 1 [58, 57, 63, 51, 27] (by decide))
-  · exact (m.lowC 59 1 [58, 57, 63, 43, 27] (by decide))
-  · exact (m.lowC 59 1 [58, 63, 51, 43, 27] (by decide))
-  · exact (m.lowC 59 1 [57, 63, 51, 43, 27] (by decide))
-
-theorem pg95 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1520 ≤ i) (hhi : i < 1536) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1520 ∨ i = 1521 ∨ i = 1522 ∨ i = 1523 ∨ i = 1524 ∨ i = 1525 ∨ i = 1526 ∨ i = 1527 ∨ i = 1528 ∨ i = 1529 ∨ i = 1530 ∨ i = 1531 ∨ i = 1532 ∨ i = 1533 ∨ i = 1534 ∨ i = 1535 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.sepC 60 (by decide))
-  · exact (m.upC 60 0 [61, 62, 56] (by decide))
-  · exact (m.upC 60 0 [61, 62, 52] (by decide))
-  · exact (m.upC 60 0 [61, 62, 44] (by decide))
-  · exact (m.upC 60 0 [61, 62, 28] (by decide))
-  · exact (m.upC 60 0 [61, 56, 44] (by decide))
-  · exact (m.upC 60 0 [61, 56, 28] (by decide))
-  · exact (m.upC 60 0 [61, 52, 44] (by decide))
-  · exact (m.upC 60 0 [61, 52, 28] (by decide))
-  · exact (m.upC 60 0 [62, 56, 44] (by decide))
-  · exact (m.upC 60 0 [62, 56, 28] (by decide))
-  · exact (m.upC 60 0 [62, 52, 44] (by decide))
-  · exact (m.upC 60 0 [62, 52, 28] (by decide))
-  · exact (m.lowC 60 0 [61, 62, 56, 52, 44] (by decide))
-  · exact (m.lowC 60 0 [61, 62, 56, 52, 28] (by decide))
-  · exact (m.lowC 60 0 [61, 62, 56, 44, 28] (by decide))
-
-theorem pg96 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1536 ≤ i) (hhi : i < 1552) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1536 ∨ i = 1537 ∨ i = 1538 ∨ i = 1539 ∨ i = 1540 ∨ i = 1541 ∨ i = 1542 ∨ i = 1543 ∨ i = 1544 ∨ i = 1545 ∨ i = 1546 ∨ i = 1547 ∨ i = 1548 ∨ i = 1549 ∨ i = 1550 ∨ i = 1551 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 60 0 [61, 62, 52, 44, 28] (by decide))
-  · exact (m.lowC 60 0 [61, 56, 52, 44, 28] (by decide))
-  · exact (m.lowC 60 0 [62, 56, 52, 44, 28] (by decide))
-  · exact (m.upC 60 1 [61, 62, 56] (by decide))
-  · exact (m.upC 60 1 [61, 62, 52] (by decide))
-  · exact (m.upC 60 1 [61, 62, 44] (by decide))
-  · exact (m.upC 60 1 [61, 62, 28] (by decide))
-  · exact (m.upC 60 1 [61, 56, 44] (by decide))
-  · exact (m.upC 60 1 [61, 56, 28] (by decide))
-  · exact (m.upC 60 1 [61, 52, 44] (by decide))
-  · exact (m.upC 60 1 [61, 52, 28] (by decide))
-  · exact (m.upC 60 1 [62, 56, 44] (by decide))
-  · exact (m.upC 60 1 [62, 56, 28] (by decide))
-  · exact (m.upC 60 1 [62, 52, 44] (by decide))
-  · exact (m.upC 60 1 [62, 52, 28] (by decide))
-  · exact (m.lowC 60 1 [61, 62, 56, 52, 44] (by decide))
-
-theorem pg97 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1552 ≤ i) (hhi : i < 1568) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1552 ∨ i = 1553 ∨ i = 1554 ∨ i = 1555 ∨ i = 1556 ∨ i = 1557 ∨ i = 1558 ∨ i = 1559 ∨ i = 1560 ∨ i = 1561 ∨ i = 1562 ∨ i = 1563 ∨ i = 1564 ∨ i = 1565 ∨ i = 1566 ∨ i = 1567 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 60 1 [61, 62, 56, 52, 28] (by decide))
-  · exact (m.lowC 60 1 [61, 62, 56, 44, 28] (by decide))
-  · exact (m.lowC 60 1 [61, 62, 52, 44, 28] (by decide))
-  · exact (m.lowC 60 1 [61, 56, 52, 44, 28] (by decide))
-  · exact (m.lowC 60 1 [62, 56, 52, 44, 28] (by decide))
-  · exact (m.sepC 61 (by decide))
-  · exact (m.upC 61 0 [60, 57, 53] (by decide))
-  · exact (m.upC 61 0 [60, 57, 45] (by decide))
-  · exact (m.upC 61 0 [60, 57, 29] (by decide))
-  · exact (m.upC 61 0 [60, 53, 45] (by decide))
-  · exact (m.upC 61 0 [60, 53, 29] (by decide))
-  · exact (m.upC 61 0 [60, 45, 29] (by decide))
-  · exact (m.upC 61 0 [57, 53, 45] (by decide))
-  · exact (m.upC 61 0 [57, 53, 29] (by decide))
-  · exact (m.upC 61 0 [57, 45, 29] (by decide))
-  · exact (m.upC 61 0 [53, 45, 29] (by decide))
-
-theorem pg98 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1568 ≤ i) (hhi : i < 1584) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1568 ∨ i = 1569 ∨ i = 1570 ∨ i = 1571 ∨ i = 1572 ∨ i = 1573 ∨ i = 1574 ∨ i = 1575 ∨ i = 1576 ∨ i = 1577 ∨ i = 1578 ∨ i = 1579 ∨ i = 1580 ∨ i = 1581 ∨ i = 1582 ∨ i = 1583 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 61 0 [60, 63, 57, 53, 45] (by decide))
-  · exact (m.lowC 61 0 [60, 63, 57, 53, 29] (by decide))
-  · exact (m.lowC 61 0 [60, 63, 57, 45, 29] (by decide))
-  · exact (m.lowC 61 0 [60, 63, 53, 45, 29] (by decide))
-  · exact (m.lowC 61 0 [63, 57, 53, 45, 29] (by decide))
-  · exact (m.upC 61 1 [60, 57, 53] (by decide))
-  · exact (m.upC 61 1 [60, 57, 45] (by decide))
-  · exact (m.upC 61 1 [60, 53, 45] (by decide))
-  · exact (m.upC 61 1 [60, 45, 29] (by decide))
-  · exact (m.upC 61 1 [57, 53, 45] (by decide))
-  · exact (m.upC 61 1 [57, 45, 29] (by decide))
-  · exact (m.upC 61 1 [53, 45, 29] (by decide))
-  · exact (m.lowC 61 1 [60, 63, 57, 53, 45] (by decide))
-  · exact (m.lowC 61 1 [60, 63, 57, 53, 29] (by decide))
-  · exact (m.lowC 61 1 [60, 63, 57, 45, 29] (by decide))
-  · exact (m.lowC 61 1 [60, 63, 53, 45, 29] (by decide))
-
-theorem pg99 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1584 ≤ i) (hhi : i < 1600) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1584 ∨ i = 1585 ∨ i = 1586 ∨ i = 1587 ∨ i = 1588 ∨ i = 1589 ∨ i = 1590 ∨ i = 1591 ∨ i = 1592 ∨ i = 1593 ∨ i = 1594 ∨ i = 1595 ∨ i = 1596 ∨ i = 1597 ∨ i = 1598 ∨ i = 1599 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 61 1 [60, 57, 53, 45, 29] (by decide))
-  · exact (m.lowC 61 1 [63, 57, 53, 45, 29] (by decide))
-  · exact (m.sepC 62 (by decide))
-  · exact (m.upC 62 0 [60, 58, 54] (by decide))
-  · exact (m.upC 62 0 [60, 58, 46] (by decide))
-  · exact (m.upC 62 0 [60, 58, 30] (by decide))
-  · exact (m.upC 62 0 [60, 54, 46] (by decide))
-  · exact (m.upC 62 0 [60, 54, 30] (by decide))
-  · exact (m.upC 62 0 [60, 46, 30] (by decide))
-  · exact (m.upC 62 0 [58, 54, 46] (by decide))
-  · exact (m.upC 62 0 [58, 54, 30] (by decide))
-  · exact (m.upC 62 0 [58, 46, 30] (by decide))
-  · exact (m.upC 62 0 [54, 46, 30] (by decide))
-  · exact (m.lowC 62 0 [63, 60, 58, 54, 46] (by decide))
-  · exact (m.lowC 62 0 [63, 60, 58, 54, 30] (by decide))
-  · exact (m.lowC 62 0 [63, 60, 58, 46, 30] (by decide))
-
-theorem pg100 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1600 ≤ i) (hhi : i < 1616) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1600 ∨ i = 1601 ∨ i = 1602 ∨ i = 1603 ∨ i = 1604 ∨ i = 1605 ∨ i = 1606 ∨ i = 1607 ∨ i = 1608 ∨ i = 1609 ∨ i = 1610 ∨ i = 1611 ∨ i = 1612 ∨ i = 1613 ∨ i = 1614 ∨ i = 1615 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.lowC 62 0 [63, 60, 54, 46, 30] (by decide))
-  · exact (m.lowC 62 0 [63, 58, 54, 46, 30] (by decide))
-  · exact (m.upC 62 1 [60, 58, 54] (by decide))
-  · exact (m.upC 62 1 [60, 58, 46] (by decide))
-  · exact (m.upC 62 1 [60, 54, 46] (by decide))
-  · exact (m.upC 62 1 [60, 46, 30] (by decide))
-  · exact (m.upC 62 1 [58, 54, 46] (by decide))
-  · exact (m.upC 62 1 [58, 54, 30] (by decide))
-  · exact (m.upC 62 1 [58, 46, 30] (by decide))
-  · exact (m.upC 62 1 [54, 46, 30] (by decide))
-  · exact (m.lowC 62 1 [63, 60, 58, 54, 46] (by decide))
-  · exact (m.lowC 62 1 [63, 60, 58, 54, 30] (by decide))
-  · exact (m.lowC 62 1 [63, 60, 58, 46, 30] (by decide))
-  · exact (m.lowC 62 1 [63, 60, 54, 46, 30] (by decide))
-  · exact (m.lowC 62 1 [63, 58, 54, 46, 30] (by decide))
-  · exact (m.sepC 63 (by decide))
-
-theorem pg101 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1616 ≤ i) (hhi : i < 1632) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1616 ∨ i = 1617 ∨ i = 1618 ∨ i = 1619 ∨ i = 1620 ∨ i = 1621 ∨ i = 1622 ∨ i = 1623 ∨ i = 1624 ∨ i = 1625 ∨ i = 1626 ∨ i = 1627 ∨ i = 1628 ∨ i = 1629 ∨ i = 1630 ∨ i = 1631 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.upC 63 0 [62, 47, 31] (by decide))
-  · exact (m.upC 63 0 [61, 47, 31] (by decide))
-  · exact (m.upC 63 0 [59, 47, 31] (by decide))
-  · exact (m.upC 63 0 [55, 47, 31] (by decide))
-  · exact (m.upC 63 1 [62, 47, 31] (by decide))
-  · exact (m.upC 63 1 [61, 47, 31] (by decide))
-  · exact (m.upC 63 1 [59, 47, 31] (by decide))
-  · exact (m.upC 63 1 [55, 47, 31] (by decide))
-  · exact (m.bitC 0 0 0 (by decide))
-  · exact (m.conC 0 (by decide))
-  · exact (m.bitC 0 0 1 (by decide))
-  · exact (m.conC 1 (by decide))
-  · exact (m.bitC 0 0 2 (by decide))
-  · exact (m.conC 2 (by decide))
-  · exact (m.bitC 0 0 3 (by decide))
-  · exact (m.conC 3 (by decide))
-
-theorem pg102 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1632 ≤ i) (hhi : i < 1648) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1632 ∨ i = 1633 ∨ i = 1634 ∨ i = 1635 ∨ i = 1636 ∨ i = 1637 ∨ i = 1638 ∨ i = 1639 ∨ i = 1640 ∨ i = 1641 ∨ i = 1642 ∨ i = 1643 ∨ i = 1644 ∨ i = 1645 ∨ i = 1646 ∨ i = 1647 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 0 0 4 (by decide))
-  · exact (m.conC 4 (by decide))
-  · exact (m.bitC 0 0 5 (by decide))
-  · exact (m.conC 5 (by decide))
-  · exact (m.bitC 1 0 0 (by decide))
-  · exact (m.bitC 1 0 1 (by decide))
-  · exact (m.bitC 1 0 2 (by decide))
-  · exact (m.bitC 1 0 3 (by decide))
-  · exact (m.bitC 1 0 4 (by decide))
-  · exact (m.bitC 1 0 5 (by decide))
-  · exact (m.bitC 2 0 0 (by decide))
-  · exact (m.bitC 2 0 1 (by decide))
-  · exact (m.bitC 2 0 2 (by decide))
-  · exact (m.bitC 2 0 3 (by decide))
-  · exact (m.bitC 2 0 4 (by decide))
-  · exact (m.bitC 3 0 0 (by decide))
-
-theorem pg103 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1648 ≤ i) (hhi : i < 1664) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1648 ∨ i = 1649 ∨ i = 1650 ∨ i = 1651 ∨ i = 1652 ∨ i = 1653 ∨ i = 1654 ∨ i = 1655 ∨ i = 1656 ∨ i = 1657 ∨ i = 1658 ∨ i = 1659 ∨ i = 1660 ∨ i = 1661 ∨ i = 1662 ∨ i = 1663 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 3 0 1 (by decide))
-  · exact (m.bitC 3 0 2 (by decide))
-  · exact (m.bitC 3 0 3 (by decide))
-  · exact (m.bitC 3 0 4 (by decide))
-  · exact (m.bitC 3 0 5 (by decide))
-  · exact (m.bitC 5 0 0 (by decide))
-  · exact (m.bitC 5 0 1 (by decide))
-  · exact (m.bitC 5 0 2 (by decide))
-  · exact (m.bitC 5 0 3 (by decide))
-  · exact (m.bitC 5 0 4 (by decide))
-  · exact (m.bitC 5 0 5 (by decide))
-  · exact (m.bitC 6 0 0 (by decide))
-  · exact (m.bitC 6 0 1 (by decide))
-  · exact (m.bitC 6 0 2 (by decide))
-  · exact (m.bitC 6 0 3 (by decide))
-  · exact (m.bitC 6 0 4 (by decide))
-
-theorem pg104 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1664 ≤ i) (hhi : i < 1680) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1664 ∨ i = 1665 ∨ i = 1666 ∨ i = 1667 ∨ i = 1668 ∨ i = 1669 ∨ i = 1670 ∨ i = 1671 ∨ i = 1672 ∨ i = 1673 ∨ i = 1674 ∨ i = 1675 ∨ i = 1676 ∨ i = 1677 ∨ i = 1678 ∨ i = 1679 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 6 0 5 (by decide))
-  · exact (m.bitC 7 0 0 (by decide))
-  · exact (m.bitC 7 0 1 (by decide))
-  · exact (m.bitC 7 0 2 (by decide))
-  · exact (m.bitC 7 0 3 (by decide))
-  · exact (m.bitC 7 0 4 (by decide))
-  · exact (m.bitC 7 0 5 (by decide))
-  · exact (m.bitC 9 0 0 (by decide))
-  · exact (m.bitC 9 0 1 (by decide))
-  · exact (m.bitC 9 0 2 (by decide))
-  · exact (m.bitC 9 0 3 (by decide))
-  · exact (m.bitC 9 0 4 (by decide))
-  · exact (m.bitC 9 0 5 (by decide))
-  · exact (m.bitC 10 0 0 (by decide))
-  · exact (m.bitC 10 0 1 (by decide))
-  · exact (m.bitC 10 0 2 (by decide))
-
-theorem pg105 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1680 ≤ i) (hhi : i < 1696) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1680 ∨ i = 1681 ∨ i = 1682 ∨ i = 1683 ∨ i = 1684 ∨ i = 1685 ∨ i = 1686 ∨ i = 1687 ∨ i = 1688 ∨ i = 1689 ∨ i = 1690 ∨ i = 1691 ∨ i = 1692 ∨ i = 1693 ∨ i = 1694 ∨ i = 1695 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 10 0 3 (by decide))
-  · exact (m.bitC 10 0 4 (by decide))
-  · exact (m.bitC 10 0 5 (by decide))
-  · exact (m.bitC 11 0 0 (by decide))
-  · exact (m.bitC 11 0 1 (by decide))
-  · exact (m.bitC 11 0 2 (by decide))
-  · exact (m.bitC 11 0 3 (by decide))
-  · exact (m.bitC 11 0 4 (by decide))
-  · exact (m.bitC 11 0 5 (by decide))
-  · exact (m.bitC 12 0 0 (by decide))
-  · exact (m.bitC 12 0 1 (by decide))
-  · exact (m.bitC 12 0 2 (by decide))
-  · exact (m.bitC 12 0 3 (by decide))
-  · exact (m.bitC 12 0 4 (by decide))
-  · exact (m.bitC 12 0 5 (by decide))
-  · exact (m.bitC 13 0 0 (by decide))
-
-theorem pg106 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1696 ≤ i) (hhi : i < 1712) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1696 ∨ i = 1697 ∨ i = 1698 ∨ i = 1699 ∨ i = 1700 ∨ i = 1701 ∨ i = 1702 ∨ i = 1703 ∨ i = 1704 ∨ i = 1705 ∨ i = 1706 ∨ i = 1707 ∨ i = 1708 ∨ i = 1709 ∨ i = 1710 ∨ i = 1711 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 13 0 1 (by decide))
-  · exact (m.bitC 13 0 2 (by decide))
-  · exact (m.bitC 13 0 3 (by decide))
-  · exact (m.bitC 13 0 4 (by decide))
-  · exact (m.bitC 13 0 5 (by decide))
-  · exact (m.bitC 14 0 0 (by decide))
-  · exact (m.bitC 14 0 1 (by decide))
-  · exact (m.bitC 14 0 2 (by decide))
-  · exact (m.bitC 14 0 3 (by decide))
-  · exact (m.bitC 14 0 4 (by decide))
-  · exact (m.bitC 14 0 5 (by decide))
-  · exact (m.bitC 17 0 0 (by decide))
-  · exact (m.bitC 17 0 1 (by decide))
-  · exact (m.bitC 17 0 2 (by decide))
-  · exact (m.bitC 17 0 3 (by decide))
-  · exact (m.bitC 17 0 4 (by decide))
-
-theorem pg107 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1712 ≤ i) (hhi : i < 1728) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1712 ∨ i = 1713 ∨ i = 1714 ∨ i = 1715 ∨ i = 1716 ∨ i = 1717 ∨ i = 1718 ∨ i = 1719 ∨ i = 1720 ∨ i = 1721 ∨ i = 1722 ∨ i = 1723 ∨ i = 1724 ∨ i = 1725 ∨ i = 1726 ∨ i = 1727 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 17 0 5 (by decide))
-  · exact (m.bitC 18 0 0 (by decide))
-  · exact (m.bitC 18 0 1 (by decide))
-  · exact (m.bitC 18 0 2 (by decide))
-  · exact (m.bitC 18 0 3 (by decide))
-  · exact (m.bitC 18 0 4 (by decide))
-  · exact (m.bitC 18 0 5 (by decide))
-  · exact (m.bitC 19 0 0 (by decide))
-  · exact (m.bitC 19 0 1 (by decide))
-  · exact (m.bitC 19 0 2 (by decide))
-  · exact (m.bitC 19 0 3 (by decide))
-  · exact (m.bitC 19 0 4 (by decide))
-  · exact (m.bitC 19 0 5 (by decide))
-  · exact (m.bitC 20 0 0 (by decide))
-  · exact (m.bitC 20 0 1 (by decide))
-  · exact (m.bitC 20 0 2 (by decide))
-
-theorem pg108 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1728 ≤ i) (hhi : i < 1744) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1728 ∨ i = 1729 ∨ i = 1730 ∨ i = 1731 ∨ i = 1732 ∨ i = 1733 ∨ i = 1734 ∨ i = 1735 ∨ i = 1736 ∨ i = 1737 ∨ i = 1738 ∨ i = 1739 ∨ i = 1740 ∨ i = 1741 ∨ i = 1742 ∨ i = 1743 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 20 0 3 (by decide))
-  · exact (m.bitC 20 0 4 (by decide))
-  · exact (m.bitC 20 0 5 (by decide))
-  · exact (m.bitC 21 0 0 (by decide))
-  · exact (m.bitC 21 0 1 (by decide))
-  · exact (m.bitC 21 0 2 (by decide))
-  · exact (m.bitC 21 0 3 (by decide))
-  · exact (m.bitC 21 0 4 (by decide))
-  · exact (m.bitC 21 0 5 (by decide))
-  · exact (m.bitC 22 0 0 (by decide))
-  · exact (m.bitC 22 0 1 (by decide))
-  · exact (m.bitC 22 0 2 (by decide))
-  · exact (m.bitC 22 0 3 (by decide))
-  · exact (m.bitC 22 0 4 (by decide))
-  · exact (m.bitC 22 0 5 (by decide))
-  · exact (m.bitC 23 0 3 (by decide))
-
-theorem pg109 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1744 ≤ i) (hhi : i < 1760) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1744 ∨ i = 1745 ∨ i = 1746 ∨ i = 1747 ∨ i = 1748 ∨ i = 1749 ∨ i = 1750 ∨ i = 1751 ∨ i = 1752 ∨ i = 1753 ∨ i = 1754 ∨ i = 1755 ∨ i = 1756 ∨ i = 1757 ∨ i = 1758 ∨ i = 1759 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 24 0 0 (by decide))
-  · exact (m.bitC 24 0 1 (by decide))
-  · exact (m.bitC 24 0 2 (by decide))
-  · exact (m.bitC 24 0 3 (by decide))
-  · exact (m.bitC 24 0 4 (by decide))
-  · exact (m.bitC 24 0 5 (by decide))
-  · exact (m.bitC 25 0 0 (by decide))
-  · exact (m.bitC 25 0 1 (by decide))
-  · exact (m.bitC 25 0 2 (by decide))
-  · exact (m.bitC 25 0 3 (by decide))
-  · exact (m.bitC 25 0 4 (by decide))
-  · exact (m.bitC 25 0 5 (by decide))
-  · exact (m.bitC 26 0 0 (by decide))
-  · exact (m.bitC 26 0 1 (by decide))
-  · exact (m.bitC 26 0 2 (by decide))
-  · exact (m.bitC 26 0 3 (by decide))
-
-theorem pg110 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1760 ≤ i) (hhi : i < 1776) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1760 ∨ i = 1761 ∨ i = 1762 ∨ i = 1763 ∨ i = 1764 ∨ i = 1765 ∨ i = 1766 ∨ i = 1767 ∨ i = 1768 ∨ i = 1769 ∨ i = 1770 ∨ i = 1771 ∨ i = 1772 ∨ i = 1773 ∨ i = 1774 ∨ i = 1775 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 26 0 4 (by decide))
-  · exact (m.bitC 26 0 5 (by decide))
-  · exact (m.bitC 27 0 2 (by decide))
-  · exact (m.bitC 27 0 3 (by decide))
-  · exact (m.bitC 27 0 4 (by decide))
-  · exact (m.bitC 27 0 5 (by decide))
-  · exact (m.bitC 28 0 0 (by decide))
-  · exact (m.bitC 28 0 1 (by decide))
-  · exact (m.bitC 28 0 3 (by decide))
-  · exact (m.bitC 28 0 4 (by decide))
-  · exact (m.bitC 28 0 5 (by decide))
-  · exact (m.bitC 29 0 0 (by decide))
-  · exact (m.bitC 29 0 1 (by decide))
-  · exact (m.bitC 29 0 2 (by decide))
-  · exact (m.bitC 29 0 3 (by decide))
-  · exact (m.bitC 29 0 4 (by decide))
-
-theorem pg111 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1776 ≤ i) (hhi : i < 1792) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1776 ∨ i = 1777 ∨ i = 1778 ∨ i = 1779 ∨ i = 1780 ∨ i = 1781 ∨ i = 1782 ∨ i = 1783 ∨ i = 1784 ∨ i = 1785 ∨ i = 1786 ∨ i = 1787 ∨ i = 1788 ∨ i = 1789 ∨ i = 1790 ∨ i = 1791 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 29 0 5 (by decide))
-  · exact (m.bitC 30 0 0 (by decide))
-  · exact (m.bitC 30 0 1 (by decide))
-  · exact (m.bitC 30 0 2 (by decide))
-  · exact (m.bitC 30 0 3 (by decide))
-  · exact (m.bitC 30 0 4 (by decide))
-  · exact (m.bitC 30 0 5 (by decide))
-  · exact (m.bitC 31 0 0 (by decide))
-  · exact (m.bitC 31 0 1 (by decide))
-  · exact (m.bitC 31 0 2 (by decide))
-  · exact (m.bitC 31 0 3 (by decide))
-  · exact (m.bitC 31 0 4 (by decide))
-  · exact (m.bitC 31 0 5 (by decide))
-  · exact (m.bitC 33 0 0 (by decide))
-  · exact (m.bitC 33 0 1 (by decide))
-  · exact (m.bitC 33 0 2 (by decide))
-
-theorem pg112 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1792 ≤ i) (hhi : i < 1808) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1792 ∨ i = 1793 ∨ i = 1794 ∨ i = 1795 ∨ i = 1796 ∨ i = 1797 ∨ i = 1798 ∨ i = 1799 ∨ i = 1800 ∨ i = 1801 ∨ i = 1802 ∨ i = 1803 ∨ i = 1804 ∨ i = 1805 ∨ i = 1806 ∨ i = 1807 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 33 0 3 (by decide))
-  · exact (m.bitC 33 0 4 (by decide))
-  · exact (m.bitC 33 0 5 (by decide))
-  · exact (m.bitC 34 0 0 (by decide))
-  · exact (m.bitC 34 0 1 (by decide))
-  · exact (m.bitC 34 0 2 (by decide))
-  · exact (m.bitC 34 0 3 (by decide))
-  · exact (m.bitC 34 0 4 (by decide))
-  · exact (m.bitC 34 0 5 (by decide))
-  · exact (m.bitC 35 0 0 (by decide))
-  · exact (m.bitC 35 0 1 (by decide))
-  · exact (m.bitC 35 0 2 (by decide))
-  · exact (m.bitC 35 0 3 (by decide))
-  · exact (m.bitC 35 0 4 (by decide))
-  · exact (m.bitC 35 0 5 (by decide))
-  · exact (m.bitC 36 0 0 (by decide))
-
-theorem pg113 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1808 ≤ i) (hhi : i < 1824) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1808 ∨ i = 1809 ∨ i = 1810 ∨ i = 1811 ∨ i = 1812 ∨ i = 1813 ∨ i = 1814 ∨ i = 1815 ∨ i = 1816 ∨ i = 1817 ∨ i = 1818 ∨ i = 1819 ∨ i = 1820 ∨ i = 1821 ∨ i = 1822 ∨ i = 1823 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 36 0 1 (by decide))
-  · exact (m.bitC 36 0 2 (by decide))
-  · exact (m.bitC 36 0 3 (by decide))
-  · exact (m.bitC 36 0 4 (by decide))
-  · exact (m.bitC 36 0 5 (by decide))
-  · exact (m.bitC 37 0 0 (by decide))
-  · exact (m.bitC 37 0 1 (by decide))
-  · exact (m.bitC 37 0 2 (by decide))
-  · exact (m.bitC 37 0 3 (by decide))
-  · exact (m.bitC 37 0 4 (by decide))
-  · exact (m.bitC 37 0 5 (by decide))
-  · exact (m.bitC 38 0 0 (by decide))
-  · exact (m.bitC 38 0 1 (by decide))
-  · exact (m.bitC 38 0 2 (by decide))
-  · exact (m.bitC 38 0 3 (by decide))
-  · exact (m.bitC 38 0 4 (by decide))
-
-theorem pg114 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1824 ≤ i) (hhi : i < 1840) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1824 ∨ i = 1825 ∨ i = 1826 ∨ i = 1827 ∨ i = 1828 ∨ i = 1829 ∨ i = 1830 ∨ i = 1831 ∨ i = 1832 ∨ i = 1833 ∨ i = 1834 ∨ i = 1835 ∨ i = 1836 ∨ i = 1837 ∨ i = 1838 ∨ i = 1839 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 38 0 5 (by decide))
-  · exact (m.bitC 39 0 2 (by decide))
-  · exact (m.bitC 39 0 4 (by decide))
-  · exact (m.bitC 39 0 5 (by decide))
-  · exact (m.bitC 40 0 0 (by decide))
-  · exact (m.bitC 40 0 1 (by decide))
-  · exact (m.bitC 40 0 2 (by decide))
-  · exact (m.bitC 40 0 3 (by decide))
-  · exact (m.bitC 40 0 4 (by decide))
-  · exact (m.bitC 40 0 5 (by decide))
-  · exact (m.bitC 41 0 0 (by decide))
-  · exact (m.bitC 41 0 1 (by decide))
-  · exact (m.bitC 41 0 2 (by decide))
-  · exact (m.bitC 41 0 3 (by decide))
-  · exact (m.bitC 41 0 4 (by decide))
-  · exact (m.bitC 41 0 5 (by decide))
-
-theorem pg115 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1840 ≤ i) (hhi : i < 1856) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1840 ∨ i = 1841 ∨ i = 1842 ∨ i = 1843 ∨ i = 1844 ∨ i = 1845 ∨ i = 1846 ∨ i = 1847 ∨ i = 1848 ∨ i = 1849 ∨ i = 1850 ∨ i = 1851 ∨ i = 1852 ∨ i = 1853 ∨ i = 1854 ∨ i = 1855 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 42 0 0 (by decide))
-  · exact (m.bitC 42 0 1 (by decide))
-  · exact (m.bitC 42 0 2 (by decide))
-  · exact (m.bitC 42 0 3 (by decide))
-  · exact (m.bitC 42 0 4 (by decide))
-  · exact (m.bitC 42 0 5 (by decide))
-  · exact (m.bitC 43 0 0 (by decide))
-  · exact (m.bitC 43 0 2 (by decide))
-  · exact (m.bitC 43 0 3 (by decide))
-  · exact (m.bitC 43 0 4 (by decide))
-  · exact (m.bitC 43 0 5 (by decide))
-  · exact (m.bitC 44 0 0 (by decide))
-  · exact (m.bitC 44 0 1 (by decide))
-  · exact (m.bitC 44 0 2 (by decide))
-  · exact (m.bitC 44 0 3 (by decide))
-  · exact (m.bitC 44 0 4 (by decide))
-
-theorem pg116 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1856 ≤ i) (hhi : i < 1872) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1856 ∨ i = 1857 ∨ i = 1858 ∨ i = 1859 ∨ i = 1860 ∨ i = 1861 ∨ i = 1862 ∨ i = 1863 ∨ i = 1864 ∨ i = 1865 ∨ i = 1866 ∨ i = 1867 ∨ i = 1868 ∨ i = 1869 ∨ i = 1870 ∨ i = 1871 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 44 0 5 (by decide))
-  · exact (m.bitC 45 0 0 (by decide))
-  · exact (m.bitC 45 0 1 (by decide))
-  · exact (m.bitC 45 0 2 (by decide))
-  · exact (m.bitC 45 0 3 (by decide))
-  · exact (m.bitC 45 0 4 (by decide))
-  · exact (m.bitC 45 0 5 (by decide))
-  · exact (m.bitC 46 0 0 (by decide))
-  · exact (m.bitC 46 0 1 (by decide))
-  · exact (m.bitC 46 0 2 (by decide))
-  · exact (m.bitC 46 0 3 (by decide))
-  · exact (m.bitC 46 0 4 (by decide))
-  · exact (m.bitC 46 0 5 (by decide))
-  · exact (m.bitC 47 0 0 (by decide))
-  · exact (m.bitC 47 0 1 (by decide))
-  · exact (m.bitC 47 0 2 (by decide))
-
-theorem pg117 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1872 ≤ i) (hhi : i < 1888) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1872 ∨ i = 1873 ∨ i = 1874 ∨ i = 1875 ∨ i = 1876 ∨ i = 1877 ∨ i = 1878 ∨ i = 1879 ∨ i = 1880 ∨ i = 1881 ∨ i = 1882 ∨ i = 1883 ∨ i = 1884 ∨ i = 1885 ∨ i = 1886 ∨ i = 1887 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 47 0 3 (by decide))
-  · exact (m.bitC 47 0 4 (by decide))
-  · exact (m.bitC 47 0 5 (by decide))
-  · exact (m.bitC 48 0 0 (by decide))
-  · exact (m.bitC 48 0 1 (by decide))
-  · exact (m.bitC 48 0 2 (by decide))
-  · exact (m.bitC 48 0 3 (by decide))
-  · exact (m.bitC 48 0 4 (by decide))
-  · exact (m.bitC 48 0 5 (by decide))
-  · exact (m.bitC 49 0 1 (by decide))
-  · exact (m.bitC 49 0 2 (by decide))
-  · exact (m.bitC 49 0 3 (by decide))
-  · exact (m.bitC 49 0 4 (by decide))
-  · exact (m.bitC 49 0 5 (by decide))
-  · exact (m.bitC 50 0 0 (by decide))
-  · exact (m.bitC 50 0 1 (by decide))
-
-theorem pg118 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1888 ≤ i) (hhi : i < 1904) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1888 ∨ i = 1889 ∨ i = 1890 ∨ i = 1891 ∨ i = 1892 ∨ i = 1893 ∨ i = 1894 ∨ i = 1895 ∨ i = 1896 ∨ i = 1897 ∨ i = 1898 ∨ i = 1899 ∨ i = 1900 ∨ i = 1901 ∨ i = 1902 ∨ i = 1903 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 50 0 2 (by decide))
-  · exact (m.bitC 50 0 3 (by decide))
-  · exact (m.bitC 50 0 4 (by decide))
-  · exact (m.bitC 50 0 5 (by decide))
-  · exact (m.bitC 51 0 0 (by decide))
-  · exact (m.bitC 51 0 1 (by decide))
-  · exact (m.bitC 51 0 2 (by decide))
-  · exact (m.bitC 51 0 3 (by decide))
-  · exact (m.bitC 51 0 4 (by decide))
-  · exact (m.bitC 51 0 5 (by decide))
-  · exact (m.bitC 52 0 0 (by decide))
-  · exact (m.bitC 52 0 1 (by decide))
-  · exact (m.bitC 52 0 2 (by decide))
-  · exact (m.bitC 52 0 3 (by decide))
-  · exact (m.bitC 52 0 4 (by decide))
-  · exact (m.bitC 52 0 5 (by decide))
-
-theorem pg119 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1904 ≤ i) (hhi : i < 1920) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1904 ∨ i = 1905 ∨ i = 1906 ∨ i = 1907 ∨ i = 1908 ∨ i = 1909 ∨ i = 1910 ∨ i = 1911 ∨ i = 1912 ∨ i = 1913 ∨ i = 1914 ∨ i = 1915 ∨ i = 1916 ∨ i = 1917 ∨ i = 1918 ∨ i = 1919 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 53 0 0 (by decide))
-  · exact (m.bitC 53 0 1 (by decide))
-  · exact (m.bitC 53 0 2 (by decide))
-  · exact (m.bitC 53 0 3 (by decide))
-  · exact (m.bitC 53 0 4 (by decide))
-  · exact (m.bitC 53 0 5 (by decide))
-  · exact (m.bitC 54 0 0 (by decide))
-  · exact (m.bitC 54 0 1 (by decide))
-  · exact (m.bitC 54 0 2 (by decide))
-  · exact (m.bitC 54 0 3 (by decide))
-  · exact (m.bitC 54 0 4 (by decide))
-  · exact (m.bitC 54 0 5 (by decide))
-  · exact (m.bitC 55 0 0 (by decide))
-  · exact (m.bitC 55 0 1 (by decide))
-  · exact (m.bitC 55 0 2 (by decide))
-  · exact (m.bitC 55 0 3 (by decide))
-
-theorem pg120 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1920 ≤ i) (hhi : i < 1936) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1920 ∨ i = 1921 ∨ i = 1922 ∨ i = 1923 ∨ i = 1924 ∨ i = 1925 ∨ i = 1926 ∨ i = 1927 ∨ i = 1928 ∨ i = 1929 ∨ i = 1930 ∨ i = 1931 ∨ i = 1932 ∨ i = 1933 ∨ i = 1934 ∨ i = 1935 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 55 0 4 (by decide))
-  · exact (m.bitC 55 0 5 (by decide))
-  · exact (m.bitC 56 0 0 (by decide))
-  · exact (m.bitC 56 0 1 (by decide))
-  · exact (m.bitC 56 0 2 (by decide))
-  · exact (m.bitC 56 0 3 (by decide))
-  · exact (m.bitC 56 0 4 (by decide))
-  · exact (m.bitC 56 0 5 (by decide))
-  · exact (m.bitC 57 0 0 (by decide))
-  · exact (m.bitC 57 0 1 (by decide))
-  · exact (m.bitC 57 0 2 (by decide))
-  · exact (m.bitC 57 0 3 (by decide))
-  · exact (m.bitC 57 0 4 (by decide))
-  · exact (m.bitC 57 0 5 (by decide))
-  · exact (m.bitC 58 0 0 (by decide))
-  · exact (m.bitC 58 0 1 (by decide))
-
-theorem pg121 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1936 ≤ i) (hhi : i < 1952) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1936 ∨ i = 1937 ∨ i = 1938 ∨ i = 1939 ∨ i = 1940 ∨ i = 1941 ∨ i = 1942 ∨ i = 1943 ∨ i = 1944 ∨ i = 1945 ∨ i = 1946 ∨ i = 1947 ∨ i = 1948 ∨ i = 1949 ∨ i = 1950 ∨ i = 1951 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 58 0 2 (by decide))
-  · exact (m.bitC 58 0 3 (by decide))
-  · exact (m.bitC 58 0 4 (by decide))
-  · exact (m.bitC 58 0 5 (by decide))
-  · exact (m.bitC 59 0 0 (by decide))
-  · exact (m.bitC 59 0 1 (by decide))
-  · exact (m.bitC 59 0 2 (by decide))
-  · exact (m.bitC 59 0 3 (by decide))
-  · exact (m.bitC 59 0 4 (by decide))
-  · exact (m.bitC 59 0 5 (by decide))
-  · exact (m.bitC 60 0 0 (by decide))
-  · exact (m.bitC 60 0 1 (by decide))
-  · exact (m.bitC 60 0 2 (by decide))
-  · exact (m.bitC 60 0 3 (by decide))
-  · exact (m.bitC 60 0 4 (by decide))
-  · exact (m.bitC 60 0 5 (by decide))
-
-theorem pg122 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1952 ≤ i) (hhi : i < 1968) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1952 ∨ i = 1953 ∨ i = 1954 ∨ i = 1955 ∨ i = 1956 ∨ i = 1957 ∨ i = 1958 ∨ i = 1959 ∨ i = 1960 ∨ i = 1961 ∨ i = 1962 ∨ i = 1963 ∨ i = 1964 ∨ i = 1965 ∨ i = 1966 ∨ i = 1967 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 61 0 0 (by decide))
-  · exact (m.bitC 61 0 1 (by decide))
-  · exact (m.bitC 61 0 2 (by decide))
-  · exact (m.bitC 61 0 3 (by decide))
-  · exact (m.bitC 61 0 4 (by decide))
-  · exact (m.bitC 61 0 5 (by decide))
-  · exact (m.bitC 62 0 0 (by decide))
-  · exact (m.bitC 62 0 1 (by decide))
-  · exact (m.bitC 62 0 2 (by decide))
-  · exact (m.bitC 62 0 3 (by decide))
-  · exact (m.bitC 62 0 4 (by decide))
-  · exact (m.bitC 62 0 5 (by decide))
-  · exact (m.bitC 0 1 0 (by decide))
-  · exact (m.conC 6 (by decide))
-  · exact (m.bitC 0 1 1 (by decide))
-  · exact (m.conC 7 (by decide))
-
-theorem pg123 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1968 ≤ i) (hhi : i < 1984) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1968 ∨ i = 1969 ∨ i = 1970 ∨ i = 1971 ∨ i = 1972 ∨ i = 1973 ∨ i = 1974 ∨ i = 1975 ∨ i = 1976 ∨ i = 1977 ∨ i = 1978 ∨ i = 1979 ∨ i = 1980 ∨ i = 1981 ∨ i = 1982 ∨ i = 1983 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 0 1 2 (by decide))
-  · exact (m.conC 8 (by decide))
-  · exact (m.bitC 0 1 3 (by decide))
-  · exact (m.conC 9 (by decide))
-  · exact (m.bitC 0 1 4 (by decide))
-  · exact (m.conC 10 (by decide))
-  · exact (m.bitC 0 1 5 (by decide))
-  · exact (m.conC 11 (by decide))
-  · exact (m.bitC 1 1 0 (by decide))
-  · exact (m.bitC 1 1 1 (by decide))
-  · exact (m.bitC 1 1 2 (by decide))
-  · exact (m.bitC 1 1 3 (by decide))
-  · exact (m.bitC 1 1 5 (by decide))
-  · exact (m.bitC 2 1 0 (by decide))
-  · exact (m.bitC 2 1 2 (by decide))
-  · exact (m.bitC 2 1 3 (by decide))
-
-theorem pg124 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1984 ≤ i) (hhi : i < 2000) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 1984 ∨ i = 1985 ∨ i = 1986 ∨ i = 1987 ∨ i = 1988 ∨ i = 1989 ∨ i = 1990 ∨ i = 1991 ∨ i = 1992 ∨ i = 1993 ∨ i = 1994 ∨ i = 1995 ∨ i = 1996 ∨ i = 1997 ∨ i = 1998 ∨ i = 1999 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 2 1 4 (by decide))
-  · exact (m.bitC 2 1 5 (by decide))
-  · exact (m.bitC 3 1 0 (by decide))
-  · exact (m.bitC 3 1 1 (by decide))
-  · exact (m.bitC 3 1 2 (by decide))
-  · exact (m.bitC 3 1 3 (by decide))
-  · exact (m.bitC 3 1 4 (by decide))
-  · exact (m.bitC 3 1 5 (by decide))
-  · exact (m.bitC 5 1 0 (by decide))
-  · exact (m.bitC 5 1 1 (by decide))
-  · exact (m.bitC 5 1 2 (by decide))
-  · exact (m.bitC 5 1 3 (by decide))
-  · exact (m.bitC 5 1 4 (by decide))
-  · exact (m.bitC 5 1 5 (by decide))
-  · exact (m.bitC 6 1 0 (by decide))
-  · exact (m.bitC 6 1 1 (by decide))
-
-theorem pg125 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2000 ≤ i) (hhi : i < 2016) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2000 ∨ i = 2001 ∨ i = 2002 ∨ i = 2003 ∨ i = 2004 ∨ i = 2005 ∨ i = 2006 ∨ i = 2007 ∨ i = 2008 ∨ i = 2009 ∨ i = 2010 ∨ i = 2011 ∨ i = 2012 ∨ i = 2013 ∨ i = 2014 ∨ i = 2015 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 6 1 2 (by decide))
-  · exact (m.bitC 6 1 3 (by decide))
-  · exact (m.bitC 6 1 4 (by decide))
-  · exact (m.bitC 6 1 5 (by decide))
-  · exact (m.bitC 7 1 0 (by decide))
-  · exact (m.bitC 7 1 1 (by decide))
-  · exact (m.bitC 7 1 2 (by decide))
-  · exact (m.bitC 7 1 3 (by decide))
-  · exact (m.bitC 7 1 4 (by decide))
-  · exact (m.bitC 7 1 5 (by decide))
-  · exact (m.bitC 9 1 0 (by decide))
-  · exact (m.bitC 9 1 1 (by decide))
-  · exact (m.bitC 9 1 2 (by decide))
-  · exact (m.bitC 9 1 3 (by decide))
-  · exact (m.bitC 9 1 4 (by decide))
-  · exact (m.bitC 9 1 5 (by decide))
-
-theorem pg126 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2016 ≤ i) (hhi : i < 2032) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2016 ∨ i = 2017 ∨ i = 2018 ∨ i = 2019 ∨ i = 2020 ∨ i = 2021 ∨ i = 2022 ∨ i = 2023 ∨ i = 2024 ∨ i = 2025 ∨ i = 2026 ∨ i = 2027 ∨ i = 2028 ∨ i = 2029 ∨ i = 2030 ∨ i = 2031 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 10 1 0 (by decide))
-  · exact (m.bitC 10 1 1 (by decide))
-  · exact (m.bitC 10 1 2 (by decide))
-  · exact (m.bitC 10 1 3 (by decide))
-  · exact (m.bitC 10 1 4 (by decide))
-  · exact (m.bitC 10 1 5 (by decide))
-  · exact (m.bitC 11 1 0 (by decide))
-  · exact (m.bitC 11 1 1 (by decide))
-  · exact (m.bitC 11 1 2 (by decide))
-  · exact (m.bitC 11 1 3 (by decide))
-  · exact (m.bitC 11 1 4 (by decide))
-  · exact (m.bitC 11 1 5 (by decide))
-  · exact (m.bitC 12 1 0 (by decide))
-  · exact (m.bitC 12 1 1 (by decide))
-  · exact (m.bitC 12 1 2 (by decide))
-  · exact (m.bitC 12 1 3 (by decide))
-
-theorem pg127 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2032 ≤ i) (hhi : i < 2048) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2032 ∨ i = 2033 ∨ i = 2034 ∨ i = 2035 ∨ i = 2036 ∨ i = 2037 ∨ i = 2038 ∨ i = 2039 ∨ i = 2040 ∨ i = 2041 ∨ i = 2042 ∨ i = 2043 ∨ i = 2044 ∨ i = 2045 ∨ i = 2046 ∨ i = 2047 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 12 1 4 (by decide))
-  · exact (m.bitC 12 1 5 (by decide))
-  · exact (m.bitC 13 1 0 (by decide))
-  · exact (m.bitC 13 1 1 (by decide))
-  · exact (m.bitC 13 1 2 (by decide))
-  · exact (m.bitC 13 1 3 (by decide))
-  · exact (m.bitC 13 1 4 (by decide))
-  · exact (m.bitC 13 1 5 (by decide))
-  · exact (m.bitC 14 1 0 (by decide))
-  · exact (m.bitC 14 1 1 (by decide))
-  · exact (m.bitC 14 1 2 (by decide))
-  · exact (m.bitC 14 1 3 (by decide))
-  · exact (m.bitC 14 1 4 (by decide))
-  · exact (m.bitC 14 1 5 (by decide))
-  · exact (m.bitC 17 1 0 (by decide))
-  · exact (m.bitC 17 1 1 (by decide))
-
-theorem pg128 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2048 ≤ i) (hhi : i < 2064) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2048 ∨ i = 2049 ∨ i = 2050 ∨ i = 2051 ∨ i = 2052 ∨ i = 2053 ∨ i = 2054 ∨ i = 2055 ∨ i = 2056 ∨ i = 2057 ∨ i = 2058 ∨ i = 2059 ∨ i = 2060 ∨ i = 2061 ∨ i = 2062 ∨ i = 2063 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 17 1 2 (by decide))
-  · exact (m.bitC 17 1 3 (by decide))
-  · exact (m.bitC 17 1 4 (by decide))
-  · exact (m.bitC 17 1 5 (by decide))
-  · exact (m.bitC 18 1 0 (by decide))
-  · exact (m.bitC 18 1 1 (by decide))
-  · exact (m.bitC 18 1 2 (by decide))
-  · exact (m.bitC 18 1 3 (by decide))
-  · exact (m.bitC 18 1 4 (by decide))
-  · exact (m.bitC 18 1 5 (by decide))
-  · exact (m.bitC 20 1 0 (by decide))
-  · exact (m.bitC 20 1 2 (by decide))
-  · exact (m.bitC 20 1 3 (by decide))
-  · exact (m.bitC 20 1 4 (by decide))
-  · exact (m.bitC 20 1 5 (by decide))
-  · exact (m.bitC 21 1 0 (by decide))
-
-theorem pg129 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2064 ≤ i) (hhi : i < 2080) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2064 ∨ i = 2065 ∨ i = 2066 ∨ i = 2067 ∨ i = 2068 ∨ i = 2069 ∨ i = 2070 ∨ i = 2071 ∨ i = 2072 ∨ i = 2073 ∨ i = 2074 ∨ i = 2075 ∨ i = 2076 ∨ i = 2077 ∨ i = 2078 ∨ i = 2079 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 21 1 1 (by decide))
-  · exact (m.bitC 21 1 2 (by decide))
-  · exact (m.bitC 21 1 3 (by decide))
-  · exact (m.bitC 21 1 4 (by decide))
-  · exact (m.bitC 21 1 5 (by decide))
-  · exact (m.bitC 22 1 0 (by decide))
-  · exact (m.bitC 22 1 1 (by decide))
-  · exact (m.bitC 22 1 2 (by decide))
-  · exact (m.bitC 22 1 3 (by decide))
-  · exact (m.bitC 22 1 4 (by decide))
-  · exact (m.bitC 22 1 5 (by decide))
-  · exact (m.bitC 23 1 0 (by decide))
-  · exact (m.bitC 23 1 1 (by decide))
-  · exact (m.bitC 23 1 2 (by decide))
-  · exact (m.bitC 23 1 3 (by decide))
-  · exact (m.bitC 23 1 4 (by decide))
-
-theorem pg130 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2080 ≤ i) (hhi : i < 2096) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2080 ∨ i = 2081 ∨ i = 2082 ∨ i = 2083 ∨ i = 2084 ∨ i = 2085 ∨ i = 2086 ∨ i = 2087 ∨ i = 2088 ∨ i = 2089 ∨ i = 2090 ∨ i = 2091 ∨ i = 2092 ∨ i = 2093 ∨ i = 2094 ∨ i = 2095 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 23 1 5 (by decide))
-  · exact (m.bitC 24 1 0 (by decide))
-  · exact (m.bitC 24 1 1 (by decide))
-  · exact (m.bitC 24 1 2 (by decide))
-  · exact (m.bitC 24 1 3 (by decide))
-  · exact (m.bitC 24 1 4 (by decide))
-  · exact (m.bitC 24 1 5 (by decide))
-  · exact (m.bitC 25 1 0 (by decide))
-  · exact (m.bitC 25 1 1 (by decide))
-  · exact (m.bitC 25 1 2 (by decide))
-  · exact (m.bitC 25 1 3 (by decide))
-  · exact (m.bitC 25 1 4 (by decide))
-  · exact (m.bitC 25 1 5 (by decide))
-  · exact (m.bitC 26 1 0 (by decide))
-  · exact (m.bitC 26 1 1 (by decide))
-  · exact (m.bitC 26 1 2 (by decide))
-
-theorem pg131 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2096 ≤ i) (hhi : i < 2112) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2096 ∨ i = 2097 ∨ i = 2098 ∨ i = 2099 ∨ i = 2100 ∨ i = 2101 ∨ i = 2102 ∨ i = 2103 ∨ i = 2104 ∨ i = 2105 ∨ i = 2106 ∨ i = 2107 ∨ i = 2108 ∨ i = 2109 ∨ i = 2110 ∨ i = 2111 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 26 1 3 (by decide))
-  · exact (m.bitC 26 1 4 (by decide))
-  · exact (m.bitC 26 1 5 (by decide))
-  · exact (m.bitC 28 1 0 (by decide))
-  · exact (m.bitC 28 1 1 (by decide))
-  · exact (m.bitC 28 1 2 (by decide))
-  · exact (m.bitC 28 1 3 (by decide))
-  · exact (m.bitC 28 1 4 (by decide))
-  · exact (m.bitC 28 1 5 (by decide))
-  · exact (m.bitC 33 1 0 (by decide))
-  · exact (m.bitC 33 1 1 (by decide))
-  · exact (m.bitC 33 1 2 (by decide))
-  · exact (m.bitC 33 1 3 (by decide))
-  · exact (m.bitC 33 1 4 (by decide))
-  · exact (m.bitC 33 1 5 (by decide))
-  · exact (m.bitC 34 1 0 (by decide))
-
-theorem pg132 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2112 ≤ i) (hhi : i < 2128) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2112 ∨ i = 2113 ∨ i = 2114 ∨ i = 2115 ∨ i = 2116 ∨ i = 2117 ∨ i = 2118 ∨ i = 2119 ∨ i = 2120 ∨ i = 2121 ∨ i = 2122 ∨ i = 2123 ∨ i = 2124 ∨ i = 2125 ∨ i = 2126 ∨ i = 2127 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 34 1 1 (by decide))
-  · exact (m.bitC 34 1 2 (by decide))
-  · exact (m.bitC 34 1 3 (by decide))
-  · exact (m.bitC 34 1 4 (by decide))
-  · exact (m.bitC 34 1 5 (by decide))
-  · exact (m.bitC 35 1 0 (by decide))
-  · exact (m.bitC 35 1 1 (by decide))
-  · exact (m.bitC 35 1 2 (by decide))
-  · exact (m.bitC 35 1 3 (by decide))
-  · exact (m.bitC 35 1 4 (by decide))
-  · exact (m.bitC 35 1 5 (by decide))
-  · exact (m.bitC 36 1 0 (by decide))
-  · exact (m.bitC 36 1 1 (by decide))
-  · exact (m.bitC 36 1 2 (by decide))
-  · exact (m.bitC 36 1 3 (by decide))
-  · exact (m.bitC 36 1 4 (by decide))
-
-theorem pg133 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2128 ≤ i) (hhi : i < 2144) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2128 ∨ i = 2129 ∨ i = 2130 ∨ i = 2131 ∨ i = 2132 ∨ i = 2133 ∨ i = 2134 ∨ i = 2135 ∨ i = 2136 ∨ i = 2137 ∨ i = 2138 ∨ i = 2139 ∨ i = 2140 ∨ i = 2141 ∨ i = 2142 ∨ i = 2143 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 36 1 5 (by decide))
-  · exact (m.bitC 37 1 0 (by decide))
-  · exact (m.bitC 37 1 1 (by decide))
-  · exact (m.bitC 37 1 2 (by decide))
-  · exact (m.bitC 37 1 3 (by decide))
-  · exact (m.bitC 37 1 4 (by decide))
-  · exact (m.bitC 37 1 5 (by decide))
-  · exact (m.bitC 38 1 0 (by decide))
-  · exact (m.bitC 38 1 1 (by decide))
-  · exact (m.bitC 38 1 2 (by decide))
-  · exact (m.bitC 38 1 3 (by decide))
-  · exact (m.bitC 38 1 4 (by decide))
-  · exact (m.bitC 38 1 5 (by decide))
-  · exact (m.bitC 39 1 0 (by decide))
-  · exact (m.bitC 39 1 1 (by decide))
-  · exact (m.bitC 39 1 2 (by decide))
-
-theorem pg134 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2144 ≤ i) (hhi : i < 2160) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2144 ∨ i = 2145 ∨ i = 2146 ∨ i = 2147 ∨ i = 2148 ∨ i = 2149 ∨ i = 2150 ∨ i = 2151 ∨ i = 2152 ∨ i = 2153 ∨ i = 2154 ∨ i = 2155 ∨ i = 2156 ∨ i = 2157 ∨ i = 2158 ∨ i = 2159 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 39 1 3 (by decide))
-  · exact (m.bitC 39 1 4 (by decide))
-  · exact (m.bitC 40 1 0 (by decide))
-  · exact (m.bitC 40 1 1 (by decide))
-  · exact (m.bitC 40 1 2 (by decide))
-  · exact (m.bitC 40 1 3 (by decide))
-  · exact (m.bitC 40 1 4 (by decide))
-  · exact (m.bitC 40 1 5 (by decide))
-  · exact (m.bitC 41 1 0 (by decide))
-  · exact (m.bitC 41 1 1 (by decide))
-  · exact (m.bitC 41 1 2 (by decide))
-  · exact (m.bitC 41 1 3 (by decide))
-  · exact (m.bitC 41 1 4 (by decide))
-  · exact (m.bitC 41 1 5 (by decide))
-  · exact (m.bitC 42 1 0 (by decide))
-  · exact (m.bitC 42 1 1 (by decide))
-
-theorem pg135 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2160 ≤ i) (hhi : i < 2176) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2160 ∨ i = 2161 ∨ i = 2162 ∨ i = 2163 ∨ i = 2164 ∨ i = 2165 ∨ i = 2166 ∨ i = 2167 ∨ i = 2168 ∨ i = 2169 ∨ i = 2170 ∨ i = 2171 ∨ i = 2172 ∨ i = 2173 ∨ i = 2174 ∨ i = 2175 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 42 1 2 (by decide))
-  · exact (m.bitC 42 1 3 (by decide))
-  · exact (m.bitC 42 1 4 (by decide))
-  · exact (m.bitC 42 1 5 (by decide))
-  · exact (m.bitC 43 1 2 (by decide))
-  · exact (m.bitC 43 1 4 (by decide))
-  · exact (m.bitC 44 1 1 (by decide))
-  · exact (m.bitC 44 1 3 (by decide))
-  · exact (m.bitC 44 1 4 (by decide))
-  · exact (m.bitC 45 1 0 (by decide))
-  · exact (m.bitC 45 1 2 (by decide))
-  · exact (m.bitC 45 1 3 (by decide))
-  · exact (m.bitC 45 1 4 (by decide))
-  · exact (m.bitC 45 1 5 (by decide))
-  · exact (m.bitC 46 1 0 (by decide))
-  · exact (m.bitC 46 1 2 (by decide))
-
-theorem pg136 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2176 ≤ i) (hhi : i < 2192) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2176 ∨ i = 2177 ∨ i = 2178 ∨ i = 2179 ∨ i = 2180 ∨ i = 2181 ∨ i = 2182 ∨ i = 2183 ∨ i = 2184 ∨ i = 2185 ∨ i = 2186 ∨ i = 2187 ∨ i = 2188 ∨ i = 2189 ∨ i = 2190 ∨ i = 2191 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 46 1 3 (by decide))
-  · exact (m.bitC 46 1 4 (by decide))
-  · exact (m.bitC 46 1 5 (by decide))
-  · exact (m.bitC 47 1 0 (by decide))
-  · exact (m.bitC 47 1 1 (by decide))
-  · exact (m.bitC 47 1 2 (by decide))
-  · exact (m.bitC 47 1 3 (by decide))
-  · exact (m.bitC 47 1 4 (by decide))
-  · exact (m.bitC 47 1 5 (by decide))
-  · exact (m.bitC 48 1 0 (by decide))
-  · exact (m.bitC 48 1 1 (by decide))
-  · exact (m.bitC 48 1 2 (by decide))
-  · exact (m.bitC 48 1 3 (by decide))
-  · exact (m.bitC 48 1 4 (by decide))
-  · exact (m.bitC 48 1 5 (by decide))
-  · exact (m.bitC 49 1 1 (by decide))
-
-theorem pg137 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2192 ≤ i) (hhi : i < 2208) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2192 ∨ i = 2193 ∨ i = 2194 ∨ i = 2195 ∨ i = 2196 ∨ i = 2197 ∨ i = 2198 ∨ i = 2199 ∨ i = 2200 ∨ i = 2201 ∨ i = 2202 ∨ i = 2203 ∨ i = 2204 ∨ i = 2205 ∨ i = 2206 ∨ i = 2207 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 49 1 2 (by decide))
-  · exact (m.bitC 49 1 3 (by decide))
-  · exact (m.bitC 49 1 4 (by decide))
-  · exact (m.bitC 50 1 0 (by decide))
-  · exact (m.bitC 50 1 1 (by decide))
-  · exact (m.bitC 50 1 2 (by decide))
-  · exact (m.bitC 50 1 3 (by decide))
-  · exact (m.bitC 50 1 5 (by decide))
-  · exact (m.bitC 51 1 0 (by decide))
-  · exact (m.bitC 51 1 1 (by decide))
-  · exact (m.bitC 51 1 2 (by decide))
-  · exact (m.bitC 51 1 3 (by decide))
-  · exact (m.bitC 51 1 4 (by decide))
-  · exact (m.bitC 51 1 5 (by decide))
-  · exact (m.bitC 52 1 0 (by decide))
-  · exact (m.bitC 52 1 1 (by decide))
-
-theorem pg138 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2208 ≤ i) (hhi : i < 2224) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2208 ∨ i = 2209 ∨ i = 2210 ∨ i = 2211 ∨ i = 2212 ∨ i = 2213 ∨ i = 2214 ∨ i = 2215 ∨ i = 2216 ∨ i = 2217 ∨ i = 2218 ∨ i = 2219 ∨ i = 2220 ∨ i = 2221 ∨ i = 2222 ∨ i = 2223 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 52 1 2 (by decide))
-  · exact (m.bitC 52 1 3 (by decide))
-  · exact (m.bitC 52 1 4 (by decide))
-  · exact (m.bitC 52 1 5 (by decide))
-  · exact (m.bitC 53 1 1 (by decide))
-  · exact (m.bitC 53 1 2 (by decide))
-  · exact (m.bitC 53 1 3 (by decide))
-  · exact (m.bitC 53 1 4 (by decide))
-  · exact (m.bitC 54 1 0 (by decide))
-  · exact (m.bitC 54 1 1 (by decide))
-  · exact (m.bitC 54 1 2 (by decide))
-  · exact (m.bitC 54 1 3 (by decide))
-  · exact (m.bitC 54 1 4 (by decide))
-  · exact (m.bitC 55 1 0 (by decide))
-  · exact (m.bitC 55 1 1 (by decide))
-  · exact (m.bitC 55 1 2 (by decide))
-
-theorem pg139 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2224 ≤ i) (hhi : i < 2240) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2224 ∨ i = 2225 ∨ i = 2226 ∨ i = 2227 ∨ i = 2228 ∨ i = 2229 ∨ i = 2230 ∨ i = 2231 ∨ i = 2232 ∨ i = 2233 ∨ i = 2234 ∨ i = 2235 ∨ i = 2236 ∨ i = 2237 ∨ i = 2238 ∨ i = 2239 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 55 1 3 (by decide))
-  · exact (m.bitC 55 1 4 (by decide))
-  · exact (m.bitC 55 1 5 (by decide))
-  · exact (m.bitC 56 1 0 (by decide))
-  · exact (m.bitC 56 1 1 (by decide))
-  · exact (m.bitC 57 1 0 (by decide))
-  · exact (m.bitC 57 1 1 (by decide))
-  · exact (m.bitC 57 1 2 (by decide))
-  · exact (m.bitC 57 1 3 (by decide))
-  · exact (m.bitC 57 1 4 (by decide))
-  · exact (m.bitC 58 1 0 (by decide))
-  · exact (m.bitC 58 1 1 (by decide))
-  · exact (m.bitC 58 1 2 (by decide))
-  · exact (m.bitC 58 1 3 (by decide))
-  · exact (m.bitC 58 1 4 (by decide))
-  · exact (m.bitC 58 1 5 (by decide))
-
-theorem pg140 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2240 ≤ i) (hhi : i < 2256) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2240 ∨ i = 2241 ∨ i = 2242 ∨ i = 2243 ∨ i = 2244 ∨ i = 2245 ∨ i = 2246 ∨ i = 2247 ∨ i = 2248 ∨ i = 2249 ∨ i = 2250 ∨ i = 2251 ∨ i = 2252 ∨ i = 2253 ∨ i = 2254 ∨ i = 2255 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 59 1 0 (by decide))
-  · exact (m.bitC 59 1 1 (by decide))
-  · exact (m.bitC 59 1 2 (by decide))
-  · exact (m.bitC 59 1 3 (by decide))
-  · exact (m.bitC 59 1 4 (by decide))
-  · exact (m.bitC 59 1 5 (by decide))
-  · exact (m.bitC 60 1 0 (by decide))
-  · exact (m.bitC 60 1 1 (by decide))
-  · exact (m.bitC 60 1 2 (by decide))
-  · exact (m.bitC 60 1 3 (by decide))
-  · exact (m.bitC 60 1 4 (by decide))
-  · exact (m.bitC 61 1 0 (by decide))
-  · exact (m.bitC 61 1 1 (by decide))
-  · exact (m.bitC 61 1 2 (by decide))
-  · exact (m.bitC 61 1 3 (by decide))
-  · exact (m.bitC 61 1 4 (by decide))
-
-theorem pg141 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2256 ≤ i) (hhi : i < 2272) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2256 ∨ i = 2257 ∨ i = 2258 ∨ i = 2259 ∨ i = 2260 ∨ i = 2261 ∨ i = 2262 ∨ i = 2263 ∨ i = 2264 ∨ i = 2265 ∨ i = 2266 ∨ i = 2267 ∨ i = 2268 ∨ i = 2269 ∨ i = 2270 ∨ i = 2271 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.bitC 61 1 5 (by decide))
-  · exact (m.bitC 62 1 0 (by decide))
-  · exact (m.bitC 62 1 1 (by decide))
-  · exact (m.bitC 62 1 2 (by decide))
-  · exact (m.bitC 62 1 3 (by decide))
-  · exact (m.bitC 62 1 4 (by decide))
-  · exact (m.bitC 62 1 5 (by decide))
-  · exact (m.pairC 4 0 7 0 (by decide))
-  · exact (m.pairC 4 1 7 0 (by decide))
-  · exact (m.pairC 4 0 8 0 (by decide))
-  · exact (m.pairC 4 0 8 1 (by decide))
-  · exact (m.pairC 4 1 8 0 (by decide))
-  · exact (m.pairC 4 0 11 0 (by decide))
-  · exact (m.pairC 4 1 11 0 (by decide))
-  · exact (m.pairC 4 0 16 0 (by decide))
-  · exact (m.pairC 4 0 16 1 (by decide))
-
-theorem pg142 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2272 ≤ i) (hhi : i < 2288) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2272 ∨ i = 2273 ∨ i = 2274 ∨ i = 2275 ∨ i = 2276 ∨ i = 2277 ∨ i = 2278 ∨ i = 2279 ∨ i = 2280 ∨ i = 2281 ∨ i = 2282 ∨ i = 2283 ∨ i = 2284 ∨ i = 2285 ∨ i = 2286 ∨ i = 2287 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 4 1 16 0 (by decide))
-  · exact (m.pairC 4 1 16 1 (by decide))
-  · exact (m.pairC 4 0 19 0 (by decide))
-  · exact (m.pairC 4 1 19 0 (by decide))
-  · exact (m.pairC 4 0 21 0 (by decide))
-  · exact (m.pairC 4 1 21 0 (by decide))
-  · exact (m.pairC 4 0 22 0 (by decide))
-  · exact (m.pairC 4 1 22 0 (by decide))
-  · exact (m.pairC 4 0 25 0 (by decide))
-  · exact (m.pairC 4 1 25 0 (by decide))
-  · exact (m.pairC 4 0 26 0 (by decide))
-  · exact (m.pairC 4 1 26 0 (by decide))
-  · exact (m.pairC 4 0 32 0 (by decide))
-  · exact (m.pairC 4 0 32 1 (by decide))
-  · exact (m.pairC 4 1 32 0 (by decide))
-  · exact (m.pairC 4 1 32 1 (by decide))
-
-theorem pg143 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2288 ≤ i) (hhi : i < 2304) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2288 ∨ i = 2289 ∨ i = 2290 ∨ i = 2291 ∨ i = 2292 ∨ i = 2293 ∨ i = 2294 ∨ i = 2295 ∨ i = 2296 ∨ i = 2297 ∨ i = 2298 ∨ i = 2299 ∨ i = 2300 ∨ i = 2301 ∨ i = 2302 ∨ i = 2303 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 4 0 35 0 (by decide))
-  · exact (m.pairC 4 1 35 0 (by decide))
-  · exact (m.pairC 4 0 37 0 (by decide))
-  · exact (m.pairC 4 1 37 0 (by decide))
-  · exact (m.pairC 4 0 38 0 (by decide))
-  · exact (m.pairC 4 1 38 0 (by decide))
-  · exact (m.pairC 4 0 41 0 (by decide))
-  · exact (m.pairC 4 1 41 0 (by decide))
-  · exact (m.pairC 4 0 42 0 (by decide))
-  · exact (m.pairC 4 1 42 0 (by decide))
-  · exact (m.pairC 4 0 55 0 (by decide))
-  · exact (m.pairC 4 1 55 0 (by decide))
-  · exact (m.pairC 4 0 59 0 (by decide))
-  · exact (m.pairC 4 1 59 0 (by decide))
-  · exact (m.pairC 4 0 61 0 (by decide))
-  · exact (m.pairC 4 1 61 0 (by decide))
-
-theorem pg144 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2304 ≤ i) (hhi : i < 2320) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2304 ∨ i = 2305 ∨ i = 2306 ∨ i = 2307 ∨ i = 2308 ∨ i = 2309 ∨ i = 2310 ∨ i = 2311 ∨ i = 2312 ∨ i = 2313 ∨ i = 2314 ∨ i = 2315 ∨ i = 2316 ∨ i = 2317 ∨ i = 2318 ∨ i = 2319 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 4 0 62 0 (by decide))
-  · exact (m.pairC 4 1 62 0 (by decide))
-  · exact (m.pairC 7 0 8 0 (by decide))
-  · exact (m.pairC 7 0 8 1 (by decide))
-  · exact (m.pairC 7 0 11 0 (by decide))
-  · exact (m.pairC 7 0 16 0 (by decide))
-  · exact (m.pairC 7 0 16 1 (by decide))
-  · exact (m.pairC 7 0 19 0 (by decide))
-  · exact (m.pairC 7 0 21 0 (by decide))
-  · exact (m.pairC 7 0 22 0 (by decide))
-  · exact (m.pairC 7 0 25 0 (by decide))
-  · exact (m.pairC 7 0 26 0 (by decide))
-  · exact (m.pairC 7 0 32 0 (by decide))
-  · exact (m.pairC 7 0 32 1 (by decide))
-  · exact (m.pairC 7 0 35 0 (by decide))
-  · exact (m.pairC 7 0 37 0 (by decide))
-
-theorem pg145 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2320 ≤ i) (hhi : i < 2336) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2320 ∨ i = 2321 ∨ i = 2322 ∨ i = 2323 ∨ i = 2324 ∨ i = 2325 ∨ i = 2326 ∨ i = 2327 ∨ i = 2328 ∨ i = 2329 ∨ i = 2330 ∨ i = 2331 ∨ i = 2332 ∨ i = 2333 ∨ i = 2334 ∨ i = 2335 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 7 0 38 0 (by decide))
-  · exact (m.pairC 7 0 41 0 (by decide))
-  · exact (m.pairC 7 0 42 0 (by decide))
-  · exact (m.pairC 7 0 55 0 (by decide))
-  · exact (m.pairC 7 0 59 0 (by decide))
-  · exact (m.pairC 7 0 61 0 (by decide))
-  · exact (m.pairC 7 0 62 0 (by decide))
-  · exact (m.pairC 8 0 11 0 (by decide))
-  · exact (m.pairC 8 1 11 0 (by decide))
-  · exact (m.pairC 8 0 16 0 (by decide))
-  · exact (m.pairC 8 0 16 1 (by decide))
-  · exact (m.pairC 8 1 16 0 (by decide))
-  · exact (m.pairC 8 1 16 1 (by decide))
-  · exact (m.pairC 8 0 19 0 (by decide))
-  · exact (m.pairC 8 1 19 0 (by decide))
-  · exact (m.pairC 8 0 21 0 (by decide))
-
-theorem pg146 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2336 ≤ i) (hhi : i < 2352) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2336 ∨ i = 2337 ∨ i = 2338 ∨ i = 2339 ∨ i = 2340 ∨ i = 2341 ∨ i = 2342 ∨ i = 2343 ∨ i = 2344 ∨ i = 2345 ∨ i = 2346 ∨ i = 2347 ∨ i = 2348 ∨ i = 2349 ∨ i = 2350 ∨ i = 2351 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 8 1 21 0 (by decide))
-  · exact (m.pairC 8 0 22 0 (by decide))
-  · exact (m.pairC 8 1 22 0 (by decide))
-  · exact (m.pairC 8 0 25 0 (by decide))
-  · exact (m.pairC 8 1 25 0 (by decide))
-  · exact (m.pairC 8 0 26 0 (by decide))
-  · exact (m.pairC 8 1 26 0 (by decide))
-  · exact (m.pairC 8 0 32 0 (by decide))
-  · exact (m.pairC 8 0 32 1 (by decide))
-  · exact (m.pairC 8 1 32 0 (by decide))
-  · exact (m.pairC 8 1 32 1 (by decide))
-  · exact (m.pairC 8 0 35 0 (by decide))
-  · exact (m.pairC 8 1 35 0 (by decide))
-  · exact (m.pairC 8 0 37 0 (by decide))
-  · exact (m.pairC 8 1 37 0 (by decide))
-  · exact (m.pairC 8 0 38 0 (by decide))
-
-theorem pg147 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2352 ≤ i) (hhi : i < 2368) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2352 ∨ i = 2353 ∨ i = 2354 ∨ i = 2355 ∨ i = 2356 ∨ i = 2357 ∨ i = 2358 ∨ i = 2359 ∨ i = 2360 ∨ i = 2361 ∨ i = 2362 ∨ i = 2363 ∨ i = 2364 ∨ i = 2365 ∨ i = 2366 ∨ i = 2367 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 8 1 38 0 (by decide))
-  · exact (m.pairC 8 0 41 0 (by decide))
-  · exact (m.pairC 8 1 41 0 (by decide))
-  · exact (m.pairC 8 0 42 0 (by decide))
-  · exact (m.pairC 8 1 42 0 (by decide))
-  · exact (m.pairC 8 0 55 0 (by decide))
-  · exact (m.pairC 8 1 55 0 (by decide))
-  · exact (m.pairC 8 0 59 0 (by decide))
-  · exact (m.pairC 8 1 59 0 (by decide))
-  · exact (m.pairC 8 0 61 0 (by decide))
-  · exact (m.pairC 8 1 61 0 (by decide))
-  · exact (m.pairC 8 0 62 0 (by decide))
-  · exact (m.pairC 8 1 62 0 (by decide))
-  · exact (m.pairC 11 0 16 0 (by decide))
-  · exact (m.pairC 11 0 16 1 (by decide))
-  · exact (m.pairC 11 0 19 0 (by decide))
-
-theorem pg148 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2368 ≤ i) (hhi : i < 2384) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2368 ∨ i = 2369 ∨ i = 2370 ∨ i = 2371 ∨ i = 2372 ∨ i = 2373 ∨ i = 2374 ∨ i = 2375 ∨ i = 2376 ∨ i = 2377 ∨ i = 2378 ∨ i = 2379 ∨ i = 2380 ∨ i = 2381 ∨ i = 2382 ∨ i = 2383 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 11 0 21 0 (by decide))
-  · exact (m.pairC 11 0 22 0 (by decide))
-  · exact (m.pairC 11 0 25 0 (by decide))
-  · exact (m.pairC 11 0 26 0 (by decide))
-  · exact (m.pairC 11 0 32 0 (by decide))
-  · exact (m.pairC 11 0 32 1 (by decide))
-  · exact (m.pairC 11 0 35 0 (by decide))
-  · exact (m.pairC 11 0 37 0 (by decide))
-  · exact (m.pairC 11 0 38 0 (by decide))
-  · exact (m.pairC 11 0 41 0 (by decide))
-  · exact (m.pairC 11 0 42 0 (by decide))
-  · exact (m.pairC 11 0 55 0 (by decide))
-  · exact (m.pairC 11 0 59 0 (by decide))
-  · exact (m.pairC 11 0 61 0 (by decide))
-  · exact (m.pairC 11 0 62 0 (by decide))
-  · exact (m.pairC 16 0 19 0 (by decide))
-
-theorem pg149 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2384 ≤ i) (hhi : i < 2400) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2384 ∨ i = 2385 ∨ i = 2386 ∨ i = 2387 ∨ i = 2388 ∨ i = 2389 ∨ i = 2390 ∨ i = 2391 ∨ i = 2392 ∨ i = 2393 ∨ i = 2394 ∨ i = 2395 ∨ i = 2396 ∨ i = 2397 ∨ i = 2398 ∨ i = 2399 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 16 1 19 0 (by decide))
-  · exact (m.pairC 16 0 21 0 (by decide))
-  · exact (m.pairC 16 1 21 0 (by decide))
-  · exact (m.pairC 16 0 22 0 (by decide))
-  · exact (m.pairC 16 1 22 0 (by decide))
-  · exact (m.pairC 16 0 25 0 (by decide))
-  · exact (m.pairC 16 1 25 0 (by decide))
-  · exact (m.pairC 16 0 26 0 (by decide))
-  · exact (m.pairC 16 1 26 0 (by decide))
-  · exact (m.pairC 16 0 32 0 (by decide))
-  · exact (m.pairC 16 0 32 1 (by decide))
-  · exact (m.pairC 16 1 32 0 (by decide))
-  · exact (m.pairC 16 1 32 1 (by decide))
-  · exact (m.pairC 16 0 35 0 (by decide))
-  · exact (m.pairC 16 1 35 0 (by decide))
-  · exact (m.pairC 16 0 37 0 (by decide))
-
-theorem pg150 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2400 ≤ i) (hhi : i < 2416) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2400 ∨ i = 2401 ∨ i = 2402 ∨ i = 2403 ∨ i = 2404 ∨ i = 2405 ∨ i = 2406 ∨ i = 2407 ∨ i = 2408 ∨ i = 2409 ∨ i = 2410 ∨ i = 2411 ∨ i = 2412 ∨ i = 2413 ∨ i = 2414 ∨ i = 2415 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 16 1 37 0 (by decide))
-  · exact (m.pairC 16 0 38 0 (by decide))
-  · exact (m.pairC 16 1 38 0 (by decide))
-  · exact (m.pairC 16 0 41 0 (by decide))
-  · exact (m.pairC 16 1 41 0 (by decide))
-  · exact (m.pairC 16 0 42 0 (by decide))
-  · exact (m.pairC 16 1 42 0 (by decide))
-  · exact (m.pairC 16 0 55 0 (by decide))
-  · exact (m.pairC 16 1 55 0 (by decide))
-  · exact (m.pairC 16 0 59 0 (by decide))
-  · exact (m.pairC 16 1 59 0 (by decide))
-  · exact (m.pairC 16 0 61 0 (by decide))
-  · exact (m.pairC 16 1 61 0 (by decide))
-  · exact (m.pairC 16 0 62 0 (by decide))
-  · exact (m.pairC 16 1 62 0 (by decide))
-  · exact (m.pairC 19 0 21 0 (by decide))
-
-theorem pg151 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2416 ≤ i) (hhi : i < 2432) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2416 ∨ i = 2417 ∨ i = 2418 ∨ i = 2419 ∨ i = 2420 ∨ i = 2421 ∨ i = 2422 ∨ i = 2423 ∨ i = 2424 ∨ i = 2425 ∨ i = 2426 ∨ i = 2427 ∨ i = 2428 ∨ i = 2429 ∨ i = 2430 ∨ i = 2431 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 19 0 22 0 (by decide))
-  · exact (m.pairC 19 0 25 0 (by decide))
-  · exact (m.pairC 19 0 26 0 (by decide))
-  · exact (m.pairC 19 0 32 0 (by decide))
-  · exact (m.pairC 19 0 32 1 (by decide))
-  · exact (m.pairC 19 0 35 0 (by decide))
-  · exact (m.pairC 19 0 37 0 (by decide))
-  · exact (m.pairC 19 0 38 0 (by decide))
-  · exact (m.pairC 19 0 41 0 (by decide))
-  · exact (m.pairC 19 0 42 0 (by decide))
-  · exact (m.pairC 19 0 55 0 (by decide))
-  · exact (m.pairC 19 0 59 0 (by decide))
-  · exact (m.pairC 19 0 61 0 (by decide))
-  · exact (m.pairC 19 0 62 0 (by decide))
-  · exact (m.pairC 21 0 22 0 (by decide))
-  · exact (m.pairC 21 0 25 0 (by decide))
-
-theorem pg152 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2432 ≤ i) (hhi : i < 2448) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2432 ∨ i = 2433 ∨ i = 2434 ∨ i = 2435 ∨ i = 2436 ∨ i = 2437 ∨ i = 2438 ∨ i = 2439 ∨ i = 2440 ∨ i = 2441 ∨ i = 2442 ∨ i = 2443 ∨ i = 2444 ∨ i = 2445 ∨ i = 2446 ∨ i = 2447 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 21 0 26 0 (by decide))
-  · exact (m.pairC 21 0 32 0 (by decide))
-  · exact (m.pairC 21 0 32 1 (by decide))
-  · exact (m.pairC 21 0 35 0 (by decide))
-  · exact (m.pairC 21 0 37 0 (by decide))
-  · exact (m.pairC 21 0 38 0 (by decide))
-  · exact (m.pairC 21 0 41 0 (by decide))
-  · exact (m.pairC 21 0 42 0 (by decide))
-  · exact (m.pairC 21 0 55 0 (by decide))
-  · exact (m.pairC 21 0 59 0 (by decide))
-  · exact (m.pairC 21 0 61 0 (by decide))
-  · exact (m.pairC 21 0 62 0 (by decide))
-  · exact (m.pairC 22 0 25 0 (by decide))
-  · exact (m.pairC 22 0 26 0 (by decide))
-  · exact (m.pairC 22 0 32 0 (by decide))
-  · exact (m.pairC 22 0 32 1 (by decide))
-
-theorem pg153 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2448 ≤ i) (hhi : i < 2464) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2448 ∨ i = 2449 ∨ i = 2450 ∨ i = 2451 ∨ i = 2452 ∨ i = 2453 ∨ i = 2454 ∨ i = 2455 ∨ i = 2456 ∨ i = 2457 ∨ i = 2458 ∨ i = 2459 ∨ i = 2460 ∨ i = 2461 ∨ i = 2462 ∨ i = 2463 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 22 0 35 0 (by decide))
-  · exact (m.pairC 22 0 37 0 (by decide))
-  · exact (m.pairC 22 0 38 0 (by decide))
-  · exact (m.pairC 22 0 41 0 (by decide))
-  · exact (m.pairC 22 0 42 0 (by decide))
-  · exact (m.pairC 22 0 55 0 (by decide))
-  · exact (m.pairC 22 0 59 0 (by decide))
-  · exact (m.pairC 22 0 61 0 (by decide))
-  · exact (m.pairC 22 0 62 0 (by decide))
-  · exact (m.pairC 25 0 26 0 (by decide))
-  · exact (m.pairC 25 0 32 0 (by decide))
-  · exact (m.pairC 25 0 32 1 (by decide))
-  · exact (m.pairC 25 0 35 0 (by decide))
-  · exact (m.pairC 25 0 37 0 (by decide))
-  · exact (m.pairC 25 0 38 0 (by decide))
-  · exact (m.pairC 25 0 41 0 (by decide))
-
-theorem pg154 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2464 ≤ i) (hhi : i < 2480) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2464 ∨ i = 2465 ∨ i = 2466 ∨ i = 2467 ∨ i = 2468 ∨ i = 2469 ∨ i = 2470 ∨ i = 2471 ∨ i = 2472 ∨ i = 2473 ∨ i = 2474 ∨ i = 2475 ∨ i = 2476 ∨ i = 2477 ∨ i = 2478 ∨ i = 2479 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 25 0 42 0 (by decide))
-  · exact (m.pairC 25 0 55 0 (by decide))
-  · exact (m.pairC 25 0 59 0 (by decide))
-  · exact (m.pairC 25 0 61 0 (by decide))
-  · exact (m.pairC 25 0 62 0 (by decide))
-  · exact (m.pairC 26 0 32 0 (by decide))
-  · exact (m.pairC 26 0 32 1 (by decide))
-  · exact (m.pairC 26 0 35 0 (by decide))
-  · exact (m.pairC 26 0 37 0 (by decide))
-  · exact (m.pairC 26 0 38 0 (by decide))
-  · exact (m.pairC 26 0 41 0 (by decide))
-  · exact (m.pairC 26 0 42 0 (by decide))
-  · exact (m.pairC 26 0 55 0 (by decide))
-  · exact (m.pairC 26 0 59 0 (by decide))
-  · exact (m.pairC 26 0 61 0 (by decide))
-  · exact (m.pairC 26 0 62 0 (by decide))
-
-theorem pg155 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2480 ≤ i) (hhi : i < 2496) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2480 ∨ i = 2481 ∨ i = 2482 ∨ i = 2483 ∨ i = 2484 ∨ i = 2485 ∨ i = 2486 ∨ i = 2487 ∨ i = 2488 ∨ i = 2489 ∨ i = 2490 ∨ i = 2491 ∨ i = 2492 ∨ i = 2493 ∨ i = 2494 ∨ i = 2495 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 32 0 35 0 (by decide))
-  · exact (m.pairC 32 1 35 0 (by decide))
-  · exact (m.pairC 32 0 37 0 (by decide))
-  · exact (m.pairC 32 1 37 0 (by decide))
-  · exact (m.pairC 32 0 38 0 (by decide))
-  · exact (m.pairC 32 1 38 0 (by decide))
-  · exact (m.pairC 32 0 41 0 (by decide))
-  · exact (m.pairC 32 1 41 0 (by decide))
-  · exact (m.pairC 32 0 42 0 (by decide))
-  · exact (m.pairC 32 1 42 0 (by decide))
-  · exact (m.pairC 32 0 55 0 (by decide))
-  · exact (m.pairC 32 1 55 0 (by decide))
-  · exact (m.pairC 32 0 59 0 (by decide))
-  · exact (m.pairC 32 1 59 0 (by decide))
-  · exact (m.pairC 32 0 61 0 (by decide))
-  · exact (m.pairC 32 1 61 0 (by decide))
-
-theorem pg156 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2496 ≤ i) (hhi : i < 2512) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2496 ∨ i = 2497 ∨ i = 2498 ∨ i = 2499 ∨ i = 2500 ∨ i = 2501 ∨ i = 2502 ∨ i = 2503 ∨ i = 2504 ∨ i = 2505 ∨ i = 2506 ∨ i = 2507 ∨ i = 2508 ∨ i = 2509 ∨ i = 2510 ∨ i = 2511 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 32 0 62 0 (by decide))
-  · exact (m.pairC 32 1 62 0 (by decide))
-  · exact (m.pairC 35 0 37 0 (by decide))
-  · exact (m.pairC 35 0 38 0 (by decide))
-  · exact (m.pairC 35 0 41 0 (by decide))
-  · exact (m.pairC 35 0 42 0 (by decide))
-  · exact (m.pairC 35 0 55 0 (by decide))
-  · exact (m.pairC 35 0 59 0 (by decide))
-  · exact (m.pairC 35 0 61 0 (by decide))
-  · exact (m.pairC 35 0 62 0 (by decide))
-  · exact (m.pairC 37 0 38 0 (by decide))
-  · exact (m.pairC 37 0 41 0 (by decide))
-  · exact (m.pairC 37 0 42 0 (by decide))
-  · exact (m.pairC 37 0 55 0 (by decide))
-  · exact (m.pairC 37 0 59 0 (by decide))
-  · exact (m.pairC 37 0 61 0 (by decide))
-
-theorem pg157 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2512 ≤ i) (hhi : i < 2528) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2512 ∨ i = 2513 ∨ i = 2514 ∨ i = 2515 ∨ i = 2516 ∨ i = 2517 ∨ i = 2518 ∨ i = 2519 ∨ i = 2520 ∨ i = 2521 ∨ i = 2522 ∨ i = 2523 ∨ i = 2524 ∨ i = 2525 ∨ i = 2526 ∨ i = 2527 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 37 0 62 0 (by decide))
-  · exact (m.pairC 38 0 41 0 (by decide))
-  · exact (m.pairC 38 0 42 0 (by decide))
-  · exact (m.pairC 38 0 55 0 (by decide))
-  · exact (m.pairC 38 0 59 0 (by decide))
-  · exact (m.pairC 38 0 61 0 (by decide))
-  · exact (m.pairC 38 0 62 0 (by decide))
-  · exact (m.pairC 41 0 42 0 (by decide))
-  · exact (m.pairC 41 0 55 0 (by decide))
-  · exact (m.pairC 41 0 59 0 (by decide))
-  · exact (m.pairC 41 0 61 0 (by decide))
-  · exact (m.pairC 41 0 62 0 (by decide))
-  · exact (m.pairC 42 0 55 0 (by decide))
-  · exact (m.pairC 42 0 59 0 (by decide))
-  · exact (m.pairC 42 0 61 0 (by decide))
-  · exact (m.pairC 42 0 62 0 (by decide))
-
-theorem pg158 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2528 ≤ i) (hhi : i < 2534) :
-    CertH5.Valid f (bankFn i) := by
-  have h : i = 2528 ∨ i = 2529 ∨ i = 2530 ∨ i = 2531 ∨ i = 2532 ∨ i = 2533 := by omega
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (m.pairC 55 0 59 0 (by decide))
-  · exact (m.pairC 55 0 61 0 (by decide))
-  · exact (m.pairC 55 0 62 0 (by decide))
-  · exact (m.pairC 59 0 61 0 (by decide))
-  · exact (m.pairC 59 0 62 0 (by decide))
-  · exact (m.pairC 61 0 62 0 (by decide))
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg0 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 0 ≤ i) (hhi : i < 64) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 0 + (i - 0) := by omega
+  rw [h_eq]
+  match h_k : i - 0 with
+  | 0 => exact (m.pinC 0 0 (by decide))
+  | 1 => exact (m.pinC 0 1 (by decide))
+  | 2 => exact (m.upC 0 0 [1, 2] (by decide))
+  | 3 => exact (m.upC 0 0 [1, 4] (by decide))
+  | 4 => exact (m.upC 0 0 [1, 8] (by decide))
+  | 5 => exact (m.upC 0 0 [1, 16] (by decide))
+  | 6 => exact (m.upC 0 0 [1, 32] (by decide))
+  | 7 => exact (m.upC 0 0 [2, 4] (by decide))
+  | 8 => exact (m.upC 0 0 [2, 8] (by decide))
+  | 9 => exact (m.upC 0 0 [2, 16] (by decide))
+  | 10 => exact (m.upC 0 0 [2, 32] (by decide))
+  | 11 => exact (m.lowC 0 0 [1, 2, 4, 8, 16, 32] (by decide))
+  | 12 => exact (m.upC 0 1 [1, 2] (by decide))
+  | 13 => exact (m.upC 0 1 [1, 4] (by decide))
+  | 14 => exact (m.upC 0 1 [1, 8] (by decide))
+  | 15 => exact (m.upC 0 1 [1, 16] (by decide))
+  | 16 => exact (m.upC 0 1 [1, 32] (by decide))
+  | 17 => exact (m.upC 0 1 [2, 4] (by decide))
+  | 18 => exact (m.upC 0 1 [2, 8] (by decide))
+  | 19 => exact (m.upC 0 1 [2, 16] (by decide))
+  | 20 => exact (m.upC 0 1 [2, 32] (by decide))
+  | 21 => exact (m.lowC 0 1 [1, 2, 4, 8, 16, 32] (by decide))
+  | 22 => exact (m.sepC 1 (by decide))
+  | 23 => exact (m.upC 1 0 [0, 3, 5] (by decide))
+  | 24 => exact (m.upC 1 0 [0, 3, 9] (by decide))
+  | 25 => exact (m.upC 1 0 [0, 3, 17] (by decide))
+  | 26 => exact (m.upC 1 0 [0, 3, 33] (by decide))
+  | 27 => exact (m.upC 1 0 [0, 5, 9] (by decide))
+  | 28 => exact (m.upC 1 0 [0, 5, 17] (by decide))
+  | 29 => exact (m.upC 1 0 [0, 5, 33] (by decide))
+  | 30 => exact (m.upC 1 0 [0, 9, 17] (by decide))
+  | 31 => exact (m.upC 1 0 [0, 9, 33] (by decide))
+  | 32 => exact (m.upC 1 0 [0, 17, 33] (by decide))
+  | 33 => exact (m.lowC 1 0 [3, 5, 9, 17, 33] (by decide))
+  | 34 => exact (m.upC 1 1 [0, 3, 5] (by decide))
+  | 35 => exact (m.upC 1 1 [0, 3, 9] (by decide))
+  | 36 => exact (m.upC 1 1 [0, 3, 17] (by decide))
+  | 37 => exact (m.upC 1 1 [0, 3, 33] (by decide))
+  | 38 => exact (m.upC 1 1 [0, 5, 9] (by decide))
+  | 39 => exact (m.upC 1 1 [0, 5, 17] (by decide))
+  | 40 => exact (m.upC 1 1 [0, 5, 33] (by decide))
+  | 41 => exact (m.upC 1 1 [0, 9, 17] (by decide))
+  | 42 => exact (m.upC 1 1 [0, 9, 33] (by decide))
+  | 43 => exact (m.upC 1 1 [0, 17, 33] (by decide))
+  | 44 => exact (m.lowC 1 1 [3, 5, 9, 17, 33] (by decide))
+  | 45 => exact (m.sepC 2 (by decide))
+  | 46 => exact (m.upC 2 0 [3, 0, 6] (by decide))
+  | 47 => exact (m.upC 2 0 [3, 0, 10] (by decide))
+  | 48 => exact (m.upC 2 0 [3, 0, 18] (by decide))
+  | 49 => exact (m.upC 2 0 [3, 0, 34] (by decide))
+  | 50 => exact (m.upC 2 0 [0, 6, 10] (by decide))
+  | 51 => exact (m.upC 2 0 [0, 6, 18] (by decide))
+  | 52 => exact (m.upC 2 0 [0, 6, 34] (by decide))
+  | 53 => exact (m.upC 2 0 [0, 10, 18] (by decide))
+  | 54 => exact (m.upC 2 0 [0, 10, 34] (by decide))
+  | 55 => exact (m.upC 2 0 [0, 18, 34] (by decide))
+  | 56 => exact (m.lowC 2 0 [3, 6, 10, 18, 34] (by decide))
+  | 57 => exact (m.upC 2 1 [3, 0, 6] (by decide))
+  | 58 => exact (m.upC 2 1 [3, 0, 10] (by decide))
+  | 59 => exact (m.upC 2 1 [3, 0, 18] (by decide))
+  | 60 => exact (m.upC 2 1 [3, 0, 34] (by decide))
+  | 61 => exact (m.upC 2 1 [0, 6, 10] (by decide))
+  | 62 => exact (m.upC 2 1 [0, 6, 18] (by decide))
+  | 63 => exact (m.upC 2 1 [0, 6, 34] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg1 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 64 ≤ i) (hhi : i < 128) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 64 + (i - 64) := by omega
+  rw [h_eq]
+  match h_k : i - 64 with
+  | 0 => exact (m.upC 2 1 [0, 10, 18] (by decide))
+  | 1 => exact (m.upC 2 1 [0, 10, 34] (by decide))
+  | 2 => exact (m.upC 2 1 [0, 18, 34] (by decide))
+  | 3 => exact (m.lowC 2 1 [3, 6, 10, 18, 34] (by decide))
+  | 4 => exact (m.sepC 3 (by decide))
+  | 5 => exact (m.upC 3 0 [2, 7, 11] (by decide))
+  | 6 => exact (m.upC 3 0 [2, 7, 19] (by decide))
+  | 7 => exact (m.upC 3 0 [2, 7, 35] (by decide))
+  | 8 => exact (m.upC 3 0 [2, 11, 19] (by decide))
+  | 9 => exact (m.upC 3 0 [2, 11, 35] (by decide))
+  | 10 => exact (m.upC 3 0 [2, 19, 35] (by decide))
+  | 11 => exact (m.upC 3 0 [1, 7, 11] (by decide))
+  | 12 => exact (m.upC 3 0 [1, 7, 19] (by decide))
+  | 13 => exact (m.upC 3 0 [1, 7, 35] (by decide))
+  | 14 => exact (m.upC 3 0 [1, 11, 19] (by decide))
+  | 15 => exact (m.upC 3 0 [1, 11, 35] (by decide))
+  | 16 => exact (m.upC 3 0 [1, 19, 35] (by decide))
+  | 17 => exact (m.upC 3 0 [7, 11, 19] (by decide))
+  | 18 => exact (m.upC 3 0 [7, 11, 35] (by decide))
+  | 19 => exact (m.upC 3 0 [7, 19, 35] (by decide))
+  | 20 => exact (m.upC 3 0 [11, 19, 35] (by decide))
+  | 21 => exact (m.lowC 3 0 [2, 1, 7, 11, 19] (by decide))
+  | 22 => exact (m.lowC 3 0 [2, 1, 7, 11, 35] (by decide))
+  | 23 => exact (m.lowC 3 0 [2, 1, 7, 19, 35] (by decide))
+  | 24 => exact (m.lowC 3 0 [2, 1, 11, 19, 35] (by decide))
+  | 25 => exact (m.lowC 3 0 [2, 7, 11, 19, 35] (by decide))
+  | 26 => exact (m.lowC 3 0 [1, 7, 11, 19, 35] (by decide))
+  | 27 => exact (m.upC 3 1 [2, 7, 11] (by decide))
+  | 28 => exact (m.upC 3 1 [2, 7, 35] (by decide))
+  | 29 => exact (m.upC 3 1 [2, 11, 35] (by decide))
+  | 30 => exact (m.upC 3 1 [1, 7, 11] (by decide))
+  | 31 => exact (m.upC 3 1 [1, 7, 35] (by decide))
+  | 32 => exact (m.upC 3 1 [1, 11, 35] (by decide))
+  | 33 => exact (m.upC 3 1 [7, 11, 35] (by decide))
+  | 34 => exact (m.lowC 3 1 [2, 1, 7, 11, 19] (by decide))
+  | 35 => exact (m.lowC 3 1 [2, 1, 7, 11, 35] (by decide))
+  | 36 => exact (m.lowC 3 1 [2, 1, 7, 19, 35] (by decide))
+  | 37 => exact (m.lowC 3 1 [2, 1, 11, 19, 35] (by decide))
+  | 38 => exact (m.lowC 3 1 [2, 7, 11, 19, 35] (by decide))
+  | 39 => exact (m.lowC 3 1 [1, 7, 11, 19, 35] (by decide))
+  | 40 => exact (m.sepC 4 (by decide))
+  | 41 => exact (m.upC 4 0 [5, 0, 12] (by decide))
+  | 42 => exact (m.upC 4 0 [6, 0, 12] (by decide))
+  | 43 => exact (m.upC 4 0 [0, 12, 20] (by decide))
+  | 44 => exact (m.upC 4 0 [0, 12, 36] (by decide))
+  | 45 => exact (m.upC 4 1 [5, 0, 12] (by decide))
+  | 46 => exact (m.upC 4 1 [6, 0, 12] (by decide))
+  | 47 => exact (m.upC 4 1 [0, 12, 20] (by decide))
+  | 48 => exact (m.upC 4 1 [0, 12, 36] (by decide))
+  | 49 => exact (m.sepC 5 (by decide))
+  | 50 => exact (m.upC 5 0 [7, 1, 13] (by decide))
+  | 51 => exact (m.upC 5 0 [7, 1, 21] (by decide))
+  | 52 => exact (m.upC 5 0 [7, 1, 37] (by decide))
+  | 53 => exact (m.upC 5 0 [7, 13, 21] (by decide))
+  | 54 => exact (m.upC 5 0 [7, 13, 37] (by decide))
+  | 55 => exact (m.upC 5 0 [7, 21, 37] (by decide))
+  | 56 => exact (m.upC 5 0 [1, 13, 21] (by decide))
+  | 57 => exact (m.upC 5 0 [1, 13, 37] (by decide))
+  | 58 => exact (m.upC 5 0 [1, 21, 37] (by decide))
+  | 59 => exact (m.upC 5 0 [13, 21, 37] (by decide))
+  | 60 => exact (m.lowC 5 0 [4, 7, 1, 13, 21] (by decide))
+  | 61 => exact (m.lowC 5 0 [4, 7, 1, 13, 37] (by decide))
+  | 62 => exact (m.lowC 5 0 [4, 7, 1, 21, 37] (by decide))
+  | 63 => exact (m.lowC 5 0 [4, 7, 13, 21, 37] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg2 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 128 ≤ i) (hhi : i < 192) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 128 + (i - 128) := by omega
+  rw [h_eq]
+  match h_k : i - 128 with
+  | 0 => exact (m.lowC 5 0 [4, 1, 13, 21, 37] (by decide))
+  | 1 => exact (m.upC 5 1 [7, 1, 13] (by decide))
+  | 2 => exact (m.upC 5 1 [7, 1, 21] (by decide))
+  | 3 => exact (m.upC 5 1 [7, 1, 37] (by decide))
+  | 4 => exact (m.upC 5 1 [7, 13, 37] (by decide))
+  | 5 => exact (m.upC 5 1 [7, 21, 37] (by decide))
+  | 6 => exact (m.upC 5 1 [1, 13, 37] (by decide))
+  | 7 => exact (m.upC 5 1 [1, 21, 37] (by decide))
+  | 8 => exact (m.upC 5 1 [13, 21, 37] (by decide))
+  | 9 => exact (m.lowC 5 1 [4, 7, 1, 13, 21] (by decide))
+  | 10 => exact (m.lowC 5 1 [4, 7, 1, 13, 37] (by decide))
+  | 11 => exact (m.lowC 5 1 [4, 7, 1, 21, 37] (by decide))
+  | 12 => exact (m.lowC 5 1 [4, 7, 13, 21, 37] (by decide))
+  | 13 => exact (m.lowC 5 1 [4, 1, 13, 21, 37] (by decide))
+  | 14 => exact (m.sepC 6 (by decide))
+  | 15 => exact (m.upC 6 0 [7, 2, 14] (by decide))
+  | 16 => exact (m.upC 6 0 [7, 2, 22] (by decide))
+  | 17 => exact (m.upC 6 0 [7, 2, 38] (by decide))
+  | 18 => exact (m.upC 6 0 [7, 14, 22] (by decide))
+  | 19 => exact (m.upC 6 0 [7, 14, 38] (by decide))
+  | 20 => exact (m.upC 6 0 [7, 22, 38] (by decide))
+  | 21 => exact (m.upC 6 0 [2, 14, 22] (by decide))
+  | 22 => exact (m.upC 6 0 [2, 14, 38] (by decide))
+  | 23 => exact (m.upC 6 0 [2, 22, 38] (by decide))
+  | 24 => exact (m.upC 6 0 [14, 22, 38] (by decide))
+  | 25 => exact (m.lowC 6 0 [7, 4, 2, 14, 22] (by decide))
+  | 26 => exact (m.lowC 6 0 [7, 4, 2, 14, 38] (by decide))
+  | 27 => exact (m.lowC 6 0 [7, 4, 2, 22, 38] (by decide))
+  | 28 => exact (m.lowC 6 0 [7, 4, 14, 22, 38] (by decide))
+  | 29 => exact (m.lowC 6 0 [4, 2, 14, 22, 38] (by decide))
+  | 30 => exact (m.upC 6 1 [7, 2, 14] (by decide))
+  | 31 => exact (m.upC 6 1 [7, 2, 22] (by decide))
+  | 32 => exact (m.upC 6 1 [7, 2, 38] (by decide))
+  | 33 => exact (m.upC 6 1 [7, 14, 38] (by decide))
+  | 34 => exact (m.upC 6 1 [7, 22, 38] (by decide))
+  | 35 => exact (m.upC 6 1 [2, 14, 22] (by decide))
+  | 36 => exact (m.upC 6 1 [2, 14, 38] (by decide))
+  | 37 => exact (m.upC 6 1 [2, 22, 38] (by decide))
+  | 38 => exact (m.upC 6 1 [14, 22, 38] (by decide))
+  | 39 => exact (m.lowC 6 1 [7, 4, 2, 14, 22] (by decide))
+  | 40 => exact (m.lowC 6 1 [7, 4, 2, 14, 38] (by decide))
+  | 41 => exact (m.lowC 6 1 [7, 4, 2, 22, 38] (by decide))
+  | 42 => exact (m.lowC 6 1 [7, 4, 14, 22, 38] (by decide))
+  | 43 => exact (m.lowC 6 1 [4, 2, 14, 22, 38] (by decide))
+  | 44 => exact (m.sepC 7 (by decide))
+  | 45 => exact (m.upC 7 0 [6, 5, 3] (by decide))
+  | 46 => exact (m.upC 7 0 [6, 5, 39] (by decide))
+  | 47 => exact (m.upC 7 0 [6, 3, 39] (by decide))
+  | 48 => exact (m.upC 7 0 [6, 23, 39] (by decide))
+  | 49 => exact (m.upC 7 0 [5, 3, 39] (by decide))
+  | 50 => exact (m.lowC 7 0 [6, 5, 3, 15, 23] (by decide))
+  | 51 => exact (m.lowC 7 0 [6, 5, 3, 15, 39] (by decide))
+  | 52 => exact (m.lowC 7 0 [6, 5, 15, 23, 39] (by decide))
+  | 53 => exact (m.lowC 7 0 [6, 3, 15, 23, 39] (by decide))
+  | 54 => exact (m.lowC 7 0 [5, 3, 15, 23, 39] (by decide))
+  | 55 => exact (m.upC 7 1 [6, 5, 3] (by decide))
+  | 56 => exact (m.upC 7 1 [6, 5, 23] (by decide))
+  | 57 => exact (m.upC 7 1 [6, 3, 23] (by decide))
+  | 58 => exact (m.upC 7 1 [6, 23, 39] (by decide))
+  | 59 => exact (m.upC 7 1 [5, 3, 23] (by decide))
+  | 60 => exact (m.upC 7 1 [5, 23, 39] (by decide))
+  | 61 => exact (m.upC 7 1 [3, 23, 39] (by decide))
+  | 62 => exact (m.lowC 7 1 [6, 5, 3, 15, 39] (by decide))
+  | 63 => exact (m.sepC 8 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg3 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 192 ≤ i) (hhi : i < 256) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 192 + (i - 192) := by omega
+  rw [h_eq]
+  match h_k : i - 192 with
+  | 0 => exact (m.upC 8 0 [9, 12, 0] (by decide))
+  | 1 => exact (m.upC 8 0 [10, 12, 0] (by decide))
+  | 2 => exact (m.upC 8 0 [12, 0, 24] (by decide))
+  | 3 => exact (m.upC 8 0 [12, 0, 40] (by decide))
+  | 4 => exact (m.upC 8 1 [9, 12, 0] (by decide))
+  | 5 => exact (m.upC 8 1 [10, 12, 0] (by decide))
+  | 6 => exact (m.upC 8 1 [12, 0, 24] (by decide))
+  | 7 => exact (m.upC 8 1 [12, 0, 40] (by decide))
+  | 8 => exact (m.sepC 9 (by decide))
+  | 9 => exact (m.upC 9 0 [11, 13, 1] (by decide))
+  | 10 => exact (m.upC 9 0 [11, 13, 25] (by decide))
+  | 11 => exact (m.upC 9 0 [11, 13, 41] (by decide))
+  | 12 => exact (m.upC 9 0 [11, 1, 25] (by decide))
+  | 13 => exact (m.upC 9 0 [11, 1, 41] (by decide))
+  | 14 => exact (m.upC 9 0 [11, 25, 41] (by decide))
+  | 15 => exact (m.upC 9 0 [13, 1, 25] (by decide))
+  | 16 => exact (m.upC 9 0 [13, 1, 41] (by decide))
+  | 17 => exact (m.upC 9 0 [13, 25, 41] (by decide))
+  | 18 => exact (m.upC 9 0 [1, 25, 41] (by decide))
+  | 19 => exact (m.lowC 9 0 [8, 11, 13, 1, 25] (by decide))
+  | 20 => exact (m.lowC 9 0 [8, 11, 13, 1, 41] (by decide))
+  | 21 => exact (m.lowC 9 0 [8, 11, 13, 25, 41] (by decide))
+  | 22 => exact (m.lowC 9 0 [8, 11, 1, 25, 41] (by decide))
+  | 23 => exact (m.lowC 9 0 [8, 13, 1, 25, 41] (by decide))
+  | 24 => exact (m.upC 9 1 [11, 13, 1] (by decide))
+  | 25 => exact (m.upC 9 1 [11, 13, 25] (by decide))
+  | 26 => exact (m.upC 9 1 [11, 13, 41] (by decide))
+  | 27 => exact (m.upC 9 1 [11, 1, 25] (by decide))
+  | 28 => exact (m.upC 9 1 [11, 1, 41] (by decide))
+  | 29 => exact (m.upC 9 1 [11, 25, 41] (by decide))
+  | 30 => exact (m.upC 9 1 [13, 1, 25] (by decide))
+  | 31 => exact (m.upC 9 1 [13, 1, 41] (by decide))
+  | 32 => exact (m.upC 9 1 [13, 25, 41] (by decide))
+  | 33 => exact (m.upC 9 1 [1, 25, 41] (by decide))
+  | 34 => exact (m.lowC 9 1 [8, 11, 13, 1, 25] (by decide))
+  | 35 => exact (m.lowC 9 1 [8, 11, 13, 1, 41] (by decide))
+  | 36 => exact (m.lowC 9 1 [8, 13, 1, 25, 41] (by decide))
+  | 37 => exact (m.sepC 10 (by decide))
+  | 38 => exact (m.upC 10 0 [11, 14, 2] (by decide))
+  | 39 => exact (m.upC 10 0 [11, 14, 26] (by decide))
+  | 40 => exact (m.upC 10 0 [11, 14, 42] (by decide))
+  | 41 => exact (m.upC 10 0 [11, 2, 26] (by decide))
+  | 42 => exact (m.upC 10 0 [11, 2, 42] (by decide))
+  | 43 => exact (m.upC 10 0 [11, 26, 42] (by decide))
+  | 44 => exact (m.upC 10 0 [14, 2, 26] (by decide))
+  | 45 => exact (m.upC 10 0 [14, 2, 42] (by decide))
+  | 46 => exact (m.upC 10 0 [14, 26, 42] (by decide))
+  | 47 => exact (m.upC 10 0 [2, 26, 42] (by decide))
+  | 48 => exact (m.lowC 10 0 [11, 8, 14, 2, 26] (by decide))
+  | 49 => exact (m.lowC 10 0 [11, 8, 14, 2, 42] (by decide))
+  | 50 => exact (m.lowC 10 0 [11, 8, 14, 26, 42] (by decide))
+  | 51 => exact (m.lowC 10 0 [11, 8, 2, 26, 42] (by decide))
+  | 52 => exact (m.lowC 10 0 [8, 14, 2, 26, 42] (by decide))
+  | 53 => exact (m.upC 10 1 [11, 14, 2] (by decide))
+  | 54 => exact (m.upC 10 1 [11, 14, 26] (by decide))
+  | 55 => exact (m.upC 10 1 [11, 14, 42] (by decide))
+  | 56 => exact (m.upC 10 1 [11, 2, 26] (by decide))
+  | 57 => exact (m.upC 10 1 [11, 2, 42] (by decide))
+  | 58 => exact (m.upC 10 1 [11, 26, 42] (by decide))
+  | 59 => exact (m.upC 10 1 [14, 2, 26] (by decide))
+  | 60 => exact (m.upC 10 1 [14, 2, 42] (by decide))
+  | 61 => exact (m.upC 10 1 [14, 26, 42] (by decide))
+  | 62 => exact (m.upC 10 1 [2, 26, 42] (by decide))
+  | 63 => exact (m.lowC 10 1 [11, 8, 14, 2, 26] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg4 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 256 ≤ i) (hhi : i < 320) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 256 + (i - 256) := by omega
+  rw [h_eq]
+  match h_k : i - 256 with
+  | 0 => exact (m.lowC 10 1 [11, 8, 14, 2, 42] (by decide))
+  | 1 => exact (m.lowC 10 1 [8, 14, 2, 26, 42] (by decide))
+  | 2 => exact (m.sepC 11 (by decide))
+  | 3 => exact (m.upC 11 0 [10, 9, 3] (by decide))
+  | 4 => exact (m.upC 11 0 [10, 9, 27] (by decide))
+  | 5 => exact (m.upC 11 0 [10, 9, 43] (by decide))
+  | 6 => exact (m.upC 11 0 [10, 3, 43] (by decide))
+  | 7 => exact (m.upC 11 0 [10, 27, 43] (by decide))
+  | 8 => exact (m.upC 11 0 [9, 3, 43] (by decide))
+  | 9 => exact (m.upC 11 0 [3, 27, 43] (by decide))
+  | 10 => exact (m.lowC 11 0 [10, 9, 15, 3, 27] (by decide))
+  | 11 => exact (m.lowC 11 0 [10, 9, 15, 3, 43] (by decide))
+  | 12 => exact (m.lowC 11 0 [10, 9, 15, 27, 43] (by decide))
+  | 13 => exact (m.lowC 11 0 [10, 15, 3, 27, 43] (by decide))
+  | 14 => exact (m.lowC 11 0 [9, 15, 3, 27, 43] (by decide))
+  | 15 => exact (m.upC 11 1 [10, 9, 3] (by decide))
+  | 16 => exact (m.upC 11 1 [10, 9, 27] (by decide))
+  | 17 => exact (m.upC 11 1 [9, 3, 27] (by decide))
+  | 18 => exact (m.lowC 11 1 [10, 9, 15, 3, 27] (by decide))
+  | 19 => exact (m.lowC 11 1 [10, 9, 15, 3, 43] (by decide))
+  | 20 => exact (m.lowC 11 1 [10, 9, 15, 27, 43] (by decide))
+  | 21 => exact (m.lowC 11 1 [10, 15, 3, 27, 43] (by decide))
+  | 22 => exact (m.lowC 11 1 [9, 15, 3, 27, 43] (by decide))
+  | 23 => exact (m.pinC 12 0 (by decide))
+  | 24 => exact (m.pinC 12 1 (by decide))
+  | 25 => exact (m.upC 12 0 [13, 14] (by decide))
+  | 26 => exact (m.upC 12 0 [13, 8] (by decide))
+  | 27 => exact (m.upC 12 0 [13, 4] (by decide))
+  | 28 => exact (m.upC 12 0 [13, 28] (by decide))
+  | 29 => exact (m.upC 12 0 [13, 44] (by decide))
+  | 30 => exact (m.upC 12 0 [14, 8] (by decide))
+  | 31 => exact (m.upC 12 0 [14, 4] (by decide))
+  | 32 => exact (m.upC 12 0 [14, 28] (by decide))
+  | 33 => exact (m.upC 12 0 [14, 44] (by decide))
+  | 34 => exact (m.upC 12 0 [8, 28] (by decide))
+  | 35 => exact (m.upC 12 0 [8, 44] (by decide))
+  | 36 => exact (m.upC 12 0 [4, 28] (by decide))
+  | 37 => exact (m.upC 12 0 [4, 44] (by decide))
+  | 38 => exact (m.upC 12 0 [28, 44] (by decide))
+  | 39 => exact (m.lowC 12 0 [13, 14, 8, 4, 28, 44] (by decide))
+  | 40 => exact (m.upC 12 1 [13, 14] (by decide))
+  | 41 => exact (m.upC 12 1 [13, 8] (by decide))
+  | 42 => exact (m.upC 12 1 [13, 4] (by decide))
+  | 43 => exact (m.upC 12 1 [13, 28] (by decide))
+  | 44 => exact (m.upC 12 1 [13, 44] (by decide))
+  | 45 => exact (m.upC 12 1 [14, 8] (by decide))
+  | 46 => exact (m.upC 12 1 [14, 4] (by decide))
+  | 47 => exact (m.upC 12 1 [14, 28] (by decide))
+  | 48 => exact (m.upC 12 1 [14, 44] (by decide))
+  | 49 => exact (m.upC 12 1 [8, 28] (by decide))
+  | 50 => exact (m.upC 12 1 [8, 44] (by decide))
+  | 51 => exact (m.upC 12 1 [4, 28] (by decide))
+  | 52 => exact (m.upC 12 1 [4, 44] (by decide))
+  | 53 => exact (m.upC 12 1 [28, 44] (by decide))
+  | 54 => exact (m.lowC 12 1 [13, 14, 8, 4, 28, 44] (by decide))
+  | 55 => exact (m.sepC 13 (by decide))
+  | 56 => exact (m.upC 13 0 [12, 9, 5] (by decide))
+  | 57 => exact (m.upC 13 0 [12, 9, 29] (by decide))
+  | 58 => exact (m.upC 13 0 [12, 9, 45] (by decide))
+  | 59 => exact (m.upC 13 0 [12, 5, 29] (by decide))
+  | 60 => exact (m.upC 13 0 [12, 5, 45] (by decide))
+  | 61 => exact (m.upC 13 0 [12, 29, 45] (by decide))
+  | 62 => exact (m.lowC 13 0 [15, 9, 5, 29, 45] (by decide))
+  | 63 => exact (m.upC 13 1 [12, 9, 5] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg5 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 320 ≤ i) (hhi : i < 384) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 320 + (i - 320) := by omega
+  rw [h_eq]
+  match h_k : i - 320 with
+  | 0 => exact (m.upC 13 1 [12, 9, 29] (by decide))
+  | 1 => exact (m.upC 13 1 [12, 9, 45] (by decide))
+  | 2 => exact (m.upC 13 1 [12, 5, 45] (by decide))
+  | 3 => exact (m.lowC 13 1 [15, 9, 5, 29, 45] (by decide))
+  | 4 => exact (m.sepC 14 (by decide))
+  | 5 => exact (m.upC 14 0 [12, 10, 6] (by decide))
+  | 6 => exact (m.upC 14 0 [12, 10, 30] (by decide))
+  | 7 => exact (m.upC 14 0 [12, 10, 46] (by decide))
+  | 8 => exact (m.upC 14 0 [12, 6, 30] (by decide))
+  | 9 => exact (m.upC 14 0 [12, 6, 46] (by decide))
+  | 10 => exact (m.upC 14 0 [12, 30, 46] (by decide))
+  | 11 => exact (m.lowC 14 0 [15, 10, 6, 30, 46] (by decide))
+  | 12 => exact (m.upC 14 1 [12, 10, 6] (by decide))
+  | 13 => exact (m.upC 14 1 [12, 10, 30] (by decide))
+  | 14 => exact (m.upC 14 1 [12, 10, 46] (by decide))
+  | 15 => exact (m.upC 14 1 [12, 6, 30] (by decide))
+  | 16 => exact (m.upC 14 1 [12, 6, 46] (by decide))
+  | 17 => exact (m.upC 14 1 [12, 30, 46] (by decide))
+  | 18 => exact (m.lowC 14 1 [15, 10, 6, 30, 46] (by decide))
+  | 19 => exact (m.sepC 15 (by decide))
+  | 20 => exact (m.upC 15 0 [14, 31, 47] (by decide))
+  | 21 => exact (m.upC 15 0 [13, 31, 47] (by decide))
+  | 22 => exact (m.upC 15 0 [11, 31, 47] (by decide))
+  | 23 => exact (m.upC 15 0 [7, 31, 47] (by decide))
+  | 24 => exact (m.upC 15 1 [14, 31, 47] (by decide))
+  | 25 => exact (m.upC 15 1 [13, 31, 47] (by decide))
+  | 26 => exact (m.upC 15 1 [11, 31, 47] (by decide))
+  | 27 => exact (m.upC 15 1 [7, 31, 47] (by decide))
+  | 28 => exact (m.sepC 16 (by decide))
+  | 29 => exact (m.upC 16 0 [17, 0, 48] (by decide))
+  | 30 => exact (m.upC 16 0 [18, 0, 48] (by decide))
+  | 31 => exact (m.upC 16 0 [20, 0, 48] (by decide))
+  | 32 => exact (m.upC 16 0 [24, 0, 48] (by decide))
+  | 33 => exact (m.upC 16 1 [17, 0, 48] (by decide))
+  | 34 => exact (m.upC 16 1 [18, 0, 48] (by decide))
+  | 35 => exact (m.upC 16 1 [20, 0, 48] (by decide))
+  | 36 => exact (m.upC 16 1 [24, 0, 48] (by decide))
+  | 37 => exact (m.sepC 17 (by decide))
+  | 38 => exact (m.upC 17 0 [19, 21, 25] (by decide))
+  | 39 => exact (m.upC 17 0 [19, 21, 1] (by decide))
+  | 40 => exact (m.upC 17 0 [19, 21, 49] (by decide))
+  | 41 => exact (m.upC 17 0 [19, 25, 1] (by decide))
+  | 42 => exact (m.upC 17 0 [19, 25, 49] (by decide))
+  | 43 => exact (m.upC 17 0 [19, 1, 49] (by decide))
+  | 44 => exact (m.upC 17 0 [21, 25, 1] (by decide))
+  | 45 => exact (m.upC 17 0 [21, 25, 49] (by decide))
+  | 46 => exact (m.upC 17 0 [21, 1, 49] (by decide))
+  | 47 => exact (m.upC 17 0 [25, 1, 49] (by decide))
+  | 48 => exact (m.lowC 17 0 [16, 19, 21, 25, 49] (by decide))
+  | 49 => exact (m.lowC 17 0 [16, 19, 21, 1, 49] (by decide))
+  | 50 => exact (m.lowC 17 0 [16, 19, 25, 1, 49] (by decide))
+  | 51 => exact (m.lowC 17 0 [16, 21, 25, 1, 49] (by decide))
+  | 52 => exact (m.upC 17 1 [21, 25, 1] (by decide))
+  | 53 => exact (m.upC 17 1 [21, 25, 49] (by decide))
+  | 54 => exact (m.upC 17 1 [21, 1, 49] (by decide))
+  | 55 => exact (m.upC 17 1 [25, 1, 49] (by decide))
+  | 56 => exact (m.lowC 17 1 [16, 19, 21, 25, 1] (by decide))
+  | 57 => exact (m.lowC 17 1 [16, 19, 21, 25, 49] (by decide))
+  | 58 => exact (m.lowC 17 1 [16, 19, 21, 1, 49] (by decide))
+  | 59 => exact (m.lowC 17 1 [16, 19, 25, 1, 49] (by decide))
+  | 60 => exact (m.lowC 17 1 [16, 21, 25, 1, 49] (by decide))
+  | 61 => exact (m.sepC 18 (by decide))
+  | 62 => exact (m.upC 18 0 [19, 22, 26] (by decide))
+  | 63 => exact (m.upC 18 0 [19, 22, 2] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg6 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 384 ≤ i) (hhi : i < 448) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 384 + (i - 384) := by omega
+  rw [h_eq]
+  match h_k : i - 384 with
+  | 0 => exact (m.upC 18 0 [19, 22, 50] (by decide))
+  | 1 => exact (m.upC 18 0 [19, 26, 2] (by decide))
+  | 2 => exact (m.upC 18 0 [19, 26, 50] (by decide))
+  | 3 => exact (m.upC 18 0 [19, 2, 50] (by decide))
+  | 4 => exact (m.upC 18 0 [22, 26, 2] (by decide))
+  | 5 => exact (m.upC 18 0 [22, 26, 50] (by decide))
+  | 6 => exact (m.upC 18 0 [22, 2, 50] (by decide))
+  | 7 => exact (m.upC 18 0 [26, 2, 50] (by decide))
+  | 8 => exact (m.lowC 18 0 [19, 16, 22, 26, 50] (by decide))
+  | 9 => exact (m.lowC 18 0 [19, 16, 22, 2, 50] (by decide))
+  | 10 => exact (m.lowC 18 0 [19, 16, 26, 2, 50] (by decide))
+  | 11 => exact (m.lowC 18 0 [16, 22, 26, 2, 50] (by decide))
+  | 12 => exact (m.upC 18 1 [22, 26, 2] (by decide))
+  | 13 => exact (m.upC 18 1 [22, 26, 50] (by decide))
+  | 14 => exact (m.upC 18 1 [22, 2, 50] (by decide))
+  | 15 => exact (m.upC 18 1 [26, 2, 50] (by decide))
+  | 16 => exact (m.lowC 18 1 [19, 16, 22, 26, 2] (by decide))
+  | 17 => exact (m.lowC 18 1 [19, 16, 22, 26, 50] (by decide))
+  | 18 => exact (m.lowC 18 1 [19, 16, 22, 2, 50] (by decide))
+  | 19 => exact (m.lowC 18 1 [19, 16, 26, 2, 50] (by decide))
+  | 20 => exact (m.lowC 18 1 [16, 22, 26, 2, 50] (by decide))
+  | 21 => exact (m.upC 19 0 [18, 17, 27] (by decide))
+  | 22 => exact (m.upC 19 0 [18, 17, 3] (by decide))
+  | 23 => exact (m.upC 19 0 [18, 17, 51] (by decide))
+  | 24 => exact (m.upC 19 0 [18, 23, 3] (by decide))
+  | 25 => exact (m.upC 19 0 [18, 23, 51] (by decide))
+  | 26 => exact (m.upC 19 0 [18, 27, 3] (by decide))
+  | 27 => exact (m.upC 19 0 [18, 27, 51] (by decide))
+  | 28 => exact (m.upC 19 0 [18, 3, 51] (by decide))
+  | 29 => exact (m.upC 19 0 [17, 23, 51] (by decide))
+  | 30 => exact (m.upC 19 0 [17, 27, 3] (by decide))
+  | 31 => exact (m.upC 19 0 [17, 27, 51] (by decide))
+  | 32 => exact (m.upC 19 0 [17, 3, 51] (by decide))
+  | 33 => exact (m.upC 19 0 [27, 3, 51] (by decide))
+  | 34 => exact (m.lowC 19 0 [18, 17, 23, 27, 3] (by decide))
+  | 35 => exact (m.lowC 19 0 [18, 17, 23, 27, 51] (by decide))
+  | 36 => exact (m.lowC 19 0 [18, 17, 23, 3, 51] (by decide))
+  | 37 => exact (m.lowC 19 0 [18, 17, 27, 3, 51] (by decide))
+  | 38 => exact (m.lowC 19 0 [18, 23, 27, 3, 51] (by decide))
+  | 39 => exact (m.lowC 19 0 [17, 23, 27, 3, 51] (by decide))
+  | 40 => exact (m.sepC 20 (by decide))
+  | 41 => exact (m.upC 20 0 [21, 22, 28] (by decide))
+  | 42 => exact (m.upC 20 0 [21, 22, 52] (by decide))
+  | 43 => exact (m.upC 20 0 [21, 28, 52] (by decide))
+  | 44 => exact (m.upC 20 0 [22, 28, 52] (by decide))
+  | 45 => exact (m.lowC 20 0 [21, 22, 16, 28, 4] (by decide))
+  | 46 => exact (m.lowC 20 0 [21, 22, 16, 4, 52] (by decide))
+  | 47 => exact (m.lowC 20 0 [21, 16, 28, 4, 52] (by decide))
+  | 48 => exact (m.lowC 20 0 [22, 16, 28, 4, 52] (by decide))
+  | 49 => exact (m.upC 20 1 [21, 22, 52] (by decide))
+  | 50 => exact (m.upC 20 1 [21, 28, 52] (by decide))
+  | 51 => exact (m.upC 20 1 [22, 28, 52] (by decide))
+  | 52 => exact (m.lowC 20 1 [21, 22, 16, 28, 4] (by decide))
+  | 53 => exact (m.lowC 20 1 [21, 22, 16, 4, 52] (by decide))
+  | 54 => exact (m.lowC 20 1 [21, 16, 28, 4, 52] (by decide))
+  | 55 => exact (m.lowC 20 1 [22, 16, 28, 4, 52] (by decide))
+  | 56 => exact (m.sepC 21 (by decide))
+  | 57 => exact (m.upC 21 0 [20, 23, 17] (by decide))
+  | 58 => exact (m.upC 21 0 [20, 17, 29] (by decide))
+  | 59 => exact (m.upC 21 0 [20, 17, 5] (by decide))
+  | 60 => exact (m.upC 21 0 [20, 17, 53] (by decide))
+  | 61 => exact (m.upC 21 0 [20, 29, 5] (by decide))
+  | 62 => exact (m.upC 21 0 [20, 29, 53] (by decide))
+  | 63 => exact (m.upC 21 0 [20, 5, 53] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg7 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 448 ≤ i) (hhi : i < 512) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 448 + (i - 448) := by omega
+  rw [h_eq]
+  match h_k : i - 448 with
+  | 0 => exact (m.upC 21 0 [23, 17, 5] (by decide))
+  | 1 => exact (m.upC 21 0 [23, 17, 53] (by decide))
+  | 2 => exact (m.upC 21 0 [23, 5, 53] (by decide))
+  | 3 => exact (m.upC 21 0 [17, 29, 5] (by decide))
+  | 4 => exact (m.upC 21 0 [17, 29, 53] (by decide))
+  | 5 => exact (m.upC 21 0 [17, 5, 53] (by decide))
+  | 6 => exact (m.upC 21 0 [29, 5, 53] (by decide))
+  | 7 => exact (m.lowC 21 0 [20, 23, 17, 29, 5] (by decide))
+  | 8 => exact (m.lowC 21 0 [20, 23, 17, 29, 53] (by decide))
+  | 9 => exact (m.lowC 21 0 [20, 23, 17, 5, 53] (by decide))
+  | 10 => exact (m.lowC 21 0 [20, 23, 29, 5, 53] (by decide))
+  | 11 => exact (m.lowC 21 0 [20, 17, 29, 5, 53] (by decide))
+  | 12 => exact (m.lowC 21 0 [23, 17, 29, 5, 53] (by decide))
+  | 13 => exact (m.upC 21 1 [20, 23, 5] (by decide))
+  | 14 => exact (m.upC 21 1 [20, 23, 53] (by decide))
+  | 15 => exact (m.upC 21 1 [23, 17, 5] (by decide))
+  | 16 => exact (m.upC 21 1 [23, 17, 53] (by decide))
+  | 17 => exact (m.upC 21 1 [23, 5, 53] (by decide))
+  | 18 => exact (m.lowC 21 1 [20, 17, 29, 5, 53] (by decide))
+  | 19 => exact (m.sepC 22 (by decide))
+  | 20 => exact (m.upC 22 0 [23, 18, 6] (by decide))
+  | 21 => exact (m.upC 22 0 [23, 18, 54] (by decide))
+  | 22 => exact (m.upC 22 0 [20, 18, 30] (by decide))
+  | 23 => exact (m.upC 22 0 [20, 18, 6] (by decide))
+  | 24 => exact (m.upC 22 0 [20, 18, 54] (by decide))
+  | 25 => exact (m.upC 22 0 [20, 30, 6] (by decide))
+  | 26 => exact (m.upC 22 0 [20, 30, 54] (by decide))
+  | 27 => exact (m.upC 22 0 [20, 6, 54] (by decide))
+  | 28 => exact (m.upC 22 0 [18, 30, 6] (by decide))
+  | 29 => exact (m.upC 22 0 [18, 30, 54] (by decide))
+  | 30 => exact (m.upC 22 0 [18, 6, 54] (by decide))
+  | 31 => exact (m.upC 22 0 [30, 6, 54] (by decide))
+  | 32 => exact (m.lowC 22 0 [23, 20, 18, 30, 6] (by decide))
+  | 33 => exact (m.lowC 22 0 [23, 20, 18, 30, 54] (by decide))
+  | 34 => exact (m.lowC 22 0 [23, 20, 18, 6, 54] (by decide))
+  | 35 => exact (m.lowC 22 0 [23, 20, 30, 6, 54] (by decide))
+  | 36 => exact (m.lowC 22 0 [23, 18, 30, 6, 54] (by decide))
+  | 37 => exact (m.lowC 22 0 [20, 18, 30, 6, 54] (by decide))
+  | 38 => exact (m.upC 22 1 [23, 20, 6] (by decide))
+  | 39 => exact (m.upC 22 1 [23, 20, 54] (by decide))
+  | 40 => exact (m.upC 22 1 [23, 18, 6] (by decide))
+  | 41 => exact (m.upC 22 1 [23, 18, 54] (by decide))
+  | 42 => exact (m.upC 22 1 [23, 6, 54] (by decide))
+  | 43 => exact (m.lowC 22 1 [20, 18, 30, 6, 54] (by decide))
+  | 44 => exact (m.sepC 23 (by decide))
+  | 45 => exact (m.upC 23 0 [22, 21, 31] (by decide))
+  | 46 => exact (m.upC 23 0 [22, 19, 31] (by decide))
+  | 47 => exact (m.upC 23 0 [22, 31, 7] (by decide))
+  | 48 => exact (m.upC 23 0 [22, 31, 55] (by decide))
+  | 49 => exact (m.upC 23 0 [21, 19, 31] (by decide))
+  | 50 => exact (m.upC 23 0 [21, 31, 7] (by decide))
+  | 51 => exact (m.upC 23 0 [21, 31, 55] (by decide))
+  | 52 => exact (m.upC 23 0 [19, 31, 7] (by decide))
+  | 53 => exact (m.upC 23 0 [19, 31, 55] (by decide))
+  | 54 => exact (m.upC 23 0 [31, 7, 55] (by decide))
+  | 55 => exact (m.lowC 23 0 [22, 21, 19, 7, 55] (by decide))
+  | 56 => exact (m.upC 23 1 [22, 21, 31] (by decide))
+  | 57 => exact (m.upC 23 1 [22, 31, 7] (by decide))
+  | 58 => exact (m.upC 23 1 [22, 31, 55] (by decide))
+  | 59 => exact (m.upC 23 1 [21, 31, 7] (by decide))
+  | 60 => exact (m.upC 23 1 [21, 31, 55] (by decide))
+  | 61 => exact (m.upC 23 1 [31, 7, 55] (by decide))
+  | 62 => exact (m.lowC 23 1 [22, 21, 19, 7, 55] (by decide))
+  | 63 => exact (m.sepC 24 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg8 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 512 ≤ i) (hhi : i < 576) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 512 + (i - 512) := by omega
+  rw [h_eq]
+  match h_k : i - 512 with
+  | 0 => exact (m.upC 24 0 [25, 26, 28] (by decide))
+  | 1 => exact (m.upC 24 0 [25, 26, 56] (by decide))
+  | 2 => exact (m.upC 24 0 [25, 28, 56] (by decide))
+  | 3 => exact (m.upC 24 0 [26, 28, 56] (by decide))
+  | 4 => exact (m.lowC 24 0 [25, 26, 28, 16, 8] (by decide))
+  | 5 => exact (m.lowC 24 0 [25, 26, 16, 8, 56] (by decide))
+  | 6 => exact (m.lowC 24 0 [25, 28, 16, 8, 56] (by decide))
+  | 7 => exact (m.lowC 24 0 [26, 28, 16, 8, 56] (by decide))
+  | 8 => exact (m.upC 24 1 [25, 26, 28] (by decide))
+  | 9 => exact (m.upC 24 1 [25, 26, 56] (by decide))
+  | 10 => exact (m.upC 24 1 [25, 28, 56] (by decide))
+  | 11 => exact (m.upC 24 1 [26, 28, 56] (by decide))
+  | 12 => exact (m.lowC 24 1 [25, 26, 16, 8, 56] (by decide))
+  | 13 => exact (m.lowC 24 1 [25, 28, 16, 8, 56] (by decide))
+  | 14 => exact (m.lowC 24 1 [26, 28, 16, 8, 56] (by decide))
+  | 15 => exact (m.sepC 25 (by decide))
+  | 16 => exact (m.upC 25 0 [24, 27, 9] (by decide))
+  | 17 => exact (m.upC 25 0 [24, 29, 17] (by decide))
+  | 18 => exact (m.upC 25 0 [24, 29, 9] (by decide))
+  | 19 => exact (m.upC 25 0 [24, 29, 57] (by decide))
+  | 20 => exact (m.upC 25 0 [24, 17, 9] (by decide))
+  | 21 => exact (m.upC 25 0 [24, 17, 57] (by decide))
+  | 22 => exact (m.upC 25 0 [24, 9, 57] (by decide))
+  | 23 => exact (m.upC 25 0 [27, 17, 9] (by decide))
+  | 24 => exact (m.upC 25 0 [27, 17, 57] (by decide))
+  | 25 => exact (m.upC 25 0 [27, 9, 57] (by decide))
+  | 26 => exact (m.upC 25 0 [29, 17, 9] (by decide))
+  | 27 => exact (m.upC 25 0 [29, 17, 57] (by decide))
+  | 28 => exact (m.upC 25 0 [29, 9, 57] (by decide))
+  | 29 => exact (m.upC 25 0 [17, 9, 57] (by decide))
+  | 30 => exact (m.lowC 25 0 [24, 27, 29, 17, 9] (by decide))
+  | 31 => exact (m.lowC 25 0 [24, 27, 29, 17, 57] (by decide))
+  | 32 => exact (m.lowC 25 0 [24, 27, 29, 9, 57] (by decide))
+  | 33 => exact (m.lowC 25 0 [24, 27, 17, 9, 57] (by decide))
+  | 34 => exact (m.lowC 25 0 [24, 29, 17, 9, 57] (by decide))
+  | 35 => exact (m.lowC 25 0 [27, 29, 17, 9, 57] (by decide))
+  | 36 => exact (m.upC 25 1 [24, 29, 57] (by decide))
+  | 37 => exact (m.upC 25 1 [24, 17, 9] (by decide))
+  | 38 => exact (m.upC 25 1 [24, 17, 57] (by decide))
+  | 39 => exact (m.upC 25 1 [24, 9, 57] (by decide))
+  | 40 => exact (m.upC 25 1 [27, 9, 57] (by decide))
+  | 41 => exact (m.upC 25 1 [29, 17, 9] (by decide))
+  | 42 => exact (m.upC 25 1 [17, 9, 57] (by decide))
+  | 43 => exact (m.lowC 25 1 [24, 27, 29, 17, 9] (by decide))
+  | 44 => exact (m.lowC 25 1 [24, 27, 29, 17, 57] (by decide))
+  | 45 => exact (m.lowC 25 1 [24, 27, 29, 9, 57] (by decide))
+  | 46 => exact (m.lowC 25 1 [24, 27, 17, 9, 57] (by decide))
+  | 47 => exact (m.lowC 25 1 [24, 29, 17, 9, 57] (by decide))
+  | 48 => exact (m.lowC 25 1 [27, 29, 17, 9, 57] (by decide))
+  | 49 => exact (m.sepC 26 (by decide))
+  | 50 => exact (m.upC 26 0 [27, 24, 58] (by decide))
+  | 51 => exact (m.upC 26 0 [27, 18, 58] (by decide))
+  | 52 => exact (m.upC 26 0 [27, 10, 58] (by decide))
+  | 53 => exact (m.upC 26 0 [24, 30, 18] (by decide))
+  | 54 => exact (m.upC 26 0 [24, 30, 10] (by decide))
+  | 55 => exact (m.upC 26 0 [24, 30, 58] (by decide))
+  | 56 => exact (m.upC 26 0 [24, 18, 10] (by decide))
+  | 57 => exact (m.upC 26 0 [24, 18, 58] (by decide))
+  | 58 => exact (m.upC 26 0 [24, 10, 58] (by decide))
+  | 59 => exact (m.upC 26 0 [30, 18, 10] (by decide))
+  | 60 => exact (m.upC 26 0 [30, 18, 58] (by decide))
+  | 61 => exact (m.upC 26 0 [30, 10, 58] (by decide))
+  | 62 => exact (m.upC 26 0 [18, 10, 58] (by decide))
+  | 63 => exact (m.lowC 26 0 [27, 24, 30, 18, 10] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg9 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 576 ≤ i) (hhi : i < 640) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 576 + (i - 576) := by omega
+  rw [h_eq]
+  match h_k : i - 576 with
+  | 0 => exact (m.lowC 26 0 [27, 24, 30, 18, 58] (by decide))
+  | 1 => exact (m.lowC 26 0 [27, 24, 30, 10, 58] (by decide))
+  | 2 => exact (m.lowC 26 0 [27, 24, 18, 10, 58] (by decide))
+  | 3 => exact (m.lowC 26 0 [27, 30, 18, 10, 58] (by decide))
+  | 4 => exact (m.lowC 26 0 [24, 30, 18, 10, 58] (by decide))
+  | 5 => exact (m.upC 26 1 [24, 30, 10] (by decide))
+  | 6 => exact (m.upC 26 1 [24, 30, 58] (by decide))
+  | 7 => exact (m.upC 26 1 [24, 18, 10] (by decide))
+  | 8 => exact (m.upC 26 1 [24, 18, 58] (by decide))
+  | 9 => exact (m.upC 26 1 [24, 10, 58] (by decide))
+  | 10 => exact (m.upC 26 1 [30, 10, 58] (by decide))
+  | 11 => exact (m.upC 26 1 [18, 10, 58] (by decide))
+  | 12 => exact (m.lowC 26 1 [27, 24, 30, 18, 10] (by decide))
+  | 13 => exact (m.lowC 26 1 [27, 24, 30, 18, 58] (by decide))
+  | 14 => exact (m.lowC 26 1 [27, 24, 30, 10, 58] (by decide))
+  | 15 => exact (m.lowC 26 1 [27, 24, 18, 10, 58] (by decide))
+  | 16 => exact (m.lowC 26 1 [27, 30, 18, 10, 58] (by decide))
+  | 17 => exact (m.lowC 26 1 [24, 30, 18, 10, 58] (by decide))
+  | 18 => exact (m.sepC 27 (by decide))
+  | 19 => exact (m.upC 27 0 [26, 25, 31] (by decide))
+  | 20 => exact (m.upC 27 0 [26, 31, 19] (by decide))
+  | 21 => exact (m.upC 27 0 [26, 31, 11] (by decide))
+  | 22 => exact (m.upC 27 0 [26, 31, 59] (by decide))
+  | 23 => exact (m.upC 27 0 [25, 31, 19] (by decide))
+  | 24 => exact (m.upC 27 0 [25, 31, 11] (by decide))
+  | 25 => exact (m.upC 27 0 [25, 31, 59] (by decide))
+  | 26 => exact (m.upC 27 0 [31, 19, 11] (by decide))
+  | 27 => exact (m.upC 27 0 [31, 19, 59] (by decide))
+  | 28 => exact (m.upC 27 0 [31, 11, 59] (by decide))
+  | 29 => exact (m.lowC 27 0 [26, 25, 19, 11, 59] (by decide))
+  | 30 => exact (m.upC 27 1 [26, 25, 31] (by decide))
+  | 31 => exact (m.upC 27 1 [26, 31, 11] (by decide))
+  | 32 => exact (m.upC 27 1 [26, 31, 59] (by decide))
+  | 33 => exact (m.upC 27 1 [25, 31, 11] (by decide))
+  | 34 => exact (m.upC 27 1 [25, 31, 59] (by decide))
+  | 35 => exact (m.upC 27 1 [31, 11, 59] (by decide))
+  | 36 => exact (m.sepC 28 (by decide))
+  | 37 => exact (m.upC 28 0 [29, 24, 12] (by decide))
+  | 38 => exact (m.upC 28 0 [29, 20, 12] (by decide))
+  | 39 => exact (m.upC 28 0 [29, 12, 60] (by decide))
+  | 40 => exact (m.upC 28 0 [30, 24, 12] (by decide))
+  | 41 => exact (m.upC 28 0 [30, 20, 12] (by decide))
+  | 42 => exact (m.upC 28 0 [30, 12, 60] (by decide))
+  | 43 => exact (m.upC 28 0 [24, 20, 12] (by decide))
+  | 44 => exact (m.upC 28 0 [24, 12, 60] (by decide))
+  | 45 => exact (m.upC 28 0 [20, 12, 60] (by decide))
+  | 46 => exact (m.lowC 28 0 [29, 30, 24, 20, 60] (by decide))
+  | 47 => exact (m.upC 28 1 [29, 24, 12] (by decide))
+  | 48 => exact (m.upC 28 1 [29, 20, 12] (by decide))
+  | 49 => exact (m.upC 28 1 [29, 12, 60] (by decide))
+  | 50 => exact (m.upC 28 1 [30, 24, 12] (by decide))
+  | 51 => exact (m.upC 28 1 [30, 12, 60] (by decide))
+  | 52 => exact (m.upC 28 1 [24, 20, 12] (by decide))
+  | 53 => exact (m.upC 28 1 [24, 12, 60] (by decide))
+  | 54 => exact (m.upC 28 1 [20, 12, 60] (by decide))
+  | 55 => exact (m.lowC 28 1 [29, 30, 24, 20, 60] (by decide))
+  | 56 => exact (m.sepC 29 (by decide))
+  | 57 => exact (m.upC 29 0 [28, 31, 25] (by decide))
+  | 58 => exact (m.upC 29 0 [28, 31, 21] (by decide))
+  | 59 => exact (m.upC 29 0 [28, 31, 61] (by decide))
+  | 60 => exact (m.upC 29 0 [31, 25, 21] (by decide))
+  | 61 => exact (m.upC 29 0 [31, 25, 13] (by decide))
+  | 62 => exact (m.upC 29 0 [31, 25, 61] (by decide))
+  | 63 => exact (m.upC 29 0 [31, 21, 13] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg10 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 640 ≤ i) (hhi : i < 704) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 640 + (i - 640) := by omega
+  rw [h_eq]
+  match h_k : i - 640 with
+  | 0 => exact (m.upC 29 0 [31, 21, 61] (by decide))
+  | 1 => exact (m.upC 29 0 [31, 13, 61] (by decide))
+  | 2 => exact (m.lowC 29 0 [28, 25, 21, 13, 61] (by decide))
+  | 3 => exact (m.upC 29 1 [28, 31, 25] (by decide))
+  | 4 => exact (m.upC 29 1 [28, 31, 21] (by decide))
+  | 5 => exact (m.upC 29 1 [28, 31, 61] (by decide))
+  | 6 => exact (m.upC 29 1 [31, 25, 21] (by decide))
+  | 7 => exact (m.upC 29 1 [31, 25, 13] (by decide))
+  | 8 => exact (m.upC 29 1 [31, 25, 61] (by decide))
+  | 9 => exact (m.upC 29 1 [31, 21, 13] (by decide))
+  | 10 => exact (m.upC 29 1 [31, 21, 61] (by decide))
+  | 11 => exact (m.upC 29 1 [31, 13, 61] (by decide))
+  | 12 => exact (m.sepC 30 (by decide))
+  | 13 => exact (m.upC 30 0 [31, 28, 26] (by decide))
+  | 14 => exact (m.upC 30 0 [31, 28, 22] (by decide))
+  | 15 => exact (m.upC 30 0 [31, 28, 62] (by decide))
+  | 16 => exact (m.upC 30 0 [31, 26, 22] (by decide))
+  | 17 => exact (m.upC 30 0 [31, 26, 14] (by decide))
+  | 18 => exact (m.upC 30 0 [31, 26, 62] (by decide))
+  | 19 => exact (m.upC 30 0 [31, 22, 14] (by decide))
+  | 20 => exact (m.upC 30 0 [31, 22, 62] (by decide))
+  | 21 => exact (m.upC 30 0 [31, 14, 62] (by decide))
+  | 22 => exact (m.lowC 30 0 [28, 26, 22, 14, 62] (by decide))
+  | 23 => exact (m.upC 30 1 [31, 28, 26] (by decide))
+  | 24 => exact (m.upC 30 1 [31, 28, 22] (by decide))
+  | 25 => exact (m.upC 30 1 [31, 28, 62] (by decide))
+  | 26 => exact (m.upC 30 1 [31, 26, 22] (by decide))
+  | 27 => exact (m.upC 30 1 [31, 26, 14] (by decide))
+  | 28 => exact (m.upC 30 1 [31, 26, 62] (by decide))
+  | 29 => exact (m.upC 30 1 [31, 22, 14] (by decide))
+  | 30 => exact (m.upC 30 1 [31, 22, 62] (by decide))
+  | 31 => exact (m.upC 30 1 [31, 14, 62] (by decide))
+  | 32 => exact (m.pinC 31 0 (by decide))
+  | 33 => exact (m.pinC 31 1 (by decide))
+  | 34 => exact (m.upC 31 0 [30, 29] (by decide))
+  | 35 => exact (m.upC 31 0 [30, 27] (by decide))
+  | 36 => exact (m.upC 31 0 [30, 23] (by decide))
+  | 37 => exact (m.upC 31 0 [30, 15] (by decide))
+  | 38 => exact (m.upC 31 0 [30, 63] (by decide))
+  | 39 => exact (m.upC 31 0 [29, 27] (by decide))
+  | 40 => exact (m.upC 31 0 [29, 23] (by decide))
+  | 41 => exact (m.upC 31 0 [29, 15] (by decide))
+  | 42 => exact (m.upC 31 0 [29, 63] (by decide))
+  | 43 => exact (m.upC 31 0 [27, 23] (by decide))
+  | 44 => exact (m.upC 31 0 [27, 15] (by decide))
+  | 45 => exact (m.upC 31 0 [27, 63] (by decide))
+  | 46 => exact (m.upC 31 0 [23, 15] (by decide))
+  | 47 => exact (m.upC 31 0 [23, 63] (by decide))
+  | 48 => exact (m.lowC 31 0 [30, 29, 27, 23, 15, 63] (by decide))
+  | 49 => exact (m.upC 31 1 [30, 29] (by decide))
+  | 50 => exact (m.upC 31 1 [30, 27] (by decide))
+  | 51 => exact (m.upC 31 1 [30, 23] (by decide))
+  | 52 => exact (m.upC 31 1 [30, 15] (by decide))
+  | 53 => exact (m.upC 31 1 [30, 63] (by decide))
+  | 54 => exact (m.upC 31 1 [29, 27] (by decide))
+  | 55 => exact (m.upC 31 1 [29, 23] (by decide))
+  | 56 => exact (m.upC 31 1 [29, 15] (by decide))
+  | 57 => exact (m.upC 31 1 [29, 63] (by decide))
+  | 58 => exact (m.upC 31 1 [27, 23] (by decide))
+  | 59 => exact (m.upC 31 1 [27, 15] (by decide))
+  | 60 => exact (m.upC 31 1 [27, 63] (by decide))
+  | 61 => exact (m.upC 31 1 [23, 15] (by decide))
+  | 62 => exact (m.upC 31 1 [23, 63] (by decide))
+  | 63 => exact (m.upC 31 1 [15, 63] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg11 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 704 ≤ i) (hhi : i < 768) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 704 + (i - 704) := by omega
+  rw [h_eq]
+  match h_k : i - 704 with
+  | 0 => exact (m.sepC 32 (by decide))
+  | 1 => exact (m.upC 32 0 [33, 48, 0] (by decide))
+  | 2 => exact (m.upC 32 0 [34, 48, 0] (by decide))
+  | 3 => exact (m.upC 32 0 [36, 48, 0] (by decide))
+  | 4 => exact (m.upC 32 0 [40, 48, 0] (by decide))
+  | 5 => exact (m.upC 32 1 [33, 48, 0] (by decide))
+  | 6 => exact (m.upC 32 1 [34, 48, 0] (by decide))
+  | 7 => exact (m.upC 32 1 [36, 48, 0] (by decide))
+  | 8 => exact (m.upC 32 1 [40, 48, 0] (by decide))
+  | 9 => exact (m.sepC 33 (by decide))
+  | 10 => exact (m.upC 33 0 [35, 37, 41] (by decide))
+  | 11 => exact (m.upC 33 0 [35, 37, 49] (by decide))
+  | 12 => exact (m.upC 33 0 [35, 37, 1] (by decide))
+  | 13 => exact (m.upC 33 0 [35, 41, 49] (by decide))
+  | 14 => exact (m.upC 33 0 [35, 41, 1] (by decide))
+  | 15 => exact (m.upC 33 0 [35, 49, 1] (by decide))
+  | 16 => exact (m.upC 33 0 [37, 41, 49] (by decide))
+  | 17 => exact (m.upC 33 0 [37, 41, 1] (by decide))
+  | 18 => exact (m.upC 33 0 [37, 49, 1] (by decide))
+  | 19 => exact (m.upC 33 0 [41, 49, 1] (by decide))
+  | 20 => exact (m.lowC 33 0 [32, 35, 37, 41, 49] (by decide))
+  | 21 => exact (m.lowC 33 0 [32, 35, 37, 41, 1] (by decide))
+  | 22 => exact (m.lowC 33 0 [32, 35, 37, 49, 1] (by decide))
+  | 23 => exact (m.lowC 33 0 [32, 35, 41, 49, 1] (by decide))
+  | 24 => exact (m.lowC 33 0 [32, 37, 41, 49, 1] (by decide))
+  | 25 => exact (m.upC 33 1 [35, 37, 41] (by decide))
+  | 26 => exact (m.upC 33 1 [35, 37, 49] (by decide))
+  | 27 => exact (m.upC 33 1 [35, 37, 1] (by decide))
+  | 28 => exact (m.upC 33 1 [35, 41, 49] (by decide))
+  | 29 => exact (m.upC 33 1 [35, 41, 1] (by decide))
+  | 30 => exact (m.upC 33 1 [35, 49, 1] (by decide))
+  | 31 => exact (m.upC 33 1 [37, 41, 49] (by decide))
+  | 32 => exact (m.upC 33 1 [37, 41, 1] (by decide))
+  | 33 => exact (m.upC 33 1 [37, 49, 1] (by decide))
+  | 34 => exact (m.upC 33 1 [41, 49, 1] (by decide))
+  | 35 => exact (m.lowC 33 1 [32, 35, 37, 41, 1] (by decide))
+  | 36 => exact (m.lowC 33 1 [32, 35, 37, 49, 1] (by decide))
+  | 37 => exact (m.lowC 33 1 [32, 35, 41, 49, 1] (by decide))
+  | 38 => exact (m.lowC 33 1 [32, 37, 41, 49, 1] (by decide))
+  | 39 => exact (m.sepC 34 (by decide))
+  | 40 => exact (m.upC 34 0 [35, 38, 42] (by decide))
+  | 41 => exact (m.upC 34 0 [35, 38, 50] (by decide))
+  | 42 => exact (m.upC 34 0 [35, 38, 2] (by decide))
+  | 43 => exact (m.upC 34 0 [35, 42, 50] (by decide))
+  | 44 => exact (m.upC 34 0 [35, 42, 2] (by decide))
+  | 45 => exact (m.upC 34 0 [35, 50, 2] (by decide))
+  | 46 => exact (m.upC 34 0 [38, 42, 50] (by decide))
+  | 47 => exact (m.upC 34 0 [38, 42, 2] (by decide))
+  | 48 => exact (m.upC 34 0 [38, 50, 2] (by decide))
+  | 49 => exact (m.upC 34 0 [42, 50, 2] (by decide))
+  | 50 => exact (m.lowC 34 0 [35, 32, 38, 42, 50] (by decide))
+  | 51 => exact (m.lowC 34 0 [35, 32, 38, 42, 2] (by decide))
+  | 52 => exact (m.lowC 34 0 [35, 32, 38, 50, 2] (by decide))
+  | 53 => exact (m.lowC 34 0 [35, 32, 42, 50, 2] (by decide))
+  | 54 => exact (m.lowC 34 0 [32, 38, 42, 50, 2] (by decide))
+  | 55 => exact (m.upC 34 1 [35, 38, 42] (by decide))
+  | 56 => exact (m.upC 34 1 [35, 38, 50] (by decide))
+  | 57 => exact (m.upC 34 1 [35, 38, 2] (by decide))
+  | 58 => exact (m.upC 34 1 [35, 42, 50] (by decide))
+  | 59 => exact (m.upC 34 1 [35, 42, 2] (by decide))
+  | 60 => exact (m.upC 34 1 [35, 50, 2] (by decide))
+  | 61 => exact (m.upC 34 1 [38, 42, 50] (by decide))
+  | 62 => exact (m.upC 34 1 [38, 42, 2] (by decide))
+  | 63 => exact (m.upC 34 1 [38, 50, 2] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg12 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 768 ≤ i) (hhi : i < 832) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 768 + (i - 768) := by omega
+  rw [h_eq]
+  match h_k : i - 768 with
+  | 0 => exact (m.upC 34 1 [42, 50, 2] (by decide))
+  | 1 => exact (m.lowC 34 1 [35, 32, 38, 42, 50] (by decide))
+  | 2 => exact (m.lowC 34 1 [35, 32, 38, 50, 2] (by decide))
+  | 3 => exact (m.lowC 34 1 [35, 32, 42, 50, 2] (by decide))
+  | 4 => exact (m.lowC 34 1 [32, 38, 42, 50, 2] (by decide))
+  | 5 => exact (m.sepC 35 (by decide))
+  | 6 => exact (m.upC 35 0 [34, 33, 39] (by decide))
+  | 7 => exact (m.upC 35 0 [34, 33, 43] (by decide))
+  | 8 => exact (m.upC 35 0 [34, 33, 51] (by decide))
+  | 9 => exact (m.upC 35 0 [34, 33, 3] (by decide))
+  | 10 => exact (m.upC 35 0 [34, 39, 51] (by decide))
+  | 11 => exact (m.upC 35 0 [34, 39, 3] (by decide))
+  | 12 => exact (m.upC 35 0 [34, 43, 51] (by decide))
+  | 13 => exact (m.upC 35 0 [34, 51, 3] (by decide))
+  | 14 => exact (m.upC 35 0 [33, 39, 51] (by decide))
+  | 15 => exact (m.upC 35 0 [33, 39, 3] (by decide))
+  | 16 => exact (m.upC 35 0 [33, 43, 51] (by decide))
+  | 17 => exact (m.upC 35 0 [33, 43, 3] (by decide))
+  | 18 => exact (m.upC 35 0 [33, 51, 3] (by decide))
+  | 19 => exact (m.upC 35 0 [43, 51, 3] (by decide))
+  | 20 => exact (m.lowC 35 0 [34, 33, 39, 43, 51] (by decide))
+  | 21 => exact (m.lowC 35 0 [34, 33, 39, 43, 3] (by decide))
+  | 22 => exact (m.lowC 35 0 [34, 33, 39, 51, 3] (by decide))
+  | 23 => exact (m.lowC 35 0 [34, 33, 43, 51, 3] (by decide))
+  | 24 => exact (m.lowC 35 0 [34, 39, 43, 51, 3] (by decide))
+  | 25 => exact (m.lowC 35 0 [33, 39, 43, 51, 3] (by decide))
+  | 26 => exact (m.upC 35 1 [34, 33, 39] (by decide))
+  | 27 => exact (m.upC 35 1 [34, 33, 43] (by decide))
+  | 28 => exact (m.upC 35 1 [34, 33, 51] (by decide))
+  | 29 => exact (m.upC 35 1 [34, 33, 3] (by decide))
+  | 30 => exact (m.upC 35 1 [34, 39, 51] (by decide))
+  | 31 => exact (m.upC 35 1 [34, 39, 3] (by decide))
+  | 32 => exact (m.upC 35 1 [34, 43, 51] (by decide))
+  | 33 => exact (m.upC 35 1 [34, 43, 3] (by decide))
+  | 34 => exact (m.upC 35 1 [34, 51, 3] (by decide))
+  | 35 => exact (m.upC 35 1 [33, 39, 51] (by decide))
+  | 36 => exact (m.upC 35 1 [33, 39, 3] (by decide))
+  | 37 => exact (m.upC 35 1 [33, 43, 51] (by decide))
+  | 38 => exact (m.upC 35 1 [33, 51, 3] (by decide))
+  | 39 => exact (m.upC 35 1 [39, 51, 3] (by decide))
+  | 40 => exact (m.upC 35 1 [43, 51, 3] (by decide))
+  | 41 => exact (m.lowC 35 1 [34, 33, 39, 43, 51] (by decide))
+  | 42 => exact (m.lowC 35 1 [34, 33, 39, 43, 3] (by decide))
+  | 43 => exact (m.lowC 35 1 [34, 33, 39, 51, 3] (by decide))
+  | 44 => exact (m.lowC 35 1 [34, 33, 43, 51, 3] (by decide))
+  | 45 => exact (m.lowC 35 1 [34, 39, 43, 51, 3] (by decide))
+  | 46 => exact (m.lowC 35 1 [33, 39, 43, 51, 3] (by decide))
+  | 47 => exact (m.sepC 36 (by decide))
+  | 48 => exact (m.upC 36 0 [37, 38, 44] (by decide))
+  | 49 => exact (m.upC 36 0 [37, 38, 52] (by decide))
+  | 50 => exact (m.upC 36 0 [37, 44, 52] (by decide))
+  | 51 => exact (m.upC 36 0 [38, 44, 52] (by decide))
+  | 52 => exact (m.lowC 36 0 [37, 38, 32, 44, 4] (by decide))
+  | 53 => exact (m.lowC 36 0 [37, 38, 32, 52, 4] (by decide))
+  | 54 => exact (m.lowC 36 0 [37, 32, 44, 52, 4] (by decide))
+  | 55 => exact (m.lowC 36 0 [38, 32, 44, 52, 4] (by decide))
+  | 56 => exact (m.upC 36 1 [37, 38, 44] (by decide))
+  | 57 => exact (m.upC 36 1 [37, 38, 52] (by decide))
+  | 58 => exact (m.upC 36 1 [37, 44, 52] (by decide))
+  | 59 => exact (m.upC 36 1 [38, 44, 52] (by decide))
+  | 60 => exact (m.lowC 36 1 [37, 38, 32, 44, 4] (by decide))
+  | 61 => exact (m.lowC 36 1 [37, 32, 44, 52, 4] (by decide))
+  | 62 => exact (m.lowC 36 1 [38, 32, 44, 52, 4] (by decide))
+  | 63 => exact (m.sepC 37 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg13 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 832 ≤ i) (hhi : i < 896) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 832 + (i - 832) := by omega
+  rw [h_eq]
+  match h_k : i - 832 with
+  | 0 => exact (m.upC 37 0 [36, 39, 5] (by decide))
+  | 1 => exact (m.upC 37 0 [36, 33, 45] (by decide))
+  | 2 => exact (m.upC 37 0 [36, 33, 53] (by decide))
+  | 3 => exact (m.upC 37 0 [36, 33, 5] (by decide))
+  | 4 => exact (m.upC 37 0 [36, 45, 53] (by decide))
+  | 5 => exact (m.upC 37 0 [36, 45, 5] (by decide))
+  | 6 => exact (m.upC 37 0 [36, 53, 5] (by decide))
+  | 7 => exact (m.upC 37 0 [33, 45, 53] (by decide))
+  | 8 => exact (m.upC 37 0 [33, 45, 5] (by decide))
+  | 9 => exact (m.upC 37 0 [33, 53, 5] (by decide))
+  | 10 => exact (m.upC 37 0 [45, 53, 5] (by decide))
+  | 11 => exact (m.lowC 37 0 [36, 39, 33, 45, 53] (by decide))
+  | 12 => exact (m.lowC 37 0 [36, 39, 33, 45, 5] (by decide))
+  | 13 => exact (m.lowC 37 0 [36, 39, 33, 53, 5] (by decide))
+  | 14 => exact (m.lowC 37 0 [36, 39, 45, 53, 5] (by decide))
+  | 15 => exact (m.lowC 37 0 [36, 33, 45, 53, 5] (by decide))
+  | 16 => exact (m.lowC 37 0 [39, 33, 45, 53, 5] (by decide))
+  | 17 => exact (m.upC 37 1 [36, 33, 45] (by decide))
+  | 18 => exact (m.upC 37 1 [36, 33, 53] (by decide))
+  | 19 => exact (m.upC 37 1 [36, 33, 5] (by decide))
+  | 20 => exact (m.upC 37 1 [36, 45, 53] (by decide))
+  | 21 => exact (m.upC 37 1 [36, 45, 5] (by decide))
+  | 22 => exact (m.upC 37 1 [36, 53, 5] (by decide))
+  | 23 => exact (m.upC 37 1 [39, 33, 53] (by decide))
+  | 24 => exact (m.upC 37 1 [39, 33, 5] (by decide))
+  | 25 => exact (m.upC 37 1 [33, 45, 53] (by decide))
+  | 26 => exact (m.upC 37 1 [33, 45, 5] (by decide))
+  | 27 => exact (m.upC 37 1 [33, 53, 5] (by decide))
+  | 28 => exact (m.lowC 37 1 [36, 39, 33, 45, 53] (by decide))
+  | 29 => exact (m.lowC 37 1 [36, 39, 33, 45, 5] (by decide))
+  | 30 => exact (m.lowC 37 1 [36, 39, 33, 53, 5] (by decide))
+  | 31 => exact (m.lowC 37 1 [36, 39, 45, 53, 5] (by decide))
+  | 32 => exact (m.lowC 37 1 [36, 33, 45, 53, 5] (by decide))
+  | 33 => exact (m.lowC 37 1 [39, 33, 45, 53, 5] (by decide))
+  | 34 => exact (m.sepC 38 (by decide))
+  | 35 => exact (m.upC 38 0 [39, 36, 34] (by decide))
+  | 36 => exact (m.upC 38 0 [39, 36, 54] (by decide))
+  | 37 => exact (m.upC 38 0 [39, 34, 6] (by decide))
+  | 38 => exact (m.upC 38 0 [36, 34, 46] (by decide))
+  | 39 => exact (m.upC 38 0 [36, 34, 54] (by decide))
+  | 40 => exact (m.upC 38 0 [36, 34, 6] (by decide))
+  | 41 => exact (m.upC 38 0 [36, 46, 54] (by decide))
+  | 42 => exact (m.upC 38 0 [36, 46, 6] (by decide))
+  | 43 => exact (m.upC 38 0 [36, 54, 6] (by decide))
+  | 44 => exact (m.upC 38 0 [34, 46, 54] (by decide))
+  | 45 => exact (m.upC 38 0 [34, 46, 6] (by decide))
+  | 46 => exact (m.upC 38 0 [34, 54, 6] (by decide))
+  | 47 => exact (m.upC 38 0 [46, 54, 6] (by decide))
+  | 48 => exact (m.lowC 38 0 [39, 36, 34, 46, 54] (by decide))
+  | 49 => exact (m.lowC 38 0 [39, 36, 34, 46, 6] (by decide))
+  | 50 => exact (m.lowC 38 0 [39, 36, 34, 54, 6] (by decide))
+  | 51 => exact (m.lowC 38 0 [39, 36, 46, 54, 6] (by decide))
+  | 52 => exact (m.lowC 38 0 [39, 34, 46, 54, 6] (by decide))
+  | 53 => exact (m.lowC 38 0 [36, 34, 46, 54, 6] (by decide))
+  | 54 => exact (m.upC 38 1 [39, 34, 54] (by decide))
+  | 55 => exact (m.upC 38 1 [36, 34, 46] (by decide))
+  | 56 => exact (m.upC 38 1 [36, 34, 54] (by decide))
+  | 57 => exact (m.upC 38 1 [36, 34, 6] (by decide))
+  | 58 => exact (m.upC 38 1 [36, 46, 54] (by decide))
+  | 59 => exact (m.upC 38 1 [36, 46, 6] (by decide))
+  | 60 => exact (m.upC 38 1 [36, 54, 6] (by decide))
+  | 61 => exact (m.upC 38 1 [34, 46, 54] (by decide))
+  | 62 => exact (m.upC 38 1 [34, 46, 6] (by decide))
+  | 63 => exact (m.upC 38 1 [34, 54, 6] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg14 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 896 ≤ i) (hhi : i < 960) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 896 + (i - 896) := by omega
+  rw [h_eq]
+  match h_k : i - 896 with
+  | 0 => exact (m.lowC 38 1 [39, 36, 34, 46, 54] (by decide))
+  | 1 => exact (m.lowC 38 1 [39, 36, 34, 46, 6] (by decide))
+  | 2 => exact (m.lowC 38 1 [39, 36, 34, 54, 6] (by decide))
+  | 3 => exact (m.lowC 38 1 [39, 36, 46, 54, 6] (by decide))
+  | 4 => exact (m.lowC 38 1 [39, 34, 46, 54, 6] (by decide))
+  | 5 => exact (m.lowC 38 1 [36, 34, 46, 54, 6] (by decide))
+  | 6 => exact (m.sepC 39 (by decide))
+  | 7 => exact (m.upC 39 0 [38, 37, 47] (by decide))
+  | 8 => exact (m.upC 39 0 [38, 35, 47] (by decide))
+  | 9 => exact (m.upC 39 0 [38, 47, 55] (by decide))
+  | 10 => exact (m.upC 39 0 [38, 47, 7] (by decide))
+  | 11 => exact (m.upC 39 0 [37, 35, 47] (by decide))
+  | 12 => exact (m.upC 39 0 [37, 47, 55] (by decide))
+  | 13 => exact (m.upC 39 0 [37, 47, 7] (by decide))
+  | 14 => exact (m.upC 39 0 [35, 47, 55] (by decide))
+  | 15 => exact (m.upC 39 0 [35, 47, 7] (by decide))
+  | 16 => exact (m.upC 39 0 [47, 55, 7] (by decide))
+  | 17 => exact (m.lowC 39 0 [38, 37, 35, 55, 7] (by decide))
+  | 18 => exact (m.upC 39 1 [38, 37, 47] (by decide))
+  | 19 => exact (m.upC 39 1 [38, 35, 47] (by decide))
+  | 20 => exact (m.upC 39 1 [38, 47, 55] (by decide))
+  | 21 => exact (m.upC 39 1 [38, 47, 7] (by decide))
+  | 22 => exact (m.upC 39 1 [37, 35, 47] (by decide))
+  | 23 => exact (m.upC 39 1 [37, 47, 55] (by decide))
+  | 24 => exact (m.upC 39 1 [37, 47, 7] (by decide))
+  | 25 => exact (m.upC 39 1 [35, 47, 55] (by decide))
+  | 26 => exact (m.upC 39 1 [35, 47, 7] (by decide))
+  | 27 => exact (m.upC 39 1 [47, 55, 7] (by decide))
+  | 28 => exact (m.lowC 39 1 [38, 37, 35, 55, 7] (by decide))
+  | 29 => exact (m.sepC 40 (by decide))
+  | 30 => exact (m.upC 40 0 [41, 42, 44] (by decide))
+  | 31 => exact (m.upC 40 0 [41, 42, 56] (by decide))
+  | 32 => exact (m.upC 40 0 [41, 44, 56] (by decide))
+  | 33 => exact (m.upC 40 0 [42, 44, 56] (by decide))
+  | 34 => exact (m.lowC 40 0 [41, 42, 44, 32, 8] (by decide))
+  | 35 => exact (m.lowC 40 0 [41, 42, 32, 56, 8] (by decide))
+  | 36 => exact (m.lowC 40 0 [41, 44, 32, 56, 8] (by decide))
+  | 37 => exact (m.lowC 40 0 [42, 44, 32, 56, 8] (by decide))
+  | 38 => exact (m.upC 40 1 [41, 42, 44] (by decide))
+  | 39 => exact (m.upC 40 1 [41, 42, 56] (by decide))
+  | 40 => exact (m.lowC 40 1 [41, 42, 44, 32, 8] (by decide))
+  | 41 => exact (m.lowC 40 1 [41, 42, 32, 56, 8] (by decide))
+  | 42 => exact (m.lowC 40 1 [41, 44, 32, 56, 8] (by decide))
+  | 43 => exact (m.lowC 40 1 [42, 44, 32, 56, 8] (by decide))
+  | 44 => exact (m.sepC 41 (by decide))
+  | 45 => exact (m.upC 41 0 [40, 43, 57] (by decide))
+  | 46 => exact (m.upC 41 0 [40, 43, 9] (by decide))
+  | 47 => exact (m.upC 41 0 [40, 45, 33] (by decide))
+  | 48 => exact (m.upC 41 0 [40, 45, 57] (by decide))
+  | 49 => exact (m.upC 41 0 [40, 45, 9] (by decide))
+  | 50 => exact (m.upC 41 0 [40, 33, 57] (by decide))
+  | 51 => exact (m.upC 41 0 [40, 33, 9] (by decide))
+  | 52 => exact (m.upC 41 0 [40, 57, 9] (by decide))
+  | 53 => exact (m.upC 41 0 [43, 33, 57] (by decide))
+  | 54 => exact (m.upC 41 0 [43, 33, 9] (by decide))
+  | 55 => exact (m.upC 41 0 [43, 57, 9] (by decide))
+  | 56 => exact (m.upC 41 0 [45, 33, 57] (by decide))
+  | 57 => exact (m.upC 41 0 [45, 33, 9] (by decide))
+  | 58 => exact (m.upC 41 0 [45, 57, 9] (by decide))
+  | 59 => exact (m.upC 41 0 [33, 57, 9] (by decide))
+  | 60 => exact (m.lowC 41 0 [40, 43, 45, 33, 57] (by decide))
+  | 61 => exact (m.lowC 41 0 [40, 43, 45, 33, 9] (by decide))
+  | 62 => exact (m.lowC 41 0 [40, 43, 45, 57, 9] (by decide))
+  | 63 => exact (m.lowC 41 0 [40, 43, 33, 57, 9] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg15 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 960 ≤ i) (hhi : i < 1024) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 960 + (i - 960) := by omega
+  rw [h_eq]
+  match h_k : i - 960 with
+  | 0 => exact (m.lowC 41 0 [40, 45, 33, 57, 9] (by decide))
+  | 1 => exact (m.lowC 41 0 [43, 45, 33, 57, 9] (by decide))
+  | 2 => exact (m.upC 41 1 [40, 45, 33] (by decide))
+  | 3 => exact (m.upC 41 1 [40, 45, 57] (by decide))
+  | 4 => exact (m.upC 41 1 [40, 45, 9] (by decide))
+  | 5 => exact (m.upC 41 1 [40, 33, 57] (by decide))
+  | 6 => exact (m.upC 41 1 [40, 33, 9] (by decide))
+  | 7 => exact (m.upC 41 1 [40, 57, 9] (by decide))
+  | 8 => exact (m.upC 41 1 [45, 33, 57] (by decide))
+  | 9 => exact (m.upC 41 1 [45, 33, 9] (by decide))
+  | 10 => exact (m.upC 41 1 [45, 57, 9] (by decide))
+  | 11 => exact (m.upC 41 1 [33, 57, 9] (by decide))
+  | 12 => exact (m.lowC 41 1 [40, 43, 45, 33, 57] (by decide))
+  | 13 => exact (m.lowC 41 1 [40, 43, 45, 33, 9] (by decide))
+  | 14 => exact (m.lowC 41 1 [40, 43, 45, 57, 9] (by decide))
+  | 15 => exact (m.lowC 41 1 [40, 43, 33, 57, 9] (by decide))
+  | 16 => exact (m.lowC 41 1 [40, 45, 33, 57, 9] (by decide))
+  | 17 => exact (m.lowC 41 1 [43, 45, 33, 57, 9] (by decide))
+  | 18 => exact (m.sepC 42 (by decide))
+  | 19 => exact (m.upC 42 0 [43, 40, 58] (by decide))
+  | 20 => exact (m.upC 42 0 [43, 34, 58] (by decide))
+  | 21 => exact (m.upC 42 0 [43, 34, 10] (by decide))
+  | 22 => exact (m.upC 42 0 [43, 58, 10] (by decide))
+  | 23 => exact (m.upC 42 0 [40, 46, 34] (by decide))
+  | 24 => exact (m.upC 42 0 [40, 46, 58] (by decide))
+  | 25 => exact (m.upC 42 0 [40, 46, 10] (by decide))
+  | 26 => exact (m.upC 42 0 [40, 34, 58] (by decide))
+  | 27 => exact (m.upC 42 0 [40, 34, 10] (by decide))
+  | 28 => exact (m.upC 42 0 [40, 58, 10] (by decide))
+  | 29 => exact (m.upC 42 0 [46, 34, 58] (by decide))
+  | 30 => exact (m.upC 42 0 [46, 34, 10] (by decide))
+  | 31 => exact (m.upC 42 0 [46, 58, 10] (by decide))
+  | 32 => exact (m.upC 42 0 [34, 58, 10] (by decide))
+  | 33 => exact (m.lowC 42 0 [43, 40, 46, 34, 58] (by decide))
+  | 34 => exact (m.lowC 42 0 [43, 40, 46, 34, 10] (by decide))
+  | 35 => exact (m.lowC 42 0 [43, 40, 46, 58, 10] (by decide))
+  | 36 => exact (m.lowC 42 0 [43, 40, 34, 58, 10] (by decide))
+  | 37 => exact (m.lowC 42 0 [43, 46, 34, 58, 10] (by decide))
+  | 38 => exact (m.lowC 42 0 [40, 46, 34, 58, 10] (by decide))
+  | 39 => exact (m.upC 42 1 [43, 34, 58] (by decide))
+  | 40 => exact (m.upC 42 1 [43, 58, 10] (by decide))
+  | 41 => exact (m.upC 42 1 [40, 46, 34] (by decide))
+  | 42 => exact (m.upC 42 1 [40, 46, 58] (by decide))
+  | 43 => exact (m.upC 42 1 [40, 46, 10] (by decide))
+  | 44 => exact (m.upC 42 1 [40, 34, 58] (by decide))
+  | 45 => exact (m.upC 42 1 [40, 34, 10] (by decide))
+  | 46 => exact (m.upC 42 1 [40, 58, 10] (by decide))
+  | 47 => exact (m.upC 42 1 [46, 34, 58] (by decide))
+  | 48 => exact (m.upC 42 1 [46, 34, 10] (by decide))
+  | 49 => exact (m.upC 42 1 [46, 58, 10] (by decide))
+  | 50 => exact (m.upC 42 1 [34, 58, 10] (by decide))
+  | 51 => exact (m.lowC 42 1 [43, 40, 46, 34, 58] (by decide))
+  | 52 => exact (m.lowC 42 1 [43, 40, 46, 34, 10] (by decide))
+  | 53 => exact (m.lowC 42 1 [43, 40, 46, 58, 10] (by decide))
+  | 54 => exact (m.lowC 42 1 [43, 40, 34, 58, 10] (by decide))
+  | 55 => exact (m.lowC 42 1 [43, 46, 34, 58, 10] (by decide))
+  | 56 => exact (m.lowC 42 1 [40, 46, 34, 58, 10] (by decide))
+  | 57 => exact (m.sepC 43 (by decide))
+  | 58 => exact (m.upC 43 0 [42, 41, 47] (by decide))
+  | 59 => exact (m.upC 43 0 [42, 47, 35] (by decide))
+  | 60 => exact (m.upC 43 0 [42, 47, 59] (by decide))
+  | 61 => exact (m.upC 43 0 [42, 47, 11] (by decide))
+  | 62 => exact (m.upC 43 0 [41, 47, 35] (by decide))
+  | 63 => exact (m.upC 43 0 [41, 47, 59] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg16 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1024 ≤ i) (hhi : i < 1088) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1024 + (i - 1024) := by omega
+  rw [h_eq]
+  match h_k : i - 1024 with
+  | 0 => exact (m.upC 43 0 [41, 47, 11] (by decide))
+  | 1 => exact (m.upC 43 0 [47, 35, 59] (by decide))
+  | 2 => exact (m.upC 43 0 [47, 35, 11] (by decide))
+  | 3 => exact (m.upC 43 0 [47, 59, 11] (by decide))
+  | 4 => exact (m.lowC 43 0 [42, 41, 35, 59, 11] (by decide))
+  | 5 => exact (m.upC 43 1 [42, 41, 47] (by decide))
+  | 6 => exact (m.upC 43 1 [42, 47, 35] (by decide))
+  | 7 => exact (m.upC 43 1 [42, 47, 59] (by decide))
+  | 8 => exact (m.upC 43 1 [42, 47, 11] (by decide))
+  | 9 => exact (m.upC 43 1 [41, 47, 35] (by decide))
+  | 10 => exact (m.upC 43 1 [41, 47, 59] (by decide))
+  | 11 => exact (m.upC 43 1 [41, 47, 11] (by decide))
+  | 12 => exact (m.upC 43 1 [47, 35, 59] (by decide))
+  | 13 => exact (m.upC 43 1 [47, 35, 11] (by decide))
+  | 14 => exact (m.upC 43 1 [47, 59, 11] (by decide))
+  | 15 => exact (m.lowC 43 1 [42, 41, 35, 59, 11] (by decide))
+  | 16 => exact (m.sepC 44 (by decide))
+  | 17 => exact (m.upC 44 0 [45, 40, 12] (by decide))
+  | 18 => exact (m.upC 44 0 [45, 36, 12] (by decide))
+  | 19 => exact (m.upC 44 0 [45, 60, 12] (by decide))
+  | 20 => exact (m.upC 44 0 [46, 40, 12] (by decide))
+  | 21 => exact (m.upC 44 0 [46, 36, 12] (by decide))
+  | 22 => exact (m.upC 44 0 [46, 60, 12] (by decide))
+  | 23 => exact (m.upC 44 0 [40, 36, 12] (by decide))
+  | 24 => exact (m.upC 44 0 [40, 60, 12] (by decide))
+  | 25 => exact (m.upC 44 0 [36, 60, 12] (by decide))
+  | 26 => exact (m.lowC 44 0 [45, 46, 40, 36, 60] (by decide))
+  | 27 => exact (m.upC 44 1 [45, 40, 12] (by decide))
+  | 28 => exact (m.upC 44 1 [45, 36, 12] (by decide))
+  | 29 => exact (m.upC 44 1 [45, 60, 12] (by decide))
+  | 30 => exact (m.upC 44 1 [46, 40, 12] (by decide))
+  | 31 => exact (m.upC 44 1 [46, 36, 12] (by decide))
+  | 32 => exact (m.upC 44 1 [46, 60, 12] (by decide))
+  | 33 => exact (m.upC 44 1 [40, 36, 12] (by decide))
+  | 34 => exact (m.upC 44 1 [40, 60, 12] (by decide))
+  | 35 => exact (m.upC 44 1 [36, 60, 12] (by decide))
+  | 36 => exact (m.lowC 44 1 [45, 46, 40, 36, 60] (by decide))
+  | 37 => exact (m.sepC 45 (by decide))
+  | 38 => exact (m.upC 45 0 [44, 47, 41] (by decide))
+  | 39 => exact (m.upC 45 0 [44, 47, 37] (by decide))
+  | 40 => exact (m.upC 45 0 [44, 47, 61] (by decide))
+  | 41 => exact (m.upC 45 0 [47, 41, 37] (by decide))
+  | 42 => exact (m.upC 45 0 [47, 41, 61] (by decide))
+  | 43 => exact (m.upC 45 0 [47, 41, 13] (by decide))
+  | 44 => exact (m.upC 45 0 [47, 37, 61] (by decide))
+  | 45 => exact (m.upC 45 0 [47, 37, 13] (by decide))
+  | 46 => exact (m.upC 45 0 [47, 61, 13] (by decide))
+  | 47 => exact (m.lowC 45 0 [44, 41, 37, 61, 13] (by decide))
+  | 48 => exact (m.upC 45 1 [44, 47, 41] (by decide))
+  | 49 => exact (m.upC 45 1 [44, 47, 37] (by decide))
+  | 50 => exact (m.upC 45 1 [44, 47, 61] (by decide))
+  | 51 => exact (m.upC 45 1 [47, 41, 37] (by decide))
+  | 52 => exact (m.upC 45 1 [47, 41, 61] (by decide))
+  | 53 => exact (m.upC 45 1 [47, 41, 13] (by decide))
+  | 54 => exact (m.upC 45 1 [47, 37, 61] (by decide))
+  | 55 => exact (m.upC 45 1 [47, 37, 13] (by decide))
+  | 56 => exact (m.upC 45 1 [47, 61, 13] (by decide))
+  | 57 => exact (m.upC 45 1 [41, 37, 61] (by decide))
+  | 58 => exact (m.lowC 45 1 [44, 41, 37, 61, 13] (by decide))
+  | 59 => exact (m.sepC 46 (by decide))
+  | 60 => exact (m.upC 46 0 [47, 44, 42] (by decide))
+  | 61 => exact (m.upC 46 0 [47, 44, 38] (by decide))
+  | 62 => exact (m.upC 46 0 [47, 44, 62] (by decide))
+  | 63 => exact (m.upC 46 0 [47, 42, 38] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg17 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1088 ≤ i) (hhi : i < 1152) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1088 + (i - 1088) := by omega
+  rw [h_eq]
+  match h_k : i - 1088 with
+  | 0 => exact (m.upC 46 0 [47, 42, 62] (by decide))
+  | 1 => exact (m.upC 46 0 [47, 42, 14] (by decide))
+  | 2 => exact (m.upC 46 0 [47, 38, 62] (by decide))
+  | 3 => exact (m.upC 46 0 [47, 38, 14] (by decide))
+  | 4 => exact (m.upC 46 0 [47, 62, 14] (by decide))
+  | 5 => exact (m.lowC 46 0 [44, 42, 38, 62, 14] (by decide))
+  | 6 => exact (m.upC 46 1 [47, 44, 42] (by decide))
+  | 7 => exact (m.upC 46 1 [47, 44, 38] (by decide))
+  | 8 => exact (m.upC 46 1 [47, 44, 62] (by decide))
+  | 9 => exact (m.upC 46 1 [47, 42, 38] (by decide))
+  | 10 => exact (m.upC 46 1 [47, 42, 62] (by decide))
+  | 11 => exact (m.upC 46 1 [47, 42, 14] (by decide))
+  | 12 => exact (m.upC 46 1 [47, 38, 62] (by decide))
+  | 13 => exact (m.upC 46 1 [47, 38, 14] (by decide))
+  | 14 => exact (m.upC 46 1 [47, 62, 14] (by decide))
+  | 15 => exact (m.lowC 46 1 [44, 42, 38, 62, 14] (by decide))
+  | 16 => exact (m.pinC 47 0 (by decide))
+  | 17 => exact (m.pinC 47 1 (by decide))
+  | 18 => exact (m.upC 47 0 [46, 45] (by decide))
+  | 19 => exact (m.upC 47 0 [46, 43] (by decide))
+  | 20 => exact (m.upC 47 0 [46, 39] (by decide))
+  | 21 => exact (m.upC 47 0 [46, 63] (by decide))
+  | 22 => exact (m.upC 47 0 [46, 15] (by decide))
+  | 23 => exact (m.upC 47 0 [45, 43] (by decide))
+  | 24 => exact (m.upC 47 0 [45, 39] (by decide))
+  | 25 => exact (m.upC 47 0 [45, 63] (by decide))
+  | 26 => exact (m.upC 47 0 [45, 15] (by decide))
+  | 27 => exact (m.upC 47 0 [43, 39] (by decide))
+  | 28 => exact (m.upC 47 0 [43, 63] (by decide))
+  | 29 => exact (m.upC 47 0 [43, 15] (by decide))
+  | 30 => exact (m.upC 47 0 [39, 63] (by decide))
+  | 31 => exact (m.upC 47 0 [39, 15] (by decide))
+  | 32 => exact (m.lowC 47 0 [46, 45, 43, 39, 63, 15] (by decide))
+  | 33 => exact (m.upC 47 1 [46, 45] (by decide))
+  | 34 => exact (m.upC 47 1 [46, 43] (by decide))
+  | 35 => exact (m.upC 47 1 [46, 39] (by decide))
+  | 36 => exact (m.upC 47 1 [46, 15] (by decide))
+  | 37 => exact (m.upC 47 1 [45, 43] (by decide))
+  | 38 => exact (m.upC 47 1 [45, 39] (by decide))
+  | 39 => exact (m.upC 47 1 [45, 63] (by decide))
+  | 40 => exact (m.upC 47 1 [45, 15] (by decide))
+  | 41 => exact (m.upC 47 1 [43, 39] (by decide))
+  | 42 => exact (m.upC 47 1 [43, 63] (by decide))
+  | 43 => exact (m.upC 47 1 [43, 15] (by decide))
+  | 44 => exact (m.upC 47 1 [39, 63] (by decide))
+  | 45 => exact (m.upC 47 1 [39, 15] (by decide))
+  | 46 => exact (m.lowC 47 1 [46, 45, 43, 39, 63, 15] (by decide))
+  | 47 => exact (m.pinC 48 0 (by decide))
+  | 48 => exact (m.pinC 48 1 (by decide))
+  | 49 => exact (m.upC 48 0 [49, 50] (by decide))
+  | 50 => exact (m.upC 48 0 [49, 52] (by decide))
+  | 51 => exact (m.upC 48 0 [49, 56] (by decide))
+  | 52 => exact (m.upC 48 0 [49, 32] (by decide))
+  | 53 => exact (m.upC 48 0 [49, 16] (by decide))
+  | 54 => exact (m.upC 48 0 [50, 52] (by decide))
+  | 55 => exact (m.upC 48 0 [50, 56] (by decide))
+  | 56 => exact (m.upC 48 0 [50, 32] (by decide))
+  | 57 => exact (m.upC 48 0 [50, 16] (by decide))
+  | 58 => exact (m.upC 48 0 [52, 56] (by decide))
+  | 59 => exact (m.upC 48 0 [52, 32] (by decide))
+  | 60 => exact (m.upC 48 0 [52, 16] (by decide))
+  | 61 => exact (m.upC 48 0 [56, 32] (by decide))
+  | 62 => exact (m.upC 48 0 [56, 16] (by decide))
+  | 63 => exact (m.lowC 48 0 [49, 50, 52, 56, 32, 16] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg18 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1152 ≤ i) (hhi : i < 1216) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1152 + (i - 1152) := by omega
+  rw [h_eq]
+  match h_k : i - 1152 with
+  | 0 => exact (m.upC 48 1 [49, 50] (by decide))
+  | 1 => exact (m.upC 48 1 [49, 52] (by decide))
+  | 2 => exact (m.upC 48 1 [49, 56] (by decide))
+  | 3 => exact (m.upC 48 1 [49, 32] (by decide))
+  | 4 => exact (m.upC 48 1 [49, 16] (by decide))
+  | 5 => exact (m.upC 48 1 [50, 52] (by decide))
+  | 6 => exact (m.upC 48 1 [50, 56] (by decide))
+  | 7 => exact (m.upC 48 1 [50, 32] (by decide))
+  | 8 => exact (m.upC 48 1 [50, 16] (by decide))
+  | 9 => exact (m.upC 48 1 [52, 56] (by decide))
+  | 10 => exact (m.upC 48 1 [52, 32] (by decide))
+  | 11 => exact (m.upC 48 1 [52, 16] (by decide))
+  | 12 => exact (m.upC 48 1 [56, 32] (by decide))
+  | 13 => exact (m.upC 48 1 [56, 16] (by decide))
+  | 14 => exact (m.lowC 48 1 [49, 50, 52, 56, 32, 16] (by decide))
+  | 15 => exact (m.sepC 49 (by decide))
+  | 16 => exact (m.upC 49 0 [48, 51, 53] (by decide))
+  | 17 => exact (m.upC 49 0 [48, 51, 57] (by decide))
+  | 18 => exact (m.upC 49 0 [48, 51, 33] (by decide))
+  | 19 => exact (m.upC 49 0 [48, 51, 17] (by decide))
+  | 20 => exact (m.upC 49 0 [48, 53, 57] (by decide))
+  | 21 => exact (m.upC 49 0 [48, 53, 33] (by decide))
+  | 22 => exact (m.upC 49 0 [48, 53, 17] (by decide))
+  | 23 => exact (m.upC 49 0 [48, 57, 33] (by decide))
+  | 24 => exact (m.upC 49 0 [48, 57, 17] (by decide))
+  | 25 => exact (m.upC 49 0 [48, 33, 17] (by decide))
+  | 26 => exact (m.lowC 49 0 [51, 53, 57, 33, 17] (by decide))
+  | 27 => exact (m.upC 49 1 [48, 51, 53] (by decide))
+  | 28 => exact (m.upC 49 1 [48, 51, 57] (by decide))
+  | 29 => exact (m.upC 49 1 [48, 51, 33] (by decide))
+  | 30 => exact (m.upC 49 1 [48, 51, 17] (by decide))
+  | 31 => exact (m.upC 49 1 [48, 53, 57] (by decide))
+  | 32 => exact (m.upC 49 1 [48, 53, 33] (by decide))
+  | 33 => exact (m.upC 49 1 [48, 53, 17] (by decide))
+  | 34 => exact (m.upC 49 1 [48, 57, 33] (by decide))
+  | 35 => exact (m.upC 49 1 [48, 57, 17] (by decide))
+  | 36 => exact (m.upC 49 1 [48, 33, 17] (by decide))
+  | 37 => exact (m.lowC 49 1 [51, 53, 57, 33, 17] (by decide))
+  | 38 => exact (m.sepC 50 (by decide))
+  | 39 => exact (m.upC 50 0 [51, 48, 54] (by decide))
+  | 40 => exact (m.upC 50 0 [51, 48, 58] (by decide))
+  | 41 => exact (m.upC 50 0 [51, 48, 34] (by decide))
+  | 42 => exact (m.upC 50 0 [51, 48, 18] (by decide))
+  | 43 => exact (m.upC 50 0 [48, 54, 58] (by decide))
+  | 44 => exact (m.upC 50 0 [48, 54, 34] (by decide))
+  | 45 => exact (m.upC 50 0 [48, 54, 18] (by decide))
+  | 46 => exact (m.upC 50 0 [48, 58, 34] (by decide))
+  | 47 => exact (m.upC 50 0 [48, 58, 18] (by decide))
+  | 48 => exact (m.upC 50 0 [48, 34, 18] (by decide))
+  | 49 => exact (m.lowC 50 0 [51, 54, 58, 34, 18] (by decide))
+  | 50 => exact (m.upC 50 1 [51, 48, 54] (by decide))
+  | 51 => exact (m.upC 50 1 [51, 48, 58] (by decide))
+  | 52 => exact (m.upC 50 1 [51, 48, 34] (by decide))
+  | 53 => exact (m.upC 50 1 [51, 48, 18] (by decide))
+  | 54 => exact (m.upC 50 1 [48, 54, 58] (by decide))
+  | 55 => exact (m.upC 50 1 [48, 54, 34] (by decide))
+  | 56 => exact (m.upC 50 1 [48, 54, 18] (by decide))
+  | 57 => exact (m.upC 50 1 [48, 58, 34] (by decide))
+  | 58 => exact (m.upC 50 1 [48, 58, 18] (by decide))
+  | 59 => exact (m.upC 50 1 [48, 34, 18] (by decide))
+  | 60 => exact (m.lowC 50 1 [51, 54, 58, 34, 18] (by decide))
+  | 61 => exact (m.sepC 51 (by decide))
+  | 62 => exact (m.upC 51 0 [50, 55, 59] (by decide))
+  | 63 => exact (m.upC 51 0 [50, 55, 35] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg19 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1216 ≤ i) (hhi : i < 1280) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1216 + (i - 1216) := by omega
+  rw [h_eq]
+  match h_k : i - 1216 with
+  | 0 => exact (m.upC 51 0 [50, 55, 19] (by decide))
+  | 1 => exact (m.upC 51 0 [50, 59, 35] (by decide))
+  | 2 => exact (m.upC 51 0 [50, 59, 19] (by decide))
+  | 3 => exact (m.upC 51 0 [50, 35, 19] (by decide))
+  | 4 => exact (m.upC 51 0 [49, 55, 59] (by decide))
+  | 5 => exact (m.upC 51 0 [49, 55, 35] (by decide))
+  | 6 => exact (m.upC 51 0 [49, 55, 19] (by decide))
+  | 7 => exact (m.upC 51 0 [49, 59, 35] (by decide))
+  | 8 => exact (m.upC 51 0 [49, 59, 19] (by decide))
+  | 9 => exact (m.upC 51 0 [49, 35, 19] (by decide))
+  | 10 => exact (m.upC 51 0 [55, 59, 35] (by decide))
+  | 11 => exact (m.upC 51 0 [55, 59, 19] (by decide))
+  | 12 => exact (m.upC 51 0 [55, 35, 19] (by decide))
+  | 13 => exact (m.upC 51 0 [59, 35, 19] (by decide))
+  | 14 => exact (m.lowC 51 0 [50, 49, 55, 59, 35] (by decide))
+  | 15 => exact (m.lowC 51 0 [50, 49, 55, 59, 19] (by decide))
+  | 16 => exact (m.lowC 51 0 [50, 49, 55, 35, 19] (by decide))
+  | 17 => exact (m.lowC 51 0 [50, 49, 59, 35, 19] (by decide))
+  | 18 => exact (m.lowC 51 0 [50, 55, 59, 35, 19] (by decide))
+  | 19 => exact (m.lowC 51 0 [49, 55, 59, 35, 19] (by decide))
+  | 20 => exact (m.upC 51 1 [50, 55, 59] (by decide))
+  | 21 => exact (m.upC 51 1 [50, 55, 35] (by decide))
+  | 22 => exact (m.upC 51 1 [50, 59, 35] (by decide))
+  | 23 => exact (m.upC 51 1 [49, 55, 59] (by decide))
+  | 24 => exact (m.upC 51 1 [49, 55, 35] (by decide))
+  | 25 => exact (m.upC 51 1 [49, 59, 35] (by decide))
+  | 26 => exact (m.upC 51 1 [55, 59, 35] (by decide))
+  | 27 => exact (m.lowC 51 1 [50, 49, 55, 59, 35] (by decide))
+  | 28 => exact (m.lowC 51 1 [50, 49, 55, 59, 19] (by decide))
+  | 29 => exact (m.lowC 51 1 [50, 49, 55, 35, 19] (by decide))
+  | 30 => exact (m.lowC 51 1 [50, 49, 59, 35, 19] (by decide))
+  | 31 => exact (m.lowC 51 1 [50, 55, 59, 35, 19] (by decide))
+  | 32 => exact (m.lowC 51 1 [49, 55, 59, 35, 19] (by decide))
+  | 33 => exact (m.sepC 52 (by decide))
+  | 34 => exact (m.upC 52 0 [53, 54, 48] (by decide))
+  | 35 => exact (m.upC 52 0 [53, 48, 60] (by decide))
+  | 36 => exact (m.upC 52 0 [53, 48, 36] (by decide))
+  | 37 => exact (m.upC 52 0 [53, 48, 20] (by decide))
+  | 38 => exact (m.upC 52 0 [54, 48, 60] (by decide))
+  | 39 => exact (m.upC 52 0 [54, 48, 36] (by decide))
+  | 40 => exact (m.upC 52 0 [54, 48, 20] (by decide))
+  | 41 => exact (m.upC 52 0 [48, 60, 36] (by decide))
+  | 42 => exact (m.upC 52 0 [48, 60, 20] (by decide))
+  | 43 => exact (m.upC 52 0 [48, 36, 20] (by decide))
+  | 44 => exact (m.lowC 52 0 [53, 54, 60, 36, 20] (by decide))
+  | 45 => exact (m.upC 52 1 [53, 54, 48] (by decide))
+  | 46 => exact (m.upC 52 1 [53, 48, 60] (by decide))
+  | 47 => exact (m.upC 52 1 [53, 48, 36] (by decide))
+  | 48 => exact (m.upC 52 1 [53, 48, 20] (by decide))
+  | 49 => exact (m.upC 52 1 [54, 48, 60] (by decide))
+  | 50 => exact (m.upC 52 1 [54, 48, 36] (by decide))
+  | 51 => exact (m.upC 52 1 [54, 48, 20] (by decide))
+  | 52 => exact (m.upC 52 1 [48, 60, 36] (by decide))
+  | 53 => exact (m.upC 52 1 [48, 60, 20] (by decide))
+  | 54 => exact (m.upC 52 1 [48, 36, 20] (by decide))
+  | 55 => exact (m.lowC 52 1 [53, 54, 60, 36, 20] (by decide))
+  | 56 => exact (m.sepC 53 (by decide))
+  | 57 => exact (m.upC 53 0 [52, 55, 61] (by decide))
+  | 58 => exact (m.upC 53 0 [52, 55, 37] (by decide))
+  | 59 => exact (m.upC 53 0 [52, 55, 21] (by decide))
+  | 60 => exact (m.upC 53 0 [52, 61, 37] (by decide))
+  | 61 => exact (m.upC 53 0 [52, 61, 21] (by decide))
+  | 62 => exact (m.upC 53 0 [52, 37, 21] (by decide))
+  | 63 => exact (m.upC 53 0 [55, 49, 61] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg20 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1280 ≤ i) (hhi : i < 1344) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1280 + (i - 1280) := by omega
+  rw [h_eq]
+  match h_k : i - 1280 with
+  | 0 => exact (m.upC 53 0 [55, 49, 37] (by decide))
+  | 1 => exact (m.upC 53 0 [55, 49, 21] (by decide))
+  | 2 => exact (m.upC 53 0 [55, 61, 37] (by decide))
+  | 3 => exact (m.upC 53 0 [55, 61, 21] (by decide))
+  | 4 => exact (m.upC 53 0 [55, 37, 21] (by decide))
+  | 5 => exact (m.upC 53 0 [49, 61, 37] (by decide))
+  | 6 => exact (m.upC 53 0 [49, 61, 21] (by decide))
+  | 7 => exact (m.upC 53 0 [49, 37, 21] (by decide))
+  | 8 => exact (m.upC 53 0 [61, 37, 21] (by decide))
+  | 9 => exact (m.lowC 53 0 [52, 55, 49, 61, 37] (by decide))
+  | 10 => exact (m.lowC 53 0 [52, 55, 49, 61, 21] (by decide))
+  | 11 => exact (m.lowC 53 0 [52, 55, 49, 37, 21] (by decide))
+  | 12 => exact (m.lowC 53 0 [52, 55, 61, 37, 21] (by decide))
+  | 13 => exact (m.lowC 53 0 [52, 49, 61, 37, 21] (by decide))
+  | 14 => exact (m.lowC 53 0 [55, 49, 61, 37, 21] (by decide))
+  | 15 => exact (m.upC 53 1 [52, 55, 61] (by decide))
+  | 16 => exact (m.upC 53 1 [52, 55, 37] (by decide))
+  | 17 => exact (m.upC 53 1 [52, 55, 21] (by decide))
+  | 18 => exact (m.upC 53 1 [52, 61, 37] (by decide))
+  | 19 => exact (m.upC 53 1 [52, 61, 21] (by decide))
+  | 20 => exact (m.upC 53 1 [52, 37, 21] (by decide))
+  | 21 => exact (m.upC 53 1 [55, 49, 61] (by decide))
+  | 22 => exact (m.upC 53 1 [55, 49, 37] (by decide))
+  | 23 => exact (m.upC 53 1 [55, 61, 37] (by decide))
+  | 24 => exact (m.upC 53 1 [55, 61, 21] (by decide))
+  | 25 => exact (m.upC 53 1 [55, 37, 21] (by decide))
+  | 26 => exact (m.upC 53 1 [49, 61, 37] (by decide))
+  | 27 => exact (m.upC 53 1 [49, 61, 21] (by decide))
+  | 28 => exact (m.upC 53 1 [49, 37, 21] (by decide))
+  | 29 => exact (m.upC 53 1 [61, 37, 21] (by decide))
+  | 30 => exact (m.lowC 53 1 [52, 55, 49, 61, 37] (by decide))
+  | 31 => exact (m.lowC 53 1 [52, 55, 49, 61, 21] (by decide))
+  | 32 => exact (m.lowC 53 1 [52, 55, 49, 37, 21] (by decide))
+  | 33 => exact (m.lowC 53 1 [52, 49, 61, 37, 21] (by decide))
+  | 34 => exact (m.lowC 53 1 [55, 49, 61, 37, 21] (by decide))
+  | 35 => exact (m.sepC 54 (by decide))
+  | 36 => exact (m.upC 54 0 [55, 52, 62] (by decide))
+  | 37 => exact (m.upC 54 0 [55, 52, 38] (by decide))
+  | 38 => exact (m.upC 54 0 [55, 52, 22] (by decide))
+  | 39 => exact (m.upC 54 0 [55, 50, 62] (by decide))
+  | 40 => exact (m.upC 54 0 [55, 50, 38] (by decide))
+  | 41 => exact (m.upC 54 0 [55, 50, 22] (by decide))
+  | 42 => exact (m.upC 54 0 [55, 62, 38] (by decide))
+  | 43 => exact (m.upC 54 0 [55, 62, 22] (by decide))
+  | 44 => exact (m.upC 54 0 [55, 38, 22] (by decide))
+  | 45 => exact (m.upC 54 0 [52, 62, 38] (by decide))
+  | 46 => exact (m.upC 54 0 [52, 62, 22] (by decide))
+  | 47 => exact (m.upC 54 0 [52, 38, 22] (by decide))
+  | 48 => exact (m.upC 54 0 [50, 62, 38] (by decide))
+  | 49 => exact (m.upC 54 0 [50, 62, 22] (by decide))
+  | 50 => exact (m.upC 54 0 [50, 38, 22] (by decide))
+  | 51 => exact (m.upC 54 0 [62, 38, 22] (by decide))
+  | 52 => exact (m.lowC 54 0 [55, 52, 50, 62, 38] (by decide))
+  | 53 => exact (m.lowC 54 0 [55, 52, 50, 62, 22] (by decide))
+  | 54 => exact (m.lowC 54 0 [55, 52, 50, 38, 22] (by decide))
+  | 55 => exact (m.lowC 54 0 [55, 52, 62, 38, 22] (by decide))
+  | 56 => exact (m.lowC 54 0 [55, 50, 62, 38, 22] (by decide))
+  | 57 => exact (m.lowC 54 0 [52, 50, 62, 38, 22] (by decide))
+  | 58 => exact (m.upC 54 1 [55, 52, 62] (by decide))
+  | 59 => exact (m.upC 54 1 [55, 52, 38] (by decide))
+  | 60 => exact (m.upC 54 1 [55, 52, 22] (by decide))
+  | 61 => exact (m.upC 54 1 [55, 50, 62] (by decide))
+  | 62 => exact (m.upC 54 1 [55, 50, 38] (by decide))
+  | 63 => exact (m.upC 54 1 [55, 62, 38] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg21 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1344 ≤ i) (hhi : i < 1408) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1344 + (i - 1344) := by omega
+  rw [h_eq]
+  match h_k : i - 1344 with
+  | 0 => exact (m.upC 54 1 [55, 62, 22] (by decide))
+  | 1 => exact (m.upC 54 1 [55, 38, 22] (by decide))
+  | 2 => exact (m.upC 54 1 [52, 62, 38] (by decide))
+  | 3 => exact (m.upC 54 1 [52, 62, 22] (by decide))
+  | 4 => exact (m.upC 54 1 [52, 38, 22] (by decide))
+  | 5 => exact (m.upC 54 1 [50, 62, 38] (by decide))
+  | 6 => exact (m.upC 54 1 [50, 62, 22] (by decide))
+  | 7 => exact (m.upC 54 1 [50, 38, 22] (by decide))
+  | 8 => exact (m.upC 54 1 [62, 38, 22] (by decide))
+  | 9 => exact (m.lowC 54 1 [55, 52, 50, 62, 38] (by decide))
+  | 10 => exact (m.lowC 54 1 [55, 52, 50, 62, 22] (by decide))
+  | 11 => exact (m.lowC 54 1 [55, 52, 50, 38, 22] (by decide))
+  | 12 => exact (m.lowC 54 1 [55, 52, 62, 38, 22] (by decide))
+  | 13 => exact (m.lowC 54 1 [55, 50, 62, 38, 22] (by decide))
+  | 14 => exact (m.lowC 54 1 [52, 50, 62, 38, 22] (by decide))
+  | 15 => exact (m.sepC 55 (by decide))
+  | 16 => exact (m.upC 55 0 [54, 53, 51] (by decide))
+  | 17 => exact (m.upC 55 0 [54, 53, 39] (by decide))
+  | 18 => exact (m.upC 55 0 [54, 53, 23] (by decide))
+  | 19 => exact (m.upC 55 0 [54, 51, 39] (by decide))
+  | 20 => exact (m.upC 55 0 [54, 51, 23] (by decide))
+  | 21 => exact (m.upC 55 0 [53, 51, 39] (by decide))
+  | 22 => exact (m.lowC 55 0 [54, 53, 51, 63, 39] (by decide))
+  | 23 => exact (m.lowC 55 0 [54, 53, 51, 63, 23] (by decide))
+  | 24 => exact (m.lowC 55 0 [54, 53, 63, 39, 23] (by decide))
+  | 25 => exact (m.lowC 55 0 [54, 51, 63, 39, 23] (by decide))
+  | 26 => exact (m.lowC 55 0 [53, 51, 63, 39, 23] (by decide))
+  | 27 => exact (m.upC 55 1 [54, 53, 51] (by decide))
+  | 28 => exact (m.upC 55 1 [54, 53, 23] (by decide))
+  | 29 => exact (m.upC 55 1 [54, 51, 39] (by decide))
+  | 30 => exact (m.upC 55 1 [54, 51, 23] (by decide))
+  | 31 => exact (m.upC 55 1 [54, 39, 23] (by decide))
+  | 32 => exact (m.upC 55 1 [53, 51, 39] (by decide))
+  | 33 => exact (m.upC 55 1 [53, 51, 23] (by decide))
+  | 34 => exact (m.upC 55 1 [53, 39, 23] (by decide))
+  | 35 => exact (m.upC 55 1 [51, 39, 23] (by decide))
+  | 36 => exact (m.lowC 55 1 [54, 53, 51, 63, 39] (by decide))
+  | 37 => exact (m.sepC 56 (by decide))
+  | 38 => exact (m.upC 56 0 [57, 58, 48] (by decide))
+  | 39 => exact (m.upC 56 0 [57, 60, 48] (by decide))
+  | 40 => exact (m.upC 56 0 [57, 48, 40] (by decide))
+  | 41 => exact (m.upC 56 0 [57, 48, 24] (by decide))
+  | 42 => exact (m.upC 56 0 [58, 60, 48] (by decide))
+  | 43 => exact (m.upC 56 0 [58, 48, 40] (by decide))
+  | 44 => exact (m.upC 56 0 [58, 48, 24] (by decide))
+  | 45 => exact (m.upC 56 0 [60, 48, 40] (by decide))
+  | 46 => exact (m.upC 56 0 [60, 48, 24] (by decide))
+  | 47 => exact (m.upC 56 0 [48, 40, 24] (by decide))
+  | 48 => exact (m.lowC 56 0 [57, 58, 60, 40, 24] (by decide))
+  | 49 => exact (m.upC 56 1 [57, 58, 48] (by decide))
+  | 50 => exact (m.upC 56 1 [57, 60, 48] (by decide))
+  | 51 => exact (m.upC 56 1 [57, 48, 40] (by decide))
+  | 52 => exact (m.upC 56 1 [57, 48, 24] (by decide))
+  | 53 => exact (m.upC 56 1 [58, 60, 48] (by decide))
+  | 54 => exact (m.upC 56 1 [58, 48, 40] (by decide))
+  | 55 => exact (m.upC 56 1 [58, 48, 24] (by decide))
+  | 56 => exact (m.upC 56 1 [60, 48, 40] (by decide))
+  | 57 => exact (m.upC 56 1 [60, 48, 24] (by decide))
+  | 58 => exact (m.upC 56 1 [48, 40, 24] (by decide))
+  | 59 => exact (m.lowC 56 1 [57, 58, 60, 40, 24] (by decide))
+  | 60 => exact (m.sepC 57 (by decide))
+  | 61 => exact (m.upC 57 0 [56, 59, 61] (by decide))
+  | 62 => exact (m.upC 57 0 [56, 59, 41] (by decide))
+  | 63 => exact (m.upC 57 0 [56, 59, 25] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg22 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1408 ≤ i) (hhi : i < 1472) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1408 + (i - 1408) := by omega
+  rw [h_eq]
+  match h_k : i - 1408 with
+  | 0 => exact (m.upC 57 0 [56, 61, 41] (by decide))
+  | 1 => exact (m.upC 57 0 [56, 61, 25] (by decide))
+  | 2 => exact (m.upC 57 0 [56, 41, 25] (by decide))
+  | 3 => exact (m.upC 57 0 [59, 61, 49] (by decide))
+  | 4 => exact (m.upC 57 0 [59, 61, 41] (by decide))
+  | 5 => exact (m.upC 57 0 [59, 61, 25] (by decide))
+  | 6 => exact (m.upC 57 0 [59, 49, 41] (by decide))
+  | 7 => exact (m.upC 57 0 [59, 49, 25] (by decide))
+  | 8 => exact (m.upC 57 0 [59, 41, 25] (by decide))
+  | 9 => exact (m.upC 57 0 [61, 49, 41] (by decide))
+  | 10 => exact (m.upC 57 0 [61, 49, 25] (by decide))
+  | 11 => exact (m.upC 57 0 [61, 41, 25] (by decide))
+  | 12 => exact (m.upC 57 0 [49, 41, 25] (by decide))
+  | 13 => exact (m.lowC 57 0 [56, 59, 61, 49, 41] (by decide))
+  | 14 => exact (m.lowC 57 0 [56, 59, 61, 49, 25] (by decide))
+  | 15 => exact (m.lowC 57 0 [56, 59, 61, 41, 25] (by decide))
+  | 16 => exact (m.lowC 57 0 [56, 59, 49, 41, 25] (by decide))
+  | 17 => exact (m.lowC 57 0 [56, 61, 49, 41, 25] (by decide))
+  | 18 => exact (m.lowC 57 0 [59, 61, 49, 41, 25] (by decide))
+  | 19 => exact (m.upC 57 1 [56, 59, 61] (by decide))
+  | 20 => exact (m.upC 57 1 [56, 59, 41] (by decide))
+  | 21 => exact (m.upC 57 1 [56, 59, 25] (by decide))
+  | 22 => exact (m.upC 57 1 [56, 61, 41] (by decide))
+  | 23 => exact (m.upC 57 1 [56, 61, 25] (by decide))
+  | 24 => exact (m.upC 57 1 [56, 41, 25] (by decide))
+  | 25 => exact (m.upC 57 1 [59, 61, 49] (by decide))
+  | 26 => exact (m.upC 57 1 [59, 61, 41] (by decide))
+  | 27 => exact (m.upC 57 1 [59, 61, 25] (by decide))
+  | 28 => exact (m.upC 57 1 [59, 49, 41] (by decide))
+  | 29 => exact (m.upC 57 1 [59, 49, 25] (by decide))
+  | 30 => exact (m.upC 57 1 [59, 41, 25] (by decide))
+  | 31 => exact (m.upC 57 1 [61, 49, 41] (by decide))
+  | 32 => exact (m.upC 57 1 [61, 49, 25] (by decide))
+  | 33 => exact (m.upC 57 1 [61, 41, 25] (by decide))
+  | 34 => exact (m.upC 57 1 [49, 41, 25] (by decide))
+  | 35 => exact (m.lowC 57 1 [56, 59, 61, 49, 41] (by decide))
+  | 36 => exact (m.lowC 57 1 [56, 59, 61, 49, 25] (by decide))
+  | 37 => exact (m.lowC 57 1 [56, 59, 61, 41, 25] (by decide))
+  | 38 => exact (m.lowC 57 1 [56, 59, 49, 41, 25] (by decide))
+  | 39 => exact (m.lowC 57 1 [56, 61, 49, 41, 25] (by decide))
+  | 40 => exact (m.lowC 57 1 [59, 61, 49, 41, 25] (by decide))
+  | 41 => exact (m.sepC 58 (by decide))
+  | 42 => exact (m.upC 58 0 [59, 56, 62] (by decide))
+  | 43 => exact (m.upC 58 0 [59, 56, 42] (by decide))
+  | 44 => exact (m.upC 58 0 [59, 56, 26] (by decide))
+  | 45 => exact (m.upC 58 0 [59, 62, 50] (by decide))
+  | 46 => exact (m.upC 58 0 [59, 62, 42] (by decide))
+  | 47 => exact (m.upC 58 0 [59, 62, 26] (by decide))
+  | 48 => exact (m.upC 58 0 [59, 50, 42] (by decide))
+  | 49 => exact (m.upC 58 0 [59, 50, 26] (by decide))
+  | 50 => exact (m.upC 58 0 [59, 42, 26] (by decide))
+  | 51 => exact (m.upC 58 0 [56, 62, 42] (by decide))
+  | 52 => exact (m.upC 58 0 [56, 62, 26] (by decide))
+  | 53 => exact (m.upC 58 0 [56, 42, 26] (by decide))
+  | 54 => exact (m.upC 58 0 [62, 50, 42] (by decide))
+  | 55 => exact (m.upC 58 0 [62, 50, 26] (by decide))
+  | 56 => exact (m.upC 58 0 [62, 42, 26] (by decide))
+  | 57 => exact (m.upC 58 0 [50, 42, 26] (by decide))
+  | 58 => exact (m.lowC 58 0 [59, 56, 62, 50, 42] (by decide))
+  | 59 => exact (m.lowC 58 0 [59, 56, 62, 50, 26] (by decide))
+  | 60 => exact (m.lowC 58 0 [59, 56, 62, 42, 26] (by decide))
+  | 61 => exact (m.lowC 58 0 [59, 56, 50, 42, 26] (by decide))
+  | 62 => exact (m.lowC 58 0 [59, 62, 50, 42, 26] (by decide))
+  | 63 => exact (m.lowC 58 0 [56, 62, 50, 42, 26] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg23 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1472 ≤ i) (hhi : i < 1536) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1472 + (i - 1472) := by omega
+  rw [h_eq]
+  match h_k : i - 1472 with
+  | 0 => exact (m.upC 58 1 [59, 56, 62] (by decide))
+  | 1 => exact (m.upC 58 1 [59, 56, 42] (by decide))
+  | 2 => exact (m.upC 58 1 [59, 56, 26] (by decide))
+  | 3 => exact (m.upC 58 1 [59, 62, 50] (by decide))
+  | 4 => exact (m.upC 58 1 [59, 62, 42] (by decide))
+  | 5 => exact (m.upC 58 1 [59, 62, 26] (by decide))
+  | 6 => exact (m.upC 58 1 [59, 50, 42] (by decide))
+  | 7 => exact (m.upC 58 1 [59, 50, 26] (by decide))
+  | 8 => exact (m.upC 58 1 [59, 42, 26] (by decide))
+  | 9 => exact (m.upC 58 1 [56, 62, 42] (by decide))
+  | 10 => exact (m.upC 58 1 [56, 62, 26] (by decide))
+  | 11 => exact (m.upC 58 1 [56, 42, 26] (by decide))
+  | 12 => exact (m.upC 58 1 [62, 50, 42] (by decide))
+  | 13 => exact (m.upC 58 1 [62, 50, 26] (by decide))
+  | 14 => exact (m.upC 58 1 [62, 42, 26] (by decide))
+  | 15 => exact (m.upC 58 1 [50, 42, 26] (by decide))
+  | 16 => exact (m.lowC 58 1 [59, 56, 62, 50, 42] (by decide))
+  | 17 => exact (m.lowC 58 1 [59, 56, 62, 50, 26] (by decide))
+  | 18 => exact (m.lowC 58 1 [59, 56, 62, 42, 26] (by decide))
+  | 19 => exact (m.lowC 58 1 [59, 56, 50, 42, 26] (by decide))
+  | 20 => exact (m.lowC 58 1 [56, 62, 50, 42, 26] (by decide))
+  | 21 => exact (m.sepC 59 (by decide))
+  | 22 => exact (m.upC 59 0 [58, 57, 51] (by decide))
+  | 23 => exact (m.upC 59 0 [58, 57, 43] (by decide))
+  | 24 => exact (m.upC 59 0 [58, 57, 27] (by decide))
+  | 25 => exact (m.upC 59 0 [58, 51, 43] (by decide))
+  | 26 => exact (m.upC 59 0 [58, 51, 27] (by decide))
+  | 27 => exact (m.upC 59 0 [58, 43, 27] (by decide))
+  | 28 => exact (m.upC 59 0 [57, 51, 43] (by decide))
+  | 29 => exact (m.upC 59 0 [57, 51, 27] (by decide))
+  | 30 => exact (m.upC 59 0 [57, 43, 27] (by decide))
+  | 31 => exact (m.lowC 59 0 [58, 57, 63, 51, 43] (by decide))
+  | 32 => exact (m.lowC 59 0 [58, 57, 63, 51, 27] (by decide))
+  | 33 => exact (m.lowC 59 0 [58, 57, 63, 43, 27] (by decide))
+  | 34 => exact (m.lowC 59 0 [58, 63, 51, 43, 27] (by decide))
+  | 35 => exact (m.lowC 59 0 [57, 63, 51, 43, 27] (by decide))
+  | 36 => exact (m.upC 59 1 [58, 57, 51] (by decide))
+  | 37 => exact (m.upC 59 1 [58, 57, 43] (by decide))
+  | 38 => exact (m.upC 59 1 [58, 57, 27] (by decide))
+  | 39 => exact (m.upC 59 1 [58, 51, 43] (by decide))
+  | 40 => exact (m.upC 59 1 [58, 51, 27] (by decide))
+  | 41 => exact (m.upC 59 1 [58, 43, 27] (by decide))
+  | 42 => exact (m.upC 59 1 [57, 51, 27] (by decide))
+  | 43 => exact (m.lowC 59 1 [58, 57, 63, 51, 43] (by decide))
+  | 44 => exact (m.lowC 59 1 [58, 57, 63, 51, 27] (by decide))
+  | 45 => exact (m.lowC 59 1 [58, 57, 63, 43, 27] (by decide))
+  | 46 => exact (m.lowC 59 1 [58, 63, 51, 43, 27] (by decide))
+  | 47 => exact (m.lowC 59 1 [57, 63, 51, 43, 27] (by decide))
+  | 48 => exact (m.sepC 60 (by decide))
+  | 49 => exact (m.upC 60 0 [61, 62, 56] (by decide))
+  | 50 => exact (m.upC 60 0 [61, 62, 52] (by decide))
+  | 51 => exact (m.upC 60 0 [61, 62, 44] (by decide))
+  | 52 => exact (m.upC 60 0 [61, 62, 28] (by decide))
+  | 53 => exact (m.upC 60 0 [61, 56, 44] (by decide))
+  | 54 => exact (m.upC 60 0 [61, 56, 28] (by decide))
+  | 55 => exact (m.upC 60 0 [61, 52, 44] (by decide))
+  | 56 => exact (m.upC 60 0 [61, 52, 28] (by decide))
+  | 57 => exact (m.upC 60 0 [62, 56, 44] (by decide))
+  | 58 => exact (m.upC 60 0 [62, 56, 28] (by decide))
+  | 59 => exact (m.upC 60 0 [62, 52, 44] (by decide))
+  | 60 => exact (m.upC 60 0 [62, 52, 28] (by decide))
+  | 61 => exact (m.lowC 60 0 [61, 62, 56, 52, 44] (by decide))
+  | 62 => exact (m.lowC 60 0 [61, 62, 56, 52, 28] (by decide))
+  | 63 => exact (m.lowC 60 0 [61, 62, 56, 44, 28] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg24 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1536 ≤ i) (hhi : i < 1600) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1536 + (i - 1536) := by omega
+  rw [h_eq]
+  match h_k : i - 1536 with
+  | 0 => exact (m.lowC 60 0 [61, 62, 52, 44, 28] (by decide))
+  | 1 => exact (m.lowC 60 0 [61, 56, 52, 44, 28] (by decide))
+  | 2 => exact (m.lowC 60 0 [62, 56, 52, 44, 28] (by decide))
+  | 3 => exact (m.upC 60 1 [61, 62, 56] (by decide))
+  | 4 => exact (m.upC 60 1 [61, 62, 52] (by decide))
+  | 5 => exact (m.upC 60 1 [61, 62, 44] (by decide))
+  | 6 => exact (m.upC 60 1 [61, 62, 28] (by decide))
+  | 7 => exact (m.upC 60 1 [61, 56, 44] (by decide))
+  | 8 => exact (m.upC 60 1 [61, 56, 28] (by decide))
+  | 9 => exact (m.upC 60 1 [61, 52, 44] (by decide))
+  | 10 => exact (m.upC 60 1 [61, 52, 28] (by decide))
+  | 11 => exact (m.upC 60 1 [62, 56, 44] (by decide))
+  | 12 => exact (m.upC 60 1 [62, 56, 28] (by decide))
+  | 13 => exact (m.upC 60 1 [62, 52, 44] (by decide))
+  | 14 => exact (m.upC 60 1 [62, 52, 28] (by decide))
+  | 15 => exact (m.lowC 60 1 [61, 62, 56, 52, 44] (by decide))
+  | 16 => exact (m.lowC 60 1 [61, 62, 56, 52, 28] (by decide))
+  | 17 => exact (m.lowC 60 1 [61, 62, 56, 44, 28] (by decide))
+  | 18 => exact (m.lowC 60 1 [61, 62, 52, 44, 28] (by decide))
+  | 19 => exact (m.lowC 60 1 [61, 56, 52, 44, 28] (by decide))
+  | 20 => exact (m.lowC 60 1 [62, 56, 52, 44, 28] (by decide))
+  | 21 => exact (m.sepC 61 (by decide))
+  | 22 => exact (m.upC 61 0 [60, 57, 53] (by decide))
+  | 23 => exact (m.upC 61 0 [60, 57, 45] (by decide))
+  | 24 => exact (m.upC 61 0 [60, 57, 29] (by decide))
+  | 25 => exact (m.upC 61 0 [60, 53, 45] (by decide))
+  | 26 => exact (m.upC 61 0 [60, 53, 29] (by decide))
+  | 27 => exact (m.upC 61 0 [60, 45, 29] (by decide))
+  | 28 => exact (m.upC 61 0 [57, 53, 45] (by decide))
+  | 29 => exact (m.upC 61 0 [57, 53, 29] (by decide))
+  | 30 => exact (m.upC 61 0 [57, 45, 29] (by decide))
+  | 31 => exact (m.upC 61 0 [53, 45, 29] (by decide))
+  | 32 => exact (m.lowC 61 0 [60, 63, 57, 53, 45] (by decide))
+  | 33 => exact (m.lowC 61 0 [60, 63, 57, 53, 29] (by decide))
+  | 34 => exact (m.lowC 61 0 [60, 63, 57, 45, 29] (by decide))
+  | 35 => exact (m.lowC 61 0 [60, 63, 53, 45, 29] (by decide))
+  | 36 => exact (m.lowC 61 0 [63, 57, 53, 45, 29] (by decide))
+  | 37 => exact (m.upC 61 1 [60, 57, 53] (by decide))
+  | 38 => exact (m.upC 61 1 [60, 57, 45] (by decide))
+  | 39 => exact (m.upC 61 1 [60, 53, 45] (by decide))
+  | 40 => exact (m.upC 61 1 [60, 45, 29] (by decide))
+  | 41 => exact (m.upC 61 1 [57, 53, 45] (by decide))
+  | 42 => exact (m.upC 61 1 [57, 45, 29] (by decide))
+  | 43 => exact (m.upC 61 1 [53, 45, 29] (by decide))
+  | 44 => exact (m.lowC 61 1 [60, 63, 57, 53, 45] (by decide))
+  | 45 => exact (m.lowC 61 1 [60, 63, 57, 53, 29] (by decide))
+  | 46 => exact (m.lowC 61 1 [60, 63, 57, 45, 29] (by decide))
+  | 47 => exact (m.lowC 61 1 [60, 63, 53, 45, 29] (by decide))
+  | 48 => exact (m.lowC 61 1 [60, 57, 53, 45, 29] (by decide))
+  | 49 => exact (m.lowC 61 1 [63, 57, 53, 45, 29] (by decide))
+  | 50 => exact (m.sepC 62 (by decide))
+  | 51 => exact (m.upC 62 0 [60, 58, 54] (by decide))
+  | 52 => exact (m.upC 62 0 [60, 58, 46] (by decide))
+  | 53 => exact (m.upC 62 0 [60, 58, 30] (by decide))
+  | 54 => exact (m.upC 62 0 [60, 54, 46] (by decide))
+  | 55 => exact (m.upC 62 0 [60, 54, 30] (by decide))
+  | 56 => exact (m.upC 62 0 [60, 46, 30] (by decide))
+  | 57 => exact (m.upC 62 0 [58, 54, 46] (by decide))
+  | 58 => exact (m.upC 62 0 [58, 54, 30] (by decide))
+  | 59 => exact (m.upC 62 0 [58, 46, 30] (by decide))
+  | 60 => exact (m.upC 62 0 [54, 46, 30] (by decide))
+  | 61 => exact (m.lowC 62 0 [63, 60, 58, 54, 46] (by decide))
+  | 62 => exact (m.lowC 62 0 [63, 60, 58, 54, 30] (by decide))
+  | 63 => exact (m.lowC 62 0 [63, 60, 58, 46, 30] (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg25 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1600 ≤ i) (hhi : i < 1664) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1600 + (i - 1600) := by omega
+  rw [h_eq]
+  match h_k : i - 1600 with
+  | 0 => exact (m.lowC 62 0 [63, 60, 54, 46, 30] (by decide))
+  | 1 => exact (m.lowC 62 0 [63, 58, 54, 46, 30] (by decide))
+  | 2 => exact (m.upC 62 1 [60, 58, 54] (by decide))
+  | 3 => exact (m.upC 62 1 [60, 58, 46] (by decide))
+  | 4 => exact (m.upC 62 1 [60, 54, 46] (by decide))
+  | 5 => exact (m.upC 62 1 [60, 46, 30] (by decide))
+  | 6 => exact (m.upC 62 1 [58, 54, 46] (by decide))
+  | 7 => exact (m.upC 62 1 [58, 54, 30] (by decide))
+  | 8 => exact (m.upC 62 1 [58, 46, 30] (by decide))
+  | 9 => exact (m.upC 62 1 [54, 46, 30] (by decide))
+  | 10 => exact (m.lowC 62 1 [63, 60, 58, 54, 46] (by decide))
+  | 11 => exact (m.lowC 62 1 [63, 60, 58, 54, 30] (by decide))
+  | 12 => exact (m.lowC 62 1 [63, 60, 58, 46, 30] (by decide))
+  | 13 => exact (m.lowC 62 1 [63, 60, 54, 46, 30] (by decide))
+  | 14 => exact (m.lowC 62 1 [63, 58, 54, 46, 30] (by decide))
+  | 15 => exact (m.sepC 63 (by decide))
+  | 16 => exact (m.upC 63 0 [62, 47, 31] (by decide))
+  | 17 => exact (m.upC 63 0 [61, 47, 31] (by decide))
+  | 18 => exact (m.upC 63 0 [59, 47, 31] (by decide))
+  | 19 => exact (m.upC 63 0 [55, 47, 31] (by decide))
+  | 20 => exact (m.upC 63 1 [62, 47, 31] (by decide))
+  | 21 => exact (m.upC 63 1 [61, 47, 31] (by decide))
+  | 22 => exact (m.upC 63 1 [59, 47, 31] (by decide))
+  | 23 => exact (m.upC 63 1 [55, 47, 31] (by decide))
+  | 24 => exact (m.bitC 0 0 0 (by decide))
+  | 25 => exact (m.conC 0 (by decide))
+  | 26 => exact (m.bitC 0 0 1 (by decide))
+  | 27 => exact (m.conC 1 (by decide))
+  | 28 => exact (m.bitC 0 0 2 (by decide))
+  | 29 => exact (m.conC 2 (by decide))
+  | 30 => exact (m.bitC 0 0 3 (by decide))
+  | 31 => exact (m.conC 3 (by decide))
+  | 32 => exact (m.bitC 0 0 4 (by decide))
+  | 33 => exact (m.conC 4 (by decide))
+  | 34 => exact (m.bitC 0 0 5 (by decide))
+  | 35 => exact (m.conC 5 (by decide))
+  | 36 => exact (m.bitC 1 0 0 (by decide))
+  | 37 => exact (m.bitC 1 0 1 (by decide))
+  | 38 => exact (m.bitC 1 0 2 (by decide))
+  | 39 => exact (m.bitC 1 0 3 (by decide))
+  | 40 => exact (m.bitC 1 0 4 (by decide))
+  | 41 => exact (m.bitC 1 0 5 (by decide))
+  | 42 => exact (m.bitC 2 0 0 (by decide))
+  | 43 => exact (m.bitC 2 0 1 (by decide))
+  | 44 => exact (m.bitC 2 0 2 (by decide))
+  | 45 => exact (m.bitC 2 0 3 (by decide))
+  | 46 => exact (m.bitC 2 0 4 (by decide))
+  | 47 => exact (m.bitC 3 0 0 (by decide))
+  | 48 => exact (m.bitC 3 0 1 (by decide))
+  | 49 => exact (m.bitC 3 0 2 (by decide))
+  | 50 => exact (m.bitC 3 0 3 (by decide))
+  | 51 => exact (m.bitC 3 0 4 (by decide))
+  | 52 => exact (m.bitC 3 0 5 (by decide))
+  | 53 => exact (m.bitC 5 0 0 (by decide))
+  | 54 => exact (m.bitC 5 0 1 (by decide))
+  | 55 => exact (m.bitC 5 0 2 (by decide))
+  | 56 => exact (m.bitC 5 0 3 (by decide))
+  | 57 => exact (m.bitC 5 0 4 (by decide))
+  | 58 => exact (m.bitC 5 0 5 (by decide))
+  | 59 => exact (m.bitC 6 0 0 (by decide))
+  | 60 => exact (m.bitC 6 0 1 (by decide))
+  | 61 => exact (m.bitC 6 0 2 (by decide))
+  | 62 => exact (m.bitC 6 0 3 (by decide))
+  | 63 => exact (m.bitC 6 0 4 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg26 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1664 ≤ i) (hhi : i < 1728) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1664 + (i - 1664) := by omega
+  rw [h_eq]
+  match h_k : i - 1664 with
+  | 0 => exact (m.bitC 6 0 5 (by decide))
+  | 1 => exact (m.bitC 7 0 0 (by decide))
+  | 2 => exact (m.bitC 7 0 1 (by decide))
+  | 3 => exact (m.bitC 7 0 2 (by decide))
+  | 4 => exact (m.bitC 7 0 3 (by decide))
+  | 5 => exact (m.bitC 7 0 4 (by decide))
+  | 6 => exact (m.bitC 7 0 5 (by decide))
+  | 7 => exact (m.bitC 9 0 0 (by decide))
+  | 8 => exact (m.bitC 9 0 1 (by decide))
+  | 9 => exact (m.bitC 9 0 2 (by decide))
+  | 10 => exact (m.bitC 9 0 3 (by decide))
+  | 11 => exact (m.bitC 9 0 4 (by decide))
+  | 12 => exact (m.bitC 9 0 5 (by decide))
+  | 13 => exact (m.bitC 10 0 0 (by decide))
+  | 14 => exact (m.bitC 10 0 1 (by decide))
+  | 15 => exact (m.bitC 10 0 2 (by decide))
+  | 16 => exact (m.bitC 10 0 3 (by decide))
+  | 17 => exact (m.bitC 10 0 4 (by decide))
+  | 18 => exact (m.bitC 10 0 5 (by decide))
+  | 19 => exact (m.bitC 11 0 0 (by decide))
+  | 20 => exact (m.bitC 11 0 1 (by decide))
+  | 21 => exact (m.bitC 11 0 2 (by decide))
+  | 22 => exact (m.bitC 11 0 3 (by decide))
+  | 23 => exact (m.bitC 11 0 4 (by decide))
+  | 24 => exact (m.bitC 11 0 5 (by decide))
+  | 25 => exact (m.bitC 12 0 0 (by decide))
+  | 26 => exact (m.bitC 12 0 1 (by decide))
+  | 27 => exact (m.bitC 12 0 2 (by decide))
+  | 28 => exact (m.bitC 12 0 3 (by decide))
+  | 29 => exact (m.bitC 12 0 4 (by decide))
+  | 30 => exact (m.bitC 12 0 5 (by decide))
+  | 31 => exact (m.bitC 13 0 0 (by decide))
+  | 32 => exact (m.bitC 13 0 1 (by decide))
+  | 33 => exact (m.bitC 13 0 2 (by decide))
+  | 34 => exact (m.bitC 13 0 3 (by decide))
+  | 35 => exact (m.bitC 13 0 4 (by decide))
+  | 36 => exact (m.bitC 13 0 5 (by decide))
+  | 37 => exact (m.bitC 14 0 0 (by decide))
+  | 38 => exact (m.bitC 14 0 1 (by decide))
+  | 39 => exact (m.bitC 14 0 2 (by decide))
+  | 40 => exact (m.bitC 14 0 3 (by decide))
+  | 41 => exact (m.bitC 14 0 4 (by decide))
+  | 42 => exact (m.bitC 14 0 5 (by decide))
+  | 43 => exact (m.bitC 17 0 0 (by decide))
+  | 44 => exact (m.bitC 17 0 1 (by decide))
+  | 45 => exact (m.bitC 17 0 2 (by decide))
+  | 46 => exact (m.bitC 17 0 3 (by decide))
+  | 47 => exact (m.bitC 17 0 4 (by decide))
+  | 48 => exact (m.bitC 17 0 5 (by decide))
+  | 49 => exact (m.bitC 18 0 0 (by decide))
+  | 50 => exact (m.bitC 18 0 1 (by decide))
+  | 51 => exact (m.bitC 18 0 2 (by decide))
+  | 52 => exact (m.bitC 18 0 3 (by decide))
+  | 53 => exact (m.bitC 18 0 4 (by decide))
+  | 54 => exact (m.bitC 18 0 5 (by decide))
+  | 55 => exact (m.bitC 19 0 0 (by decide))
+  | 56 => exact (m.bitC 19 0 1 (by decide))
+  | 57 => exact (m.bitC 19 0 2 (by decide))
+  | 58 => exact (m.bitC 19 0 3 (by decide))
+  | 59 => exact (m.bitC 19 0 4 (by decide))
+  | 60 => exact (m.bitC 19 0 5 (by decide))
+  | 61 => exact (m.bitC 20 0 0 (by decide))
+  | 62 => exact (m.bitC 20 0 1 (by decide))
+  | 63 => exact (m.bitC 20 0 2 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg27 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1728 ≤ i) (hhi : i < 1792) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1728 + (i - 1728) := by omega
+  rw [h_eq]
+  match h_k : i - 1728 with
+  | 0 => exact (m.bitC 20 0 3 (by decide))
+  | 1 => exact (m.bitC 20 0 4 (by decide))
+  | 2 => exact (m.bitC 20 0 5 (by decide))
+  | 3 => exact (m.bitC 21 0 0 (by decide))
+  | 4 => exact (m.bitC 21 0 1 (by decide))
+  | 5 => exact (m.bitC 21 0 2 (by decide))
+  | 6 => exact (m.bitC 21 0 3 (by decide))
+  | 7 => exact (m.bitC 21 0 4 (by decide))
+  | 8 => exact (m.bitC 21 0 5 (by decide))
+  | 9 => exact (m.bitC 22 0 0 (by decide))
+  | 10 => exact (m.bitC 22 0 1 (by decide))
+  | 11 => exact (m.bitC 22 0 2 (by decide))
+  | 12 => exact (m.bitC 22 0 3 (by decide))
+  | 13 => exact (m.bitC 22 0 4 (by decide))
+  | 14 => exact (m.bitC 22 0 5 (by decide))
+  | 15 => exact (m.bitC 23 0 3 (by decide))
+  | 16 => exact (m.bitC 24 0 0 (by decide))
+  | 17 => exact (m.bitC 24 0 1 (by decide))
+  | 18 => exact (m.bitC 24 0 2 (by decide))
+  | 19 => exact (m.bitC 24 0 3 (by decide))
+  | 20 => exact (m.bitC 24 0 4 (by decide))
+  | 21 => exact (m.bitC 24 0 5 (by decide))
+  | 22 => exact (m.bitC 25 0 0 (by decide))
+  | 23 => exact (m.bitC 25 0 1 (by decide))
+  | 24 => exact (m.bitC 25 0 2 (by decide))
+  | 25 => exact (m.bitC 25 0 3 (by decide))
+  | 26 => exact (m.bitC 25 0 4 (by decide))
+  | 27 => exact (m.bitC 25 0 5 (by decide))
+  | 28 => exact (m.bitC 26 0 0 (by decide))
+  | 29 => exact (m.bitC 26 0 1 (by decide))
+  | 30 => exact (m.bitC 26 0 2 (by decide))
+  | 31 => exact (m.bitC 26 0 3 (by decide))
+  | 32 => exact (m.bitC 26 0 4 (by decide))
+  | 33 => exact (m.bitC 26 0 5 (by decide))
+  | 34 => exact (m.bitC 27 0 2 (by decide))
+  | 35 => exact (m.bitC 27 0 3 (by decide))
+  | 36 => exact (m.bitC 27 0 4 (by decide))
+  | 37 => exact (m.bitC 27 0 5 (by decide))
+  | 38 => exact (m.bitC 28 0 0 (by decide))
+  | 39 => exact (m.bitC 28 0 1 (by decide))
+  | 40 => exact (m.bitC 28 0 3 (by decide))
+  | 41 => exact (m.bitC 28 0 4 (by decide))
+  | 42 => exact (m.bitC 28 0 5 (by decide))
+  | 43 => exact (m.bitC 29 0 0 (by decide))
+  | 44 => exact (m.bitC 29 0 1 (by decide))
+  | 45 => exact (m.bitC 29 0 2 (by decide))
+  | 46 => exact (m.bitC 29 0 3 (by decide))
+  | 47 => exact (m.bitC 29 0 4 (by decide))
+  | 48 => exact (m.bitC 29 0 5 (by decide))
+  | 49 => exact (m.bitC 30 0 0 (by decide))
+  | 50 => exact (m.bitC 30 0 1 (by decide))
+  | 51 => exact (m.bitC 30 0 2 (by decide))
+  | 52 => exact (m.bitC 30 0 3 (by decide))
+  | 53 => exact (m.bitC 30 0 4 (by decide))
+  | 54 => exact (m.bitC 30 0 5 (by decide))
+  | 55 => exact (m.bitC 31 0 0 (by decide))
+  | 56 => exact (m.bitC 31 0 1 (by decide))
+  | 57 => exact (m.bitC 31 0 2 (by decide))
+  | 58 => exact (m.bitC 31 0 3 (by decide))
+  | 59 => exact (m.bitC 31 0 4 (by decide))
+  | 60 => exact (m.bitC 31 0 5 (by decide))
+  | 61 => exact (m.bitC 33 0 0 (by decide))
+  | 62 => exact (m.bitC 33 0 1 (by decide))
+  | 63 => exact (m.bitC 33 0 2 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg28 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1792 ≤ i) (hhi : i < 1856) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1792 + (i - 1792) := by omega
+  rw [h_eq]
+  match h_k : i - 1792 with
+  | 0 => exact (m.bitC 33 0 3 (by decide))
+  | 1 => exact (m.bitC 33 0 4 (by decide))
+  | 2 => exact (m.bitC 33 0 5 (by decide))
+  | 3 => exact (m.bitC 34 0 0 (by decide))
+  | 4 => exact (m.bitC 34 0 1 (by decide))
+  | 5 => exact (m.bitC 34 0 2 (by decide))
+  | 6 => exact (m.bitC 34 0 3 (by decide))
+  | 7 => exact (m.bitC 34 0 4 (by decide))
+  | 8 => exact (m.bitC 34 0 5 (by decide))
+  | 9 => exact (m.bitC 35 0 0 (by decide))
+  | 10 => exact (m.bitC 35 0 1 (by decide))
+  | 11 => exact (m.bitC 35 0 2 (by decide))
+  | 12 => exact (m.bitC 35 0 3 (by decide))
+  | 13 => exact (m.bitC 35 0 4 (by decide))
+  | 14 => exact (m.bitC 35 0 5 (by decide))
+  | 15 => exact (m.bitC 36 0 0 (by decide))
+  | 16 => exact (m.bitC 36 0 1 (by decide))
+  | 17 => exact (m.bitC 36 0 2 (by decide))
+  | 18 => exact (m.bitC 36 0 3 (by decide))
+  | 19 => exact (m.bitC 36 0 4 (by decide))
+  | 20 => exact (m.bitC 36 0 5 (by decide))
+  | 21 => exact (m.bitC 37 0 0 (by decide))
+  | 22 => exact (m.bitC 37 0 1 (by decide))
+  | 23 => exact (m.bitC 37 0 2 (by decide))
+  | 24 => exact (m.bitC 37 0 3 (by decide))
+  | 25 => exact (m.bitC 37 0 4 (by decide))
+  | 26 => exact (m.bitC 37 0 5 (by decide))
+  | 27 => exact (m.bitC 38 0 0 (by decide))
+  | 28 => exact (m.bitC 38 0 1 (by decide))
+  | 29 => exact (m.bitC 38 0 2 (by decide))
+  | 30 => exact (m.bitC 38 0 3 (by decide))
+  | 31 => exact (m.bitC 38 0 4 (by decide))
+  | 32 => exact (m.bitC 38 0 5 (by decide))
+  | 33 => exact (m.bitC 39 0 2 (by decide))
+  | 34 => exact (m.bitC 39 0 4 (by decide))
+  | 35 => exact (m.bitC 39 0 5 (by decide))
+  | 36 => exact (m.bitC 40 0 0 (by decide))
+  | 37 => exact (m.bitC 40 0 1 (by decide))
+  | 38 => exact (m.bitC 40 0 2 (by decide))
+  | 39 => exact (m.bitC 40 0 3 (by decide))
+  | 40 => exact (m.bitC 40 0 4 (by decide))
+  | 41 => exact (m.bitC 40 0 5 (by decide))
+  | 42 => exact (m.bitC 41 0 0 (by decide))
+  | 43 => exact (m.bitC 41 0 1 (by decide))
+  | 44 => exact (m.bitC 41 0 2 (by decide))
+  | 45 => exact (m.bitC 41 0 3 (by decide))
+  | 46 => exact (m.bitC 41 0 4 (by decide))
+  | 47 => exact (m.bitC 41 0 5 (by decide))
+  | 48 => exact (m.bitC 42 0 0 (by decide))
+  | 49 => exact (m.bitC 42 0 1 (by decide))
+  | 50 => exact (m.bitC 42 0 2 (by decide))
+  | 51 => exact (m.bitC 42 0 3 (by decide))
+  | 52 => exact (m.bitC 42 0 4 (by decide))
+  | 53 => exact (m.bitC 42 0 5 (by decide))
+  | 54 => exact (m.bitC 43 0 0 (by decide))
+  | 55 => exact (m.bitC 43 0 2 (by decide))
+  | 56 => exact (m.bitC 43 0 3 (by decide))
+  | 57 => exact (m.bitC 43 0 4 (by decide))
+  | 58 => exact (m.bitC 43 0 5 (by decide))
+  | 59 => exact (m.bitC 44 0 0 (by decide))
+  | 60 => exact (m.bitC 44 0 1 (by decide))
+  | 61 => exact (m.bitC 44 0 2 (by decide))
+  | 62 => exact (m.bitC 44 0 3 (by decide))
+  | 63 => exact (m.bitC 44 0 4 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg29 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1856 ≤ i) (hhi : i < 1920) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1856 + (i - 1856) := by omega
+  rw [h_eq]
+  match h_k : i - 1856 with
+  | 0 => exact (m.bitC 44 0 5 (by decide))
+  | 1 => exact (m.bitC 45 0 0 (by decide))
+  | 2 => exact (m.bitC 45 0 1 (by decide))
+  | 3 => exact (m.bitC 45 0 2 (by decide))
+  | 4 => exact (m.bitC 45 0 3 (by decide))
+  | 5 => exact (m.bitC 45 0 4 (by decide))
+  | 6 => exact (m.bitC 45 0 5 (by decide))
+  | 7 => exact (m.bitC 46 0 0 (by decide))
+  | 8 => exact (m.bitC 46 0 1 (by decide))
+  | 9 => exact (m.bitC 46 0 2 (by decide))
+  | 10 => exact (m.bitC 46 0 3 (by decide))
+  | 11 => exact (m.bitC 46 0 4 (by decide))
+  | 12 => exact (m.bitC 46 0 5 (by decide))
+  | 13 => exact (m.bitC 47 0 0 (by decide))
+  | 14 => exact (m.bitC 47 0 1 (by decide))
+  | 15 => exact (m.bitC 47 0 2 (by decide))
+  | 16 => exact (m.bitC 47 0 3 (by decide))
+  | 17 => exact (m.bitC 47 0 4 (by decide))
+  | 18 => exact (m.bitC 47 0 5 (by decide))
+  | 19 => exact (m.bitC 48 0 0 (by decide))
+  | 20 => exact (m.bitC 48 0 1 (by decide))
+  | 21 => exact (m.bitC 48 0 2 (by decide))
+  | 22 => exact (m.bitC 48 0 3 (by decide))
+  | 23 => exact (m.bitC 48 0 4 (by decide))
+  | 24 => exact (m.bitC 48 0 5 (by decide))
+  | 25 => exact (m.bitC 49 0 1 (by decide))
+  | 26 => exact (m.bitC 49 0 2 (by decide))
+  | 27 => exact (m.bitC 49 0 3 (by decide))
+  | 28 => exact (m.bitC 49 0 4 (by decide))
+  | 29 => exact (m.bitC 49 0 5 (by decide))
+  | 30 => exact (m.bitC 50 0 0 (by decide))
+  | 31 => exact (m.bitC 50 0 1 (by decide))
+  | 32 => exact (m.bitC 50 0 2 (by decide))
+  | 33 => exact (m.bitC 50 0 3 (by decide))
+  | 34 => exact (m.bitC 50 0 4 (by decide))
+  | 35 => exact (m.bitC 50 0 5 (by decide))
+  | 36 => exact (m.bitC 51 0 0 (by decide))
+  | 37 => exact (m.bitC 51 0 1 (by decide))
+  | 38 => exact (m.bitC 51 0 2 (by decide))
+  | 39 => exact (m.bitC 51 0 3 (by decide))
+  | 40 => exact (m.bitC 51 0 4 (by decide))
+  | 41 => exact (m.bitC 51 0 5 (by decide))
+  | 42 => exact (m.bitC 52 0 0 (by decide))
+  | 43 => exact (m.bitC 52 0 1 (by decide))
+  | 44 => exact (m.bitC 52 0 2 (by decide))
+  | 45 => exact (m.bitC 52 0 3 (by decide))
+  | 46 => exact (m.bitC 52 0 4 (by decide))
+  | 47 => exact (m.bitC 52 0 5 (by decide))
+  | 48 => exact (m.bitC 53 0 0 (by decide))
+  | 49 => exact (m.bitC 53 0 1 (by decide))
+  | 50 => exact (m.bitC 53 0 2 (by decide))
+  | 51 => exact (m.bitC 53 0 3 (by decide))
+  | 52 => exact (m.bitC 53 0 4 (by decide))
+  | 53 => exact (m.bitC 53 0 5 (by decide))
+  | 54 => exact (m.bitC 54 0 0 (by decide))
+  | 55 => exact (m.bitC 54 0 1 (by decide))
+  | 56 => exact (m.bitC 54 0 2 (by decide))
+  | 57 => exact (m.bitC 54 0 3 (by decide))
+  | 58 => exact (m.bitC 54 0 4 (by decide))
+  | 59 => exact (m.bitC 54 0 5 (by decide))
+  | 60 => exact (m.bitC 55 0 0 (by decide))
+  | 61 => exact (m.bitC 55 0 1 (by decide))
+  | 62 => exact (m.bitC 55 0 2 (by decide))
+  | 63 => exact (m.bitC 55 0 3 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg30 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1920 ≤ i) (hhi : i < 1984) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1920 + (i - 1920) := by omega
+  rw [h_eq]
+  match h_k : i - 1920 with
+  | 0 => exact (m.bitC 55 0 4 (by decide))
+  | 1 => exact (m.bitC 55 0 5 (by decide))
+  | 2 => exact (m.bitC 56 0 0 (by decide))
+  | 3 => exact (m.bitC 56 0 1 (by decide))
+  | 4 => exact (m.bitC 56 0 2 (by decide))
+  | 5 => exact (m.bitC 56 0 3 (by decide))
+  | 6 => exact (m.bitC 56 0 4 (by decide))
+  | 7 => exact (m.bitC 56 0 5 (by decide))
+  | 8 => exact (m.bitC 57 0 0 (by decide))
+  | 9 => exact (m.bitC 57 0 1 (by decide))
+  | 10 => exact (m.bitC 57 0 2 (by decide))
+  | 11 => exact (m.bitC 57 0 3 (by decide))
+  | 12 => exact (m.bitC 57 0 4 (by decide))
+  | 13 => exact (m.bitC 57 0 5 (by decide))
+  | 14 => exact (m.bitC 58 0 0 (by decide))
+  | 15 => exact (m.bitC 58 0 1 (by decide))
+  | 16 => exact (m.bitC 58 0 2 (by decide))
+  | 17 => exact (m.bitC 58 0 3 (by decide))
+  | 18 => exact (m.bitC 58 0 4 (by decide))
+  | 19 => exact (m.bitC 58 0 5 (by decide))
+  | 20 => exact (m.bitC 59 0 0 (by decide))
+  | 21 => exact (m.bitC 59 0 1 (by decide))
+  | 22 => exact (m.bitC 59 0 2 (by decide))
+  | 23 => exact (m.bitC 59 0 3 (by decide))
+  | 24 => exact (m.bitC 59 0 4 (by decide))
+  | 25 => exact (m.bitC 59 0 5 (by decide))
+  | 26 => exact (m.bitC 60 0 0 (by decide))
+  | 27 => exact (m.bitC 60 0 1 (by decide))
+  | 28 => exact (m.bitC 60 0 2 (by decide))
+  | 29 => exact (m.bitC 60 0 3 (by decide))
+  | 30 => exact (m.bitC 60 0 4 (by decide))
+  | 31 => exact (m.bitC 60 0 5 (by decide))
+  | 32 => exact (m.bitC 61 0 0 (by decide))
+  | 33 => exact (m.bitC 61 0 1 (by decide))
+  | 34 => exact (m.bitC 61 0 2 (by decide))
+  | 35 => exact (m.bitC 61 0 3 (by decide))
+  | 36 => exact (m.bitC 61 0 4 (by decide))
+  | 37 => exact (m.bitC 61 0 5 (by decide))
+  | 38 => exact (m.bitC 62 0 0 (by decide))
+  | 39 => exact (m.bitC 62 0 1 (by decide))
+  | 40 => exact (m.bitC 62 0 2 (by decide))
+  | 41 => exact (m.bitC 62 0 3 (by decide))
+  | 42 => exact (m.bitC 62 0 4 (by decide))
+  | 43 => exact (m.bitC 62 0 5 (by decide))
+  | 44 => exact (m.bitC 0 1 0 (by decide))
+  | 45 => exact (m.conC 6 (by decide))
+  | 46 => exact (m.bitC 0 1 1 (by decide))
+  | 47 => exact (m.conC 7 (by decide))
+  | 48 => exact (m.bitC 0 1 2 (by decide))
+  | 49 => exact (m.conC 8 (by decide))
+  | 50 => exact (m.bitC 0 1 3 (by decide))
+  | 51 => exact (m.conC 9 (by decide))
+  | 52 => exact (m.bitC 0 1 4 (by decide))
+  | 53 => exact (m.conC 10 (by decide))
+  | 54 => exact (m.bitC 0 1 5 (by decide))
+  | 55 => exact (m.conC 11 (by decide))
+  | 56 => exact (m.bitC 1 1 0 (by decide))
+  | 57 => exact (m.bitC 1 1 1 (by decide))
+  | 58 => exact (m.bitC 1 1 2 (by decide))
+  | 59 => exact (m.bitC 1 1 3 (by decide))
+  | 60 => exact (m.bitC 1 1 5 (by decide))
+  | 61 => exact (m.bitC 2 1 0 (by decide))
+  | 62 => exact (m.bitC 2 1 2 (by decide))
+  | 63 => exact (m.bitC 2 1 3 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg31 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 1984 ≤ i) (hhi : i < 2048) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 1984 + (i - 1984) := by omega
+  rw [h_eq]
+  match h_k : i - 1984 with
+  | 0 => exact (m.bitC 2 1 4 (by decide))
+  | 1 => exact (m.bitC 2 1 5 (by decide))
+  | 2 => exact (m.bitC 3 1 0 (by decide))
+  | 3 => exact (m.bitC 3 1 1 (by decide))
+  | 4 => exact (m.bitC 3 1 2 (by decide))
+  | 5 => exact (m.bitC 3 1 3 (by decide))
+  | 6 => exact (m.bitC 3 1 4 (by decide))
+  | 7 => exact (m.bitC 3 1 5 (by decide))
+  | 8 => exact (m.bitC 5 1 0 (by decide))
+  | 9 => exact (m.bitC 5 1 1 (by decide))
+  | 10 => exact (m.bitC 5 1 2 (by decide))
+  | 11 => exact (m.bitC 5 1 3 (by decide))
+  | 12 => exact (m.bitC 5 1 4 (by decide))
+  | 13 => exact (m.bitC 5 1 5 (by decide))
+  | 14 => exact (m.bitC 6 1 0 (by decide))
+  | 15 => exact (m.bitC 6 1 1 (by decide))
+  | 16 => exact (m.bitC 6 1 2 (by decide))
+  | 17 => exact (m.bitC 6 1 3 (by decide))
+  | 18 => exact (m.bitC 6 1 4 (by decide))
+  | 19 => exact (m.bitC 6 1 5 (by decide))
+  | 20 => exact (m.bitC 7 1 0 (by decide))
+  | 21 => exact (m.bitC 7 1 1 (by decide))
+  | 22 => exact (m.bitC 7 1 2 (by decide))
+  | 23 => exact (m.bitC 7 1 3 (by decide))
+  | 24 => exact (m.bitC 7 1 4 (by decide))
+  | 25 => exact (m.bitC 7 1 5 (by decide))
+  | 26 => exact (m.bitC 9 1 0 (by decide))
+  | 27 => exact (m.bitC 9 1 1 (by decide))
+  | 28 => exact (m.bitC 9 1 2 (by decide))
+  | 29 => exact (m.bitC 9 1 3 (by decide))
+  | 30 => exact (m.bitC 9 1 4 (by decide))
+  | 31 => exact (m.bitC 9 1 5 (by decide))
+  | 32 => exact (m.bitC 10 1 0 (by decide))
+  | 33 => exact (m.bitC 10 1 1 (by decide))
+  | 34 => exact (m.bitC 10 1 2 (by decide))
+  | 35 => exact (m.bitC 10 1 3 (by decide))
+  | 36 => exact (m.bitC 10 1 4 (by decide))
+  | 37 => exact (m.bitC 10 1 5 (by decide))
+  | 38 => exact (m.bitC 11 1 0 (by decide))
+  | 39 => exact (m.bitC 11 1 1 (by decide))
+  | 40 => exact (m.bitC 11 1 2 (by decide))
+  | 41 => exact (m.bitC 11 1 3 (by decide))
+  | 42 => exact (m.bitC 11 1 4 (by decide))
+  | 43 => exact (m.bitC 11 1 5 (by decide))
+  | 44 => exact (m.bitC 12 1 0 (by decide))
+  | 45 => exact (m.bitC 12 1 1 (by decide))
+  | 46 => exact (m.bitC 12 1 2 (by decide))
+  | 47 => exact (m.bitC 12 1 3 (by decide))
+  | 48 => exact (m.bitC 12 1 4 (by decide))
+  | 49 => exact (m.bitC 12 1 5 (by decide))
+  | 50 => exact (m.bitC 13 1 0 (by decide))
+  | 51 => exact (m.bitC 13 1 1 (by decide))
+  | 52 => exact (m.bitC 13 1 2 (by decide))
+  | 53 => exact (m.bitC 13 1 3 (by decide))
+  | 54 => exact (m.bitC 13 1 4 (by decide))
+  | 55 => exact (m.bitC 13 1 5 (by decide))
+  | 56 => exact (m.bitC 14 1 0 (by decide))
+  | 57 => exact (m.bitC 14 1 1 (by decide))
+  | 58 => exact (m.bitC 14 1 2 (by decide))
+  | 59 => exact (m.bitC 14 1 3 (by decide))
+  | 60 => exact (m.bitC 14 1 4 (by decide))
+  | 61 => exact (m.bitC 14 1 5 (by decide))
+  | 62 => exact (m.bitC 17 1 0 (by decide))
+  | 63 => exact (m.bitC 17 1 1 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg32 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2048 ≤ i) (hhi : i < 2112) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2048 + (i - 2048) := by omega
+  rw [h_eq]
+  match h_k : i - 2048 with
+  | 0 => exact (m.bitC 17 1 2 (by decide))
+  | 1 => exact (m.bitC 17 1 3 (by decide))
+  | 2 => exact (m.bitC 17 1 4 (by decide))
+  | 3 => exact (m.bitC 17 1 5 (by decide))
+  | 4 => exact (m.bitC 18 1 0 (by decide))
+  | 5 => exact (m.bitC 18 1 1 (by decide))
+  | 6 => exact (m.bitC 18 1 2 (by decide))
+  | 7 => exact (m.bitC 18 1 3 (by decide))
+  | 8 => exact (m.bitC 18 1 4 (by decide))
+  | 9 => exact (m.bitC 18 1 5 (by decide))
+  | 10 => exact (m.bitC 20 1 0 (by decide))
+  | 11 => exact (m.bitC 20 1 2 (by decide))
+  | 12 => exact (m.bitC 20 1 3 (by decide))
+  | 13 => exact (m.bitC 20 1 4 (by decide))
+  | 14 => exact (m.bitC 20 1 5 (by decide))
+  | 15 => exact (m.bitC 21 1 0 (by decide))
+  | 16 => exact (m.bitC 21 1 1 (by decide))
+  | 17 => exact (m.bitC 21 1 2 (by decide))
+  | 18 => exact (m.bitC 21 1 3 (by decide))
+  | 19 => exact (m.bitC 21 1 4 (by decide))
+  | 20 => exact (m.bitC 21 1 5 (by decide))
+  | 21 => exact (m.bitC 22 1 0 (by decide))
+  | 22 => exact (m.bitC 22 1 1 (by decide))
+  | 23 => exact (m.bitC 22 1 2 (by decide))
+  | 24 => exact (m.bitC 22 1 3 (by decide))
+  | 25 => exact (m.bitC 22 1 4 (by decide))
+  | 26 => exact (m.bitC 22 1 5 (by decide))
+  | 27 => exact (m.bitC 23 1 0 (by decide))
+  | 28 => exact (m.bitC 23 1 1 (by decide))
+  | 29 => exact (m.bitC 23 1 2 (by decide))
+  | 30 => exact (m.bitC 23 1 3 (by decide))
+  | 31 => exact (m.bitC 23 1 4 (by decide))
+  | 32 => exact (m.bitC 23 1 5 (by decide))
+  | 33 => exact (m.bitC 24 1 0 (by decide))
+  | 34 => exact (m.bitC 24 1 1 (by decide))
+  | 35 => exact (m.bitC 24 1 2 (by decide))
+  | 36 => exact (m.bitC 24 1 3 (by decide))
+  | 37 => exact (m.bitC 24 1 4 (by decide))
+  | 38 => exact (m.bitC 24 1 5 (by decide))
+  | 39 => exact (m.bitC 25 1 0 (by decide))
+  | 40 => exact (m.bitC 25 1 1 (by decide))
+  | 41 => exact (m.bitC 25 1 2 (by decide))
+  | 42 => exact (m.bitC 25 1 3 (by decide))
+  | 43 => exact (m.bitC 25 1 4 (by decide))
+  | 44 => exact (m.bitC 25 1 5 (by decide))
+  | 45 => exact (m.bitC 26 1 0 (by decide))
+  | 46 => exact (m.bitC 26 1 1 (by decide))
+  | 47 => exact (m.bitC 26 1 2 (by decide))
+  | 48 => exact (m.bitC 26 1 3 (by decide))
+  | 49 => exact (m.bitC 26 1 4 (by decide))
+  | 50 => exact (m.bitC 26 1 5 (by decide))
+  | 51 => exact (m.bitC 28 1 0 (by decide))
+  | 52 => exact (m.bitC 28 1 1 (by decide))
+  | 53 => exact (m.bitC 28 1 2 (by decide))
+  | 54 => exact (m.bitC 28 1 3 (by decide))
+  | 55 => exact (m.bitC 28 1 4 (by decide))
+  | 56 => exact (m.bitC 28 1 5 (by decide))
+  | 57 => exact (m.bitC 33 1 0 (by decide))
+  | 58 => exact (m.bitC 33 1 1 (by decide))
+  | 59 => exact (m.bitC 33 1 2 (by decide))
+  | 60 => exact (m.bitC 33 1 3 (by decide))
+  | 61 => exact (m.bitC 33 1 4 (by decide))
+  | 62 => exact (m.bitC 33 1 5 (by decide))
+  | 63 => exact (m.bitC 34 1 0 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg33 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2112 ≤ i) (hhi : i < 2176) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2112 + (i - 2112) := by omega
+  rw [h_eq]
+  match h_k : i - 2112 with
+  | 0 => exact (m.bitC 34 1 1 (by decide))
+  | 1 => exact (m.bitC 34 1 2 (by decide))
+  | 2 => exact (m.bitC 34 1 3 (by decide))
+  | 3 => exact (m.bitC 34 1 4 (by decide))
+  | 4 => exact (m.bitC 34 1 5 (by decide))
+  | 5 => exact (m.bitC 35 1 0 (by decide))
+  | 6 => exact (m.bitC 35 1 1 (by decide))
+  | 7 => exact (m.bitC 35 1 2 (by decide))
+  | 8 => exact (m.bitC 35 1 3 (by decide))
+  | 9 => exact (m.bitC 35 1 4 (by decide))
+  | 10 => exact (m.bitC 35 1 5 (by decide))
+  | 11 => exact (m.bitC 36 1 0 (by decide))
+  | 12 => exact (m.bitC 36 1 1 (by decide))
+  | 13 => exact (m.bitC 36 1 2 (by decide))
+  | 14 => exact (m.bitC 36 1 3 (by decide))
+  | 15 => exact (m.bitC 36 1 4 (by decide))
+  | 16 => exact (m.bitC 36 1 5 (by decide))
+  | 17 => exact (m.bitC 37 1 0 (by decide))
+  | 18 => exact (m.bitC 37 1 1 (by decide))
+  | 19 => exact (m.bitC 37 1 2 (by decide))
+  | 20 => exact (m.bitC 37 1 3 (by decide))
+  | 21 => exact (m.bitC 37 1 4 (by decide))
+  | 22 => exact (m.bitC 37 1 5 (by decide))
+  | 23 => exact (m.bitC 38 1 0 (by decide))
+  | 24 => exact (m.bitC 38 1 1 (by decide))
+  | 25 => exact (m.bitC 38 1 2 (by decide))
+  | 26 => exact (m.bitC 38 1 3 (by decide))
+  | 27 => exact (m.bitC 38 1 4 (by decide))
+  | 28 => exact (m.bitC 38 1 5 (by decide))
+  | 29 => exact (m.bitC 39 1 0 (by decide))
+  | 30 => exact (m.bitC 39 1 1 (by decide))
+  | 31 => exact (m.bitC 39 1 2 (by decide))
+  | 32 => exact (m.bitC 39 1 3 (by decide))
+  | 33 => exact (m.bitC 39 1 4 (by decide))
+  | 34 => exact (m.bitC 40 1 0 (by decide))
+  | 35 => exact (m.bitC 40 1 1 (by decide))
+  | 36 => exact (m.bitC 40 1 2 (by decide))
+  | 37 => exact (m.bitC 40 1 3 (by decide))
+  | 38 => exact (m.bitC 40 1 4 (by decide))
+  | 39 => exact (m.bitC 40 1 5 (by decide))
+  | 40 => exact (m.bitC 41 1 0 (by decide))
+  | 41 => exact (m.bitC 41 1 1 (by decide))
+  | 42 => exact (m.bitC 41 1 2 (by decide))
+  | 43 => exact (m.bitC 41 1 3 (by decide))
+  | 44 => exact (m.bitC 41 1 4 (by decide))
+  | 45 => exact (m.bitC 41 1 5 (by decide))
+  | 46 => exact (m.bitC 42 1 0 (by decide))
+  | 47 => exact (m.bitC 42 1 1 (by decide))
+  | 48 => exact (m.bitC 42 1 2 (by decide))
+  | 49 => exact (m.bitC 42 1 3 (by decide))
+  | 50 => exact (m.bitC 42 1 4 (by decide))
+  | 51 => exact (m.bitC 42 1 5 (by decide))
+  | 52 => exact (m.bitC 43 1 2 (by decide))
+  | 53 => exact (m.bitC 43 1 4 (by decide))
+  | 54 => exact (m.bitC 44 1 1 (by decide))
+  | 55 => exact (m.bitC 44 1 3 (by decide))
+  | 56 => exact (m.bitC 44 1 4 (by decide))
+  | 57 => exact (m.bitC 45 1 0 (by decide))
+  | 58 => exact (m.bitC 45 1 2 (by decide))
+  | 59 => exact (m.bitC 45 1 3 (by decide))
+  | 60 => exact (m.bitC 45 1 4 (by decide))
+  | 61 => exact (m.bitC 45 1 5 (by decide))
+  | 62 => exact (m.bitC 46 1 0 (by decide))
+  | 63 => exact (m.bitC 46 1 2 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg34 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2176 ≤ i) (hhi : i < 2240) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2176 + (i - 2176) := by omega
+  rw [h_eq]
+  match h_k : i - 2176 with
+  | 0 => exact (m.bitC 46 1 3 (by decide))
+  | 1 => exact (m.bitC 46 1 4 (by decide))
+  | 2 => exact (m.bitC 46 1 5 (by decide))
+  | 3 => exact (m.bitC 47 1 0 (by decide))
+  | 4 => exact (m.bitC 47 1 1 (by decide))
+  | 5 => exact (m.bitC 47 1 2 (by decide))
+  | 6 => exact (m.bitC 47 1 3 (by decide))
+  | 7 => exact (m.bitC 47 1 4 (by decide))
+  | 8 => exact (m.bitC 47 1 5 (by decide))
+  | 9 => exact (m.bitC 48 1 0 (by decide))
+  | 10 => exact (m.bitC 48 1 1 (by decide))
+  | 11 => exact (m.bitC 48 1 2 (by decide))
+  | 12 => exact (m.bitC 48 1 3 (by decide))
+  | 13 => exact (m.bitC 48 1 4 (by decide))
+  | 14 => exact (m.bitC 48 1 5 (by decide))
+  | 15 => exact (m.bitC 49 1 1 (by decide))
+  | 16 => exact (m.bitC 49 1 2 (by decide))
+  | 17 => exact (m.bitC 49 1 3 (by decide))
+  | 18 => exact (m.bitC 49 1 4 (by decide))
+  | 19 => exact (m.bitC 50 1 0 (by decide))
+  | 20 => exact (m.bitC 50 1 1 (by decide))
+  | 21 => exact (m.bitC 50 1 2 (by decide))
+  | 22 => exact (m.bitC 50 1 3 (by decide))
+  | 23 => exact (m.bitC 50 1 5 (by decide))
+  | 24 => exact (m.bitC 51 1 0 (by decide))
+  | 25 => exact (m.bitC 51 1 1 (by decide))
+  | 26 => exact (m.bitC 51 1 2 (by decide))
+  | 27 => exact (m.bitC 51 1 3 (by decide))
+  | 28 => exact (m.bitC 51 1 4 (by decide))
+  | 29 => exact (m.bitC 51 1 5 (by decide))
+  | 30 => exact (m.bitC 52 1 0 (by decide))
+  | 31 => exact (m.bitC 52 1 1 (by decide))
+  | 32 => exact (m.bitC 52 1 2 (by decide))
+  | 33 => exact (m.bitC 52 1 3 (by decide))
+  | 34 => exact (m.bitC 52 1 4 (by decide))
+  | 35 => exact (m.bitC 52 1 5 (by decide))
+  | 36 => exact (m.bitC 53 1 1 (by decide))
+  | 37 => exact (m.bitC 53 1 2 (by decide))
+  | 38 => exact (m.bitC 53 1 3 (by decide))
+  | 39 => exact (m.bitC 53 1 4 (by decide))
+  | 40 => exact (m.bitC 54 1 0 (by decide))
+  | 41 => exact (m.bitC 54 1 1 (by decide))
+  | 42 => exact (m.bitC 54 1 2 (by decide))
+  | 43 => exact (m.bitC 54 1 3 (by decide))
+  | 44 => exact (m.bitC 54 1 4 (by decide))
+  | 45 => exact (m.bitC 55 1 0 (by decide))
+  | 46 => exact (m.bitC 55 1 1 (by decide))
+  | 47 => exact (m.bitC 55 1 2 (by decide))
+  | 48 => exact (m.bitC 55 1 3 (by decide))
+  | 49 => exact (m.bitC 55 1 4 (by decide))
+  | 50 => exact (m.bitC 55 1 5 (by decide))
+  | 51 => exact (m.bitC 56 1 0 (by decide))
+  | 52 => exact (m.bitC 56 1 1 (by decide))
+  | 53 => exact (m.bitC 57 1 0 (by decide))
+  | 54 => exact (m.bitC 57 1 1 (by decide))
+  | 55 => exact (m.bitC 57 1 2 (by decide))
+  | 56 => exact (m.bitC 57 1 3 (by decide))
+  | 57 => exact (m.bitC 57 1 4 (by decide))
+  | 58 => exact (m.bitC 58 1 0 (by decide))
+  | 59 => exact (m.bitC 58 1 1 (by decide))
+  | 60 => exact (m.bitC 58 1 2 (by decide))
+  | 61 => exact (m.bitC 58 1 3 (by decide))
+  | 62 => exact (m.bitC 58 1 4 (by decide))
+  | 63 => exact (m.bitC 58 1 5 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg35 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2240 ≤ i) (hhi : i < 2304) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2240 + (i - 2240) := by omega
+  rw [h_eq]
+  match h_k : i - 2240 with
+  | 0 => exact (m.bitC 59 1 0 (by decide))
+  | 1 => exact (m.bitC 59 1 1 (by decide))
+  | 2 => exact (m.bitC 59 1 2 (by decide))
+  | 3 => exact (m.bitC 59 1 3 (by decide))
+  | 4 => exact (m.bitC 59 1 4 (by decide))
+  | 5 => exact (m.bitC 59 1 5 (by decide))
+  | 6 => exact (m.bitC 60 1 0 (by decide))
+  | 7 => exact (m.bitC 60 1 1 (by decide))
+  | 8 => exact (m.bitC 60 1 2 (by decide))
+  | 9 => exact (m.bitC 60 1 3 (by decide))
+  | 10 => exact (m.bitC 60 1 4 (by decide))
+  | 11 => exact (m.bitC 61 1 0 (by decide))
+  | 12 => exact (m.bitC 61 1 1 (by decide))
+  | 13 => exact (m.bitC 61 1 2 (by decide))
+  | 14 => exact (m.bitC 61 1 3 (by decide))
+  | 15 => exact (m.bitC 61 1 4 (by decide))
+  | 16 => exact (m.bitC 61 1 5 (by decide))
+  | 17 => exact (m.bitC 62 1 0 (by decide))
+  | 18 => exact (m.bitC 62 1 1 (by decide))
+  | 19 => exact (m.bitC 62 1 2 (by decide))
+  | 20 => exact (m.bitC 62 1 3 (by decide))
+  | 21 => exact (m.bitC 62 1 4 (by decide))
+  | 22 => exact (m.bitC 62 1 5 (by decide))
+  | 23 => exact (m.pairC 4 0 7 0 (by decide))
+  | 24 => exact (m.pairC 4 1 7 0 (by decide))
+  | 25 => exact (m.pairC 4 0 8 0 (by decide))
+  | 26 => exact (m.pairC 4 0 8 1 (by decide))
+  | 27 => exact (m.pairC 4 1 8 0 (by decide))
+  | 28 => exact (m.pairC 4 0 11 0 (by decide))
+  | 29 => exact (m.pairC 4 1 11 0 (by decide))
+  | 30 => exact (m.pairC 4 0 16 0 (by decide))
+  | 31 => exact (m.pairC 4 0 16 1 (by decide))
+  | 32 => exact (m.pairC 4 1 16 0 (by decide))
+  | 33 => exact (m.pairC 4 1 16 1 (by decide))
+  | 34 => exact (m.pairC 4 0 19 0 (by decide))
+  | 35 => exact (m.pairC 4 1 19 0 (by decide))
+  | 36 => exact (m.pairC 4 0 21 0 (by decide))
+  | 37 => exact (m.pairC 4 1 21 0 (by decide))
+  | 38 => exact (m.pairC 4 0 22 0 (by decide))
+  | 39 => exact (m.pairC 4 1 22 0 (by decide))
+  | 40 => exact (m.pairC 4 0 25 0 (by decide))
+  | 41 => exact (m.pairC 4 1 25 0 (by decide))
+  | 42 => exact (m.pairC 4 0 26 0 (by decide))
+  | 43 => exact (m.pairC 4 1 26 0 (by decide))
+  | 44 => exact (m.pairC 4 0 32 0 (by decide))
+  | 45 => exact (m.pairC 4 0 32 1 (by decide))
+  | 46 => exact (m.pairC 4 1 32 0 (by decide))
+  | 47 => exact (m.pairC 4 1 32 1 (by decide))
+  | 48 => exact (m.pairC 4 0 35 0 (by decide))
+  | 49 => exact (m.pairC 4 1 35 0 (by decide))
+  | 50 => exact (m.pairC 4 0 37 0 (by decide))
+  | 51 => exact (m.pairC 4 1 37 0 (by decide))
+  | 52 => exact (m.pairC 4 0 38 0 (by decide))
+  | 53 => exact (m.pairC 4 1 38 0 (by decide))
+  | 54 => exact (m.pairC 4 0 41 0 (by decide))
+  | 55 => exact (m.pairC 4 1 41 0 (by decide))
+  | 56 => exact (m.pairC 4 0 42 0 (by decide))
+  | 57 => exact (m.pairC 4 1 42 0 (by decide))
+  | 58 => exact (m.pairC 4 0 55 0 (by decide))
+  | 59 => exact (m.pairC 4 1 55 0 (by decide))
+  | 60 => exact (m.pairC 4 0 59 0 (by decide))
+  | 61 => exact (m.pairC 4 1 59 0 (by decide))
+  | 62 => exact (m.pairC 4 0 61 0 (by decide))
+  | 63 => exact (m.pairC 4 1 61 0 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg36 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2304 ≤ i) (hhi : i < 2368) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2304 + (i - 2304) := by omega
+  rw [h_eq]
+  match h_k : i - 2304 with
+  | 0 => exact (m.pairC 4 0 62 0 (by decide))
+  | 1 => exact (m.pairC 4 1 62 0 (by decide))
+  | 2 => exact (m.pairC 7 0 8 0 (by decide))
+  | 3 => exact (m.pairC 7 0 8 1 (by decide))
+  | 4 => exact (m.pairC 7 0 11 0 (by decide))
+  | 5 => exact (m.pairC 7 0 16 0 (by decide))
+  | 6 => exact (m.pairC 7 0 16 1 (by decide))
+  | 7 => exact (m.pairC 7 0 19 0 (by decide))
+  | 8 => exact (m.pairC 7 0 21 0 (by decide))
+  | 9 => exact (m.pairC 7 0 22 0 (by decide))
+  | 10 => exact (m.pairC 7 0 25 0 (by decide))
+  | 11 => exact (m.pairC 7 0 26 0 (by decide))
+  | 12 => exact (m.pairC 7 0 32 0 (by decide))
+  | 13 => exact (m.pairC 7 0 32 1 (by decide))
+  | 14 => exact (m.pairC 7 0 35 0 (by decide))
+  | 15 => exact (m.pairC 7 0 37 0 (by decide))
+  | 16 => exact (m.pairC 7 0 38 0 (by decide))
+  | 17 => exact (m.pairC 7 0 41 0 (by decide))
+  | 18 => exact (m.pairC 7 0 42 0 (by decide))
+  | 19 => exact (m.pairC 7 0 55 0 (by decide))
+  | 20 => exact (m.pairC 7 0 59 0 (by decide))
+  | 21 => exact (m.pairC 7 0 61 0 (by decide))
+  | 22 => exact (m.pairC 7 0 62 0 (by decide))
+  | 23 => exact (m.pairC 8 0 11 0 (by decide))
+  | 24 => exact (m.pairC 8 1 11 0 (by decide))
+  | 25 => exact (m.pairC 8 0 16 0 (by decide))
+  | 26 => exact (m.pairC 8 0 16 1 (by decide))
+  | 27 => exact (m.pairC 8 1 16 0 (by decide))
+  | 28 => exact (m.pairC 8 1 16 1 (by decide))
+  | 29 => exact (m.pairC 8 0 19 0 (by decide))
+  | 30 => exact (m.pairC 8 1 19 0 (by decide))
+  | 31 => exact (m.pairC 8 0 21 0 (by decide))
+  | 32 => exact (m.pairC 8 1 21 0 (by decide))
+  | 33 => exact (m.pairC 8 0 22 0 (by decide))
+  | 34 => exact (m.pairC 8 1 22 0 (by decide))
+  | 35 => exact (m.pairC 8 0 25 0 (by decide))
+  | 36 => exact (m.pairC 8 1 25 0 (by decide))
+  | 37 => exact (m.pairC 8 0 26 0 (by decide))
+  | 38 => exact (m.pairC 8 1 26 0 (by decide))
+  | 39 => exact (m.pairC 8 0 32 0 (by decide))
+  | 40 => exact (m.pairC 8 0 32 1 (by decide))
+  | 41 => exact (m.pairC 8 1 32 0 (by decide))
+  | 42 => exact (m.pairC 8 1 32 1 (by decide))
+  | 43 => exact (m.pairC 8 0 35 0 (by decide))
+  | 44 => exact (m.pairC 8 1 35 0 (by decide))
+  | 45 => exact (m.pairC 8 0 37 0 (by decide))
+  | 46 => exact (m.pairC 8 1 37 0 (by decide))
+  | 47 => exact (m.pairC 8 0 38 0 (by decide))
+  | 48 => exact (m.pairC 8 1 38 0 (by decide))
+  | 49 => exact (m.pairC 8 0 41 0 (by decide))
+  | 50 => exact (m.pairC 8 1 41 0 (by decide))
+  | 51 => exact (m.pairC 8 0 42 0 (by decide))
+  | 52 => exact (m.pairC 8 1 42 0 (by decide))
+  | 53 => exact (m.pairC 8 0 55 0 (by decide))
+  | 54 => exact (m.pairC 8 1 55 0 (by decide))
+  | 55 => exact (m.pairC 8 0 59 0 (by decide))
+  | 56 => exact (m.pairC 8 1 59 0 (by decide))
+  | 57 => exact (m.pairC 8 0 61 0 (by decide))
+  | 58 => exact (m.pairC 8 1 61 0 (by decide))
+  | 59 => exact (m.pairC 8 0 62 0 (by decide))
+  | 60 => exact (m.pairC 8 1 62 0 (by decide))
+  | 61 => exact (m.pairC 11 0 16 0 (by decide))
+  | 62 => exact (m.pairC 11 0 16 1 (by decide))
+  | 63 => exact (m.pairC 11 0 19 0 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg37 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2368 ≤ i) (hhi : i < 2432) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2368 + (i - 2368) := by omega
+  rw [h_eq]
+  match h_k : i - 2368 with
+  | 0 => exact (m.pairC 11 0 21 0 (by decide))
+  | 1 => exact (m.pairC 11 0 22 0 (by decide))
+  | 2 => exact (m.pairC 11 0 25 0 (by decide))
+  | 3 => exact (m.pairC 11 0 26 0 (by decide))
+  | 4 => exact (m.pairC 11 0 32 0 (by decide))
+  | 5 => exact (m.pairC 11 0 32 1 (by decide))
+  | 6 => exact (m.pairC 11 0 35 0 (by decide))
+  | 7 => exact (m.pairC 11 0 37 0 (by decide))
+  | 8 => exact (m.pairC 11 0 38 0 (by decide))
+  | 9 => exact (m.pairC 11 0 41 0 (by decide))
+  | 10 => exact (m.pairC 11 0 42 0 (by decide))
+  | 11 => exact (m.pairC 11 0 55 0 (by decide))
+  | 12 => exact (m.pairC 11 0 59 0 (by decide))
+  | 13 => exact (m.pairC 11 0 61 0 (by decide))
+  | 14 => exact (m.pairC 11 0 62 0 (by decide))
+  | 15 => exact (m.pairC 16 0 19 0 (by decide))
+  | 16 => exact (m.pairC 16 1 19 0 (by decide))
+  | 17 => exact (m.pairC 16 0 21 0 (by decide))
+  | 18 => exact (m.pairC 16 1 21 0 (by decide))
+  | 19 => exact (m.pairC 16 0 22 0 (by decide))
+  | 20 => exact (m.pairC 16 1 22 0 (by decide))
+  | 21 => exact (m.pairC 16 0 25 0 (by decide))
+  | 22 => exact (m.pairC 16 1 25 0 (by decide))
+  | 23 => exact (m.pairC 16 0 26 0 (by decide))
+  | 24 => exact (m.pairC 16 1 26 0 (by decide))
+  | 25 => exact (m.pairC 16 0 32 0 (by decide))
+  | 26 => exact (m.pairC 16 0 32 1 (by decide))
+  | 27 => exact (m.pairC 16 1 32 0 (by decide))
+  | 28 => exact (m.pairC 16 1 32 1 (by decide))
+  | 29 => exact (m.pairC 16 0 35 0 (by decide))
+  | 30 => exact (m.pairC 16 1 35 0 (by decide))
+  | 31 => exact (m.pairC 16 0 37 0 (by decide))
+  | 32 => exact (m.pairC 16 1 37 0 (by decide))
+  | 33 => exact (m.pairC 16 0 38 0 (by decide))
+  | 34 => exact (m.pairC 16 1 38 0 (by decide))
+  | 35 => exact (m.pairC 16 0 41 0 (by decide))
+  | 36 => exact (m.pairC 16 1 41 0 (by decide))
+  | 37 => exact (m.pairC 16 0 42 0 (by decide))
+  | 38 => exact (m.pairC 16 1 42 0 (by decide))
+  | 39 => exact (m.pairC 16 0 55 0 (by decide))
+  | 40 => exact (m.pairC 16 1 55 0 (by decide))
+  | 41 => exact (m.pairC 16 0 59 0 (by decide))
+  | 42 => exact (m.pairC 16 1 59 0 (by decide))
+  | 43 => exact (m.pairC 16 0 61 0 (by decide))
+  | 44 => exact (m.pairC 16 1 61 0 (by decide))
+  | 45 => exact (m.pairC 16 0 62 0 (by decide))
+  | 46 => exact (m.pairC 16 1 62 0 (by decide))
+  | 47 => exact (m.pairC 19 0 21 0 (by decide))
+  | 48 => exact (m.pairC 19 0 22 0 (by decide))
+  | 49 => exact (m.pairC 19 0 25 0 (by decide))
+  | 50 => exact (m.pairC 19 0 26 0 (by decide))
+  | 51 => exact (m.pairC 19 0 32 0 (by decide))
+  | 52 => exact (m.pairC 19 0 32 1 (by decide))
+  | 53 => exact (m.pairC 19 0 35 0 (by decide))
+  | 54 => exact (m.pairC 19 0 37 0 (by decide))
+  | 55 => exact (m.pairC 19 0 38 0 (by decide))
+  | 56 => exact (m.pairC 19 0 41 0 (by decide))
+  | 57 => exact (m.pairC 19 0 42 0 (by decide))
+  | 58 => exact (m.pairC 19 0 55 0 (by decide))
+  | 59 => exact (m.pairC 19 0 59 0 (by decide))
+  | 60 => exact (m.pairC 19 0 61 0 (by decide))
+  | 61 => exact (m.pairC 19 0 62 0 (by decide))
+  | 62 => exact (m.pairC 21 0 22 0 (by decide))
+  | 63 => exact (m.pairC 21 0 25 0 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg38 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2432 ≤ i) (hhi : i < 2496) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2432 + (i - 2432) := by omega
+  rw [h_eq]
+  match h_k : i - 2432 with
+  | 0 => exact (m.pairC 21 0 26 0 (by decide))
+  | 1 => exact (m.pairC 21 0 32 0 (by decide))
+  | 2 => exact (m.pairC 21 0 32 1 (by decide))
+  | 3 => exact (m.pairC 21 0 35 0 (by decide))
+  | 4 => exact (m.pairC 21 0 37 0 (by decide))
+  | 5 => exact (m.pairC 21 0 38 0 (by decide))
+  | 6 => exact (m.pairC 21 0 41 0 (by decide))
+  | 7 => exact (m.pairC 21 0 42 0 (by decide))
+  | 8 => exact (m.pairC 21 0 55 0 (by decide))
+  | 9 => exact (m.pairC 21 0 59 0 (by decide))
+  | 10 => exact (m.pairC 21 0 61 0 (by decide))
+  | 11 => exact (m.pairC 21 0 62 0 (by decide))
+  | 12 => exact (m.pairC 22 0 25 0 (by decide))
+  | 13 => exact (m.pairC 22 0 26 0 (by decide))
+  | 14 => exact (m.pairC 22 0 32 0 (by decide))
+  | 15 => exact (m.pairC 22 0 32 1 (by decide))
+  | 16 => exact (m.pairC 22 0 35 0 (by decide))
+  | 17 => exact (m.pairC 22 0 37 0 (by decide))
+  | 18 => exact (m.pairC 22 0 38 0 (by decide))
+  | 19 => exact (m.pairC 22 0 41 0 (by decide))
+  | 20 => exact (m.pairC 22 0 42 0 (by decide))
+  | 21 => exact (m.pairC 22 0 55 0 (by decide))
+  | 22 => exact (m.pairC 22 0 59 0 (by decide))
+  | 23 => exact (m.pairC 22 0 61 0 (by decide))
+  | 24 => exact (m.pairC 22 0 62 0 (by decide))
+  | 25 => exact (m.pairC 25 0 26 0 (by decide))
+  | 26 => exact (m.pairC 25 0 32 0 (by decide))
+  | 27 => exact (m.pairC 25 0 32 1 (by decide))
+  | 28 => exact (m.pairC 25 0 35 0 (by decide))
+  | 29 => exact (m.pairC 25 0 37 0 (by decide))
+  | 30 => exact (m.pairC 25 0 38 0 (by decide))
+  | 31 => exact (m.pairC 25 0 41 0 (by decide))
+  | 32 => exact (m.pairC 25 0 42 0 (by decide))
+  | 33 => exact (m.pairC 25 0 55 0 (by decide))
+  | 34 => exact (m.pairC 25 0 59 0 (by decide))
+  | 35 => exact (m.pairC 25 0 61 0 (by decide))
+  | 36 => exact (m.pairC 25 0 62 0 (by decide))
+  | 37 => exact (m.pairC 26 0 32 0 (by decide))
+  | 38 => exact (m.pairC 26 0 32 1 (by decide))
+  | 39 => exact (m.pairC 26 0 35 0 (by decide))
+  | 40 => exact (m.pairC 26 0 37 0 (by decide))
+  | 41 => exact (m.pairC 26 0 38 0 (by decide))
+  | 42 => exact (m.pairC 26 0 41 0 (by decide))
+  | 43 => exact (m.pairC 26 0 42 0 (by decide))
+  | 44 => exact (m.pairC 26 0 55 0 (by decide))
+  | 45 => exact (m.pairC 26 0 59 0 (by decide))
+  | 46 => exact (m.pairC 26 0 61 0 (by decide))
+  | 47 => exact (m.pairC 26 0 62 0 (by decide))
+  | 48 => exact (m.pairC 32 0 35 0 (by decide))
+  | 49 => exact (m.pairC 32 1 35 0 (by decide))
+  | 50 => exact (m.pairC 32 0 37 0 (by decide))
+  | 51 => exact (m.pairC 32 1 37 0 (by decide))
+  | 52 => exact (m.pairC 32 0 38 0 (by decide))
+  | 53 => exact (m.pairC 32 1 38 0 (by decide))
+  | 54 => exact (m.pairC 32 0 41 0 (by decide))
+  | 55 => exact (m.pairC 32 1 41 0 (by decide))
+  | 56 => exact (m.pairC 32 0 42 0 (by decide))
+  | 57 => exact (m.pairC 32 1 42 0 (by decide))
+  | 58 => exact (m.pairC 32 0 55 0 (by decide))
+  | 59 => exact (m.pairC 32 1 55 0 (by decide))
+  | 60 => exact (m.pairC 32 0 59 0 (by decide))
+  | 61 => exact (m.pairC 32 1 59 0 (by decide))
+  | 62 => exact (m.pairC 32 0 61 0 (by decide))
+  | 63 => exact (m.pairC 32 1 61 0 (by decide))
+  | _ + 64 => omega
+
+set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in
+theorem pg39 {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hlo : 2496 ≤ i) (hhi : i < 2534) :
+    CertH5.Valid f (bankFn i) := by
+  have h_eq : i = 2496 + (i - 2496) := by omega
+  rw [h_eq]
+  match h_k : i - 2496 with
+  | 0 => exact (m.pairC 32 0 62 0 (by decide))
+  | 1 => exact (m.pairC 32 1 62 0 (by decide))
+  | 2 => exact (m.pairC 35 0 37 0 (by decide))
+  | 3 => exact (m.pairC 35 0 38 0 (by decide))
+  | 4 => exact (m.pairC 35 0 41 0 (by decide))
+  | 5 => exact (m.pairC 35 0 42 0 (by decide))
+  | 6 => exact (m.pairC 35 0 55 0 (by decide))
+  | 7 => exact (m.pairC 35 0 59 0 (by decide))
+  | 8 => exact (m.pairC 35 0 61 0 (by decide))
+  | 9 => exact (m.pairC 35 0 62 0 (by decide))
+  | 10 => exact (m.pairC 37 0 38 0 (by decide))
+  | 11 => exact (m.pairC 37 0 41 0 (by decide))
+  | 12 => exact (m.pairC 37 0 42 0 (by decide))
+  | 13 => exact (m.pairC 37 0 55 0 (by decide))
+  | 14 => exact (m.pairC 37 0 59 0 (by decide))
+  | 15 => exact (m.pairC 37 0 61 0 (by decide))
+  | 16 => exact (m.pairC 37 0 62 0 (by decide))
+  | 17 => exact (m.pairC 38 0 41 0 (by decide))
+  | 18 => exact (m.pairC 38 0 42 0 (by decide))
+  | 19 => exact (m.pairC 38 0 55 0 (by decide))
+  | 20 => exact (m.pairC 38 0 59 0 (by decide))
+  | 21 => exact (m.pairC 38 0 61 0 (by decide))
+  | 22 => exact (m.pairC 38 0 62 0 (by decide))
+  | 23 => exact (m.pairC 41 0 42 0 (by decide))
+  | 24 => exact (m.pairC 41 0 55 0 (by decide))
+  | 25 => exact (m.pairC 41 0 59 0 (by decide))
+  | 26 => exact (m.pairC 41 0 61 0 (by decide))
+  | 27 => exact (m.pairC 41 0 62 0 (by decide))
+  | 28 => exact (m.pairC 42 0 55 0 (by decide))
+  | 29 => exact (m.pairC 42 0 59 0 (by decide))
+  | 30 => exact (m.pairC 42 0 61 0 (by decide))
+  | 31 => exact (m.pairC 42 0 62 0 (by decide))
+  | 32 => exact (m.pairC 55 0 59 0 (by decide))
+  | 33 => exact (m.pairC 55 0 61 0 (by decide))
+  | 34 => exact (m.pairC 55 0 62 0 (by decide))
+  | 35 => exact (m.pairC 59 0 61 0 (by decide))
+  | 36 => exact (m.pairC 59 0 62 0 (by decide))
+  | 37 => exact (m.pairC 61 0 62 0 (by decide))
+  | _ + 38 => omega
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 90000000 in
 theorem allBank {f : Nat → Bool} (m : CertH5.Model f) (i : Nat) (hi : i < 2534) :
     CertH5.Valid f (bankFn i) := by
-  by_cases h79 : i < 1264
+  by_cases h20 : i < 1280
   ·
-    by_cases h39 : i < 624
+    by_cases h10 : i < 640
     ·
-      by_cases h19 : i < 304
+      by_cases h5 : i < 320
       ·
-        by_cases h9 : i < 144
+        by_cases h2 : i < 128
         ·
-          by_cases h4 : i < 64
+          by_cases h1 : i < 64
           ·
-            by_cases h2 : i < 32
-            ·
-              by_cases h1 : i < 16
-              ·
-                exact pg0 m i (by omega) (by omega)
-              ·
-                exact pg1 m i (by omega) (by omega)
-            ·
-              by_cases h3 : i < 48
-              ·
-                exact pg2 m i (by omega) (by omega)
-              ·
-                exact pg3 m i (by omega) (by omega)
+            exact pg0 m i (by omega) (by omega)
           ·
-            by_cases h6 : i < 96
-            ·
-              by_cases h5 : i < 80
-              ·
-                exact pg4 m i (by omega) (by omega)
-              ·
-                exact pg5 m i (by omega) (by omega)
-            ·
-              by_cases h7 : i < 112
-              ·
-                exact pg6 m i (by omega) (by omega)
-              ·
-                by_cases h8 : i < 128
-                ·
-                  exact pg7 m i (by omega) (by omega)
-                ·
-                  exact pg8 m i (by omega) (by omega)
+            exact pg1 m i (by omega) (by omega)
         ·
-          by_cases h14 : i < 224
+          by_cases h3 : i < 192
           ·
-            by_cases h11 : i < 176
-            ·
-              by_cases h10 : i < 160
-              ·
-                exact pg9 m i (by omega) (by omega)
-              ·
-                exact pg10 m i (by omega) (by omega)
-            ·
-              by_cases h12 : i < 192
-              ·
-                exact pg11 m i (by omega) (by omega)
-              ·
-                by_cases h13 : i < 208
-                ·
-                  exact pg12 m i (by omega) (by omega)
-                ·
-                  exact pg13 m i (by omega) (by omega)
+            exact pg2 m i (by omega) (by omega)
           ·
-            by_cases h16 : i < 256
+            by_cases h4 : i < 256
             ·
-              by_cases h15 : i < 240
-              ·
-                exact pg14 m i (by omega) (by omega)
-              ·
-                exact pg15 m i (by omega) (by omega)
+              exact pg3 m i (by omega) (by omega)
             ·
-              by_cases h17 : i < 272
-              ·
-                exact pg16 m i (by omega) (by omega)
-              ·
-                by_cases h18 : i < 288
-                ·
-                  exact pg17 m i (by omega) (by omega)
-                ·
-                  exact pg18 m i (by omega) (by omega)
+              exact pg4 m i (by omega) (by omega)
       ·
-        by_cases h29 : i < 464
+        by_cases h7 : i < 448
         ·
-          by_cases h24 : i < 384
+          by_cases h6 : i < 384
           ·
-            by_cases h21 : i < 336
-            ·
-              by_cases h20 : i < 320
-              ·
-                exact pg19 m i (by omega) (by omega)
-              ·
-                exact pg20 m i (by omega) (by omega)
-            ·
-              by_cases h22 : i < 352
-              ·
-                exact pg21 m i (by omega) (by omega)
-              ·
-                by_cases h23 : i < 368
-                ·
-                  exact pg22 m i (by omega) (by omega)
-                ·
-                  exact pg23 m i (by omega) (by omega)
+            exact pg5 m i (by omega) (by omega)
           ·
-            by_cases h26 : i < 416
-            ·
-              by_cases h25 : i < 400
-              ·
-                exact pg24 m i (by omega) (by omega)
-              ·
-                exact pg25 m i (by omega) (by omega)
-            ·
-              by_cases h27 : i < 432
-              ·
-                exact pg26 m i (by omega) (by omega)
-              ·
-                by_cases h28 : i < 448
-                ·
-                  exact pg27 m i (by omega) (by omega)
-                ·
-                  exact pg28 m i (by omega) (by omega)
+            exact pg6 m i (by omega) (by omega)
         ·
-          by_cases h34 : i < 544
+          by_cases h8 : i < 512
           ·
-            by_cases h31 : i < 496
-            ·
-              by_cases h30 : i < 480
-              ·
-                exact pg29 m i (by omega) (by omega)
-              ·
-                exact pg30 m i (by omega) (by omega)
-            ·
-              by_cases h32 : i < 512
-              ·
-                exact pg31 m i (by omega) (by omega)
-              ·
-                by_cases h33 : i < 528
-                ·
-                  exact pg32 m i (by omega) (by omega)
-                ·
-                  exact pg33 m i (by omega) (by omega)
+            exact pg7 m i (by omega) (by omega)
           ·
-            by_cases h36 : i < 576
+            by_cases h9 : i < 576
             ·
-              by_cases h35 : i < 560
-              ·
-                exact pg34 m i (by omega) (by omega)
-              ·
-                exact pg35 m i (by omega) (by omega)
+              exact pg8 m i (by omega) (by omega)
             ·
-              by_cases h37 : i < 592
-              ·
-                exact pg36 m i (by omega) (by omega)
-              ·
-                by_cases h38 : i < 608
-                ·
-                  exact pg37 m i (by omega) (by omega)
-                ·
-                  exact pg38 m i (by omega) (by omega)
+              exact pg9 m i (by omega) (by omega)
     ·
-      by_cases h59 : i < 944
+      by_cases h15 : i < 960
       ·
-        by_cases h49 : i < 784
+        by_cases h12 : i < 768
         ·
-          by_cases h44 : i < 704
+          by_cases h11 : i < 704
           ·
-            by_cases h41 : i < 656
-            ·
-              by_cases h40 : i < 640
-              ·
-                exact pg39 m i (by omega) (by omega)
-              ·
-                exact pg40 m i (by omega) (by omega)
-            ·
-              by_cases h42 : i < 672
-              ·
-                exact pg41 m i (by omega) (by omega)
-              ·
-                by_cases h43 : i < 688
-                ·
-                  exact pg42 m i (by omega) (by omega)
-                ·
-                  exact pg43 m i (by omega) (by omega)
+            exact pg10 m i (by omega) (by omega)
           ·
-            by_cases h46 : i < 736
-            ·
-              by_cases h45 : i < 720
-              ·
-                exact pg44 m i (by omega) (by omega)
-              ·
-                exact pg45 m i (by omega) (by omega)
-            ·
-              by_cases h47 : i < 752
-              ·
-                exact pg46 m i (by omega) (by omega)
-              ·
-                by_cases h48 : i < 768
-                ·
-                  exact pg47 m i (by omega) (by omega)
-                ·
-                  exact pg48 m i (by omega) (by omega)
+            exact pg11 m i (by omega) (by omega)
         ·
-          by_cases h54 : i < 864
+          by_cases h13 : i < 832
           ·
-            by_cases h51 : i < 816
-            ·
-              by_cases h50 : i < 800
-              ·
-                exact pg49 m i (by omega) (by omega)
-              ·
-                exact pg50 m i (by omega) (by omega)
-            ·
-              by_cases h52 : i < 832
-              ·
-                exact pg51 m i (by omega) (by omega)
-              ·
-                by_cases h53 : i < 848
-                ·
-                  exact pg52 m i (by omega) (by omega)
-                ·
-                  exact pg53 m i (by omega) (by omega)
+            exact pg12 m i (by omega) (by omega)
           ·
-            by_cases h56 : i < 896
+            by_cases h14 : i < 896
             ·
-              by_cases h55 : i < 880
-              ·
-                exact pg54 m i (by omega) (by omega)
-              ·
-                exact pg55 m i (by omega) (by omega)
+              exact pg13 m i (by omega) (by omega)
             ·
-              by_cases h57 : i < 912
-              ·
-                exact pg56 m i (by omega) (by omega)
-              ·
-                by_cases h58 : i < 928
-                ·
-                  exact pg57 m i (by omega) (by omega)
-                ·
-                  exact pg58 m i (by omega) (by omega)
+              exact pg14 m i (by omega) (by omega)
       ·
-        by_cases h69 : i < 1104
+        by_cases h17 : i < 1088
         ·
-          by_cases h64 : i < 1024
+          by_cases h16 : i < 1024
           ·
-            by_cases h61 : i < 976
-            ·
-              by_cases h60 : i < 960
-              ·
-                exact pg59 m i (by omega) (by omega)
-              ·
-                exact pg60 m i (by omega) (by omega)
-            ·
-              by_cases h62 : i < 992
-              ·
-                exact pg61 m i (by omega) (by omega)
-              ·
-                by_cases h63 : i < 1008
-                ·
-                  exact pg62 m i (by omega) (by omega)
-                ·
-                  exact pg63 m i (by omega) (by omega)
+            exact pg15 m i (by omega) (by omega)
           ·
-            by_cases h66 : i < 1056
-            ·
-              by_cases h65 : i < 1040
-              ·
-                exact pg64 m i (by omega) (by omega)
-              ·
-                exact pg65 m i (by omega) (by omega)
-            ·
-              by_cases h67 : i < 1072
-              ·
-                exact pg66 m i (by omega) (by omega)
-              ·
-                by_cases h68 : i < 1088
-                ·
-                  exact pg67 m i (by omega) (by omega)
-                ·
-                  exact pg68 m i (by omega) (by omega)
+            exact pg16 m i (by omega) (by omega)
         ·
-          by_cases h74 : i < 1184
+          by_cases h18 : i < 1152
           ·
-            by_cases h71 : i < 1136
-            ·
-              by_cases h70 : i < 1120
-              ·
-                exact pg69 m i (by omega) (by omega)
-              ·
-                exact pg70 m i (by omega) (by omega)
-            ·
-              by_cases h72 : i < 1152
-              ·
-                exact pg71 m i (by omega) (by omega)
-              ·
-                by_cases h73 : i < 1168
-                ·
-                  exact pg72 m i (by omega) (by omega)
-                ·
-                  exact pg73 m i (by omega) (by omega)
+            exact pg17 m i (by omega) (by omega)
           ·
-            by_cases h76 : i < 1216
+            by_cases h19 : i < 1216
             ·
-              by_cases h75 : i < 1200
-              ·
-                exact pg74 m i (by omega) (by omega)
-              ·
-                exact pg75 m i (by omega) (by omega)
+              exact pg18 m i (by omega) (by omega)
             ·
-              by_cases h77 : i < 1232
-              ·
-                exact pg76 m i (by omega) (by omega)
-              ·
-                by_cases h78 : i < 1248
-                ·
-                  exact pg77 m i (by omega) (by omega)
-                ·
-                  exact pg78 m i (by omega) (by omega)
+              exact pg19 m i (by omega) (by omega)
   ·
-    by_cases h119 : i < 1904
+    by_cases h30 : i < 1920
     ·
-      by_cases h99 : i < 1584
+      by_cases h25 : i < 1600
       ·
-        by_cases h89 : i < 1424
+        by_cases h22 : i < 1408
         ·
-          by_cases h84 : i < 1344
+          by_cases h21 : i < 1344
           ·
-            by_cases h81 : i < 1296
-            ·
-              by_cases h80 : i < 1280
-              ·
-                exact pg79 m i (by omega) (by omega)
-              ·
-                exact pg80 m i (by omega) (by omega)
-            ·
-              by_cases h82 : i < 1312
-              ·
-                exact pg81 m i (by omega) (by omega)
-              ·
-                by_cases h83 : i < 1328
-                ·
-                  exact pg82 m i (by omega) (by omega)
-                ·
-                  exact pg83 m i (by omega) (by omega)
+            exact pg20 m i (by omega) (by omega)
           ·
-            by_cases h86 : i < 1376
-            ·
-              by_cases h85 : i < 1360
-              ·
-                exact pg84 m i (by omega) (by omega)
-              ·
-                exact pg85 m i (by omega) (by omega)
-            ·
-              by_cases h87 : i < 1392
-              ·
-                exact pg86 m i (by omega) (by omega)
-              ·
-                by_cases h88 : i < 1408
-                ·
-                  exact pg87 m i (by omega) (by omega)
-                ·
-                  exact pg88 m i (by omega) (by omega)
+            exact pg21 m i (by omega) (by omega)
         ·
-          by_cases h94 : i < 1504
+          by_cases h23 : i < 1472
           ·
-            by_cases h91 : i < 1456
-            ·
-              by_cases h90 : i < 1440
-              ·
-                exact pg89 m i (by omega) (by omega)
-              ·
-                exact pg90 m i (by omega) (by omega)
-            ·
-              by_cases h92 : i < 1472
-              ·
-                exact pg91 m i (by omega) (by omega)
-              ·
-                by_cases h93 : i < 1488
-                ·
-                  exact pg92 m i (by omega) (by omega)
-                ·
-                  exact pg93 m i (by omega) (by omega)
+            exact pg22 m i (by omega) (by omega)
           ·
-            by_cases h96 : i < 1536
+            by_cases h24 : i < 1536
             ·
-              by_cases h95 : i < 1520
-              ·
-                exact pg94 m i (by omega) (by omega)
-              ·
-                exact pg95 m i (by omega) (by omega)
+              exact pg23 m i (by omega) (by omega)
             ·
-              by_cases h97 : i < 1552
-              ·
-                exact pg96 m i (by omega) (by omega)
-              ·
-                by_cases h98 : i < 1568
-                ·
-                  exact pg97 m i (by omega) (by omega)
-                ·
-                  exact pg98 m i (by omega) (by omega)
+              exact pg24 m i (by omega) (by omega)
       ·
-        by_cases h109 : i < 1744
+        by_cases h27 : i < 1728
         ·
-          by_cases h104 : i < 1664
+          by_cases h26 : i < 1664
           ·
-            by_cases h101 : i < 1616
-            ·
-              by_cases h100 : i < 1600
-              ·
-                exact pg99 m i (by omega) (by omega)
-              ·
-                exact pg100 m i (by omega) (by omega)
-            ·
-              by_cases h102 : i < 1632
-              ·
-                exact pg101 m i (by omega) (by omega)
-              ·
-                by_cases h103 : i < 1648
-                ·
-                  exact pg102 m i (by omega) (by omega)
-                ·
-                  exact pg103 m i (by omega) (by omega)
+            exact pg25 m i (by omega) (by omega)
           ·
-            by_cases h106 : i < 1696
-            ·
-              by_cases h105 : i < 1680
-              ·
-                exact pg104 m i (by omega) (by omega)
-              ·
-                exact pg105 m i (by omega) (by omega)
-            ·
-              by_cases h107 : i < 1712
-              ·
-                exact pg106 m i (by omega) (by omega)
-              ·
-                by_cases h108 : i < 1728
-                ·
-                  exact pg107 m i (by omega) (by omega)
-                ·
-                  exact pg108 m i (by omega) (by omega)
+            exact pg26 m i (by omega) (by omega)
         ·
-          by_cases h114 : i < 1824
+          by_cases h28 : i < 1792
           ·
-            by_cases h111 : i < 1776
-            ·
-              by_cases h110 : i < 1760
-              ·
-                exact pg109 m i (by omega) (by omega)
-              ·
-                exact pg110 m i (by omega) (by omega)
-            ·
-              by_cases h112 : i < 1792
-              ·
-                exact pg111 m i (by omega) (by omega)
-              ·
-                by_cases h113 : i < 1808
-                ·
-                  exact pg112 m i (by omega) (by omega)
-                ·
-                  exact pg113 m i (by omega) (by omega)
+            exact pg27 m i (by omega) (by omega)
           ·
-            by_cases h116 : i < 1856
+            by_cases h29 : i < 1856
             ·
-              by_cases h115 : i < 1840
-              ·
-                exact pg114 m i (by omega) (by omega)
-              ·
-                exact pg115 m i (by omega) (by omega)
+              exact pg28 m i (by omega) (by omega)
             ·
-              by_cases h117 : i < 1872
-              ·
-                exact pg116 m i (by omega) (by omega)
-              ·
-                by_cases h118 : i < 1888
-                ·
-                  exact pg117 m i (by omega) (by omega)
-                ·
-                  exact pg118 m i (by omega) (by omega)
+              exact pg29 m i (by omega) (by omega)
     ·
-      by_cases h139 : i < 2224
+      by_cases h35 : i < 2240
       ·
-        by_cases h129 : i < 2064
+        by_cases h32 : i < 2048
         ·
-          by_cases h124 : i < 1984
+          by_cases h31 : i < 1984
           ·
-            by_cases h121 : i < 1936
-            ·
-              by_cases h120 : i < 1920
-              ·
-                exact pg119 m i (by omega) (by omega)
-              ·
-                exact pg120 m i (by omega) (by omega)
-            ·
-              by_cases h122 : i < 1952
-              ·
-                exact pg121 m i (by omega) (by omega)
-              ·
-                by_cases h123 : i < 1968
-                ·
-                  exact pg122 m i (by omega) (by omega)
-                ·
-                  exact pg123 m i (by omega) (by omega)
+            exact pg30 m i (by omega) (by omega)
           ·
-            by_cases h126 : i < 2016
-            ·
-              by_cases h125 : i < 2000
-              ·
-                exact pg124 m i (by omega) (by omega)
-              ·
-                exact pg125 m i (by omega) (by omega)
-            ·
-              by_cases h127 : i < 2032
-              ·
-                exact pg126 m i (by omega) (by omega)
-              ·
-                by_cases h128 : i < 2048
-                ·
-                  exact pg127 m i (by omega) (by omega)
-                ·
-                  exact pg128 m i (by omega) (by omega)
+            exact pg31 m i (by omega) (by omega)
         ·
-          by_cases h134 : i < 2144
+          by_cases h33 : i < 2112
           ·
-            by_cases h131 : i < 2096
-            ·
-              by_cases h130 : i < 2080
-              ·
-                exact pg129 m i (by omega) (by omega)
-              ·
-                exact pg130 m i (by omega) (by omega)
-            ·
-              by_cases h132 : i < 2112
-              ·
-                exact pg131 m i (by omega) (by omega)
-              ·
-                by_cases h133 : i < 2128
-                ·
-                  exact pg132 m i (by omega) (by omega)
-                ·
-                  exact pg133 m i (by omega) (by omega)
+            exact pg32 m i (by omega) (by omega)
           ·
-            by_cases h136 : i < 2176
+            by_cases h34 : i < 2176
             ·
-              by_cases h135 : i < 2160
-              ·
-                exact pg134 m i (by omega) (by omega)
-              ·
-                exact pg135 m i (by omega) (by omega)
+              exact pg33 m i (by omega) (by omega)
             ·
-              by_cases h137 : i < 2192
-              ·
-                exact pg136 m i (by omega) (by omega)
-              ·
-                by_cases h138 : i < 2208
-                ·
-                  exact pg137 m i (by omega) (by omega)
-                ·
-                  exact pg138 m i (by omega) (by omega)
+              exact pg34 m i (by omega) (by omega)
       ·
-        by_cases h149 : i < 2384
+        by_cases h37 : i < 2368
         ·
-          by_cases h144 : i < 2304
+          by_cases h36 : i < 2304
           ·
-            by_cases h141 : i < 2256
-            ·
-              by_cases h140 : i < 2240
-              ·
-                exact pg139 m i (by omega) (by omega)
-              ·
-                exact pg140 m i (by omega) (by omega)
-            ·
-              by_cases h142 : i < 2272
-              ·
-                exact pg141 m i (by omega) (by omega)
-              ·
-                by_cases h143 : i < 2288
-                ·
-                  exact pg142 m i (by omega) (by omega)
-                ·
-                  exact pg143 m i (by omega) (by omega)
+            exact pg35 m i (by omega) (by omega)
           ·
-            by_cases h146 : i < 2336
-            ·
-              by_cases h145 : i < 2320
-              ·
-                exact pg144 m i (by omega) (by omega)
-              ·
-                exact pg145 m i (by omega) (by omega)
-            ·
-              by_cases h147 : i < 2352
-              ·
-                exact pg146 m i (by omega) (by omega)
-              ·
-                by_cases h148 : i < 2368
-                ·
-                  exact pg147 m i (by omega) (by omega)
-                ·
-                  exact pg148 m i (by omega) (by omega)
+            exact pg36 m i (by omega) (by omega)
         ·
-          by_cases h154 : i < 2464
+          by_cases h38 : i < 2432
           ·
-            by_cases h151 : i < 2416
-            ·
-              by_cases h150 : i < 2400
-              ·
-                exact pg149 m i (by omega) (by omega)
-              ·
-                exact pg150 m i (by omega) (by omega)
-            ·
-              by_cases h152 : i < 2432
-              ·
-                exact pg151 m i (by omega) (by omega)
-              ·
-                by_cases h153 : i < 2448
-                ·
-                  exact pg152 m i (by omega) (by omega)
-                ·
-                  exact pg153 m i (by omega) (by omega)
+            exact pg37 m i (by omega) (by omega)
           ·
-            by_cases h156 : i < 2496
+            by_cases h39 : i < 2496
             ·
-              by_cases h155 : i < 2480
-              ·
-                exact pg154 m i (by omega) (by omega)
-              ·
-                exact pg155 m i (by omega) (by omega)
+              exact pg38 m i (by omega) (by omega)
             ·
-              by_cases h157 : i < 2512
-              ·
-                exact pg156 m i (by omega) (by omega)
-              ·
-                by_cases h158 : i < 2528
-                ·
-                  exact pg157 m i (by omega) (by omega)
-                ·
-                  exact pg158 m i (by omega) (by omega)
+              exact pg39 m i (by omega) (by omega)
 
 end ZH5BankH3Proof
 
@@ -5141,15 +4190,16 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
   have hbank_eq : Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H3_R1_H3_R1.zh5BankH3 = bankFn := Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H3_R1_H3_R1.zh5BankH3
   have hb0 : assign p 84 = false := by
     change assign p (slot 19 1) = false
-    rw [Bool.eq_false_iff, Q7.OrbitH5.cell (p:=p) (by decide) (by decide)]
-    rintro ⟨i, hq, hl⟩
+    rw [Bool.eq_false_iff]; intro htr
+    rw [Q7.OrbitH5.cell (p:=p) (by decide) (by decide)] at htr
+    obtain ⟨i, hq, hl⟩ := htr
     apply j0
-    exact ⟨i, (coord (q i) 19 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; simp [p] at hl; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
+    exact ⟨i, (coord (q i) 19 (by decide)).mp hq, by unfold Q7.OrbitH5.layer at hl; dsimp only [p] at hl; by_cases h1 : s i = s 0 <;> simp [h1] at hl ⊢⟩
   have hb1 : assign p 88 = true := by
     change assign p (slot 23 1) = true
     rw [Q7.OrbitH5.cell (p:=p) (by decide) (by decide)]
     obtain ⟨i, hq, hs⟩ := j1
-    exact ⟨i, (coord (q i) 23 (by decide)).mpr hq, by unfold Q7.OrbitH5.layer; simp [p]; cases h1 : s i <;> cases h2 : s 0 <;> simp_all⟩
+    exact ⟨i, (coord (q i) 23 (by decide)).mpr hq, by unfold Q7.OrbitH5.layer; dsimp only [p]; by_cases h1 : s i = s 0 <;> simp [h1] at hs ⊢⟩
   refine ⟨assign p, ?_, hb0, hb1⟩
   intro i hi
   rw [hbank_eq]
