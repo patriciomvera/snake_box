@@ -1,0 +1,1 @@
+Exact G9 source-only root, genuine three hypotheses. Entire 128-node G9 source archive privately backed and statically linted; not yet accepted. Actual G7/G9 split and prior roots must validate at runtime. No automatic children.
