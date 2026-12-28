@@ -14,8 +14,12 @@ Use `VERIFY_ONLY=1 bash indexed.sh left 0` or `VERIFY_ONLY=1 bash indexed.sh rig
 
 [Job 161354086607](https://github.com/patriciomvera/snake_box/actions/runs/52179742838/job/161354086607) returned 17 accepted cases. Seven terminals exceeded 30 minutes. The job evidence in this directory is independent of the indexed 4242232 selection. [Run 52218301554](https://github.com/patriciomvera/snake_box/actions/runs/52218301554) selected exactly those seven corrected terminals after the other 17 verdicts verified.
 
-recovery/timeouts.json contains precisely the seven original source pins, replacement hashes, ordered chain hashes and static lints. To regenerate each alternative, use the public original at 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 under checkpoints/q7-even-42422-membership and the following command with the indicated file and previous fields. The emitter is pinned at 0be1b574937a595540cd33d44f0065204b6909db. The accepted siblings and shared ancestors remain unchanged. Each alternative requires a new kernel verdict.
+recovery/timeouts.json contains precisely the seven original source pins, replacement hashes, ordered chain hashes and static lints. To regenerate each alternative, use the public original at 5ebcbcf387547f64d9e92dc2ada2778443b5b7b8 under checkpoints/q7-even-42422-membership and the following command with the indicated file and previous fields. The emitter is pinned at 0be1b574937a595540cd33d44f0065204b6909db. The accepted siblings and shared ancestors remain unchanged. All seven replacements subsequently received accepted kernel verdicts.
 
 ```sh
 python3 ../../../warm/splice.py "$pkg/$file" "$previous" "$key.lean"
 ```
+
+**4242234 is recursively closed, 24/24.** The original job supplied 17 accepted cases and job 161478001562 supplied exactly the seven missing replacements. Every verdict passed guard and axiom checks. The file 161478001562.json has SHA-256 99371d4672f01242656c356a26c4deba96bec9d30eefbc71938244bf8b017d9d. The joined result.json for 4242232 and 4242234 has SHA-256 1170dff5b590550daf720cff7ece7eb47ffdcc2b5bf8765a35b5cbd733678174. No accepted work needs rerunning.
+
+The registered parent 424223 and the sealed children 4242231 (165), 4242232 (40) and 4242234 (24) account for 230 of 260 nodes. The remaining child 4242233 has 30 candidates. Its source and static lint are available under indexed/4242233. This checkpoint does not assert its acceptance or the closure of C4.H2.H1.
