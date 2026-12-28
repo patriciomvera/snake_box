@@ -1,0 +1,49 @@
+name: Q7 C6 G33 exact indexed complementary root
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-G33-075-indexed-root.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: f2e18e518eca0e775aa8db8be6595b1a6fcfbb70
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair
+            checkpoints/q7-derived/c6-triangle-whole/G33-quarter-offline-transport
+      - name: Exact root candidate and immutable actual receipts
+        shell: bash
+        run: |
+          export Q7_G33_PREREQUISITE_DIR="$GITHUB_WORKSPACE/checkpoints/q7-derived/c6-triangle-whole/G33-quarter-offline-transport/actual-receipts"
+          test "$(find "$Q7_G33_PREREQUISITE_DIR" -type f | wc -l)" = 50
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair'
+          sha256sum --quiet -c SHA256SUMS
+          python3 -I verify-prerequisites.py "$PWD" G33_upper_1
+          bash run-indexed-root.sh --plan g33_075_root
+          test -x /usr/bin/time
+      - name: Exact unchanged official root only
+        shell: bash
+        run: |
+          export Q7_G33_PREREQUISITE_DIR="$GITHUB_WORKSPACE/checkpoints/q7-derived/c6-triangle-whole/G33-quarter-offline-transport/actual-receipts"
+          bash 'checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair/run-indexed-root.sh' --run g33_075_root
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-G33-075-indexed-root-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/check.log
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/lint.log
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/tests/identifier
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/tests/ancestors.json
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/tests/lint.json
+            /tmp/q7-c6-half.*/run/result.*/g33_075_root/tests/lineage.json
+          if-no-files-found: warn
+          retention-days: 30
