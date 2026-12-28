@@ -140,28 +140,27 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
         rb_bytes = rb_src.encode()
         assert len(rb_bytes) <= 500000, f"F61 RootBank too big: {len(rb_bytes)}"
         (red_dir / f"{rb_target}.lean").write_bytes(rb_bytes)
-        page_size = 16
+        page_size = 64
         n_pages = (n_bank + page_size - 1) // page_size
         page_lemmas = []
         for pg_i in range(n_pages):
             lo = pg_i * page_size
             hi = min(n_bank, lo + page_size)
             cnt = hi - lo
-            arms = [f"  · exact {PROOFS[oids[lo + k] - 1]}" for k in range(cnt)]
-            disj = " ∨ ".join(f"i = {lo + k}" for k in range(cnt))
-            cases_pat = " | ".join(["rfl"] * cnt)
+            arms = [f"  | {k} => exact {PROOFS[oids[lo + k] - 1]}" for k in range(cnt)]
             page_lemmas.append(
-                f"set_option maxRecDepth 65536 in\nset_option maxHeartbeats 90000000 in\n"
-                f"theorem pg{pg_i} {{p : Wedge.Path}} {{d t}} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : {lo} ≤ i) (hhi : i < {hi}) :\n"
-                "    CertFive.Valid (total t p d) (bankFn i) := by\n"
+                f"set_option maxRecDepth 65536 in set_option maxHeartbeats 90000000 in\ntheorem pg{pg_i} {{p : Wedge.Path}} {{d t}} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hlo : {lo} ≤ i) (hhi : i < {hi}) :\n"
+                "    CertFive.Valid (total t p d) (B i) := by\n"
+                "  have h_eq : i = " + f"{lo}" + " + (i - " + f"{lo}" + ") := by omega\n"
+                "  rw [h_eq, B_eq]\n"
                 "  let hv1 := total t\n"
                 "  let hv2 : ∀ {x : Nat}, x ≤ 280 → total t p d x = assign p x := fun b => beforeF (p:=p) (d:=d) (t:=t) b\n"
                 "  let ct0 := counters (t:=t) (p:=p) (d:=d)\n"
                 "  let l3 := (labels (p:=p) (t:=t) (d:=d)).1\n"
                 "  let l5 := (labels (p:=p) (t:=t) (d:=d)).2\n"
-                f"  have h_eq : {disj} := by omega\n"
-                f"  rcases h_eq with {cases_pat}\n"
+                f"  match h_k : i - {lo} with\n"
                 + "\n".join(arms)
+                + f"\n  | _ + {cnt} => omega"
             )
         def disp_f61(lo_p: int, hi_p: int, ind: str = "  ") -> str:
             if lo_p + 1 == hi_p:
@@ -194,8 +193,10 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
         h1_target = f"{rb_target}.H1"
         h1_src = (
             f"import OMAReductions.R_{rb_ns}\nimport Mathlib\n\n{f61_phys_header}\n\n"
-            f"namespace F61Bank{tag_short}Proof\nopen Wedge Wedge.Glued CertFive Q7.FiveReach\n\n"
-            f"def bankFn : Nat → Nat :=\n  {bank_fn_expr}\n\n"
+            f"namespace F61Bank{tag_short}Proof\nopen Wedge Wedge.Glued CertFive Q7.FiveReach\n"
+            ""
+            f"abbrev B : Nat → Nat := Classical.choose {bank_ref}\n"
+            f"theorem B_eq := Classical.choose_spec {bank_ref}\n\n"
             "theorem coord (q : Word 6) (x : Nat) (b : x < 64) :\n"
             "    pack q = x ↔ q = (fun i : Fin 6 => x.testBit i.val) := by\n"
             "  constructor\n  · intro e; funext i; rw [← e, pack_bit]\n"
@@ -203,7 +204,7 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
             + "\n\n".join(page_lemmas)
             + "\n\nset_option maxRecDepth 65536 in\nset_option maxHeartbeats 90000000 in\n"
             + f"theorem allBank {{p : Wedge.Path}} {{d t}} (h : Physical d t p) (sub : [0, 12, 48, 61] ⊆ d) (i : Nat) (hi : i < {n_bank}) :\n"
-            + "    CertFive.Valid (total t p d) (bankFn i) := by\n"
+            + "    CertFive.Valid (total t p d) (B i) := by\n"
             + disp_f61(0, n_pages)
             + f"\n\nend F61Bank{tag_short}Proof\n\nopen Wedge Q7.FiveReach CertFive F61Bank{tag_short}Proof\n\n"
             + "set_option maxHeartbeats 20000000 in\n"
@@ -221,9 +222,8 @@ def emit_f61_indexed_bank(out_dir: Path, wanted_d3: list[str], max_leaves_per_su
             + "    simp [List.replicate_succ] at i; simp [List.getLast?_append] at j; simp [i, j]\n"
             + "  have incl : ([0, 12, 48, 61] : List Nat) ⊆ u := by\n    intro x hx; have lt : x < 64 := by simp at hx; omega; exact Carries.port (has x hx) lt h\n"
             + "  have hp : Physical u t p := ⟨g, h, ne, fun x hx => (h.ports x).mp (incl ((show CertFive.ports ⊆ [0, 12, 48, 61] by decide) hx))⟩\n"
-            + f"  have hbank_eq : Classical.choose {bank_ref} = bankFn := Classical.choose_spec {bank_ref}\n"
             + "\n".join(bp_lines)
-            + "\n  refine ⟨total t p u, ?_, hb0, hb1, hb2, hb3⟩\n  intro i hi\n  rw [hbank_eq]\n  exact allBank hp incl i hi\n"
+            + "\n  refine ⟨total t p u, ?_, hb0, hb1, hb2, hb3⟩\n  intro i hi\n  exact allBank hp incl i hi\n"
         )
         h1_bytes = h1_src.encode()
         if len(h1_bytes) <= 500000:

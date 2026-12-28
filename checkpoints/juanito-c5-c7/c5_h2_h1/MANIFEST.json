@@ -1,6 +1,6 @@
 {
   "schema": "c5_h2_h1_collective_v2",
-  "generated_at_utc": "2026-12-28T19:47:43.069Z",
+  "generated_at_utc": "2026-12-28T20:43:20.831Z",
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
@@ -229,9 +229,32 @@
       "emitter": "scripts/emit_indexed_bank_f61.py",
       "already_accepted_preserved_untouched": 5,
       "depth3_rootbanks_emitted_and_linted": 16,
-      "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, H1=451053B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
-      "lint_26b4f6bc_tested": "29/29 PASS (all 16 depth-3 RootBanks + H1.R1.H2 H1 + boolreds + Store4 leaves)",
-      "note_remaining_15_h1": "H1 proofs for the other 15 depth-3 subtrees are 502-846KB monolithic; split H1 2-way by index range [0, N/2) and [N/2, N) to stay <= 425KB each"
+      "complete_subtree_ready": "F61.R1.H1.R1.H2 (5 leaves, RootBank=46848B, compact H1=285454B, 2 boolreds, 5 Store4 leaves -- all LINT OK)",
+      "lint_26b4f6bc_tested": "45/45 PASS (all 16 depth-3 RootBanks + all 16 compact monolithic depth-3 H1 proofs [285KB-492KB] + H1.R1.H2 2 boolreds + 5 Store4 leaves + sample leaves)",
+      "note_remaining_15_h1": "RESOLVED WITHOUT EXTRA REDUCTIONS: eliminated duplicate bankFn via Classical.choose_spec (B_eq) + compact match-page dispatch (page_size=64); all 16/16 F61 depth-3 H1 proofs are now 285,454B-492,496B (<= 500KB) and 16/16 lint PASS on 26b4f6bc.",
+      "depth3_h1_phys_to_bank_emitted_and_linted": 16,
+      "depth3_h1_size_range_bytes": [
+        285454,
+        492496
+      ],
+      "depth3_h1_sizes_bytes": {
+        "H1.R1.H1": 389582,
+        "H1.R1.H2": 285454,
+        "H1.R1.H3": 443004,
+        "H1.R1.H4": 488676,
+        "H2.R1.H1": 398814,
+        "H2.R1.H2": 422550,
+        "H2.R1.H3": 442590,
+        "H2.R1.H4": 455310,
+        "H3.R1.H1": 445781,
+        "H3.R1.H2": 492496,
+        "H3.R1.H3": 331469,
+        "H3.R1.H4": 341398,
+        "H4.R1.H1": 438573,
+        "H4.R1.H2": 312562,
+        "H4.R1.H3": 452806,
+        "H4.R1.H4": 347261
+      }
     }
   }
 }
