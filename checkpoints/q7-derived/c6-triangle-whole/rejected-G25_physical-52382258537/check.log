@@ -1,0 +1,62 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.37 prepare=0.10 stage=0.62 build=121.53 lean=591.43 audit=0.07 total=714.13
+REJECTED: does not compile
+ removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3095:10: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3096:18: warning: Variable name `sign` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sign
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3116:11: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3327:11: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3330:10: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3331:18: warning: Variable name `sign` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sign
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMASubmission_6633.lean:3557:10: warning: This simp argument is unused:
+  List.contains_iff_mem
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OMASubmission_6633.lean:4652:75: error: Application type mismatch: The argument
+  sat
+has type
+  Replay.Sat (model (C6Projection.ofZ z) d' w') (Rule.val [0, 40, 48] r)
+but is expected to have type
+  Replay.Sat (model (C6Projection.ofZ z) d' w') (Rule.val [0, 40, 48, 25] r)
+in the application
+  C6Projection.transferMask f (model (C6Projection.ofZ z) d' w') eq (Rule.val [0, 40, 48, 25] r) good.right.left sat
+OMA guard: ok
+OMA_AUDIT_cd1c6d55405251bd025d9d76461782e1
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Client exit 1

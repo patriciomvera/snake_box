@@ -1,0 +1,1 @@
+Source-only exact G25 physical catalogue 5518 roots preserved byte-exact. Seven shared transport model corrections are identical to ACTUAL G33 accepted source. Official static lint passed; actual kernel pending. No runtime without approval.
