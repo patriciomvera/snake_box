@@ -1,0 +1,216 @@
+# DORMANT ONLY: move this exact file into .github/workflows only after explicit allocation.
+name: Q7 nine NEW certified-roots LRAT independent bounded jobs
+on:
+  push:
+    branches: [checkpoint/c7-u-nine-new-certified-roots-v1]
+    paths: [".github/workflows/q7-u-nine-new-lrat.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-new-root:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - group: 'U20a13'
+            cnf_sha: '5066969264c90f45010f504b287a0fd75103ed61ea5b8387455a26acf55bd8c9'
+            audit_sha: '9a6ad7dd9776263f6aa8581e0b63952cda09b37043dfc8b153378ced2352f3d7'
+            clauses: '3628'
+            masks_sha: 'd4f8bb5f8287aa64aa999159dd68366a156a02c7fd1014ad52e109db55800b76'
+          - group: 'U20a19'
+            cnf_sha: '9737addd80db4b3b65379f48d44e140b3c90bf66a2f4a4c0fe6c124eb984cbe8'
+            audit_sha: '7651576a856f26e7c1c79ea2512cfc20ddfe7fa50f81d17258e4e3080e350ab4'
+            clauses: '3579'
+            masks_sha: '23ac66640d4de26e931efdaeba6d0016bcdffebfe0303ebb8f3ecba3c4f3abae'
+          - group: 'U20a7'
+            cnf_sha: 'c44ba3335ef7a3b982aba0c92db8b694622e1391bdc12a0267723f9a586afbc4'
+            audit_sha: 'ff83aad1d7c636a89e02b7fbee8d356cc7a82c1ba177bbdf4fb588ce7bc77b27'
+            clauses: '4245'
+            masks_sha: 'e17d8938c782145b03615ca43c78b741030a1bd9528ceb529829bdbda898b3a8'
+          - group: 'U24a11'
+            cnf_sha: '8b67370d0a57a2a7d927ef170ee2a8d0310a54c2a6ab9b5021c67ad2b19dcb15'
+            audit_sha: '40373da251f358e2a6c342716d0f4c0153d9521f5f863ce3bf432dade31c4dd1'
+            clauses: '3695'
+            masks_sha: '768dc032c095c10b109b8644c0c747b0239f2ac33c062a6d8dcee06c14bf212b'
+          - group: 'U24a7'
+            cnf_sha: 'ba2d6744f8ef5a68c0196f8334028df701da0fb36a53dbf490a910ae559b3050'
+            audit_sha: '2d286478cb7ddf95d64e347a2a9605cd4b469df5ac0b92035450006a8304466b'
+            clauses: '3843'
+            masks_sha: '240cda4a920375c45db855664d66561798da3f01c11094787496ce40eb1a3d40'
+          - group: 'U24a9'
+            cnf_sha: '758cc39e169f538313ed73d3ed83bbfe96cb8ec494ceb8ddfacbaf15267ff87b'
+            audit_sha: 'd035922d6a63ff4af56bffcf8d166ed026a31ef5ee2c98cbeabd22837e75780c'
+            clauses: '4353'
+            masks_sha: '03af8c352a05671f3f455565b2e33423b04c0d50c8790c6ed65f69397598dd92'
+          - group: 'U36a13'
+            cnf_sha: 'c23e1b6b077888ebac52a1f00e9e6e66cdf144a2ec8127a97393567d72a68390'
+            audit_sha: 'a9bde1dc471b9acb0e292a80b91a5ca2f222c957ad9bcd0833f82e5913dbc014'
+            clauses: '4050'
+            masks_sha: '2327398272809cc4e97ecb46da172bdd2a8d21077cea4861b6fc6c3fdde7b9ff'
+          - group: 'U36a7'
+            cnf_sha: '914ad31512905b019f32d18ff831c39620ac49779cac803642d2b5a4a8ab0e3a'
+            audit_sha: '9543354f42dff4f8880574c823259ba599b08406a3dba97fe6491216e84085c8'
+            clauses: '4449'
+            masks_sha: 'd8cd467df9b4b51991e541e8e22b211f6d7aa5a6dd0ef1b5cd0134e5b954275d'
+          - group: 'U60a7'
+            cnf_sha: 'b80aae392a2aae996c952ac8410c9bc0f4ef0f500baeeb72c37f459f07771614'
+            audit_sha: 'eba4d35977368f5415a969883add44a42d9c933c69557888386834080e96c9b6'
+            clauses: '3713'
+            masks_sha: '8091a9b36b4c3da80bad11466f8550df4d266307406389157b214ca294888ce6'
+    env:
+      GROUP: ${{ matrix.group }}
+      CNF_SHA: ${{ matrix.cnf_sha }}
+      AUDIT_SHA: ${{ matrix.audit_sha }}
+      CLAUSES: ${{ matrix.clauses }}
+      MASKS_SHA: ${{ matrix.masks_sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: feab717a0c144f254e5b6cf44434af271f1ff694
+          path: proof-input
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: arminbiere/cadical
+          ref: 14593f819cb242082b127396218bd60889409737
+          path: solver-src
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: verifier-src
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact input and build pinned public tools
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/u-new"
+          W="$RUNNER_TEMP/u-new"
+          echo "W=$W" >> "$GITHUB_ENV"
+          test "$(git -C proof-input rev-parse HEAD)" = feab717a0c144f254e5b6cf44434af271f1ff694
+          test "$(git -C solver-src rev-parse HEAD)" = 14593f819cb242082b127396218bd60889409737
+          test "$(git -C verifier-src rev-parse HEAD)" = 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          test -z "$(git -C solver-src status --porcelain)"
+          test -z "$(git -C verifier-src status --porcelain)"
+          cp "proof-input/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/$GROUP/${GROUP}-NEW-certified-roots.cnf" "$W/"
+          cp "proof-input/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/$GROUP/NEW-CNF-EXACT-AUDIT.json" "$W/"
+          cd "$W"
+          case "$GROUP" in U20a13|U20a19|U20a7|U24a11|U24a7|U24a9|U36a13|U36a7|U60a7) ;; *) exit 64;; esac
+          jq -e --arg g "$GROUP" --arg sha "$CNF_SHA" --arg m "$MASKS_SHA" --argjson n "$CLAUSES" '.group==$g and .historical_input==false and .solver_invoked==false and .cnf.sha256==$sha and .cnf.masks_ordered_sha256==$m and .cnf.clauses==$n' NEW-CNF-EXACT-AUDIT.json >/dev/null
+          printf '%s  %s\n' "$CNF_SHA" "${GROUP}-NEW-certified-roots.cnf" "$AUDIT_SHA" NEW-CNF-EXACT-AUDIT.json | sha256sum -c -
+          test "$(head -n1 ${GROUP}-NEW-certified-roots.cnf)" = "p cnf 3564 $CLAUSES"
+          test "$(wc -l < ${GROUP}-NEW-certified-roots.cnf)" = "$((CLAUSES+1))"
+          test -x /usr/bin/gcc-13
+          test -x /usr/bin/g++-13
+          {
+            uname -a
+            cat /etc/os-release
+            printf 'ImageOS=%s ImageVersion=%s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            /usr/bin/gcc-13 --version
+            /usr/bin/g++-13 --version
+            sha256sum "$(readlink -f /usr/bin/gcc-13)" "$(readlink -f /usr/bin/g++-13)"
+            dpkg-query -W gcc-13 g++-13 || true
+            git -C "$GITHUB_WORKSPACE/solver-src" rev-parse HEAD HEAD^{tree}
+            git -C "$GITHUB_WORKSPACE/verifier-src" rev-parse HEAD HEAD^{tree}
+            free -m
+            df -h "$W"
+          } > provenance.log
+          cd "$GITHUB_WORKSPACE/solver-src"
+          CC=/usr/bin/gcc-13 CXX=/usr/bin/g++-13 ./configure > "$W/solver-build.log" 2>&1
+          make -j2 >> "$W/solver-build.log" 2>&1
+          cp build/cadical "$W/cadical"
+          /usr/bin/gcc-13 "$GITHUB_WORKSPACE/verifier-src/lrat-check.c" -std=c99 -DLONGTYPE -O2 -o "$W/lrat-check" > "$W/verifier-build.log" 2>&1
+          cd "$W"
+          ./cadical --version >> provenance.log
+          ./cadical --help > solver-help.log
+          grep -q -- '--lrat' solver-help.log
+          grep -q -- '--binary' solver-help.log
+          grep -q -- '--seed' solver-help.log
+          sha256sum cadical lrat-check ${GROUP}-NEW-certified-roots.cnf > inputs-tools.sha256
+      - name: One bounded new LRAT run, maximum 900 seconds
+        shell: bash
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          cd "$W"
+          sha256sum -c inputs-tools.sha256
+          test ! -e ${GROUP}-NEW.lrat
+          printf '%s\n' 'NEW TRACE from source-derived roots, not historical LRAT or path search' > status.txt
+          set +e
+          (
+            ulimit -v 8388608
+            ulimit -f 1048576
+            timeout --signal=TERM --kill-after=10s 890s /usr/bin/time -v ./cadical --lrat --binary=false --seed=0 ${GROUP}-NEW-certified-roots.cnf ${GROUP}-NEW.lrat
+          ) > solver.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > solver.exit
+          if test -e ${GROUP}-NEW.lrat; then
+            sha256sum ${GROUP}-NEW.lrat > new-trace.sha256
+            wc -c ${GROUP}-NEW.lrat > new-trace.bytes
+          fi
+          test "$rc" = 20
+          grep -qx 's UNSATISFIABLE' solver.log
+          test -s ${GROUP}-NEW.lrat
+      - name: Independent pinned verifier, actual checked empty clause
+        shell: bash
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          cd "$W"
+          sha256sum -c inputs-tools.sha256
+          sha256sum -c new-trace.sha256
+          set +e
+          (
+            ulimit -v 8388608
+            timeout --signal=TERM --kill-after=10s 890s /usr/bin/time -v ./lrat-check ${GROUP}-NEW-certified-roots.cnf ${GROUP}-NEW.lrat
+          ) > verifier.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > verifier.exit
+          test "$rc" = 0
+          grep -qx 'c VERIFIED' verifier.log
+          sha256sum -c new-trace.sha256
+          printf '%s\n' 'Independent LRAT verifier validated empty clause; no Lean or OMA acceptance yet.' >> status.txt
+      - name: Preserve exact new-trace bytes and receipt
+        if: always()
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/u-new"
+          test -d "$W" || exit 0
+          cd "$W"
+          if test -s ${GROUP}-NEW.lrat; then
+            gzip -1 -n -c ${GROUP}-NEW.lrat > ${GROUP}-NEW.lrat.gz
+            gzip -t ${GROUP}-NEW.lrat.gz
+            sha256sum ${GROUP}-NEW.lrat.gz > compressed-trace.sha256
+          fi
+          find . -maxdepth 1 -type f ! -name receipt.sha256 \( -name '*.log' -o -name '*.exit' -o -name '*.sha256' -o -name '*.bytes' -o -name '*.json' -o -name '*.txt' -o -name '*.cnf' -o -name '*.lrat.gz' \) -print0 | sort -z | xargs -0r sha256sum > receipt.sha256
+      - name: Upload source-derived NEW trace and audit (no historical banks)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.group }}-NEW-certified-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u-new/*.log
+            ${{ runner.temp }}/u-new/*.exit
+            ${{ runner.temp }}/u-new/*.sha256
+            ${{ runner.temp }}/u-new/*.bytes
+            ${{ runner.temp }}/u-new/*.json
+            ${{ runner.temp }}/u-new/*.txt
+            ${{ runner.temp }}/u-new/*.cnf
+            ${{ runner.temp }}/u-new/*.lrat.gz
