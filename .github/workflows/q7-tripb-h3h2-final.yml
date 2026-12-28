@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout: |
-            checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-hf
+            checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-github
       - name: Checkout pinned public upstream OMA objects
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-hf"
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-github"
           curl -q --proto '=https' --retry 4 --retry-all-errors -fsSL "https://raw.githubusercontent.com/patriciomvera/snake_box/$GITHUB_SHA/checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-hf/run-h3h2-final-github.sh" -o "$RUNNER_TEMP/final.sh"
           printf '%s  %s\n' '84b85c9ecd9da598fde5c00c1361ddafbd71b524737f20d29f2cb8c1027d62e2' "$RUNNER_TEMP/final.sh" | sha256sum -c -
           Q7_PROVIDER_CLAIMS="$src/PROVIDER-CLAIMS.json" Q7_LOCAL_PACKAGE="$src/pkg" VERIFY_ONLY=1 bash "$RUNNER_TEMP/final.sh" h3h2_final
@@ -64,7 +64,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-hf"
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h3h2/provider-split-github"
           sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_PROVIDER_CLAIMS="$src/PROVIDER-CLAIMS.json" Q7_LOCAL_PACKAGE="$src/pkg" Q7_LOCAL_OMA="$GITHUB_WORKSPACE/q7-oma" bash "$RUNNER_TEMP/final.sh" h3h2_final 2>&1 | tee "$RUNNER_TEMP/tripb-h3h2-final.log"
       - name: Preserve exact raw official evidence
         if: always()
