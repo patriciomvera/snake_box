@@ -1,0 +1,70 @@
+{
+  "schema": "q7.TripleA.C7H2H2.exact-reconciliation.v1",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "lean": "4.33.1",
+  "equivalence_map_ref": "6b0a8af83ab4a8797d4ede855bb9cb7fad594c72",
+  "old_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+  "new_target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1",
+  "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[6,40,48], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) → False",
+  "statement_sha256": "77d0b75cc90f0aa68d18c19bd3a398e6049794f9ce768fb8d7fe73df0832b6b9",
+  "statement_bytes": 506,
+  "byte_identical": true,
+  "old_parent_source": {
+    "ref": "74eeb4a8",
+    "path": "checkpoints/juanito-c5-c7/c7/compact_emission/v22_gates/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean"
+  },
+  "new_parent_source": {
+    "ref": "38ecd3dc554b3d1a7135446ee6f2f0f7c6ccdad9",
+    "path": "checkpoints/c7-shared-profile-coverage/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+    "git_blob": "1da572581d876c5aa88e5916090dda0609664745"
+  },
+  "donor_seal": {
+    "ref": "0b601db95a43ab9b079fd13ee0930c93c1ac129a",
+    "path": "checkpoints/q7-derived/triplea-free-receiver/whole-TripleA-complete-root.json",
+    "all_verified": true,
+    "old_internal_leaves": 264
+  },
+  "retarget_prototype": {
+    "ref": "166d0928a432b765cfcb5e1f51fc89527194e70c",
+    "path": "checkpoints/q7-derived/triplea-c7h2h2-reconciliation/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+    "git_blob": "78444c0730a417643741c1efaa684b48baf0a1e4",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1",
+    "source_bytes": 3764,
+    "check": "SOURCE ONLY, no Lean or lint verdict; genuine immediate parent import, four exact unchanged old raw accepted hypothesis bodies, no sibling imports"
+  },
+  "child_equivalences": [
+    {
+      "old": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "new": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[6,40,48], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n ((∃ i : Fin 52, (z i).2.val = 55 ∧ (z i).1 = (z 0).1) ↔ False) → ((∃ i : Fin 52, (z i).2.val = 11 ∧ (z i).1 = (z 0).1) ↔ False) → False",
+      "old_complete_child_seal": "0b601db95a43ab9b079fd13ee0930c93c1ac129a:checkpoints/q7-derived/triplea-free-receiver/whole-H1-complete-major.json",
+      "old_internal_leaves": 61,
+      "identical_body_in_new_prototype": true
+    },
+    {
+      "old": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "new": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[6,40,48], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n ((∃ i : Fin 52, (z i).2.val = 55 ∧ (z i).1 = (z 0).1) ↔ False) → ((∃ i : Fin 52, (z i).2.val = 11 ∧ (z i).1 = (z 0).1) ↔ True) → False",
+      "old_complete_child_seal": "0b601db95a43ab9b079fd13ee0930c93c1ac129a:checkpoints/q7-derived/triplea-free-receiver/whole-H2-complete-major.json",
+      "old_internal_leaves": 72,
+      "identical_body_in_new_prototype": true
+    },
+    {
+      "old": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+      "new": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+      "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[6,40,48], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n ((∃ i : Fin 52, (z i).2.val = 55 ∧ (z i).1 = (z 0).1) ↔ True) → ((∃ i : Fin 52, (z i).2.val = 27 ∧ (z i).1 = (z 0).1) ↔ False) → False",
+      "old_complete_child_seal": "0b601db95a43ab9b079fd13ee0930c93c1ac129a:checkpoints/q7-derived/triplea-free-receiver/whole-H3-complete-major.json",
+      "old_internal_leaves": 103,
+      "identical_body_in_new_prototype": true
+    },
+    {
+      "old": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4",
+      "new": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4",
+      "statement": "∀ z : Fin 52 → Bool × Fin 64, Function.Injective z →\n (∀ i j, ((z i).1=(z j).1 ∧ [1,2,4,8,16,32].contains ((z i).2.val ^^^ (z j).2.val)) ∨\n ((z i).1≠(z j).1 ∧ (z i).2=(z j).2) ↔ i.val+1=j.val ∨ j.val+1=i.val) →\n (z 0).1 ≠ (z 51).1 →\n ∀ l : List Nat, ((List.range 64).filter fun x => !l.contains x).length=19 →\n (∀ x,x ∈ l ↔ ∃ i,(z i).2.val=x) →\n (∀ x∈[6,40,48], ∃ i j : Fin 52,i.val+1=j.val ∧ (z i).2.val=x ∧ (z j).2.val=x ∧ (z i).1≠(z j).1) →\n ((∃ i : Fin 52, (z i).2.val = 55 ∧ (z i).1 = (z 0).1) ↔ True) → ((∃ i : Fin 52, (z i).2.val = 27 ∧ (z i).1 = (z 0).1) ↔ True) → False",
+      "old_complete_child_seal": "0b601db95a43ab9b079fd13ee0930c93c1ac129a:checkpoints/q7-derived/triplea-free-receiver/whole-H4-complete-major.json",
+      "old_internal_leaves": 28,
+      "identical_body_in_new_prototype": true
+    }
+  ],
+  "status": "Mathematical donor closed, same exact proposition. New target requires authorized maintainer identity reconciliation or actual retarget verification; root split alone conditional, not new original closure. No new runtime or repeated donor proof, no upstream change."
+}
