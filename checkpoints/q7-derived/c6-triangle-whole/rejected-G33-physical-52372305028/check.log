@@ -1,0 +1,68 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.33 prepare=0.10 stage=0.56 build=114.97 lean=527.48 audit=0.08 total=643.52
+REJECTED: does not compile
+    if n ≤ 980 then
+              (n - 321) % 10 + 1 ≤
+                (List.filter (fun x => !w.contains x)
+                    (List.take ((n - 321) % 330 / 10)
+                      (List.filter (fun x => (List.countP x.testBit (List.range 6) % 2 == 1) == decide (650 < n))
+                        (List.range 64)))).length
+            else
+              if n ≤ 1108 then link (n - 980) / 2 % 2 = 1
+              else
+                if n ≤ 1492 then f ((n - 1109) % 128 + 1) ∧ link ((n - 1109) % 128 + 1) % 3 = (n - 1109) / 128
+                else f ((n - 1493) % 128 + 1) ∧ link ((n - 1493) % 128 + 1) % 5 = (n - 1493) / 128
+hi : ℕ → Bool
+inj : Function.Injective z
+adj :
+  ∀ (i j : Fin 52),
+    (z i).1 = (z j).1 ∧ [1, 2, 4, 8, 16, 32].contains (↑(z i).2 ^^^ ↑(z j).2) = true ∨
+        (z i).1 ≠ (z j).1 ∧ (z i).2 = (z j).2 ↔
+      ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i
+ends : (z 0).1 = (z 51).1
+wn : w.Nodup
+dn : d.Nodup
+wl : w.length = 46
+dl : d.length = 6
+wm : ∀ (x : ℕ), x ∈ w ↔ ∃ i, ↑(z i).2 = x
+dm : ∀ (x : ℕ), x ∈ d ↔ ∃ i j, ↑i + 1 = ↑j ∧ ↑(z i).2 = x ∧ ↑(z j).2 = x ∧ (z i).1 ≠ (z j).1
+degree : ∀ x ∈ d, List.countP (fun y => [1, 2, 4, 8, 16, 32].contains (x ^^^ y)) w ≤ 2
+cap :
+  ∀ (b : Bool),
+    List.countP (fun x => (List.countP x.testBit (List.range 6) % 2 == 1) == b)
+        (List.filter (fun x => !w.contains x) (List.range 64)) =
+      9
+sub0 : [0, 40, 48, 33] ⊆ d
+fit0 : ∃ q ∈ [(31, 34), (31, 38), (34, 36)], d.Perm ([0, 40, 48, 33] ++ [q.1, q.2])
+w' d' : List ℕ
+hs : Sheet (C6Projection.ofZ z) 6 w' d'
+hcross : crossings (C6Projection.ofZ z) = 6
+sub : [0, 40, 48, 33] ⊆ d'
+wm' : ∀ (x : ℕ), x ∈ w' ↔ x ∈ w
+dm' : ∀ (x : ℕ), x ∈ d' ↔ x ∈ d
+dp : d'.Perm d
+fit : Family.Fits [0, 40, 48, 33] [(31, 34), (31, 38), (34, 36)] d'
+lim : (List.map (penalty [0, 40, 48, 33] w') (Slack.side true)).sum ≤ 2
+eq : ∀ (n : ℕ), 0 < n → f n = (model (C6Projection.ofZ z) d' w' n = true)
+r : Rule := G33PhysicalProvider.row sorry
+good :
+  Rule.good [0, 40, 48, 33] [0, 40, 48, 33] [0, 40, 48, 33] [(31, 34), (31, 38), (34, 36)] 2 [] r ∧
+    Rule.val [0, 40, 48, 33] r &&& 3 = 0 ∧
+      Rule.val [0, 40, 48, 33] r =
+        Classical.choose
+          R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H4_R1.c6RootBank sorry
+sat : Replay.Sat (model (C6Projection.ofZ z) d' w') (Rule.val [0, 40, 48, 33] r)
+v : Replay.Sat (fun b => decide (f b)) (Rule.val [0, 40, 48, 33] r)
+⊢ (∀ (n : ℕ), 0 < n → (hi n = true ↔ i n)) →
+    ∀ i < 4904,
+      ∃ k,
+        (Classical.choose
+                  R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H4_R1.c6RootBank
+                  i).testBit
+              k =
+            true ∧
+          hi (k / 2) = (k % 2 == 0)
+OMA guard: ok
+OMA_AUDIT_203e4219f5e566146621be7c08c2b1eb
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Client exit 1
