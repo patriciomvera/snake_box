@@ -1,0 +1,40 @@
+name: Q7 C6 G25 exact two direct-map child roots
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g25-direct-map-two-child-roots.yml']
+permissions:
+  contents: read
+jobs:
+  two:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      Q7_RECEIPTS_DIR: /tmp/q7-c6-g25-two-child-root-receipts
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: fbefe21ac372a4bbfc03d7fb4a95c11bca29702c
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G25-first-map-two-child-roots-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and actual parent receipt gates
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-first-map-two-child-roots-ready'
+          test "$(sha256sum run-two-child-roots.sh | cut -d' ' -f1)" = 1b9ba434d9fafc390d505f1b12c865eb6109aef8332a4c3a2a58acabdd072a92
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 688d1c7cbd61a861268f47ceaf791154c3ed8da4901c3f14f00e4c285669d9a9
+          sha256sum --quiet -c SHA256SUMS
+          bash run-two-child-roots.sh --plan G25_child_roots
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official two reductions sequentially
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-first-map-two-child-roots-ready/run-two-child-roots.sh' --run G25_child_roots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g25-two-child-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-g25-two-child-root-receipts
+          if-no-files-found: error
