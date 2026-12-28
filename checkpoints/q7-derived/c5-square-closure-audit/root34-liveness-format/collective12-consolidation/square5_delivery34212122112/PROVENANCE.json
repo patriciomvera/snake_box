@@ -1,0 +1,67 @@
+{
+  "originalResolutionOps": 36097,
+  "uniqueResolutionOps": 27344,
+  "commonPredecessorsOmitted": 8753,
+  "rootClauses": 1503,
+  "stores": 4441,
+  "loads": 3700,
+  "omittedStores": 22903,
+  "maxLive": 860,
+  "maxSlot": 4094,
+  "tokens": 35485,
+  "groups": 37,
+  "exactAllMasks": true,
+  "independentReplay": true,
+  "sourceSHA": "ffa92d54d898a3f2dc8deb4339c8e5e5e8cda59219fe53dd591d8fb6e5a17d16",
+  "bytes": 400268,
+  "baselinePackedSHA": "d37bdc97bd6639a7a5bf9fe5831f84a711a911cfb93979b89554202e469c38e3",
+  "baselinePackedBytes": 463141,
+  "originalRoot": "square5_delivery34212122112",
+  "originalOldNodes": [
+    "square5_delivery34212122112",
+    "square5_delivery342121221121",
+    "square5_delivery342121221122"
+  ],
+  "leafMembershipAudit": [
+    {
+      "key": "square5_delivery342121221121",
+      "mask": "100000000000000000000110020402809000020000000000000000",
+      "slot": 213,
+      "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+      "oldReplayDeclarationSHA": "42696f0241258129795a4a6c00d8b20bd526fd3fa5dcb70f3f554c8ff3f665ae",
+      "membershipSetContains": true
+    },
+    {
+      "key": "square5_delivery342121221122",
+      "mask": "100000000000000000000110020402409000020000000000000000",
+      "slot": 1597,
+      "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| pos 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+      "oldReplayDeclarationSHA": "17a1d48cdb52d3dc4a3f5b49d2709a35545d8a3fcb58f8b88f0b610370545279",
+      "membershipSetContains": true
+    }
+  ],
+  "identicalParentMains": true,
+  "identicalFinalOMAStatement": true,
+  "sourceOnly": true,
+  "checkerPending": true,
+  "within512KiB": true,
+  "outputs": [
+    {
+      "key": "square5_delivery342121221121",
+      "final": "n16431",
+      "mask": "100000000000000000000110020402809000020000000000000000",
+      "oldOps": 16432,
+      "slot": 213
+    },
+    {
+      "key": "square5_delivery342121221122",
+      "final": "n27343",
+      "mask": "100000000000000000000110020402409000020000000000000000",
+      "oldOps": 19665,
+      "slot": 1597
+    }
+  ],
+  "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+  "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery34212122112/proof.lean",
+  "sourceBlob": "0680b131a9b49495f8a13fdb7d5c8ec4805bfa3a"
+}

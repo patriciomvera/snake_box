@@ -1,0 +1,986 @@
+{
+  "sourceOnly": true,
+  "actualCheckerPending": true,
+  "acceptedPriorRootsNotModified": true,
+  "original": "C5.H2.H2",
+  "root": "34",
+  "sourceBank": "700fe10484da2c6f3f32c8ae46c4b4f46f4efec5",
+  "collectiveEngine": "9adaa95be62464cba66b390ac60edd715657cb4d",
+  "eligible": {
+    "square5_delivery342211211121112": {
+      "originalResolutionOps": 37045,
+      "uniqueResolutionOps": 28391,
+      "commonPredecessorsOmitted": 8654,
+      "rootClauses": 1392,
+      "stores": 4114,
+      "loads": 3377,
+      "omittedStores": 24277,
+      "maxLive": 850,
+      "maxSlot": 4094,
+      "tokens": 35882,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "57dba27d6fbcf4de63e800308f0263ab1d09f7f3ac879e58e48f78d29a883a15",
+      "bytes": 414176,
+      "baselinePackedSHA": "45973b2dc0b352a2052b5b925ec62ad6a149c51d153bd0571ed7c877528f1077",
+      "baselinePackedBytes": 479968,
+      "originalRoot": "square5_delivery342211211121112",
+      "originalOldNodes": [
+        "square5_delivery342211211121112",
+        "square5_delivery3422112111211121",
+        "square5_delivery34221121112111211",
+        "square5_delivery34221121112111212",
+        "square5_delivery3422112111211122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery34221121112111211",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020200",
+          "slot": 1307,
+          "exactPreviousFinalExpression": "(neg 4 ||| neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "9d9dfebba843966b74791bb95eaa9a260ec09066d77dc34af561e95a47e8dbd3",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221121112111212",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020100",
+          "slot": 245,
+          "exactPreviousFinalExpression": "(pos 4 ||| neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "10fbe0059cab994c280f4f0cf12f5a931b0816d08f08d1a7885a301946cf01d5",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery3422112111211122",
+          "mask": "100000000a00000000000000001000101020402204080020000000000020000",
+          "slot": 1463,
+          "exactPreviousFinalExpression": "(neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "52a8c6ba0a73aaa1b7d03b0c15435a08d44d1baea165f951622fe39782e493df",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery34221121112111212",
+          "final": "n20986",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020100",
+          "oldOps": 20987,
+          "slot": 245
+        },
+        {
+          "key": "square5_delivery3422112111211122",
+          "final": "n23520",
+          "mask": "100000000a00000000000000001000101020402204080020000000000020000",
+          "oldOps": 4960,
+          "slot": 1463
+        },
+        {
+          "key": "square5_delivery34221121112111211",
+          "final": "n28424",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020200",
+          "oldOps": 11098,
+          "slot": 1307
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery342211211121112/proof.lean",
+      "sourceBlob": "bf47380db53081f924feca1ef1cbeb80827a7723"
+    },
+    "square5_delivery3422112211211112": {
+      "originalResolutionOps": 40611,
+      "uniqueResolutionOps": 29787,
+      "commonPredecessorsOmitted": 10824,
+      "rootClauses": 1453,
+      "stores": 4002,
+      "loads": 3242,
+      "omittedStores": 25785,
+      "maxLive": 924,
+      "maxSlot": 4094,
+      "tokens": 37031,
+      "groups": 39,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "89bdc74bf77158213d630468072cee8341f023dd785ba94ea3ac45045e693322",
+      "bytes": 416941,
+      "baselinePackedSHA": "ae73efe83aa1e2c35e95ba584437156ec61e616c0f608a548e34248a8f54b9a5",
+      "baselinePackedBytes": 491220,
+      "originalRoot": "square5_delivery3422112211211112",
+      "originalOldNodes": [
+        "square5_delivery3422112211211112",
+        "square5_delivery34221122112111121",
+        "square5_delivery342211221121111211",
+        "square5_delivery342211221121111212",
+        "square5_delivery34221122112111122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211221121111211",
+          "mask": "10000000090000200008000000200010202040a006000020100000000000000",
+          "slot": 731,
+          "exactPreviousFinalExpression": "(pos 28 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| neg 49 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 64 ||| neg 72 ||| neg 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "b4755d579e2ae39d6d67cad8d1d9a0fd70478342c3bd1a35e1b859b9d52f735e",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211221121111212",
+          "mask": "10000000090000200004000000200010202040a006000020100000000000000",
+          "slot": 1525,
+          "exactPreviousFinalExpression": "(pos 28 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| neg 49 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 64 ||| neg 72 ||| pos 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "a85d66232512888f61b234fa2ecece509cb5005ad7e4f01f0e76a06a42cb3e80",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221122112111122",
+          "mask": "4000000000000000000000000",
+          "slot": 4094,
+          "exactPreviousFinalExpression": "(pos 49)",
+          "oldReplayDeclarationSHA": "1bf1449b6141657160ffefcf1870d6f033a556473b40a2d39075fecc55c6b955",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211221121111211",
+          "final": "n20603",
+          "mask": "10000000090000200008000000200010202040a006000020100000000000000",
+          "oldOps": 20604,
+          "slot": 731
+        },
+        {
+          "key": "square5_delivery342211221121111212",
+          "final": "n29786",
+          "mask": "10000000090000200004000000200010202040a006000020100000000000000",
+          "oldOps": 20007,
+          "slot": 1525
+        },
+        {
+          "key": "square5_delivery34221122112111122",
+          "final": "r1452",
+          "mask": "4000000000000000000000000",
+          "oldOps": 0,
+          "slot": 4094
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery3422112211211112/proof.lean",
+      "sourceBlob": "3d52d85daadfe24b6ed4461b917d97174d86e873"
+    },
+    "square5_delivery3422112221111": {
+      "originalResolutionOps": 41380,
+      "uniqueResolutionOps": 30671,
+      "commonPredecessorsOmitted": 10709,
+      "rootClauses": 1531,
+      "stores": 4835,
+      "loads": 4091,
+      "omittedStores": 25836,
+      "maxLive": 960,
+      "maxSlot": 4094,
+      "tokens": 39597,
+      "groups": 42,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "2bc0fa149142735cb3e14b3c88883fee0751c0ef61faacb7305baa157c6f42c6",
+      "bytes": 439962,
+      "baselinePackedSHA": "4dca0ac7205a4e53042563b5ec7dd47ddae34fe2f2654de9d3e6298014e9de50",
+      "baselinePackedBytes": 519958,
+      "originalRoot": "square5_delivery3422112221111",
+      "originalOldNodes": [
+        "square5_delivery3422112221111",
+        "square5_delivery34221122211111",
+        "square5_delivery342211222111111",
+        "square5_delivery342211222111112",
+        "square5_delivery34221122211112"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211222111111",
+          "mask": "200000000900002000000000002000120020402005000020000000000000000",
+          "slot": 1339,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| neg 72 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "f2669727e72fd9091e7a664a331c31a123559790a060c34e6adaa121265d733f",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211222111112",
+          "mask": "200000000900002000000000001000120020402005000020000000000000000",
+          "slot": 761,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| pos 72 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "80971bef363b992d5950abf233bb8e94f031bd8d799296a1a7f5619151cee66d",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221122211112",
+          "mask": "100000000900002000000000000000120020402005000020000000000000000",
+          "slot": 1387,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "cf80fd51ec33b130ae2681fdec6c6a28e1a0ab1858c688e6dc5982b4f2b44c53",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211222111111",
+          "final": "n20626",
+          "mask": "200000000900002000000000002000120020402005000020000000000000000",
+          "oldOps": 20627,
+          "slot": 1339
+        },
+        {
+          "key": "square5_delivery342211222111112",
+          "final": "n25185",
+          "mask": "200000000900002000000000001000120020402005000020000000000000000",
+          "oldOps": 9739,
+          "slot": 761
+        },
+        {
+          "key": "square5_delivery34221122211112",
+          "final": "n30678",
+          "mask": "100000000900002000000000000000120020402005000020000000000000000",
+          "oldOps": 11014,
+          "slot": 1387
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery3422112221111/proof.lean",
+      "sourceBlob": "81351f7c883d5d4fef76ec8434534274be0aa4a5"
+    },
+    "square5_delivery34221121211212212212": {
+      "originalResolutionOps": 35718,
+      "uniqueResolutionOps": 27247,
+      "commonPredecessorsOmitted": 8471,
+      "rootClauses": 1353,
+      "stores": 4020,
+      "loads": 3280,
+      "omittedStores": 23227,
+      "maxLive": 854,
+      "maxSlot": 4094,
+      "tokens": 34547,
+      "groups": 35,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "0054c58357f2ea9361093a0ac15b9653bcd034993fcfcab761387b1629b30d5f",
+      "bytes": 392377,
+      "baselinePackedSHA": "ae1704ad57538a7100e54a05e11f9b5b7c95c6de539d1ff8438a2004f86772b0",
+      "baselinePackedBytes": 452161,
+      "originalRoot": "square5_delivery34221121211212212212",
+      "originalOldNodes": [
+        "square5_delivery34221121211212212212",
+        "square5_delivery342211212112122122121",
+        "square5_delivery342211212112122122122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211212112122122121",
+          "mask": "204040000a08102000100010002010100022402004040000000000000000000",
+          "slot": 1193,
+          "exactPreviousFinalExpression": "(pos 39 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 54 ||| neg 56 ||| pos 64 ||| pos 68 ||| neg 72 ||| pos 80 ||| pos 88 ||| neg 96 ||| pos 100 ||| neg 103 ||| neg 106 ||| neg 107 ||| pos 117 ||| pos 121 ||| neg 124)",
+          "oldReplayDeclarationSHA": "579845f8879c91090210f95e10c0a938f0327920537844fe2db999a6f5beb036",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211212112122122122",
+          "mask": "204040000a08102000100010002010100021402004040000000000000000000",
+          "slot": 1191,
+          "exactPreviousFinalExpression": "(pos 39 ||| pos 43 ||| neg 48 ||| pos 53 ||| pos 54 ||| neg 56 ||| pos 64 ||| pos 68 ||| neg 72 ||| pos 80 ||| pos 88 ||| neg 96 ||| pos 100 ||| neg 103 ||| neg 106 ||| neg 107 ||| pos 117 ||| pos 121 ||| neg 124)",
+          "oldReplayDeclarationSHA": "219af36388e73414a2c744df28796e6312c226c40318923fcff90ac4bedab7f5",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211212112122122121",
+          "final": "n19131",
+          "mask": "204040000a08102000100010002010100022402004040000000000000000000",
+          "oldOps": 19132,
+          "slot": 1193
+        },
+        {
+          "key": "square5_delivery342211212112122122122",
+          "final": "n27246",
+          "mask": "204040000a08102000100010002010100021402004040000000000000000000",
+          "oldOps": 16586,
+          "slot": 1191
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery34221121211212212212/proof.lean",
+      "sourceBlob": "8bb4ebca23bf8bf244cc3164923d9d4cdc7d15c2"
+    },
+    "square5_delivery34212122112": {
+      "originalResolutionOps": 36097,
+      "uniqueResolutionOps": 27344,
+      "commonPredecessorsOmitted": 8753,
+      "rootClauses": 1503,
+      "stores": 4441,
+      "loads": 3700,
+      "omittedStores": 22903,
+      "maxLive": 860,
+      "maxSlot": 4094,
+      "tokens": 35485,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "ffa92d54d898a3f2dc8deb4339c8e5e5e8cda59219fe53dd591d8fb6e5a17d16",
+      "bytes": 400268,
+      "baselinePackedSHA": "d37bdc97bd6639a7a5bf9fe5831f84a711a911cfb93979b89554202e469c38e3",
+      "baselinePackedBytes": 463141,
+      "originalRoot": "square5_delivery34212122112",
+      "originalOldNodes": [
+        "square5_delivery34212122112",
+        "square5_delivery342121221121",
+        "square5_delivery342121221122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342121221121",
+          "mask": "100000000000000000000110020402809000020000000000000000",
+          "slot": 213,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+          "oldReplayDeclarationSHA": "42696f0241258129795a4a6c00d8b20bd526fd3fa5dcb70f3f554c8ff3f665ae",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342121221122",
+          "mask": "100000000000000000000110020402409000020000000000000000",
+          "slot": 1597,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| pos 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+          "oldReplayDeclarationSHA": "17a1d48cdb52d3dc4a3f5b49d2709a35545d8a3fcb58f8b88f0b610370545279",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342121221121",
+          "final": "n16431",
+          "mask": "100000000000000000000110020402809000020000000000000000",
+          "oldOps": 16432,
+          "slot": 213
+        },
+        {
+          "key": "square5_delivery342121221122",
+          "final": "n27343",
+          "mask": "100000000000000000000110020402409000020000000000000000",
+          "oldOps": 19665,
+          "slot": 1597
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery34212122112/proof.lean",
+      "sourceBlob": "0680b131a9b49495f8a13fdb7d5c8ec4805bfa3a"
+    },
+    "square5_delivery3421212112111212": {
+      "originalResolutionOps": 37860,
+      "uniqueResolutionOps": 28105,
+      "commonPredecessorsOmitted": 9755,
+      "rootClauses": 1397,
+      "stores": 4023,
+      "loads": 3245,
+      "omittedStores": 24082,
+      "maxLive": 945,
+      "maxSlot": 4094,
+      "tokens": 35373,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "b0ba3c497834f2c46d5e8788d8a986657e704816fd1b9073ea7d05e3edb61c0e",
+      "bytes": 395814,
+      "baselinePackedSHA": "c2685cd11ebbb48620f2a1669877e8d01f8e43ea953acede60f729e861821b4b",
+      "baselinePackedBytes": 463843,
+      "originalRoot": "square5_delivery3421212112111212",
+      "originalOldNodes": [
+        "square5_delivery3421212112111212",
+        "square5_delivery34212121121112121",
+        "square5_delivery34212121121112122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery34212121121112121",
+          "mask": "100000000200002000080000002000112020412009000020000000000000000",
+          "slot": 809,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 48 ||| pos 50 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 62 ||| pos 64 ||| neg 72 ||| neg 87 ||| neg 96 ||| neg 106 ||| pos 124)",
+          "oldReplayDeclarationSHA": "6b32f637193e70a16de5cb2ffa42cbd0eab71b8a3d2b6cadad5a003a7f638455",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34212121121112122",
+          "mask": "100000000200002000040000002000112020412009000020000000000000000",
+          "slot": 1683,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 48 ||| pos 50 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 62 ||| pos 64 ||| neg 72 ||| pos 87 ||| neg 96 ||| neg 106 ||| pos 124)",
+          "oldReplayDeclarationSHA": "d6c8c5afb5fd13325622a2fc5479ce7119cafc692a59c22ddb7b0ae3677f5062",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery34212121121112121",
+          "final": "n19739",
+          "mask": "100000000200002000080000002000112020412009000020000000000000000",
+          "oldOps": 19740,
+          "slot": 809
+        },
+        {
+          "key": "square5_delivery34212121121112122",
+          "final": "n28104",
+          "mask": "100000000200002000040000002000112020412009000020000000000000000",
+          "oldOps": 18120,
+          "slot": 1683
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "sourcePath": "checkpoints/q7-derived/c5-square-closure-audit/root34-liveness-format/collective12-consolidation/square5_delivery3421212112111212/proof.lean",
+      "sourceBlob": "48266ec1cd6b4308005f8816845a110f7b769c99"
+    }
+  },
+  "all12Analysis": [
+    {
+      "key": "square5_delivery34212121211112",
+      "oldNodes": 7,
+      "oldOps": 40385,
+      "uniqueOps": 30953,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    },
+    {
+      "key": "square5_delivery342211211121112",
+      "oldNodes": 5,
+      "oldOps": 37045,
+      "uniqueOps": 28391,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 37045,
+      "uniqueResolutionOps": 28391,
+      "commonPredecessorsOmitted": 8654,
+      "rootClauses": 1392,
+      "stores": 4114,
+      "loads": 3377,
+      "omittedStores": 24277,
+      "maxLive": 850,
+      "maxSlot": 4094,
+      "tokens": 35882,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "57dba27d6fbcf4de63e800308f0263ab1d09f7f3ac879e58e48f78d29a883a15",
+      "bytes": 414176,
+      "baselinePackedSHA": "45973b2dc0b352a2052b5b925ec62ad6a149c51d153bd0571ed7c877528f1077",
+      "baselinePackedBytes": 479968,
+      "originalRoot": "square5_delivery342211211121112",
+      "originalOldNodes": [
+        "square5_delivery342211211121112",
+        "square5_delivery3422112111211121",
+        "square5_delivery34221121112111211",
+        "square5_delivery34221121112111212",
+        "square5_delivery3422112111211122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery34221121112111211",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020200",
+          "slot": 1307,
+          "exactPreviousFinalExpression": "(neg 4 ||| neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "9d9dfebba843966b74791bb95eaa9a260ec09066d77dc34af561e95a47e8dbd3",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221121112111212",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020100",
+          "slot": 245,
+          "exactPreviousFinalExpression": "(pos 4 ||| neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "10fbe0059cab994c280f4f0cf12f5a931b0816d08f08d1a7885a301946cf01d5",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery3422112111211122",
+          "mask": "100000000a00000000000000001000101020402204080020000000000020000",
+          "slot": 1463,
+          "exactPreviousFinalExpression": "(neg 8 ||| neg 32 ||| neg 39 ||| pos 43 ||| neg 46 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 60 ||| pos 64 ||| pos 72 ||| neg 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "52a8c6ba0a73aaa1b7d03b0c15435a08d44d1baea165f951622fe39782e493df",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery34221121112111212",
+          "final": "n20986",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020100",
+          "oldOps": 20987,
+          "slot": 245
+        },
+        {
+          "key": "square5_delivery3422112111211122",
+          "final": "n23520",
+          "mask": "100000000a00000000000000001000101020402204080020000000000020000",
+          "oldOps": 4960,
+          "slot": 1463
+        },
+        {
+          "key": "square5_delivery34221121112111211",
+          "final": "n28424",
+          "mask": "200000000a00000000000000001000101020402204080020000000000020200",
+          "oldOps": 11098,
+          "slot": 1307
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery34221121211221112",
+      "oldNodes": 5,
+      "oldOps": 37542,
+      "uniqueOps": 31190,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    },
+    {
+      "key": "square5_delivery3422112211112112",
+      "oldNodes": 5,
+      "oldOps": 38896,
+      "uniqueOps": 30905,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    },
+    {
+      "key": "square5_delivery3422112211211112",
+      "oldNodes": 5,
+      "oldOps": 40611,
+      "uniqueOps": 29787,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 40611,
+      "uniqueResolutionOps": 29787,
+      "commonPredecessorsOmitted": 10824,
+      "rootClauses": 1453,
+      "stores": 4002,
+      "loads": 3242,
+      "omittedStores": 25785,
+      "maxLive": 924,
+      "maxSlot": 4094,
+      "tokens": 37031,
+      "groups": 39,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "89bdc74bf77158213d630468072cee8341f023dd785ba94ea3ac45045e693322",
+      "bytes": 416941,
+      "baselinePackedSHA": "ae73efe83aa1e2c35e95ba584437156ec61e616c0f608a548e34248a8f54b9a5",
+      "baselinePackedBytes": 491220,
+      "originalRoot": "square5_delivery3422112211211112",
+      "originalOldNodes": [
+        "square5_delivery3422112211211112",
+        "square5_delivery34221122112111121",
+        "square5_delivery342211221121111211",
+        "square5_delivery342211221121111212",
+        "square5_delivery34221122112111122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211221121111211",
+          "mask": "10000000090000200008000000200010202040a006000020100000000000000",
+          "slot": 731,
+          "exactPreviousFinalExpression": "(pos 28 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| neg 49 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 64 ||| neg 72 ||| neg 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "b4755d579e2ae39d6d67cad8d1d9a0fd70478342c3bd1a35e1b859b9d52f735e",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211221121111212",
+          "mask": "10000000090000200004000000200010202040a006000020100000000000000",
+          "slot": 1525,
+          "exactPreviousFinalExpression": "(pos 28 ||| neg 32 ||| neg 42 ||| pos 43 ||| neg 48 ||| neg 49 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 64 ||| neg 72 ||| pos 87 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "a85d66232512888f61b234fa2ecece509cb5005ad7e4f01f0e76a06a42cb3e80",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221122112111122",
+          "mask": "4000000000000000000000000",
+          "slot": 4094,
+          "exactPreviousFinalExpression": "(pos 49)",
+          "oldReplayDeclarationSHA": "1bf1449b6141657160ffefcf1870d6f033a556473b40a2d39075fecc55c6b955",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211221121111211",
+          "final": "n20603",
+          "mask": "10000000090000200008000000200010202040a006000020100000000000000",
+          "oldOps": 20604,
+          "slot": 731
+        },
+        {
+          "key": "square5_delivery342211221121111212",
+          "final": "n29786",
+          "mask": "10000000090000200004000000200010202040a006000020100000000000000",
+          "oldOps": 20007,
+          "slot": 1525
+        },
+        {
+          "key": "square5_delivery34221122112111122",
+          "final": "r1452",
+          "mask": "4000000000000000000000000",
+          "oldOps": 0,
+          "slot": 4094
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery3422112221111",
+      "oldNodes": 5,
+      "oldOps": 41380,
+      "uniqueOps": 30671,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 41380,
+      "uniqueResolutionOps": 30671,
+      "commonPredecessorsOmitted": 10709,
+      "rootClauses": 1531,
+      "stores": 4835,
+      "loads": 4091,
+      "omittedStores": 25836,
+      "maxLive": 960,
+      "maxSlot": 4094,
+      "tokens": 39597,
+      "groups": 42,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "2bc0fa149142735cb3e14b3c88883fee0751c0ef61faacb7305baa157c6f42c6",
+      "bytes": 439962,
+      "baselinePackedSHA": "4dca0ac7205a4e53042563b5ec7dd47ddae34fe2f2654de9d3e6298014e9de50",
+      "baselinePackedBytes": 519958,
+      "originalRoot": "square5_delivery3422112221111",
+      "originalOldNodes": [
+        "square5_delivery3422112221111",
+        "square5_delivery34221122211111",
+        "square5_delivery342211222111111",
+        "square5_delivery342211222111112",
+        "square5_delivery34221122211112"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211222111111",
+          "mask": "200000000900002000000000002000120020402005000020000000000000000",
+          "slot": 1339,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| neg 72 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "f2669727e72fd9091e7a664a331c31a123559790a060c34e6adaa121265d733f",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211222111112",
+          "mask": "200000000900002000000000001000120020402005000020000000000000000",
+          "slot": 761,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| pos 72 ||| neg 96 ||| pos 106 ||| neg 107 ||| neg 124)",
+          "oldReplayDeclarationSHA": "80971bef363b992d5950abf233bb8e94f031bd8d799296a1a7f5619151cee66d",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34221122211112",
+          "mask": "100000000900002000000000000000120020402005000020000000000000000",
+          "slot": 1387,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 56 ||| neg 62 ||| pos 64 ||| neg 96 ||| pos 106 ||| neg 107 ||| pos 124)",
+          "oldReplayDeclarationSHA": "cf80fd51ec33b130ae2681fdec6c6a28e1a0ab1858c688e6dc5982b4f2b44c53",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211222111111",
+          "final": "n20626",
+          "mask": "200000000900002000000000002000120020402005000020000000000000000",
+          "oldOps": 20627,
+          "slot": 1339
+        },
+        {
+          "key": "square5_delivery342211222111112",
+          "final": "n25185",
+          "mask": "200000000900002000000000001000120020402005000020000000000000000",
+          "oldOps": 9739,
+          "slot": 761
+        },
+        {
+          "key": "square5_delivery34221122211112",
+          "final": "n30678",
+          "mask": "100000000900002000000000000000120020402005000020000000000000000",
+          "oldOps": 11014,
+          "slot": 1387
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery342211212211112",
+      "oldNodes": 3,
+      "oldOps": 35579,
+      "uniqueOps": 32278,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    },
+    {
+      "key": "square5_delivery34221121211212212212",
+      "oldNodes": 3,
+      "oldOps": 35718,
+      "uniqueOps": 27247,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 35718,
+      "uniqueResolutionOps": 27247,
+      "commonPredecessorsOmitted": 8471,
+      "rootClauses": 1353,
+      "stores": 4020,
+      "loads": 3280,
+      "omittedStores": 23227,
+      "maxLive": 854,
+      "maxSlot": 4094,
+      "tokens": 34547,
+      "groups": 35,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "0054c58357f2ea9361093a0ac15b9653bcd034993fcfcab761387b1629b30d5f",
+      "bytes": 392377,
+      "baselinePackedSHA": "ae1704ad57538a7100e54a05e11f9b5b7c95c6de539d1ff8438a2004f86772b0",
+      "baselinePackedBytes": 452161,
+      "originalRoot": "square5_delivery34221121211212212212",
+      "originalOldNodes": [
+        "square5_delivery34221121211212212212",
+        "square5_delivery342211212112122122121",
+        "square5_delivery342211212112122122122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342211212112122122121",
+          "mask": "204040000a08102000100010002010100022402004040000000000000000000",
+          "slot": 1193,
+          "exactPreviousFinalExpression": "(pos 39 ||| pos 43 ||| neg 48 ||| pos 53 ||| neg 54 ||| neg 56 ||| pos 64 ||| pos 68 ||| neg 72 ||| pos 80 ||| pos 88 ||| neg 96 ||| pos 100 ||| neg 103 ||| neg 106 ||| neg 107 ||| pos 117 ||| pos 121 ||| neg 124)",
+          "oldReplayDeclarationSHA": "579845f8879c91090210f95e10c0a938f0327920537844fe2db999a6f5beb036",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342211212112122122122",
+          "mask": "204040000a08102000100010002010100021402004040000000000000000000",
+          "slot": 1191,
+          "exactPreviousFinalExpression": "(pos 39 ||| pos 43 ||| neg 48 ||| pos 53 ||| pos 54 ||| neg 56 ||| pos 64 ||| pos 68 ||| neg 72 ||| pos 80 ||| pos 88 ||| neg 96 ||| pos 100 ||| neg 103 ||| neg 106 ||| neg 107 ||| pos 117 ||| pos 121 ||| neg 124)",
+          "oldReplayDeclarationSHA": "219af36388e73414a2c744df28796e6312c226c40318923fcff90ac4bedab7f5",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342211212112122122121",
+          "final": "n19131",
+          "mask": "204040000a08102000100010002010100022402004040000000000000000000",
+          "oldOps": 19132,
+          "slot": 1193
+        },
+        {
+          "key": "square5_delivery342211212112122122122",
+          "final": "n27246",
+          "mask": "204040000a08102000100010002010100021402004040000000000000000000",
+          "oldOps": 16586,
+          "slot": 1191
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery34212122112",
+      "oldNodes": 3,
+      "oldOps": 36097,
+      "uniqueOps": 27344,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 36097,
+      "uniqueResolutionOps": 27344,
+      "commonPredecessorsOmitted": 8753,
+      "rootClauses": 1503,
+      "stores": 4441,
+      "loads": 3700,
+      "omittedStores": 22903,
+      "maxLive": 860,
+      "maxSlot": 4094,
+      "tokens": 35485,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "ffa92d54d898a3f2dc8deb4339c8e5e5e8cda59219fe53dd591d8fb6e5a17d16",
+      "bytes": 400268,
+      "baselinePackedSHA": "d37bdc97bd6639a7a5bf9fe5831f84a711a911cfb93979b89554202e469c38e3",
+      "baselinePackedBytes": 463141,
+      "originalRoot": "square5_delivery34212122112",
+      "originalOldNodes": [
+        "square5_delivery34212122112",
+        "square5_delivery342121221121",
+        "square5_delivery342121221122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery342121221121",
+          "mask": "100000000000000000000110020402809000020000000000000000",
+          "slot": 213,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+          "oldReplayDeclarationSHA": "42696f0241258129795a4a6c00d8b20bd526fd3fa5dcb70f3f554c8ff3f665ae",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery342121221122",
+          "mask": "100000000000000000000110020402409000020000000000000000",
+          "slot": 1597,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| pos 47 ||| neg 48 ||| pos 53 ||| neg 56 ||| pos 62 ||| pos 64 ||| pos 106)",
+          "oldReplayDeclarationSHA": "17a1d48cdb52d3dc4a3f5b49d2709a35545d8a3fcb58f8b88f0b610370545279",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery342121221121",
+          "final": "n16431",
+          "mask": "100000000000000000000110020402809000020000000000000000",
+          "oldOps": 16432,
+          "slot": 213
+        },
+        {
+          "key": "square5_delivery342121221122",
+          "final": "n27343",
+          "mask": "100000000000000000000110020402409000020000000000000000",
+          "oldOps": 19665,
+          "slot": 1597
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery342112112111112",
+      "oldNodes": 3,
+      "oldOps": 36311,
+      "uniqueOps": 31882,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    },
+    {
+      "key": "square5_delivery3421212112111212",
+      "oldNodes": 3,
+      "oldOps": 37860,
+      "uniqueOps": 28105,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "originalResolutionOps": 37860,
+      "uniqueResolutionOps": 28105,
+      "commonPredecessorsOmitted": 9755,
+      "rootClauses": 1397,
+      "stores": 4023,
+      "loads": 3245,
+      "omittedStores": 24082,
+      "maxLive": 945,
+      "maxSlot": 4094,
+      "tokens": 35373,
+      "groups": 37,
+      "exactAllMasks": true,
+      "independentReplay": true,
+      "sourceSHA": "b0ba3c497834f2c46d5e8788d8a986657e704816fd1b9073ea7d05e3edb61c0e",
+      "bytes": 395814,
+      "baselinePackedSHA": "c2685cd11ebbb48620f2a1669877e8d01f8e43ea953acede60f729e861821b4b",
+      "baselinePackedBytes": 463843,
+      "originalRoot": "square5_delivery3421212112111212",
+      "originalOldNodes": [
+        "square5_delivery3421212112111212",
+        "square5_delivery34212121121112121",
+        "square5_delivery34212121121112122"
+      ],
+      "leafMembershipAudit": [
+        {
+          "key": "square5_delivery34212121121112121",
+          "mask": "100000000200002000080000002000112020412009000020000000000000000",
+          "slot": 809,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 48 ||| pos 50 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 62 ||| pos 64 ||| neg 72 ||| neg 87 ||| neg 96 ||| neg 106 ||| pos 124)",
+          "oldReplayDeclarationSHA": "6b32f637193e70a16de5cb2ffa42cbd0eab71b8a3d2b6cadad5a003a7f638455",
+          "membershipSetContains": true
+        },
+        {
+          "key": "square5_delivery34212121121112122",
+          "mask": "100000000200002000040000002000112020412009000020000000000000000",
+          "slot": 1683,
+          "exactPreviousFinalExpression": "(neg 32 ||| pos 42 ||| neg 43 ||| neg 48 ||| pos 50 ||| pos 53 ||| neg 56 ||| neg 60 ||| pos 62 ||| pos 64 ||| neg 72 ||| pos 87 ||| neg 96 ||| neg 106 ||| pos 124)",
+          "oldReplayDeclarationSHA": "d6c8c5afb5fd13325622a2fc5479ce7119cafc692a59c22ddb7b0ae3677f5062",
+          "membershipSetContains": true
+        }
+      ],
+      "identicalParentMains": true,
+      "identicalFinalOMAStatement": true,
+      "sourceOnly": true,
+      "checkerPending": true,
+      "within512KiB": true,
+      "outputs": [
+        {
+          "key": "square5_delivery34212121121112121",
+          "final": "n19739",
+          "mask": "100000000200002000080000002000112020412009000020000000000000000",
+          "oldOps": 19740,
+          "slot": 809
+        },
+        {
+          "key": "square5_delivery34212121121112122",
+          "final": "n28104",
+          "mask": "100000000200002000040000002000112020412009000020000000000000000",
+          "oldOps": 18120,
+          "slot": 1683
+        }
+      ],
+      "physicalSignature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :=",
+      "ready": true
+    },
+    {
+      "key": "square5_delivery3422112111111112",
+      "oldNodes": 3,
+      "oldOps": 40276,
+      "uniqueOps": 32933,
+      "signature": "private theorem link {p : Path} {w : List Nat} (m : CertH5.Model (assign p)) (sz : CertH5.Sinz.SinzModel p w) (extraU0 : Valid (CertH5.Sinz.extAssign p w) (pos 56)) (extraU1 : Valid (CertH5.Sinz.extAssign p w) (pos 48)) :\n    Replay.Claims (CertH5.Sinz.extAssign p w) s0 :="
+    }
+  ],
+  "noNewSearch": true
+}
