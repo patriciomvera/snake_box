@@ -1,0 +1,86 @@
+name: Q7 TripleB H4.H1 GH-exclusive168 exact refined20k source offline warm
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h1h2h4
+    paths:
+      - .github/workflows/q7-tripb-h4h1-github-exclusive.yml
+permissions:
+  contents: read
+jobs:
+  verify-exact-h4h1-children:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [gh_b_h4h1_01, gh_b_h4h1_02, gh_b_h4h1_03, gh_b_h4h1_04, gh_b_h4h1_05, gh_b_h4h1_06, gh_b_h4h1_07, gh_b_h4h1_08, gh_b_h4h1_09, gh_b_h4h1_10, gh_b_h4h1_11, gh_b_h4h1_12, gh_b_h4h1_13, gh_b_h4h1_14, gh_b_h4h1_15, gh_b_h4h1_16, gh_b_h4h1_17, gh_b_h4h1_18, gh_b_h4h1_19, gh_b_h4h1_20, gh_b_h4h1_21, gh_b_h4h1_22]
+    steps:
+      - name: Checkout exact selected whole-child proof package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 88849ebf35cbc3205fa2b088101321a9797a0785
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-tripleb-delivery/whole-h4h1/provider-split-hf
+      - name: Checkout exact previously verified offline upstream OMA objects
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-upstream
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42222-recovery
+      - name: Reconstruct unchanged pinned official checker offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-upstream/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact source transport adapter and pinned Lean
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h4h1/provider-split-hf"
+          printf '%s  %s\n' '22804d5706413e9eeb34c08699e5f25a89fc889274e4849385ad5561ff83690f' run-github.sh | sha256sum -c -
+          (cd pkg && printf '%s  %s\n' '3891e8614fe6d14dadc94bbd7b15c6ae765308f94fc13c3b66d9bcc05c8ffb4b' SHA256SUMS.offline | sha256sum -c - && sha256sum -c SHA256SUMS.offline)
+          Q7_PROVIDER_CLAIMS="$PWD/PROVIDER-CLAIMS.json" Q7_LOCAL_PACKAGE="$PWD/pkg" VERIFY_ONLY=1 bash run-github.sh "$Q7_BATCH"
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check only exact nonoverlapping complete-child targets
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/whole-h4h1/provider-split-hf"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_PROVIDER_CLAIMS="$src/PROVIDER-CLAIMS.json" Q7_LOCAL_PACKAGE="$src/pkg" Q7_LOCAL_OMA="$oma" bash "$src/run-github.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-h4h1-refined20k-offline.log"
+      - name: Preserve exact raw evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tripb-h4h1-refined20k-offline-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-h4h1-refined20k-offline.log
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/checked.sha256
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/check.log
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/lint.log
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/verdict.json
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/metrics.txt
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/tests/identifier
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/tests/ancestors.json
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/tests/lint.json
+            /tmp/q7-tripb-h4h1-offline.*/results/tripb_h4h1_*/tests/lineage.json
