@@ -1,0 +1,57 @@
+name: Q7 P40331 exact corrected terminal group G050
+on:
+  push:
+    branches: [checkpoint/c5-p40331-terminal-repair-source]
+    paths: [".github/workflows/q7-p40331-free-g050-corrected.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ["G050"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 39a53e89d1932e54819c8e59d2972c963d0343aa
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GROUP" = G050
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/94ce1ba2cb2f10343ee3ab9de04c09ae7e8dfdab/verify-g050-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo 'aa01a4fc235a4b480b0fbfcaf73cbcf00d0b15a54c06c5598f4de8167a36358c  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-G050-corrected-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/GROUPS.json
+            source-pack/cases.json
+            source-pack/cases-terminal.json
+            source-pack/terminal-repair-manifest.json
