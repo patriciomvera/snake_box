@@ -1,0 +1,74 @@
+{
+  "schema": "q7.U20a25.new-source-derived-certified-cnf.v1",
+  "historical_input": false,
+  "new_lrat_not_generated": true,
+  "solver_invoked": false,
+  "why": "Smallest historical refutation by terminal node ID2171460 and 27 packet modules among ten missing U groups; six exact residual configurations. This is a NEW CNF of certified public root masks, not the absent byte-pinned Input.zip.",
+  "source_commit": "380ce655d7e755c415bd973c3cccb572d789b1cc",
+  "roots_path": "src/seven/U20a25-Checked/next/Seven/U20a25/U20a25Roots.lean",
+  "roots_git_blob": "3ec279923499841daa393b17813725ebbe468cbb",
+  "hashes": {
+    "new_cnf_sha256": "4fcae84591e5916e7f13d3cdadebe38870ddc425d2a595cda438946f7a658231",
+    "masks_ordered_sha256": "4cc7738cae061a24bb50d64522ae0b4904d21624426b79293ded99cd88ae6807",
+    "roots_source_sha256": "71684cbcaaf7db0ae82d2f87787c6a39b118c04d4648877676b19e51cfb10b52",
+    "vcommon_sha256": "eaf292f9594d18d4c3d3eb848c5c3aa3a8e380f1818d717cc2b063d4a0a168fe",
+    "link_source_sha256": "3ea92afbd523242fe9b2286047c623d291dd7a5aa06f1269abf56ae74721ca43",
+    "historical_final_lean_sha256": "dcac52942f175a0ea95752fde3eefc4e436eac22402671b8233006b64fb58e9c"
+  },
+  "valid_definition": {
+    "path": "src/seven/Seven-Coverage-v1/next/Seven/VCommon.lean",
+    "git_blob": "23efafb9fcba907599ea0d52abaec62d5024a199",
+    "statement": "∃ k, c.testBit k ∧ f (k / 2) = (k % 2 == 0)",
+    "mapping": "Set bit 2*x positive DIMACS x; 2*x+1 negative DIMACS -x. IDs preserved; no variable zero. No clause deleted/added; DFS of literal public conjunctions in exact declared left-right order; multiplicity preserved."
+  },
+  "physical_bridge": {
+    "path": "src/seven/U20a25-Checked/next/Seven/U20a25/U20a25Link.lean",
+    "git_blob": "45aa5009e216e0f46bcc8d1df69ffec14cf7b8f9",
+    "theorem": "Q7.VReach.U20a25Link.linkRoots",
+    "type": "(h : Physical d t p) (ori : oriented p) (sub : [0,20,40,48,25] ⊆ d) (fit : Fit [0,20,40,48,25] [(12,26),(12,37),(12,38),(12,60),(26,31),(31,47)] d) : Roots (plus t p d)",
+    "soundness": "Each exported CNF row is exactly one Valid mask conjunct of Roots. For assignment f=plus t p d, Link.linkRoots supplies all. A newly independently certified refutation of these exact ordered clauses can discharge False, then existing Q7.VReach.finish yields Higher.checkedU20a25. Must port source-only exact root binding and replay to permitted genuine ancestor format; no arbitrary sibling import."
+  },
+  "historical_verified": {
+    "closed_path": "src/seven/U20a25-Checked/next/Seven/U20a25/U20a25Closed.lean",
+    "closed_git_blob": "95de72aa8e9357e509b55c1513378fb80823e1f9",
+    "refutation_terminal": 2171460,
+    "refutation_git_blob": "9829104aec24f27cfaf5f39218eaa7ba02e7a5bf",
+    "final_lean_path": "src/seven/Seven-Final/next/Seven/FinalSeven.lean",
+    "final_archive_log_reference": "Seven-Final.zip::next/Seven/FinalSeven.log (authorized historic backup; not redistributed)",
+    "final_log_verified_source_sha256": "dcac52942f175a0ea95752fde3eefc4e436eac22402671b8233006b64fb58e9c",
+    "consequence": "Historical FinalSeven explicit imports and applies checkedU20a25, actual Lean 4.33.1 audit of sevenParents and seven_crossings_impossible only permitted axioms. Additional BindU20a25.log audit of exactSeed and deliver corroborated archived physical binding; not a current OMA source-only verdict."
+  },
+  "cnf": {
+    "ref": "2ca98799db945793ae83850e0017f7a612cf89e7",
+    "git_blob": "de72b0a609b8862985574eedcf4daf4e95611428",
+    "path": "checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/U20a25-NEW-certified-roots.cnf",
+    "bytes": 64043,
+    "clauses": 3573,
+    "distinct_clauses": 3561,
+    "literals": 13770,
+    "min_var": 1,
+    "max_var": 3564,
+    "tautologies": 0,
+    "empty_roots": 0,
+    "visited_definitions": 255,
+    "roundtrip_exact": 3573,
+    "roundtrip_mismatches": 0
+  },
+  "exporter": {
+    "ref": "e523972a248bee37d7efaccbde351c637e1a2ea6",
+    "git_blob": "6ae157e206421d39dab41104477d057f24ab625a",
+    "path": "checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/export_new_certified_roots.py"
+  },
+  "pilot": {
+    "state": "DORMANT pending explicit user approval, no action workflow present",
+    "solver_repo": "https://github.com/arminbiere/cadical",
+    "version": "rel-2.2.0",
+    "commit": "14593f819cb242082b127396218bd60889409737",
+    "command": "timeout --signal=TERM --kill-after=10s 900 /usr/bin/time -v ./cadical --lrat --binary=false --seed=0 U20a25-NEW-certified-roots.cnf U20a25-NEW.lrat",
+    "note": "Exactly one CPU solver, no combinatorial path search; free standard runner only, resource cap 8 GiB, ≤15 min, bounded file output. Pin binary and source hashes; record complete stdout/stderr, exit code (20 UNSAT), wall/RSS, exact CNF and LRAT SHA. Timeouts or SAT are not accepted.",
+    "independent_checker_repo": "https://github.com/marijnheule/drat-trim",
+    "independent_checker_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "independent_checker_command": "timeout --signal=TERM --kill-after=10s 900 ./lrat-check U20a25-NEW-certified-roots.cnf U20a25-NEW.lrat",
+    "independent_acceptance": "Require exit0, c VERIFIED, validated empty clause and exact independent hash. LRAT may use RAT/inprocessing; inspect actual proof and convert only supported exact proof steps to source-only Lean replay, validate kernel separately. Solver success alone is not Lean or OMA proof. Do not dispatch without explicit affirmative instruction."
+  }
+}
