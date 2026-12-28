@@ -1,0 +1,74 @@
+name: Q7 root322 complete remaining genuine 109 scopes
+on:
+  push:
+    branches: [checkpoint/q7-free-322-complete]
+    paths: [".github/workflows/q7-free-322-complete.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: ["322full-01","322full-02","322full-03","322full-04","322full-05","322full-06","322full-07","322full-08","322full-09","322full-10","322full-11","322full-12","322full-13","322full-14","322full-15","322full-16","322full-17","322full-18","322full-19","322full-20","322full-21","322full-22"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout one immutable exact public proof source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 3d36e5cea1cfb24ff1f07e0e1c8bde1031fc31fc
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify complete source pack and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source-pack rev-parse HEAD)" = 3d36e5cea1cfb24ff1f07e0e1c8bde1031fc31fc
+          echo '66f5e0753c29732b7c8ae3e462d715a2745139c8cdf4b05db4c850775dbfb31a  source-pack/SOURCE-PACK-INDEX.json' | sha256sum -c -
+          (cd source-pack/pkg; sha256sum -c SHA256SUMS)
+          WORK="$RUNNER_TEMP/q7-322-complete"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/10024d03cf705180ce406d6c738ac3a25793387d/checkpoints/q7-derived/c5-square-closure-audit/root32-liveness-format/verify-whole322-warm.sh' -o "$RUNNER_TEMP/verify-warm-shard.sh"
+          echo 'da741a619c8d4658423dedf571d02b512f801efc20a40839c7ff9a583f7ce064  '"$RUNNER_TEMP/verify-warm-shard.sh" | sha256sum -c -
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Exact warm OMA checker, each actual candidate independently 12GiB
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$RUNNER_TEMP/verify-warm-shard.sh" "$GITHUB_WORKSPACE/source-pack/pkg" "$WORK" "$SHARD"
+      - name: Persist every exact per-candidate raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-free-312-warm-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-322-complete/*.log
+            ${{ runner.temp }}/q7-322-complete/keys.txt
+            ${{ runner.temp }}/q7-322-complete/receipts/*/*.log
+            ${{ runner.temp }}/q7-322-complete/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-322-complete/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-322-complete/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-322-complete/receipts/*/tests/identifier
+            ${{ runner.temp }}/q7-322-complete/receipts/*/tests/candidate
+            source-pack/SOURCE-PACK-INDEX.json
+            source-pack/pkg/SHA256SUMS
+            source-pack/pkg/cases.json
+            source-pack/pkg/shards.json
