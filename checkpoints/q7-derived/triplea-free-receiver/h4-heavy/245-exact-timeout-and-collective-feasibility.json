@@ -1,0 +1,121 @@
+{
+  "schema": "q7-tripa-0245-format-blocker-evidence-v1",
+  "source_ref": "88c9901f4f13422d8c7757fcabe3c54d4f8aae8e",
+  "source_sha256": "2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791",
+  "timeout_receipts": {
+    "run": 52187159791,
+    "job": 161378123882,
+    "key": "tripa_0245",
+    "files": {
+      "verdict.json": {
+        "sha256": "b27fdb552902b7bed1756573520d5d5b779fd89329cc5e231f9feee9e546497f",
+        "bytes": 1057,
+        "text": "{\"file\": \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\", \"type\": \"step\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1.H3\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1\", \"verdict\": \"rejected\", \"reason\": \"timeout: over 30 minutes\", \"log\": \"\"}\n"
+      },
+      "check.log": {
+        "sha256": "a2bd5e3299aa530680ec49177167849f0e850a871b39b0d55ef8966dde7cf4aa",
+        "bytes": 238,
+        "text": "oma: compiling without a sandbox (bubblewrap not available); merged files are linted first\ncheck times: lint=0.49 prepare=0.10 stage=0.52 build=43.79 lean=1800.47 audit=0.04 total=1845.41\nREJECTED: timeout: over 30 minutes\n\nClient exit 1\n"
+      },
+      "lint.log": {
+        "sha256": "498a9428e0ab139457ded3a53472eb16ada3bd156827d6cc07fbf050a8bf0fc2",
+        "bytes": 2246,
+        "text": "Official repository base 26b4f6bc54ca49aa93a9f51111849daac01d9519\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean 76a6ee0a77c0a235fb67b3a790c12e3b965465c9533787876b93e03bb2d4df89\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean cd645c3ae9cd6e123dd0654a414b51cd7cc2b3ac13048cd5654cc21652a75721\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean 244f5d0509fa645f474b62968dab802319cc95286eddeefa76b311edbd37989a\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean 326d1c134041b4340f82745d7b95d53a0e18fc83e84c1b70960a524e85128892\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean 0162133dd98f9d5f7c18acf3afdb202f24af2689429ae3dab20abb3654cc99e8\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean 8ce9df29ff9fa22fb0dbcb7f599c419a512eef063f5352fbf07d9d53c576adff\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean 68d59e3df07977b3ce79b0e3a6a82b581a82f25b04f382ec54d262ceb6d6aabc\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean 126b3606e19fc455f15a4b64e6951bd84ce3a403723d6e23e6a14d979b7776f0\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean 7e5ae910e994ca30c4071b76f1a0f8940374331e9d2a4ca417e57a031dd57fc9\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.lean 60757dfc0a2026ee518116b6231cd2cdc2a18b9386477f007bcf677fd58cd1ab\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean 5ea33aa9c28b2351a27b7f53fd0607800fc7cc827ce3b7458aea48660c0c86e1\ncheck times: lint=0.49 total=0.49\nOfficial lint and staged ancestry passed proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\n"
+      },
+      "metrics.txt": {
+        "sha256": "0bf599ceb9a8e71911ff4481afd3c78be7fc12de3bcabebbff4b80ac2aa8208f",
+        "bytes": 927,
+        "text": "Command exited with non-zero status 1\n\tCommand being timed: \"bash tools/oma.sh check SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\"\n\tUser time (seconds): 16.60\n\tSystem time (seconds): 7.74\n\tPercent of CPU this job got: 1%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 30:45.47\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 6956172\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 59341\n\tMinor (reclaiming a frame) page faults: 909874\n\tVoluntary context switches: 268466\n\tInvoluntary context switches: 351\n\tSwaps: 0\n\tFile system inputs: 14034432\n\tFile system outputs: 52856\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n"
+      },
+      "tests/identifier": {
+        "sha256": "aeea5ecc639a3fb5e71dd23cb7016b5056df0d83f5e85dd63df218b3406b0864",
+        "bytes": 124,
+        "text": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\n"
+      },
+      "tests/ancestors.json": {
+        "sha256": "7a749cadec799bd2b83845636a20008f2d3cbe9b463ca9c982f6a07e5797fdbc",
+        "bytes": 1585,
+        "text": "{\"ok\": true, \"checked\": [\"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1.lean\"], \"errors\": []}\n"
+      },
+      "tests/lint.json": {
+        "sha256": "b37990a85120c5d32d21b1f21cfaffb39fd5365cc4201b925b61631a3e15bc82",
+        "bytes": 985,
+        "text": "{\"file\": \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\", \"type\": \"step\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4_R1_H1_R1_H4_R1_H2_R1.H3\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1\"}\n"
+      },
+      "tests/lineage.json": {
+        "sha256": "c92ee6a96d1ef1e19c5abc58305f97cf0f1cfa86c3727feaebd2b7a0e0162304",
+        "bytes": 1740,
+        "text": "{\n  \"rev\": \"26b4f6bc54ca49aa93a9f51111849daac01d9519\",\n  \"sha256\": \"2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791\",\n  \"queried\": [\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.R1.H3.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.R1.H4.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.lean\"\n  ],\n  \"present\": []\n}\n"
+      }
+    },
+    "classification": "actual 1800.47 sec Lean timeout, setup 44.9sec; no proof verdict, no OOM"
+  },
+  "cut_analysis": {
+    "steps": 56937,
+    "goal": "0x200000200000000110000000000000020020000000000000210200000000000",
+    "source_sha256": "2cbe2758590831f2c0e0b3d067b227d5d93a1a53e4fcfbae5c2eef9b1ca8e791",
+    "min_frontier": [
+      {
+        "offset": 1001,
+        "frontier": 419,
+        "literals": 1572,
+        "hexchars": 30973
+      },
+      {
+        "offset": 12227,
+        "frontier": 1796,
+        "literals": 12143,
+        "hexchars": 157760
+      },
+      {
+        "offset": 29996,
+        "frontier": 1744,
+        "literals": 13426,
+        "hexchars": 154533
+      },
+      {
+        "offset": 39716,
+        "frontier": 1432,
+        "literals": 11494,
+        "hexchars": 130732
+      },
+      {
+        "offset": 50000,
+        "frontier": 865,
+        "literals": 7696,
+        "hexchars": 78451
+      },
+      {
+        "offset": 54999,
+        "frontier": 350,
+        "literals": 3176,
+        "hexchars": 35150
+      }
+    ],
+    "global_min": {
+      "offset": 55936,
+      "frontier": 239,
+      "literals": 2217,
+      "hexchars": 25358
+    },
+    "scope": "exact original archived program dependency width only, no search"
+  },
+  "canonical_analysis": {
+    "original": 56937,
+    "canonical_nodes": 58526,
+    "subsuming_candidates": 1,
+    "best": [
+      [
+        56095,
+        58525,
+        58387,
+        "0x200000200000000110000000000000020020000000000000210200000000000"
+      ]
+    ]
+  },
+  "projection_attempts": [
+    "depth3: no complete <=15k candidate",
+    "depth4 bounded10min: exit124, no candidate"
+  ],
+  "classification": "Observed actual Lean phase timeout; CPU1%, 6.63GiB RSS and major I/O page faults. No proof rejection or OOM shown. Preserve exactly, consider independent native disk check only if authorized."
+}
