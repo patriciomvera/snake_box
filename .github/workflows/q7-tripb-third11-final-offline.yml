@@ -1,0 +1,77 @@
+name: Q7 TripleB H3 final sole timeout repair5 offline warm
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h3h1
+    paths:
+      - .github/workflows/q7-tripb-third11-final-offline.yml
+permissions:
+  contents: read
+jobs:
+  verify-exact-final-shard11:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact selected five-node final proof package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: d7c70f5dda7e59e5ff56ead3aa08b0420b9b8446
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-tripleb-delivery/third-major-h3h1/shard11-final-timeout-repair/offline
+      - name: Checkout exact previously verified offline upstream OMA objects
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-upstream
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42222-recovery
+      - name: Reconstruct unchanged pinned official checker offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-upstream/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' prepare-oma-offline.sh | sha256sum -c -
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash prepare-oma-offline.sh "$PWD/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$PWD/oma-metadata"
+      - name: Verify exact source transport adapter and pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/third-major-h3h1/shard11-final-timeout-repair/offline"
+          printf '%s  %s\n' '6cf25dc18ddf1d1d3cdac93bee3f9028274770db0d28465d76a6fd388712333f' run-local.sh | sha256sum -c -
+          (cd pkg && printf '%s  %s\n' '3f09e501ec6ac106a8681621bf49673eae6301cf0876592eb8624fc1c0eab63e' SHA256SUMS.offline | sha256sum -c - && sha256sum -c SHA256SUMS.offline)
+          Q7_LOCAL_PACKAGE="$PWD/pkg" VERIFY_ONLY=1 bash run-local.sh tripb_third11_fix
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check only five exact final timeout replacement nodes
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-tripleb-delivery/third-major-h3h1/shard11-final-timeout-repair/offline"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src/pkg" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" tripb_third11_fix 2>&1 | tee "$RUNNER_TEMP/tripb-third11-final-offline.log"
+      - name: Preserve exact raw evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tripb-third11-final-offline-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-third11-final-offline.log
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/checked.sha256
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/check.log
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/lint.log
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/verdict.json
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/metrics.txt
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/tests/identifier
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/tests/ancestors.json
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/tests/lint.json
+            /tmp/q7-tripb-third11-offline.*/results/tripb_third11_fix_*/tests/lineage.json
