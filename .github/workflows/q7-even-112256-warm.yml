@@ -1,4 +1,4 @@
-name: Q7 even 112256 four final 4242231 terminal replacements
+name: C4 even indexed 4242232 sibling
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -7,13 +7,12 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: verify (${{ matrix.batch }})
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        include:
-          - batch: '4242231'
-            groups: 'even4_delivery42422313121 even4_delivery42422313213 even4_delivery42422314112 even4_delivery42422314121'
+        batch: [left, right]
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -21,8 +20,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/6bead1b241bac0b5e5936fa98436f4cfa7cb95a8/checkpoints/q7-derived/even42422/warm/final-four.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' 'dbdecc07d452314c3a727bdf40c20c7fb6b3ce1796c804cb1b51fe7a089e91fb' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/663b28ba6a5c60cf80280e8a821f9da9b685e899/checkpoints/q7-derived/even42422/indexed/4242232/verification/indexed.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '87f52a7617d78eeddee36278fd1e6e898e0b9c27c8c7a5c8d1a399b4db394ba5' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -30,15 +29,12 @@ jobs:
       - name: Check exact groups with unchanged OMA checker
         shell: bash
         env:
-          EXACT_GROUPS: ${{ matrix.groups }}
           LEAN_NUM_THREADS: '1'
           MALLOC_ARENA_MAX: '2'
           ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
         run: |
           set -euo pipefail
-          read -r -a groups <<< "$EXACT_GROUPS"
-          for k in "${groups[@]}"; do [[ "$k" =~ ^even4_delivery${{ matrix.batch }}[1-4]*$ ]] || exit 64; done
-          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-even112.sh" 2>&1 | tee "$RUNNER_TEMP/even112.log"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/even112.log"
       - name: Save complete per-group verdicts, logs and hashes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
