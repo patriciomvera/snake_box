@@ -1,4 +1,4 @@
-name: C4 even 001247 exact 70
+name: C4 even 012347 branch 42422442342
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/09619e2490f1c3e5b86478f71c21777fdc20b728/checkpoints/q7-derived/even42422/indexed/424224-plan/001247/actions/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' 'fd1c36c30de6ef49265f1554417a9277c7821b4cd8a0d5909483fa74820098c7' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/72ef7b2caf4da93f4bfbd82b30bfbed7e14983ea/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/42422442342/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '66a78313648d3e0f01fe608ed96794aa03058f629e6e46416e3de920a1fc9a24' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -66,8 +66,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/09619e2490f1c3e5b86478f71c21777fdc20b728/checkpoints/q7-derived/even42422/indexed/424224-plan/001247/actions/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' 'fd1c36c30de6ef49265f1554417a9277c7821b4cd8a0d5909483fa74820098c7' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/72ef7b2caf4da93f4bfbd82b30bfbed7e14983ea/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/42422442342/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '66a78313648d3e0f01fe608ed96794aa03058f629e6e46416e3de920a1fc9a24' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
