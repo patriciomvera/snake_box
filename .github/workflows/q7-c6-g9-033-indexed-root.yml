@@ -1,0 +1,44 @@
+name: Q7 C6 G9 next exact indexed root
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g9-033-indexed-root.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 29d6e395d64859bd09f4bb4dfb41ab805a49767e
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G9-033-indexed-root-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and authentic compiled ancestor chain
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-033-indexed-root-ready'
+          test "$(sha256sum run-indexed-root.sh | cut -d' ' -f1)" = 7acd73ba7ea032748bf8a7e02a129c1d662878a22b2ae86c0c441485d0832c3e
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 03b307eb5d4ed5861d63cfb2549abb72f70430b7c715ef9f59a9dc8185687874
+          sha256sum --quiet -c SHA256SUMS
+          bash run-indexed-root.sh --plan g9_033_indexed_root
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official indexed root checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-033-indexed-root-ready/run-indexed-root.sh' --run g9_033_indexed_root
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-033-indexed-root-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/check.log
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/lint.log
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/g9_033_indexed_root/tests/identifier
+          if-no-files-found: error
