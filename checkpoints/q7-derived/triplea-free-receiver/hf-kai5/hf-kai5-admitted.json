@@ -1,0 +1,163 @@
+{
+  "schema": "q7-kai5-collective-admissions-v1",
+  "release_ref": "73de6cabbb267f81a740c6e446e00caa5dab69ac",
+  "runner_ref": "a9aaef22896272737ecb293110ac17405d9ffa46",
+  "maximum_usd": 0.225,
+  "jobs": [
+    {
+      "kind": "job",
+      "id": "6b326a7916600d2fc6ed16d3",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326a7916600d2fc6ed16d3",
+      "createdAt": "2026-12-28T13:56:09.561Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/a9aaef22896272737ecb293110ac17405d9ffa46/checkpoints/q7-derived/triplea-free-receiver/hf-kai5; curl -fsSL --retry 3 \"$base/run-triplea-hf-kai5.sh\" -o /tmp/q7runner.sh; echo \"934b5ba9825a7d2d7a9a226ad664ae8ed30f3bc32aa54459df356bf7f28c5e63  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-kai5-plan.json\" -o /tmp/q7plan.json; echo \"34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc tripa_0226"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0226",
+        "scope": "kai5-collective-j1"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b326a8616600d2fc6ed16dd",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326a8616600d2fc6ed16dd",
+      "createdAt": "2026-12-28T13:56:22.031Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/a9aaef22896272737ecb293110ac17405d9ffa46/checkpoints/q7-derived/triplea-free-receiver/hf-kai5; curl -fsSL --retry 3 \"$base/run-triplea-hf-kai5.sh\" -o /tmp/q7runner.sh; echo \"934b5ba9825a7d2d7a9a226ad664ae8ed30f3bc32aa54459df356bf7f28c5e63  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-kai5-plan.json\" -o /tmp/q7plan.json; echo \"34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc tripa_0154"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0154",
+        "scope": "kai5-collective-j1"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b326a90de475a52db2f1dc7",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326a90de475a52db2f1dc7",
+      "createdAt": "2026-12-28T13:56:32.475Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/a9aaef22896272737ecb293110ac17405d9ffa46/checkpoints/q7-derived/triplea-free-receiver/hf-kai5; curl -fsSL --retry 3 \"$base/run-triplea-hf-kai5.sh\" -o /tmp/q7runner.sh; echo \"934b5ba9825a7d2d7a9a226ad664ae8ed30f3bc32aa54459df356bf7f28c5e63  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-kai5-plan.json\" -o /tmp/q7plan.json; echo \"34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc tripa_0005"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0005",
+        "scope": "kai5-collective-j1"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b326a9c16600d2fc6ed16f4",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326a9c16600d2fc6ed16f4",
+      "createdAt": "2026-12-28T13:56:44.094Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/a9aaef22896272737ecb293110ac17405d9ffa46/checkpoints/q7-derived/triplea-free-receiver/hf-kai5; curl -fsSL --retry 3 \"$base/run-triplea-hf-kai5.sh\" -o /tmp/q7runner.sh; echo \"934b5ba9825a7d2d7a9a226ad664ae8ed30f3bc32aa54459df356bf7f28c5e63  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-kai5-plan.json\" -o /tmp/q7plan.json; echo \"34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc tripa_0178"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0178",
+        "scope": "kai5-collective-j1"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b326aa916600d2fc6ed16fe",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326aa916600d2fc6ed16fe",
+      "createdAt": "2026-12-28T13:56:57.212Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/a9aaef22896272737ecb293110ac17405d9ffa46/checkpoints/q7-derived/triplea-free-receiver/hf-kai5; curl -fsSL --retry 3 \"$base/run-triplea-hf-kai5.sh\" -o /tmp/q7runner.sh; echo \"934b5ba9825a7d2d7a9a226ad664ae8ed30f3bc32aa54459df356bf7f28c5e63  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-kai5-plan.json\" -o /tmp/q7plan.json; echo \"34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json 34090b6240622334757a44c2ed77752778d802b31dd06437f91122db5e75bffc tripa_0118"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "SCHEDULING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0118",
+        "scope": "kai5-collective-j1"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    }
+  ]
+}
