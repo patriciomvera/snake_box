@@ -1,0 +1,58 @@
+name: Q7 U20a25 four exact inherited-only terminal ranges
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-inherited-four-terminals-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-inherited:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        key: [inherited_range_1, inherited_range_2, inherited_range_3, inherited_range_4]
+    name: ${{ matrix.key }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 0b41ff75fbcc2ada9e75c4ee95d2f2f3f378619a
+          path: range-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-four-terminals-dormant
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify and run exact inherited terminal, unchanged pinned checker
+        shell: bash
+        env:
+          KEY: ${{ matrix.key }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C range-pack rev-parse HEAD)" = 0b41ff75fbcc2ada9e75c4ee95d2f2f3f378619a
+          cd range-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-four-terminals-dormant
+          printf '%s  %s\n' 809c387a5149438ee7d3e6b792113d93a070b349c6d9aab7351c635058434a5f SHA256SUMS | sha256sum -c -
+          bash run-exact.sh --plan "$KEY"
+          bash run-exact.sh --run "$KEY"
+      - name: Preserve exact raw inherited terminal
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/check.log
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/verdict.json
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/check.log
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/lint.log
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/checked.sha256
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/tests/*.json
+            ${{ runner.temp }}/q7-u25-inherited-terminal-${{ matrix.key }}/run/result.*/${{ matrix.key }}/tests/identifier
+            range-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-four-terminals-dormant/SHA256SUMS
+            range-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-four-terminals-dormant/cases.json
+            range-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-complementary-live-carry-v5-source-only/inherited-four-terminals-dormant/PARENTS.json
