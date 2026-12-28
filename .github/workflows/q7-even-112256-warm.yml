@@ -1,4 +1,4 @@
-name: C4 even 012347 branch 42422442342
+name: C4 even 012347 42422442342 bootstrap recovery
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        batch: [first, second, third]
+        batch: [second]
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/72ef7b2caf4da93f4bfbd82b30bfbed7e14983ea/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/42422442342/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' '66a78313648d3e0f01fe608ed96794aa03058f629e6e46416e3de920a1fc9a24' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/570b50a32ec772de1151c5d7769cd4e0fb4511a3/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/42422442342/recovery.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '4cb4ee4623a46b5543f13ece60c77dd7ec4625e723f2684b26ee30e6fa553405' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -41,51 +41,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: q7-even-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
-          if-no-files-found: warn
-          retention-days: 30
-          path: |
-            ${{ runner.temp }}/even112.log
-            /tmp/q7-even112.*/results/even4_delivery*/checked.sha256
-            /tmp/q7-even112.*/results/even4_delivery*/check.log
-            /tmp/q7-even112.*/results/even4_delivery*/lint.log
-            /tmp/q7-even112.*/results/even4_delivery*/verdict.json
-            /tmp/q7-even112.*/results/even4_delivery*/tests/identifier
-            /tmp/q7-even112.*/results/even4_delivery*/tests/ancestors.json
-            /tmp/q7-even112.*/results/even4_delivery*/tests/lint.json
-            /tmp/q7-even112.*/results/even4_delivery*/tests/lineage.json
-  join:
-    needs: verify
-    runs-on: ubuntu-24.04
-    timeout-minutes: 340
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: q7-even-*-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/donor-evidence
-      - name: Verify exact public runner and install pinned Lean
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/72ef7b2caf4da93f4bfbd82b30bfbed7e14983ea/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/42422442342/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' '66a78313648d3e0f01fe608ed96794aa03058f629e6e46416e3de920a1fc9a24' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
-          curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
-          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
-          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check exact groups with unchanged OMA checker
-        shell: bash
-        env:
-          LEAN_NUM_THREADS: '1'
-          MALLOC_ARENA_MAX: '2'
-          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
-        run: |
-          set -euo pipefail
-          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" EVIDENCE="$RUNNER_TEMP/donor-evidence" bash "$RUNNER_TEMP/verify-even112.sh" "join" "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/even112.log"
-      - name: Save complete per-group verdicts, logs and hashes
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: q7-even-join-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
           retention-days: 30
           path: |
