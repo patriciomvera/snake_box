@@ -1,0 +1,1 @@
+Exact unchanged first terminal v2 at 32GB was stopped by the provider hard one-hour limit, following confirmed pinned warm and checker BEGIN. There is no OMA theorem verdict, accepted or rejected, nor raw checker receipt. Seven actual midpoint guards and whole physical H1 remain accepted; no repeated accepted guard.
