@@ -1,0 +1,55 @@
+name: Q7 TripleB H3 shard03 exact memory-bounded repair33
+on:
+  push:
+    branches:
+      - checkpoint/c7-tripleb-h3h1
+    paths:
+      - .github/workflows/q7-tripb-third03-memory-repair.yml
+permissions:
+  contents: read
+jobs:
+  verify-third03-memory-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [tripb_third03_fix_01, tripb_third03_fix_02, tripb_third03_fix_03, tripb_third03_fix_04, tripb_third03_fix_05, tripb_third03_fix_06]
+    steps:
+      - name: Verify exact public runner and install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/4140f760ad649be9fa5d6998a4013aeaf334c85d/checkpoints/q7-tripleb-delivery/third-major-h3h1/shard03-memory-repair/run-warm.sh' -o "$RUNNER_TEMP/run-final.sh"
+          printf '%s  %s\n' '7c4d380365fa582bfca09c84f010eb1fc769c07c88bdc50632194a1eb85c02f3' "$RUNNER_TEMP/run-final.sh" | sha256sum -c -
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact final ordinary gates with unchanged checker
+        shell: bash
+        env:
+          Q7_BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          case "$Q7_BATCH" in tripb_third03_fix_0[1-6]) ;; *) exit 64;; esac
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/run-final.sh" "$Q7_BATCH" 2>&1 | tee "$RUNNER_TEMP/tripb-third03-memory-repair.log"
+      - name: Preserve exact per-target evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tripb-third03-memory-repair-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/tripb-third03-memory-repair.log
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/checked.sha256
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/check.log
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/lint.log
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/verdict.json
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/metrics.txt
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/tests/identifier
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/tests/ancestors.json
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/tests/lint.json
+            /tmp/q7-tripb-third.*/results/tripb_third03_fix_*/tests/lineage.json
