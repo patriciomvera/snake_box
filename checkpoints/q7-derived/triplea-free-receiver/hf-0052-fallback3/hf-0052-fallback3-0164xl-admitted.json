@@ -1,0 +1,136 @@
+{
+  "schema": "q7-triplea-fallback3-0164xl-admitted-v1",
+  "fresh_claim_ref": "7e6726f9806bb16e7f5cd689fba1ce8f8210222f",
+  "fallback_max_usd": 0.135,
+  "xl_max_usd": 1.00002,
+  "all_running": true,
+  "jobs": [
+    {
+      "kind": "job",
+      "id": "6b326638de475a52db2f112f",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b326638de475a52db2f112f",
+      "createdAt": "2026-12-28T13:38:00.623Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/3f2d57c80fd29fbc41b98f8ec76b66133884971b/checkpoints/q7-derived/triplea-free-receiver/hf-0052-fallback3; curl -fsSL --retry 3 \"$base/run-triplea-hf0052-fallback3.sh\" -o /tmp/q7runner.sh; echo \"b4fd4d5afa070c2b62ff424d8c1aa34d3bc48efb75d0beab8d647c7c7bbb2f39  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-0052-fallback3-plan.json\" -o /tmp/q7plan.json; echo \"cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2 shard_middle"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0052",
+        "scope": "fallback3-j1",
+        "shard": "shard_middle"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b32662bde475a52db2f10db",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b32662bde475a52db2f10db",
+      "createdAt": "2026-12-28T13:37:47.554Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/3f2d57c80fd29fbc41b98f8ec76b66133884971b/checkpoints/q7-derived/triplea-free-receiver/hf-0052-fallback3; curl -fsSL --retry 3 \"$base/run-triplea-hf0052-fallback3.sh\" -o /tmp/q7runner.sh; echo \"b4fd4d5afa070c2b62ff424d8c1aa34d3bc48efb75d0beab8d647c7c7bbb2f39  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-0052-fallback3-plan.json\" -o /tmp/q7plan.json; echo \"cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2 shard_right"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0052",
+        "scope": "fallback3-j1",
+        "shard": "shard_right"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b32661dde475a52db2f10a1",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b32661dde475a52db2f10a1",
+      "createdAt": "2026-12-28T13:37:33.747Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/3f2d57c80fd29fbc41b98f8ec76b66133884971b/checkpoints/q7-derived/triplea-free-receiver/hf-0052-fallback3; curl -fsSL --retry 3 \"$base/run-triplea-hf0052-fallback3.sh\" -o /tmp/q7runner.sh; echo \"b4fd4d5afa070c2b62ff424d8c1aa34d3bc48efb75d0beab8d647c7c7bbb2f39  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-0052-fallback3-plan.json\" -o /tmp/q7plan.json; echo \"cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json cb2a25ca0a85b0351e22f70135e70842442f52daef7a80e4e9cc73f5a87aa7e2 shard_left"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-upgrade",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0052",
+        "scope": "fallback3-j1",
+        "shard": "shard_left"
+      },
+      "timeoutSeconds": 5400,
+      "schedulingTimeoutSeconds": 300
+    },
+    {
+      "kind": "job",
+      "id": "6b32659416600d2fc6ed08e2",
+      "namespace": "MrPatoVera",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b32659416600d2fc6ed08e2",
+      "createdAt": "2026-12-28T13:35:16.954Z",
+      "dockerImage": "python:3.12-bookworm",
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time util-linux gh xz-utils; test -x /usr/bin/time; base=https://raw.githubusercontent.com/patriciomvera/snake_box/6661762393f862ed11f0ad08b8c2db47662891e1/checkpoints/q7-derived/triplea-free-receiver/hf-0164-xl-j1; curl -fsSL --retry 3 \"$base/run-triplea-hf0164-xl-j1.sh\" -o /tmp/q7runner.sh; echo \"c2066a002ba8b00483d66870f5fa301b0d2460ffc439e3a79056d90f43b0d5c8  /tmp/q7runner.sh\" | sha256sum -c -; curl -fsSL --retry 3 \"$base/hf-0164-xl-j1-plan.json\" -o /tmp/q7plan.json; echo \"c3408a722c131bac3167bc48f1a265dc96ac50a000592414df472e9c41888770  /tmp/q7plan.json\" | sha256sum -c -; bash /tmp/q7runner.sh --run /tmp/q7plan.json c3408a722c131bac3167bc48f1a265dc96ac50a000592414df472e9c41888770 tripa_0164"
+      ],
+      "arguments": [],
+      "environmentVariableNames": [],
+      "secretNames": [],
+      "flavor": "cpu-xl",
+      "arch": "amd64",
+      "status": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "owner": "MrPatoVera",
+      "createdBy": "MrPatoVera",
+      "labels": {
+        "project": "q7-c7-triplea",
+        "target": "tripa_0164",
+        "scope": "xl-j1-single-pilot"
+      },
+      "timeoutSeconds": 3600,
+      "schedulingTimeoutSeconds": 300
+    }
+  ]
+}
