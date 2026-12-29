@@ -1,0 +1,109 @@
+name: Q7 U19 sixth eight exact remaining chronological packets
+on:
+  push:
+    branches: [checkpoint/c7-u19-third-2826-4251-source-only]
+    paths: [".github/workflows/q7-u19-sixth-packet8.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-bank:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: ["left", "rightLeft", "rightRight"]
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 5a8e37640d4457679becae9480de9ff172a7812b
+          path: old-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 0a2622d3fee4df9059189ef7ff14489cfba94c71
+          path: source-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 248a6f6e217ad5092298c6e46697bc97d1819f2e
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact sixth eight packet scope stage and real group PLAN_ONLY
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          S="$PWD/scope-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          OLD="$PWD/old-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          NEW="$PWD/source-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          test "$(git -C scope-pack rev-parse HEAD)" = 248a6f6e217ad5092298c6e46697bc97d1819f2e
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' 'f147f23bef227bf653eb1a7ddcedfd993cc39d6ad59665c4e0e859f4ae700d5a' "$S/stage-sixth-packet8.py" | sha256sum -c -
+          printf '%s  %s\n' '2c79a71ced639b8c6d30e2652451987b21ab5045cca7f67b8e11db9fd7597181' "$S/run-sixth-packet8.sh" | sha256sum -c -
+          printf '%s  %s\n' '474bd4f811fda610836e898c09c0d031dae0a06bd8cae1c1335617c0e8f550eb' "$S/SIXTH-PACKET8-SCOPE.json" | sha256sum -c -
+          PKG="$RUNNER_TEMP/u19-pkg"; RUN="$RUNNER_TEMP/u19-lean-run"; OMA="$RUNNER_TEMP/u19-oma-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          echo "S=$S" >> "$GITHUB_ENV"
+          python3 -I "$S/stage-sixth-packet8.py" --plan "$S/SIXTH-PACKET8-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-plan.log"
+          python3 -I "$S/stage-sixth-packet8.py" "$S/SIXTH-PACKET8-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-stage.log"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/u19-offline.log"
+          PLAN_ONLY=1 bash "$S/run-sixth-packet8.sh" "$PKG" "$RUNNER_TEMP/u19-dry-plan" "$OMA"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact independent packet group unchanged checker fail-stop
+        shell: bash
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          bash "$S/run-sixth-packet8.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve raw success and failure receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-sixth-packet8-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u19-plan.log
+            ${{ runner.temp }}/u19-stage.log
+            ${{ runner.temp }}/u19-offline.log
+            ${{ runner.temp }}/u19-pkg/PILOT-SCOPE.json
+            ${{ runner.temp }}/u19-pkg/cases.json
+            ${{ runner.temp }}/u19-pkg/SHA256SUMS
+            ${{ runner.temp }}/u19-lean-run/*.log
+            ${{ runner.temp }}/u19-lean-run/keys.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/*.log
+            ${{ runner.temp }}/u19-lean-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/verdict.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/candidate
