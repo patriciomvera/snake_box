@@ -1,0 +1,159 @@
+name: Q7 R7 p064 p072 p080 p088 four exact corrected hot cohorts
+on:
+  push:
+    branches: [checkpoint/q7-r7-p064-095-four-hot-provider]
+    paths: [".github/workflows/q7-r7-p064-095-hot.yml"]
+permissions:
+  contents: read
+jobs:
+  hot:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - label: "064"
+            end: "071"
+            first: "064"
+            last: "079"
+            firstEnd: "071"
+            second: "072"
+            rootRef: "5d6f41916099a8b7bd08bab32c2e3ca471a48d4e"
+            cases_sha: "68cd189724206c7871948d6b438a683933760ab55148ccf707a4c4eb3117d56c"
+            sums_sha: "5db5c28f999cf06b27e1509500973104bbc9b5f2cd82432533b9d61b54e07775"
+          - label: "072"
+            end: "079"
+            first: "064"
+            last: "079"
+            firstEnd: "071"
+            second: "072"
+            rootRef: "5d6f41916099a8b7bd08bab32c2e3ca471a48d4e"
+            cases_sha: "a2410d8d4c88b96c4508437b18e9cdcd3024e1e3fc01955e3dd09d12c8e34fd5"
+            sums_sha: "c805df05fe2247b9802b19df539a2bf8c959a05dc872407eaaef08e10bd5fd18"
+          - label: "080"
+            end: "087"
+            first: "080"
+            last: "095"
+            firstEnd: "087"
+            second: "088"
+            rootRef: "a567949f491c89a855335120cbedf9ac1f56adae"
+            cases_sha: "2a501b77ba25746621b7739bad577685bee1d82b1e6faaf7466442d2f3e18074"
+            sums_sha: "48a89fe0ec7119ed684ee24708a1b660cf816a6e8360c3ae59b85944074c4e67"
+          - label: "088"
+            end: "095"
+            first: "080"
+            last: "095"
+            firstEnd: "087"
+            second: "088"
+            rootRef: "a567949f491c89a855335120cbedf9ac1f56adae"
+            cases_sha: "dff4bcb5151275e39db24cb18903e3ace09197ae916de08a8896612c4c539d3f"
+            sums_sha: "bb0ffd2ad3dcede37b57e8c20d0bd29911866c434cee40dfd0abfb202a26745e"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c129948cb9a185db59ad3511b3366e55e0356da9
+          path: source
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/public-source-parts.py
+            /checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p${{ matrix.first }}-${{ matrix.firstEnd }}/
+            /checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p${{ matrix.second }}-${{ matrix.last }}/
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0898620adbba94a5ccca4279aaa91e542cfcfef4
+          path: wrapper
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-INDEPENDENT-STAGE-C-READINESS.json
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider/
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0d57506bff70f2bd4abbc6201e2ffb344ef91fd3
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 8225dafeac3d14f0b103906cd3f4eb74c93ef9e4
+          path: overlay
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2/emit-exact-overlay.py
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2/R7-p${{ matrix.label }}-${{ matrix.end }}/
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.rootRef }}
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-depth4-p${{ matrix.first }}-52576000683
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: STAGE_COMMIT
+          path: new-stage
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-p064-095-hot-provider
+          persist-credentials: false
+      - name: Physical exact source and actual root PLAN
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$PWD/source/checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts"
+          W="$PWD/wrapper/checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider"
+          I="$PWD/wrapper/checkpoints/q7-derived/c6-independent-donor-roots/R7-INDEPENDENT-STAGE-C-READINESS.json"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready"
+          X="$PWD/overlay/checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2"
+          A="$PWD/actual/checkpoints/q7-derived/acceptance-ledger/r7-depth4-p${{ matrix.first }}-52576000683"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          S="$PWD/new-stage/checkpoints/q7-derived/c6-independent-donor-roots/R7-p064-095-hot-provider"
+          PKG="$RUNNER_TEMP/hot-package"
+          OMA="$RUNNER_TEMP/oma-offline"
+          RUN="$RUNNER_TEMP/hot-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$B/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$S/prepare-four.py" "$I" "$T" "$B" "$W" "$X" "$A" "$OMA" "$PKG" "${{ matrix.label }}" | tee "$RUNNER_TEMP/materialize.log"
+          printf '%s  %s\n' "${{ matrix.cases_sha }}" "$PKG/cases.json" "${{ matrix.sums_sha }}" "$PKG/SHA256SUMS" | sha256sum -c -
+          cmp "$PKG/cases.json" "$S/cases-${{ matrix.label }}.json"
+          PLAN_ONLY=1 bash "$PKG/run-hot.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/dry-plan/keys.txt")" = 40
+          cmp "$RUNNER_TEMP/dry-plan/keys.txt" "$S/keys-${{ matrix.label }}.txt"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact hot checker, fail stop
+        shell: bash
+        timeout-minutes: 330
+        run: bash "$PKG/run-hot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-hot-p${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/hot-package/cases.json
+            ${{ runner.temp }}/hot-run/*.log
+            ${{ runner.temp }}/hot-run/keys.txt
+            ${{ runner.temp }}/hot-run/receipts/*/*.log
+            ${{ runner.temp }}/hot-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/hot-run/receipts/*/verdict.json
+            ${{ runner.temp }}/hot-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/hot-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/hot-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/hot-run/receipts/*/tests/candidate
