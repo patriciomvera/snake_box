@@ -1,0 +1,264 @@
+{
+  "schema": "c5-h2-h1-exact-original-critical-path-v1",
+  "status": "READ_ONLY_NO_ORIGINAL_CREDIT",
+  "original": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "root": {
+    "sourceSHA": "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f",
+    "ref": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "path": "checkpoints/juanito-c5-c7/c5_h2_h1/receipts/root_R1/verdict.json",
+    "actualVerdict": "accepted",
+    "fourHypotheses": [
+      "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  let port := fun u : Fin 6 → Bool => ∃ i j, s i ≠ s j ∧ q i = u ∧ q j = u\n  let near := fun u v : Fin 6 → Bool => u ≠ v ∧ ∃ x, edge u x ∧ edge v x\n  let triangle := ∃ u v w, port u ∧ port v ∧ port w ∧\n    near u v ∧ near u w ∧ near v w\n  ¬triangle →\n  let has := fun n : Nat => ∃ i j, s i ≠ s j ∧\n    q i = (fun h : Fin 6 => n.testBit h.val) ∧ q j = (fun h : Fin 6 => n.testBit h.val)\n  has 0 → has 12 → has 48 → ∀ n ∈ [7, 21, 31, 61], has n →\n  ∃ v : Fin 52 → Fin 6 → Bool,\n    (∀ i j, s i = s j → v i = v j → i = j) ∧\n    (∀ i j, ((s i = s j ∧ edge (v i) (v j)) ∨ (s i ≠ s j ∧ v i = v j)) ↔\n      i.val+1=j.val ∨ j.val+1=i.val) ∧\n    ((∀ m ∈ ([0, 12, 48, 61] : List Nat), ∃ i j, s i ≠ s j ∧\n        v i = (fun h => m.testBit h.val) ∧ v j = (fun h => m.testBit h.val)) ∨\n     (∀ m ∈ ([0, 12, 31, 47, 48] : List Nat), ∃ i j, s i ≠ s j ∧\n        v i = (fun h => m.testBit h.val) ∧ v j = (fun h => m.testBit h.val)) ∨\n     (∃ y ∈ ([21, 31] : List Nat), ∀ m ∈ ([0, 12, 48, 60, y] : List Nat), ∃ i j, s i ≠ s j ∧\n        v i = (fun h => m.testBit h.val) ∧ v j = (fun h => m.testBit h.val)) ∨\n     (∃ p ∈ ([(31,7),(31,19),(31,21),(31,35),(31,37),(31,55),(21,7),(21,11),(21,22),(21,25),(21,26),(21,41),(21,42),(7,11),(7,19)] : List (Nat × Nat)), ∀ m ∈ ([0, 12, 48, p.1, p.2] : List Nat), ∃ i j, s i ≠ s j ∧\n        v i = (fun h => m.testBit h.val) ∧ v j = (fun h => m.testBit h.val)))",
+      "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  (∀ n ∈ ([0, 12, 48, 61] : List Nat), ∃ i j, s i ≠ s j ∧\n    q i = (fun h => n.testBit h.val) ∧ q j = (fun h => n.testBit h.val)) → False",
+      "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  (∀ n ∈ ([0, 12, 31, 47, 48] : List Nat), ∃ i j, s i ≠ s j ∧\n    q i = (fun h => n.testBit h.val) ∧ q j = (fun h => n.testBit h.val)) → False",
+      "let edge := fun x y : Fin 6 → Bool =>\n    ∃ i : Fin 6, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  ∀ (s : Fin 52 → Bool) (q : Fin 52 → Fin 6 → Bool),\n    (∀ i j, s i = s j → q i = q j → i = j) →\n    (∀ i j, ((s i = s j ∧ edge (q i) (q j)) ∨ (s i ≠ s j ∧ q i = q j)) ↔\n       i.val+1=j.val ∨ j.val+1=i.val) →\n    ∀ a b c d e f : Nat, a+b+c+d+e+f = 46 → 2 ≤ b → 2 ≤ c → 2 ≤ d → 2 ≤ e →\n    List.ofFn s = List.replicate (a+1) false ++ List.replicate (b+1) true ++ List.replicate (c+1) false ++ List.replicate (d+1) true ++ List.replicate (e+1) false ++ List.replicate (f+1) true →\n  ((∃ y ∈ ([21, 31] : List Nat), ∀ m ∈ ([0, 12, 48, 60, y] : List Nat), ∃ i j, s i ≠ s j ∧\n      q i = (fun h => m.testBit h.val) ∧ q j = (fun h => m.testBit h.val)) ∨\n   (∃ p ∈ ([(31,7),(31,19),(31,21),(31,35),(31,37),(31,55),(21,7),(21,11),(21,22),(21,25),(21,26),(21,41),(21,42),(7,11),(7,19)] : List (Nat × Nat)), ∀ m ∈ ([0, 12, 48, p.1, p.2] : List Nat), ∃ i j, s i ≠ s j ∧\n      q i = (fun h => m.testBit h.val) ∧ q j = (fun h => m.testBit h.val))) → False"
+    ]
+  },
+  "coverage": {
+    "closed": true,
+    "ref": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "path": "checkpoints/juanito-c5-c7/c5_h2_h1/coverage_h1_seal.json",
+    "sourceSHA": "3b954e8fd3dbf86147d4a751e98a10a9647df641279dcac8a4247be944b71060",
+    "threeTerminalSourceSHA": [
+      "904ec0b5d95db0973106a502b565581d129c0426cabb8715b0d60062fe41317f",
+      "3a379b40d15361fc37795f83a7b28ce1d2d67ab1dbe45214f7d5e12cefc8916f",
+      "d07dca2fded6989eca89af52588696dd241ab0649ec719deaa239ade954cba82"
+    ],
+    "directRawGuardReadback": true,
+    "scope": "exact H1 coverage only"
+  },
+  "F61": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+    "rootSourceSHA": "e9c3db38e8f2639a048a71bd08d4378cdc91c9928af877bd94d1cf83b8e91fc6",
+    "rootRawRef": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "rootRawPath": "checkpoints/juanito-c5-c7/c5_h2_h1/receipts/f61_R1/verdict.json",
+    "support": [
+      0,
+      12,
+      48,
+      61
+    ],
+    "status": "root plus depth2 four reductions and one indexed bank depth3 subtree9/9 declared and source/guard examined. No whole donor seal; fifteen other depth3 physical/bool bank source-only readiness from Juanito. Do not use stale initial four-way counts as current residual denominator.",
+    "indexedOneClosed": "F61.R1.H1.R1.H2: 9/9 COMPLETELY SEALED & ACCEPTED on 26b4f6bc (RootBank 46,848B + H1 phys->bank 292,231B + 2 bool reductions + 5 Store4 leaves [184KB-487KB], all <= 500KB, all axioms within {propext, Classical.choice, Quot.sound}, zero sorryAx).",
+    "manifestRef": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "manifestPath": "checkpoints/juanito-c5-c7/c5_h2_h1/MANIFEST.json"
+  },
+  "ZH5": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
+    "rootSourceSHA": "15a6efd4bbf88d0531ce66ed77460267d941019d85aed63a495eb3cbac439020",
+    "rootRawRef": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "rootRawPath": "checkpoints/juanito-c5-c7/c5_h2_h1/receipts/zh5_R1/verdict.json",
+    "support": [
+      0,
+      12,
+      31,
+      47,
+      48
+    ],
+    "status": "Four indexed root banks + physical projections accepted per Juanito published manifest. Juanito H2 chronology partial, no whole donor closure evidenced. Local owner and Kai independent strict scopes must dedup before composition; other H3/H4 branches remain without whole seal.",
+    "juanitoManifestRef": "243b54bb49b39d1d2dd059bf9174a553a9f63616",
+    "juanitoManifestPath": "checkpoints/juanito-c5-c7/c5_h2_h1/MANIFEST.json",
+    "reserved339": {
+      "ref": "c69fdde2f8cf0e06dec168531946929ee8559c56",
+      "path": "checkpoints/q7-zh5-reserved339-complete/STRICT-RECURSIVE-CLOSURE-339.json",
+      "exactRoot": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H4.R1",
+      "zeroDangling": true,
+      "scope": "conditional subtree only, not ZH5 whole, no original"
+    }
+  },
+  "H4": {
+    "rootActual": {
+      "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+      "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/GH-52366084837-H4-ACTUAL-ACCEPTED.json",
+      "sourceSHA": "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2",
+      "scope": "3 genuine donor hypotheses for17 fifth-port pairs"
+    },
+    "sourceManifest": {
+      "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+      "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/MANIFEST.json",
+      "groups": [
+        {
+          "donor": "P1231",
+          "base": [
+            0,
+            12,
+            48,
+            31
+          ],
+          "targetFifth": [
+            7,
+            19,
+            21,
+            35,
+            37,
+            55,
+            60
+          ],
+          "archivedFit": [
+            7,
+            19,
+            20,
+            21,
+            35,
+            36,
+            37,
+            55,
+            60
+          ],
+          "roots": 5323,
+          "rupAdditions": 211351
+        },
+        {
+          "donor": "P1221",
+          "base": [
+            0,
+            12,
+            48,
+            21
+          ],
+          "targetFifth": [
+            7,
+            11,
+            22,
+            25,
+            26,
+            41,
+            42,
+            60
+          ],
+          "archivedFit": [
+            7,
+            11,
+            22,
+            24,
+            25,
+            26,
+            41,
+            42,
+            60
+          ],
+          "roots": 5962,
+          "rupAdditions": 175422
+        },
+        {
+          "donor": "P127",
+          "base": [
+            0,
+            12,
+            48,
+            7
+          ],
+          "targetFifth": [
+            11,
+            19
+          ],
+          "archivedFit": [
+            11,
+            19,
+            20
+          ],
+          "roots": 5122,
+          "rupAdditions": 113958
+        }
+      ]
+    },
+    "P127": {
+      "physical": {
+        "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+        "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-PHYSICAL-H1-COMPLETE-ACTUAL.json",
+        "closed": true
+      },
+      "chronologyH2": {
+        "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+        "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-PURE-H2-ACTUAL-151-COMPLETE.json",
+        "closed": true
+      },
+      "chronologyH1KnownStrict": [
+        {
+          "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+          "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-LEFT73-ACTUAL-COMPLETE.json"
+        },
+        {
+          "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+          "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-SMALL19-AND-WHOLE37-ACTUAL.json"
+        },
+        {
+          "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+          "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-MID37-ACTUAL-COMPLETE.json"
+        },
+        {
+          "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+          "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P127-SECOND37-RIGHT19-ACTUAL-COMPLETE.json"
+        }
+      ],
+      "exactResidual": "P127 pure H1.H2 second37 LEFT17: eight native gates unobservable; nine terminal packets held. Do not repeat native8 unless strict evidence of nonacceptance and explicit allocation. No whole donor seal."
+    },
+    "P1221": {
+      "physical": {
+        "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+        "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P1221-PHYSICAL-H1-ACTUAL-COMPLETE.json",
+        "closed": true
+      },
+      "pureChronology": "held: exact archived proof inputs missing, no materialization bypass or solver; public H2 exact clause bank reconstruction is not historical certificate.",
+      "rootBank": {
+        "N": 5962,
+        "pages": 94,
+        "sourceSHA": "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4",
+        "literalCount": 20927,
+        "maxVar": 2666,
+        "duplicates": 12,
+        "orderMaskSHA": "878cbd13cdf2aa063bed0c581ceb0ba4d20ffe419ac264b5369d21c7b82499b6",
+        "cnfSHA": "228a3150fd4384663efeb9023f64d151525e640ae19f2f8d8be94217354c4f4b",
+        "canonicalSortedSHA": "228a3150fd4384663efeb9023f64d151525e640ae19f2f8d8be94217354c4f4b",
+        "cnfBytes": 97883,
+        "lastLength": 3,
+        "historicalSubsetSHA": "aa41d18041b9b80f584ffed6cb8a85f26c78441af58ac50e369e72b7e411d723",
+        "physicalH1Seal": "69070b0c4d62197dc995368454b1753ea7c6edde"
+      }
+    },
+    "P1231": {
+      "physical": {
+        "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+        "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P1231-PHYSICAL-H1-ACTUAL-COMPLETE.json",
+        "closed": true
+      },
+      "pureChronology": "held: exact archived proof inputs missing, no materialization bypass or solver; public H2 exact clause bank reconstruction is not historical certificate.",
+      "rootBank": {
+        "N": 5323,
+        "pages": 84,
+        "sourceSHA": "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563",
+        "literalCount": 19079,
+        "maxVar": 1578,
+        "duplicates": 12,
+        "orderMaskSHA": "96bd39f8c442550b51c5b1ca938ff59d75e9c3b50b7585d9fd51a2f5cc6c646e",
+        "cnfSHA": "6d0eded5a3534869c737c6a515a6c82a55d653da4cdf9dd8c8d6083f449aacab",
+        "canonicalSortedSHA": "6d0eded5a3534869c737c6a515a6c82a55d653da4cdf9dd8c8d6083f449aacab",
+        "cnfBytes": 87364,
+        "lastLength": 1,
+        "historicalSubsetSHA": "9617fb4f93fa9ca3d3992eac4e88cd7d55a38ecd39262aed5a4ec0ecd18ad35e",
+        "physicalH1Seal": "53bf31523f37e5d4dcfff1141fdb5d07f10194cb"
+      }
+    },
+    "publicBankAudit": {
+      "ref": "e63d53840e4df025d5043a0dae7256b84a63c652",
+      "path": "checkpoints/q7-derived/c5-h2-h1-h4-three-donors/P1221-P1231-PUBLIC-H2-ROOT-BANK-AUDIT.json",
+      "status": "Exact canonical mask/order/multiplicity only. New canonical CNF bytes, not archival proof. No checker change or regenerated certificate."
+    }
+  },
+  "reuseAudit": {
+    "method": "Exact signed-coordinate isometry canonicalized across all 24/120 orderings, sort multiset of translated column signatures; evaluate each exact H4 5-port support against F61 four-subset and ZH5 5-port orbit.",
+    "results": {
+      "H4Supports": 17,
+      "F61ContainedModuloIsometry": 0,
+      "ZH5Isometric": 0,
+      "ZH5ContainsF61": false
+    },
+    "conclusion": "No direct monotone/isometric donor elimination. Existing H4 grouped root already reuses archived fit across exact hypotheses. No new SAT/path search; no arbitrary sibling import or change of accepted ancestor."
+  },
+  "ranking": [
+    "C6.H2.H1 only full R7/R21 donor gates, no new geometry. C6.H2.H2 source-only reuse6 via same donors, conditional strict raw and official alias/retarget still outstanding; nearest conditional next original.",
+    "C5.H2.H1 nearest donor P127 (strict physical, chronology H2, only first-half LEFT17 held behind native8 unobservable). Even after its closure C5 original still requires P1221 and P1231 archival trace delivery and F61/ZH5 whole donor closures.",
+    "No time estimate from incomplete denominators or accepted tag count; all original credit withheld."
+  ]
+}
