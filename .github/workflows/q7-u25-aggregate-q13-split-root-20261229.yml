@@ -1,0 +1,68 @@
+name: Q7 U20a25 aggregate q13 exact corrective genuine root ONLY
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-aggregate-q13-split-root-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  packets:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [g1]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: d8c4177f5a975079ceb9b39b402c08b88ec5b826
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify all exact19 genuine root receipts and q9, exact timeout and corrective root only"
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = d8c4177f5a975079ceb9b39b402c08b88ec5b826
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage
+          printf '%s  %s\n' 9ec39e226094016cd3cd0339d1d62217dbc54c095b34b9375b6c27d226b7da5b SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan "$SCOPE"
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = d8c4177f5a975079ceb9b39b402c08b88ec5b826
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage
+          bash run-chain.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-aggregate-q13-split-root-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-aggregate-q13-split-root-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-q13-split-root-stage/SELECTORS.json
