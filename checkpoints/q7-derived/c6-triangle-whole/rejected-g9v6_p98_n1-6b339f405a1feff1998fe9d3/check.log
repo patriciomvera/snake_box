@@ -1,0 +1,20 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.20 prepare=0.15 stage=1.03 build=17.36 lean=16.23 audit=0.08 total=35.05
+REJECTED: does not compile
+OMASubmission_6866.lean:497:107: error: unsolved goals
+case pos
+i : ℕ
+hi : i < 4235
+hs0_67 : i < 2112
+⊢ outRef i % 2 = 0 → outRef i / 2 < 4111 ∧ outId i = inId (outRef i / 2)
+
+case neg
+i : ℕ
+hi : i < 4235
+hs0_67 : ¬i < 2112
+⊢ outRef i % 2 = 0 → outRef i / 2 < 4111 ∧ outId i = inId (outRef i / 2)
+OMASubmission_6866.lean:499:2: error: unexpected token '·'; expected command
+OMA guard: ok
+OMA_AUDIT_efd3fab2b61571332603d266e8eb56b8
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice]
+Client exit 1
