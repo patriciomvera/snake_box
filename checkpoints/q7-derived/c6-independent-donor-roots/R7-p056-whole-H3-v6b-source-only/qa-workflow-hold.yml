@@ -1,0 +1,39 @@
+name: Held core-only v6b old-prefix page QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-page-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 664b6b4c1378bf663385424f7b886cdf3af312b9
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6b-source-only
+          persist-credentials: false
+      - name: Stock exact page positive and negative only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6b-source-only'
+          printf '%s  %s\n' 'f370a08c676ef760734346e3eceed4f1deddef4816ad4a5550d5d1f76171c73e' v6b-local-page-positive.lean '565a4567b0942e8dbcf6d079c0c4ba38072dbd7930937d601064547746746835' v6b-local-page-negative.lean | sha256sum -c -
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -q --proto '=https' --fail --location --silent --show-error --retry 2 --retry-max-time 110 --max-time 110 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' "$archive" | sha256sum -c -
+          tar -I zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+          /usr/bin/time -v timeout 120s "$lean" v6b-local-page-positive.lean
+          echo 'Q7_V6B_POSITIVE_CORE_QA_PASS'
+          set +e
+          /usr/bin/time -v timeout 120s "$lean" v6b-local-page-negative.lean > "$RUNNER_TEMP/v6b-local-page-negative.log" 2>&1
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/v6b-local-page-negative.log"
+          test "$rc" = 1
+          grep -E 'error:.*decide|error: tactic .*decide' "$RUNNER_TEMP/v6b-local-page-negative.log"
+          grep -Eiq 'false|not true|could not prove' "$RUNNER_TEMP/v6b-local-page-negative.log"
+          echo 'Q7_V6B_NEGATIVE_GENUINE_REJECTION (NO OFFICIAL PROOF CREDIT)'
