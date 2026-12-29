@@ -1,0 +1,102 @@
+name: Q7 U19 ninth two shared roots exact
+on:
+  push:
+    branches: [checkpoint/q7-u19-ninth-shared2-provider]
+    paths: [".github/workflows/q7-u19-ninth-shared2.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-shared:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - side: left
+            manifest: 5ad0509e68ed53587fb5396db30d10fbbae709e0d0e46068525431777a8d4326
+          - side: right
+            manifest: d62c0ad5c536778a3c7db6a633c27e8a40d00652ceeaa21edd275549b6d29426
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1bfa59eadd00ad2881ba15aab0bbce584cfdcf19
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 50f6c358ad16f5c50bfc17b7bb8211837d12b62f
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/ninth-continuation-normalized
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 17af37535c0eba60eefa63afc1857d4cc4194dec
+          path: prior
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4a6ab54b8939a198abaf1939fb1c60d41ba92e4f
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/u19-ninth-mid7866-52559160970
+          persist-credentials: false
+      - name: Exact source and provider dry plan
+        shell: bash
+        env:
+          SIDE: ${{ matrix.side }}
+          MANIFEST: ${{ matrix.manifest }}
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/ninth-continuation-normalized/materialize-u19-ninth-shared.py"
+          echo "b2f6b914163035cb9b6f2f52d2e53897fedb69332696e062820247790e10e3c2  $MAT" | sha256sum -c -
+          P="$PWD/prior/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/shared-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/shared-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff prior actual "$PKG" "$OMA" "$SIDE" | tee "$RUNNER_TEMP/materialize.log"
+          echo "$MANIFEST  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-sole.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(cat "$RUNNER_TEMP/plan.log")" = "u19_ninth_shared_$SIDE"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-sole.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-ninth-shared-${{ matrix.side }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/shared-run/*.log
+            ${{ runner.temp }}/shared-run/keys.txt
+            ${{ runner.temp }}/shared-run/receipts/*/*.log
+            ${{ runner.temp }}/shared-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/shared-run/receipts/*/verdict.json
+            ${{ runner.temp }}/shared-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/shared-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/shared-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/shared-run/receipts/*/tests/candidate
