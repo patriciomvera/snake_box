@@ -1,0 +1,38 @@
+{
+  "status": "dormant only; bind future exact disjoint actual-parent stage after fresh dedup and root allocation",
+  "provider": "Hugging Face",
+  "namespace": "MrPatoVera",
+  "image": "python:3.12",
+  "flavor": "cpu-upgrade",
+  "timeoutSeconds": 3600,
+  "hard_cost_upper_usd": 0.03,
+  "forwardHfToken": false,
+  "secretNames": [],
+  "proven_transport_reference": {
+    "job": "6b32bd9a07e612fe866f1933",
+    "scope": "c6-r21-whole-physical-v3",
+    "outcome": "COMPLETED",
+    "same_image_flavor_timeout": true
+  },
+  "command_template": [
+    "/bin/bash",
+    "-lc",
+    "set -euo pipefail; git clone -q --depth 1 --branch <immutable_source_branch> https://github.com/patriciomvera/snake_box.git /tmp/c6monotone; cd /tmp/c6monotone; test \"$(git rev-parse HEAD)\" = <exact_commit>; cd <literal_stage_path>; printf '%s  %s\\n' <manifest_sha256> SHA256SUMS | sha256sum -c -; printf '%s  %s\\n' <runner_sha256> <exact_runner_name> | sha256sum -c -; bash <exact_runner_name> --plan <exact_scope>; bash <exact_runner_name> --run <exact_scope>"
+  ],
+  "requirements": [
+    "Formal mathematical proof task only. No new search, no paid dispatch from this recipe.",
+    "Pin exact source commit/manifest/runner and candidate selector, independently validate literal post-copy PLAN_ONLY before submitting.",
+    "Use unchanged official pinned checker and receipt guard/ordered ancestry; emit exact RAW_FILE/RAW_CHUNK; persist receipts even failure and no accepted repeats.",
+    "Check exact candidate accepted/live across all providers; hold if active or parent not actual.",
+    "Current R7 third root/second new and R21 root are GH active, NOT eligible for duplicate."
+  ],
+  "example_active_not_eligible": {
+    "stage": "ce3d63cc5e75d49cd679f8d81294f348d4f052b0",
+    "branch": "checkpoint/q7-c6-r7-monotone-second-actual-next-source",
+    "runner": "run-r7-monotone-second-next.sh",
+    "manifest_sha256": "50ba2375f2703d54cadc13e49b35cda15dec310bb6be500eb8af2dac5b451f14",
+    "runner_sha256": "8e3c28dc147082b04e7a8d2eb042fdb3fa5b43bed5b6521a5506b9d01ffe8593",
+    "scope": "p1,p2",
+    "active_run": 52513394988
+  }
+}
