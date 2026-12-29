@@ -1,0 +1,59 @@
+name: Q7 U20a25 fourth transition ten exact remaining packet leaves
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-fourth-balanced-remaining-packets-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  packets:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [g1, g2, g3, g4]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 4e754cb192c8cf06d724eb7c77c31de04e01e855
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify actual all parent receipts and check exact packet groups
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 4e754cb192c8cf06d724eb7c77c31de04e01e855
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage
+          printf '%s  %s\n' 9a9507bb7842297942650d7206be761ef67d702b728b956e248e01a8ea1e7806 SHA256SUMS | sha256sum -c -
+          bash run-packets.sh --plan "$SCOPE"
+          bash run-packets.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-fourth-balanced-packets-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-fourth-balanced-packets-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fourth-balanced-source-only/remaining-packets-stage/SELECTORS.json
