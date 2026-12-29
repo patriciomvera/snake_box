@@ -1,0 +1,40 @@
+name: Q7 C6 G9 next sibling three exact sequential roots
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g9-035-036-sequential-roots.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 6f5378c351de60d356f4919820ffc4c0d6570df9
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G9-035-036-sequential-roots-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and authentic compiled ancestor chain
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-035-036-sequential-roots-ready'
+          test "$(sha256sum run-next-sibling-roots.sh | cut -d' ' -f1)" = d749420a779055b50a9e5580b749d4f16632b61c51ee1588482d4397eae6e3d2
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = cbe110eb8578c64afab9c227290b61b86ed10fa1d0484372f0ab9279e0e9f788
+          sha256sum --quiet -c SHA256SUMS
+          bash run-next-sibling-roots.sh --plan G9_next_sibling_roots
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official sequential roots checker
+        env:
+          Q7_RECEIPTS_DIR: '${{ runner.temp }}/q7-c6-receipts'
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-035-036-sequential-roots-ready/run-next-sibling-roots.sh' --run G9_next_sibling_roots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-035-036-sequential-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '${{ runner.temp }}/q7-c6-receipts/'
+          if-no-files-found: error
