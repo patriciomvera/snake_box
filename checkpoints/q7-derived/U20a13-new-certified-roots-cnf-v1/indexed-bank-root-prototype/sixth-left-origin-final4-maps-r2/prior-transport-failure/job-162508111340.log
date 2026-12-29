@@ -1,0 +1,614 @@
+﻿2026-12-29T13:02:26.9452376Z Current runner version: '2.338.2'
+2026-12-29T13:02:26.9472894Z ##[group]Runner Image Provisioner
+2026-12-29T13:02:26.9473490Z Hosted Compute Agent
+2026-12-29T13:02:26.9474081Z Version: 20261111.635
+2026-12-29T13:02:26.9474499Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T13:02:26.9475284Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T13:02:26.9475771Z Worker ID: {5cc3e7ca-645d-4539-b3a7-76f2271a2d74}
+2026-12-29T13:02:26.9476219Z Region: westus2
+2026-12-29T13:02:26.9476600Z Cloud: Azure
+2026-12-29T13:02:26.9477044Z ##[endgroup]
+2026-12-29T13:02:26.9477907Z ##[group]Operating System
+2026-12-29T13:02:26.9478355Z Ubuntu
+2026-12-29T13:02:26.9478697Z 24.04.5
+2026-12-29T13:02:26.9479058Z LTS
+2026-12-29T13:02:26.9479450Z ##[endgroup]
+2026-12-29T13:02:26.9479809Z ##[group]Runner Image
+2026-12-29T13:02:26.9480248Z Image: ubuntu-24.04
+2026-12-29T13:02:26.9480621Z Version: 20261129.29.1
+2026-12-29T13:02:26.9481496Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T13:02:26.9482489Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T13:02:26.9483109Z ##[endgroup]
+2026-12-29T13:02:26.9484121Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T13:02:26.9485670Z Contents: read
+2026-12-29T13:02:26.9486091Z Metadata: read
+2026-12-29T13:02:26.9486534Z ##[endgroup]
+2026-12-29T13:02:26.9488294Z Secret source: Actions
+2026-12-29T13:02:26.9488872Z Cache mode: write
+2026-12-29T13:02:26.9489449Z Prepare workflow directory
+2026-12-29T13:02:26.9741862Z Prepare all required actions
+2026-12-29T13:02:26.9793479Z Getting action download info
+2026-12-29T13:02:27.4205087Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-29T13:02:27.5297922Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-29T13:02:27.7068332Z Complete job name: exact-next-representative (shard2)
+2026-12-29T13:02:27.7684951Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-29T13:02:27.7685584Z with:
+2026-12-29T13:02:27.7685880Z   ref: 1677563f73bcd3f059320b8515bdfe245775f1c9
+2026-12-29T13:02:27.7686242Z   path: scope-pack
+2026-12-29T13:02:27.7686887Z   sparse-checkout: checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps
+2026-12-29T13:02:27.7687570Z   fetch-depth: 1
+2026-12-29T13:02:27.7687855Z   persist-credentials: false
+2026-12-29T13:02:27.7688193Z   repository: patriciomvera/snake_box
+2026-12-29T13:02:27.7690779Z   token: ***
+2026-12-29T13:02:27.7691039Z   ssh-strict: true
+2026-12-29T13:02:27.7691314Z   ssh-user: git
+2026-12-29T13:02:27.7691596Z   clean: true
+2026-12-29T13:02:27.7691886Z   sparse-checkout-cone-mode: true
+2026-12-29T13:02:27.7692209Z   fetch-tags: false
+2026-12-29T13:02:27.7692489Z   show-progress: true
+2026-12-29T13:02:27.7692771Z   lfs: false
+2026-12-29T13:02:27.7693094Z   submodules: false
+2026-12-29T13:02:27.7693394Z   set-safe-directory: true
+2026-12-29T13:02:27.7693811Z   allow-unsafe-pr-checkout: false
+2026-12-29T13:02:27.7694230Z ##[endgroup]
+2026-12-29T13:02:27.9639233Z Syncing repository: patriciomvera/snake_box
+2026-12-29T13:02:27.9640959Z ##[group]Getting Git version info
+2026-12-29T13:02:27.9641627Z Working directory is '/home/runner/work/snake_box/snake_box/scope-pack'
+2026-12-29T13:02:27.9642592Z [command]/usr/bin/git version
+2026-12-29T13:02:27.9687184Z git version 2.56.1
+2026-12-29T13:02:27.9706340Z ##[endgroup]
+2026-12-29T13:02:27.9719403Z Temporarily overriding HOME='/home/runner/work/_temp/5a40cc43-5b5a-4870-8d19-75b4f07c7067' before making global git config changes
+2026-12-29T13:02:27.9721450Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:02:27.9723444Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/scope-pack
+2026-12-29T13:02:27.9774297Z ##[group]Determining repository object format
+2026-12-29T13:02:27.9780932Z ##[endgroup]
+2026-12-29T13:02:27.9781878Z ##[group]Initializing the repository
+2026-12-29T13:02:27.9782841Z [command]/usr/bin/git init /home/runner/work/snake_box/snake_box/scope-pack
+2026-12-29T13:02:27.9894300Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T13:02:27.9895664Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T13:02:27.9896873Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T13:02:27.9897746Z hint: call:
+2026-12-29T13:02:27.9898197Z hint:
+2026-12-29T13:02:27.9898774Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T13:02:27.9899665Z hint:
+2026-12-29T13:02:27.9900446Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T13:02:27.9901686Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T13:02:27.9902719Z hint:
+2026-12-29T13:02:27.9903370Z hint: 	git branch -m <name>
+2026-12-29T13:02:27.9904243Z hint:
+2026-12-29T13:02:27.9905067Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T13:02:27.9906727Z Initialized empty Git repository in /home/runner/work/snake_box/snake_box/scope-pack/.git/
+2026-12-29T13:02:27.9910148Z [command]/usr/bin/git remote add origin https://github.com/patriciomvera/snake_box
+2026-12-29T13:02:28.0110703Z ##[endgroup]
+2026-12-29T13:02:28.0111618Z ##[group]Disabling automatic garbage collection
+2026-12-29T13:02:28.0113435Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T13:02:28.0155905Z ##[endgroup]
+2026-12-29T13:02:28.0156679Z ##[group]Setting up auth
+2026-12-29T13:02:28.0157753Z Removing SSH command configuration
+2026-12-29T13:02:28.0161491Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:28.0222831Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:28.0586428Z Removing HTTP extra header
+2026-12-29T13:02:28.0596447Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:28.0647987Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:28.0862644Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:28.0868665Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:28.0912794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:28.1137126Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T13:02:28.1186444Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git.path /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:28.1229579Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:28.1271902Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/scope-pack/.git.path /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:28.1337836Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/scope-pack/.git/worktrees/*.path /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:28.1378917Z ##[endgroup]
+2026-12-29T13:02:28.1380205Z ##[group]Fetching the repository
+2026-12-29T13:02:28.1387966Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 1677563f73bcd3f059320b8515bdfe245775f1c9
+2026-12-29T13:02:28.7895080Z From https://github.com/patriciomvera/snake_box
+2026-12-29T13:02:28.7896664Z  * branch            1677563f73bcd3f059320b8515bdfe245775f1c9 -> FETCH_HEAD
+2026-12-29T13:02:28.7906946Z [command]/usr/bin/git rev-parse --verify --quiet 1677563f73bcd3f059320b8515bdfe245775f1c9^{object}
+2026-12-29T13:02:28.7944850Z 1677563f73bcd3f059320b8515bdfe245775f1c9
+2026-12-29T13:02:28.7949790Z ##[endgroup]
+2026-12-29T13:02:28.7950783Z ##[group]Determining the checkout info
+2026-12-29T13:02:28.7952093Z ##[endgroup]
+2026-12-29T13:02:28.7952985Z ##[group]Setting up sparse checkout
+2026-12-29T13:02:28.7956478Z [command]/usr/bin/git sparse-checkout set checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps
+2026-12-29T13:02:28.8016101Z ##[endgroup]
+2026-12-29T13:02:28.8017281Z ##[group]Checking out the ref
+2026-12-29T13:02:28.8018706Z [command]/usr/bin/git checkout --progress --force 1677563f73bcd3f059320b8515bdfe245775f1c9
+2026-12-29T13:02:29.8373658Z Updating files:   2% (9/312)
+2026-12-29T13:02:29.8378063Z Updating files:   3% (10/312)
+2026-12-29T13:02:29.8380433Z Updating files:   4% (13/312)
+2026-12-29T13:02:29.8382769Z Updating files:   5% (16/312)
+2026-12-29T13:02:29.8385216Z Updating files:   6% (19/312)
+2026-12-29T13:02:29.8391131Z Updating files:   7% (22/312)
+2026-12-29T13:02:29.8401116Z Updating files:   8% (25/312)
+2026-12-29T13:02:29.8402629Z Updating files:   9% (29/312)
+2026-12-29T13:02:29.8405588Z Updating files:  10% (32/312)
+2026-12-29T13:02:29.8408379Z Updating files:  11% (35/312)
+2026-12-29T13:02:29.8411088Z Updating files:  12% (38/312)
+2026-12-29T13:02:29.8414859Z Updating files:  13% (41/312)
+2026-12-29T13:02:29.8420208Z Updating files:  14% (44/312)
+2026-12-29T13:02:29.8422283Z Updating files:  15% (47/312)
+2026-12-29T13:02:29.8427361Z Updating files:  16% (50/312)
+2026-12-29T13:02:29.8429321Z Updating files:  17% (54/312)
+2026-12-29T13:02:29.8431712Z Updating files:  18% (57/312)
+2026-12-29T13:02:29.8434682Z Updating files:  19% (60/312)
+2026-12-29T13:02:29.8437670Z Updating files:  20% (63/312)
+2026-12-29T13:02:29.8441715Z Updating files:  21% (66/312)
+2026-12-29T13:02:29.8445365Z Updating files:  22% (69/312)
+2026-12-29T13:02:29.8447914Z Updating files:  23% (72/312)
+2026-12-29T13:02:29.8452441Z Updating files:  24% (75/312)
+2026-12-29T13:02:29.8457258Z Updating files:  25% (78/312)
+2026-12-29T13:02:29.8460745Z Updating files:  26% (82/312)
+2026-12-29T13:02:29.8463611Z Updating files:  27% (85/312)
+2026-12-29T13:02:29.8467147Z Updating files:  28% (88/312)
+2026-12-29T13:02:29.8469960Z Updating files:  29% (91/312)
+2026-12-29T13:02:29.8473392Z Updating files:  30% (94/312)
+2026-12-29T13:02:29.8475927Z Updating files:  31% (97/312)
+2026-12-29T13:02:29.8479036Z Updating files:  32% (100/312)
+2026-12-29T13:02:29.8481065Z Updating files:  33% (103/312)
+2026-12-29T13:02:29.8482030Z Updating files:  34% (107/312)
+2026-12-29T13:02:29.8482997Z Updating files:  35% (110/312)
+2026-12-29T13:02:29.8484098Z Updating files:  36% (113/312)
+2026-12-29T13:02:29.8485035Z Updating files:  37% (116/312)
+2026-12-29T13:02:29.8486025Z Updating files:  38% (119/312)
+2026-12-29T13:02:29.8487120Z Updating files:  39% (122/312)
+2026-12-29T13:02:29.8488886Z Updating files:  40% (125/312)
+2026-12-29T13:02:29.8490210Z Updating files:  41% (128/312)
+2026-12-29T13:02:29.8491202Z Updating files:  42% (132/312)
+2026-12-29T13:02:29.8492234Z Updating files:  43% (135/312)
+2026-12-29T13:02:29.8493258Z Updating files:  44% (138/312)
+2026-12-29T13:02:29.8494279Z Updating files:  45% (141/312)
+2026-12-29T13:02:29.8495677Z Updating files:  46% (144/312)
+2026-12-29T13:02:29.8506473Z Updating files:  47% (147/312)
+2026-12-29T13:02:29.8509416Z Updating files:  48% (150/312)
+2026-12-29T13:02:29.8514284Z Updating files:  49% (153/312)
+2026-12-29T13:02:29.8531908Z Updating files:  50% (156/312)
+2026-12-29T13:02:29.8534828Z Updating files:  51% (160/312)
+2026-12-29T13:02:29.8539627Z Updating files:  52% (163/312)
+2026-12-29T13:02:29.8543369Z Updating files:  53% (166/312)
+2026-12-29T13:02:29.8557323Z Updating files:  54% (169/312)
+2026-12-29T13:02:29.8566013Z Updating files:  55% (172/312)
+2026-12-29T13:02:29.8569710Z Updating files:  56% (175/312)
+2026-12-29T13:02:29.8573160Z Updating files:  57% (178/312)
+2026-12-29T13:02:29.8577260Z Updating files:  58% (181/312)
+2026-12-29T13:02:29.8582203Z Updating files:  59% (185/312)
+2026-12-29T13:02:29.8586050Z Updating files:  60% (188/312)
+2026-12-29T13:02:29.8589741Z Updating files:  61% (191/312)
+2026-12-29T13:02:29.8596360Z Updating files:  62% (194/312)
+2026-12-29T13:02:29.8611230Z Updating files:  63% (197/312)
+2026-12-29T13:02:29.8615324Z Updating files:  64% (200/312)
+2026-12-29T13:02:29.8618171Z Updating files:  65% (203/312)
+2026-12-29T13:02:29.8621236Z Updating files:  66% (206/312)
+2026-12-29T13:02:29.8623981Z Updating files:  67% (210/312)
+2026-12-29T13:02:29.8626319Z Updating files:  68% (213/312)
+2026-12-29T13:02:29.8628707Z Updating files:  69% (216/312)
+2026-12-29T13:02:29.8631180Z Updating files:  70% (219/312)
+2026-12-29T13:02:29.8632225Z Updating files:  71% (222/312)
+2026-12-29T13:02:29.8636273Z Updating files:  72% (225/312)
+2026-12-29T13:02:29.8640434Z Updating files:  73% (228/312)
+2026-12-29T13:02:29.8640976Z Updating files:  74% (231/312)
+2026-12-29T13:02:29.8644329Z Updating files:  75% (234/312)
+2026-12-29T13:02:29.8646359Z Updating files:  76% (238/312)
+2026-12-29T13:02:29.8647764Z Updating files:  77% (241/312)
+2026-12-29T13:02:29.8649061Z Updating files:  78% (244/312)
+2026-12-29T13:02:29.8649695Z Updating files:  79% (247/312)
+2026-12-29T13:02:29.8650565Z Updating files:  80% (250/312)
+2026-12-29T13:02:29.8651529Z Updating files:  81% (253/312)
+2026-12-29T13:02:29.8653119Z Updating files:  82% (256/312)
+2026-12-29T13:02:29.8654964Z Updating files:  83% (259/312)
+2026-12-29T13:02:29.8657068Z Updating files:  84% (263/312)
+2026-12-29T13:02:29.8658469Z Updating files:  85% (266/312)
+2026-12-29T13:02:29.8664716Z Updating files:  86% (269/312)
+2026-12-29T13:02:29.8665292Z Updating files:  87% (272/312)
+2026-12-29T13:02:29.8665649Z Updating files:  88% (275/312)
+2026-12-29T13:02:29.8665986Z Updating files:  89% (278/312)
+2026-12-29T13:02:29.8666332Z Updating files:  90% (281/312)
+2026-12-29T13:02:29.8673089Z Updating files:  91% (284/312)
+2026-12-29T13:02:29.8674801Z Updating files:  92% (288/312)
+2026-12-29T13:02:29.8687505Z Updating files:  93% (291/312)
+2026-12-29T13:02:29.8688809Z Updating files:  94% (294/312)
+2026-12-29T13:02:29.8690218Z Updating files:  95% (297/312)
+2026-12-29T13:02:29.8691371Z Updating files:  96% (300/312)
+2026-12-29T13:02:29.8693611Z Updating files:  97% (303/312)
+2026-12-29T13:02:29.8695497Z Updating files:  98% (306/312)
+2026-12-29T13:02:29.8698265Z Updating files:  99% (309/312)
+2026-12-29T13:02:29.8699168Z Updating files: 100% (312/312)
+2026-12-29T13:02:29.8699616Z Updating files: 100% (312/312), done.
+2026-12-29T13:02:29.9049891Z Note: switching to '1677563f73bcd3f059320b8515bdfe245775f1c9'.
+2026-12-29T13:02:29.9050193Z 
+2026-12-29T13:02:29.9050391Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T13:02:29.9050822Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T13:02:29.9051228Z state without impacting any branches by switching back to a branch.
+2026-12-29T13:02:29.9051456Z 
+2026-12-29T13:02:29.9051637Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T13:02:29.9052032Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T13:02:29.9052240Z 
+2026-12-29T13:02:29.9052347Z   git switch -c <new-branch-name>
+2026-12-29T13:02:29.9052499Z 
+2026-12-29T13:02:29.9052606Z Or undo this operation with:
+2026-12-29T13:02:29.9052746Z 
+2026-12-29T13:02:29.9052836Z   git switch -
+2026-12-29T13:02:29.9052949Z 
+2026-12-29T13:02:29.9053173Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T13:02:29.9053862Z 
+2026-12-29T13:02:29.9054100Z HEAD is now at 1677563 Activate authorized exact U13 final four map leaves only
+2026-12-29T13:02:29.9075026Z ##[endgroup]
+2026-12-29T13:02:29.9126404Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T13:02:29.9163227Z 1677563f73bcd3f059320b8515bdfe245775f1c9
+2026-12-29T13:02:29.9173349Z ##[group]Removing auth
+2026-12-29T13:02:29.9174007Z Removing SSH command configuration
+2026-12-29T13:02:29.9256732Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:29.9258639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:29.9523310Z Removing HTTP extra header
+2026-12-29T13:02:29.9527496Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:29.9573681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:29.9858075Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:29.9861649Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:29.9900947Z includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git.path
+2026-12-29T13:02:29.9901532Z includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git/worktrees/*.path
+2026-12-29T13:02:29.9901961Z includeif.gitdir:/github/workspace/scope-pack/.git.path
+2026-12-29T13:02:29.9902362Z includeif.gitdir:/github/workspace/scope-pack/.git/worktrees/*.path
+2026-12-29T13:02:29.9910621Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git.path
+2026-12-29T13:02:29.9947109Z /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:29.9953194Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git.path /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:29.9998840Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git/worktrees/*.path
+2026-12-29T13:02:30.0031279Z /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0040178Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/scope-pack/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0092933Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/scope-pack/.git.path
+2026-12-29T13:02:30.0127066Z /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0133229Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/scope-pack/.git.path /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0200258Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/scope-pack/.git/worktrees/*.path
+2026-12-29T13:02:30.0235514Z /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0242689Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/scope-pack/.git/worktrees/*.path /github/runner_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config
+2026-12-29T13:02:30.0286813Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:30.0569971Z Removing credentials config '/home/runner/work/_temp/git-credentials-795435b0-bd0d-452d-a716-e6c9e0e7fd5d.config'
+2026-12-29T13:02:30.0580482Z ##[endgroup]
+2026-12-29T13:02:30.0816717Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-29T13:02:30.0817063Z with:
+2026-12-29T13:02:30.0817295Z   ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+2026-12-29T13:02:30.0817557Z   path: offline-pack
+2026-12-29T13:02:30.0817815Z   sparse-checkout: checkpoints/q7-c4-42222-recovery
+2026-12-29T13:02:30.0818088Z   fetch-depth: 1
+2026-12-29T13:02:30.0818312Z   persist-credentials: false
+2026-12-29T13:02:30.0818562Z   repository: patriciomvera/snake_box
+2026-12-29T13:02:30.0820469Z   token: ***
+2026-12-29T13:02:30.0820675Z   ssh-strict: true
+2026-12-29T13:02:30.0820882Z   ssh-user: git
+2026-12-29T13:02:30.0821085Z   clean: true
+2026-12-29T13:02:30.0821303Z   sparse-checkout-cone-mode: true
+2026-12-29T13:02:30.0821546Z   fetch-tags: false
+2026-12-29T13:02:30.0821761Z   show-progress: true
+2026-12-29T13:02:30.0821972Z   lfs: false
+2026-12-29T13:02:30.0822174Z   submodules: false
+2026-12-29T13:02:30.0822415Z   set-safe-directory: true
+2026-12-29T13:02:30.0822697Z   allow-unsafe-pr-checkout: false
+2026-12-29T13:02:30.0822939Z ##[endgroup]
+2026-12-29T13:02:30.1454659Z Syncing repository: patriciomvera/snake_box
+2026-12-29T13:02:30.1463576Z ##[group]Getting Git version info
+2026-12-29T13:02:30.1464389Z Working directory is '/home/runner/work/snake_box/snake_box/offline-pack'
+2026-12-29T13:02:30.1492154Z [command]/usr/bin/git version
+2026-12-29T13:02:30.1532441Z git version 2.56.1
+2026-12-29T13:02:30.1556912Z ##[endgroup]
+2026-12-29T13:02:30.1561025Z Temporarily overriding HOME='/home/runner/work/_temp/321f2f29-82fb-456e-8aa0-48e10278faf7' before making global git config changes
+2026-12-29T13:02:30.1561971Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:02:30.1565576Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/offline-pack
+2026-12-29T13:02:30.1610570Z ##[group]Determining repository object format
+2026-12-29T13:02:30.1613335Z ##[endgroup]
+2026-12-29T13:02:30.1614421Z ##[group]Initializing the repository
+2026-12-29T13:02:30.1618937Z [command]/usr/bin/git init /home/runner/work/snake_box/snake_box/offline-pack
+2026-12-29T13:02:30.1734590Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T13:02:30.1735567Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T13:02:30.1736088Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T13:02:30.1736436Z hint: call:
+2026-12-29T13:02:30.1736672Z hint:
+2026-12-29T13:02:30.1737083Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T13:02:30.1737428Z hint:
+2026-12-29T13:02:30.1737791Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T13:02:30.1738491Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T13:02:30.1739035Z hint:
+2026-12-29T13:02:30.1739370Z hint: 	git branch -m <name>
+2026-12-29T13:02:30.1739817Z hint:
+2026-12-29T13:02:30.1740324Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T13:02:30.1741130Z Initialized empty Git repository in /home/runner/work/snake_box/snake_box/offline-pack/.git/
+2026-12-29T13:02:30.1746312Z [command]/usr/bin/git remote add origin https://github.com/patriciomvera/snake_box
+2026-12-29T13:02:30.1791033Z ##[endgroup]
+2026-12-29T13:02:30.1791487Z ##[group]Disabling automatic garbage collection
+2026-12-29T13:02:30.1796594Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T13:02:30.1839127Z ##[endgroup]
+2026-12-29T13:02:30.1839794Z ##[group]Setting up auth
+2026-12-29T13:02:30.1840288Z Removing SSH command configuration
+2026-12-29T13:02:30.1845228Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:30.1889392Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:30.2135831Z Removing HTTP extra header
+2026-12-29T13:02:30.2143309Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:30.2195422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:30.2422159Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:30.2430584Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:30.2481243Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:30.2710974Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T13:02:30.2764972Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git.path /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:30.2811348Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:30.2858340Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/offline-pack/.git.path /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:30.2905606Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/offline-pack/.git/worktrees/*.path /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:30.2947697Z ##[endgroup]
+2026-12-29T13:02:30.2948272Z ##[group]Fetching the repository
+2026-12-29T13:02:30.2956457Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+2026-12-29T13:02:31.0609079Z From https://github.com/patriciomvera/snake_box
+2026-12-29T13:02:31.0609696Z  * branch            618dd9f339fd497b0e42d5f1ad7c861c523f9081 -> FETCH_HEAD
+2026-12-29T13:02:31.0619353Z [command]/usr/bin/git rev-parse --verify --quiet 618dd9f339fd497b0e42d5f1ad7c861c523f9081^{object}
+2026-12-29T13:02:31.0657365Z 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+2026-12-29T13:02:31.0661566Z ##[endgroup]
+2026-12-29T13:02:31.0661995Z ##[group]Determining the checkout info
+2026-12-29T13:02:31.0662910Z ##[endgroup]
+2026-12-29T13:02:31.0663251Z ##[group]Setting up sparse checkout
+2026-12-29T13:02:31.0667584Z [command]/usr/bin/git sparse-checkout set checkpoints/q7-c4-42222-recovery
+2026-12-29T13:02:31.0715585Z ##[endgroup]
+2026-12-29T13:02:31.0715939Z ##[group]Checking out the ref
+2026-12-29T13:02:31.0719429Z [command]/usr/bin/git checkout --progress --force 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+2026-12-29T13:02:32.5803829Z Updating files:   0% (1/124)
+2026-12-29T13:02:32.5804186Z Updating files:   1% (2/124)
+2026-12-29T13:02:32.5804427Z Updating files:   2% (3/124)
+2026-12-29T13:02:32.5804652Z Updating files:   3% (4/124)
+2026-12-29T13:02:32.5804874Z Updating files:   4% (5/124)
+2026-12-29T13:02:32.5805155Z Updating files:   5% (7/124)
+2026-12-29T13:02:32.5805380Z Updating files:   6% (8/124)
+2026-12-29T13:02:32.5806353Z Updating files:   7% (9/124)
+2026-12-29T13:02:32.5807684Z Updating files:   8% (10/124)
+2026-12-29T13:02:32.5808081Z Updating files:   9% (12/124)
+2026-12-29T13:02:32.5808561Z Updating files:  10% (13/124)
+2026-12-29T13:02:32.5809320Z Updating files:  11% (14/124)
+2026-12-29T13:02:32.5855769Z Updating files:  12% (15/124)
+2026-12-29T13:02:32.5876185Z Updating files:  13% (17/124)
+2026-12-29T13:02:32.5897223Z Updating files:  14% (18/124)
+2026-12-29T13:02:32.5918320Z Updating files:  15% (19/124)
+2026-12-29T13:02:32.5961436Z Updating files:  16% (20/124)
+2026-12-29T13:02:32.5983344Z Updating files:  17% (22/124)
+2026-12-29T13:02:32.5997723Z Updating files:  18% (23/124)
+2026-12-29T13:02:32.5999176Z Updating files:  19% (24/124)
+2026-12-29T13:02:32.6094934Z Updating files:  20% (25/124)
+2026-12-29T13:02:32.6095419Z Updating files:  21% (27/124)
+2026-12-29T13:02:32.6096556Z Updating files:  22% (28/124)
+2026-12-29T13:02:32.6098454Z Updating files:  23% (29/124)
+2026-12-29T13:02:32.6104611Z Updating files:  24% (30/124)
+2026-12-29T13:02:32.6105070Z Updating files:  25% (31/124)
+2026-12-29T13:02:32.6105348Z Updating files:  26% (33/124)
+2026-12-29T13:02:32.6105592Z Updating files:  27% (34/124)
+2026-12-29T13:02:32.6105824Z Updating files:  28% (35/124)
+2026-12-29T13:02:32.6111725Z Updating files:  29% (36/124)
+2026-12-29T13:02:32.6114713Z Updating files:  30% (38/124)
+2026-12-29T13:02:32.6115035Z Updating files:  31% (39/124)
+2026-12-29T13:02:32.6115267Z Updating files:  32% (40/124)
+2026-12-29T13:02:32.6115538Z Updating files:  33% (41/124)
+2026-12-29T13:02:32.6117121Z Updating files:  34% (43/124)
+2026-12-29T13:02:32.6117422Z Updating files:  35% (44/124)
+2026-12-29T13:02:32.6133155Z Updating files:  36% (45/124)
+2026-12-29T13:02:32.6158700Z Updating files:  37% (46/124)
+2026-12-29T13:02:32.6168825Z Updating files:  38% (48/124)
+2026-12-29T13:02:32.6177941Z Updating files:  39% (49/124)
+2026-12-29T13:02:32.6186636Z Updating files:  40% (50/124)
+2026-12-29T13:02:32.6202098Z Updating files:  41% (51/124)
+2026-12-29T13:02:32.6213110Z Updating files:  42% (53/124)
+2026-12-29T13:02:32.6225560Z Updating files:  43% (54/124)
+2026-12-29T13:02:32.6232041Z Updating files:  44% (55/124)
+2026-12-29T13:02:32.6254687Z Updating files:  45% (56/124)
+2026-12-29T13:02:32.6266361Z Updating files:  46% (58/124)
+2026-12-29T13:02:32.6278177Z Updating files:  47% (59/124)
+2026-12-29T13:02:32.6293037Z Updating files:  48% (60/124)
+2026-12-29T13:02:32.6307129Z Updating files:  49% (61/124)
+2026-12-29T13:02:32.6323387Z Updating files:  50% (62/124)
+2026-12-29T13:02:32.6337633Z Updating files:  51% (64/124)
+2026-12-29T13:02:32.6351961Z Updating files:  52% (65/124)
+2026-12-29T13:02:32.6365031Z Updating files:  53% (66/124)
+2026-12-29T13:02:32.6385506Z Updating files:  54% (67/124)
+2026-12-29T13:02:32.6400054Z Updating files:  55% (69/124)
+2026-12-29T13:02:32.6410390Z Updating files:  56% (70/124)
+2026-12-29T13:02:32.6421226Z Updating files:  57% (71/124)
+2026-12-29T13:02:32.6442233Z Updating files:  58% (72/124)
+2026-12-29T13:02:32.6450996Z Updating files:  59% (74/124)
+2026-12-29T13:02:32.6452291Z Updating files:  60% (75/124)
+2026-12-29T13:02:32.6453026Z Updating files:  61% (76/124)
+2026-12-29T13:02:32.6453342Z Updating files:  62% (77/124)
+2026-12-29T13:02:32.6453593Z Updating files:  63% (79/124)
+2026-12-29T13:02:32.6454295Z Updating files:  64% (80/124)
+2026-12-29T13:02:32.6454558Z Updating files:  65% (81/124)
+2026-12-29T13:02:32.6455263Z Updating files:  66% (82/124)
+2026-12-29T13:02:32.6455494Z Updating files:  67% (84/124)
+2026-12-29T13:02:32.6455847Z Updating files:  68% (85/124)
+2026-12-29T13:02:32.6456086Z Updating files:  69% (86/124)
+2026-12-29T13:02:32.6456872Z Updating files:  70% (87/124)
+2026-12-29T13:02:32.6457281Z Updating files:  71% (89/124)
+2026-12-29T13:02:32.6457518Z Updating files:  72% (90/124)
+2026-12-29T13:02:32.6457953Z Updating files:  73% (91/124)
+2026-12-29T13:02:32.6458234Z Updating files:  74% (92/124)
+2026-12-29T13:02:32.6458991Z Updating files:  75% (93/124)
+2026-12-29T13:02:32.6459238Z Updating files:  76% (95/124)
+2026-12-29T13:02:32.6459571Z Updating files:  77% (96/124)
+2026-12-29T13:02:32.6461242Z Updating files:  78% (97/124)
+2026-12-29T13:02:32.6461478Z Updating files:  79% (98/124)
+2026-12-29T13:02:32.6461767Z Updating files:  80% (100/124)
+2026-12-29T13:02:32.6462171Z Updating files:  81% (101/124)
+2026-12-29T13:02:32.6463685Z Updating files:  82% (102/124)
+2026-12-29T13:02:32.6464043Z Updating files:  83% (103/124)
+2026-12-29T13:02:32.6464567Z Updating files:  84% (105/124)
+2026-12-29T13:02:32.6465040Z Updating files:  85% (106/124)
+2026-12-29T13:02:32.6465415Z Updating files:  86% (107/124)
+2026-12-29T13:02:32.6465911Z Updating files:  87% (108/124)
+2026-12-29T13:02:32.6466316Z Updating files:  88% (110/124)
+2026-12-29T13:02:32.6466638Z Updating files:  89% (111/124)
+2026-12-29T13:02:32.6466977Z Updating files:  90% (112/124)
+2026-12-29T13:02:32.6467671Z Updating files:  91% (113/124)
+2026-12-29T13:02:32.6468091Z Updating files:  92% (115/124)
+2026-12-29T13:02:32.6469973Z Updating files:  93% (116/124)
+2026-12-29T13:02:32.6470399Z Updating files:  94% (117/124)
+2026-12-29T13:02:32.6471115Z Updating files:  95% (118/124)
+2026-12-29T13:02:32.6471938Z Updating files:  96% (120/124)
+2026-12-29T13:02:32.6473233Z Updating files:  97% (121/124)
+2026-12-29T13:02:32.6473467Z Updating files:  98% (122/124)
+2026-12-29T13:02:32.6477817Z Updating files:  99% (123/124)
+2026-12-29T13:02:32.6478403Z Updating files: 100% (124/124)
+2026-12-29T13:02:32.6478671Z Updating files: 100% (124/124), done.
+2026-12-29T13:02:32.6946437Z Note: switching to '618dd9f339fd497b0e42d5f1ad7c861c523f9081'.
+2026-12-29T13:02:32.6946717Z 
+2026-12-29T13:02:32.6946880Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T13:02:32.6947159Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T13:02:32.6947433Z state without impacting any branches by switching back to a branch.
+2026-12-29T13:02:32.6947594Z 
+2026-12-29T13:02:32.6947701Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T13:02:32.6947957Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T13:02:32.6948105Z 
+2026-12-29T13:02:32.6948177Z   git switch -c <new-branch-name>
+2026-12-29T13:02:32.6948280Z 
+2026-12-29T13:02:32.6948347Z Or undo this operation with:
+2026-12-29T13:02:32.6948441Z 
+2026-12-29T13:02:32.6948499Z   git switch -
+2026-12-29T13:02:32.6948569Z 
+2026-12-29T13:02:32.6948694Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T13:02:32.6948884Z 
+2026-12-29T13:02:32.6949051Z HEAD is now at 618dd9f Run only final sixteen C4 gates with original public OMA checkout restored offline
+2026-12-29T13:02:32.6969286Z ##[endgroup]
+2026-12-29T13:02:32.7018607Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T13:02:32.7052683Z 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+2026-12-29T13:02:32.7061791Z ##[group]Removing auth
+2026-12-29T13:02:32.7062046Z Removing SSH command configuration
+2026-12-29T13:02:32.7064755Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:32.7104625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:32.7403267Z Removing HTTP extra header
+2026-12-29T13:02:32.7407412Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:32.7450500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:32.7741344Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:32.7745411Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:32.7780895Z includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git.path
+2026-12-29T13:02:32.7781441Z includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git/worktrees/*.path
+2026-12-29T13:02:32.7781837Z includeif.gitdir:/github/workspace/offline-pack/.git.path
+2026-12-29T13:02:32.7782100Z includeif.gitdir:/github/workspace/offline-pack/.git/worktrees/*.path
+2026-12-29T13:02:32.7788925Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git.path
+2026-12-29T13:02:32.7822349Z /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.7832502Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git.path /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.7943449Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git/worktrees/*.path
+2026-12-29T13:02:32.7978644Z /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.7986773Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/offline-pack/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.8031653Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/offline-pack/.git.path
+2026-12-29T13:02:32.8076376Z /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.8077936Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/offline-pack/.git.path /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.8130854Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/offline-pack/.git/worktrees/*.path
+2026-12-29T13:02:32.8166018Z /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.8173684Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/offline-pack/.git/worktrees/*.path /github/runner_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config
+2026-12-29T13:02:32.8219888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:32.8531266Z Removing credentials config '/home/runner/work/_temp/git-credentials-13793ce6-0d95-4833-ac92-eb8144a9680c.config'
+2026-12-29T13:02:32.8552750Z ##[endgroup]
+2026-12-29T13:02:32.8719164Z ##[group]Run set -euo pipefail
+2026-12-29T13:02:32.8719436Z [36;1mset -euo pipefail[0m
+2026-12-29T13:02:32.8719843Z [36;1mS="$PWD/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps"[0m
+2026-12-29T13:02:32.8720283Z [36;1mtest "$(git -C scope-pack rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-29T13:02:32.8720600Z [36;1mtest "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081[0m
+2026-12-29T13:02:32.8721089Z [36;1mprintf '%s  %s\n' 'a977f03448eeea083974102ff778696c1fdd7f80bbf0b0e6c2821e4ffaff79a6' "$S/run-sixth-left-origin-final4-maps.sh"|sha256sum -c -[0m
+2026-12-29T13:02:32.8721637Z [36;1mprintf '%s  %s\n' '4c850ce52c6eb182f9683721951adf10fa6fbaa1f57ad9ef19bf0e33734726a4' "$S/pkg/PILOT-SCOPE.json"|sha256sum -c -[0m
+2026-12-29T13:02:32.8722036Z [36;1mPKG="$S/pkg"; RUN="$RUNNER_TEMP/u13-lean-run"; OMA="$RUNNER_TEMP/u13-oma"[0m
+2026-12-29T13:02:32.8722335Z [36;1mecho "PKG=$PKG" >> "$GITHUB_ENV"[0m
+2026-12-29T13:02:32.8722515Z [36;1mecho "RUN=$RUN" >> "$GITHUB_ENV"[0m
+2026-12-29T13:02:32.8722683Z [36;1mecho "OMA=$OMA" >> "$GITHUB_ENV"[0m
+2026-12-29T13:02:32.8722845Z [36;1mecho "S=$S" >> "$GITHUB_ENV"[0m
+2026-12-29T13:02:32.8723033Z [36;1m(cd "$PKG" && sha256sum --quiet -c SHA256SUMS)[0m
+2026-12-29T13:02:32.8723222Z [36;1mpython3 -I - "$PKG" <<'PY'[0m
+2026-12-29T13:02:32.8723413Z [36;1mimport json,hashlib,pathlib,subprocess,sys[0m
+2026-12-29T13:02:32.8723678Z [36;1mp=pathlib.Path(sys.argv[1]); m=json.loads((p/'PILOT-SCOPE.json').read_bytes())[0m
+2026-12-29T13:02:32.8724334Z [36;1massert m['selector']==[f'sixth_map{i}' for i in range(1,5)] and all(len(m['cases'][k]['inputs'])==16 for k in m['selector'])[0m
+2026-12-29T13:02:32.8724641Z [36;1mfor rel,pin in m['pins'].items():[0m
+2026-12-29T13:02:32.8724808Z [36;1m    f=p/rel[0m
+2026-12-29T13:02:32.8725058Z [36;1m    assert hashlib.sha256(f.read_bytes()).hexdigest()==pin['sha'] and f.stat().st_size==pin['bytes'][0m
+2026-12-29T13:02:32.8725696Z [36;1m    assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin['blob'][0m
+2026-12-29T13:02:32.8725990Z [36;1mprint('EXACT_PINNED_MIDPOINTS',m['selector'])[0m
+2026-12-29T13:02:32.8726166Z [36;1mPY[0m
+2026-12-29T13:02:32.8726331Z [36;1mV="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"[0m
+2026-12-29T13:02:32.8726704Z [36;1mprintf '%s  %s\n' 'bd4e11b172398ea7ae52620d2c4db2ad4fd448ea21c506d76672a63f142738fc' "$V/prepare-oma-offline.sh"|sha256sum -c -[0m
+2026-12-29T13:02:32.8727206Z [36;1mbash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata"|tee "$RUNNER_TEMP/u13-offline.log"[0m
+2026-12-29T13:02:32.8727673Z [36;1mPLAN_ONLY=1 bash "$S/run-sixth-left-origin-final4-maps.sh" "$PKG" "$RUNNER_TEMP/u13-dry-plan" "$OMA" "shard2"[0m
+2026-12-29T13:02:32.8728349Z [36;1mcurl -q --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"[0m
+2026-12-29T13:02:32.8728884Z [36;1mtar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init[0m
+2026-12-29T13:02:32.8729171Z [36;1m"$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none[0m
+2026-12-29T13:02:32.8729416Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-29T13:02:32.8729644Z [36;1m"$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-29T13:02:32.8729928Z [36;1mexport PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1[0m
+2026-12-29T13:02:32.8730201Z [36;1mbash -n "$S/run-sixth-left-origin-final4-maps.sh"[0m
+2026-12-29T13:02:32.8730401Z [36;1mwhile IFS= read -r key; do[0m
+2026-12-29T13:02:32.8730568Z [36;1m  DRY="$RUNNER_TEMP/u13-dry-$key"[0m
+2026-12-29T13:02:32.8730735Z [36;1m  cp -a "$OMA" "$DRY"[0m
+2026-12-29T13:02:32.8730957Z [36;1m  python3 -B "$PKG/validate.py" "$DRY" "$RUNNER_TEMP/u13-dry-tests-$key" "$key"[0m
+2026-12-29T13:02:32.8731376Z [36;1mdone < "$RUNNER_TEMP/u13-dry-plan/keys.txt"[0m
+2026-12-29T13:02:32.8731578Z [36;1mecho VERIFIED_ALL_SELECTED_LINT_AND_ORDER[0m
+2026-12-29T13:02:32.8774674Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T13:02:32.8774916Z ##[endgroup]
+2026-12-29T13:02:32.8908878Z /home/runner/work/snake_box/snake_box/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps/run-sixth-left-origin-final4-maps.sh: OK
+2026-12-29T13:02:32.8924930Z /home/runner/work/snake_box/snake_box/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps/pkg/PILOT-SCOPE.json: OK
+2026-12-29T13:02:33.3097040Z Traceback (most recent call last):
+2026-12-29T13:02:33.3097401Z   File "<stdin>", line 6, in <module>
+2026-12-29T13:02:33.3097577Z AssertionError
+2026-12-29T13:02:33.3354528Z ##[error]Process completed with exit code 1.
+2026-12-29T13:02:33.3444295Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-29T13:02:33.3444551Z with:
+2026-12-29T13:02:33.3444739Z   name: u20a13-sixth-left-origin-final4-maps-52526292538-1-shard2
+2026-12-29T13:02:33.3444960Z   retention-days: 30
+2026-12-29T13:02:33.3445098Z   if-no-files-found: warn
+2026-12-29T13:02:33.3446182Z   path: /home/runner/work/_temp/u13-offline.log
+/home/runner/work/_temp/u13-lean-run/*.log
+/home/runner/work/_temp/u13-lean-run/keys.txt
+/home/runner/work/_temp/u13-lean-run/receipts/*/*.log
+/home/runner/work/_temp/u13-lean-run/receipts/*/metrics.txt
+/home/runner/work/_temp/u13-lean-run/receipts/*/verdict.json
+/home/runner/work/_temp/u13-lean-run/receipts/*/checked.sha256
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/*.json
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/identifier
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/candidate
+
+2026-12-29T13:02:33.3447275Z   compression-level: 6
+2026-12-29T13:02:33.3447588Z   overwrite: false
+2026-12-29T13:02:33.3447719Z   include-hidden-files: false
+2026-12-29T13:02:33.3447863Z   archive: true
+2026-12-29T13:02:33.3447986Z env:
+2026-12-29T13:02:33.3448381Z   PKG: /home/runner/work/snake_box/snake_box/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps/pkg
+2026-12-29T13:02:33.3448816Z   RUN: /home/runner/work/_temp/u13-lean-run
+2026-12-29T13:02:33.3448987Z   OMA: /home/runner/work/_temp/u13-oma
+2026-12-29T13:02:33.3449395Z   S: /home/runner/work/snake_box/snake_box/scope-pack/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-left-origin-final4-maps
+2026-12-29T13:02:33.3449795Z ##[endgroup]
+2026-12-29T13:02:33.4545999Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-29T13:02:33.4547395Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2026-12-29T13:02:33.4564666Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/u13-offline.log
+/home/runner/work/_temp/u13-lean-run/*.log
+/home/runner/work/_temp/u13-lean-run/keys.txt
+/home/runner/work/_temp/u13-lean-run/receipts/*/*.log
+/home/runner/work/_temp/u13-lean-run/receipts/*/metrics.txt
+/home/runner/work/_temp/u13-lean-run/receipts/*/verdict.json
+/home/runner/work/_temp/u13-lean-run/receipts/*/checked.sha256
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/*.json
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/identifier
+/home/runner/work/_temp/u13-lean-run/receipts/*/tests/candidate. No artifacts will be uploaded.
+2026-12-29T13:02:33.4744839Z Post job cleanup.
+2026-12-29T13:02:33.5433843Z [command]/usr/bin/git version
+2026-12-29T13:02:33.5475084Z git version 2.56.1
+2026-12-29T13:02:33.5504975Z Temporarily overriding HOME='/home/runner/work/_temp/9f1144ab-79dd-4a1f-a0f9-e561f968db35' before making global git config changes
+2026-12-29T13:02:33.5506046Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:02:33.5509620Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/offline-pack
+2026-12-29T13:02:33.5549640Z Removing SSH command configuration
+2026-12-29T13:02:33.5555921Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:33.5594470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:33.5930566Z Removing HTTP extra header
+2026-12-29T13:02:33.5936523Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:33.5980192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:33.6300460Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:33.6307220Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:33.6355216Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:33.6830209Z Post job cleanup.
+2026-12-29T13:02:33.7531244Z [command]/usr/bin/git version
+2026-12-29T13:02:33.7575259Z git version 2.56.1
+2026-12-29T13:02:33.7610500Z Temporarily overriding HOME='/home/runner/work/_temp/d8acc832-ca6f-4d49-92a3-52d33fcf672b' before making global git config changes
+2026-12-29T13:02:33.7631989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T13:02:33.7633049Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/scope-pack
+2026-12-29T13:02:33.7671648Z Removing SSH command configuration
+2026-12-29T13:02:33.7680353Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T13:02:33.7745537Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T13:02:33.8074309Z Removing HTTP extra header
+2026-12-29T13:02:33.8079537Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T13:02:33.8137418Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T13:02:33.8436440Z Removing includeIf entries pointing to credentials config files
+2026-12-29T13:02:33.8442182Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T13:02:33.8487853Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T13:02:33.8940983Z Cleaning up orphan processes
