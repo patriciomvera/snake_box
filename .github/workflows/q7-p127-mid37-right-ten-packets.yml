@@ -1,0 +1,55 @@
+name: Q7 P127 mid37-right exact ten bounded packet proofs
+on:
+  push:
+    branches: [checkpoint/c5-p127-mid37-right-ten-packets]
+    paths: [".github/workflows/q7-p127-mid37-right-ten-packets.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: ["p127Mid37RightA","p127Mid37RightB","p127Mid37RightC"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 781a21697f5b1011caa3e9d7010945395a892f03
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^p127Mid37Right[A-C]$ ]]
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/ade7c117ff8e57b9ee66025f740661cee1d295e6/verify-p127-mid37-right-packets-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo '529747596dd959fa71ef3463e2c23af54ca1d469b67662506ee3035d66fff0e2  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/P127-MID37-RIGHT-PACKETS-SHA256SUMS
+            source-pack/cases-p127-mid37-right-packets.json
