@@ -1,0 +1,82 @@
+name: Q7 C4 odd 422412 whole1044 exact sole
+on:
+  push:
+    branches: [checkpoint/q7-c4-422412-whole1044-sole-provider]
+    paths: [".github/workflows/q7-c4-422412-whole1044-sole.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-parent:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c981c133f43007ecc7dd394591e92894ac145b6d
+          path: source
+          sparse-checkout: checkpoints/q7-c4-4224124421111-whole130
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7adccee426628be566384a028571b0442bf3e1d3
+          path: transport
+          sparse-checkout: checkpoints/q7-c4-4224124421111-whole130/whole1044-transport
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - name: Exact 1043 raw source and provider dry plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$PWD/transport/checkpoints/q7-c4-4224124421111-whole130/whole1044-transport"
+          MAT="$T/materialize-1044-sole.py"
+          echo "c9f30ba1449ea43b268e9da0460ddc84d6d62367aa8d071979f4a0aadb7b27fb  $MAT" | sha256sum -c -
+          P="$PWD/source/checkpoints/q7-c4-4224124421111-whole130"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/whole1044-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/whole1044-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" source "$T" "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize.log"
+          echo "58cc4bd62bbffaad25e7f6f26647b27011e978a53bc54f3ac92065a8c34c0225  $PKG/SHA256SUMS" | sha256sum -c -
+          GROUP=a PLAN_ONLY=1 bash "$PKG/run-sole.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(cat "$RUNNER_TEMP/plan.log")" = odd4_delivery422412
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 105
+        env:
+          GROUP: a
+        run: bash "$PKG/run-sole.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw success and failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: c4-422412-whole1044-sole-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/whole1044-package/AUDIT-1043.json
+            ${{ runner.temp }}/whole1044-run/*.log
+            ${{ runner.temp }}/whole1044-run/keys.txt
+            ${{ runner.temp }}/whole1044-run/receipts/*/*.log
+            ${{ runner.temp }}/whole1044-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/whole1044-run/receipts/*/verdict.json
+            ${{ runner.temp }}/whole1044-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/whole1044-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/whole1044-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/whole1044-run/receipts/*/tests/candidate
