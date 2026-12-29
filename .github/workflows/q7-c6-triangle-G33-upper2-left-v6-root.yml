@@ -1,0 +1,41 @@
+name: Q7 C6 G33 upper2-left exact v6 shared catalogue root
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G33-upper2-left-v6-root.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [g33v6_upper2_left_root]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b4fde1d33c2387e70d0b46ccbda5c20f5a5322e5
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G33-upper2-left-v6-root-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G33-upper2-left-v6-root-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 885d3627e54c7db55586a97081e08726261f74670254e755c2de1f41d64b096e
+          test "$(sha256sum run-coherent-gh.sh | cut -d' ' -f1)" = ddf0b01c31a215680a393e221c808899c30f5c0123fea78631ff4b53bbeb0afd
+          python3 -I verify-actual.py .
+          bash run-coherent-gh.sh --plan '${{ matrix.group }}'
+      - name: Exact unchanged official sequential checker
+        env:
+          Q7_RECEIPTS_DIR: ${{ runner.temp }}/q7-c6-receipts
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G33-upper2-left-v6-root-ready/run-coherent-gh.sh' --run '${{ matrix.group }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g33-upper2-left-v6-root-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-receipts/
+          if-no-files-found: warn
+          retention-days: 90
