@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo '3539c41102414e70da52df5222255c657e63d571fdafcb1e1e1c89b68dafbe74  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo 'e4002be7c7cd788ab7f6084c8e840fbda069853e576e5b084f0b2d9b689a5077  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,7 +23,7 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["odd4_delivery422412442"]
+ks=["odd4_delivery42241244"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
@@ -43,7 +43,7 @@ import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);m=json.loads((p/"PILOT-SCOPE.json").read_bytes());s=json.loads((p/"PREREQUISITE-SEAL.json").read_bytes())
 assert s["checker"]==m["checker"] and s["actual_ref"]==m["prior_actual_ref"]
 prior=s["accepted"]
-assert s["count"]==585==len(prior) and set(prior)==set(m["expected_prior"])
+assert s["count"]==592==len(prior) and set(prior)==set(m["expected_prior"])
 import re
 for k,x in prior.items():
  q=m["expected_prior"][k];assert x["source_sha256"]==q["source_sha256"] and x["ordered_chain_digest"]==q["ordered_chain_digest"]
@@ -130,4 +130,4 @@ PY
   fi
   (cd "$run/receipts/$key";sha256sum --quiet -c checked.sha256)
 done < "$run/keys.txt"
-echo "C4_422412442_WHOLE586_EXACT_JOIN_ACTUAL_ACCEPTED"
+echo "C4_42241244_WHOLE593_EXACT_JOIN_ACTUAL_ACCEPTED"
