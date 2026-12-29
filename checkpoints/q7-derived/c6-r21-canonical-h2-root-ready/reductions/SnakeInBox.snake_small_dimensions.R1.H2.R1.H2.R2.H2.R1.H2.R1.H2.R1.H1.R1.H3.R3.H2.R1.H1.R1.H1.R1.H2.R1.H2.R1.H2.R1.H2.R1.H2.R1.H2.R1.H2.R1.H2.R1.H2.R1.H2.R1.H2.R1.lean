@@ -1,0 +1,22 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
+import Mathlib
+
+namespace OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem c6OutRefBank : ∃ b : Nat → Nat, b=(fun i : Nat => let page := i/64
+  let v : Nat := (if page < 3 then (if page < 1 then 0x21e01a406780b7011e0f2406d83a312121c0400482e7021205cc3ba80eb00aa042c00d8155022603c406380dd025e04c42d481ab08f61b9c02b850706e6101c21187f306161ffc04187350f7603cc02187110c92030c19f8429036a0e8409384d70e4e111c840806f0056039c106844d09e60d1c07a8095 else (if page < 2 then 0x202a409681cf02ee03dc0b4810501de21e41e081f1033600440ca88c300760124003802f0096019c06a80a7005a047c03981170132002c0528065018a01ac01b812301a6004c00780d9041609ac03a8159027e18841108181055e06741d2818d0222016c006808700a21014030805d03aa120411181e7 else 0x4ca11640db83bf0572086c0dd815d0bba174427680ed029a0434081806d01f60cbc2da82e5070e052c0f486fb051e098472d81f5008a118c18382190326060c193824504621de400e80c9009a0ef429583db05360334425861f0172068405581390776037c0bc80bb00f6130401980e103ee02440a283c7)) else (if page < 4 then 0x4e60dfc3da812b013e01fc1788119035e112c0df802500a64e64103825d0f3a046c00a8085055201642f9846d05fa09dc24883450196005c045816101a2066409482b702ea018c00181eb046e0e7c15981b300620d540518005006a02fc01f8047024a0204056846f088a0b1c31282b10d7602d41a18093 else (if page < 5 then 0xb9a134c00f851109d23a2404482bb07ca11fc4308377018214241f490f502f641d41d9885706760a140a98077034e083c0508323016201c426e85c70b16123c01085bd06fa136c0148023037206f4027807905960a7c24580bd09ee04d4171832b0682025c0a3831b007a0104046803901ae01f4071816f else 0x4d815f026610fc20583c502da058c19c86430c9e068c3438e6f024209b42dd826902ca017c00c862f01ca069404e875b07720a1c12180af020e03a43a9811504c6009c2718483099e070c22482f7)))
+  (v >>> (15*(i%64))) &&& 32767) := ⟨_,rfl⟩
+def H1 : Prop := ∀ f : Nat → Bool, (∀ i<6469, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6SharedCatalogue) i : Nat).testBit k ∧ f (k/2)=(k%2==0)) → ∀ i<362, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6SharedCatalogue) (6469+i) : Nat).testBit k ∧ f (k/2)=(k%2==0)
+def H2 : Prop := ∀ f : Nat → Bool, (∀ i<14943, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6ProjectedBank) i : Nat).testBit k ∧ f (k/2)=(k%2==0)) → (∀ i<6831, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6SharedCatalogue) i : Nat).testBit k ∧ f (k/2)=(k%2==0)) → ∀ i<16337, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1.c6MidBank) i : Nat).testBit k ∧ f (k/2) = (k%2 == 0)
+theorem main : H1 → H2 → OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 := by
+  intro h1 h2 f ho hp
+  have hn := h1 f hp
+  apply h2 f ho
+  intro i hi
+  by_cases e : i < 6469
+  · exact hp i e
+  · have hh := hn (i-6469) (by omega)
+    rw [show 6469+(i-6469)=i by omega] at hh
+    exact hh
+end OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H3_R3_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
