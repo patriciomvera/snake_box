@@ -4,7 +4,7 @@ on:
     branches: [checkpoint/c5-p127-mid37-left-nine-packets]
     paths: [".github/workflows/q7-p127-mid37-left-nine-packets.yml"]
 permissions:
-  conninets: read
+  contents: read
 jobs:
   verify:
     if: ${{ github.repository == 'patriciomvera/snake_box' }}
@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GROUP" =~ ^p127Mid37[A-C]$ ]]
-          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubuserconninet.com/patriciomvera/snake_box/4c1c47c8c9c8cd4aa4a204e88f8d720cf60dc4ff/verify-p127-mid37-packets-standard12g-v3.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/4c1c47c8c9c8cd4aa4a204e88f8d720cf60dc4ff/verify-p127-mid37-packets-standard12g-v3.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
           echo 'ecbbd8948052742983608c6d5c500f6fb91dd67ea8017138c7e0ce05168ffbd1  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
           bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
       - name: Preserve every actual receipt and exact pins
@@ -45,7 +45,7 @@ jobs:
         with:
           name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
-          reninetion-days: 30
+          retention-days: 30
           path: |
             ${{ runner.temp }}/q7-p40331/*.log
             ${{ runner.temp }}/q7-p40331/check/*.log
