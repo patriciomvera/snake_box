@@ -1,0 +1,79 @@
+name: Q7 ZH5 child36 H2 whole13 first3 genuine path
+on:
+  push:
+    branches: [checkpoint/zh5-child36-h2-first3]
+    paths: [".github/workflows/q7-zh5-child36-H2-first3.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-initial:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GROUP: first
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 65981abc50b744820c2836c3e056044d41b3beec
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-zh5-h1-h2-h4-next-whole52
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact scoped source and offline OMA
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          PKG="$PWD/scope-pack/checkpoints/q7-zh5-h1-h2-h4-next-whole52"
+          RUN="$RUNNER_TEMP/zh5-child36-H2-first3"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          test "$(git -C scope-pack rev-parse HEAD)" = 65981abc50b744820c2836c3e056044d41b3beec
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '383bb71d49030e09f65745d6101562867e9c6cc322224883c6c72bca07e3f013' "$PKG/SHA256SUMS" |sha256sum -c -
+          printf '%s  %s\n' 'f13ad4e0151d5239cb578ca62eecfeadd370a6be60960fa6417e6534d22c77ed' "$PKG/run-first.sh" |sha256sum -c -
+          (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
+          PLAN_ONLY=1 bash "$PKG/run-first.sh" "$PKG" "$RUNNER_TEMP/zh5-dry-plan" "$OMA"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker with failstop and ancestor gates
+        shell: bash
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-first.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw success and failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zh5-child36-H2-first3-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-offline.log
+            ${{ runner.temp }}/zh5-child36-H2-first3/*.log
+            ${{ runner.temp }}/zh5-child36-H2-first3/keys.txt
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/*.log
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/metrics.txt
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/verdict.json
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/checked.sha256
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/tests/*.json
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/tests/identifier
+            ${{ runner.temp }}/zh5-child36-H2-first3/receipts/*/tests/candidate
