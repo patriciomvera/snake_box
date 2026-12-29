@@ -1,0 +1,53 @@
+{
+  "schema": "q7.zh5.h4h1.ten.preflight-failure.v1",
+  "run": 52444273967,
+  "sourceRef": "9e318576a159f521ca0f55a4e7b4fc3d4d3afc9b",
+  "runnerSHA": "a3785fd68e15613d71e1b5ee68e2f919efcb1a309d0445c4529b0b8c188ccb5c",
+  "exactCause": "preflight-only group selector sys.argv[1:] unpacks three path values into two",
+  "noKernelStarted": true,
+  "actualProofs": 0,
+  "failedJobs": [
+    {
+      "job": 162234652872,
+      "error": "Traceback (most recent call last):\n2026-12-29T03:52:27.0471500Z   File \"<stdin>\", line 2, in <module>\n2026-12-29T03:52:27.0471814Z ValueError: too many values to unpack (expected 2)",
+      "begin": false,
+      "offline": true,
+      "exact": true
+    },
+    {
+      "job": 162234653803,
+      "error": "Traceback (most recent call last):\n2026-12-29T03:52:22.1961008Z   File \"<stdin>\", line 2, in <module>\n2026-12-29T03:52:22.1961262Z ValueError: too many values to unpack (expected 2)",
+      "begin": false,
+      "offline": true,
+      "exact": true
+    },
+    {
+      "job": 162234653635,
+      "error": "Traceback (most recent call last):\n2026-12-29T03:52:22.2145436Z   File \"<stdin>\", line 2, in <module>\n2026-12-29T03:52:22.2145933Z ValueError: too many values to unpack (expected 2)",
+      "begin": false,
+      "offline": true,
+      "exact": true
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18113475106,
+      "name": "zh5-h3-h4h1-ten-terminals-52444273967-1-shard3",
+      "size": 365,
+      "digest": "sha256:e65c80b17d2f1e1d2d14629406aafdd71658b4cd6e9d4205b24a97eed169c122"
+    },
+    {
+      "id": 18111653443,
+      "name": "zh5-h3-h4h1-ten-terminals-52444273967-1-shard2",
+      "size": 367,
+      "digest": "sha256:3cd30da86e43c40a8ffcdae0e427f8b50d19b8a62fab004a5f8740fd3dd81d46"
+    },
+    {
+      "id": 18110884240,
+      "name": "zh5-h3-h4h1-ten-terminals-52444273967-1-shard1",
+      "size": 369,
+      "digest": "sha256:5940a767b98840df619eb9a57ba66791e02e21c14d16afaf746fc7ad205f1cdd"
+    }
+  ],
+  "unchangedSources": true
+}
