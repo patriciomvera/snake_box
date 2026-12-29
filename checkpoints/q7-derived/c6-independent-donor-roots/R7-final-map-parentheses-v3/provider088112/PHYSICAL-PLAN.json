@@ -1,0 +1,164 @@
+{
+  "status": "PHYSICAL_PLAN_PASS_STATIC_QA_PASS_CORE_QA_REQUIRED_BEFORE_KERNEL",
+  "groups": {
+    "088": {
+      "caseSHA256": "d843ac86d0497a997db6d682efbd1c87f1bd45239d61f33c7bf57520d7cc74d7",
+      "externalSHA256": "e41190c98cf6a3fcaea6535c1e0939360cc66c092217b842355cee69c607081c",
+      "rawPins": {
+        "ACTUAL-DEPTH4.json": "e2048eee92fa5e65ae73513e6027ba70c37d8868a47a092688e753bbb099cba2",
+        "DEPTH4.zip": "bdbd455fb3d21c8af0dad77cfc1724c88d71bb7ec10ffd98be8ed881cda612ce",
+        "ACTUAL-PREFIX.json": "1bcf62042f9a7a11d3319242116287580b8225046fc07a3440473c0d0ca57130",
+        "PREFIX.zip": "044588af293661dd441a18452a3dd5a6665e08c843247e3c0b49501bfc0ac523"
+      },
+      "targets": {
+        "r7_p088_37": "e89ea627834378968f2df7b40699d14c0bad897c70e7e2f67da85aa62865f7cb",
+        "r7_p088_38": "d3c3a931237695a9037a5dc8fd16699a6c31b9783ae6ae598014fd299859ceca",
+        "r7_p088_39": "580c191ff49cf4c7f3f1175957e2f825670041805f3fc713e8a923099883ec28",
+        "r7_p088_40": "47cbe1600a86ff4cf3718b0e3c92b32bd57ee93700730370ed22642c4de38346"
+      },
+      "count": 4,
+      "strictPrior": 37,
+      "staticQA": {
+        "schema": "indexed-application-qa-v1",
+        "status": "SOURCE_ONLY_STATIC_QA_PASS_NO_LEAN",
+        "files": [
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+            "sha256": "e89ea627834378968f2df7b40699d14c0bad897c70e7e2f67da85aa62865f7cb",
+            "template_occurrences": 1067,
+            "headers": 97
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.lean",
+            "sha256": "d3c3a931237695a9037a5dc8fd16699a6c31b9783ae6ae598014fd299859ceca",
+            "template_occurrences": 1078,
+            "headers": 98
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3.lean",
+            "sha256": "580c191ff49cf4c7f3f1175957e2f825670041805f3fc713e8a923099883ec28",
+            "template_occurrences": 1067,
+            "headers": 97
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H4.lean",
+            "sha256": "47cbe1600a86ff4cf3718b0e3c92b32bd57ee93700730370ed22642c4de38346",
+            "template_occurrences": 1078,
+            "headers": 98
+          }
+        ],
+        "source_count": 4,
+        "headers": 390,
+        "exact_occurrences": 4290,
+        "unique_regression_examples": 1935,
+        "negative_controls": [
+          {
+            "name": "external",
+            "static_rejected": true,
+            "diagnosis": "extPg3: source='(bank) (idx) (192+j.val)' expected='(bank) ((idx) (192+j.val))'"
+          },
+          {
+            "name": "final",
+            "static_rejected": true,
+            "diagnosis": "finalPg3: source='(bank) 192+j.val' expected='(bank) (192+j.val)'"
+          }
+        ],
+        "official_proof_credit": false
+      },
+      "qaPins": {
+        "QA-RESULT.json": "eebfdd9e2e0fc86df9089286201d0edd134fe6a8029b2c7478265a18eacb8a80",
+        "positive.lean": "3a258a4f7c5bcf80eaff38bfa2e634d1a3af52ebf3999c269058d0c0ef0ade54",
+        "negative_external.lean": "2b5feb5e1b4cb520e176f550e6f841adc40d5faa4be091fa9dd8fa62e4cdf20b",
+        "negative_final.lean": "944ce003a81747fc35e809d200bc3cfd7c739e4928fde04017a1994395567eae"
+      }
+    },
+    "112": {
+      "caseSHA256": "7deb69ebf47559eaba7b36584037de03218a650fc8d5bf07496e84b9e4bef18e",
+      "externalSHA256": "f5ad4c4e56b2879a0c660940defefdf3e93b10b0cbd97091ad1f7cc47afd88fa",
+      "rawPins": {
+        "ACTUAL-DEPTH4.json": "09c99b2b8fd5bf673bfe4a915f4f7df75444c7a358b11573060bbc1b9ce843bb",
+        "DEPTH4.zip": "20011abf582de6ac045d2def25dc5358d5bb2b43d63a607ab79ce0df39213a98",
+        "ACTUAL-PREFIX.json": "4f64af7768b60453307c43a02f9d268dd38faebc7993cac76968f8644ef75042",
+        "PREFIX.zip": "94d86bd6803d1bce17840c7400387420266309bcb7ddb9b4d530ec74f8528394"
+      },
+      "targets": {
+        "r7_p112_37": "f73f24cb199fc8a6ab3278a4e681b14f6999aff64dc5b7a3cec29348f997ac84",
+        "r7_p112_38": "2b0de3b1381b79b92218a29bd4ac092efd787eba8a125fd21918fe5dd7068f1a",
+        "r7_p112_39": "d6bb408495fb812ae7c181a4b47d22a97d57868ae252257d0a2e3ff775e5aca6",
+        "r7_p112_40": "48ea72d5a02471e9a6658e4da50cedb054f6e03b33867ccc9eb4271604f3b0a4"
+      },
+      "count": 4,
+      "strictPrior": 37,
+      "staticQA": {
+        "schema": "indexed-application-qa-v1",
+        "status": "SOURCE_ONLY_STATIC_QA_PASS_NO_LEAN",
+        "files": [
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.lean",
+            "sha256": "f73f24cb199fc8a6ab3278a4e681b14f6999aff64dc5b7a3cec29348f997ac84",
+            "template_occurrences": 1089,
+            "headers": 99
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.lean",
+            "sha256": "2b0de3b1381b79b92218a29bd4ac092efd787eba8a125fd21918fe5dd7068f1a",
+            "template_occurrences": 1089,
+            "headers": 99
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.lean",
+            "sha256": "d6bb408495fb812ae7c181a4b47d22a97d57868ae252257d0a2e3ff775e5aca6",
+            "template_occurrences": 1089,
+            "headers": 99
+          },
+          {
+            "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.lean",
+            "sha256": "48ea72d5a02471e9a6658e4da50cedb054f6e03b33867ccc9eb4271604f3b0a4",
+            "template_occurrences": 1100,
+            "headers": 100
+          }
+        ],
+        "source_count": 4,
+        "headers": 397,
+        "exact_occurrences": 4367,
+        "unique_regression_examples": 1970,
+        "negative_controls": [
+          {
+            "name": "external",
+            "static_rejected": true,
+            "diagnosis": "extPg3: source='(bank) (idx) (192+j.val)' expected='(bank) ((idx) (192+j.val))'"
+          },
+          {
+            "name": "final",
+            "static_rejected": true,
+            "diagnosis": "finalPg3: source='(bank) 192+j.val' expected='(bank) (192+j.val)'"
+          }
+        ],
+        "official_proof_credit": false
+      },
+      "qaPins": {
+        "QA-RESULT.json": "e3ae8a3506566807a42a96d41b30b70dd71769b1ac1d5d1789dd9ad0dfb61c5a",
+        "positive.lean": "4aa5984a36bf96e528a9b284fec93c20b6a4e91a6f61b312fd2d0c4cc8b9ab7c",
+        "negative_external.lean": "2b5feb5e1b4cb520e176f550e6f841adc40d5faa4be091fa9dd8fa62e4cdf20b",
+        "negative_final.lean": "944ce003a81747fc35e809d200bc3cfd7c739e4928fde04017a1994395567eae"
+      }
+    }
+  },
+  "qaHarness": "50b6e7d491adba4f2383e5c36535b6a255866caf/checkpoints/q7-derived/c6-stage-b-indexed-qa-v1",
+  "sourcePins": {
+    "transport": "c129948cb9a185db59ad3511b3366e55e0356da9",
+    "v2": "fc116fd6f999f3344078bc9a617ebcf7b6eae6af",
+    "v3": "cd54a249dc9b9d2ea40f7a37760e52f38a0c5737",
+    "wrapper": "80b269c6dd0bacfc12b11c0cd18e08f25c4c6ab1",
+    "base": "0d57506bff70f2bd4abbc6201e2ffb344ef91fd3",
+    "depth4_080": "a567949f491c89a855335120cbedf9ac1f56adae",
+    "depth4_112": "0f2f724994effd5d4d4e41a0f6215ad1bfcd774f",
+    "prefix": "9dceaa5f2935ef69ace0e7f34cbf4f7e744f8c38",
+    "immediate": "32220f1a75a41aec5a7c7b45a6ddaba17fd28297",
+    "dependent": "18ea2a7591f5a1a8451719638f863b70eda8c311"
+  },
+  "scripts": {
+    "materialize-final088112.py": "c8d8799b9f81b0341f3c335a7a19014ec86453c29796cced2ceed9fe9d63642c",
+    "final088112-gate.py": "8e3dcc359eac6e1d60eff16daa5be255365635f9bebd8369b2615d166a189709"
+  }
+}
