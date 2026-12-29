@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CORE_ONLY_QA_PASS_NO_OFFICIAL_PROOF_CREDIT",
+  "providerRun": 52593385704,
+  "providerJob": 162740387493,
+  "sourceRef": "50b6e7d491adba4f2383e5c36535b6a255866caf",
+  "activationRef": "fca27c86e50f1e1865b499ca1f48fe563a8bca05",
+  "immutableWorkflowSourceRef": "5078db31a9280e380c8e3969ed6b7f09beabda60",
+  "officialLeanReleaseSha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sourceCount": 28,
+  "headers": 1401,
+  "occurrences": 12303,
+  "positiveExamples": 1850,
+  "logFirstTimestamp": "2026-12-29T19:10:21.0398579Z",
+  "logLastTimestamp": "2026-12-29T19:10:43.2759480Z",
+  "observedLogSpanS": 22.2360901,
+  "leanWallSumS": 7.093,
+  "results": {
+    "status": "ACTUAL_CORE_ONLY_QA_PASS_NO_OFFICIAL_PROOF_CREDIT",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "cases": {
+      "positive.lean": {
+        "sourceSHA256": "0c9fd9196296c1cb83e5012b99199b5223d59815eb93196d664ad39106d70d3d",
+        "exit": 0,
+        "wall_s": 5.531,
+        "stdout_stderr_sha256": "f45b8c541ecddab2422ac0b55ff7c7aa0385b7653a8351d5b0d9ab667fcdf6b5",
+        "diagnostic": "regression/positive.lean:4:24: warning: Variable name `qaFinal` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaFinal\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:4:32: warning: Variable name `qaCat` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaCat\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:5:16: warning: Variable name `qaIndex` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaIndex\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:5:32: warning: Variable name `qaCat` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaCat\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:6:16: warning: Variable name `qaIndex` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaIndex\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:6:24: warning: Variable name `qaFinal` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaFinal\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:6:32: warning: Variable name `qaCat` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaCat\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:7:9: warning: Variable name `qaBank` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaBank\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nregression/positive.lean:7:16: warning: Variable name `qaIndex` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _qaIndex\n\nNote: This linter can be di"
+      },
+      "negative_external.lean": {
+        "sourceSHA256": "2b5feb5e1b4cb520e176f550e6f841adc40d5faa4be091fa9dd8fa62e4cdf20b",
+        "exit": 1,
+        "wall_s": 0.777,
+        "stdout_stderr_sha256": "15de7322f8a04bd102849b0f7a542576bc7cde7b04fe6a8945515f46c68d9395",
+        "diagnostic": "regression/negative_external.lean:2:53: error: Application type mismatch: The argument\n  idx\nhas type\n  Nat → Nat\nbut is expected to have type\n  Nat\nin the application\n  bank idx\n"
+      },
+      "negative_final.lean": {
+        "sourceSHA256": "944ce003a81747fc35e809d200bc3cfd7c739e4928fde04017a1994395567eae",
+        "exit": 1,
+        "wall_s": 0.785,
+        "stdout_stderr_sha256": "e995a395734e2e9d9c5bc0f94d049ebcc30c5d3ebf5039494cb26d1069dab277",
+        "diagnostic": "regression/negative_final.lean:2:83: error: Type mismatch\n  rfl\nhas type\n  ?m.19 = ?m.19\nbut is expected to have type\n  bank 192 + ↑j = bank (192 + ↑j)\n"
+      }
+    }
+  },
+  "productionCheckerOrProofCredit": false,
+  "providerLogKind": "Direct decoded public official Github Actions job logs (not proof checker raw)"
+}
