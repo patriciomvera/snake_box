@@ -1,0 +1,13 @@
+# Strict recursive composition v1
+
+Purpose: convert actual checker raw receipts into a closed original graph, never infer acceptance from a provider success flag. This source-only tool makes no Lean/solver calls and has no network or dispatch side effects.
+
+Manifest fields:
+- checker: exact OMA commit `26b4f6bc54ca49aa93a9f51111849daac01d9519`
+- root: original key; nodes: map of exact original keys. Each node contains key, target (checker problem ID without terminal .R1 reduction suffix), file, source_sha256, ordered_ancestors (ordered [path,SHA256] pairs), children (exact child keys, explicitly enumerated).
+- receipts: map of key -> {raw_path,raw_sha256,source_sha256,ordered_chain_digest,provider,provider_run}. Raw JSON includes key,source_sha256,ordered_chain_digest,files map containing checked.sha256, verdict, lint/ancestor/lineage/check logs and metrics. All receipt files must live under the manifest directory. Provider run is provenance only, never an acceptance assertion.
+- A genuine direct terminal replacement is allowed only at an exact original statement and identical original ordered ancestors, with explicit direct_replacement:true and file of actual terminal proof; actual zero hypotheses, exact original target and permitted guard/axioms required. Its original descendants are covered, not rechecked; do not include their old receipt records in the active manifest. Archive those separately. Alternate reductions with different premises need explicit independent graph and proof correspondence; this tool deliberately does not auto-admit them.
+
+Run `python3 compose.py MANIFEST.json`. Output distinguishes actual used verdicts, original nodes covered and missing frontier. Exit 0 only if the entire original root closure is actual; exit 2 if an exact partial frontier remains; any invalid raw or graph fails closed. Partial scopes should be standalone exact rooted subtrees, with their own correct original ancestry and proof target. Original ledger credit occurs once at an original root, never at arbitrary descendant counts.
+
+For joins: stage only the untouched genuine parent once every immediate child has its strict whole seal. Pin source and complete ordered parent chain; include child seals and all raw prerequisites or verified immutable receipt pointers. Run actual provider PLAN_ONLY/VERIFY_ONLY and pinned lint before unchanged checker. Warm postorder only if dependencies are within the same worker; cross-worker parent remains physically excluded until the other workers' strict raw receipts are harvested. Reconcile accepted and active keys before activation. No arbitrary sibling imports, new SAT/path search, accepted replay, or unchecked provider verdict credit.
