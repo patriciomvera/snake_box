@@ -1,0 +1,121 @@
+name: Q7 R7 p14 corrected split four legacy terminals
+on:
+  push:
+    branches: [checkpoint/q7-r7-p14-final4-legacy-provider]
+    paths: [".github/workflows/q7-r7-p14-final4.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 268248c820211d1533135622f93bb42da9de63b1
+          path: source
+          sparse-checkout: checkpoints/q7-derived/c6-r7-p008-015-held-source
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c129948cb9a185db59ad3511b3366e55e0356da9
+          path: helper
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 80b269c6dd0bacfc12b11c0cd18e08f25c4c6ab1
+          path: wrapper
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0d57506bff70f2bd4abbc6201e2ffb344ef91fd3
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5f00574371dcc5f725f8eec34695d3ed5332a241
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p014-parent-52504926639
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c7037a4910b3b3490145e9241377b02e46d740db
+          path: split
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p014-corrected-split-52587645300
+          persist-credentials: false
+      - name: Physical exact finite legacy source and both actual parent PLAN
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$PWD/source/checkpoints/q7-derived/c6-r7-p008-015-held-source"
+          N="$S/legacy-g3-p14-provider"
+          H="$PWD/helper/checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/public-source-parts.py"
+          T="$PWD/wrapper/checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready"
+          A="$PWD/actual/checkpoints/q7-derived/acceptance-ledger/r7-p014-parent-52504926639"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          EX="$RUNNER_TEMP/extracted"
+          PKG="$RUNNER_TEMP/legacy-package"
+          OMA="$RUNNER_TEMP/oma-offline"
+          RUN="$RUNNER_TEMP/legacy-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$B/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$H" verify "$S/R7-p014-small4-correction-public-parts" "$EX"
+          python3 -I "$N/materialize-p14.py" "$EX" "$S/R7-p008-015-missing-inherited-source-only/SOURCE-AUDIT.json" "$B" "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize.log"
+          cp "$A/EXACT-ACTUAL.json" "$PKG/ACTUAL-ROOT.json"
+          cp "$A/receipt-subset-18138163499.zip" "$PKG/ACTUAL-ROOT.zip"
+          cp "$N/p14-gate.py" "$PKG/hot-gate.py"
+          cp "$T/verify-hot.py" "$PKG/verify-new.py"
+          cp "$T/run-hot.sh" "$PKG/"
+          NEW="$S/legacy-p14-children-provider"
+          python3 -I "$NEW/p14-children.py" "$PKG" "$PWD/split/checkpoints/q7-derived/acceptance-ledger/r7-p014-corrected-split-52587645300" "$OMA" | tee -a "$RUNNER_TEMP/materialize.log"
+          cp "$NEW/p14-children-gate.py" "$PKG/hot-gate.py"
+          python3 -I - "$PKG" "$NEW/PHYSICAL-PLAN.json" <<'PYPLAN'
+          import pathlib,json,hashlib,sys
+          p=pathlib.Path(sys.argv[1]);d=json.load(open(sys.argv[2]))
+          for f,k in [('cases.json','caseSHA256'),('EXTERNAL-CASES.json','externalSHA256'),('ACTUAL-ROOT.json','rootSHA256'),('ACTUAL-ROOT.zip','rootZIP'),('ACTUAL-SPLIT.json','splitSHA256'),('ACTUAL-SPLIT.zip','splitZIP')]:
+           assert hashlib.sha256((p/f).read_bytes()).hexdigest()==d[k],f
+          PYPLAN
+          (cd "$PKG";find . -type f ! -name SHA256SUMS -print0 |sort -z|xargs -0 sha256sum > SHA256SUMS)
+          PLAN_ONLY=1 bash "$PKG/run-hot.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/dry-plan/keys.txt")" = 4
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact legacy terminal checker failstop
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-hot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-legacy-h4-p14-final4-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/legacy-package/cases.json
+            ${{ runner.temp }}/legacy-run/*.log
+            ${{ runner.temp }}/legacy-run/keys.txt
+            ${{ runner.temp }}/legacy-run/receipts/*/*.log
+            ${{ runner.temp }}/legacy-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/legacy-run/receipts/*/verdict.json
+            ${{ runner.temp }}/legacy-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/legacy-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/legacy-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/legacy-run/receipts/*/tests/candidate
