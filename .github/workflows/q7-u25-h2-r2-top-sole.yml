@@ -1,0 +1,90 @@
+name: Q7 U25 H2 genuine R2 sole top
+on:
+  push:
+    branches: [checkpoint/q7-u25-h2-r2-top-sole-provider]
+    paths: [".github/workflows/q7-u25-h2-r2-top-sole.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-r2:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec102f49aa598c9cc64ca9a841cb082372e4b770
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/next-7962-13279-balanced-r2-eight-lanes-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1d1e6bb8850d5c819eda8b87eac913c416f5b184
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/next-7962-13279-balanced-r2-eight-lanes-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7c4fa3f0741ada5a464e3a640a68e3dd19441f5c
+          path: prior
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-final-maps-stage
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4e63dfb008aa036d6b8f97c0176c5453a7b826d2
+          path: template
+          sparse-checkout: checkpoints/q7-zh5-h4-h2-h4-mismatch-whole49
+          persist-credentials: false
+      - name: Exact source and provider dry plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/next-7962-13279-balanced-r2-eight-lanes-source-only/materialize-u25-r2.py"
+          echo "d0f972a9d5d60a8a7d588aa3fb0a54168cde99e71f369b36679d7e3d0039c948  $MAT" | sha256sum -c -
+          P="$PWD/template/checkpoints/q7-zh5-h4-h2-h4-mismatch-whole49"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/r2-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/r2-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff prior template "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize.log"
+          echo "bad8993e03ec0572621d492fb8a858213ff0bc8490b6f7808b18ba65ccc63779  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-sole.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(cat "$RUNNER_TEMP/plan.log")" = u25_h2_r2_top
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-sole.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u25-h2-r2-top-sole-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/r2-run/*.log
+            ${{ runner.temp }}/r2-run/keys.txt
+            ${{ runner.temp }}/r2-run/receipts/*/*.log
+            ${{ runner.temp }}/r2-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/r2-run/receipts/*/verdict.json
+            ${{ runner.temp }}/r2-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/r2-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/r2-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/r2-run/receipts/*/tests/candidate
