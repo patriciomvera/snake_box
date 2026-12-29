@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 [[ $# == 4 && ( "$1" == --dry || "$1" == --check ) ]] || { echo 'usage: --dry|--check DEDICATED_WARM_FC ABSOLUTE_NEW_WORK p127Left3Root|p127Left3A|p127Left3B'; exit 64; }
-mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == p127Left3Packet11 ]]
+mode=$1; fc=$2; work=$3; shard=$4; [[ "$shard" == p127Left3B12 || "$shard" == p127Left3B13to17 ]]
 [[ "$work" == /* && ! -e "$work" ]]
 pkg="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$work/receipts"
@@ -34,8 +34,8 @@ import base64,gzip,hashlib,json,os,pathlib,re,shutil,subprocess,sys
 pkg,oma,work=map(pathlib.Path,sys.argv[1:4]);mode=sys.argv[4];shard=sys.argv[5]
 cases=json.loads((pkg/'cases-p127-left3-right-bounded.json').read_text())
 assert list(cases)==["p127Left3Right1","p127Left3Right2","p127Left3Right3","p127Left3Right4","p127Left3Right5","p127Left3Right6","p127Left3Right7","p127Left3Right8","p127Left3Right9","p127Left3Right10","p127Left3Right11","p127Left3Right12","p127Left3Right13","p127Left3Right14","p127Left3Right15","p127Left3Right16","p127Left3Right17"]
-groups=json.loads((pkg/'groups-p127-left3-right.json').read_text());assert groups=={"p127Left3A":["p127Left3Right2","p127Left3Right3","p127Left3Right4","p127Left3Right5","p127Left3Right6","p127Left3Right7","p127Left3Right8"],"p127Left3B":["p127Left3Right9","p127Left3Right10","p127Left3Right11","p127Left3Right12","p127Left3Right13","p127Left3Right14","p127Left3Right15","p127Left3Right16","p127Left3Right17"]}
-keys=['p127Left3Right11'];assert shard=='p127Left3Packet11'
+groups=json.loads((pkg/'groups-p127-left3-right.json').read_text());assert groups=={"p127Left3B12":["p127Left3Right12"],"p127Left3B13to17":["p127Left3Right13","p127Left3Right14","p127Left3Right15","p127Left3Right16","p127Left3Right17"]}
+keys=groups[shard]
 cases={k:cases[k] for k in keys};print('EXACT_SELECTOR',shard,*cases,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for k,c in cases.items():
