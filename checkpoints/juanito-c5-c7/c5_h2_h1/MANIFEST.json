@@ -4,7 +4,7 @@
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
-  "accepted_count_total": 97,
+  "accepted_count_total": 108,
   "root_assembler": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
@@ -187,7 +187,7 @@
     }
   },
   "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
-  "updated_at_clt": "2026-12-28 21:49:41 CLT (UTC-3)",
+  "updated_at_clt": "2026-12-28 22:06:22 CLT (UTC-3)",
   "h1_3way_children": {
     "h1_R1_H1_v1": {
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
@@ -249,7 +249,7 @@
       "lint_26b4f6bc_tested": "24/24 PASS (all 4 RootBanks, all 4 H1 proofs, boolreds, min/median/max-step Store4 leaves up to 19984 steps)",
       "rootbanks_accepted_26b4f6bc": "4/4 (H1, H2, H3, H4)",
       "h1_phys_to_bank_accepted_26b4f6bc": "4/4 (H1, H2, H3, H4; 231KB-242KB, 41.5-52.5s, 8.1-8.4 GiB RSS, zero sorryAx)",
-      "complete_subbranch_sealed_26b4f6bc": "ZH5.R1.H1.R1.H2.R1.H2: 22/22 COMPLETELY SEALED & ACCEPTED on 26b4f6bc (7 bool reductions + 15 chunked splice4 Store4 leaves, 13.49-150.47s, <=10.52 GiB RSS, zero sorryAx); ZH5.R1.H1.R1.H2.R1.H3: 24/48 ACCEPTED (root .R1 + .R1.H1 + complete .R1.H4 sub-branch 10/10 sealed + complete .R1.H2 sub-branch 12/12 sealed [4 bool reductions + 8 splice4 Store4 leaves, 15.64-294.14s, <=9.5 GiB RSS, zero sorryAx], 13.24-294.14s, zero sorryAx); + ZH5.R1.H1.R1.H2.R1 bool reduction + max-step 19,967-step leaf ACCEPTED (463,114B, 185.38s, 8.97 GiB). All 330/330 ZH5.H1 chunked Store4 leaves emitted <=487,877B. || SEALED ZH5.R1.H1.R1.H2.R1.H3.R1.H3 sub-branch 24/24 ACCEPTED on 26b4f6bc (8 bool reductions + 16 splice4 Store4 leaves, 14.01-192.28s, peak <=11,049.5 MiB, zero sorryAx); with it ZH5.R1.H1.R1.H2.R1.H3 is 48/48 ACCEPTED. Total accepted 97."
+      "complete_subbranch_sealed_26b4f6bc": "SEALED ZH5.R1.H1.R1.H2.R1.H1.R1.H1.R1 sub-subtree 10/10 ACCEPTED on 26b4f6bc (4 bool reductions + 6 splice4 Store4 leaves, zero sorryAx), published together with its accepted parent reduction ZH5.R1.H1.R1.H2.R1.H1.R1; ZH5.R1.H1.R1.H2.R1.H1 in progress."
     },
     "f61": {
       "emitter": "scripts/emit_indexed_bank_f61.py",
@@ -1588,6 +1588,167 @@
           "Classical.choice",
           "Quot.sound"
         ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1",
+        "kind": "reduction",
+        "bytes": 2194,
+        "sha256": "8a43e44b952ee0fec54eafa2b06e9986308bfec3631c6019434a718917cca144",
+        "elapsed_sec": 63.5,
+        "peak_tree_rss_mib": 7380.9,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1",
+        "kind": "reduction",
+        "bytes": 1882,
+        "sha256": "313d8bf1395c5d90586dc574013332b05f0edc7181fae739f5949e0c6a540770",
+        "elapsed_sec": 25.33,
+        "peak_tree_rss_mib": 7571.7,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+        "kind": "proof",
+        "bytes": 308841,
+        "sha256": "6dd0197a4a34d4ca523889ecc269c05a3028f57d44fbe8f95adf53ed0b2f248c",
+        "elapsed_sec": 110.62,
+        "peak_tree_rss_mib": 9684.1,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+        "kind": "proof",
+        "bytes": 455218,
+        "sha256": "8cc29eb656cdbc56ed53d187d231abd4d4a3c2a0fb8dccac5a564e69cde9cba2",
+        "elapsed_sec": 141.64,
+        "peak_tree_rss_mib": 9819.2,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1",
+        "kind": "reduction",
+        "bytes": 2032,
+        "sha256": "f95bc0af983316ff25218ba326108a6f9d03fd08961f7d4cd3534079277e70a8",
+        "elapsed_sec": 14.62,
+        "peak_tree_rss_mib": 7384.3,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+        "kind": "proof",
+        "bytes": 141139,
+        "sha256": "162317df426cc6c284d28a40fd599b93b220afbc001d06f94ada6eccf4ec86bd",
+        "elapsed_sec": 60.09,
+        "peak_tree_rss_mib": 9470.5,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+        "kind": "proof",
+        "bytes": 52598,
+        "sha256": "f194cb7a8d8c62673cf6b2d03d0b927b31ad083f3294fa3f19821a8b4f04b58f",
+        "elapsed_sec": 19.05,
+        "peak_tree_rss_mib": 7482.2,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1",
+        "kind": "reduction",
+        "bytes": 2186,
+        "sha256": "9550ab50b01854f9beda601801f59ce36beb0e8150b7baa76d7fddc3d2f62eb9",
+        "elapsed_sec": 14.11,
+        "peak_tree_rss_mib": 7382.6,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H1": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H1",
+        "kind": "proof",
+        "bytes": 52643,
+        "sha256": "e751afea5f0f59d41ba5ef1b766e6d09ce0f0a6eab0d3ffb404ff1dc52ec576c",
+        "elapsed_sec": 25.98,
+        "peak_tree_rss_mib": 7587.7,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H2": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2",
+        "kind": "proof",
+        "bytes": 400285,
+        "sha256": "d1698865f3dff18aa4d8b67cb20fb9a427068d5054065a57ded3de30ba246b06",
+        "elapsed_sec": 119.13,
+        "peak_tree_rss_mib": 9711.6,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3",
+        "kind": "proof",
+        "bytes": 465028,
+        "sha256": "20e0fd9c4e25d47244f9181edce1ff55c709b37562485dc148e3c5fc3325a152",
+        "elapsed_sec": 142.89,
+        "peak_tree_rss_mib": 9781.5,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
     },
     "f61_H1R1H2_sealed_9_of_9": true
@@ -1685,6 +1846,17 @@
     "ib_zh5_H1_H2_R1_H3_R1_H4_R1_H3_R1_H3_R1_H1",
     "ib_zh5_H1_H2_R1_H3_R1_H4_R1_H3_R1_H3_R1_H2",
     "ib_zh5_H1_H2_R1_H3_R1_H4_R1_H3_R1_H3_R1_H3",
+    "ib_zh5_H1_R1_H2_R1_H1_R1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H2",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H1",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H2",
+    "ib_zh5_H1_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3_R1_H3",
     "ib_zh5_H1_h1",
     "ib_zh5_H1_leaf_max",
     "ib_zh5_H1_rootbank",
