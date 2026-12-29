@@ -1,3 +1,5 @@
+**Historical backup.** The entry group passed [52599600030](actual-52599600030/accepted.json). Do not rerun either reduction. The older group schedule overlaps the [current larger direct candidate](../../wide802f/README.md) and must stay held.
+
 # C4.H2.H1 • grouped allocation for donor 012347
 
 [Strict prior raw evidence](../../children4/actual-52595907716/) · [Original closure graph](../dag.json) · [Allocation map](allocation.json)
