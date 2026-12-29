@@ -1,0 +1,77 @@
+name: Q7 C6 R21 first eighth missing exact 24
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r21-p008-015-warm24-active"]
+    paths: [".github/workflows/q7-c6-r21-p008-015-warm24.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: r21-${{ matrix.n }}-${{ matrix.group }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - n: "285760"
+            ref: "ba39da6b5c1b24228c39510aaaeb5e340603d3b1"
+            group: g1
+          - n: "285760"
+            ref: "ba39da6b5c1b24228c39510aaaeb5e340603d3b1"
+            group: g2
+          - n: "285760"
+            ref: "ba39da6b5c1b24228c39510aaaeb5e340603d3b1"
+            group: g3
+          - n: "378497"
+            ref: "f42c44158870b7f073a0cc44847d58a42a2c5c07"
+            group: g1
+          - n: "378497"
+            ref: "f42c44158870b7f073a0cc44847d58a42a2c5c07"
+            group: g2
+          - n: "378497"
+            ref: "f42c44158870b7f073a0cc44847d58a42a2c5c07"
+            group: g3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "7493bf2df4db3190a9d29a37d48a5477aa4223ce"
+          path: wrapper
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/R21-p008-015-legacy-warm24
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-r21-next${{ matrix.n }}-last3-inherited-next-stage
+      - name: Exact physical PLAN and unchanged checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="source/checkpoints/q7-derived/c6-r21-next${{ matrix.n }}-last3-inherited-next-stage"
+          w="run-r21-${{ matrix.n }}-warm4.sh"
+          test "$(git -C wrapper rev-parse HEAD)" = "7493bf2df4db3190a9d29a37d48a5477aa4223ce"
+          test "$(git -C source rev-parse HEAD)" = "${{ matrix.ref }}"
+          cp "wrapper/checkpoints/q7-derived/c6-independent-donor-roots/R21-p008-015-legacy-warm24/$w" "$p/$w"
+          case "${{ matrix.n }}" in
+            285760) echo "713e792ed3a81de702ae90be7f717e0ecdef90d47e6670a0e4f8c6c945dabf7d  $p/$w" | sha256sum -c ;;
+            378497) echo "442ba6ef99d7593efc19ea6081fa493f0687643db0d05e2deaee3b985a893c5f  $p/$w" | sha256sum -c ;;
+            *) exit 64 ;;
+          esac
+          bash "$p/$w" --plan "${{ matrix.group }}" | tee plan.log
+          test "$(grep -c '^Q7_C6_R21_NEXT332138_ROOT_PLAN ' plan.log)" = 4
+          test -x /usr/bin/time
+          bash "$p/$w" --run "${{ matrix.group }}" | tee checker.log
+      - name: Preserve raw checker and PLAN output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r21-legacy-${{ matrix.n }}-${{ matrix.group }}-${{ github.run_id }}
+          path: |
+            plan.log
+            checker.log
+          retention-days: 90
