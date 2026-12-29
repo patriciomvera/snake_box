@@ -1,0 +1,57 @@
+name: Q7 U20a25 sixth exact six remaining genuine roots
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-sixth-remaining-roots-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  sixth_remaining_roots:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 211f8b91f231500f39459539dfeba471dd6b5cea
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: exact prior actual representative receipts and six genuine roots"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 211f8b91f231500f39459539dfeba471dd6b5cea
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage
+          printf '%s  %s\n' d361ae341b8cec42bc7e33c47504af871563466bb7c9fc575571dfde900f57a0 SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 211f8b91f231500f39459539dfeba471dd6b5cea
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage
+          bash run-chain.sh --run
+      - name: Preserve exact raw midpoint receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-sixth-remaining-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/*.log
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-sixth-remaining-roots/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-sixth-remaining-roots-stage/CHAIN-SCOPE.json
