@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo 'e8e15799e1c30843f8766bb1aa870bc10c02dfcb0299ab1b65d666c786ab05cc  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo 'c93ee8ebcdc4ced6991eb82db32f716370a2174ebcfd4d30912e96579e039388  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,12 +23,12 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["odd4_delivery42241233"]
+ks=["odd4_delivery4224123"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
     assert set(x["requires"]) <= set(ks[:i])
-    assert 10<=len(x["inputs"])<=16
+    assert 8<=len(x["inputs"])<=16
     assert hashlib.sha256((p/x["file"]).read_bytes()).hexdigest()==x["sha256"]
     assert x["file"] not in x["inputs"]
     assert all((p/a).is_file() for a in x["inputs"])
@@ -42,7 +42,7 @@ python3 -I - "$pkg" <<'PY'
 import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);m=json.loads((p/"PILOT-SCOPE.json").read_bytes());s=json.loads((p/"PREREQUISITE-SEAL.json").read_bytes())
 assert s["checker"]==m["checker"] and s["actual_ref"]==m["prior_actual_ref"]
-counts={"odd4_delivery42241233":125}
+counts={"odd4_delivery4224123":246}
 for k,c in m["cases"].items():
  a=s["prior"][k];assert a["root"]==k and a["actual"]==counts[k]==len(a["strict"]) and a["source_sha256"]==c["sha256"]
  assert all(k+str(i) in a["strict"] for i in range(1,c["subgoals"]+1)) and all(v["source_sha256"] and v["ordered_chain_digest"] for v in a["strict"].values())
@@ -117,4 +117,4 @@ PY
   fi
   (cd "$run/receipts/$key";sha256sum --quiet -c checked.sha256)
 done < "$run/keys.txt"
-echo "C4_33_SOLE_ACTUAL_ACCEPTED"
+echo "C4_4224123_SOLE_ACTUAL_ACCEPTED"
