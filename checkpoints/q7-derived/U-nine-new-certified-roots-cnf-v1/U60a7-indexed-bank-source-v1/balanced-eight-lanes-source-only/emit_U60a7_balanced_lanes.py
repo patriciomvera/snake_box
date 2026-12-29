@@ -1,0 +1,18 @@
+import pathlib,json,hashlib,re
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();ns=lambda s:'OMA.R_'+s.replace('.','_');imp=lambda s:'import OMAReductions.R_'+s.replace('.','_');opt='set_option maxRecDepth 65536 in\nset_option maxHeartbeats 900000000 in\n'
+exec(P('plan_U60a7_indexed_bank_v1.py').read_text().split('# Check ordered LRAT exact hint replay')[0]);v7=P('emit_U25_V7_appendonly_chronological.py').read_text();exec(v7[v7.index('def decode(rows):'):v7.index('prev=base;prevBank=rootNs;')]);pl=json.load(open('U60a7-indexed-bank-plan-v1.json'));cuts=[x['cut']for x in pl['cuts']];assert len(cuts)==173 and cuts[-1]==len(nodes)==103593
+# Eight nearly equal chronological lanes by exact original total hints (16k per prior cut), all independent conditional obligations.
+positions=[0,21,43,64,86,107,129,150,172];bounds=[cuts[i]for i in positions];assert bounds[0]==0 and bounds[-1]==len(nodes)
+rootdir=P('U60a7-root-physical-source-only');ad=json.load(open(rootdir/'SOURCE-AUDIT.json'));f=next(x for x in ad['files']if x.startswith('reductions/'));prev=P(f).stem;target=prev+'.H2';B0=ns(prev)+'.u60Bank0';out=P('U60a7-balanced-eight-lanes-source-only');(out/'reductions').mkdir(parents=True,exist_ok=True);files={};lanes=[];rootsMeta=[]
+def emit(a,b,target,prev,ib,ob,depth):
+ if b-a==1:
+  lo,hi=bounds[a],bounds[b];bankin=bank(lo);bankout=bank(hi);assert len(bankin)==ib[1] and (ob is None or len(bankout)==ob[1]);h=sum(len(h)for _,_,h in nodes[lo:hi]);lanes.append(dict(lane=a+1,target=target,prior=prev,inputCut=lo,outputCut=hi,inputBank=ib[0],inputRows=ib[1],outputBank=None if ob is None else ob[0],outputRows=len(bankout),adds=hi-lo,hints=h,oldCutRange=[positions[a],positions[b]],depth=depth));return
+ m=(a+b)//2;cut=bounds[m];rr=target+('.R2'if depth==0 else '.R1');N=ns(rr);midids=bank(cut);bankname='u60Bank'+str(cut);mid=(N+'.'+bankname,len(midids));assert H(','.join(map(str,midids)).encode())==pl['cuts'][positions[m]]['idsSHA'];body=f'{imp(prev)}\nimport Mathlib\nnamespace {N}\n{opt}theorem {bankname} : ∃ b : Nat → Nat, b = {decode(midids)} := ⟨_,rfl⟩\n'
+ def trans(x,y):return f'∀ f : Nat → Bool, ({valid(*x)}) → '+('False'if y is None else valid(*y))
+ body+=f'def H1 : Prop := {trans(ib,mid)}\ndef H2 : Prop := {trans(mid,ob)}\n{opt}theorem main : H1 → H2 → {ns(prev)}.H{target.rsplit(".H",1)[1]} := by\n  intro h1 h2 f hf\n  exact h2 f (h1 f hf)\nend {N}\n'
+ fp=out/'reductions'/(rr+'.lean');fp.write_text(body);assert fp.stat().st_size<=524288;files[str(fp.relative_to(out))]=dict(sha256=H(fp.read_bytes()),bytes=fp.stat().st_size);rootsMeta.append(dict(target=target,file=str(fp.relative_to(out)),sourceSHA=H(fp.read_bytes()),midpoint=cut,midBank=mid[0],midCount=mid[1],children=[rr+'.H1',rr+'.H2'],inputCut=bounds[a],outputCut=bounds[b],prior=prev,depth=depth))
+ emit(a,m,rr+'.H1',rr,ib,mid,depth+1);emit(m,b,rr+'.H2',rr,mid,ob,depth+1)
+emit(0,8,target,prev,(B0,3390),None,0)
+assert len(files)==7 and len(lanes)==8 and sum(x['adds']for x in lanes)==103593 and sum(x['hints']for x in lanes)==2742053
+d=dict(status='SOURCE_ONLY alternate genuine R2 balanced whole U60 lane skeleton; no actual runtime, prior R1 candidate remains untouched',target=target,parentSource=ad['files'][f]['sha256'],traceSHA=pl['traceSHA'],cuts=bounds,laneCount=8,roots=rootsMeta,lanes=lanes,files=files,totalAdds=sum(x['adds']for x in lanes),totalHints=sum(x['hints']for x in lanes),maxBytes=max(x['bytes']for x in files.values()),terminalEmpty=True)
+(out/'SOURCE-AUDIT.json').write_text(json.dumps(d,indent=2)+'\n');print('8 independent lanes',[(x['lane'],x['adds'],x['hints'],x['inputRows'],x['outputRows'])for x in lanes],'max bytes',d['maxBytes'],'root',rootsMeta[0]['sourceSHA'])
