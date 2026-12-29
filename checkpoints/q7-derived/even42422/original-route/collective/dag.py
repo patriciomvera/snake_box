@@ -75,5 +75,12 @@ for k in (donor,donor+'2'):
 for k in profile['sealedRoots']:collapse(k)
 for k in (donor+'1',donor+'21',donor+'22'):
  maps[k]={'closed':False,'source_reference':'batch012347/graph.*.json','source':alt[k][1],'ordered_chain':alt[k][2],'children':alt[k][3]}
-print(json.dumps(dict(original=g['original'],target=g['original_target'],complete=False,root='0',nodes=maps,donor012347=dict(ordered_chain=alt[donor][2],sealed=profile['sealedRoots'],remainingWholeGroups=[donor+t for t in ['1','21','22']],requiredReductions=[donor,donor+'2'],sourceOnly=True),scope='Each open donor expands via the indicated immutable graph. Prior receipts retain their original evidence level. No inference of new kernel acceptance.'),indent=2))
+pair=Path('collective/grouped/actual-52599600030/')
+checked=subprocess.check_output([sys.executable,'-I','-B',str(pair/'verify.py')])
+assert checked==(pair/'accepted.json').read_bytes() and sha(checked)=='4628a297823f40a7c4331b0919e094cbd20021302eb880ef5f6a8c6c26f311b1'
+for k,v in json.loads(checked).items():
+ assert v['source']==maps[k]['source'] and v['chain']==maps[k]['ordered_chain'] and v['children']==maps[k]['children']
+ maps[k]['accepted_reduction']=v['source']
+ maps[k]['receipt']='original-route/'+str(pair/'accepted.json')
+print(json.dumps(dict(original=g['original'],target=g['original_target'],complete=False,root='0',nodes=maps,donor012347=dict(ordered_chain=alt[donor][2],sealed=profile['sealedRoots'],remainingWholeGroups=[donor+t for t in ['1','21','22']],acceptedReductions=[donor,donor+'2'],remainingGroupsSourceOnly=True),scope='Each open donor expands via the indicated immutable graph. Prior receipts retain their original evidence level. No inference of new kernel acceptance.'),indent=2))
 
