@@ -1,0 +1,54 @@
+name: Q7 U60 packet22 corrective sole root ONLY
+on:
+  push:
+    branches: [checkpoint/u60a7-packet22-corrective-root-20261229]
+    paths: [".github/workflows/q7-u60a7-packet22-corrective-root-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  root:
+    name: u60_lane1_packet22_split_root
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable corrective sole package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 8f6dda78ec6c371f505bf4e0038768024ec9acda
+          path: pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY exact corrected target, parent root18 raw and 11 strict actual ancestors
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C pack rev-parse HEAD)" = 8f6dda78ec6c371f505bf4e0038768024ec9acda
+          cd pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready
+          printf '%s  %s\n' 65f66cd9c9728e2dac0e8520b4c3da932bc746261400ebb828c4fba8b30f0a33 SHA256SUMS | sha256sum -c -
+          bash run-root.sh --plan u60_lane1_packet22_split_root
+      - name: Execute unchanged checker only for exact corrective root
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C pack rev-parse HEAD)" = 8f6dda78ec6c371f505bf4e0038768024ec9acda
+          cd pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready
+          printf '%s  %s\n' 65f66cd9c9728e2dac0e8520b4c3da932bc746261400ebb828c4fba8b30f0a33 SHA256SUMS | sha256sum -c -
+          bash run-root.sh --run u60_lane1_packet22_split_root
+      - name: Preserve exact raw sole or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u60-p22-corrective-root-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/q7-u60-p22-corrective-u60_lane1_packet22_split_root/receipts
+            pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready/SHA256SUMS
+            pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready/cases.json
+            pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready/SOURCE-SHA256SUMS
+            pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready/SOURCE-CASES.json
+            pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/U60a7-lane1-packet22-origin-split-v1-root-ready/SOURCE-AUDIT.json
