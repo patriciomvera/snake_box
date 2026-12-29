@@ -1,0 +1,36 @@
+name: Q7 C6 G9 upper v6 p97 exact ancestor chain
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-upper-v6-p97-chain.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c054d17e2cbfadede19052da0e91198cf3f1fdcb
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-upper-v6-packet97-ancestor-chain-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-upper-v6-packet97-ancestor-chain-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 3517dc07f4c91c425cfd339b66866b1310c8e037cd76bf36597f5453b8f5dfb3
+          test "$(sha256sum run-v6-p97-chain.sh | cut -d' ' -f1)" = c8518e60c72f67f6e1a4c99daa7f09beb1655042d5e58daba6a40922a7faa5a0
+          python3 -I verify-actual.py .
+          bash run-v6-p97-chain.sh --plan g9_upper_v6_p97_chain
+      - name: Exact unchanged official sequential checker
+        env:
+          Q7_RECEIPTS_DIR: ${{ runner.temp }}/q7-c6-receipts
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-upper-v6-packet97-ancestor-chain-ready/run-v6-p97-chain.sh' --run g9_upper_v6_p97_chain
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-upper-v6-p97-chain-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-receipts/
+          if-no-files-found: warn
+          retention-days: 90
