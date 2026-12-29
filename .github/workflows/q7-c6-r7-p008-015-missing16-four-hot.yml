@@ -1,0 +1,81 @@
+name: Q7 C6 R7 p008-015 exact missing16 four hot groups
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-p008-015-missing16-four-hot-active"]
+    paths: [".github/workflows/q7-c6-r7-p008-015-missing16-four-hot.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-p008-015-missing16-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [g1, g2, g3, g4]
+    steps:
+      - name: Checkout immutable public source and accepted ancestor receipts
+        uses: actions/checkout@v4
+        with:
+          ref: 333137e0cbabdf9f3a9f46f49c60ac8cb281f139
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-p008-015-immediate16-public-stage
+      - name: Reconstruct exact source and verify each group's real PLAN
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" =~ ^g[1-4]$ ]]
+          test "$(git -C source rev-parse HEAD)" = 333137e0cbabdf9f3a9f46f49c60ac8cb281f139
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-p008-015-immediate16-public-stage"
+          printf '%s  %s\n' 74e1b752ae5cda1311c4a2718ef598d9c4a98e4b1b1a29afffb83f7540d5d1e3 "$pkg/PARTS-MANIFEST.json" | sha256sum -c -
+          printf '%s  %s\n' 0e42f716e6fce1f2ce02414d973d37d66985f2786d9835497dad65226c3f483c "$pkg/public-stage-parts.py" | sha256sum -c -
+          python3 -I "$pkg/public-stage-parts.py" verify "$pkg" "$RUNNER_TEMP/r7-missing16-pkg"
+          mkdir -p "$RUNNER_TEMP/r7-missing16-evidence"
+          cd "$RUNNER_TEMP/r7-missing16-pkg"
+          printf '%s  %s\n' 4a01d6e349a21ae182d344e0e000b0c5baae4097f2cc568d901ac3dbd38001b0 SHA256SUMS | sha256sum -c -
+          printf '%s  %s\n' 9f3417069231b1df62c6ea7ad19c52747005f695a62da182a64816165f7864a4 run-r7-p008-015-four-hot.sh | sha256sum -c -
+          bash run-r7-p008-015-four-hot.sh --plan "$SCOPE" | tee "$RUNNER_TEMP/r7-missing16-evidence/plan.log"
+          test "$(grep -c '^Q7_C6_SECOND_ROOT_PLAN' "$RUNNER_TEMP/r7-missing16-evidence/plan.log")" = 4
+      - name: Four exact unchanged checker jobs in one warm process
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/r7-missing16-pkg/run-r7-p008-015-four-hot.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/r7-missing16-evidence/full.log"
+      - name: Preserve strict raw receipts for the exact selected keys
+        if: always()
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/r7-missing16-evidence"
+          python3 -I - "$RUNNER_TEMP/r7-missing16-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,sys,shutil
+          p=pathlib.Path(sys.argv[1]); log=p/'full.log'
+          pref={'g1':'r7_next266344_h1','g2':'r7_next266344_h2','g3':'r7_next313577_h1','g4':'r7_next407923_h2'}[sys.argv[2]]
+          keys=[pref+'_old'+str(i) for i in range(1,5)]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for key in keys:
+                      for d in q.glob('run/result.*/'+key):
+                          for name in ['verdict.json','checked.sha256','check.log','lint.log','tests/identifier','tests/ancestors.json','tests/lint.json','tests/lineage.json']:
+                              f=d/name
+                              if f.is_file():
+                                  dest=p/key/name; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(f,dest)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-r7-p008-015-missing16-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r7-missing16-evidence
+          if-no-files-found: warn
