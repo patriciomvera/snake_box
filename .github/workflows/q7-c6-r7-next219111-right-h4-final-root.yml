@@ -1,0 +1,62 @@
+name: Q7 C6 R7 next219111 right H4 smaller subrange root
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-next219111-right-h4-final-root-active"]
+    paths: [".github/workflows/q7-c6-r7-next219111-right-h4-final-root.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-next219111-right-h4-final-root-exact-85569527
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [root]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: f3476f09ddd6ac4c1de3ca867120cd00ae4c0140
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-next219111-right-h4-final-root-official
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == root ]]
+          test "$(git -C source rev-parse HEAD)" = f3476f09ddd6ac4c1de3ca867120cd00ae4c0140
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next219111-right-h4-final-root-official"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next219111-right-h4-final-root-evidence"
+          (cd "$pkg"; printf '%s  %s\n' a9a205d60da7fe10822514231d4a52fbbb83c948dd4808d93f27cd80d2710ae4 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 6b8e026d821e830afab36e274f416d8f9ef43cf93188b7a8eaf96a84c6c98b04 run-r7-next219111-right-h4-final-root.sh | sha256sum -c -; bash run-r7-next219111-right-h4-final-root.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next219111-right-h4-final-root.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next219111-right-h4-final-root-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next219111-right-h4-final-root-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-next219111-right-h4-final-root-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'root':'r7_next219111_right_h4_final_root'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-next219111-right-h4-final-root-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-next219111-right-h4-final-root-evidence
+          if-no-files-found: warn
