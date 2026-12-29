@@ -1,0 +1,78 @@
+name: Q7 U19 ninth midpoint7866 sole exact
+on:
+  push:
+    branches: [checkpoint/q7-u19-ninth-mid7866-sole-provider]
+    paths: [".github/workflows/q7-u19-ninth-mid7866-sole.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-midpoint:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 17af37535c0eba60eefa63afc1857d4cc4194dec
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: cdfedd471a4dd76ba590bd3086251aa74ac30692
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only/ninth-gather-seed-7101-7866
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - name: Exact source and provider dry plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only/ninth-gather-seed-7101-7866/materialize-u19-ninth.py"
+          echo "4e8dd751e69c3647887f9d6a3209de649024ebda62229bbea279d9b3c47447a8  $MAT" | sha256sum -c -
+          P="$PWD/handoff/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/mid-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/mid-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize.log"
+          echo "14bd26ae6fdf0debb7e5df826c131c1269615b841f75fbe5090811cd53043c92  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-sole.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(cat "$RUNNER_TEMP/plan.log")" = u19_ninth_mid7866
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-sole.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-ninth-mid7866-sole-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/mid-run/*.log
+            ${{ runner.temp }}/mid-run/keys.txt
+            ${{ runner.temp }}/mid-run/receipts/*/*.log
+            ${{ runner.temp }}/mid-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/mid-run/receipts/*/verdict.json
+            ${{ runner.temp }}/mid-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/mid-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/mid-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/mid-run/receipts/*/tests/candidate
