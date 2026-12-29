@@ -1,5 +1,5 @@
 # Sole exact final root after strict all73 child accepted seal628f7e95.
-name: Q7 C4 odd 4224122 sole final root
+name: Q7 C4 odd 4224122 sole final root corrected gate
 on:
   push:
     branches:
@@ -17,8 +17,8 @@ jobs:
         include:
           - batch: 'final4224122'
             groups: 'odd4_delivery4224122'
-            runner: 'ad7593ecd8a9eb78d279f4267ff8a30f8ace1de6d81f0e70f4a27412c3adabe8'
-            sums: 'fc307df6d53a6fc6d1de65189db5171d107757966d5564f82c7bb56f244c9b49'
+            runner: 'ae1abf3edcde94c497a1848cda7f2c89a13252b8c1c8404a0a7760397292e65b'
+            sums: '10e28f839ce42feb757e73493c92d7f16dba641bb51f3d34df4baa08b5dad234'
             plan: 'bb87474a4827a3f6ffaf336762f161240bbdf79acb96513f7aeb7c7a5e304422'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
@@ -26,7 +26,7 @@ jobs:
       - name: Checkout exact immutable recovery source package
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: 48a008b70990f218ff6ffc503b68e58006aff826
+          ref: 3f1560a97f3876460dc2b460a877d904d6068f5f
           path: q7-source
           fetch-depth: 1
           persist-credentials: false
