@@ -1,0 +1,151 @@
+name: Q7 R7 p080 final four v3 exact residuals
+on:
+  push:
+    branches: [checkpoint/q7-r7-p080-final-v3-provider]
+    paths: [".github/workflows/q7-r7-p080-final4-v3.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        label: ["080"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 6bc94c3ffa6bb953267ef440c9b1e2557ea27d03
+          path: stage
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-final-map-parentheses-v3
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 61e6f72b2fd278fb6292e0dd9f9a4848bfb2cf68
+          path: helper
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-final-map-parentheses-v3
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: fc116fd6f999f3344078bc9a617ebcf7b6eae6af
+          path: overlay
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 80b269c6dd0bacfc12b11c0cd18e08f25c4c6ab1
+          path: wrapper
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c129948cb9a185db59ad3511b3366e55e0356da9
+          path: source
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0d57506bff70f2bd4abbc6201e2ffb344ef91fd3
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a567949f491c89a855335120cbedf9ac1f56adae
+          path: depth4
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-depth4-p080-52576000683
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 38aca2b04ea22b4d9fc6cda2cf79bdf72a6a2a90
+          path: prefix
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p${{ matrix.label }}-hot-prefix-52579386428
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 32220f1a75a41aec5a7c7b45a6ddaba17fd28297
+          path: immediate
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 18ea2a7591f5a1a8451719638f863b70eda8c311
+          path: dependent
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-independent-dependent-52572446331
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - name: Physical exact final4 source and strict raw parent PLAN
+        shell: bash
+        run: |
+          set -euo pipefail
+          L="${{ matrix.label }}"
+          V="$PWD/stage/checkpoints/q7-derived/c6-independent-donor-roots/R7-final-map-parentheses-v3"
+          N="$V/provider080"
+          W="$PWD/wrapper/checkpoints/q7-derived/c6-independent-donor-roots"
+          WR="$RUNNER_TEMP/wrapper"
+          T="$PWD/source/checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-dependent-eight-ready"
+          O="$PWD/overlay/checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2"
+          P="$PWD/prefix/checkpoints/q7-derived/acceptance-ledger/r7-p$L-hot-prefix-52579386428"
+          R="$PWD/depth4/checkpoints/q7-derived/acceptance-ledger/r7-depth4-p080-52576000683"
+          I="$PWD/immediate/checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924"
+          D="$PWD/dependent/checkpoints/q7-derived/acceptance-ledger/r7-independent-dependent-52572446331"
+          OFF="$PWD/offline/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/pkg$L"
+          OMA="$RUNNER_TEMP/oma"
+          RUN="$RUNNER_TEMP/run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          mkdir -p "$WR"
+          cp -a "$W/R7-twelve-depth4-provider/." "$WR/"
+          cp "$W/R7-p096-p120-corrected-hot-provider/materialize-hot.py" "$WR/materialize-hot.py"
+          cp "$PWD/helper/checkpoints/q7-derived/c6-independent-donor-roots/R21-final-map-parentheses-v3/emit-final-map-overlay.py" "$V/"
+          bash "$OFF/prepare-oma-offline.sh" "$OFF/oma-vendor" "$B/oma-objects.txt" "$OMA" "$OFF/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$N/materialize-final080.py" "$P" "$W/R7-INDEPENDENT-STAGE-C-READINESS.json" "$T" "$B" "$WR" "$O" "$V" "$OMA" "$R" "$I" "$D" "$PKG" "$L" | tee "$RUNNER_TEMP/materialize.log"
+          cp "$N/final080-gate.py" "$PKG/hot-gate.py"
+          python3 -I - "$PKG" "$N/PHYSICAL-PLAN.json" "$L" <<'PYPLAN'
+          import pathlib,json,hashlib,sys
+          p=pathlib.Path(sys.argv[1]);d=json.load(open(sys.argv[2]))
+          for f,k in [('cases.json','caseSHA256'),('EXTERNAL-CASES.json','externalSHA256')]:
+           assert hashlib.sha256((p/f).read_bytes()).hexdigest()==d[k],f
+          for f,h in d['rawPins'].items():assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,f
+          PYPLAN
+          (cd "$PKG";find . -type f ! -name SHA256SUMS -print0|sort -z|xargs -0 sha256sum > SHA256SUMS)
+          PLAN_ONLY=1 bash "$PKG/run-hot.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/dry-plan/keys.txt")" = 4
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact final4 checker failstop
+        timeout-minutes: 105
+        shell: bash
+        run: bash "$PKG/run-hot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-final-v3-${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/pkg${{ matrix.label }}/cases.json
+            ${{ runner.temp }}/run/*.log
+            ${{ runner.temp }}/run/keys.txt
+            ${{ runner.temp }}/run/receipts/*/*.log
+            ${{ runner.temp }}/run/receipts/*/metrics.txt
+            ${{ runner.temp }}/run/receipts/*/verdict.json
+            ${{ runner.temp }}/run/receipts/*/checked.sha256
+            ${{ runner.temp }}/run/receipts/*/tests/*.json
+            ${{ runner.temp }}/run/receipts/*/tests/identifier
+            ${{ runner.temp }}/run/receipts/*/tests/candidate
