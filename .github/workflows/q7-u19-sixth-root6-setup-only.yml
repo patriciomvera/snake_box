@@ -1,0 +1,88 @@
+name: Q7 U19 sixth root6 corrected post-copy setup only
+on:
+  push:
+    branches: [checkpoint/c7-u19-third-2826-4251-source-only]
+    paths: [".github/workflows/q7-u19-sixth-root6-setup-only.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-bank:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 5a8e37640d4457679becae9480de9ff172a7812b
+          path: old-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: abf9fd2e950861599d4e456321be7890fa71e897
+          path: source-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 9b5c6a8dce70d3d3193869e8c69435fc401d0b29
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact sixth root6 corrected stage ONLY stage and real PLAN_ONLY
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          S="$PWD/scope-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          OLD="$PWD/old-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          NEW="$PWD/source-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          test "$(git -C scope-pack rev-parse HEAD)" = 9b5c6a8dce70d3d3193869e8c69435fc401d0b29
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '94ab139d3e48e19e9e6bc464c955bc2e5131a41539c0bfafeb040a06c23b509d' "$S/stage-sixth-root6-v2.py" | sha256sum -c -
+          printf '%s  %s\n' '51e8f9c2d206e934fe0c335e93b4b46ed7afc6baf7794034ca2d9c606f5d27a3' "$S/run-sixth-root6-hf-native-v2.sh" | sha256sum -c -
+          printf '%s  %s\n' 'c6a98bc8f87f24cfb487e99d21f9cc400a38b0db81db56fd4147e162cb889b9d' "$S/SIXTH-ROOT6-V2-SCOPE.json" | sha256sum -c -
+          PKG="$RUNNER_TEMP/u19-pkg"; RUN="$RUNNER_TEMP/u19-lean-run"; OMA="$RUNNER_TEMP/u19-oma-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          echo "S=$S" >> "$GITHUB_ENV"
+          python3 -I "$S/stage-sixth-root6-v2.py" --plan "$S/SIXTH-ROOT6-V2-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-plan.log"
+          python3 -I "$S/stage-sixth-root6-v2.py" "$S/SIXTH-ROOT6-V2-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-stage.log"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/u19-offline.log"
+          PLAN_ONLY=1 bash "$S/run-sixth-root6-hf-native-v2.sh" "$PKG" "$RUNNER_TEMP/u19-dry-plan" "$OMA"
+          (cd "$PKG"; sha256sum --quiet -c SHA256SUMS)
+          test "$(git -C source-pack rev-parse HEAD)" = abf9fd2e950861599d4e456321be7890fa71e897
+          test ! -e "$RUN"
+          printf 'U19_ROOT6_POSTCOPY_PLAN_ONLY_PASSED\n' | tee "$RUNNER_TEMP/u19-postcopy.log"
+      - name: Preserve raw post-copy setup receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-sixth-root6-setup-only-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u19-plan.log
+            ${{ runner.temp }}/u19-stage.log
+            ${{ runner.temp }}/u19-offline.log
+            ${{ runner.temp }}/u19-pkg/PILOT-SCOPE.json
+            ${{ runner.temp }}/u19-pkg/cases.json
+            ${{ runner.temp }}/u19-pkg/SHA256SUMS
+            ${{ runner.temp }}/u19-postcopy.log
+            ${{ runner.temp }}/u19-dry-plan/keys.txt
