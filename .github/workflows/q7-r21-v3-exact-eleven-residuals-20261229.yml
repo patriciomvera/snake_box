@@ -1,0 +1,108 @@
+name: Q7 R21 exact eleven v3 residual cohorts ONLY
+on:
+  push:
+    branches: [checkpoint/r21-v3-exact-eleven-residuals-20261229]
+    paths: [".github/workflows/q7-r21-v3-exact-eleven-residuals-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  immediate:
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        include:
+          - {group: '32', package: 'p032', count: 31, stage_ref: 'ee2f3d49cc82d4b3437ba8ac45bd670fcaeb6ef6', stage_base: 'R21-v3-five-residuals-actual-ready', manifest: '543f25caf8b2fcf097082e80fe4e73d9871998cf7eb303c5fef461288db56186'}
+          - {group: '40', package: 'p040', count: 32, stage_ref: 'ee2f3d49cc82d4b3437ba8ac45bd670fcaeb6ef6', stage_base: 'R21-v3-five-residuals-actual-ready', manifest: '361dbe102cfdace31312edc4271007e913eb425ba0eb7098ae2c1e6d647e5f5c'}
+          - {group: '48', package: 'p048', count: 32, stage_ref: 'ee2f3d49cc82d4b3437ba8ac45bd670fcaeb6ef6', stage_base: 'R21-v3-five-residuals-actual-ready', manifest: '079ab80a29c549b2edb15d81d9fa1a6998747b46603c6308ded05d8fc6afbe92'}
+          - {group: '96', package: 'p096', count: 32, stage_ref: 'ee2f3d49cc82d4b3437ba8ac45bd670fcaeb6ef6', stage_base: 'R21-v3-five-residuals-actual-ready', manifest: '1695eb7e0abbe67bcfacf2d3a149bc9bd2a3a80ead3308d73b757bdfb8a04269'}
+          - {group: '184', package: 'p184', count: 32, stage_ref: 'ee2f3d49cc82d4b3437ba8ac45bd670fcaeb6ef6', stage_base: 'R21-v3-five-residuals-actual-ready', manifest: '9eb5830d0977be49572024ccee08e7746de42fd365aab520da76cc4276e904df'}
+          - {group: '56', package: 'p056', count: 32, stage_ref: 'b0be0368e41139bbc198d1d2b587d97d25113d50', stage_base: 'R21-v3-two-residuals-actual-ready', manifest: '566b30d931781c3250c675b472b2d9175f51a3df141c32f301abcad02cbe8351'}
+          - {group: '104', package: 'p104', count: 32, stage_ref: 'b0be0368e41139bbc198d1d2b587d97d25113d50', stage_base: 'R21-v3-two-residuals-actual-ready', manifest: 'cac395e2e9e617283a7dbb33c7a0dc01693819a5b6de425e4bdc1922b71d544e'}
+          - {group: '164', package: 'p164', count: 16, stage_ref: '17b3e8152db3d09e8363ce1bde3c54cad365d8e2', stage_base: 'R21-v3-three-more-residuals-actual-ready', manifest: '2452a43f6863a45e4b7d8a29be814b5689f2a2475c8c4015150ac12dcd7cdc13'}
+          - {group: '168', package: 'p168', count: 32, stage_ref: '17b3e8152db3d09e8363ce1bde3c54cad365d8e2', stage_base: 'R21-v3-three-more-residuals-actual-ready', manifest: '111761ba5de97ef6d63afc23693ebe66c8f7dd363cab8bc0d878af0f5a1c754a'}
+          - {group: '64', package: 'p064', count: 32, stage_ref: '17b3e8152db3d09e8363ce1bde3c54cad365d8e2', stage_base: 'R21-v3-three-more-residuals-actual-ready', manifest: '3d05c3bda455d8312554b42700f8b28490120c1c9b33887a3a6301eb1d780bea'}
+          - {group: '160', package: '.', count: 16, stage_ref: 'f6a370bf481f875d8b8ec6a932eb8d5920f4e3b9', stage_base: 'R21-v3-p160-residual-actual-ready', manifest: '96253976e42d719b1d60244abf42f82c49d5e9ec85d8972af3ba59fb8a7a22a3'}
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: ${{ matrix.stage_ref }}
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/${{ matrix.stage_base }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY verify exact source and actual sole raw, immediate selector
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          COMMON="$PWD/scope-pack/checkpoints/q7-derived/c6-independent-donor-roots/${{ matrix.stage_base }}"
+          PKG="$COMMON/${{ matrix.package }}"
+          RUN="$RUNNER_TEMP/r21-v3-eleven-residuals-$GROUP"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          test "$(git -C scope-pack rev-parse HEAD)" = ${{ matrix.stage_ref }}
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '04a29fa4c4954463146d79aaa7de3883f6b6561a265d9e51ef67efbced602ae4' "$PKG/materialize.py" |sha256sum -c -
+          python3 -I "$PKG/materialize.py" "$PKG"
+          printf '%s  %s\n' '${{ matrix.manifest }}' "$PKG/SHA256SUMS" |sha256sum -c -
+          (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
+          PLAN_ONLY=1 bash "$PKG/run-cohort.sh" "$PKG" "$RUNNER_TEMP/zh5-dry-plan" "$OMA"
+          test "$(wc -l < "$RUNNER_TEMP/zh5-dry-plan/keys.txt")" = ${{ matrix.count }}
+          python3 -I - "$PKG" "$OMA" "$GROUP" <<'PY'
+          import pathlib,json,subprocess,sys
+          p,o=map(pathlib.Path,sys.argv[1:3]);g=sys.argv[3]
+          C=json.loads((p/'cases.json').read_bytes()); P=json.loads((p/'COHORT.json').read_bytes())
+          assert P['cohort']==g and len(P['keys'])==${{ matrix.count }} and set(P['keys'])==set(C) and len(P['accepted'])==8 and not set(C)&(set(P['accepted'])|set(P['activeExcluded']))
+          assert P['activeExcluded']==(['r21_eighth032_022'] if g=='32' else [])
+          for f in sorted(P['sourceFiles']):
+              subprocess.run(['python3','-I',str(o/'tools/lint.py'),'--code',str(p/f)],check=True)
+          PY
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged official checker one exact warm cohort only
+        shell: bash
+        timeout-minutes: 180
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-cohort.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-r21-v3-eleven-residuals-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-offline.log
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/keys.txt
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/*.log
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/metrics.txt
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/tests/identifier
+            ${{ runner.temp }}/r21-v3-eleven-residuals-${{ matrix.group }}/receipts/*/tests/candidate
