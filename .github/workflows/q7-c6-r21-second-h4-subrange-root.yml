@@ -1,0 +1,62 @@
+name: Q7 C6 R21 exact second H4 smaller subrange root
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r21-second-h4-subrange-root-active"]
+    paths: [".github/workflows/q7-c6-r21-second-h4-subrange-root.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r21-second-h4-subrange-root-exact-bbf6d5cc
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [root]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 3f260a5221a04bd8af1616ee9dd5a4052ac61d92
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r21-second-h4-subrange-root-official
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == root ]]
+          test "$(git -C source rev-parse HEAD)" = 3f260a5221a04bd8af1616ee9dd5a4052ac61d92
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r21-second-h4-subrange-root-official"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-second-h4-subrange-root-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 8ddfae3a93c58b4e356bc7e50f05e3053928283c71b9adc60f117e9d252c9f74 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 49db18061c69d4848816cf8f666d8d1fe8da308227a212d0d58ae0517e5839b4 run-r21-second-h4-subrange-root.sh | sha256sum -c -; bash run-r21-second-h4-subrange-root.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r21-second-h4-subrange-root.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r21-second-h4-subrange-root-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-second-h4-subrange-root-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r21-second-h4-subrange-root-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'root':'r21_second_h4_subrange_root'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r21-second-h4-subrange-root-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r21-second-h4-subrange-root-evidence
+          if-no-files-found: warn
