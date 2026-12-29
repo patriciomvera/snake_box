@@ -1,0 +1,43 @@
+name: Q7 C6 G9 complement63 subroots
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-complement63-subroots.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: [g9_complement63_left, g9_complement63_right]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5032abe215aa31af7d925f8814e921dc05322914
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-046-053-complement63-subroots-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and actual parent/sibling63 gate
+        env:
+          EXACT_KEY: ${{ matrix.key }}
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-046-053-complement63-subroots-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = bf89da4d2622664971e43bcbc35814767b93217d5c07c7af273bfa875ccc0e3d
+          test "$(sha256sum run-common-parent.sh | cut -d' ' -f1)" = 3de913314f551d2294f024fb4280e8054eacf603e96415130d7c64c324fe2697
+          python3 -I verify-actual.py .
+          bash run-common-parent.sh --plan "$EXACT_KEY"
+      - name: Exact unchanged official reduction checker
+        env:
+          EXACT_KEY: ${{ matrix.key }}
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-046-053-complement63-subroots-ready/run-common-parent.sh' --run "$EXACT_KEY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-complement63-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/
+          if-no-files-found: warn
+          retention-days: 90
