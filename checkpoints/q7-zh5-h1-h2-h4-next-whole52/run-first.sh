@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo '90b3c79975f7bd3361458a88e3b681433d9919416ab70c071dda63f99115e2a1  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo 'b52b5d63681d19372d3ea7cf61225580d7327665537cd0a7a251945290907abb  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,7 +23,7 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H3"]
+ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H2_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1_H1_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1_H1_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H3_R1_H4_R1_H2_R1_H4_R1_H3"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
@@ -114,4 +114,4 @@ PY
   fi
   (cd "$run/receipts/$key";sha256sum --quiet -c checked.sha256)
 done < "$run/keys.txt"
-echo "ZH5_CHILD36_H2_FIRST3_ACTUAL_ACCEPTED"
+echo "ZH5_CHILD36_H2_EXACT_GROUP_ACTUAL_ACCEPTED"
