@@ -1,0 +1,49 @@
+name: Q7 C6 G25 exact final 94-fresh terminals
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g25-94fresh-final-terminals.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: ["G25_94fresh_terminal_H1","G25_94fresh_terminal_H2"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a6b2788611446d384601e696e8f94b6145966390
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-final-terminals-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and authentic compiled ancestor chain
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-final-terminals-ready'
+          test "$(sha256sum run-final-terminals.sh | cut -d' ' -f1)" = 63223f5ff065c87f299eeec5327943a3487300ed345b2fc54532ca329f764af9
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 19107ae711a8c28e747c38be8e87210f52fe9a41d84a1a7542336038c97ddc19
+          sha256sum --quiet -c SHA256SUMS
+          bash run-final-terminals.sh --plan ${{ matrix.key }}
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official final terminal checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-final-terminals-ready/run-final-terminals.sh' --run ${{ matrix.key }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g25-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/check.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/lint.log
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/tests/identifier
+          if-no-files-found: error
