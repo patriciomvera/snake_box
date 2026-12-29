@@ -1,1 +1,0 @@
-Exact seven-node right transition under actual R21 midpoint216229, 23,158 rows216230–239406 once; 9975 inherited+331 new. Exact generic seed bounds10229/2140 checked. Root-only dormant, no terminal execution.
