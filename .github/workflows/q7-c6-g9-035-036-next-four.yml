@@ -1,0 +1,45 @@
+name: Q7 C6 G9 next sibling four exact gates in two warm groups
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g9-035-036-next-four.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: ['g9_035_pair','g9_036_pair']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 09930ee9fff5088f57956958899d55ec17c64ecd
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G9-035-036-next-four-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and authentic compiled ancestor chain
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-035-036-next-four-ready'
+          test "$(sha256sum run-two-warm-groups.sh | cut -d' ' -f1)" = 2f3540a9457e94bf36f3bbc8d26e656fef3fdc88d18e95d6c38ac6942d1d120a
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 2c72a614597eec2352d07dbcdc2ecd83de46b2582b18e3ada6807cee0523489a
+          sha256sum --quiet -c SHA256SUMS
+          bash run-two-warm-groups.sh --plan ${{ matrix.group }}
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official sequential roots checker
+        env:
+          Q7_RECEIPTS_DIR: '${{ runner.temp }}/q7-c6-receipts'
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-035-036-next-four-ready/run-two-warm-groups.sh' --run ${{ matrix.group }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-next-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '${{ runner.temp }}/q7-c6-receipts/'
+          if-no-files-found: error
