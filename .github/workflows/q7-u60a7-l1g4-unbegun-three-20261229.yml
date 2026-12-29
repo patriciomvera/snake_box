@@ -1,0 +1,115 @@
+name: Q7 U60a7 lane1 l1g4 unbegun 12 08 20 ONLY
+on:
+  push:
+    branches: [checkpoint/u60a7-l1g4-unbegun-three-20261229]
+    paths: [".github/workflows/q7-u60a7-l1g4-unbegun-three-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  resume:
+    name: l1g4-unbegun-12-08-20
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact original immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 28440385fea3f2181d25b1ec4fb4728f68a09660
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout immutable prior partial receipt ledger
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: ade79e70c03738357c4d55c372a3b7c6755a0722
+          path: audit-pack
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/u60a7-lane1-6-first-52548558702/settled-l6g2-l6g4-l1g4
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY immutable gate original raw prior acceptance and exactly three unbegun
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 28440385fea3f2181d25b1ec4fb4728f68a09660
+          test "$(git -C audit-pack rev-parse HEAD)" = ade79e70c03738357c4d55c372a3b7c6755a0722
+          cat > "$RUNNER_TEMP/resume-three.py" <<'PY'
+          #!/usr/bin/env python3
+          """Authorized l1g4 unbegun recovery only: original exact runner, three selectors."""
+          import hashlib,json,os,pathlib,subprocess,sys,zipfile
+          assert len(sys.argv)==5 and sys.argv[1] in ("--plan","--run")
+          mode=sys.argv[1]; p,a,z=map(lambda x:pathlib.Path(x).resolve(),sys.argv[2:])
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          blob=lambda b:hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
+          assert sha((p/"SHA256SUMS").read_bytes())=="d0c47b242f26c21a90e5e4b920de5fc4677fbb694491eabefc54bea3cf7e858b"
+          assert blob(a.read_bytes())=="e8b22306f5fb993f1e4f8d1d2fcc08a222bb671f"
+          assert sha(z.read_bytes())=="0750e64dcd46280729786a1ab85e8162d6f6fc329669ef47493b605bfcd9ef59"
+          audit=json.loads(a.read_bytes()); scopes=json.loads((p/"SELECTORS.json").read_bytes()); cs=json.loads((p/"cases.json").read_bytes())
+          prior=["u60_lane1_packet15","u60_lane1_packet22"]
+          want=["u60_lane1_packet12","u60_lane1_packet08","u60_lane1_packet20"]
+          g=[x for x in audit["groups"] if x["exactKeys"]==prior+want];assert len(g)==1
+          g=g[0];assert g["run"]==52548558702 and g["artifact"]==18159572087 and g["actual"]==1 and [r["key"] for r in g["rows"]]==prior[:1]
+          assert audit["failure"]["key"]==prior[1] and audit["failure"]["exit"]==137 and audit["failure"]["unbegun"]==want and audit["failure"]["independent"]
+          assert scopes["l1g4"]==prior+want
+          assert all(cs[k]["requires"]==[] and cs[k]["subgoals"]==0 for k in want)
+          for k in want:
+           c=cs[k];assert sha((p/c["file"]).read_bytes())==c["sha256"]==next(r["sourceSHA"] for r in g["unverified"] if r["key"]==k)
+          with zipfile.ZipFile(z) as zz:
+           assert zz.testzip() is None
+           ns=zz.namelist()
+           for k in want:assert not any(k in n for n in ns)
+           for k in prior:assert sum(n.endswith("/"+k+".log") for n in ns)==1
+           assert sum(n.endswith("/receipts/"+prior[0]+"/verdict.json") for n in ns)==1
+           assert not any(n.endswith("/receipts/"+prior[1]+"/verdict.json") for n in ns)
+           for f in ("SHA256SUMS","SELECTORS.json","cases.json","CHAIN-PINS.json"):
+            fs=[n for n in ns if n.endswith("/"+f)];assert len(fs)==1 and zz.read(fs[0])==(p/f).read_bytes()
+          plan=subprocess.check_output(["bash",str(p/"run-chain.sh"),"--plan","l1g4"],text=True)
+          rows=[l.split() for l in plan.splitlines() if l.startswith("Q7_U60A7_LANE_FIRST_PACKETS_PLAN ")]
+          assert [r[2] for r in rows]==prior+want and all(cs[r[2]]["sha256"]==r[3] for r in rows)
+          for r in rows[2:]:print("Q7_RESUME_ONLY_PLAN",*r[1:],flush=True)
+          src=(p/"run-chain.sh").read_text()
+          old='mapfile -t keys < <(python3 -I -c \'import json,sys;print(*json.load(open(sys.argv[1]))[sys.argv[2]],sep="\\n")\' "$pkg/SELECTORS.json" "$group")'
+          assert src.count(old)==1
+          new="keys=("+" ".join(want)+")"
+          derived=src.replace(old,new)
+          assert derived.replace(new,old)==src
+          subprocess.run(["bash","-n"],input=derived,text=True,check=True)
+          if mode=="--run":
+           os.execv("/bin/bash",["bash","-c",derived,str(p/"run-chain.sh"),"--run","l1g4"])
+          
+          PY
+          printf '%s  %s\n' e7653469ec65f62a92da8692213a531c6618bd9bf7ffc2368d0bae1c9d0d20b0 "$RUNNER_TEMP/resume-three.py" | sha256sum -c -
+          pkg=rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          audit=audit-pack/checkpoints/q7-derived/acceptance-ledger/u60a7-lane1-6-first-52548558702/settled-l6g2-l6g4-l1g4
+          python3 -I "$RUNNER_TEMP/resume-three.py" --plan "$pkg" "$audit/ACTUAL-ACCEPTED.json" "$audit/provider-18159572087.zip"
+      - name: Execute original checker only for exact selected 12 08 20
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' e7653469ec65f62a92da8692213a531c6618bd9bf7ffc2368d0bae1c9d0d20b0 "$RUNNER_TEMP/resume-three.py" | sha256sum -c -
+          pkg=rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          audit=audit-pack/checkpoints/q7-derived/acceptance-ledger/u60a7-lane1-6-first-52548558702/settled-l6g2-l6g4-l1g4
+          python3 -I "$RUNNER_TEMP/resume-three.py" --run "$pkg" "$audit/ACTUAL-ACCEPTED.json" "$audit/provider-18159572087.zip"
+      - name: Preserve exact raw prefix or complete three
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u60a7-l1g4-unbegun-three-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/*.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/check.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-l1g4/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/SELECTORS.json
