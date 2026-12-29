@@ -1,0 +1,134 @@
+name: Q7 exact ZH5 H4 first genuine root q1 current802f ONLY
+on:
+  push:
+    branches: [checkpoint/zh5-h4-q1-802f-actual-20261229]
+    paths: [".github/workflows/q7-zh5-h4-q1-802f-actual.yml"]
+permissions:
+  contents: read
+jobs:
+  sole:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 5759a3f33052512c2ad1029c6a1d424f2daa10aa
+          sparse-checkout: checkpoints/q7-derived/zh5-h4-q1-actual-ready
+          path: stage
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 802f9f5af5322212e4719d7f482b750c29cf6ea6
+          path: oma
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma.sh
+            /tools/check.sh
+            /tools/oma_guard.lean
+            /tools/oma_stage.lean
+            /tools/lint.py
+            /tools/oma_audit.lean
+            /tools/large_proofs.txt
+            /data/catalog.json
+            /data/twins.json
+            /reductions/SnakeInBox.snake_small_dimensions.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean
+            /reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean
+            /.gitignore
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact physical PLAN and historical raw
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$PWD/stage/checkpoints/q7-derived/zh5-h4-q1-actual-ready"
+          O="$PWD/oma"; R="$RUNNER_TEMP/zh5-h4-q1"
+          echo "P=$P" >> "$GITHUB_ENV"; echo "O=$O" >> "$GITHUB_ENV"; echo "R=$R" >> "$GITHUB_ENV"
+          mkdir -p "$R"
+          test "$(git -C stage rev-parse HEAD)" = 5759a3f33052512c2ad1029c6a1d424f2daa10aa
+          printf '%s  %s\n' a036be339ef544135730de2b898a518423f850bbbfdf9b1cbaccee30c76a2821 "$P/PLAN-SPEC.json" |sha256sum -c -
+          printf '%s  %s\n' 145058a4dbad2e92bffcf8e1f315a7303ed58cebcec158fbf6df8d2fa0942cbd "$P/plan.py" |sha256sum -c -
+          cmp "$O/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean" "$P/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean"
+          cp "$P"/parents/*.lean "$P"/reductions/*.lean "$O"/reductions/
+          python3 -I "$P/plan.py" "$O" "$R/physical-plan" |tee "$R/plan.log"
+          cp "$P/PLAN-SPEC.json" "$R/lineage.json"
+          cp "$P/lint.json" "$R/lint.json"
+          sha256sum "$P"/reductions/*.lean |tee "$R/source.sha256"
+      - name: Pinned Lean and warm public dependencies
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 LEAN_NUM_THREADS=1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version |tee "$R/toolchain.log" |grep -F '4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+          git init -q "$R/FC"; git -C "$R/FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C "$R/FC" fetch --no-tags --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C "$R/FC" checkout -q --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cd "$R/FC"
+          sha256sum -c <<'SUMS'
+          c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json
+          738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c  lakefile.toml
+          3b9c7cff44f5cddc63e3e01d1219c83c9277cdd3903cc66ae8b93ea0dcdb4d83  FormalConjectures/Wikipedia/SnakeInTheBox.lean
+          SUMS
+          lake exe cache get 2>&1 |tee "$R/cache.log"
+          python3 -I - <<'PY' |tee "$R/packages.log"
+          import json,subprocess as sp
+          from pathlib import Path
+          m=json.loads(Path('lake-manifest.json').read_text())
+          for p in m['packages']:
+              path=Path(m['packagesDir'])/p['name']
+              assert sp.check_output(['git','-C',path,'rev-parse','HEAD'],text=True).strip()==p['rev']
+              assert not sp.check_output(['git','-C',path,'status','--porcelain','--untracked-files=no'])
+              print(p['name'],p['rev'])
+          PY
+          lake build --no-build +Mathlib 2>&1 |tee "$R/mathlib.log"
+          lake build FormalConjecturesUtil FormalConjecturesForMathlib FormalConjectures.Wikipedia.SnakeInTheBox 2>&1 |tee "$R/warm.log"
+      - name: Exactly one official checker unchanged
+        shell: bash
+        timeout-minutes: 38
+        run: |
+          set -euo pipefail
+          export OMA_FC="$R/FC" OMA_LINT_BASE=802f9f5af5322212e4719d7f482b750c29cf6ea6 OMA_LINT_MERGED=1 LEAN_NUM_THREADS=1 ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 MALLOC_ARENA_MAX=2
+          unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
+          cd "$O"
+          f="reductions/$(basename "$P"/reductions/*.lean)"
+          test "$(git rev-parse HEAD)" = "$OMA_LINT_BASE"
+          cmp "$f" "$P/$f"
+          rc=0
+          /usr/bin/time -v -o "$R/metrics.txt" bash tools/check.sh "$f" "$R/verdict.json" >"$R/check.log" 2>&1 || rc=$?
+          echo "Client exit $rc" |tee -a "$R/check.log"
+          cat "$R/check.log"
+          cmp "$f" "$P/$f"
+          test "$rc" = 0
+          python3 -I - "$R" <<'PY'
+          import sys,re,json,pathlib
+          r=pathlib.Path(sys.argv[1]);v=json.loads((r/'verdict.json').read_bytes());a=json.loads((r/'lint.json').read_bytes())
+          assert v['verdict']=='accepted' and v['ok'] and all(v[k]==a[k] for k in ['file','theorem','imports','target','hypotheses','prerequisite','type','polarity'])
+          assert 'OMA guard: ok' in v['log'] and len(v['hypotheses'])==4
+          m=re.search(re.escape("'"+v['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',v['log'])
+          assert m and set(re.split(r',\s*',m[1].strip()))<={'propext','Classical.choice','Quot.sound'}
+          PY
+          (cd "$R"; sha256sum check.log lint.json verdict.json metrics.txt source.sha256 lineage.json plan.log >checked.sha256)
+          echo 'Q7_ACCEPTED zh5_h4_q1'
+      - name: Preserve exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-zh5-h4-q1-802f-actual-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-h4-q1/*.log
+            ${{ runner.temp }}/zh5-h4-q1/*.json
+            ${{ runner.temp }}/zh5-h4-q1/*.sha256
+            ${{ runner.temp }}/zh5-h4-q1/metrics.txt
+            ${{ runner.temp }}/zh5-h4-q1/physical-plan/lint.json
