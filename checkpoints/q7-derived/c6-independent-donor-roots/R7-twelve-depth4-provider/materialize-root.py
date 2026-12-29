@@ -25,7 +25,7 @@ for j,co in enumerate(g['cohorts']):
  assert sha(src/'EXACT-HANDOFF.json')==co['handoffSHA'] and sha(src/'PARTS-MANIFEST.json')==co['partsManifestSHA']
  m=J(src/'PARTS-MANIFEST.json'); assert m['zipSHA256']==co['zipSHA'] and len(m['members'])==co['exactMemberCount'] and len(m['parts'])==co['partCount']
  dest=p/f'extracted{j}'
- subprocess.run([sys.executable,'-I',str(transport.parent/'public-source-parts.py'),'verify',str(src),str(dest)],check=True)
+ subprocess.run([sys.executable,'-I',str(transport/'public-source-parts.py' if (transport/'public-source-parts.py').exists() else transport.parent/'public-source-parts.py'),'verify',str(src),str(dest)],check=True)
  h=J(dest/'EXACT-HANDOFF.json');assert h['packetRange']==co['packetRange'] and h['firstEighthExcluded'] and len(h['cases'])==co['sourceScopes']
  rr=next(iter(h['cases'].values()));assert rr['sha256']==root['sha256'] and rr['orderedInputs']==g['orderedInputs'] and rr['file']==root['file'] and rr['subgoals']==2
  candidate=dest/root['file'];assert sha(candidate)==root['sha256'];cp(candidate,p/root['file']);shutil.rmtree(dest)
