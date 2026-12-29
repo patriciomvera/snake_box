@@ -1,0 +1,35 @@
+{
+  "status": "STALE_CLOSURE_STATEMENT_TEXT_ONLY_SUPERSEDED",
+  "sealRef": "d6d6d662baea131df43c54a222c0e3c98a6aa913",
+  "sealPath": "checkpoints/q7-derived/c5-triangle/zh5-reserved-sole-terminal/actual-accepted/ZH5.R1.H1.EXACT-FULL-499.json",
+  "sealBlob": "1b67cf5ed9901443d8abcb7db3deea25131f2373",
+  "exactFields": {
+    "node_count": 499,
+    "expected_node_count": 499,
+    "counts": {
+      "accepted_exact_source|juanito": 159,
+      "accepted_exact_source|kai": 340
+    },
+    "closed_by_reference": true,
+    "not_accepted_for_current_source": []
+  },
+  "previousStaleText": "NOT closed: 498/499 nodes have an accepted receipt for the exact current source (159 ours + 339 Kai). ZH5.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1 current source de8a6797 has no accepted receipt found; its published receipt ib_zh5_H1_H2_R1_H2_R1_H2_R1_H1 records f29417fc. The stale leaf_max receipt (5128f52e) is not credited; that node is credited through Kai receipt for current source a687f685.",
+  "correctText": "CLOSED: 499/499 exact current sources accepted (159 Juanito + 340 Kai); missing current source de8a6797 accepted by actual raw receipt4f624753. Stale alternative f29417fc is not credited.",
+  "lastRawRef": "4f6247535912941d4e0678d6687a47d0c9b9c61d",
+  "lastRawPath": "checkpoints/q7-derived/c5-triangle/zh5-reserved-sole-terminal/actual-accepted/zh5_h1_missing.json",
+  "lastRawBlob": "4c6af14b1f35f7242aa6dde7710acf0d250ce11c",
+  "lastRawSource": "de8a67977acf1311b1a009d9dde2fda2cf0c12ba191144ab164027336022f962",
+  "lastRawHashes": {
+    "check.log": "ec42f254204b61770fe4b301da2ade792daf9fcf3d45508ee685bb519fe550af",
+    "lint.log": "551000ef1cc07ebe923cb4b501ae5c0239bddd6190f2b558c25f88914e5bb7e6",
+    "metrics.txt": "64c1a9cdcc4a8887dd58b13ac6139b8a3ebdfdc54d6e1b87008e0c5cb9c941eb",
+    "verdict.json": "911ac9cfd04bd3094c84e5c6f9485312d6d5e1a9dddd27a8c09c403b672b8a2c",
+    "tests/identifier": "362cc17347e3d7223baf4711fa20ad8ecaab880f5ac0131caba0da7772b8e754",
+    "tests/ancestors.json": "bd5a5772da93214071dfe154a9d7d5f33cfb79eee457ec42d0d51c1f82b88c22",
+    "tests/lint.json": "f6f524a7eb945cd108afe0f29c7b4d0f223b4f0aebf3bc7481f6c60d384a4107",
+    "tests/lineage.json": "4d091a4b05a64fe55463250d3e72b181d01b3c4b258dc81b317ab06c4933e11d",
+    "checked.sha256": "b07491180f043e17cddf0058fa430b6c532ef1458129016987b23015424079da",
+    "tests/candidate": "d16030090e38a869c111d07c4ff745354d2296ad2f41ca46f64473e0e9109349"
+  },
+  "note": "This separate clarification corrects stale text only. Original immutable proof/receipt/seal bytes remain unchanged. 499 unique nodes all accepted_exact_source fields; final raw10 rehashed equal exact receipt and source. No new kernel run or original credit."
+}
