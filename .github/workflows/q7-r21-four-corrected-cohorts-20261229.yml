@@ -1,0 +1,109 @@
+name: Q7 R21 exact four corrected forty-node cohorts ONLY
+on:
+  push:
+    branches: [checkpoint/r21-four-corrected-cohorts-20261229]
+    paths: [".github/workflows/q7-r21-four-corrected-cohorts-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  immediate:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: '96', cohort: p096, transport: '096-127', transport_ref: '3404358715172929fe552e1b44cb6f8dea8532c0', manifest: 'f2772405818516b45b623285a4bfa769c6d6e7971f62eafdbc689c9792bc749a'}
+          - {group: '104', cohort: p104, transport: '096-127', transport_ref: '3404358715172929fe552e1b44cb6f8dea8532c0', manifest: '717f34f996317341299d5b681c9e4d401ffa8df9ad544d4ec05eae7d765f4391'}
+          - {group: '168', cohort: p168, transport: '160-191', transport_ref: '08331d55ba7ea8709a5643bd584b93826060710a', manifest: '603b8065d1c05ce8018cbf88e2cd7888a946fd9110453a77f6f400cdc977e981'}
+          - {group: '184', cohort: p184, transport: '160-191', transport_ref: '08331d55ba7ea8709a5643bd584b93826060710a', manifest: '2e940b85d2de86b4912cab2a9119ea84adc194e51542073ff93de8e28ea851ea'}
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 035f22d4ac94464fb7f05be1da2a089936d85438
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-corrected-four-cohorts-ready
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: ${{ matrix.transport_ref }}
+          path: transport-pack
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth-p${{ matrix.transport }}-math-transport
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY verify exact source and actual sole raw, immediate selector
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          COMMON="$PWD/scope-pack/checkpoints/q7-derived/c6-independent-donor-roots/R21-corrected-four-cohorts-ready"
+          PKG="$COMMON/${{ matrix.cohort }}"
+          RUN="$RUNNER_TEMP/r21-four-corrected-cohorts-$GROUP"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          test "$(git -C scope-pack rev-parse HEAD)" = 035f22d4ac94464fb7f05be1da2a089936d85438
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          test "$(git -C transport-pack rev-parse HEAD)" = '${{ matrix.transport_ref }}'
+          printf '%s  %s\n' 'd043114e138c24950529f286ca4900df6c8808a07658b13059a3d98d32d64b33' "$COMMON/materialize.py" |sha256sum -c -
+          python3 -I "$COMMON/materialize.py" "$PKG" "$PWD/transport-pack/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth-p${{ matrix.transport }}-math-transport"
+          printf '%s  %s\n' '${{ matrix.manifest }}' "$PKG/SHA256SUMS" |sha256sum -c -
+          (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
+          PLAN_ONLY=1 bash "$PKG/run-cohort.sh" "$PKG" "$RUNNER_TEMP/zh5-dry-plan" "$OMA"
+          test "$(wc -l < "$RUNNER_TEMP/zh5-dry-plan/keys.txt")" = 40
+          python3 -I - "$PKG" "$OMA" "$GROUP" <<'PY'
+          import pathlib,json,subprocess,sys
+          p,o=map(pathlib.Path,sys.argv[1:3]);g=sys.argv[3]
+          C=json.loads((p/'cases.json').read_bytes()); P=json.loads((p/'COHORT.json').read_bytes())
+          assert P['cohort']==g and len(P['keys'])==40 and set(P['keys'])==set(C)
+          for f in sorted(P['sourceFiles']):
+              subprocess.run(['python3','-I',str(o/'tools/lint.py'),'--code',str(p/f)],check=True)
+          PY
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged official checker one exact warm cohort only
+        shell: bash
+        timeout-minutes: 180
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-cohort.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-r21-four-corrected-cohorts-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-offline.log
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/keys.txt
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/*.log
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/metrics.txt
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/tests/identifier
+            ${{ runner.temp }}/r21-four-corrected-cohorts-${{ matrix.group }}/receipts/*/tests/candidate
