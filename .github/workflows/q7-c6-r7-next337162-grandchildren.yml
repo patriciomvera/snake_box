@@ -1,0 +1,62 @@
+name: Q7 C6 R7 next exact archived midpoint337162 children
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-next337162-grandchildren-active"]
+    paths: [".github/workflows/q7-c6-r7-next337162-grandchildren.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-next337162-grandchildren-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [p1, p2, p3, p4]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 9583333c642df243b5e63be5a7af441da8914d02
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-next337162-grandchildren-stage
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == p1 || "$SCOPE" == p2 || "$SCOPE" == p3 || "$SCOPE" == p4 ]]
+          test "$(git -C source rev-parse HEAD)" = 9583333c642df243b5e63be5a7af441da8914d02
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-grandchildren-stage"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-grandchildren-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 826b459908e424ff8407db3655ad94aaf85599c0ca95646eee6cb357d581093b SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 937c213179c51508970a9d40874715cc4f831e94867c62d73a2999742067fc83 run-r7-next337162-grandchildren.sh | sha256sum -c -; bash run-r7-next337162-grandchildren.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next337162-grandchildren.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next337162-grandchildren-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-grandchildren-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-next337162-grandchildren-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={"p1":"r7_next266344_root","p2":"r7_next313577_root","p3":"r7_next360753_root","p4":"r7_next407923_root"}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-next337162-grandchildren-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-next337162-grandchildren-evidence
+          if-no-files-found: warn
