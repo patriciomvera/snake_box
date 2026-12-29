@@ -1,0 +1,57 @@
+name: Q7 U20a25 fifth exact bounded representative five gates
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-fifth-balanced-representative-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  fifth_balanced_representative:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 545e8c639f49edff5a075ef8f16ae416300a6f4d
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: exact fourth transition + two actual midpoints and representative order"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 545e8c639f49edff5a075ef8f16ae416300a6f4d
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage
+          printf '%s  %s\n' d6117a4ff142f9c4eaad7a6978164474816e25409edf7a995d665dddb133166a SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 545e8c639f49edff5a075ef8f16ae416300a6f4d
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage
+          bash run-chain.sh --run
+      - name: Preserve exact raw midpoint receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-fifth-balanced-representative-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/*.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-fifth-balanced-representative/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-balanced-representative-stage/CHAIN-SCOPE.json
