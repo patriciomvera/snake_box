@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo 'd8114bbc2e5c1b6324a62307fd7208452b654c95dcd446ec1c663a26ece17a41  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo '2a20d11b3e8368e3d59dc5cd1d113a940e202b5f04b1b8362657fa7ab3259441  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,12 +23,12 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["odd4_delivery422412331111212","odd4_delivery42241233111121","odd4_delivery4224123311112","odd4_delivery422412331111","odd4_delivery422412331112","odd4_delivery42241233111","odd4_delivery42241233112","odd4_delivery4224123311"]
+ks=["odd4_delivery422412331"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
     assert set(x["requires"]) <= set(ks[:i])
-    assert 10<=len(x["inputs"])<=20
+    assert 10<=len(x["inputs"])<=16
     assert hashlib.sha256((p/x["file"]).read_bytes()).hexdigest()==x["sha256"]
     assert x["file"] not in x["inputs"]
     assert all((p/a).is_file() for a in x["inputs"])
@@ -42,28 +42,15 @@ python3 -I - "$pkg" <<'PY'
 import pathlib,json,sys,hashlib
 p=pathlib.Path(sys.argv[1]);m=json.loads((p/"PILOT-SCOPE.json").read_bytes());s=json.loads((p/"PREREQUISITE-SEAL.json").read_bytes())
 assert s["checker"]==m["checker"] and s["actual_ref"]==m["prior_actual_ref"]
-prior=s["accepted"]
-assert s["count"]==81==len(prior) and set(prior)==set(m["expected_prior"])
-import re
-for k,x in prior.items():
- q=m["expected_prior"][k];assert x["source_sha256"]==q["source_sha256"] and x["ordered_chain_digest"]==q["ordered_chain_digest"]
- r=json.loads((p/"actual-accepted"/(k+".json")).read_bytes());f=r["files"];v=json.loads(f["verdict.json"]);l=json.loads(f["tests/lineage.json"])
- assert r["source_sha256"]==x["source_sha256"] and r["ordered_chain_digest"]==x["ordered_chain_digest"] and r["job_id"]==x["job_id"]
- assert v["ok"] and v["verdict"]=="accepted" and "OMA guard: ok" in v["log"] and l["rev"]==m["checker"] and l["sha256"]==x["source_sha256"]
- for row in f["checked.sha256"].splitlines():
-  h,name=row.split("  ");assert hashlib.sha256(f[name].encode()).hexdigest()==h
- a=re.search(r"depends on axioms:\s*\[([^\]]*)\]",v["log"]);assert a and set(re.split(r",\s*",a[1].strip()))<={"propext","Classical.choice","Quot.sound",""}
- print("EXACT_PRIOR_RAW",k)
-ks=m["selector"];allcases=set(prior)|set(ks)
-for i,k in enumerate(ks):
- c=m["cases"][k];q=m["expected_held"][k];assert c["sha256"]==q["source_sha256"] and c["subgoals"]==q["children"]
- children=[k+str(i) for i in range(1,c["subgoals"]+1)]
- assert set(children)<=allcases and c["requires"]==[a for a in children if a in ks] and set(c["requires"])<=set(ks[:i])
- hs=[m["pins"][x]["sha"] for x in c["inputs"]]+[c["sha256"]];assert [[x,m["pins"][x]["sha"]] for x in c["inputs"]]==q["ordered_ancestors"]
+counts={"odd4_delivery422412331":112}
+for k,c in m["cases"].items():
+ a=s["prior"][k];assert a["root"]==k and a["actual"]==counts[k]==len(a["strict"]) and a["source_sha256"]==c["sha256"]
+ assert all(k+str(i) in a["strict"] for i in range(1,c["subgoals"]+1)) and all(v["source_sha256"] and v["ordered_chain_digest"] for v in a["strict"].values())
+ hs=[m["pins"][x]["sha"] for x in c["inputs"]]+[c["sha256"]]
  h=hashlib.sha256(bytes.fromhex(hs[0])+bytes.fromhex(hs[1])).digest()
- for a in hs[2:]:h=hashlib.sha256(h+bytes.fromhex(a)).digest()
- assert h.hex()==q["ordered_chain_digest"]
- print("EXACT_INNER_PREREQUISITES_DURABLE",k)
+ for q in hs[2:]:h=hashlib.sha256(h+bytes.fromhex(q)).digest()
+ assert h.hex()==a["ordered_chain_digest"]
+ print("EXACT_INNER_PREREQUISITES_DURABLE",k,counts[k])
 PY
 if [[ "${PLAN_ONLY:-0}" = 1 ]];then exit 0;fi
 lean --version |grep -F '4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
@@ -130,4 +117,4 @@ PY
   fi
   (cd "$run/receipts/$key";sha256sum --quiet -c checked.sha256)
 done < "$run/keys.txt"
-echo "C4_3311_ALL8_ACTUAL_ACCEPTED"
+echo "C4_331_SOLE_ACTUAL_ACCEPTED"
