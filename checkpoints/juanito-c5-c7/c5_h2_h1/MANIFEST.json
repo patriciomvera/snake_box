@@ -4,7 +4,7 @@
   "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "zero_sat_search": true,
-  "accepted_count_total": 661,
+  "accepted_count_total": 664,
   "root_assembler": {
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1",
     "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
@@ -187,7 +187,7 @@
     }
   },
   "indexed_bank_assessment": "INDEXED_BANK_ASSESSMENT.md",
-  "updated_at_clt": "2026-12-29 10:12:20 CLT (UTC-3)",
+  "updated_at_clt": "2026-12-29 10:21:18 CLT (UTC-3)",
   "h1_3way_children": {
     "h1_R1_H1_v1": {
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
@@ -233,7 +233,68 @@
       "source": "proofs_h1_v2/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
       "diagnosis": "v2 (Iso deduplicated + decide +kernel) still hit the 30-min wall (lean=1800.48s). Verdict log tail lists the same 8 errors as h1_R1_H1 v1 and h1_R1_H2 v1, all inside the shared Wedge.Fifth.FixedS Iso/transfer/capacity block (moveWord_inj 568, moveWord_adj 582, transfer 603/615/643, capacity 649/659 unknown identifier cnt). Not yet separated whether these are genuine proof errors or artifacts of the timeout kill. h1_R1_H1 v2 and h1_R1_H2 v2 NOT run, per instruction."
     },
-    "coverage_C5_H2_H1_R1_H1": "NOT sealed"
+    "coverage_C5_H2_H1_R1_H1": "SEALED: coverage_h1_seal.json",
+    "coverage_seal": {
+      "path": "coverage_h1_seal.json",
+      "sha256": "cad70a9883ddeee79df2e697c999a952474a9839304c12e5b5d911c40680a4dc"
+    },
+    "h1_R1_H1_v3": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "kind": "proof",
+      "bytes": 49640,
+      "sha256": "904ec0b5d95db0973106a502b565581d129c0426cabb8715b0d60062fe41317f",
+      "elapsed_sec": 31.06,
+      "peak_tree_rss_mib": 8071.3,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H1_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "receipt_path": "receipts/h1_R1_H1_v3/metrics.json",
+      "receipt_sha256": "82b9f1bc45c3eaf0fc56361945e0e39dbec98d760e52babeb04f2db84ba6e6c8"
+    },
+    "h1_R1_H2_v3": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+      "kind": "proof",
+      "bytes": 49782,
+      "sha256": "3a379b40d15361fc37795f83a7b28ce1d2d67ab1dbe45214f7d5e12cefc8916f",
+      "elapsed_sec": 30.86,
+      "peak_tree_rss_mib": 8015.9,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H2_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "receipt_path": "receipts/h1_R1_H2_v3/metrics.json",
+      "receipt_sha256": "cee2c2a551afcf7a9f5ea6a20a590d2bcc012fe277661a91723fadbf0859e61c"
+    },
+    "h1_R1_H3_v3": {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+      "kind": "proof",
+      "bytes": 49455,
+      "sha256": "d07dca2fded6989eca89af52588696dd241ab0649ec719deaa239ade954cba82",
+      "elapsed_sec": 39.58,
+      "peak_tree_rss_mib": 7919.7,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H3_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "receipt_path": "receipts/h1_R1_H3_v3/metrics.json",
+      "receipt_sha256": "9e27e9df5bdeda3eae67466542e932871b290da0a6d80e7b3f2c6188c91fac44"
+    }
   },
   "indexed_bank_v1_store4": {
     "zh5": {
@@ -9860,6 +9921,51 @@
           "Classical.choice",
           "Quot.sound"
         ]
+      },
+      "h1_R1_H1_v3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+        "kind": "proof",
+        "bytes": 49640,
+        "sha256": "904ec0b5d95db0973106a502b565581d129c0426cabb8715b0d60062fe41317f",
+        "elapsed_sec": 31.06,
+        "peak_tree_rss_mib": 8071.3,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "h1_R1_H2_v3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+        "kind": "proof",
+        "bytes": 49782,
+        "sha256": "3a379b40d15361fc37795f83a7b28ce1d2d67ab1dbe45214f7d5e12cefc8916f",
+        "elapsed_sec": 30.86,
+        "peak_tree_rss_mib": 8015.9,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "h1_R1_H3_v3": {
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+        "kind": "proof",
+        "bytes": 49455,
+        "sha256": "d07dca2fded6989eca89af52588696dd241ab0649ec719deaa239ade954cba82",
+        "elapsed_sec": 39.58,
+        "peak_tree_rss_mib": 7919.7,
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
     },
     "f61_H1R1H2_sealed_9_of_9": true
@@ -9877,6 +9983,9 @@
     "f61_R1_H3_R1",
     "f61_R1_H4_R1",
     "h1_R1",
+    "h1_R1_H1_v3",
+    "h1_R1_H2_v3",
+    "h1_R1_H3_v3",
     "ib_f61_H1R1H2_h1",
     "ib_f61_H1R1H2_leaf_H2H1",
     "ib_f61_H1R1H2_leaf_H2H2H1",

@@ -1,0 +1,95 @@
+{
+  "label": "C5.H2.H1.R1.H1",
+  "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+  "status": "closed: coverage premise sealed",
+  "checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "parent": {
+    "tag": "h1_R1",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1",
+    "source_path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+    "sha256": "3b954e8fd3dbf86147d4a751e98a10a9647df641279dcac8a4247be944b71060",
+    "receipt_path": "receipts/h1_R1/metrics.json",
+    "receipt_sha256": "9170b0cdeea7d4522d7278de85da4bec8eb8f5d86cd07caa3c6f4ed69f7b4e5a",
+    "verdict": "accepted",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "publication_commit": "438a58c095"
+  },
+  "children": [
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "kind": "proof",
+      "bytes": 49640,
+      "sha256": "904ec0b5d95db0973106a502b565581d129c0426cabb8715b0d60062fe41317f",
+      "elapsed_sec": 31.06,
+      "peak_tree_rss_mib": 8071.3,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H1_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "receipt_path": "receipts/h1_R1_H1_v3/metrics.json",
+      "receipt_sha256": "82b9f1bc45c3eaf0fc56361945e0e39dbec98d760e52babeb04f2db84ba6e6c8"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+      "kind": "proof",
+      "bytes": 49782,
+      "sha256": "3a379b40d15361fc37795f83a7b28ce1d2d67ab1dbe45214f7d5e12cefc8916f",
+      "elapsed_sec": 30.86,
+      "peak_tree_rss_mib": 8015.9,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H2_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "receipt_path": "receipts/h1_R1_H2_v3/metrics.json",
+      "receipt_sha256": "cee2c2a551afcf7a9f5ea6a20a590d2bcc012fe277661a91723fadbf0859e61c"
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+      "kind": "proof",
+      "bytes": 49455,
+      "sha256": "d07dca2fded6989eca89af52588696dd241ab0649ec719deaa239ade954cba82",
+      "elapsed_sec": 39.58,
+      "peak_tree_rss_mib": 7919.7,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "tag": "h1_R1_H3_v3",
+      "source_path": "proofs_h1_v3/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "receipt_path": "receipts/h1_R1_H3_v3/metrics.json",
+      "receipt_sha256": "9e27e9df5bdeda3eae67466542e932871b290da0a6d80e7b3f2c6188c91fac44"
+    }
+  ],
+  "nodes_total": 4,
+  "nodes_accepted": 4,
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sorryAx": false,
+  "native_decide": false,
+  "scope": "Closes C5.H2.H1.R1.H1 only; C5.H2.H1 still requires F61, ZH5 and H4."
+}
