@@ -1,0 +1,92 @@
+name: Q7 U60a7 exact lane3 and lane4 first-cohort 40 terminal packets ONLY
+on:
+  push:
+    branches: [checkpoint/u60a7-lane3-4-first-packets-20261229]
+    paths: [".github/workflows/q7-u60a7-lane3-4-first-packets-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  reps:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: l3g1
+            lane: 3
+            manifest: b8c309467f387b4903f88ec39edf205b5a9dc8ef0e4c19c68673c26616b3da80
+          - group: l3g2
+            lane: 3
+            manifest: b8c309467f387b4903f88ec39edf205b5a9dc8ef0e4c19c68673c26616b3da80
+          - group: l3g3
+            lane: 3
+            manifest: b8c309467f387b4903f88ec39edf205b5a9dc8ef0e4c19c68673c26616b3da80
+          - group: l3g4
+            lane: 3
+            manifest: b8c309467f387b4903f88ec39edf205b5a9dc8ef0e4c19c68673c26616b3da80
+          - group: l4g1
+            lane: 4
+            manifest: c57fa75f4ae6a9ac59d601f732b698297cc9aa771a99d1a4246a3117679af4bc
+          - group: l4g2
+            lane: 4
+            manifest: c57fa75f4ae6a9ac59d601f732b698297cc9aa771a99d1a4246a3117679af4bc
+          - group: l4g3
+            lane: 4
+            manifest: c57fa75f4ae6a9ac59d601f732b698297cc9aa771a99d1a4246a3117679af4bc
+          - group: l4g4
+            lane: 4
+            manifest: c57fa75f4ae6a9ac59d601f732b698297cc9aa771a99d1a4246a3117679af4bc
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: b91461fa016ff38395485605b6485ce34cb6dd3c
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify actual R2 top, physical and all six lane gates, all48 exact representative raw and130 genuine roots; exact lane3 and4 eight terminal groups"
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = b91461fa016ff38395485605b6485ce34cb6dd3c
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage
+          printf '%s  %s\n' ${{ matrix.manifest }} SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan "$SCOPE"
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = b91461fa016ff38395485605b6485ce34cb6dd3c
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage
+          bash run-chain.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u60a7-lane${{ matrix.lane }}-first-packets-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane${{ matrix.lane }}-first-packets-stage/SELECTORS.json
