@@ -1,0 +1,62 @@
+name: Q7 C6 R7 next171907 left H4 smaller subrange root
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-next171907-left-h4-subrange-root-active"]
+    paths: [".github/workflows/q7-c6-r7-next171907-left-h4-subrange-root.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-next171907-left-h4-subrange-root-exact-07fb7b33
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [root]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: d35fb8a97f7f6aa0f93bad48b39b6c444b5bacbe
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-next171907-left-h4-subrange-root-official
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == root ]]
+          test "$(git -C source rev-parse HEAD)" = d35fb8a97f7f6aa0f93bad48b39b6c444b5bacbe
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next171907-left-h4-subrange-root-official"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next171907-left-h4-subrange-root-evidence"
+          (cd "$pkg"; printf '%s  %s\n' ca295c824c6451e9d2f1a035dfa5f05db13e182ca6508ffceb7bbf396c16344b SHA256SUMS | sha256sum -c -; printf '%s  %s\n' f5c80d6774d9d74215563939e5e1bb33c2e99f6d56673290aba4480bb2ad3c10 run-r7-next171907-left-h4-subrange-root.sh | sha256sum -c -; bash run-r7-next171907-left-h4-subrange-root.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next171907-left-h4-subrange-root.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next171907-left-h4-subrange-root-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next171907-left-h4-subrange-root-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-next171907-left-h4-subrange-root-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'root':'r7_next171907_left_h4_subrange_root'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-next171907-left-h4-subrange-root-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-next171907-left-h4-subrange-root-evidence
+          if-no-files-found: warn
