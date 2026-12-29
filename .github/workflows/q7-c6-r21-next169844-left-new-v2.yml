@@ -1,0 +1,62 @@
+name: Q7 C6 R21 next169844 left new-output corrected terminal
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r21-next169844-left-new-v2-active"]
+    paths: [".github/workflows/q7-c6-r21-next169844-left-new-v2.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r21-next169844-left-new-v2-exact-f0667efd
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [new]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: edbccce440f46a43ae14a85f6550d143a40542b4
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r21-next169844-left-new-v2-staged
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == new ]]
+          test "$(git -C source rev-parse HEAD)" = edbccce440f46a43ae14a85f6550d143a40542b4
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r21-next169844-left-new-v2-staged"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-next169844-left-new-v2-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 633e167c328ba4d18465f296a8cfed43f89775a0c10a5e4e92c33ee40c3bea95 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 231f505fe34e626c90183bf15f39cd1bc58bbbb964cc653d271bf266523c821e run-r21-next169844-left-new-v2.sh | sha256sum -c -; bash run-r21-next169844-left-new-v2.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r21-next169844-left-new-v2.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r21-next169844-left-new-v2-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-next169844-left-new-v2-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r21-next169844-left-new-v2-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'new':'r21_next169844_left_new'}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r21-next169844-left-new-v2-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r21-next169844-left-new-v2-evidence
+          if-no-files-found: warn
