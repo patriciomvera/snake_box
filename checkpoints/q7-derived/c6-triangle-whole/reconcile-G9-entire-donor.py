@@ -13,7 +13,8 @@ source_stage=[
  root/'G9-upper-v6-unaffected-fresh-groups-ready',
  root/'G9-upper-v6-p98-inherited-ready',
  root/'G9-upper-v6-right-four-coherent-groups-ready',
- root/'G9-upper-v6-left-last-inherited-ready']
+ root/'G9-upper-v6-left-last-inherited-ready',
+ root/'G9-upper-v6-final-zero-v2-ready']
 # Each upstream source and actual receipt must be exact. All known sources staged by actual immutable provider package.
 sources={}
 for p in source_stage:
