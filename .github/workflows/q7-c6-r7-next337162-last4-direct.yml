@@ -1,0 +1,62 @@
+name: Q7 C6 R7 next exact archived midpoint337162 children
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-next337162-last4-direct-active"]
+    paths: [".github/workflows/q7-c6-r7-next337162-last4-direct.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-next337162-last4-direct-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [p1, p2, p3, p4, p5, p6, p7, p8]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 4515fd5a3d53c9007846ad6a4d7ea2215df61eeb
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-next337162-last4-direct-stage
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == p1 || "$SCOPE" == p2 || "$SCOPE" == p3 || "$SCOPE" == p4 || "$SCOPE" == p5 || "$SCOPE" == p6 || "$SCOPE" == p7 || "$SCOPE" == p8 ]]
+          test "$(git -C source rev-parse HEAD)" = 4515fd5a3d53c9007846ad6a4d7ea2215df61eeb
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-last4-direct-stage"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-last4-direct-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 5cd1b4ff1a678980c1602a9283ac323c40ca982188429b73c425629a3918c99b SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 8496c8f812892ccc8c2d39165e7e86577822af5380aa7d2d356a76ef4ff25bef run-r7-next337162-last4-direct.sh | sha256sum -c -; bash run-r7-next337162-last4-direct.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next337162-last4-direct.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next337162-last4-direct-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-last4-direct-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-next337162-last4-direct-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={"p1":"r7_next266344_h1_inherited","p2":"r7_next266344_h1_new","p3":"r7_next266344_h2_inherited","p4":"r7_next266344_h2_new","p5":"r7_next313577_h1_inherited","p6":"r7_next313577_h1_new","p7":"r7_next407923_h2_inherited","p8":"r7_next407923_h2_new"}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-next337162-last4-direct-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-next337162-last4-direct-evidence
+          if-no-files-found: warn
