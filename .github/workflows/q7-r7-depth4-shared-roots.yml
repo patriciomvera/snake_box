@@ -1,0 +1,104 @@
+name: Q7 R7 two exact shared depth4 roots
+on:
+  push:
+    branches: [checkpoint/q7-r7-p032-depth4-shared-sole-provider]
+    paths: [".github/workflows/q7-r7-depth4-shared-roots.yml"]
+permissions:
+  contents: read
+jobs:
+  depth4:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: "032"
+            end: "039"
+            ref: 4809dca0c2c8b9e71d8eb52bdcac2df27b595edc
+            key: r7_p032_shared_depth4
+          - label: "048"
+            end: "055"
+            ref: 6aa1853673788570ac01d1517ba88e59736be883
+            key: r7_p048_shared_depth4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.ref }}
+          path: source
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p${{ matrix.label }}-${{ matrix.end }}-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ef4085ce2d1e7fe897b8631604d549e97825601c
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 32220f1a75a41aec5a7c7b45a6ddaba17fd28297
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - name: Physical exact source and actual parent PLAN
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$PWD/source/checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p${{ matrix.label }}-${{ matrix.end }}-source-only"
+          T="$S/depth4-provider"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready"
+          A="$PWD/actual/checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/root-package"
+          OMA="$RUNNER_TEMP/oma-offline"
+          RUN="$RUNNER_TEMP/root-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C source rev-parse HEAD)" = "${{ matrix.ref }}"
+          test "$(git -C base rev-parse HEAD)" = ef4085ce2d1e7fe897b8631604d549e97825601c
+          test "$(git -C actual rev-parse HEAD)" = 32220f1a75a41aec5a7c7b45a6ddaba17fd28297
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$B/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$T/materialize-p${{ matrix.label }}.py" "$S" "$B" "$PKG" "$OMA" source | tee "$RUNNER_TEMP/materialize.log"
+          cp "$T/"{root-gate.py,run-root.sh,verify-new.py} "$PKG/"
+          cp "$A/ACTUAL-ACCEPTED.json" "$PKG/ACTUAL-GLOBAL04.json"
+          cp "$A/provider-18164258449.zip" "$PKG/"
+          (cd "$PKG"; find . -type f ! -name SHA256SUMS -print0 |sort -z|xargs -0 sha256sum > SHA256SUMS)
+          PLAN_ONLY=1 bash "$PKG/run-root.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(tail -1 "$RUNNER_TEMP/plan.log")" = "${{ matrix.key }}"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact sole check
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-root.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-depth4-p${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/root-package/cases.json
+            ${{ runner.temp }}/root-run/*.log
+            ${{ runner.temp }}/root-run/keys.txt
+            ${{ runner.temp }}/root-run/receipts/*/*.log
+            ${{ runner.temp }}/root-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/root-run/receipts/*/verdict.json
+            ${{ runner.temp }}/root-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/root-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/root-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/root-run/receipts/*/tests/candidate
