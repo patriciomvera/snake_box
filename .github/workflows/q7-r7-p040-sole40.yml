@@ -1,0 +1,175 @@
+name: Q7 R7 p040 exact sole40 residual
+on:
+  push:
+    branches: [checkpoint/q7-r7-p040-sole40-provider]
+    paths: [".github/workflows/q7-r7-p040-sole40.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 89ffae0d3077bd7cc1658f98593085529c386bd7
+          path: corrected
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-p040-p048-final-map-parentheses-v3
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c129948cb9a185db59ad3511b3366e55e0356da9
+          path: source
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p040-047-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ef4085ce2d1e7fe897b8631604d549e97825601c
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: db49d28049aae56752d3ac7a87a4492d9442e6ad
+          path: overlay
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 074b57455b10f9d3bd3e7d02647bb325027222fa
+          path: root
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-depth4-p032-52572155523
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5425c26a0e866a9b27f9782051297824f8ce5430
+          path: rootzip
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/p032-063-hot-provider
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: eccef1833b5341b04fa2211ff287eadc5af6794a
+          path: prefix
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p040-prefix-52574395207
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1c54b302beba7965c9c269d06d68fbe7ba39e4ed
+          path: v2
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p040-v2-prefix-52578396629
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 32220f1a75a41aec5a7c7b45a6ddaba17fd28297
+          path: global04
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 80b269c6dd0bacfc12b11c0cd18e08f25c4c6ab1
+          path: wrapper
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 8e57d4a151f3b40248aac56a32615e77b533e676
+          path: v3raw
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p040-v3-prefix-52588610831
+          persist-credentials: false
+      - name: Actual exact sole40 PLAN against all 41 strict prior scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$PWD/source/checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p040-047-source-only"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready"
+          O="$PWD/overlay/checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2"
+          C="$PWD/corrected/checkpoints/q7-derived/c6-independent-donor-roots/R7-p040-p048-final-map-parentheses-v3"
+          N="$C/provider"
+          T="$PWD/wrapper/checkpoints/q7-derived/c6-independent-donor-roots/R7-twelve-depth4-provider"
+          A="$PWD/root/checkpoints/q7-derived/acceptance-ledger/r7-depth4-p032-52572155523"
+          P="$PWD/prefix/checkpoints/q7-derived/acceptance-ledger/r7-p040-prefix-52574395207"
+          V2="$PWD/v2/checkpoints/q7-derived/acceptance-ledger/r7-p040-v2-prefix-52578396629"
+          G="$PWD/global04/checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924"
+          Z="$PWD/rootzip/checkpoints/q7-derived/c6-r7-independent-shared-ingress/p032-063-hot-provider"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/final-package"
+          OMA="$RUNNER_TEMP/oma-offline"
+          RUN="$RUNNER_TEMP/final-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$B/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$N/materialize-final4.py" "$S" "$B" "$O" "$C" "$PKG" "$OMA" "040" | tee "$RUNNER_TEMP/materialize.log"
+          cp "$G/ACTUAL-ACCEPTED.json" "$PKG/ACTUAL-GLOBAL04.json"
+          cp "$G/provider-18164258449.zip" "$PKG/GLOBAL04.zip"
+          cp "$A/ACTUAL-ACCEPTED.json" "$PKG/ACTUAL-DEPTH4.json"
+          if [[ "040" = 040 ]];then cp "$A/raw-18164329990.zip" "$PKG/DEPTH4.zip";else base64 -d "$Z/provider-18165658899.zip.b64" > "$PKG/DEPTH4.zip";fi
+          cp "$P/EXACT-ACTUAL-PREFIX.json" "$PKG/ACTUAL-PREFIX.json"
+          cp "$P/raw-18166754198.zip" "$PKG/PREFIX.zip"
+          cp "$V2/EXACT-ACTUAL-PREFIX.json" "$PKG/ACTUAL-V2.json"
+          cp "$V2/raw-18171364383.zip" "$PKG/V2.zip"
+          cp "$N/final4-gate.py" "$PKG/hot-gate.py"
+          cp "$T/verify-hot.py" "$PKG/verify-new.py"
+          cp "$T/run-hot.sh" "$PKG/"
+          python3 -I - "$PKG" "$N/PHYSICAL-PLAN.json" "040" <<'PYPLAN'
+          import pathlib,json,hashlib,sys
+          p=pathlib.Path(sys.argv[1]);d=json.load(open(sys.argv[2]))['groups'][sys.argv[3]]
+          for f,h in d['rawAndSourceSHA'].items():assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,f
+          PYPLAN
+          NEW="$C/provider-sole040"
+          V3="$PWD/v3raw/checkpoints/q7-derived/acceptance-ledger/r7-p040-v3-prefix-52588610831"
+          cp "$V3/EXACT-ACTUAL-PREFIX.json" "$PKG/ACTUAL-V3.json"
+          cp "$V3/raw-18181981118.zip" "$PKG/V3.zip"
+          cp "$V3/WHOLE40-SOLE40-FRONTIER.json" "$PKG/WHOLE40-SOLE40-FRONTIER.json"
+          python3 -I "$NEW/materialize-sole.py" "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize-sole.log"
+          cp "$NEW/sole-gate.py" "$PKG/hot-gate.py"
+          python3 -I - "$PKG" "$NEW/PHYSICAL-PLAN.json" <<'PYPLAN'
+          import pathlib,json,hashlib,sys
+          p=pathlib.Path(sys.argv[1]);d=json.load(open(sys.argv[2]))
+          assert hashlib.sha256((p/'cases.json').read_bytes()).hexdigest()==d['caseSHA256']
+          assert hashlib.sha256((p/'EXTERNAL-CASES.json').read_bytes()).hexdigest()==d['externalSHA256']
+          for f,h in d['rawPins'].items():assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,f
+          PYPLAN
+          (cd "$PKG";find . -type f ! -name SHA256SUMS -print0 |sort -z|xargs -0 sha256sum > SHA256SUMS)
+          PLAN_ONLY=1 bash "$PKG/run-hot.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/dry-plan/keys.txt")" = 1
+          grep -Fx r7_p040_40 "$RUNNER_TEMP/dry-plan/keys.txt"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  '"$RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          mkdir -p "$HOME/.elan/toolchains"
+          tar -I zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$HOME/.elan/toolchains"
+          LEAN_DIR="$HOME/.elan/toolchains/lean-4.33.1-linux"
+          test -x "$LEAN_DIR/bin/lean"
+          "$LEAN_DIR/bin/lean" --version | grep -F '4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+      - name: Exact sole40 checker failstop full independent window
+        shell: bash
+        timeout-minutes: 75
+        run: bash "$PKG/run-hot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-sole40-v3-p040-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/materialize-sole.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/final-package/cases.json
+            ${{ runner.temp }}/final-run/*.log
+            ${{ runner.temp }}/final-run/keys.txt
+            ${{ runner.temp }}/final-run/receipts/*/*.log
+            ${{ runner.temp }}/final-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/final-run/receipts/*/verdict.json
+            ${{ runner.temp }}/final-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/final-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/final-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/final-run/receipts/*/tests/candidate
