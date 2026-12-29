@@ -1,0 +1,1 @@
+Full remaining exact contiguous shared catalogue packet chain. Source-only dormant until anchor actual, original checker unchanged. Every later step requires all preceding strict raw accepted receipts.
