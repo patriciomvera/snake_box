@@ -1,0 +1,55 @@
+name: Q7 exact P127 last751A nineteen known packets
+on:
+  push:
+    branches: [checkpoint/c5-p127last751a-nineteen-packets]
+    paths: [".github/workflows/q7-p127last751a-packets.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: ["p127Last751AKnown1","p127Last751AKnown2","p127Last751AKnown3","p127Last751AKnown4"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 0d886d0bfe374015ecd568788aa5ac4dc71173c1
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^p127Last751AKnown[1-4]$ ]]
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/8aaa0269c972b9c110bc277dfddc44bdba01c62f/verify-p127last751a-packets-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo '0c62a99ad945db5b417ea48a9215c94764a997944ed45ef8903db871c7f28299  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/P127LAST751A-PACKETS-SHA256SUMS
+            source-pack/cases-p127last751a-packets.json
