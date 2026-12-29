@@ -1,0 +1,3 @@
+# C4 even 012347 fourth child
+
+The parent alone passed [run 52433017188](https://github.com/patriciomvera/snake_box/actions/runs/52433017188) after auditing 403 child receipts. From this directory run python3 audit.py ../kit and compare stdout to seal.json. The audit reads the raw pinned child receipts from f29a3c3762d97e96fab6bde865eb84b1c0b9cbd6 and edd5eae847b726cd3c9ee413c9f14452d83d0fa3. It verifies the ordered hashes, statement targets, guard, permitted axiom set and recursive coverage. All 404 checks in this subtree passed. The siblings 4242244231, 4242244232 and 4242244233 and donor root 424224423 are outside this seal.
