@@ -1,0 +1,94 @@
+name: Q7 R21 four actual-gated canonical ranges ONLY
+on:
+  push:
+    branches: [checkpoint/r21-canonical-four-ranges-20261229]
+    paths: [".github/workflows/q7-r21-canonical-four-ranges-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  immediate:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: ['1', '2', '3', '4']
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: a26657b7c659cc5b7978facc69b0b0dfefed93fa
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/c6-r21-canonical-four-ranges-ready
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY verify exact source and actual sole raw, immediate selector
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          PKG="$PWD/scope-pack/checkpoints/q7-derived/c6-r21-canonical-four-ranges-ready"
+          RUN="$RUNNER_TEMP/r21-canonical-range-$GROUP"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          test "$(git -C scope-pack rev-parse HEAD)" = a26657b7c659cc5b7978facc69b0b0dfefed93fa
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '6eb421fe007b5dce82c5c1757d75ac3a4d95f64490ba4bcf9694ba9ef9d74ba3' "$PKG/SHA256SUMS" |sha256sum -c -
+          (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
+          PLAN_ONLY=1 bash "$PKG/run-ranges.sh" "$PKG" "$RUNNER_TEMP/zh5-dry-plan" "$OMA"
+          test "$(wc -l < "$RUNNER_TEMP/zh5-dry-plan/keys.txt")" = 5
+          test "$(head -1 "$RUNNER_TEMP/zh5-dry-plan/keys.txt")" = "r21_range${GROUP}_root"
+          python3 -I - "$PKG" "$OMA" "$GROUP" <<'PY'
+          import pathlib,json,subprocess,sys
+          p,o=map(pathlib.Path,sys.argv[1:3]);g=sys.argv[3]
+          C=json.loads((p/'cases.json').read_bytes()); keys=json.loads((p/'GROUPS.json').read_bytes())[g]
+          assert len(keys)==5 and keys==[f'r21_range{g}_root']+[f'r21_range{g}_h{i}' for i in range(1,5)]
+          for f in sorted({f for k in keys for f in C[k]['inputs']+[C[k]['file']]}):
+              subprocess.run(['python3','-I',str(o/'tools/lint.py'),'--code',str(p/f)],check=True)
+          PY
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged official checker one coherent range chain only
+        shell: bash
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-ranges.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-r21-canonical-range-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-offline.log
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/keys.txt
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/*.log
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/metrics.txt
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/tests/identifier
+            ${{ runner.temp }}/r21-canonical-range-${{ matrix.group }}/receipts/*/tests/candidate
