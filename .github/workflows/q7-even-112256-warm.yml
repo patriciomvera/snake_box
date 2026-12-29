@@ -1,4 +1,4 @@
-name: C4 even 012347 exact parent 42422442323
+name: C4 even 012347 exact 241 through 244
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -11,9 +11,9 @@ jobs:
     name: verify (${{ matrix.batch }})
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 4
       matrix:
-        batch: ['join']
+        batch: ["424224423241","424224423242","424224423243","424224423244"]
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/b8a8ca1b9f0243fd9d88fdbfb686189963f51460/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/4242244232/pair23/parent23.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' 'b5ae75c9d7e80d56c014b8e39dbf1e10395200bed26e85ec13a9f11153abe6d6' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/fde9a5fc924295055d82b233a8f8a15d273b8d3a/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/4242244232/sibling24/held24.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '69f6de62f831acac33aa7c6e5ca07d4327c929d9f45818f22153eb1f7fa3f378' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -37,8 +37,15 @@ jobs:
           set -euo pipefail
           PLAN_ONLY=1 bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/plan.log"
           grep -Fx "PLAN_ONLY_OK ${{ matrix.batch }}" "$RUNNER_TEMP/plan.log"
-          grep -Fx 'Q7_AUDITED_EXTERNAL 94' "$RUNNER_TEMP/plan.log"
-          test "$(grep '^Q7_PLAN ' "$RUNNER_TEMP/plan.log")" = 'Q7_PLAN join even4_delivery42422442323'
+          case "${{ matrix.batch }}" in
+            424224423241) expected=e85c23477c9033bc8b5c74e85ee82926de221349aa51fbf74ad466fdf19adb6d ;;
+            424224423242) expected=1e3d5c18f2b0fed99e63972c5b03019ab1a1352a4b4aab2f38d1331e7fb9f640 ;;
+            424224423243) expected=09c5c55935fcd6b47091ddb7b8c5bd541d61090f162ef10e79bd502509bc0e92 ;;
+            424224423244) expected=535d4dc0146816d98987b2ac2bcf19adc1e58f3744018c115ba1aec1de4a41f5 ;;
+            *) exit 64 ;;
+          esac
+          echo "$expected  $RUNNER_TEMP/plan.log" | sha256sum -c -
+          echo "Q7_PLAN_DIGEST $expected"
           grep '^Q7_PLAN ' "$RUNNER_TEMP/plan.log"
           sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/even112.log"
       - name: Save complete per-group verdicts, logs and hashes
