@@ -1,0 +1,34 @@
+name: Q7 C6 G9 common31 parent
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-common31.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ade5ce91592fcb6cdd8618cf3581f0b59982bc46
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-32-36-common31-parent-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-32-36-common31-parent-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 187a72a43c27e2a2ade29f25cc2011b0d7110601136f1fbe34155196ad3a28c1
+          test "$(sha256sum run-common-parent.sh | cut -d' ' -f1)" = 22234260f852303c6a1356d7c61d092a55057898bab44abc11f0a917be4f6fad
+          python3 -I verify-actual.py .
+          bash run-common-parent.sh --plan g9_038_common_parent
+      - name: Exact unchanged official common reduction checker
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-32-36-common31-parent-ready/run-common-parent.sh' --run g9_038_common_parent
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-common31-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-half.*/run/result.*/g9_038_common_parent/
+          if-no-files-found: warn
+          retention-days: 90
