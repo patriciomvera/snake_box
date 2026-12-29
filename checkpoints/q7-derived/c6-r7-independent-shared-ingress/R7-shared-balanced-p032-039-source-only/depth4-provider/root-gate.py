@@ -7,8 +7,8 @@ for f,h in zip(root['inputs']+[root['file']],root['ordered_proposed_ancestor_sha
  assert sha((p/f).read_bytes())==h
 # independently accepted provider artifact: immutable manifest and original ZIP, no status-only inference
 d=J('ACTUAL-GLOBAL04.json');r=[x for x in d['rows']if x['key']=='r7_independent_04'];assert len(r)==1;r=r[0]
-assert r['run']==52568502924 and r['sourceRef']=='ef4085ce2d1e7fe897b8631604d549e97825601c' and r['sourceSHA']==c['sha256'] and r['guard'] and r['subgoals']==2
-assert r['orderedAncestors']==[dict(file=pathlib.Path(f).name,sha256=h)for f,h in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'])]
+assert r['run']==52568502924 and d['sourceRef']=='ef4085ce2d1e7fe897b8631604d549e97825601c' and r['sourceSHA']==c['sha256'] and r['guard'] and r['subgoals']==2
+assert r['orderedAncestors']==[[f,h]for f,h in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'])]
 assert root['target'] in r['expectedChildren']
 zz=p/f'provider-{r["artifact"]}.zip';assert sha(zz.read_bytes())==r['zipSHA']
 with zipfile.ZipFile(zz)as z,tempfile.TemporaryDirectory()as t:
