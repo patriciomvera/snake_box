@@ -1,0 +1,68 @@
+"""Generated v6 source prototype on exact archived packet 97. Shared indexed inherited transport; no checker runtime."""
+from pathlib import Path
+import json,re,hashlib
+p=Path.cwd();D=json.load(open('g9_v6_p97-META.json'));C=json.load(open('g9_v6_p97-exact-packet.json'));A=json.load(open('archive/SOURCE-ONLY-AUDIT.json'))['files'];sha=lambda b:hashlib.sha256(b).hexdigest();stage=p/'archive'
+helper=(p/'recovered-G33-build-descendants.py').read_text();exec(helper[helper.index('def decode_bank'):helper.index('def encode_tokens')])
+def bank(i):
+ s=(stage/A[i]['file']).read_text();assert sha(s.encode())==A[i]['sha256'];n=int(re.search(r'→ ∀ i<(\d+), ∃ k, \(\(Classical.choose c6MidBank\)',s)[1]);return decode_bank(s,n)
+special={0}
+for i in [33]+list(range(34,49)):
+ s=(stage/A[i]['file']).read_text();special.update(int(x,16)for x in re.findall(r'else (0x[0-9a-f]+)',s[s.index('def H1'):]))
+ms=sorted(set().union(*[set(bank(i))for i in range(34,49)],set(bank(33)),special),key=lambda m:tuple(j for j in range(m.bit_length())if m>>j&1));lookup={m:i for i,m in enumerate(ms)}
+ins=decode_expr(C['input_expr'],C['input_count']);outs=decode_expr(C['output_expr'],C['output_count']);assert all(lookup[outs[i]]==lookup[ins[r//2]] for i,r in enumerate(C['outrefs'])if r%2==0)
+template=(p/'emit-g9-archive64-79-indexed-v5.py').read_text();template=re.sub(r"key=sys.argv\[1\];assert key in \(.*?\)", "key='g9_v6_p97'",template,count=1);template=template.replace("out=p/(key.upper()+'-indexed-v5-source-only')","out=p/(key.upper()+'-indexed-v6-template-source-only')")
+# Keep exact v5 full replay engine and generated source; transform inherited branch only.
+exec(template)
+rootPath,root=files[0]; newPath,new=files[-1]
+R=lambda s:'OMA.R_'+s.replace('.','_');ri=R(D['input_ns']);ro=R(D['output_ns']);rs=R(D['target']+'.R1');cat=R(Path(A[34]['file']).stem)+'.c6SharedCatalogue'
+N=C['input_count'];M=C['output_count'];pivot=lookup[ins[-1]];literal=hex(ins[-1]);inp=C['input_expr'];wanted=C['output_expr']
+old=header(D['target']+'.R1')+f'''
+namespace C6IndexedInherited
+noncomputable def outRef (i : Nat) : Nat := (Classical.choose {rs}.c6OutRefBank) i
+noncomputable def inId (i : Nat) : Nat := if i < {N-1} then (Classical.choose {ri}.c6BankIds) i else {pivot}
+noncomputable def outId (i : Nat) : Nat := (Classical.choose {ro}.c6BankIds) i
+noncomputable def rootMask (i : Nat) : Nat := {inp}
+noncomputable def wantedMask (i : Nat) : Nat := {wanted}
+{opt}theorem inputTransport (i : Nat) : rootMask i = (Classical.choose {cat}) (inId i) := by
+  unfold rootMask inId
+  by_cases hi : i < {N-1}
+  · simp only [if_pos hi]
+    rw [(Classical.choose_spec {ri}.c6MidBank).1]
+  · simp only [if_neg hi]
+    rw [Classical.choose_spec {cat}]
+    decide +kernel
+{opt}theorem outputTransport (i : Nat) : wantedMask i = (Classical.choose {cat}) (outId i) := by
+  unfold wantedMask outId
+  rw [(Classical.choose_spec {ro}.c6MidBank).1]
+'''
+for j in range((M+63)//64):
+ lo=j*64;num=min(64,M-lo)
+ old+=f'''
+{opt}theorem oldPg{j} : ∀ i : Fin {num}, outRef ({lo}+i.val)%2=0 → outRef ({lo}+i.val)/2<{N} ∧ outId ({lo}+i.val)=inId (outRef ({lo}+i.val)/2) := by
+  unfold outRef outId inId
+  rw [Classical.choose_spec {rs}.c6OutRefBank, Classical.choose_spec {ri}.c6BankIds, Classical.choose_spec {ro}.c6BankIds]
+  decide +kernel
+'''
+old+=f'''
+{opt}theorem oldRoute (i : Nat) (hi : i < {M}) : outRef i%2=0 → outRef i/2<{N} ∧ outId i=inId (outRef i/2) := by
+'''+pagecase(0,(M+63)//64,'oldPg',sub='hs')+f'''
+end C6IndexedInherited
+open C6IndexedInherited
+{opt}theorem OMA.solution : {rs}.H1 := by
+  intro f h i hi e
+  have rr := oldRoute i hi e
+  change ∃ k, (wantedMask i).testBit k ∧ f (k/2)=(k%2==0)
+  have eq : wantedMask i = rootMask (outRef i/2) := by
+    rw [outputTransport, inputTransport, rr.2]
+  rw [eq]
+  exact h _ rr.1
+'''
+# Exact existing new-only proof, adapt only its boundary decoder rewrites to the new accepted ancestor ABI.
+new=new.replace(f'rw [(Classical.choose_spec {ri}.c6MidBank).1]',f'rw [(Classical.choose_spec {ri}.c6MidBank).1, Classical.choose_spec {ri}.c6BankIds, Classical.choose_spec {cat}]')
+new=new.replace(f'rw [(Classical.choose_spec {ro}.c6MidBank).1]',f'rw [(Classical.choose_spec {ro}.c6MidBank).1, Classical.choose_spec {ro}.c6BankIds, Classical.choose_spec {cat}]')
+out=p/'G9-upper-shared-catalog-v6-source-only';rec=[]
+for path,s in [(rootPath,root),('proofs/'+D['target']+'.R1.H1.lean',old),(newPath,new)]:
+ q=out/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_text(s);assert len(s.encode())<=524288
+ rec.append(dict(file=path,source_sha256=sha(s.encode()),bytes=len(s.encode())))
+(out/'PACKET97-AUDIT.json').write_text(json.dumps(dict(status='New exact-source prototype; no checker verdict',original=D['source_record'],archived_roundtrip=C['independent_original_stream_roundtrip'],summary=C['summary'],all_inherited_id_matches_exact=True,shared_catalogue_size=len(ms),records=rec),indent=2)+'\n')
+print(rec)
