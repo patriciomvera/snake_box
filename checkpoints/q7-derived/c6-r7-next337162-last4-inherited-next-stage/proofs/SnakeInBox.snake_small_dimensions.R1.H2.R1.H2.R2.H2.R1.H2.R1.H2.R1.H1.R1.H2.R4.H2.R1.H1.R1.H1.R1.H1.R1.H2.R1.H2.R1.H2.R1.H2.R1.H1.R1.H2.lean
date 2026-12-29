@@ -1,0 +1,549 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1
+import Mathlib
+
+namespace C6NextOld
+noncomputable def outRef (i : Nat) : Nat := (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank) i
+noncomputable def rootMask (i : Nat) : Nat := if i<12105 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank) i else 0x200000000000000000102000000000000000000080000005120000002000100010000020180004000
+noncomputable def wantedMask (i : Nat) : Nat := (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank) i
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg48 : ∀ i : Fin 64, outRef (3072+i.val)%2=0 → outRef (3072+i.val)/2<12106 ∧ wantedMask (3072+i.val)=rootMask (outRef (3072+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg49 : ∀ i : Fin 64, outRef (3136+i.val)%2=0 → outRef (3136+i.val)/2<12106 ∧ wantedMask (3136+i.val)=rootMask (outRef (3136+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg50 : ∀ i : Fin 64, outRef (3200+i.val)%2=0 → outRef (3200+i.val)/2<12106 ∧ wantedMask (3200+i.val)=rootMask (outRef (3200+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg51 : ∀ i : Fin 64, outRef (3264+i.val)%2=0 → outRef (3264+i.val)/2<12106 ∧ wantedMask (3264+i.val)=rootMask (outRef (3264+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg52 : ∀ i : Fin 64, outRef (3328+i.val)%2=0 → outRef (3328+i.val)/2<12106 ∧ wantedMask (3328+i.val)=rootMask (outRef (3328+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg53 : ∀ i : Fin 64, outRef (3392+i.val)%2=0 → outRef (3392+i.val)/2<12106 ∧ wantedMask (3392+i.val)=rootMask (outRef (3392+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg54 : ∀ i : Fin 64, outRef (3456+i.val)%2=0 → outRef (3456+i.val)/2<12106 ∧ wantedMask (3456+i.val)=rootMask (outRef (3456+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg55 : ∀ i : Fin 64, outRef (3520+i.val)%2=0 → outRef (3520+i.val)/2<12106 ∧ wantedMask (3520+i.val)=rootMask (outRef (3520+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg56 : ∀ i : Fin 64, outRef (3584+i.val)%2=0 → outRef (3584+i.val)/2<12106 ∧ wantedMask (3584+i.val)=rootMask (outRef (3584+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg57 : ∀ i : Fin 64, outRef (3648+i.val)%2=0 → outRef (3648+i.val)/2<12106 ∧ wantedMask (3648+i.val)=rootMask (outRef (3648+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg58 : ∀ i : Fin 64, outRef (3712+i.val)%2=0 → outRef (3712+i.val)/2<12106 ∧ wantedMask (3712+i.val)=rootMask (outRef (3712+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg59 : ∀ i : Fin 64, outRef (3776+i.val)%2=0 → outRef (3776+i.val)/2<12106 ∧ wantedMask (3776+i.val)=rootMask (outRef (3776+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg60 : ∀ i : Fin 64, outRef (3840+i.val)%2=0 → outRef (3840+i.val)/2<12106 ∧ wantedMask (3840+i.val)=rootMask (outRef (3840+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg61 : ∀ i : Fin 64, outRef (3904+i.val)%2=0 → outRef (3904+i.val)/2<12106 ∧ wantedMask (3904+i.val)=rootMask (outRef (3904+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg62 : ∀ i : Fin 64, outRef (3968+i.val)%2=0 → outRef (3968+i.val)/2<12106 ∧ wantedMask (3968+i.val)=rootMask (outRef (3968+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg63 : ∀ i : Fin 64, outRef (4032+i.val)%2=0 → outRef (4032+i.val)/2<12106 ∧ wantedMask (4032+i.val)=rootMask (outRef (4032+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg64 : ∀ i : Fin 64, outRef (4096+i.val)%2=0 → outRef (4096+i.val)/2<12106 ∧ wantedMask (4096+i.val)=rootMask (outRef (4096+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg65 : ∀ i : Fin 64, outRef (4160+i.val)%2=0 → outRef (4160+i.val)/2<12106 ∧ wantedMask (4160+i.val)=rootMask (outRef (4160+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg66 : ∀ i : Fin 64, outRef (4224+i.val)%2=0 → outRef (4224+i.val)/2<12106 ∧ wantedMask (4224+i.val)=rootMask (outRef (4224+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg67 : ∀ i : Fin 64, outRef (4288+i.val)%2=0 → outRef (4288+i.val)/2<12106 ∧ wantedMask (4288+i.val)=rootMask (outRef (4288+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg68 : ∀ i : Fin 64, outRef (4352+i.val)%2=0 → outRef (4352+i.val)/2<12106 ∧ wantedMask (4352+i.val)=rootMask (outRef (4352+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg69 : ∀ i : Fin 64, outRef (4416+i.val)%2=0 → outRef (4416+i.val)/2<12106 ∧ wantedMask (4416+i.val)=rootMask (outRef (4416+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg70 : ∀ i : Fin 64, outRef (4480+i.val)%2=0 → outRef (4480+i.val)/2<12106 ∧ wantedMask (4480+i.val)=rootMask (outRef (4480+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg71 : ∀ i : Fin 64, outRef (4544+i.val)%2=0 → outRef (4544+i.val)/2<12106 ∧ wantedMask (4544+i.val)=rootMask (outRef (4544+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg72 : ∀ i : Fin 64, outRef (4608+i.val)%2=0 → outRef (4608+i.val)/2<12106 ∧ wantedMask (4608+i.val)=rootMask (outRef (4608+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg73 : ∀ i : Fin 64, outRef (4672+i.val)%2=0 → outRef (4672+i.val)/2<12106 ∧ wantedMask (4672+i.val)=rootMask (outRef (4672+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg74 : ∀ i : Fin 64, outRef (4736+i.val)%2=0 → outRef (4736+i.val)/2<12106 ∧ wantedMask (4736+i.val)=rootMask (outRef (4736+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg75 : ∀ i : Fin 64, outRef (4800+i.val)%2=0 → outRef (4800+i.val)/2<12106 ∧ wantedMask (4800+i.val)=rootMask (outRef (4800+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg76 : ∀ i : Fin 64, outRef (4864+i.val)%2=0 → outRef (4864+i.val)/2<12106 ∧ wantedMask (4864+i.val)=rootMask (outRef (4864+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg77 : ∀ i : Fin 64, outRef (4928+i.val)%2=0 → outRef (4928+i.val)/2<12106 ∧ wantedMask (4928+i.val)=rootMask (outRef (4928+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg78 : ∀ i : Fin 64, outRef (4992+i.val)%2=0 → outRef (4992+i.val)/2<12106 ∧ wantedMask (4992+i.val)=rootMask (outRef (4992+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg79 : ∀ i : Fin 64, outRef (5056+i.val)%2=0 → outRef (5056+i.val)/2<12106 ∧ wantedMask (5056+i.val)=rootMask (outRef (5056+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg80 : ∀ i : Fin 64, outRef (5120+i.val)%2=0 → outRef (5120+i.val)/2<12106 ∧ wantedMask (5120+i.val)=rootMask (outRef (5120+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg81 : ∀ i : Fin 64, outRef (5184+i.val)%2=0 → outRef (5184+i.val)/2<12106 ∧ wantedMask (5184+i.val)=rootMask (outRef (5184+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg82 : ∀ i : Fin 64, outRef (5248+i.val)%2=0 → outRef (5248+i.val)/2<12106 ∧ wantedMask (5248+i.val)=rootMask (outRef (5248+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg83 : ∀ i : Fin 64, outRef (5312+i.val)%2=0 → outRef (5312+i.val)/2<12106 ∧ wantedMask (5312+i.val)=rootMask (outRef (5312+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg84 : ∀ i : Fin 64, outRef (5376+i.val)%2=0 → outRef (5376+i.val)/2<12106 ∧ wantedMask (5376+i.val)=rootMask (outRef (5376+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg85 : ∀ i : Fin 64, outRef (5440+i.val)%2=0 → outRef (5440+i.val)/2<12106 ∧ wantedMask (5440+i.val)=rootMask (outRef (5440+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg86 : ∀ i : Fin 64, outRef (5504+i.val)%2=0 → outRef (5504+i.val)/2<12106 ∧ wantedMask (5504+i.val)=rootMask (outRef (5504+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg87 : ∀ i : Fin 64, outRef (5568+i.val)%2=0 → outRef (5568+i.val)/2<12106 ∧ wantedMask (5568+i.val)=rootMask (outRef (5568+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg88 : ∀ i : Fin 64, outRef (5632+i.val)%2=0 → outRef (5632+i.val)/2<12106 ∧ wantedMask (5632+i.val)=rootMask (outRef (5632+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg89 : ∀ i : Fin 64, outRef (5696+i.val)%2=0 → outRef (5696+i.val)/2<12106 ∧ wantedMask (5696+i.val)=rootMask (outRef (5696+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg90 : ∀ i : Fin 64, outRef (5760+i.val)%2=0 → outRef (5760+i.val)/2<12106 ∧ wantedMask (5760+i.val)=rootMask (outRef (5760+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg91 : ∀ i : Fin 64, outRef (5824+i.val)%2=0 → outRef (5824+i.val)/2<12106 ∧ wantedMask (5824+i.val)=rootMask (outRef (5824+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg92 : ∀ i : Fin 64, outRef (5888+i.val)%2=0 → outRef (5888+i.val)/2<12106 ∧ wantedMask (5888+i.val)=rootMask (outRef (5888+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg93 : ∀ i : Fin 64, outRef (5952+i.val)%2=0 → outRef (5952+i.val)/2<12106 ∧ wantedMask (5952+i.val)=rootMask (outRef (5952+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg94 : ∀ i : Fin 64, outRef (6016+i.val)%2=0 → outRef (6016+i.val)/2<12106 ∧ wantedMask (6016+i.val)=rootMask (outRef (6016+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldPg95 : ∀ i : Fin 64, outRef (6080+i.val)%2=0 → outRef (6080+i.val)/2<12106 ∧ wantedMask (6080+i.val)=rootMask (outRef (6080+i.val)/2) := by
+  unfold outRef wantedMask rootMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.c6OutRefBank,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1.c6MidBank).1,(Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1.c6MidBank).1]
+  decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem oldRoute (i : Nat) (hl : 3072 ≤ i) (hi : i<6144) : outRef i%2=0 → outRef i/2<12106 ∧ wantedMask i=rootMask (outRef i/2) := by
+  by_cases hs48_96 : i<4608
+  · by_cases hs48_72 : i<3840
+    · by_cases hs48_60 : i<3456
+      · by_cases hs48_54 : i<3264
+        · by_cases hs48_51 : i<3136
+          · have h := oldPg48 ⟨i-3072,by omega⟩
+            rw [show 3072+(i-3072)=i by omega] at h
+            exact h
+          · by_cases hs49_51 : i<3200
+            · have h := oldPg49 ⟨i-3136,by omega⟩
+              rw [show 3136+(i-3136)=i by omega] at h
+              exact h
+            · have h := oldPg50 ⟨i-3200,by omega⟩
+              rw [show 3200+(i-3200)=i by omega] at h
+              exact h
+        · by_cases hs51_54 : i<3328
+          · have h := oldPg51 ⟨i-3264,by omega⟩
+            rw [show 3264+(i-3264)=i by omega] at h
+            exact h
+          · by_cases hs52_54 : i<3392
+            · have h := oldPg52 ⟨i-3328,by omega⟩
+              rw [show 3328+(i-3328)=i by omega] at h
+              exact h
+            · have h := oldPg53 ⟨i-3392,by omega⟩
+              rw [show 3392+(i-3392)=i by omega] at h
+              exact h
+      · by_cases hs54_60 : i<3648
+        · by_cases hs54_57 : i<3520
+          · have h := oldPg54 ⟨i-3456,by omega⟩
+            rw [show 3456+(i-3456)=i by omega] at h
+            exact h
+          · by_cases hs55_57 : i<3584
+            · have h := oldPg55 ⟨i-3520,by omega⟩
+              rw [show 3520+(i-3520)=i by omega] at h
+              exact h
+            · have h := oldPg56 ⟨i-3584,by omega⟩
+              rw [show 3584+(i-3584)=i by omega] at h
+              exact h
+        · by_cases hs57_60 : i<3712
+          · have h := oldPg57 ⟨i-3648,by omega⟩
+            rw [show 3648+(i-3648)=i by omega] at h
+            exact h
+          · by_cases hs58_60 : i<3776
+            · have h := oldPg58 ⟨i-3712,by omega⟩
+              rw [show 3712+(i-3712)=i by omega] at h
+              exact h
+            · have h := oldPg59 ⟨i-3776,by omega⟩
+              rw [show 3776+(i-3776)=i by omega] at h
+              exact h
+    · by_cases hs60_72 : i<4224
+      · by_cases hs60_66 : i<4032
+        · by_cases hs60_63 : i<3904
+          · have h := oldPg60 ⟨i-3840,by omega⟩
+            rw [show 3840+(i-3840)=i by omega] at h
+            exact h
+          · by_cases hs61_63 : i<3968
+            · have h := oldPg61 ⟨i-3904,by omega⟩
+              rw [show 3904+(i-3904)=i by omega] at h
+              exact h
+            · have h := oldPg62 ⟨i-3968,by omega⟩
+              rw [show 3968+(i-3968)=i by omega] at h
+              exact h
+        · by_cases hs63_66 : i<4096
+          · have h := oldPg63 ⟨i-4032,by omega⟩
+            rw [show 4032+(i-4032)=i by omega] at h
+            exact h
+          · by_cases hs64_66 : i<4160
+            · have h := oldPg64 ⟨i-4096,by omega⟩
+              rw [show 4096+(i-4096)=i by omega] at h
+              exact h
+            · have h := oldPg65 ⟨i-4160,by omega⟩
+              rw [show 4160+(i-4160)=i by omega] at h
+              exact h
+      · by_cases hs66_72 : i<4416
+        · by_cases hs66_69 : i<4288
+          · have h := oldPg66 ⟨i-4224,by omega⟩
+            rw [show 4224+(i-4224)=i by omega] at h
+            exact h
+          · by_cases hs67_69 : i<4352
+            · have h := oldPg67 ⟨i-4288,by omega⟩
+              rw [show 4288+(i-4288)=i by omega] at h
+              exact h
+            · have h := oldPg68 ⟨i-4352,by omega⟩
+              rw [show 4352+(i-4352)=i by omega] at h
+              exact h
+        · by_cases hs69_72 : i<4480
+          · have h := oldPg69 ⟨i-4416,by omega⟩
+            rw [show 4416+(i-4416)=i by omega] at h
+            exact h
+          · by_cases hs70_72 : i<4544
+            · have h := oldPg70 ⟨i-4480,by omega⟩
+              rw [show 4480+(i-4480)=i by omega] at h
+              exact h
+            · have h := oldPg71 ⟨i-4544,by omega⟩
+              rw [show 4544+(i-4544)=i by omega] at h
+              exact h
+  · by_cases hs72_96 : i<5376
+    · by_cases hs72_84 : i<4992
+      · by_cases hs72_78 : i<4800
+        · by_cases hs72_75 : i<4672
+          · have h := oldPg72 ⟨i-4608,by omega⟩
+            rw [show 4608+(i-4608)=i by omega] at h
+            exact h
+          · by_cases hs73_75 : i<4736
+            · have h := oldPg73 ⟨i-4672,by omega⟩
+              rw [show 4672+(i-4672)=i by omega] at h
+              exact h
+            · have h := oldPg74 ⟨i-4736,by omega⟩
+              rw [show 4736+(i-4736)=i by omega] at h
+              exact h
+        · by_cases hs75_78 : i<4864
+          · have h := oldPg75 ⟨i-4800,by omega⟩
+            rw [show 4800+(i-4800)=i by omega] at h
+            exact h
+          · by_cases hs76_78 : i<4928
+            · have h := oldPg76 ⟨i-4864,by omega⟩
+              rw [show 4864+(i-4864)=i by omega] at h
+              exact h
+            · have h := oldPg77 ⟨i-4928,by omega⟩
+              rw [show 4928+(i-4928)=i by omega] at h
+              exact h
+      · by_cases hs78_84 : i<5184
+        · by_cases hs78_81 : i<5056
+          · have h := oldPg78 ⟨i-4992,by omega⟩
+            rw [show 4992+(i-4992)=i by omega] at h
+            exact h
+          · by_cases hs79_81 : i<5120
+            · have h := oldPg79 ⟨i-5056,by omega⟩
+              rw [show 5056+(i-5056)=i by omega] at h
+              exact h
+            · have h := oldPg80 ⟨i-5120,by omega⟩
+              rw [show 5120+(i-5120)=i by omega] at h
+              exact h
+        · by_cases hs81_84 : i<5248
+          · have h := oldPg81 ⟨i-5184,by omega⟩
+            rw [show 5184+(i-5184)=i by omega] at h
+            exact h
+          · by_cases hs82_84 : i<5312
+            · have h := oldPg82 ⟨i-5248,by omega⟩
+              rw [show 5248+(i-5248)=i by omega] at h
+              exact h
+            · have h := oldPg83 ⟨i-5312,by omega⟩
+              rw [show 5312+(i-5312)=i by omega] at h
+              exact h
+    · by_cases hs84_96 : i<5760
+      · by_cases hs84_90 : i<5568
+        · by_cases hs84_87 : i<5440
+          · have h := oldPg84 ⟨i-5376,by omega⟩
+            rw [show 5376+(i-5376)=i by omega] at h
+            exact h
+          · by_cases hs85_87 : i<5504
+            · have h := oldPg85 ⟨i-5440,by omega⟩
+              rw [show 5440+(i-5440)=i by omega] at h
+              exact h
+            · have h := oldPg86 ⟨i-5504,by omega⟩
+              rw [show 5504+(i-5504)=i by omega] at h
+              exact h
+        · by_cases hs87_90 : i<5632
+          · have h := oldPg87 ⟨i-5568,by omega⟩
+            rw [show 5568+(i-5568)=i by omega] at h
+            exact h
+          · by_cases hs88_90 : i<5696
+            · have h := oldPg88 ⟨i-5632,by omega⟩
+              rw [show 5632+(i-5632)=i by omega] at h
+              exact h
+            · have h := oldPg89 ⟨i-5696,by omega⟩
+              rw [show 5696+(i-5696)=i by omega] at h
+              exact h
+      · by_cases hs90_96 : i<5952
+        · by_cases hs90_93 : i<5824
+          · have h := oldPg90 ⟨i-5760,by omega⟩
+            rw [show 5760+(i-5760)=i by omega] at h
+            exact h
+          · by_cases hs91_93 : i<5888
+            · have h := oldPg91 ⟨i-5824,by omega⟩
+              rw [show 5824+(i-5824)=i by omega] at h
+              exact h
+            · have h := oldPg92 ⟨i-5888,by omega⟩
+              rw [show 5888+(i-5888)=i by omega] at h
+              exact h
+        · by_cases hs93_96 : i<6016
+          · have h := oldPg93 ⟨i-5952,by omega⟩
+            rw [show 5952+(i-5952)=i by omega] at h
+            exact h
+          · by_cases hs94_96 : i<6080
+            · have h := oldPg94 ⟨i-6016,by omega⟩
+              rw [show 6016+(i-6016)=i by omega] at h
+              exact h
+            · have h := oldPg95 ⟨i-6080,by omega⟩
+              rw [show 6080+(i-6080)=i by omega] at h
+              exact h
+
+end C6NextOld
+open C6NextOld
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 90000000 in
+theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 := by
+  intro f h i hl hi e
+  have rr := oldRoute i hl hi e
+  change ∃ k, (wantedMask i).testBit k ∧ f (k/2)=(k%2==0)
+  rw [rr.2]
+  exact h _ rr.1
