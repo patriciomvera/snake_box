@@ -1,0 +1,43 @@
+{
+  "schema": "q7.zh5.h4h1.transport-only.retry.v1",
+  "previousRun": 52444273967,
+  "originalScope": "71e9ab3a8a3b03b238b60cbfb1bb646b44f7d884c2b4b1fdc84f314bf8db6f17",
+  "originalStage": "9e318576a159f521ca0f55a4e7b4fc3d4d3afc9b",
+  "failedRawSeal": "4c672d5c76e93de99553dca7e785b8edadbb54df",
+  "oldRunnerSHA": "a3785fd68e15613d71e1b5ee68e2f919efcb1a309d0445c4529b0b8c188ccb5c",
+  "newRunnerSHA": "da65017621977c012f370f1562ccb8ad05cd8f607594c785b8b120903c33b402",
+  "exactDiff": "p,o=map(pathlib.Path,sys.argv[1:]) -> p,o=map(pathlib.Path,sys.argv[1:3])",
+  "actualArgTest": "old ValueError reproduced and corrected for exact group arguments shard1/shard2/shard3",
+  "fixedOnlyTransport": true,
+  "sourceChanged": false,
+  "selector": [
+    "zh5h4h1_03",
+    "zh5h4h1_04",
+    "zh5h4h1_06",
+    "zh5h4h1_07",
+    "zh5h4h1_09",
+    "zh5h4h1_10",
+    "zh5h4h1_11",
+    "zh5h4h1_12",
+    "zh5h4h1_13",
+    "zh5h4h1_14"
+  ],
+  "groups": {
+    "shard1": [
+      "zh5h4h1_03",
+      "zh5h4h1_04",
+      "zh5h4h1_13",
+      "zh5h4h1_14"
+    ],
+    "shard2": [
+      "zh5h4h1_06",
+      "zh5h4h1_07",
+      "zh5h4h1_12"
+    ],
+    "shard3": [
+      "zh5h4h1_09",
+      "zh5h4h1_10",
+      "zh5h4h1_11"
+    ]
+  }
+}
