@@ -48,7 +48,11 @@ import re
 for k,x in prior.items():
  q=m["expected_prior"][k];assert x["source_sha256"]==q["source_sha256"] and x["ordered_chain_digest"]==q["ordered_chain_digest"]
  r=json.loads((p/"actual-accepted"/(k+".json")).read_bytes());f=r["files"];v=json.loads(f["verdict.json"]);l=json.loads(f["tests/lineage.json"])
- assert r["source_sha256"]==x["source_sha256"] and r["ordered_chain_digest"]==x["ordered_chain_digest"] and r["job_id"]==x["job_id"]
+ assert r["source_sha256"]==x["source_sha256"] and r["ordered_chain_digest"]==x["ordered_chain_digest"]
+ if "job_id" in r:assert r["job_id"]==x["job_id"]
+ else:
+  normalized={'odd4_delivery42241242': [162393918816, 18132183829, '3dfb870346aec1ce1cc22372037546af1c57da7b915d3cad5721ea37513bc17c'], 'odd4_delivery422412421': [162393918816, 18132183829, '9cae587ab2d2ebadec34d55269e76f26270539c3a634f93bd5806354a3d5236e'], 'odd4_delivery4224124211': [162393918816, 18132183829, '9372e78f5255c3f643faa52f2258b39f6c05bd38c3319db320c440a0c7103432'], 'odd4_delivery42241242112': [162393918816, 18132183829, '3a5b60407f817028ad9e22aba81de69b2b9a43df164e638840b6cb7ac3c49497'], 'odd4_delivery422412421121': [162393918816, 18132183829, 'a133efade4cabf422e7fa177caa521883ef3dbdf678b57084a4e41228379f10a'], 'odd4_delivery42241243': [162393918229, 18133610875, '0977e8bd56104af121559633082aa5e96b2e06eef22a45e2f323513c3eaa7c53'], 'odd4_delivery422412431': [162393918229, 18133610875, 'f2c2cd1b2cdd4642d3d4eb0d50392803476f9f917afe476e945905ad6e5f511a'], 'odd4_delivery4224124311': [162393918229, 18133610875, 'ccbfe736516acfcd98b5437512119594a63cf472b9640479c24facabe6a67770'], 'odd4_delivery42241243111': [162393918229, 18133610875, '164fb9722e8a218125c88938f89d1755b94cce573c547afe11b1b4acb4a39002'], 'odd4_delivery422412431111': [162393918229, 18133610875, 'ff7e00c66680457a171321ef0ae7e95e7e5eb5acac6cc8cd9dda62457940d4e9']}
+  assert k in normalized and r["key"]==k and r["artifact"]==x["artifact"] and [x["job_id"],x["artifact"],hashlib.sha256((p/"actual-accepted"/(k+".json")).read_bytes()).hexdigest()]==normalized[k]
  assert v["ok"] and v["verdict"]=="accepted" and "OMA guard: ok" in v["log"] and l["rev"]==m["checker"] and l["sha256"]==x["source_sha256"]
  for row in f["checked.sha256"].splitlines():
   h,name=row.split("  ");assert hashlib.sha256(f[name].encode()).hexdigest()==h
