@@ -1,0 +1,148 @@
+{
+  "schema": "q7.strict-acceptance-ledger.v1",
+  "status": "ACTUAL_ACCEPTED_ONLY",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "run": 52572155523,
+  "actual": 1,
+  "expected": 1,
+  "rows": [
+    {
+      "key": "r7_p048_shared_depth4",
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2",
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "sourceSHA": "f63ee7cc0fd6dd803459e9cbc88aa68bdc323bf588764258d85ee0ab8e414fde",
+      "subgoals": 2,
+      "expectedChildren": [
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H2"
+      ],
+      "orderedAncestors": [
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+          "sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+          "sha256": "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+          "sha256": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.lean",
+          "sha256": "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.lean",
+          "sha256": "f40d712c00725411804c8dc765d1b4c3a03e35d0cec9fa577d8fe9c378656240"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.lean",
+          "sha256": "4641a1bb3f60634fbdeb841bdbbddf4ca5c795849e4b670eb03ebe5de4462bf8"
+        },
+        {
+          "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+          "sha256": "140212aeebaee733a622c5d06220e395164c72dbed0b3aeb74d2d38550f276c4"
+        }
+      ],
+      "guard": true,
+      "axes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verdictSHA": "900053823145e8d29bf8046c7b25f2e11f142df5cf9dda0c28caf0805d0a4a98",
+      "raw": {
+        "check.log": "daab06594dd57c398f2936afce9de5b2af146e4c7637b84d7486edab30f59cce",
+        "checked.sha256": "ae388c756b79cf0680924ded6333b042a53dbc8710f8465a9ecae6fcb9c112dd",
+        "lint.log": "8da2bcaf68f9c72647a4a2f9d990b8672d945688c32620681570eccbc423f17a",
+        "metrics.txt": "c9ad4a3f8d67452b2310612d913707195a575f031262d5ad8dfbf7cbe6b66949",
+        "tests/ancestors.json": "18a2d81468c7c7f0841bdede4a06a15e369222dd95d832c2de45a83bf16a1e13",
+        "tests/candidate": "981ec9a77be6a953e040d9ab1f0c4494b31d084a367f85e1607bf222635f2e53",
+        "tests/identifier": "c0c5517f3d88d6e6a053adf4910b727add91a46e9d185699ceb189111d67a318",
+        "tests/lineage.json": "7509b7007772d1d782331ad6b2026a4bf2c089bc26bfaafb34f5af3e511db54b",
+        "tests/lint.json": "71c6edd204d75d64b51ebdd43c4f3fd7f5ccbe1e4b96969f0cc5b9a27b6f4d05",
+        "verdict.json": "900053823145e8d29bf8046c7b25f2e11f142df5cf9dda0c28caf0805d0a4a98"
+      },
+      "rawText": {
+        "check.log": "oma: compiling without a sandbox (bubblewrap not available); merged files are linted first\ncheck times: lint=0.43 prepare=0.16 stage=1.95 build=171.24 lean=6.97 audit=0.08 total=180.82\nACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound\nClient exit 0\n",
+        "checked.sha256": "daab06594dd57c398f2936afce9de5b2af146e4c7637b84d7486edab30f59cce  check.log\n8da2bcaf68f9c72647a4a2f9d990b8672d945688c32620681570eccbc423f17a  lint.log\nc9ad4a3f8d67452b2310612d913707195a575f031262d5ad8dfbf7cbe6b66949  metrics.txt\n900053823145e8d29bf8046c7b25f2e11f142df5cf9dda0c28caf0805d0a4a98  verdict.json\nc0c5517f3d88d6e6a053adf4910b727add91a46e9d185699ceb189111d67a318  tests/identifier\n18a2d81468c7c7f0841bdede4a06a15e369222dd95d832c2de45a83bf16a1e13  tests/ancestors.json\n71c6edd204d75d64b51ebdd43c4f3fd7f5ccbe1e4b96969f0cc5b9a27b6f4d05  tests/lint.json\n7509b7007772d1d782331ad6b2026a4bf2c089bc26bfaafb34f5af3e511db54b  tests/lineage.json\n",
+        "lint.log": "Official repository base 26b4f6bc54ca49aa93a9f51111849daac01d9519\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean 2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean 885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.lean de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.lean f40d712c00725411804c8dc765d1b4c3a03e35d0cec9fa577d8fe9c378656240\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.lean 4641a1bb3f60634fbdeb841bdbbddf4ca5c795849e4b670eb03ebe5de4462bf8\nProposed ancestor SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean 140212aeebaee733a622c5d06220e395164c72dbed0b3aeb74d2d38550f276c4\ncheck times: lint=0.42 total=0.42\nOfficial lint and staged ancestry passed reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean\n",
+        "metrics.txt": "\tCommand being timed: \"bash tools/oma.sh check SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1\"\n\tUser time (seconds): 162.20\n\tSystem time (seconds): 28.89\n\tPercent of CPU this job got: 105%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 3:00.88\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 13886152\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 28959\n\tMinor (reclaiming a frame) page faults: 3388133\n\tVoluntary context switches: 124420\n\tInvoluntary context switches: 5480\n\tSwaps: 0\n\tFile system inputs: 4001768\n\tFile system outputs: 161344\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "tests/ancestors.json": "{\"ok\": true, \"checked\": [\"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1_H2_R1.lean\", \"OMAReductions/R_SnakeInBox_snake_small_dimensions_R1.lean\"], \"errors\": []}\n",
+        "tests/candidate": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean\n",
+        "tests/identifier": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1\n",
+        "tests/lineage.json": "{\n  \"rev\": \"26b4f6bc54ca49aa93a9f51111849daac01d9519\",\n  \"sha256\": \"f63ee7cc0fd6dd803459e9cbc88aa68bdc323bf588764258d85ee0ab8e414fde\",\n  \"queried\": [\n    \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.R1.H2.lean\",\n    \"proofs/SnakeInBox.snake_small_dimensions.lean\"\n  ],\n  \"present\": []\n}\n",
+        "tests/lint.json": "{\"file\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean\", \"type\": \"reduction\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1\", \"hypotheses\": [\"∀ f : Nat → Bool, (∀ i<17503, ∃ k, (if i<17502 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1.c6MidBank) i else 0x241009041000181020001400000044581a2004101010002000140020002000120 : Nat).testBit k ∧ f (k/2) = (k%2 == 0)) → ∀ i<18115, ∃ k, ((Classical.choose c6MidBank) i : Nat).testBit k ∧ f (k/2) = (k%2 == 0)\", \"∀ f : Nat → Bool, (∀ i<18116, ∃ k, (if i<18115 then (Classical.choose c6MidBank) i else 0x10000000000000000000002000010202400000000000000180020000002210190000000000000000080 : Nat).testBit k ∧ f (k/2) = (k%2 == 0)) → ∀ i<20131, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1.c6MidBank) i : Nat).testBit k ∧ f (k/2) = (k%2 == 0)\"], \"module\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1_H2_R1\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1_H2_R1.main\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1.H2\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1\"}\n",
+        "verdict.json": "{\"file\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean\", \"type\": \"reduction\", \"problem\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1\", \"hypotheses\": [\"∀ f : Nat → Bool, (∀ i<17503, ∃ k, (if i<17502 then (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1.c6MidBank) i else 0x241009041000181020001400000044581a2004101010002000140020002000120 : Nat).testBit k ∧ f (k/2) = (k%2 == 0)) → ∀ i<18115, ∃ k, ((Classical.choose c6MidBank) i : Nat).testBit k ∧ f (k/2) = (k%2 == 0)\", \"∀ f : Nat → Bool, (∀ i<18116, ∃ k, (if i<18115 then (Classical.choose c6MidBank) i else 0x10000000000000000000002000010202400000000000000180020000002210190000000000000000080 : Nat).testBit k ∧ f (k/2) = (k%2 == 0)) → ∀ i<20131, ∃ k, ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1.c6MidBank) i : Nat).testBit k ∧ f (k/2) = (k%2 == 0)\"], \"module\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1_H2_R1\", \"ok\": true, \"kind\": \"known\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1_H2_R1.main\", \"imports\": \"OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1.H2\", \"prerequisite\": \"reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean\", \"needsReduction\": \"SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1\", \"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", \"log\": \"OMA guard: ok\\nOMA_AUDIT_fde3e37bff54eebd8e5ea6f4bd1adaf3\\n'OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1_H2_R4_H2_R1_H1_R1_H2_R1_H2_R1.main' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\"}\n"
+      },
+      "run": 52572155523,
+      "job": 162666790995,
+      "artifact": 18165658899,
+      "zipSHA": "3e63ec8c1c214933a9f9edf2b597efd6115413f7e596469df1f64aa4ae398ef4",
+      "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "sourceRef": "6aa1853673788570ac01d1517ba88e59736be883"
+    }
+  ],
+  "sourceReadback": [
+    {
+      "sha": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+      "ok": true,
+      "blob": "b169c5d30a0a44596cc16af5a43fd30b2fcb8ef4"
+    },
+    {
+      "sha": "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+      "ok": true,
+      "blob": "a8c239c0cfb449e8e12a6c97098bb18fc4a87c40"
+    },
+    {
+      "sha": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "ok": true,
+      "blob": "a82a101db9c824fd60378b01cc4d51eb7226f422"
+    },
+    {
+      "sha": "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.lean",
+      "ok": true,
+      "blob": "16dd757d63a5d6822a0cbe778b39ccb8d0d786a1"
+    },
+    {
+      "sha": "f40d712c00725411804c8dc765d1b4c3a03e35d0cec9fa577d8fe9c378656240",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.lean",
+      "ok": true,
+      "blob": "359b7405e3672f7a510ae54f28a68d8825fe0f2c"
+    },
+    {
+      "sha": "f63ee7cc0fd6dd803459e9cbc88aa68bdc323bf588764258d85ee0ab8e414fde",
+      "ref": "6aa1853673788570ac01d1517ba88e59736be883",
+      "path": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p048-055-source-only/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "ok": true,
+      "blob": "5d8786902c71a0a436ab011e300ac7dd2d1d8187"
+    },
+    {
+      "sha": "140212aeebaee733a622c5d06220e395164c72dbed0b3aeb74d2d38550f276c4",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+      "ok": true,
+      "blob": "5e33ece39c5ccf77a4e3c4a2bf691034a6e045aa"
+    },
+    {
+      "sha": "4641a1bb3f60634fbdeb841bdbbddf4ca5c795849e4b670eb03ebe5de4462bf8",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71",
+      "path": "checkpoints/q7-derived/c6-independent-donor-roots/R7-global-independent-eighth-roots-math-handoff/reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.lean",
+      "ok": true,
+      "blob": "6d61a5dae35470718f93eae5579994e1e388b7f3"
+    }
+  ],
+  "strictParentRef": "32220f1a75a41aec5a7c7b45a6ddaba17fd28297",
+  "noNewKernel": true
+}
