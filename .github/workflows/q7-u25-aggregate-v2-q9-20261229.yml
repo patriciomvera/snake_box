@@ -1,0 +1,56 @@
+name: Q7 U20a25 aggregate V2 optimized q9 six gates
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-aggregate-v2-q9-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  q9:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 701ba71ea20c413b0a9e3b87871e445d650a0337
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify actual aggregate root and thirteen ordered ancestors, six exact q9 gates"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 701ba71ea20c413b0a9e3b87871e445d650a0337
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage
+          printf '%s  %s\n' b8f4f356b2afce3ad286b0d7fb5462517f215da98a5997670029fba2c84a57b4 SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 701ba71ea20c413b0a9e3b87871e445d650a0337
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage
+          bash run-chain.sh --run
+      - name: Preserve exact raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-aggregate-v2-q9-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/*.log
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-aggregate-v2-q9/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-aggregate-v2-q9-stage/CHAIN-PINS.json
