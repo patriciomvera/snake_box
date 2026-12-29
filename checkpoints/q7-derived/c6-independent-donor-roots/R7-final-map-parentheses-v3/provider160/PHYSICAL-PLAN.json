@@ -1,0 +1,89 @@
+{
+  "status": "PHYSICAL_PLAN_PASS_STATIC_QA_PASS_CORE_QA_REQUIRED_BEFORE_KERNEL",
+  "caseSHA256": "bdd8b4336629aae53128d55bf1e2a61cc7ada15227d9298d01e3587eca03fe2b",
+  "externalSHA256": "626103de7b6091639eb638efec788a93f0537cc4d33e9cd9278e770ca1b733ef",
+  "rawPins": {
+    "HF-ROOT.json": "c051336b8b443698dd9a5f7de71fbb32b63b0a5a285fac688b64c5b1fe501e95",
+    "HF-ROOT.tar.gz": "a75785d4f46f413306d05b66fb1134366867adef097d50849abf36d682625b22",
+    "DEPTH5-ROOT.json": "ed7bb5165d53dad91624c3e5c0565771d5bd69d4708b92bbd8e9d70f95f7d7dc",
+    "DEPTH5-ROOT.zip": "b584c88a5f98f1fdc828f167bc084c37df8e382194bb4d89a93a755328a6e135",
+    "ACTUAL-PREFIX.json": "f4b92c4938dca92366de79eb8c5632ca44537ecacdb975a4d2f91ed9a967b5ec",
+    "PREFIX.zip": "d117fbffd8860720634582db53b06d32d68aa7aaaa292f1597e491bd41aca3a4"
+  },
+  "targets": {
+    "r7_p160_22": "edea91efb433c292b381b1fb8ea34d6a16831a1d3439f47317d11a17633fd100",
+    "r7_p160_23": "1c5fb74cf2733a3928bbdd597e6283ecae9b27552c7671fe9959dc088d8f1df8",
+    "r7_p160_24": "48707a93c46033b9f68bdb91091ddaad1335abc561da3a8b422014c2d7decdf9",
+    "r7_p160_25": "5b17adf18277c85bb50837ee94669a11fa7b6897a60e6220537b69f076753e1f"
+  },
+  "sourcePins": {
+    "originalProviderActivation": "97fa7fca7c674ce7b5a26c028afeb338f24e12a9",
+    "originalProviderWorkflow": ".github/workflows/q7-r7-hf-split-p160.yml",
+    "source": "c129948cb9a185db59ad3511b3366e55e0356da9",
+    "depth4": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+    "depth5": "c64672d87b643af7b4d18f9e62ba61c5d8ac4e7e",
+    "prefix": "87e4fb03aaf57f7ba5fd1a88355ff924f769e1e3",
+    "v2overlay": "fc116fd6f999f3344078bc9a617ebcf7b6eae6af",
+    "v3": "cd54a249dc9b9d2ea40f7a37760e52f38a0c5737"
+  },
+  "count": 4,
+  "strictPrior": 22,
+  "staticQA": {
+    "schema": "indexed-application-qa-v1",
+    "status": "SOURCE_ONLY_STATIC_QA_PASS_NO_LEAN",
+    "files": [
+      {
+        "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.lean",
+        "sha256": "edea91efb433c292b381b1fb8ea34d6a16831a1d3439f47317d11a17633fd100",
+        "template_occurrences": 1111,
+        "headers": 101
+      },
+      {
+        "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H2.lean",
+        "sha256": "1c5fb74cf2733a3928bbdd597e6283ecae9b27552c7671fe9959dc088d8f1df8",
+        "template_occurrences": 1122,
+        "headers": 102
+      },
+      {
+        "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.lean",
+        "sha256": "48707a93c46033b9f68bdb91091ddaad1335abc561da3a8b422014c2d7decdf9",
+        "template_occurrences": 1111,
+        "headers": 101
+      },
+      {
+        "source": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H4.lean",
+        "sha256": "5b17adf18277c85bb50837ee94669a11fa7b6897a60e6220537b69f076753e1f",
+        "template_occurrences": 1122,
+        "headers": 102
+      }
+    ],
+    "source_count": 4,
+    "headers": 406,
+    "exact_occurrences": 4466,
+    "unique_regression_examples": 2015,
+    "negative_controls": [
+      {
+        "name": "external",
+        "static_rejected": true,
+        "diagnosis": "extPg3: source='(bank) (idx) (192+j.val)' expected='(bank) ((idx) (192+j.val))'"
+      },
+      {
+        "name": "final",
+        "static_rejected": true,
+        "diagnosis": "finalPg3: source='(bank) 192+j.val' expected='(bank) (192+j.val)'"
+      }
+    ],
+    "official_proof_credit": false
+  },
+  "qaPins": {
+    "QA-RESULT.json": "ed91eef6466e99280b2247fe677c346044eba9df3d4f0d564f7afb820fe977f3",
+    "positive.lean": "ae555637673952c099eee2a92f887dc680ca385bba21ff5260b8f5ad73632287",
+    "negative_external.lean": "2b5feb5e1b4cb520e176f550e6f841adc40d5faa4be091fa9dd8fa62e4cdf20b",
+    "negative_final.lean": "944ce003a81747fc35e809d200bc3cfd7c739e4928fde04017a1994395567eae"
+  },
+  "qaHarness": "50b6e7d491adba4f2383e5c36535b6a255866caf/checkpoints/q7-derived/c6-stage-b-indexed-qa-v1",
+  "scripts": {
+    "materialize-final160.py": "911bef621f608ffcd810d21757883cfe23620afeb94690890e8d0dc97dc65ed8",
+    "final160-gate.py": "0fe25f9f8a3de047cf2d836325cd6fc3b65060cd2d766d525908b6c42d468dd4"
+  }
+}
