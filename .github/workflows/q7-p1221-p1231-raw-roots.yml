@@ -1,0 +1,55 @@
+name: Q7 exact P1221 P1231 physical raw roots only
+on:
+  push:
+    branches: [checkpoint/c5-h4-p1221-p1231-physical-raw-roots]
+    paths: [".github/workflows/q7-p1221-p1231-raw-roots.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: ["p1221RawRootGroup","p1231RawRootGroup"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 2ccf3660538b49e51d1c264339a5eaa46a1cdfbc
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^p12[23]1RawRootGroup$ ]]
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/0c7cc4749e91e9446814b6b5db47bef80a80b48b/verify-p1221-p1231-raw-roots-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo 'b3e7c373c39828d229eeb0235a7e8ed0095c0c9319439400a2c5551e3adb20d3  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/P1221-P1231-RAW-ROOTS-SHA256SUMS
+            source-pack/cases-p1221-p1231-raw-roots.json
