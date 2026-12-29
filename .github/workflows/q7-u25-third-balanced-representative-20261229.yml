@@ -1,0 +1,51 @@
+name: Q7 U20a25 third transition exact six-gate representative
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-third-balanced-representative-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  third-representative:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: e12ceac290610e23eb69262d34122edd32c4c91f
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify prior seals and run one exact six-gate fail-stop representative
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = e12ceac290610e23eb69262d34122edd32c4c91f
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage
+          printf '%s  %s\n' a1abb87af959022fa2b7282e64729904ade9b176e5d2cc421d9f750b03761eea SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+          bash run-chain.sh --run
+      - name: Preserve exact raw prefix or whole representative
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-third-balanced-representative-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/*.log
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-third-balanced-representative/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/warm-representative-stage/CHAIN-SCOPE.json
