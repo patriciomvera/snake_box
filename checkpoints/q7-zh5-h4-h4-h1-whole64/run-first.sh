@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo 'f79a8b3034ea204db4c1fc2e95e6deff2515c1df4f57eaf07459f51281179fc7  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo '596973193599fe8ad701ff26c91f05dc234991daf329b5c9b6e73dd13b62b354  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,7 +23,7 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H3_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H3_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H4","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H2_R1_H2_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H4"]
+ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1_H3_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H1_R1_H3_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H1_R1_H2_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1_H1_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1_H1_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1_H1_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H3_R1_H3_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H1_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H1_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H2_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H1_R1_H4_R1_H3_R1_H3"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
@@ -48,14 +48,15 @@ f=v["file"];assert m["pins"][f]["sha"]==r["source_sha256"]
 for c in m["cases"].values():
  j=c["inputs"].index(f);assert r["ordered_ancestors"]==[[pathlib.PurePosixPath(a).name,m["pins"][a]["sha"]] for a in c["inputs"][:j]]
 print("EXACT_PRIOR_COMMON_ROOT_RAW_VERIFIED")
-r=json.loads((p/"PRIOR-H2-ROOT-ACTUAL.json").read_bytes());x=r["files"];v=json.loads(x["verdict.json"]);l=json.loads(x["tests/lineage.json"]);q=m["prior_H2_root"]
-assert v["ok"] and v["verdict"]=="accepted" and "OMA guard: ok" in v["log"] and l["rev"]==m["checker"] and l["sha256"]==r["source_sha256"]==q["sha"] and v["problem"]==q["target"]
-for row in x["checked.sha256"].splitlines():
- h,f=row.split("  ");assert hashlib.sha256(x[f].encode()).hexdigest()==h
-f=v["file"];assert m["pins"][f]["sha"]==r["source_sha256"]
-for k in q["selector"]:
- c=m["cases"][k];j=c["inputs"].index(f);assert r["ordered_ancestors"]==[[pathlib.PurePosixPath(a).name,m["pins"][a]["sha"]] for a in c["inputs"][:j]]
-print("EXACT_PRIOR_H2_ROOT_RAW_VERIFIED")
+for g,r in json.loads((p/"PRIOR-GROUP-ROOTS-ACTUAL.json").read_bytes()).items():
+ q=m["prior_group_roots"][g];x=r["files"];v=json.loads(x["verdict.json"]);l=json.loads(x["tests/lineage.json"])
+ assert v["ok"] and v["verdict"]=="accepted" and "OMA guard: ok" in v["log"] and l["rev"]==m["checker"] and l["sha256"]==r["source_sha256"]==q["sha"] and v["problem"]==q["target"]
+ for row in x["checked.sha256"].splitlines():
+  h,f=row.split("  ");assert hashlib.sha256(x[f].encode()).hexdigest()==h
+ f=v["file"];assert m["pins"][f]["sha"]==r["source_sha256"]
+ for k in q["selector"]:
+  c=m["cases"][k];j=c["inputs"].index(f);assert r["ordered_ancestors"]==[[pathlib.PurePosixPath(a).name,m["pins"][a]["sha"]] for a in c["inputs"][:j]]
+ print("EXACT_PRIOR_GROUP_ROOT_RAW_VERIFIED",g)
 PY
 if [[ "${PLAN_ONLY:-0}" = 1 ]];then exit 0;fi
 lean --version |grep -F '4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
@@ -122,4 +123,4 @@ PY
   fi
   (cd "$run/receipts/$key";sha256sum --quiet -c checked.sha256)
 done < "$run/keys.txt"
-echo "ZH5_WHOLE64_EXACT_GROUP_ACTUAL_ACCEPTED"
+echo "ZH5_WHOLE64_NEXT26_ACTUAL_ACCEPTED"
