@@ -1,0 +1,84 @@
+name: Q7 U13 H2 genuine R2 sole top
+on:
+  push:
+    branches: [checkpoint/q7-u13-h2-r2-top-sole-provider]
+    paths: [".github/workflows/q7-u13-h2-r2-top-sole.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-r2:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c617ba639d3a0d37bf830bbc32c1da946b56733c
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/next-8867-15720-balanced-r2-eight-lanes-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 52010bb610d695ccf05d63d74e4054f92328f69a
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/next-8867-15720-balanced-r2-eight-lanes-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5f8b02855fc503ee29e8b7d7fe1e539ef45998ef
+          path: prior
+          sparse-checkout: checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-midpoint-origin-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - name: Exact source and provider dry plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/next-8867-15720-balanced-r2-eight-lanes-source-only/materialize-u13-r2.py"
+          echo "fda975090cf2e61c87c5faf428ecd0b95f22510993a43e54210279730316d356  $MAT" | sha256sum -c -
+          P="$PWD/prior/checkpoints/q7-derived/U20a13-new-certified-roots-cnf-v1/indexed-bank-root-prototype/sixth-midpoint-origin-only/pkg"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/r2-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/r2-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff prior "$PKG" "$OMA" | tee "$RUNNER_TEMP/materialize.log"
+          echo "8b3001721612cd85313597a10d7a41d1a8d15309b1d08cce1e0f0e1684af96d3  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-sole.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(cat "$RUNNER_TEMP/plan.log")" = u13_h2_r2_top
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 105
+        run: bash "$PKG/run-sole.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u13-h2-r2-top-sole-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/r2-run/*.log
+            ${{ runner.temp }}/r2-run/keys.txt
+            ${{ runner.temp }}/r2-run/receipts/*/*.log
+            ${{ runner.temp }}/r2-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/r2-run/receipts/*/verdict.json
+            ${{ runner.temp }}/r2-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/r2-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/r2-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/r2-run/receipts/*/tests/candidate
