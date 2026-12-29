@@ -54,6 +54,15 @@ for p in sorted(files):
 (pkg/'SHA256SUMS').write_text(''.join(pins[p]+'  '+p+'\n' for p in sorted(files)))
 PY
 (cd "$pkg" && sha256sum --quiet -c SHA256SUMS)
+for key in "${keys[@]}"; do
+  python3 -I - "$pkg" "$key" <<'Q7GATE'
+import json,sys,pathlib
+p=pathlib.Path(sys.argv[1]);k=sys.argv[2];m=json.loads((p/"PREREQUISITE-SEAL.json").read_text());c=json.loads((p/"cases.json").read_text())[k]
+assert m["status"]=="ALL_73_ACTUAL_EXACT_CHILD_PREREQUISITES" and m["root"]==k and m["actual"]==73 and len(set(m["nodes"]))==73 and not m["missing"] and m["root_source_sha256"]==c["sha256"] and c["subgoals"]==4
+assert all(k+str(i) in m["nodes"] for i in range(1,5))
+print("EXACT_DURABLE_CHILD_SEALS",*[x[1] for x in m["child_seals"]])
+Q7GATE
+done
 if [[ ${VERIFY_ONLY:-0} == 1 ]]; then exit 0; fi
 for c in git curl python3 tar gzip; do command -v "$c" >/dev/null || { echo "Missing required $c"; exit 69; }; done
 if ! command -v gh >/dev/null; then
@@ -149,7 +158,7 @@ for key in "${keys[@]}"; do
   python3 -I - "$pkg" "$key" <<'Q7GATE'
 import json,sys,pathlib
 p=pathlib.Path(sys.argv[1]);k=sys.argv[2];m=json.loads((p/"PREREQUISITE-SEAL.json").read_text());c=json.loads((p/"cases.json").read_text())[k]
-assert m["status"]=="ALL_65_ACTUAL_EXACT_CHILD_PREREQUISITES" and m["root"]==k and m["actual"]==65 and len(set(m["nodes"]))==65 and not m["missing"] and m["root_source_sha256"]==c["sha256"] and c["subgoals"]==4
+assert m["status"]=="ALL_73_ACTUAL_EXACT_CHILD_PREREQUISITES" and m["root"]==k and m["actual"]==73 and len(set(m["nodes"]))==73 and not m["missing"] and m["root_source_sha256"]==c["sha256"] and c["subgoals"]==4
 assert all(k+str(i) in m["nodes"] for i in range(1,5))
 print("EXACT_DURABLE_CHILD_SEALS",*[x[1] for x in m["child_seals"]])
 Q7GATE
