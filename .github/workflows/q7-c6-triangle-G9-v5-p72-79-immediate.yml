@@ -1,0 +1,41 @@
+name: Q7 C6 G9 v5 p72-79 sixteen immediate children
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-v5-p72-79-immediate.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [g9_v5_p72_immediate, g9_v5_p73_immediate, g9_v5_p74_immediate, g9_v5_p75_immediate, g9_v5_p76_immediate, g9_v5_p77_immediate, g9_v5_p78_immediate, g9_v5_p79_immediate]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: cf5366342f5392ebe4bded3d68558417b0193ec6
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-archive64-79-v5-thirtytwo-immediate-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-archive64-79-v5-thirtytwo-immediate-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = e0e82bc395ac4c92d4d46d41859865b50433b1a0535f10cf0717cccb2fa5b726
+          test "$(sha256sum run-sixteen-warm-pairs.sh | cut -d' ' -f1)" = b11663d722b54f8c57a0d5a34d4c8a9abe3776fbc16f067fef07d1bf9a51d2c9
+          python3 -I verify-actual.py .
+          bash run-sixteen-warm-pairs.sh --plan '${{ matrix.group }}'
+      - name: Exact unchanged official sequential range checker
+        env:
+          Q7_RECEIPTS_DIR: ${{ runner.temp }}/q7-c6-receipts
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-archive64-79-v5-thirtytwo-immediate-ready/run-sixteen-warm-pairs.sh' --run '${{ matrix.group }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-v5-immediate-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-receipts/
+          if-no-files-found: warn
+          retention-days: 90
