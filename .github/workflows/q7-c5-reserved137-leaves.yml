@@ -1,0 +1,116 @@
+name: Q7 C5 reserved137 exactly 93 terminal gates
+on:
+  push:
+    branches: [checkpoint/q7-c5-reserved137-leaves-provider]
+    paths: [".github/workflows/q7-c5-reserved137-leaves.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-root-gates:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - group: reserved1
+            count: 36
+            manifest: 5c8a14a66a0a009b7c04d1c4174a44fd95e8d1f104ac67fa60f7c09fbe68cdd6
+          - group: reserved2
+            count: 40
+            manifest: 179ed9caafa003ad079cad1b970d1d6b47dd95ef6093f3f79727e6464a706deb
+          - group: reserved3
+            count: 17
+            manifest: 7a6a8763b097d8ae06e9802d8dede27ea3c029dd3dd97e84aede1b64d13886e3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 9074afb635c8e83720146cba4f38e48f6df2183b
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/c5-triangle/zh5-h2-reserved137
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 19d622e2e8c4019fb82ecdcfeda95343a28ffed4
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/c5-triangle/zh5-h2-reserved137
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 65f16205b5ed77f20a148b411d39c6608fbd5122
+          path: source
+          sparse-checkout: |
+            checkpoints/juanito-c5-c7/packages/zh5_R1_H2
+            checkpoints/juanito-c5-c7/c5_h2_h1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4e63dfb008aa036d6b8f97c0176c5453a7b826d2
+          path: template
+          sparse-checkout: checkpoints/q7-zh5-h4-h2-h4-mismatch-whole49
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b3071a1e8fc87d1c6085885eb428d8968131c115
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/c5-reserved137-root44-52557697065
+          persist-credentials: false
+      - name: Verify exact terminal source and provider dry plan
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          MANIFEST: ${{ matrix.manifest }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/c5-triangle/zh5-h2-reserved137/materialize-res137-leaves.py"
+          echo "b5bdb4e67559c154a30f997b8e913cb50615aca5feada693e41ed161c22e9d27  $MAT" | sha256sum -c -
+          P="$PWD/template/checkpoints/q7-zh5-h4-h2-h4-mismatch-whole49"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/leaf-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/leaf-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff source template actual "$PKG" "$OMA" "$GROUP" | tee "$RUNNER_TEMP/materialize.log"
+          echo "$MANIFEST  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-leaves.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/plan.log")" = "$COUNT"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 340
+        run: bash "$PKG/run-leaves.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: c5-reserved137-leaf-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/leaf-run/*.log
+            ${{ runner.temp }}/leaf-run/keys.txt
+            ${{ runner.temp }}/leaf-run/receipts/*/*.log
+            ${{ runner.temp }}/leaf-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/leaf-run/receipts/*/verdict.json
+            ${{ runner.temp }}/leaf-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/leaf-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/leaf-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/leaf-run/receipts/*/tests/candidate
