@@ -1,0 +1,55 @@
+name: Q7 P127 second37 right exact nine genuine reductions
+on:
+  push:
+    branches: [checkpoint/c5-p127-native-second37-right-nine-roots]
+    paths: [".github/workflows/q7-p127-native-second37-right-nine-roots.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ["p127NativeSecond37RightRoots"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+    steps:
+      - name: Checkout immutable exact source pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: b13e8f2ea27c3e8e7ae14a0df84befa54c676466
+          path: source-pack
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact warm official checker with 12GiB group memory scope
+        timeout-minutes: 110
+        env:
+          GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GROUP" =~ ^p127NativeSecond37RightRoots$ ]]
+          curl --proto '=https' -fLsS --retry 3 --retry-delay 10 --retry-all-errors 'https://raw.githubusercontent.com/patriciomvera/snake_box/99652692db00d3de17e05a97e6d87e80e7cc6b1f/verify-p127-native-second37-right-roots-standard12g.sh' -o "$RUNNER_TEMP/q7-p40331-dormant.sh"
+          echo '2bcf2ee076c7851953faa8adef6f5f13511de20ba092fb65c8eecc59bfe150c4  '"$RUNNER_TEMP/q7-p40331-dormant.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/q7-p40331-dormant.sh" "$GITHUB_WORKSPACE/source-pack" "$RUNNER_TEMP/q7-p40331" "$GROUP"
+      - name: Preserve every actual receipt and exact pins
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-p40331-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-p40331/*.log
+            ${{ runner.temp }}/q7-p40331/check/*.log
+            ${{ runner.temp }}/q7-p40331/check/receipts/*/*
+            source-pack/SHA256SUMS
+            source-pack/P127-NATIVE-SECOND37-RIGHT-ROOTS-SHA256SUMS
+            source-pack/cases-p127-native-second37-right-roots.json
