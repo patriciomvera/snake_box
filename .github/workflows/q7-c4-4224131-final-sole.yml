@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: patriciomvera/snake_box
-          ref: 7f68d26bbe1456c27bd907805fd50afb44e98b97
+          ref: 379475916457794ad45fba6b71c567eae7b2db15
           path: scope-pack
           sparse-checkout: checkpoints/q7-c4-4224131-final-sole
           fetch-depth: 1
@@ -40,10 +40,10 @@ jobs:
           echo "PKG=$PKG" >> "$GITHUB_ENV"
           echo "RUN=$RUN" >> "$GITHUB_ENV"
           echo "OMA=$OMA" >> "$GITHUB_ENV"
-          test "$(git -C scope-pack rev-parse HEAD)" = 7f68d26bbe1456c27bd907805fd50afb44e98b97
+          test "$(git -C scope-pack rev-parse HEAD)" = 379475916457794ad45fba6b71c567eae7b2db15
           test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
           printf '%s  %s\n' 'f253759b3594dafbd6253d83865fa0c12f006fab52f702cccd5a3e0394649492' "$PKG/SHA256SUMS" |sha256sum -c -
-          printf '%s  %s\n' 'f5bccf2a9dae5fa7d93d105718e3cbbc2ab1ac4029a98b5e2ac216565f94d19f' "$PKG/run-sole.sh" |sha256sum -c -
+          printf '%s  %s\n' '7b1e2d4cd9cdc0ea42b75ac47753efabd9c159ad545cfff289fdb5c5e9da10bf' "$PKG/run-sole.sh" |sha256sum -c -
           (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
           V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
           bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
