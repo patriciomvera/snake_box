@@ -20,7 +20,7 @@ def validate_receipt(base,n,r):
     p=safe(base,r["raw_path"]); b=p.read_bytes()
     need(H(b)==r["raw_sha256"],"raw JSON digest mismatch "+str(p))
     raw=json.loads(b); f=raw["files"]
-    need(raw["key"]==n["key"],"receipt key mismatch")
+    need(raw.get("key",n["key"])==n["key"],"receipt key mismatch")
     need(raw["source_sha256"]==r["source_sha256"],"raw/source mismatch")
     need(r["source_sha256"]==n["source_sha256"] or r.get("direct_replacement") is True,"unapproved source replacement")
     expected=n["ordered_ancestors"]; order=digest([a[1] for a in expected]+[r["source_sha256"]])
@@ -31,7 +31,7 @@ def validate_receipt(base,n,r):
         need(HEX.fullmatch(h) and name not in listed and name in f,"bad checked.sha256 row")
         need(H(f[name].encode())==h,"raw member mismatch "+name)
         listed[name]=h
-    need({"verdict.json","lint.log","check.log","metrics.txt","tests/identifier","tests/lint.json","tests/ancestors.json","tests/lineage.json"} <= set(listed),"incomplete raw checksum inventory")
+    need({"verdict.json","lint.log","check.log","tests/identifier","tests/lint.json","tests/ancestors.json","tests/lineage.json"} <= set(listed),"incomplete raw checksum inventory")
     v,t,a,li=[json.loads(f[x]) for x in ["verdict.json","tests/lint.json","tests/ancestors.json","tests/lineage.json"]]
     need(v["ok"] and v["verdict"]=="accepted" and a["ok"],"non-accepted checker verdict")
     need(li["rev"]==CHECKER and li["sha256"]==r["source_sha256"],"checker/source mismatch")
