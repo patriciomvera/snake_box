@@ -1,0 +1,130 @@
+name: Q7 R7 p048 and p056 exact corrected residuals 03-40
+on:
+  push:
+    branches: [checkpoint/q7-r7-p048-056-residual-v2-provider]
+    paths: [".github/workflows/q7-r7-p048-056-residual-v2.yml"]
+permissions:
+  contents: read
+jobs:
+  hot:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: "048"
+            end: "055"
+            ref: 6aa1853673788570ac01d1517ba88e59736be883
+            prefix: 2cd8514b1e695949435682259d803310e192e7dd
+            raw: "18169286122"
+          - label: "056"
+            end: "063"
+            ref: 71449f413535b8922d2bd4d92baacfe6f58c23a2
+            prefix: ba6d1e38478435e9de5d29db1d0a3ebb02c2c3ca
+            raw: "18167603609"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.ref }}
+          path: source
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p${{ matrix.label }}-${{ matrix.end }}-source-only
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5425c26a0e866a9b27f9782051297824f8ce5430
+          path: wrapper
+          sparse-checkout: checkpoints/q7-derived/c6-r7-independent-shared-ingress/p032-063-hot-provider
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ef4085ce2d1e7fe897b8631604d549e97825601c
+          path: base
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ae19bab39b64f7273308feaf32fac252c34a833a
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-depth4-p048-52572155523
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ffb83bb0d37d5ec856735d5eb231cc0de582d688
+          path: correction
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.prefix }}
+          path: prefix
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/r7-p${{ matrix.label }}-prefix-52575700280
+          persist-credentials: false
+      - name: Physical corrected residual and exact accepted prefix PLAN
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$PWD/source/checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p${{ matrix.label }}-${{ matrix.end }}-source-only"
+          T="$PWD/wrapper/checkpoints/q7-derived/c6-r7-independent-shared-ingress/p032-063-hot-provider"
+          B="$PWD/base/checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready"
+          A="$PWD/actual/checkpoints/q7-derived/acceptance-ledger/r7-depth4-p048-52572155523"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/hot-package"
+          OMA="$RUNNER_TEMP/oma-offline"
+          RUN="$RUNNER_TEMP/hot-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$B/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          M="$T/materialize-p056.py"
+          if [[ "${{ matrix.label }}" = 048 ]];then M="$S/depth4-provider/materialize-p048.py";fi
+          python3 -I "$M" "$S" "$B" "$PKG" "$OMA" source | tee "$RUNNER_TEMP/materialize.log"
+          python3 -I "$T/prepare-hot.py" "$PKG"
+          C="$PWD/correction/checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2"
+          P="$PWD/prefix/checkpoints/q7-derived/acceptance-ledger/r7-p${{ matrix.label }}-prefix-52575700280"
+          cp "$P/EXACT-ACTUAL-PREFIX.json" "$PKG/ACTUAL-PREFIX.json"
+          cp "$P/raw-${{ matrix.raw }}.zip" "$PKG/provider-${{ matrix.raw }}.zip"
+          python3 -I "$C/p048-056-provider/prepare-overlay-residual.py" "$PKG" "$C" "$OMA" "${{ matrix.label }}"
+          cp "$C/p048-056-provider/residual-gate.py" "$PKG/hot-gate.py"
+          cp "$C/p048-056-provider/verify-residual.py" "$PKG/verify-new.py"
+          cp "$T/run-hot.sh" "$PKG/"
+          cp "$A/ACTUAL-ACCEPTED.json" "$PKG/ACTUAL-DEPTH4.json"
+          base64 -d "$T/provider-18165658899.zip.b64" > "$PKG/provider-18165658899.zip"
+          (cd "$PKG"; find . -type f ! -name SHA256SUMS -print0 |sort -z|xargs -0 sha256sum > SHA256SUMS)
+          PLAN_ONLY=1 bash "$PKG/run-hot.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/dry-plan/keys.txt")" = 38
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact hot checker, fail stop
+        shell: bash
+        timeout-minutes: 330
+        run: bash "$PKG/run-hot.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r7-residual-v2-p${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/hot-package/cases.json
+            ${{ runner.temp }}/hot-run/*.log
+            ${{ runner.temp }}/hot-run/keys.txt
+            ${{ runner.temp }}/hot-run/receipts/*/*.log
+            ${{ runner.temp }}/hot-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/hot-run/receipts/*/verdict.json
+            ${{ runner.temp }}/hot-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/hot-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/hot-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/hot-run/receipts/*/tests/candidate
