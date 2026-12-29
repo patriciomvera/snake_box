@@ -43,7 +43,7 @@ import pathlib,json,sys
 p=pathlib.Path(sys.argv[1]);m=json.loads((p/"PILOT-SCOPE.json").read_bytes());s=json.loads((p/"PREREQUISITE-SEAL.json").read_bytes())
 assert s["root"]=="odd4_delivery4224131" and s["checker"]==m["checker"] and len(s["strict355"])==355 and s["actual"]==355
 assert all(s["root"]+str(i) in s["strict355"] for i in range(1,5))
-assert s["run_id"]==52353358164 and all(v["source_sha256"] and v["ordered_chain_digest"] for v in s["strict355"].values())
+assert s["run"]==52353358164 and all(v["source_sha256"] and v["ordered_chain_digest"] for v in s["strict355"].values())
 print("EXACT355_PREREQUISITES_DURABLE",s["root"])
 PY
 if [[ "${PLAN_ONLY:-0}" = 1 ]];then exit 0;fi
