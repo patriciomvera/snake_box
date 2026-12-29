@@ -1,0 +1,41 @@
+name: Q7 C6 G9 040 v2 four inherited ranges
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-040-v2-range4-warm.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [g9_040_12, g9_040_34]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 695cd1de75108f938bf1c8c0221aadfed2ed793f
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-040-indexed-range4-terminals-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-040-indexed-range4-terminals-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 02ed91232c35b1dfdfa695cd8a3f5238841449bdc66ace080f3f876f1ed7d636
+          test "$(sha256sum run-two-warm-groups.sh | cut -d' ' -f1)" = 1400874a0310b02b80d74d2f37d52ba2afa7421e679136c62cde2451fdbb2b83
+          python3 -I verify-actual.py .
+          bash run-two-warm-groups.sh --plan '${{ matrix.group }}'
+      - name: Exact unchanged official sequential range checker
+        env:
+          Q7_RECEIPTS_DIR: ${{ runner.temp }}/q7-c6-receipts
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-040-indexed-range4-terminals-ready/run-two-warm-groups.sh' --run '${{ matrix.group }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-040-range4-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-receipts/
+          if-no-files-found: warn
+          retention-days: 90
