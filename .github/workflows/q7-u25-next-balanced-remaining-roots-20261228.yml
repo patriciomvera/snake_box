@@ -1,0 +1,52 @@
+name: Q7 U20a25 next balanced six missing genuine roots
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-next-balanced-remaining-roots-20261228.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-next-balanced-roots:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 43665e35b44cec68b1bfdfc92f6ecea7b5824e17
+          path: chain-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify exact six missing balanced roots in one warmed fail-stop worker
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C chain-pack rev-parse HEAD)" = 43665e35b44cec68b1bfdfc92f6ecea7b5824e17
+          cd chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage
+          printf '%s  %s\n' 50894ea2523a584679a77268b7fd33f6ec86df6d5f901d06bf037732696b6b8b SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+          bash run-chain.sh --run
+      - name: Preserve exact accepted or failed root receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-next-balanced-remaining-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/*.log
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-next-balanced-remaining-roots/receipts/*/tests/identifier
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage/SHA256SUMS
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage/cases.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage/PARENTS.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage/CHAIN-PINS.json
+            chain-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-next-balanced-complete-source-only/remaining-roots-stage/CHAIN-SCOPE.json
