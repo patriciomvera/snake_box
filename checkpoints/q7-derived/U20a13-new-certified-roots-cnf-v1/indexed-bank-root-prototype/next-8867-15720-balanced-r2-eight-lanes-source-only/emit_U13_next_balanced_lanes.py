@@ -1,0 +1,20 @@
+import pathlib,json,hashlib,re
+P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();ns=lambda s:'OMA.R_'+s.replace('.','_');imp=lambda s:'import OMAReductions.R_'+s.replace('.','_');opt='set_option maxRecDepth 65536 in\nset_option maxHeartbeats 900000000 in\n'
+exec(P('plan_U13_next_exact.py').read_text().split('# Check ordered LRAT exact hint replay')[0]);v7=P('emit_U25_V7_appendonly_chronological.py').read_text();exec(v7[v7.index('def decode(rows):'):v7.index('prev=base;prevBank=rootNs;')])
+a0,b0=8867,15720;total=sum(len(h)for _,_,h in nodes[a0:b0]);assert total==191794 and len(bank(a0))==4460 and len(bank(b0))==5282;cum=0;bounds=[a0]
+for j,(_,_,hh)in enumerate(nodes[a0:b0],a0+1):
+ cum+=len(hh)
+ if len(bounds)<8 and cum>=len(bounds)*total//8:bounds.append(j)
+bounds.append(b0);assert len(bounds)==9 and len(set(bounds))==9
+p=P('U13-next-input/parent.lean');assert H(p.read_bytes())=='abedb8f07fcc7b0b3b2497fd026ca7471bb1487dbe05d157d98f093f90e86ae3';prev='SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1';target=prev+'.H2';N0=ns(prev);stmt=re.search(r'^def H2 : Prop :=\n(.*?)\nset_option',p.read_text(),re.S|re.M)[1];ib=(re.search(r'Classical.choose ([^ )]*u13Bank8867)',stmt)[1],4460);ob=(re.search(r'Classical.choose ([^ )]*u13Bank15720)',stmt)[1],5282)
+out=P('U13-next-8867-15720-balanced-r2-eight-lanes-source-only');(out/'reductions').mkdir(parents=True,exist_ok=True);files={};lanes=[];rootsMeta=[]
+def emit(a,b,target,prev,ib,ob,depth):
+ if b-a==1:
+  lo,hi=bounds[a],bounds[b];bi=bank(lo);bo=bank(hi);assert len(bi)==ib[1] and len(bo)==ob[1];h=sum(len(h)for _,_,h in nodes[lo:hi]);lanes.append(dict(lane=a+1,target=target,prior=prev,inputCut=lo,outputCut=hi,inputBank=ib[0],inputRows=ib[1],outputBank=ob[0],outputRows=ob[1],adds=hi-lo,hints=h,depth=depth,inputIdsSHA=H(','.join(map(str,bi)).encode()),outputIdsSHA=H(','.join(map(str,bo)).encode())));return
+ mid=(a+b)//2;cut=bounds[mid];rr=target+('.R2' if depth==0 else '.R1');N=ns(rr);midids=bank(cut);bankname='u13Bank'+str(cut);m=(N+'.'+bankname,len(midids));assert unpack(pack([data[i]for i in midids]))==[data[i]for i in midids];body=f'{imp(prev)}\nimport Mathlib\nnamespace {N}\n{opt}theorem {bankname} : ∃ b : Nat → Nat, b = {decode(midids)} := ⟨_,rfl⟩\n'
+ def trans(x,y):return f'∀ f : Nat → Bool, ({valid(*x)}) → {valid(*y)}'
+ body+=f'def H1 : Prop := {trans(ib,m)}\ndef H2 : Prop := {trans(m,ob)}\n{opt}theorem main : H1 → H2 → {ns(prev)}.H{target.rsplit(".H",1)[1]} := by\n  intro h1 h2 f hf\n  exact h2 f (h1 f hf)\nend {N}\n'
+ fp=out/'reductions'/(rr+'.lean');fp.write_text(body);assert fp.stat().st_size<=524288 and len(fp.name.encode())<=255;files[str(fp.relative_to(out))]=dict(sha256=H(fp.read_bytes()),bytes=fp.stat().st_size);rootsMeta.append(dict(target=target,file=str(fp.relative_to(out)),sourceSHA=H(fp.read_bytes()),midpoint=cut,midBank=m[0],midCount=m[1],children=[rr+'.H1',rr+'.H2'],inputCut=bounds[a],outputCut=bounds[b],prior=prev,depth=depth))
+ emit(a,mid,rr+'.H1',rr,ib,m,depth+1);emit(mid,b,rr+'.H2',rr,m,ob,depth+1)
+emit(0,8,target,prev,ib,ob,0);assert len(files)==7 and len(lanes)==8 and sum(x['adds']for x in lanes)==6853 and sum(x['hints']for x in lanes)==191794
+d=dict(status='SOURCE_ONLY exact 8 independent conditional U13 H2; parent accepted, H1 whole actual',traceSHA='b981b743406c374de75024d2c9c3f9a92ec80e325ef2f4ac53ad80c06da29a52',archiveArtifact=18078695314,archiveSHA='c00d6f3eb9b490a95b018737e04f38b159927345c2e9bfacb0f2e31e6141fe19',parentSourceSHA=H(p.read_bytes()),parentActualRef='5f8b02855fc503ee29e8b7d7fe1e539ef45998ef',siblingH1Whole='277f728d654c5da718a2899bb62495432052017d',target=target,interval=[a0,b0],bounds=bounds,roots=rootsMeta,lanes=lanes,files=files,totalAdds=6853,totalHints=191794,maxBytes=max(x['bytes']for x in files.values()),independentWholeArchiveReplay=True);(out/'SOURCE-AUDIT.json').write_text(json.dumps(d,indent=2)+'\n');print('U13 lanes',[(x['lane'],x['adds'],x['hints'],x['inputRows'],x['outputRows'])for x in lanes],'max',d['maxBytes'])
