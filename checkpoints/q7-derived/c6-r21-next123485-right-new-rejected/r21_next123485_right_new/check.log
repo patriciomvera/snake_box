@@ -1,0 +1,25 @@
+check times: lint=0.52 prepare=0.13 stage=1.99 build=198.82 lean=790.82 audit=0.07 total=992.35
+REJECTED: does not compile
+OMASubmission_2.lean:511:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mkLits (if v >>> 832 = 0 then 64 else 128) v
+in the target expression
+  Replay.Sat f (mkLits (if (v >>> 832 == 0) = true then 64 else 128) v)
+
+case cons
+f : ℕ → Bool
+depth n : ℕ
+s : Store4
+hs : Good4 f s
+p : Prog
+r : Good4 f (runProg depth (evenMask n) (s, get4 s 0) p).1
+tl : List (ℕ × ℕ)
+ih : fits4 (runProg depth (evenMask n) (s, get4 s 0) p).1 tl = true → Good4 f (carry4 depth s tl)
+i v : ℕ
+ok :
+  get4 (runProg depth (evenMask n) (s, get4 s 0) p).1 i = mkLits (if v >>> 832 = 0 then 64 else 128) v ∧
+    fits4 (runProg depth (evenMask n) (s, get4 s 0) p).1 tl = true
+⊢ Replay.Sat f (mkLits (if (v >>> 832 == 0) = true then 64 else 128) v)
+OMA guard: ok
+OMA_AUDIT_75ee654d98f497c2bfac2f47c034356a
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Client exit 1
