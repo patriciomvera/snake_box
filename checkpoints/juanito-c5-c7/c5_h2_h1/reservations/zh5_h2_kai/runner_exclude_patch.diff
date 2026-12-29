@@ -1,0 +1,20 @@
+--- a/run_zh5_h2_block.py
++++ b/run_zh5_h2_block.py
+@@ -30,11 +30,17 @@
+ print(f"wrapper: {CHECKER}", flush=True)
+ 
+ failed_prefixes = []
++# Kai reservation: skip nodes listed (local tags, one per line) in the exclusion file.
++EXCLUDE_FILE = Path("/workspace/zh5_reports/kai_reserved_zh5_h2.txt")
++excluded_tags = set(EXCLUDE_FILE.read_text().split()) if EXCLUDE_FILE.exists() else set()
++print(f"excluded (reserved for Kai): {len(excluded_tags)}", flush=True)
+ t0 = time.time()
+ for i, n in enumerate(nodes, 1):
+     target, kind, tag = n["target"], n["kind"], n["tag"]
+     suf = target[len(ROOT):]
+     assert tag == "ib_zh5_H2" + suf.replace(".", "_"), tag
++    if tag in excluded_tags:
++        print(f"=== [{i}/{len(nodes)}] {tag} reserved for Kai, skip", flush=True); continue
+     src = PKG / n["source_path"]
+     rd = RECEIPTS / tag
+     mj = rd / "metrics.json"
