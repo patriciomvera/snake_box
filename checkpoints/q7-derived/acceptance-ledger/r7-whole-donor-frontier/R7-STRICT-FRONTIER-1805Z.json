@@ -1,0 +1,1205 @@
+{
+  "status": "SOURCE_AND_ACTUAL_RECEIPT_FRONTIER, NOT DONOR CLOSURE",
+  "timestampUTC": "2026-12-29T18:05:44Z",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "sourceIndex": {
+    "ref": "a9fe9f010593f14564c101a6460e0113097e6b98",
+    "path": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-ALL-SEVEN-EIGHTHS-INDEX.json",
+    "graphSHA": "59a45d9295f6f434e924b607221a0e101fa1db952f2babcbbe9333095fd44fd3"
+  },
+  "first32": {
+    "cohorts": 4,
+    "completeConditionalCohorts": 3,
+    "first8": {
+      "range": [
+        0,
+        7
+      ],
+      "status": "COMPLETE_CONDITIONAL_ACTUAL",
+      "nodes": 77,
+      "edges": 76,
+      "ref": "cbe228df803eff037ba0773783c8f7df6aba4466",
+      "path": "checkpoints/q7-derived/c6-r7-first-188542-complete/R7-FIRST-188542-COMPLETE.json",
+      "blob": "263200ae31c73f2ebf179791650c3ccc2662d2d5"
+    },
+    "last16": {
+      "range": [
+        16,
+        31
+      ],
+      "status": "COMPLETE_CONDITIONAL_ACTUAL_TWO_COHORTS",
+      "nodes": 59,
+      "edges": 58,
+      "ref": "385291e3b6cb506c772af32e5adce6a26c437e3d",
+      "path": "checkpoints/q7-derived/acceptance-ledger/c6-first32-composition/R7-LAST16-WHOLE59.json",
+      "blob": "a8ab5f151a633b977e7949e5c4fea934ae5fa388"
+    },
+    "middle8": {
+      "range": [
+        8,
+        15
+      ],
+      "status": "OPEN",
+      "strictActualNodes": 62,
+      "activeSelected": 16,
+      "heldSource": 21,
+      "sourceRef": "b9bf36d30826d9190bfb74ffa506f781e997ad51",
+      "sourceAudit": "checkpoints/q7-derived/c6-r7-p008-015-held-source/R7-p008-015-missing-inherited-source-only/SOURCE-AUDIT.json",
+      "activeRun": 52576042012,
+      "activeStage": "333137e0cbabdf9f3a9f46f49c60ac8cb281f139",
+      "heldCorrection5": "R7-p014-small4-correction-public-parts",
+      "held16Children": "R7-p008-015-held16-public-parts",
+      "notes": "16 active includes four genuine old4 reductions; dependent16 children held until actual; separate corrected p14 root+4 held; do not rerun old timeout."
+    }
+  },
+  "independent": {
+    "totals": {
+      "cohorts": 31,
+      "wholeCohortsAccepted": 0,
+      "activeCohorts": 12,
+      "heldCohorts": 19,
+      "depth4Actual": 14,
+      "depth5Actual": 1,
+      "depth5Active": 2,
+      "strictDescendantAccepted": 8,
+      "activeDescendant": 468,
+      "heldDescendant": 664,
+      "unique": 1157
+    },
+    "depth4": [
+      {
+        "packetStart": 32,
+        "sourceSHA": "11bb5fcab5cc2fcd4a9b999809b1619baad81fc473268a6d6835799302dbf8c5",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "074b57455b10f9d3bd3e7d02647bb325027222fa",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p032-52572155523/ACTUAL-ACCEPTED.json",
+          "blob": "564c5ea07178fe1f1162f10af015e2d3d2f50304"
+        },
+        "verdictSHA": "817c12c79fa098bf62e932a6e1d578ff4fe5df55badb13d7616df1769100133a",
+        "guard": "OMA guard: ok"
+      },
+      {
+        "packetStart": 48,
+        "sourceSHA": "f63ee7cc0fd6dd803459e9cbc88aa68bdc323bf588764258d85ee0ab8e414fde",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "ae19bab39b64f7273308feaf32fac252c34a833a",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p048-52572155523/ACTUAL-ACCEPTED.json",
+          "blob": "84b1f784ef855d9797d0e8565d1852230aafd46f"
+        },
+        "verdictSHA": "900053823145e8d29bf8046c7b25f2e11f142df5cf9dda0c28caf0805d0a4a98",
+        "guard": true
+      },
+      {
+        "packetStart": 64,
+        "sourceSHA": "aac00d6b28d03746bf0a77fc823119fcb1bd4bfc7388734d5d39ff1354e1d83e",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "5d6f41916099a8b7bd08bab32c2e3ca471a48d4e",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p064-52576000683/EXACT-ACTUAL.json",
+          "blob": "cb144831e1bc009ef9df52abb43f404bfbea7dad"
+        },
+        "verdictSHA": "374f22bedd32934d7a8a738300116517a14bee2a1b572c2ff18f78823a0ff485",
+        "guard": true
+      },
+      {
+        "packetStart": 80,
+        "sourceSHA": "1c799702fa49a9723c9a3d334172599da5cfb4d828a241bda8c0fca123c3e7a0",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H1.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "a567949f491c89a855335120cbedf9ac1f56adae",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p080-52576000683/EXACT-ACTUAL.json",
+          "blob": "b7007f69bb4fccf934e895d06d968cfc1139e5d1"
+        },
+        "verdictSHA": "2f6e7592ce2291130e040a2ee12702c51c9c305b941e7e321576bb8b6345dc6f",
+        "guard": true
+      },
+      {
+        "packetStart": 96,
+        "sourceSHA": "459aa23108540de519565009d1e87c2b56848ae7ccafe667abbc5883b0c7ffba",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "a567949f491c89a855335120cbedf9ac1f56adae",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p096-52576000683/EXACT-ACTUAL.json",
+          "blob": "09bf1502b43d87cd2ff15f0eae28e117e9a4c2b7"
+        },
+        "verdictSHA": "6b4fdf4da5610dc93e8bd4b1b332b3cd3b5f4e658881a42ab2ca964227b6b330",
+        "guard": true
+      },
+      {
+        "packetStart": 112,
+        "sourceSHA": "687df441d58a682cb90ba80ac17ccd8ca3f27ffcf37e7ecf4cd45e2c0e8c6433",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H2.R1.H2.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0f2f724994effd5d4d4e41a0f6215ad1bfcd774f",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth4-p112-52576000683/EXACT-ACTUAL.json",
+          "blob": "7dc4ef0283a08d24c3c55869a6a2f207c9c479bf"
+        },
+        "verdictSHA": "c7fc7b0848f24f5e8224bcb065bb8d2bf0414bbd5d35722af8d74847ee609a94",
+        "guard": true
+      },
+      {
+        "packetStart": 128,
+        "sourceSHA": "81fdef05ceaf8cc2ad13586790a365562eb72074a76f0538979c9047084a4c02",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H1.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-128-6b33f06a62d8b2d468cd482f/EXACT-ACTUAL.json",
+          "blob": "6c1575edf4fb9af8d8eeb23dc52a7d36137e01b1"
+        },
+        "verdictSHA": "94042a1c73ab3a3fbde1cf248bb654680acf152eba96a59dde5cf06e4465f253",
+        "guard": true
+      },
+      {
+        "packetStart": 144,
+        "sourceSHA": "815b78aa2a725bb620aecac5d9c16c80d18d2add0ac86798bbb8a68e6e222b2e",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H1.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-144-6b33f06062d8b2d468cd482d/EXACT-ACTUAL.json",
+          "blob": "0d113a48d0089fc0601443d9dd0bdb35798967ef"
+        },
+        "verdictSHA": "cd4216bc899029e9cec40b8c83b83c708a835b562608a0a9ea449ad68645f812",
+        "guard": true
+      },
+      {
+        "packetStart": 160,
+        "sourceSHA": "d9e31d56de462005fff421d02ea5c89b97a13bdd9e2cd769af5003d26845c452",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-160-6b33f07462d8b2d468cd4837/EXACT-ACTUAL.json",
+          "blob": "a60d9cc581cb60f101c783bc6de3f4b93a0c026a"
+        },
+        "verdictSHA": "5608f9510a16d817d4206ef72ec80082e8f43c8c8a69bda564f3a1de4ccd1539",
+        "guard": true
+      },
+      {
+        "packetStart": 176,
+        "sourceSHA": "561092c9cf41aa7f8892aab87ef7d95221a9aaa92700ca6e5bd4acc4ad02308b",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-176-6b33f07dd7c8c7969f50cc37/EXACT-ACTUAL.json",
+          "blob": "1dfeb726db9a75eba0a4766f61082b3abc7bcc48"
+        },
+        "verdictSHA": "4c8b7beb374df03989c2540b866a62542ba225ea5b37daaf490af7e5bc600241",
+        "guard": true
+      },
+      {
+        "packetStart": 192,
+        "sourceSHA": "253c98016795794649a366874a9d31c5e28a089f2d9041b1ea6307dcdbbff2a3",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H2.R1.H1.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-192-6b33f090d7c8c7969f50cc6d/EXACT-ACTUAL.json",
+          "blob": "ecf7bdf09680b43fd38c40201b3ae5e63f443e90"
+        },
+        "verdictSHA": "2a356cb29ffda3cb43cab13fb92a79e7c49c2b2401e6e89fa8b62f4309fc4125",
+        "guard": true
+      },
+      {
+        "packetStart": 208,
+        "sourceSHA": "f837d61bc82a7049d2ea9c681ada12c456b786234ef65da53f1d69cab1983bf7",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H2.R1.H1.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "68b6221c067b8b1ee86f15dde210e5e2f255f40b",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-208-6b33f09962d8b2d468cd485b/EXACT-ACTUAL.json",
+          "blob": "8d3814be0a66ba15cd7909378bc7bbdb3d7922de"
+        },
+        "verdictSHA": "ba407d09c9f9d5297a2abd35e48ab9a631abe157fb4bc025897374c575ebc99c",
+        "guard": true
+      },
+      {
+        "packetStart": 224,
+        "sourceSHA": "e7ce6308bfecc77e9751e92d2022c9fc0808c2982675a7c12e01e8c723520d89",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H2.R1.H2.R1.H1",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-224-6b33f0a262d8b2d468cd4863/EXACT-ACTUAL.json",
+          "blob": "fe30bb459481915eb2478b84813c31fc2589c74e"
+        },
+        "verdictSHA": "d6cfd5d1dc8f484ac4feb0dfac4bbde4e8e99877c45b402bea19ee44545d228f",
+        "guard": true
+      },
+      {
+        "packetStart": 240,
+        "sourceSHA": "37bda8b09d1fd38d6454e1e05daea267638ad295909484835546865f244ef9b1",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H2.R1.H2.R1.H2",
+        "status": "ACTUAL_ACCEPTED",
+        "receipt": {
+          "ref": "0cd9ddb85bdb4383a1078b237ebd4503fa807aa7",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hf8-depth4-240-6b33f08762d8b2d468cd484d/EXACT-ACTUAL.json",
+          "blob": "c25d745a7275440c671a386e7018bb1024924037"
+        },
+        "verdictSHA": "5679f492629893deeb3b35e57bc29b5e2214d727af00797502d7bcb18b8c2296",
+        "guard": true
+      }
+    ],
+    "depth5": {
+      "104": {
+        "sha": "96398fef8a00f33df7cba77da92ed49a245bfbfb0ad49645407f228e1180f7e3",
+        "status": "ACTUAL",
+        "ref": "90d15105cb04d100a4c9f1fa1afa30d4c47e0ac2",
+        "path": "checkpoints/q7-derived/acceptance-ledger/r7-depth5-p104-52579248602/EXACT-ACTUAL.json"
+      },
+      "160": {
+        "status": "ACTIVE_CHECKER",
+        "run": 52580888067,
+        "job": 162697207937,
+        "sha": "d2e51c6bff6a3568153d482a83a807f2144ebae8e1a16af4ff736498aa1af137",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H1.R1.H2.R1.H1.R1.H1",
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p160-163",
+        "order": [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc",
+          "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+          "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1",
+          "2fcdbfad43d62a93a8939c9992f809b76f56b6063e705eb8b074fc2425c9bb5b",
+          "687e0fac6ebbebab5f412d034f191608a29cd445162ec69bf15b4e617bd6eb69",
+          "1ac7c597b5934334e732f4cef6f555b25461ea27d3104508697f4c1ee8d9d8db",
+          "d9e31d56de462005fff421d02ea5c89b97a13bdd9e2cd769af5003d26845c452"
+        ]
+      },
+      "232": {
+        "status": "ACTIVE_CHECKER",
+        "run": 52580888067,
+        "job": 162697207384,
+        "sha": "a81084155cbdda2ff5f0f8ca0d9f83455cd0dc4ac6411ef9e2837fbb2355c54c",
+        "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H3.R1.H2.R1.H2.R1.H1.R1.H2",
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p232-235",
+        "order": [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc",
+          "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+          "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1",
+          "2fcdbfad43d62a93a8939c9992f809b76f56b6063e705eb8b074fc2425c9bb5b",
+          "36fb0f4a87871fe8fbfc21e7321a5ae4fbe9f883b9b653cc3b6f226e0eae3f5e",
+          "e38c4bb03da40eebfb2a70b8f92ed5a4ac2dad86293292fa12f3ac448829b806",
+          "e7ce6308bfecc77e9751e92d2022c9fc0808c2982675a7c12e01e8c723520d89"
+        ]
+      }
+    },
+    "cohorts": [
+      {
+        "packets": [
+          32,
+          39
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p032-039-source-only",
+        "handoffSHA": "18b1605e5868555a34f5a8dcf391321828b1caef27ed73dfd6278b4e9253091f",
+        "originalArchiveOps": 188541,
+        "depth4Root": 32,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 2,
+        "activeSelected": 38,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": {
+          "ref": "0f8b54bcade2675b8b0634c02def87783f88ec62",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-hot-p032-52574395207/PARTIAL-ACTUAL-AND-FAILURE.json",
+          "blob": "6d1fceee6ad65938976ee669a48495bbc6de082e"
+        },
+        "provider": {
+          "run": 52577879036,
+          "job": 162686779515,
+          "actualPlan": "success"
+        },
+        "actualPrefix": [
+          {
+            "key": "r7_p032_01",
+            "sourceSHA": "16562fc98a1f9c6c5361ba92d83a1fecc420f19af9de9fa93e9d4b198107f1a4",
+            "verdictSHA": "dbab774680eaba8bf1fbb2110833bdf8b02bfbaefefbd694deb016c425ce586e"
+          },
+          {
+            "key": "r7_p032_02",
+            "sourceSHA": "bf73c9b652aae8e501e5ddfbb5b4ac3a7bbf3d662c99db98ddf4d7c107a789ec",
+            "verdictSHA": "e081a27ab976eda182e8408285d82ea6766e602b089cce33a59478af83c74ea5"
+          }
+        ]
+      },
+      {
+        "packets": [
+          40,
+          47
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p040-047-source-only",
+        "handoffSHA": "912f1329e4eeec531f2392049cb1d6e32df93f78d4a99a64f60330dbb7795c38",
+        "originalArchiveOps": 188542,
+        "depth4Root": 32,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 2,
+        "activeSelected": 38,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": {
+          "ref": "eccef1833b5341b04fa2211ff287eadc5af6794a",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-p040-prefix-52574395207/EXACT-ACTUAL-PREFIX.json",
+          "blob": "9f99b3ef40cd32c4aca4aaba7197b9e6fffa1c20"
+        },
+        "provider": {
+          "run": 52578396629,
+          "job": 162688554508,
+          "actualPlan": "success"
+        },
+        "actualPrefix": [
+          {
+            "key": "r7_p040_01",
+            "sourceSHA": "332446f567328a28d4b533d8149d76fb6981a9cb966d34d8fe197484c663b206",
+            "verdictSHA": "b22cf9520b455a010d36f950288e55cf4e5cd47ea61aa84ba6a4517e994fe25c"
+          },
+          {
+            "key": "r7_p040_02",
+            "sourceSHA": "2c90956c516ec3563a233938e3f4a7a13ceed54ace7b1838bb4948e20086b5f2",
+            "verdictSHA": "24d741b16eaca8f90985bd250b467eabaf70d6b33bf860621acdff78cb554ddd"
+          }
+        ]
+      },
+      {
+        "packets": [
+          48,
+          55
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p048-055-source-only",
+        "handoffSHA": "277c7b595e3b14c04945b6ed9c701e417452c2addce8727ce30f586f2e7b10c5",
+        "originalArchiveOps": 188541,
+        "depth4Root": 48,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 2,
+        "activeSelected": 38,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": {
+          "ref": "2cd8514b1e695949435682259d803310e192e7dd",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-p048-prefix-52575700280/EXACT-ACTUAL-PREFIX.json",
+          "blob": "77a0612c832fdc65af5db987d104ec68619cf873"
+        },
+        "provider": {
+          "run": 52579005654,
+          "job": 162690670627,
+          "actualPlan": "success"
+        },
+        "actualPrefix": [
+          {
+            "key": "r7_p048_01",
+            "sourceSHA": "4ba58227091bb7bec1341a046c7bc045a3cbf6485e371ad042e7bd2038ad4f8a",
+            "verdictSHA": "d41f9dbcb87a53cb522ec1f73ff4660750e420582f78e160b1f1185e4afc5815"
+          },
+          {
+            "key": "r7_p048_02",
+            "sourceSHA": "9170702de4a72ffce37c55083273efd2ef10395d44cc2186b303f4a6047760cc",
+            "verdictSHA": "80b9365a8d628f82d84082c831905ab8318e7a858483a53e0a30775dcbc61f72"
+          }
+        ]
+      },
+      {
+        "packets": [
+          56,
+          63
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/R7-shared-balanced-p056-063-source-only",
+        "handoffSHA": "c87d91356da698f5a1fc9d47d6942d4f19b2e080871f7c47d177782a420b6c37",
+        "originalArchiveOps": 188542,
+        "depth4Root": 48,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 2,
+        "activeSelected": 38,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": {
+          "ref": "ba6d1e38478435e9de5d29db1d0a3ebb02c2c3ca",
+          "path": "checkpoints/q7-derived/acceptance-ledger/r7-p056-prefix-52575700280/EXACT-ACTUAL-PREFIX.json",
+          "blob": "28fb0e73dd9789fbe0bf71216d1f0989be02b60d"
+        },
+        "provider": {
+          "run": 52579005654,
+          "job": 162690671219,
+          "actualPlan": "success"
+        },
+        "actualPrefix": [
+          {
+            "key": "r7_p056_01",
+            "sourceSHA": "882968a59251bc8aa56d7d42f352195fa72aaa36dc377adaf40d913f28545b00",
+            "verdictSHA": "42f7ec6fad57fa8bcbb216b67a69ead4ac3355e2ad3f83b9144382847e3233d1"
+          },
+          {
+            "key": "r7_p056_02",
+            "sourceSHA": "51e531bb76adc1f1a8c5348a19338776e7943de9275c77ca688e63a32fe1bddf",
+            "verdictSHA": "fb98c409ef6f2fd791690dbc3c9fdad7b4137b2d6413451812bda090ba3e32a6"
+          }
+        ]
+      },
+      {
+        "packets": [
+          64,
+          71
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p064-071",
+        "handoffSHA": "981329ae54e537540fee69100267de03c016596e8e35060cbbfc8e44d9767911",
+        "originalArchiveOps": 188541,
+        "depth4Root": 64,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579386428,
+          "job": 162692006003,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          72,
+          79
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p072-079",
+        "handoffSHA": "116ea0923b5164c31c3ac48284a7725fce296605fd84329127a023bd5849c1d5",
+        "originalArchiveOps": 188542,
+        "depth4Root": 64,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579386428,
+          "job": 162692006251,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          80,
+          87
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p080-087",
+        "handoffSHA": "5e05804581a79ddf60167196b5cc354cde476349d2770f920ddc1fcfa41e64fa",
+        "originalArchiveOps": 188541,
+        "depth4Root": 80,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579386428,
+          "job": 162692006195,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          88,
+          95
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p088-095",
+        "handoffSHA": "d814906bc9a210d868296df132a7365f0a4bb01da51bb8ee5d35d2aa0d2c3149",
+        "originalArchiveOps": 188542,
+        "depth4Root": 80,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579386428,
+          "job": 162692005567,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          96,
+          103
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p096-103",
+        "handoffSHA": "09a7ae30a3979d58d49e5ccdd3882b22db9c64e5fa4cfa25cb46341ecb27fee6",
+        "originalArchiveOps": 188541,
+        "depth4Root": 96,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579248602,
+          "job": 162691520472,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          104,
+          107
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p104-107",
+        "handoffSHA": "3858fdf780bae993e9ced548791a6ca00242adf93d2cd6d623d0e6cba177d793",
+        "originalArchiveOps": 94270,
+        "depth4Root": 96,
+        "depth5Root": 104,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          108,
+          111
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p108-111",
+        "handoffSHA": "d23db1aca0136a17841992fd42bb86edc52cd0bc85b425b4e80589873ba377d0",
+        "originalArchiveOps": 94271,
+        "depth4Root": 96,
+        "depth5Root": 104,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          112,
+          119
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p112-119",
+        "handoffSHA": "af3785f00456e0e396141788ed9d3124bcdd5c5b264079f4295fa547dc89e5bd",
+        "originalArchiveOps": 188541,
+        "depth4Root": 112,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579248602,
+          "job": 162691520522,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          120,
+          127
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p120-127",
+        "handoffSHA": "a81e28b498f3226da630e1a1d07676e225a48daa01c0f527811e89199f5d1d00",
+        "originalArchiveOps": 188542,
+        "depth4Root": 112,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 40,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52579248602,
+          "job": 162691520323,
+          "actualPlan": "success"
+        }
+      },
+      {
+        "packets": [
+          128,
+          135
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p128-135",
+        "handoffSHA": "3b421eb80a10a3adf46d3db147613d7b5dea49b8a5037681c82a8199e512fd1c",
+        "originalArchiveOps": 188542,
+        "depth4Root": 128,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          136,
+          143
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p136-143",
+        "handoffSHA": "d88530c1b990145aed7e18c223e53dc075993478476f84c95525e923a4279d68",
+        "originalArchiveOps": 188542,
+        "depth4Root": 128,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          144,
+          151
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p144-151",
+        "handoffSHA": "f754ddad95b61bd4b8c086d69dd7e83f06e7404678a7ddb151351b85acef15d2",
+        "originalArchiveOps": 188542,
+        "depth4Root": 144,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          152,
+          159
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p152-159",
+        "handoffSHA": "12734834ceeb2452db7462e277baafb648959f50b6c1186595b6c1b08244ac3f",
+        "originalArchiveOps": 188542,
+        "depth4Root": 144,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          160,
+          163
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p160-163",
+        "handoffSHA": "9648729d2f03a24ec2a73ac746e7ae775decb7cd5ac0fbf3c1328f912bab3ecf",
+        "originalArchiveOps": 94269,
+        "depth4Root": 160,
+        "depth5Root": 160,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_WAIT_SPLIT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          164,
+          167
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p164-167",
+        "handoffSHA": "4395cfb42c9ca9b1f41e9921d1efe07a1a1a2790fabf20a97a3c0c33fb424fd8",
+        "originalArchiveOps": 94270,
+        "depth4Root": 160,
+        "depth5Root": 160,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_WAIT_SPLIT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          168,
+          175
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p168-175",
+        "handoffSHA": "050d686916ad3cd33e152d365fc590d77f6d5aa36564e8588f71a1a487ae3ff9",
+        "originalArchiveOps": 188541,
+        "depth4Root": 160,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          176,
+          183
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p176-183",
+        "handoffSHA": "f9a8d3b3d7019538a6d6e0fefd65a7a020304c2b30f0fe6ec74e58cea5f266cc",
+        "originalArchiveOps": 188541,
+        "depth4Root": 176,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          184,
+          191
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p184-191",
+        "handoffSHA": "fba6651e43dd3dd8f9caef21266471eda2f28153b656076dd2d8f720637e867d",
+        "originalArchiveOps": 188541,
+        "depth4Root": 176,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          192,
+          199
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p192-199",
+        "handoffSHA": "3fef6904435a4066106ee1ab07b6f5e8c50f0e33b2b177699c19c4c9f84c8333",
+        "originalArchiveOps": 188541,
+        "depth4Root": 192,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          200,
+          207
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p200-207",
+        "handoffSHA": "fd1913fc29308f23eaaadd930d03561f064abbffb8452d54d27fa26ea3113736",
+        "originalArchiveOps": 188542,
+        "depth4Root": 192,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          208,
+          215
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p208-215",
+        "handoffSHA": "a429331ddb64fed272f3626b2133f0bb9e31a97522cbdba9d2543d71b4de8045",
+        "originalArchiveOps": 188541,
+        "depth4Root": 208,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          216,
+          223
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p216-223",
+        "handoffSHA": "d15d6909848fc75ac02f7f4538ced438a7533a71f4502e022b95b320b3339017",
+        "originalArchiveOps": 188542,
+        "depth4Root": 208,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          224,
+          231
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p224-231",
+        "handoffSHA": "62cdc74a626f49634d423b7ac6bd02c8eda61b64553cb0102275bb8d45a9b635",
+        "originalArchiveOps": 188541,
+        "depth4Root": 224,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          232,
+          235
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p232-235",
+        "handoffSHA": "d57b75cd2bfebc5d044e9004245937b0f0624bd9022deb8c683a49abfb2d05ad",
+        "originalArchiveOps": 94270,
+        "depth4Root": 224,
+        "depth5Root": 232,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_WAIT_SPLIT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          236,
+          239
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p236-239",
+        "handoffSHA": "b4c8e5d05a3e07b2c8975d276a946381a2c815492cdfeb0d49c76ec7f3a7fd61",
+        "originalArchiveOps": 94271,
+        "depth4Root": 224,
+        "depth5Root": 232,
+        "descendantTargets": 24,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 24,
+        "status": "HELD_WAIT_SPLIT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          240,
+          247
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p240-247",
+        "handoffSHA": "9182ec531c1c276e18432de754e957ea6716b575bb5d387fa3b5854b8cbad1de",
+        "originalArchiveOps": 188541,
+        "depth4Root": 240,
+        "depth5Root": null,
+        "descendantTargets": 40,
+        "strictAccepted": 0,
+        "activeSelected": 0,
+        "held": 40,
+        "status": "HELD_READY_FOR_PREFLIGHT",
+        "prefixReceipt": null,
+        "provider": null
+      },
+      {
+        "packets": [
+          248,
+          255
+        ],
+        "sourceRef": "c129948cb9a185db59ad3511b3366e55e0356da9",
+        "sourcePath": "checkpoints/q7-derived/c6-r7-independent-shared-ingress/public-source-parts/p248-255",
+        "handoffSHA": "bcbbdbca228ffd362d819f306ec51c7cb7e836357535c501de3aff5b96802816",
+        "originalArchiveOps": 188542,
+        "depth4Root": 240,
+        "depth5Root": null,
+        "descendantTargets": 36,
+        "strictAccepted": 0,
+        "activeSelected": 36,
+        "held": 0,
+        "status": "ACTIVE_CHECKER",
+        "prefixReceipt": null,
+        "provider": {
+          "run": 52580888067,
+          "job": 162697207512,
+          "actualPlan": "success"
+        }
+      }
+    ],
+    "outerRootPrereq": {
+      "actualImmediateRef": "32220f1a75a41aec5a7c7b45a6ddaba17fd28297/checkpoints/q7-derived/acceptance-ledger/r7-independent-immediate-52568502924/ACTUAL-ACCEPTED.json",
+      "dependentRun": 52572446331,
+      "strictDepth4RootGateRef": "0898620adbba94a5ccca4279aaa91e542cfcfef4",
+      "note": "ancestor gates validated by actual depth4 root preflight, not whole donor proof"
+    }
+  },
+  "wholeCohorts": {
+    "denominator": 35,
+    "strictConditionalComplete": 3,
+    "remaining": 32,
+    "description": "4 canonical first32 groups plus 31 independent source cohorts; first16 != last16 graph. No original proposition credit."
+  },
+  "liveJobs": [
+    {
+      "run": 52580888067,
+      "jobs": [
+        {
+          "id": 162697207384,
+          "name": "exact (232, 224, depth5, 1, 6b33f0a262d8b2d468cd4863)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162697207512,
+          "name": "exact (248, 240, hot, 36, 6b33f08762d8b2d468cd484d)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162697207937,
+          "name": "exact (160, 160, depth5, 1, 6b33f07462d8b2d468cd4837)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52579386428,
+      "jobs": [
+        {
+          "id": 162692005567,
+          "name": "hot (088, 095, 080, 095, 087, 088, a567949f491c89a855335120cbedf9ac1f56adae, dff4bcb5151275e39db2...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162692006003,
+          "name": "hot (064, 071, 064, 079, 071, 072, 5d6f41916099a8b7bd08bab32c2e3ca471a48d4e, 68cd189724206c787194...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162692006195,
+          "name": "hot (080, 087, 080, 095, 087, 088, a567949f491c89a855335120cbedf9ac1f56adae, 2a501b77ba25746621b7...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162692006251,
+          "name": "hot (072, 079, 064, 079, 071, 072, 5d6f41916099a8b7bd08bab32c2e3ca471a48d4e, a2410d8d4c88b96c4508...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52579248602,
+      "jobs": [
+        {
+          "id": 162691519813,
+          "name": "exact (104, 096, depth5, 1, a567949f491c89a855335120cbedf9ac1f56adae, 18170125065)",
+          "status": "completed",
+          "conclusion": "success",
+          "plan": "success",
+          "checker": "completed"
+        },
+        {
+          "id": 162691520323,
+          "name": "exact (120, 112, hot, 40, 0f2f724994effd5d4d4e41a0f6215ad1bfcd774f, 18167288468)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162691520472,
+          "name": "exact (096, 096, hot, 40, a567949f491c89a855335120cbedf9ac1f56adae, 18170125065)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162691520522,
+          "name": "exact (112, 112, hot, 40, 0f2f724994effd5d4d4e41a0f6215ad1bfcd774f, 18167288468)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52579005654,
+      "jobs": [
+        {
+          "id": 162690670627,
+          "name": "hot (048, 055, 6aa1853673788570ac01d1517ba88e59736be883, 2cd8514b1e695949435682259d803310e192e7dd...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162690671219,
+          "name": "hot (056, 063, 71449f413535b8922d2bd4d92baacfe6f58c23a2, ba6d1e38478435e9de5d29db1d0a3ebb02c2c3ca...",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52578396629,
+      "jobs": [
+        {
+          "id": 162688554508,
+          "name": "hot (040, 047, c448ab6d6512ca1f36c0c82b1888a02887d36cc9)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52577879036,
+      "jobs": [
+        {
+          "id": 162686779515,
+          "name": "hot (032, 039, 4809dca0c2c8b9e71d8eb52bdcac2df27b595edc)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    },
+    {
+      "run": 52576042012,
+      "jobs": [
+        {
+          "id": 162680355480,
+          "name": "terminal (g2)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162680356007,
+          "name": "terminal (g1)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162680356080,
+          "name": "terminal (g4)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        },
+        {
+          "id": 162680356295,
+          "name": "terminal (g3)",
+          "status": "in_progress",
+          "conclusion": null,
+          "plan": "success",
+          "checker": "in_progress"
+        }
+      ]
+    }
+  ],
+  "noOriginalCredit": true
+}
