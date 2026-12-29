@@ -1,0 +1,1 @@
+Exact actual shared catalogue root immediate genuine children: p1 external membership split reduction; p2 first shared-catalogue chronological reduction. Their five immediate child terminal sources dormant, not selectable.
