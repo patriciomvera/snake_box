@@ -1,0 +1,62 @@
+name: Q7 C6 R21 shared first replay and external membership plus second root
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r21-shared-terminal-next-active"]
+    paths: [".github/workflows/q7-c6-r21-shared-terminal-next.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r21-shared-terminal-next-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [p1, p2, p3, p4, p5, p6]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 32ded97dcf1733aba1b66e437eb7720ed81a3db0
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r21-shared-terminal-next-stage
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" =~ ^p[1-6]$ ]]
+          test "$(git -C source rev-parse HEAD)" = 32ded97dcf1733aba1b66e437eb7720ed81a3db0
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r21-shared-terminal-next-stage"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-shared-terminal-next-evidence"
+          (cd "$pkg"; printf '%s  %s\n' ae9e15f0e78488c14a833b54debfd48f3bfac1a8a8b95ad56ae6ece27e480f64 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 22a4e2d1025be56230a85cba37facfd99e720e3d4fab430288863abe7e7e1acd run-r21-shared-next-terminal.sh | sha256sum -c -; bash run-r21-shared-next-terminal.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r21-shared-next-terminal.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r21-shared-terminal-next-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r21-shared-terminal-next-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r21-shared-terminal-next-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={"p1":"r21_shared_first_packet_new","p2":"r21_shared_external_h1","p3":"r21_shared_external_h2","p4":"r21_shared_external_h3","p5":"r21_shared_external_h4","p6":"r21_shared_second_packet_root"}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r21-shared-terminal-next-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r21-shared-terminal-next-evidence
+          if-no-files-found: warn
