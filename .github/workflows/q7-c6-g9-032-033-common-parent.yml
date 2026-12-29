@@ -1,0 +1,44 @@
+name: Q7 C6 G9 exact common parent of two closed packets
+on:
+  push:
+    branches: ['checkpoint/q7-c6-triangle-whole-next']
+    paths: ['.github/workflows/q7-c6-g9-032-033-common-parent.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 5ed0705a7c2f0685b0c078c396a2218442735461
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-triangle-whole/G9-032-033-common-parent-ready
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact source and authentic compiled ancestor chain
+        shell: bash
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-032-033-common-parent-ready'
+          test "$(sha256sum run-common-parent.sh | cut -d' ' -f1)" = e31ec52a3ff893daa33779fcf90b0566c06dd4362fe83741ce0a12f1e7830d14
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = f0148d4b49d7644142209b38be241540877dcc05387cc88924063c3a62b2af78
+          sha256sum --quiet -c SHA256SUMS
+          bash run-common-parent.sh --plan g9_034_common_parent
+          python3 -I verify-actual.py "$PWD"
+          test -x /usr/bin/time
+      - name: Exact unchanged official common parent checker
+        shell: bash
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-032-033-common-parent-ready/run-common-parent.sh' --run g9_034_common_parent
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-032-033-common-parent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/verdict.json
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/check.log
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/lint.log
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/checked.sha256
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/tests/*.json
+            /tmp/q7-c6-half.*/run/result.*/g9_034_common_parent/tests/identifier
+          if-no-files-found: error
