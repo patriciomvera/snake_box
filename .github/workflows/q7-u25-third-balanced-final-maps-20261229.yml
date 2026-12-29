@@ -1,0 +1,59 @@
+name: Q7 U20a25 third transition four exact final map leaves
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-third-balanced-final-maps-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  maps:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [map1, map2, map3, map4]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: bd2afbf8356b78ff27c5cfad3ba1d5567e742bd6
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify all nine accepted packet receipts, run exact final map
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = bd2afbf8356b78ff27c5cfad3ba1d5567e742bd6
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage
+          printf '%s  %s\n' 92cbe6f9b4ff6492e5064def92fa7c71e7b41135b057ef437fd8c1482b82bd61 SHA256SUMS | sha256sum -c -
+          bash run-final-map.sh --plan "$SCOPE"
+          bash run-final-map.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-third-balanced-maps-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-third-balanced-maps-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-third-balanced-source-only/final-map-stage/SELECTORS.json
