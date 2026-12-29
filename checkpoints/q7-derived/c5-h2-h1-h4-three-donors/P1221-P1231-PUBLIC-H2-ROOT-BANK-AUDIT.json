@@ -1,0 +1,44 @@
+{
+  "status": "Source-only exact mask/order/multiplicity reconstruction from accepted Lean H2 clause bank; canonical CNF bytes NEW, not archival. No solver run or certificate regenerated.",
+  "sourcePack": "9ddb9c5eb0bb00eb5cae8110b57ee1d6754787f9",
+  "acceptedRootRaw": "815c7862ddb531ea087a7769790cebe41d3c4d50",
+  "historicalSubsetProvenance": "661a72185000ce236b89c82fbc7941cb6c19a14f",
+  "decoderAgreement": true,
+  "decoderMethods": [
+    "actual page conditional AST + compact literal extraction and pack roundtrip",
+    "independent in-order page pairs, exact 32-stage Lean fold mask with bitwise OR"
+  ],
+  "rootValidityBinding": "H2 universally quantifies f : Nat → Bool; antecedent for every row j < N has a bit k in decoded exact mask with f(k/2)=(k%2==0), precisely the standard signed DIMACS clause using variable index k/2 and positive literal iff k%2==0. Preserve row order and multiplicity; header 2730 from historical subset manifest.",
+  "rows": {
+    "P1221": {
+      "N": 5962,
+      "pages": 94,
+      "sourceSHA": "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4",
+      "literalCount": 20927,
+      "maxVar": 2666,
+      "duplicates": 12,
+      "orderMaskSHA": "878cbd13cdf2aa063bed0c581ceb0ba4d20ffe419ac264b5369d21c7b82499b6",
+      "cnfSHA": "228a3150fd4384663efeb9023f64d151525e640ae19f2f8d8be94217354c4f4b",
+      "canonicalSortedSHA": "228a3150fd4384663efeb9023f64d151525e640ae19f2f8d8be94217354c4f4b",
+      "cnfBytes": 97883,
+      "lastLength": 3,
+      "historicalSubsetSHA": "aa41d18041b9b80f584ffed6cb8a85f26c78441af58ac50e369e72b7e411d723",
+      "physicalH1Seal": "69070b0c4d62197dc995368454b1753ea7c6edde"
+    },
+    "P1231": {
+      "N": 5323,
+      "pages": 84,
+      "sourceSHA": "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563",
+      "literalCount": 19079,
+      "maxVar": 1578,
+      "duplicates": 12,
+      "orderMaskSHA": "96bd39f8c442550b51c5b1ca938ff59d75e9c3b50b7585d9fd51a2f5cc6c646e",
+      "cnfSHA": "6d0eded5a3534869c737c6a515a6c82a55d653da4cdf9dd8c8d6083f449aacab",
+      "canonicalSortedSHA": "6d0eded5a3534869c737c6a515a6c82a55d653da4cdf9dd8c8d6083f449aacab",
+      "cnfBytes": 87364,
+      "lastLength": 1,
+      "historicalSubsetSHA": "9617fb4f93fa9ca3d3992eac4e88cd7d55a38ecd39262aed5a4ec0ecd18ad35e",
+      "physicalH1Seal": "53bf31523f37e5d4dcfff1141fdb5d07f10194cb"
+    }
+  }
+}
