@@ -1,0 +1,878 @@
+{
+  "status": "SOURCE_ONLY_PINNED_LINT_PASS_PENDING_ACTUAL",
+  "rootPack": "9ddb9c5eb0bb00eb5cae8110b57ee1d6754787f9",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "exactProofDerivedRanges": {
+    "P1221": [
+      1504,
+      1504,
+      1504,
+      1450
+    ],
+    "P1231": [
+      1344,
+      1344,
+      1344,
+      1291
+    ]
+  },
+  "cases": {
+    "p1221RawRoot": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+      "sha": "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1.H1",
+      "type": "reduction",
+      "hypotheses": 2,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1",
+      "rows": 0
+    },
+    "p1221Geometry": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H1.lean",
+      "sha": "3987b7d81ec6a6f02f7c4e8c277d2b52f83510191e5a265b91dcba55c8b47844",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2.H1",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2",
+      "rows": 0
+    },
+    "p1221RangeRoot": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.lean",
+      "sha": "bb14e2ecc8007329875a7ec75fc1794322ba2988b560ab5e497743c298d586bc",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2.H2",
+      "type": "reduction",
+      "hypotheses": 4,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2",
+      "rows": 0
+    },
+    "p1221Range1": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.H1.lean",
+      "sha": "142b44943bfb2e57a9696f9502ed3655309ed4103471efa0059e2cf10b2abcb7",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H1",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.lean",
+          "bb14e2ecc8007329875a7ec75fc1794322ba2988b560ab5e497743c298d586bc"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "rows": 1504
+    },
+    "p1221Range2": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.H2.lean",
+      "sha": "835691be32ddb949f59616cefd1cf4984f2baaae4a7b1f1ef0a6b9c8526bfab2",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H2",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.lean",
+          "bb14e2ecc8007329875a7ec75fc1794322ba2988b560ab5e497743c298d586bc"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "rows": 1504
+    },
+    "p1221Range3": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.H3.lean",
+      "sha": "5196f8aa98d76856f79fd74c5d4fe402b4141891b4339c82d974a70e434bc64b",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H3",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.lean",
+          "bb14e2ecc8007329875a7ec75fc1794322ba2988b560ab5e497743c298d586bc"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "rows": 1504
+    },
+    "p1221Range4": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.H4.lean",
+      "sha": "e2b821ab7a68bb8b0ed0b42c9798c3a994117aa1f5eb78839160d7660e1b48fa",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H4",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+          "853c034bf0f6545ce19152baf0507da729486718a61cd81bfc42d051592375f4"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.lean",
+          "d14151fb48610ac50d28ed97309cb2e0472812b0887dde739a3c5fb9d4949a5d"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R2.H2.R1.lean",
+          "bb14e2ecc8007329875a7ec75fc1794322ba2988b560ab5e497743c298d586bc"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "rows": 1450
+    },
+    "p1231RawRoot": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+      "sha": "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1.H1",
+      "type": "reduction",
+      "hypotheses": 2,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1",
+      "rows": 0
+    },
+    "p1231Geometry": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H1.lean",
+      "sha": "32b7d4d825ae49e0c36d792b2645a2bcec5f5df17d8d848934c29cb4ae3552a9",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2.H1",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2",
+      "rows": 0
+    },
+    "p1231RangeRoot": {
+      "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.lean",
+      "sha": "0f6262dfa29c343c8f8980c575c7a1bf6915fd1df6f795ed2a1f5ab5c0eed8c6",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2.H2",
+      "type": "reduction",
+      "hypotheses": 4,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2",
+      "rows": 0
+    },
+    "p1231Range1": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.H1.lean",
+      "sha": "ea25692425cd82344d8dc4b6ac7e0d833dc10aefc5b0756df4bcfca7a7a2a4b1",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H1",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.lean",
+          "0f6262dfa29c343c8f8980c575c7a1bf6915fd1df6f795ed2a1f5ab5c0eed8c6"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "rows": 1344
+    },
+    "p1231Range2": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.H2.lean",
+      "sha": "c0de15d20da8d143a7a3d2629d6ff121b6bc3f3648ccb1f9171a63f2a0476485",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H2",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.lean",
+          "0f6262dfa29c343c8f8980c575c7a1bf6915fd1df6f795ed2a1f5ab5c0eed8c6"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "rows": 1344
+    },
+    "p1231Range3": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.H3.lean",
+      "sha": "5b5b7d6b0de66156a86d786a0880487dc762e88adb7a513120eea217bdc90f86",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H3",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.lean",
+          "0f6262dfa29c343c8f8980c575c7a1bf6915fd1df6f795ed2a1f5ab5c0eed8c6"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "rows": 1344
+    },
+    "p1231Range4": {
+      "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.H4.lean",
+      "sha": "19e17a0137f47233f69467df3c27ddf18f46a2f242355e27f9a99986efbd2428",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H4",
+      "type": "step",
+      "hypotheses": 0,
+      "ancestors": [
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.lean",
+          "2562a471370c120a333cac3126d5f5868d58b5ddd97e4d27b84507ae33292b1c"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.lean",
+          "58e47cde9dfd4920576dfad3d757bd88245a0262b666ae15b15b1867febf28e9"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean",
+          "c758ec39cd02deca765582e03f860f1318f0d7a14890e037131b1e343fb4fc13"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean",
+          "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.lean",
+          "69c3cfbba6462c409597d2150336e76bbfa8b9ac00f48daaa0538a7fab611102"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "3cc20ccb5102ca419300573837dd76e53273851f6e8885b1402c0c0325dfd86d"
+        ],
+        [
+          "ancestry/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+          "9ef134cb553eba9dfea104df9b963eedfed6fa03831550ccb65eb8f83f73ad9f"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+          "a0c2483dced11af097358e499633052a2167869e898fd3be872126f4e4bbdce2"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean",
+          "bded506d36d7440c66c6f6a4edfc4189007a5041ca307427bb990575085dc563"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.lean",
+          "72eac86099154a14b0fbb3f8efef74bd4a3f26083545f7b9e801b54e2e95a3db"
+        ],
+        [
+          "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R2.H2.R1.lean",
+          "0f6262dfa29c343c8f8980c575c7a1bf6915fd1df6f795ed2a1f5ab5c0eed8c6"
+        ]
+      ],
+      "parentModule": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "rows": 1291
+    }
+  },
+  "static": {
+    "p1221RawRoot": {
+      "ok": true,
+      "exit": 0,
+      "type": "reduction",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1",
+      "hypotheses": 2,
+      "errors": []
+    },
+    "p1221Geometry": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2",
+      "errors": []
+    },
+    "p1221RangeRoot": {
+      "ok": true,
+      "exit": 0,
+      "type": "reduction",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2.H2",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2",
+      "hypotheses": 4,
+      "errors": []
+    },
+    "p1221Range1": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1221Range2": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H2",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1221Range3": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H3",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1221Range4": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1.H4",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H2_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1231RawRoot": {
+      "ok": true,
+      "exit": 0,
+      "type": "reduction",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1",
+      "hypotheses": 2,
+      "errors": []
+    },
+    "p1231Geometry": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2",
+      "errors": []
+    },
+    "p1231RangeRoot": {
+      "ok": true,
+      "exit": 0,
+      "type": "reduction",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2.H2",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2",
+      "hypotheses": 4,
+      "errors": []
+    },
+    "p1231Range1": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H1",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1231Range2": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H2",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1231Range3": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H3",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "errors": []
+    },
+    "p1231Range4": {
+      "ok": true,
+      "exit": 0,
+      "type": "step",
+      "target": "OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1.H4",
+      "imports": "OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H1_R1_H2_R1_H1_R1_H4_R1_H1_R1_H1_R2_H2_R1",
+      "errors": []
+    }
+  },
+  "sourceAncestorReadbacks": 24
+}
