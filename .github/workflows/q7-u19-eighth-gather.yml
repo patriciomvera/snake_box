@@ -1,0 +1,102 @@
+name: Q7 U19 eighth exact independent gather7101 root
+on:
+  push:
+    branches: [checkpoint/c7-u19-third-2826-4251-source-only]
+    paths: [".github/workflows/q7-u19-eighth-gather.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-bank:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 5a8e37640d4457679becae9480de9ff172a7812b
+          path: old-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: dfe71cb6079af9519b70e9051239266e2494ff61
+          path: source-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 19c5458d2a80f18649ce8ee6d87388866bd9ea81
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Exact eighth exact independent gather7101 root stage and real PLAN_ONLY
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          S="$PWD/scope-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          OLD="$PWD/old-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          NEW="$PWD/source-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/third-balanced-2826-4251-source-only"
+          test "$(git -C scope-pack rev-parse HEAD)" = 19c5458d2a80f18649ce8ee6d87388866bd9ea81
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' 'f8d973ab239c19a2ab61a48a14bffe4895e214f4cd00ac5ed82659777d843af6' "$S/stage-eighth-gather.py" | sha256sum -c -
+          printf '%s  %s\n' 'b18adf2b03cddf74e610ad75bc3e18984ba2d7e035235390792a2ef2f0d98351' "$S/run-eighth-gather.sh" | sha256sum -c -
+          printf '%s  %s\n' 'efcd6a9318e69541621c5f856fd12ca688f41497825fb5574c38dd5309ad6c38' "$S/EIGHTH-GATHER-SCOPE.json" | sha256sum -c -
+          PKG="$RUNNER_TEMP/u19-pkg"; RUN="$RUNNER_TEMP/u19-lean-run"; OMA="$RUNNER_TEMP/u19-oma-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          echo "S=$S" >> "$GITHUB_ENV"
+          python3 -I "$S/stage-eighth-gather.py" --plan "$S/EIGHTH-GATHER-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-plan.log"
+          python3 -I "$S/stage-eighth-gather.py" "$S/EIGHTH-GATHER-SCOPE.json" "$OLD" "$NEW" "$PKG" |tee "$RUNNER_TEMP/u19-stage.log"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/u19-offline.log"
+          PLAN_ONLY=1 bash "$S/run-eighth-gather.sh" "$PKG" "$RUNNER_TEMP/u19-dry-plan" "$OMA"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: One exact unchanged checker gates fail-stop
+        shell: bash
+        timeout-minutes: 85
+        run: |
+          set -euo pipefail
+          bash "$S/run-eighth-gather.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve raw success and failure receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-eighth-gather-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/u19-plan.log
+            ${{ runner.temp }}/u19-stage.log
+            ${{ runner.temp }}/u19-offline.log
+            ${{ runner.temp }}/u19-pkg/PILOT-SCOPE.json
+            ${{ runner.temp }}/u19-pkg/cases.json
+            ${{ runner.temp }}/u19-pkg/SHA256SUMS
+            ${{ runner.temp }}/u19-lean-run/*.log
+            ${{ runner.temp }}/u19-lean-run/keys.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/*.log
+            ${{ runner.temp }}/u19-lean-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/u19-lean-run/receipts/*/verdict.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/u19-lean-run/receipts/*/tests/candidate
