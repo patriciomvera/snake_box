@@ -1,0 +1,52 @@
+name: Q7 C6 R7 entire remaining shared catalogue warm chain
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-shared-remaining-full-warm-active"]
+    paths: [".github/workflows/q7-c6-r7-shared-remaining-full-warm.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-shared-remaining-full-warm-exact
+  cancel-in-progress: false
+jobs:
+  warm-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable exact chain
+        uses: actions/checkout@v4
+        with:
+          ref: 0f240ec5c2661335e78532e59bacc79e0547abd4
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-shared-remaining-full-warm-stage
+      - name: Pinned plan then unchanged official 12G checker warm chain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 0f240ec5c2661335e78532e59bacc79e0547abd4
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-shared-remaining-full-warm-stage"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-shared-remaining-full-warm-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 9ea109d01be5c4f79c9ce72fe70d7a95cec0beecff007da8e19f2b28eb927618 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 82903fbfb9aac90cedf001179c08805a0938fa94b73888d019f816063cf9dd4c run-r7-shared-remaining-warm.sh | sha256sum -c -; bash run-r7-shared-remaining-warm.sh --plan)
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-shared-remaining-warm.sh" --run 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-shared-remaining-full-warm-evidence/full.log"
+      - name: Preserve every exact raw checker receipt
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-shared-remaining-full-warm-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-shared-remaining-full-warm-evidence" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log'
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/r7_shared_*'):
+                      if d.is_dir(): shutil.copytree(d,p/d.name,dirs_exist_ok=False,ignore=shutil.ignore_patterns('oma','imports'))
+          PY
+      - name: Upload raw exact checker receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-shared-remaining-full-warm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-shared-remaining-full-warm-evidence
+          if-no-files-found: warn
