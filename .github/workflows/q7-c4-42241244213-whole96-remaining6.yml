@@ -1,0 +1,122 @@
+# Remaining six exact coherent groups 52 prerequisites; first five excluded and five true joins held.
+name: Q7 C4 odd 42241244213 whole96 remaining6 independent groups
+on:
+  push:
+    branches:
+      - checkpoint/q7-c4-42241244213-whole96-remaining6
+    paths:
+      - .github/workflows/q7-c4-42241244213-whole96-remaining6.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - batch: 'prereq-06'
+            groups: 'odd4_delivery4224124421312241 odd4_delivery4224124421312242 odd4_delivery4224124421312243 odd4_delivery422412442131224'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+          - batch: 'prereq-07'
+            groups: 'odd4_delivery422412442131241 odd4_delivery4224124421312421 odd4_delivery4224124421312422 odd4_delivery422412442131242 odd4_delivery4224124421312431 odd4_delivery4224124421312432 odd4_delivery422412442131243 odd4_delivery422412442131244 odd4_delivery42241244213124'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+          - batch: 'prereq-08'
+            groups: 'odd4_delivery42241244213141 odd4_delivery422412442131421 odd4_delivery4224124421314221 odd4_delivery4224124421314222 odd4_delivery4224124421314223 odd4_delivery422412442131422 odd4_delivery422412442131423 odd4_delivery4224124421314241 odd4_delivery4224124421314242 odd4_delivery4224124421314243 odd4_delivery422412442131424 odd4_delivery42241244213142'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+          - batch: 'prereq-09'
+            groups: 'odd4_delivery422412442131431 odd4_delivery422412442131432 odd4_delivery422412442131433 odd4_delivery42241244213143'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+          - batch: 'prereq-10'
+            groups: 'odd4_delivery42241244213211 odd4_delivery422412442132121 odd4_delivery422412442132122 odd4_delivery42241244213212 odd4_delivery42241244213213 odd4_delivery4224124421321 odd4_delivery4224124421322 odd4_delivery42241244213231 odd4_delivery42241244213232 odd4_delivery42241244213233 odd4_delivery4224124421323 odd4_delivery4224124421324 odd4_delivery422412442132'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+          - batch: 'prereq-11'
+            groups: 'odd4_delivery4224124421331 odd4_delivery4224124421332 odd4_delivery4224124421333 odd4_delivery422412442133 odd4_delivery4224124421341 odd4_delivery42241244213421 odd4_delivery42241244213422 odd4_delivery4224124421342 odd4_delivery4224124421343 odd4_delivery422412442134'
+            runner: 'f4c50ecc20243b11663ceb186cd6e9d9864f1c14ea1e28630a8351d565fc59a4'
+            sums: '274b0163959ce46a91682791f370ccd53323161750a525da0d8a4e2bcbf0c401'
+            plan: '2362a14ef751daeaa56b06dd794765013a448a9904bcbbef70846d7f36a45612'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Checkout exact immutable recovery source package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: c7d15d4f3826b56cb267f636ff6ce8a56bfa88ff
+          path: q7-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-c4-42241244213-whole96
+      - name: Checkout verified public upstream transport pack
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: q7-offline
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+      - name: Reconstruct exact original OMA checkout entirely offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42241244213-whole96"
+          test "$(git -C "$GITHUB_WORKSPACE/q7-source" rev-parse HEAD)" = c7d15d4f3826b56cb267f636ff6ce8a56bfa88ff
+          test "$(git -C "$GITHUB_WORKSPACE/q7-offline" rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          V="$GITHUB_WORKSPACE/q7-offline/checkpoints/q7-c4-42222-recovery"
+          printf '%s  %s\n' 'f680f3e1630b2ef140f741807e851cd31080a17b5cd16e10283f6c10b4093909' oma-objects.txt | sha256sum -c -
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PWD/oma-objects.txt" "$GITHUB_WORKSPACE/q7-oma" "$V/oma-metadata"
+      - name: Verify exact transport adapter and install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42241244213-whole96"
+          printf '%s  %s\n' '${{ matrix.runner }}' run-local.sh '${{ matrix.sums }}' SHA256SUMS | sha256sum -c -
+          printf '%s  %s\n' '${{ matrix.plan }}' EXACT-PLAN.json | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          curl --proto '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact complete sibling scope postorder with unchanged OMA checker
+        shell: bash
+        env:
+          EXACT_GROUPS: ${{ matrix.groups }}
+          LEAN_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '2'
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          read -r -a groups <<< "$EXACT_GROUPS"
+          root='422412'
+          PLAN_ONLY=1 bash "$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42241244213-whole96/run-local.sh" 422412 "${groups[@]}"
+          src="$GITHUB_WORKSPACE/q7-source/checkpoints/q7-c4-42241244213-whole96"
+          oma="$GITHUB_WORKSPACE/q7-oma"
+          Q7_LOCAL_PACKAGE="$src" VERIFY_ONLY=1 bash "$src/run-local.sh" 422412 "${groups[@]}"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" Q7_LOCAL_PACKAGE="$src" Q7_LOCAL_OMA="$oma" bash "$src/run-local.sh" 422412 "${groups[@]}" 2>&1 | tee "$RUNNER_TEMP/42241244213-remaining6-prerequisites.log"
+      - name: Preserve complete per-target checker evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: q7-c4-42241244213-remaining6-prerequisites-${{ matrix.batch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/42241244213-remaining6-prerequisites.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/checked.sha256
+            /tmp/q7-odd422.*/results/odd4_delivery*/check.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/lint.log
+            /tmp/q7-odd422.*/results/odd4_delivery*/verdict.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/identifier
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/ancestors.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lint.json
+            /tmp/q7-odd422.*/results/odd4_delivery*/tests/lineage.json
