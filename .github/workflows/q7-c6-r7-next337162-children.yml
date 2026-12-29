@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           [[ "$SCOPE" == left || "$SCOPE" == right ]]
           test "$(git -C source rev-parse HEAD)" = 2bb37794fccc0bc9ebe3a646fef8b279563220fe
-          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-children-official"
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-children-stage"
           mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence"
           (cd "$pkg"; printf '%s  %s\n' afbe09ac11905e23749be35c1758717237a45da89a9904a417e8d307e63fff2f SHA256SUMS | sha256sum -c -; printf '%s  %s\n' fddb9a29c227113fdd2d99b79c55040b8c2b428cfb1be4562736863cc103978f run-r7-next337162-children.sh | sha256sum -c -; bash run-r7-next337162-children.sh --plan "$SCOPE")
           sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next337162-children.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence/full.log"
