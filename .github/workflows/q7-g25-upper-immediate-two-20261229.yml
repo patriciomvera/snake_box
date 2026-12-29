@@ -1,0 +1,93 @@
+name: Q7 G25 upper two genuine immediate roots ONLY
+on:
+  push:
+    branches: [checkpoint/g25-upper-immediate-two-20261229]
+    paths: [".github/workflows/q7-g25-upper-immediate-two-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  immediate:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [h1, h2]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 3c8ee093cbeb29caa7686562103a768d62e893cd
+          path: scope-pack
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G25-upper-immediate-two-ready
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY verify exact source and actual sole raw, immediate selector
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          PKG="$PWD/scope-pack/checkpoints/q7-derived/c6-triangle-whole/G25-upper-immediate-two-ready"
+          RUN="$RUNNER_TEMP/g25-upper-immediate-$GROUP"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "OMA=$OMA" >> "$GITHUB_ENV"
+          test "$(git -C scope-pack rev-parse HEAD)" = 3c8ee093cbeb29caa7686562103a768d62e893cd
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          printf '%s  %s\n' '176982e857498dfd32d25c8670a1ef9307ff0456f48ef21ad04970f6049acfa6' "$PKG/SHA256SUMS" |sha256sum -c -
+          (cd "$PKG";sha256sum --quiet -c SHA256SUMS)
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$PKG/oma-objects.txt" "$OMA" "$V/oma-metadata" |tee "$RUNNER_TEMP/zh5-offline.log"
+          PLAN_ONLY=1 bash "$PKG/run-immediate.sh" "$PKG" "$RUNNER_TEMP/zh5-dry-plan" "$OMA"
+          case "$GROUP" in h1) key=g25canonical_001;; h2) key=g25canonical_002;; *) exit 64;; esac
+          test "$(cat "$RUNNER_TEMP/zh5-dry-plan/keys.txt")" = "$key"
+          python3 -I - "$PKG" "$OMA" "$GROUP" <<'PY'
+          import pathlib,json,subprocess,sys
+          p,o=map(pathlib.Path,sys.argv[1:3]);g=sys.argv[3]
+          c=json.loads((p/'cases.json').read_bytes())[{'h1':'g25canonical_001','h2':'g25canonical_002'}[g]]
+          for f in c['inputs']+[c['file']]:
+              subprocess.run(['python3','-I',str(o/'tools/lint.py'),'--code',str(p/f)],check=True)
+          PY
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged official checker one immediate root only
+        shell: bash
+        timeout-minutes: 105
+        run: |
+          set -euo pipefail
+          bash "$PKG/run-immediate.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-g25-upper-immediate-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/zh5-offline.log
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/keys.txt
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/*.log
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/metrics.txt
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/tests/identifier
+            ${{ runner.temp }}/g25-upper-immediate-${{ matrix.group }}/receipts/*/tests/candidate
