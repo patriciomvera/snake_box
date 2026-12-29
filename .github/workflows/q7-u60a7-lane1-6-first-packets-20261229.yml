@@ -1,0 +1,68 @@
+name: Q7 U60a7 exact lane1 and lane6 first-cohort 42 terminal packets ONLY
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u60a7-lane1-6-first-packets-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  reps:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [l1g1, l1g2, l1g3, l1g4, l6g1, l6g2, l6g3, l6g4]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 28440385fea3f2181d25b1ec4fb4728f68a09660
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify actual R2 top, physical and all six lane gates, all48 exact representative raw and130 genuine roots; exact lane1 and6 eight terminal groups"
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 28440385fea3f2181d25b1ec4fb4728f68a09660
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          printf '%s  %s\n' d0c47b242f26c21a90e5e4b920de5fc4677fbb694491eabefc54bea3cf7e858b SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan "$SCOPE"
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 28440385fea3f2181d25b1ec4fb4728f68a09660
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage
+          bash run-chain.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u60a7-lane1-6-first-packets-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u60a7-lane1-6-first-packets-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/lane1-6-first-packets-stage/SELECTORS.json
