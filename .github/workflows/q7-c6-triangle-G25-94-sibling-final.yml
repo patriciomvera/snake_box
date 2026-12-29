@@ -1,0 +1,39 @@
+name: Q7 C6 G25 remaining sibling final two
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G25-94-sibling-final.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: [G25_remaining_sibling_H1, G25_remaining_sibling_H2]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e75c9d6083235db169bfb6ae0a4c3306c9957b3d
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-remaining-sibling-terminals-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-remaining-sibling-terminals-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 9caad5bad4b6f9d560bd085320e96f404fbceb96a98760137b7262322d7903de
+          test "$(sha256sum run-final-terminals.sh | cut -d' ' -f1)" = 2ff8accfdc155e6699bb4cc862df32dc82a607ad72575424f664a11aed486825
+          python3 -I verify-actual.py .
+          bash run-final-terminals.sh --plan '${{ matrix.key }}'
+      - name: Exact unchanged official two bounded terminal checkers
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G25-94fresh-remaining-sibling-terminals-ready/run-final-terminals.sh' --run '${{ matrix.key }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g25-94-sibling-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/
+          if-no-files-found: warn
+          retention-days: 90
