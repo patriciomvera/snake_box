@@ -3,27 +3,27 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";grp="${2:?new|inherited}"
+mode="${1:?--plan|--verify-only|--run}";grp="${2:?h1|h2|h3|h4}"
 test "$#" = 2
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
-case "$grp" in new) keys=(r21_next123485_right_new);; inherited) keys=(r21_next123485_right_inherited_range_root);; *) exit 64;; esac
+case "$grp" in h1|h2|h3|h4) keys=("r21_next123485_right_range_$grp");; *) exit 64;; esac
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
 python3 -I - "$pkg" "${keys[0]}" <<'PYPLAN'
 import pathlib,json,sys,hashlib,re
-p=pathlib.Path(sys.argv[1]);key=sys.argv[2];C=json.loads((p/'cases.json').read_bytes());P=json.loads((p/'PARENTS.json').read_bytes());L=json.loads((p/'SOURCE-LINT.json').read_bytes());c=C[key];root=C['r21_next123485_right_root'];q=p/'accepted-root';ref=json.loads((p/'ACCEPTED-ROOT-REF.json').read_bytes());sha=lambda b:hashlib.sha256(b).hexdigest()
-assert key in ('r21_next123485_right_new','r21_next123485_right_inherited_range_root') and c['inputs']==root['inputs']+[root['file']] and len(c['inputs'])==12
-assert ref['immutable_ref']=='8c3d512f878cfe91a3eb3af951635c037107e4c4' and root['sha256']==ref['source_sha256']=='8e3dc0204c4fcdf6a105592cc6991b4419e438fb289e61dd72e235c483e0dacc'
+p=pathlib.Path(sys.argv[1]);key=sys.argv[2];C=json.loads((p/'cases.json').read_bytes());P=json.loads((p/'PARENTS.json').read_bytes());L=json.loads((p/'SOURCE-LINT.json').read_bytes());c=C[key];root=C['r21_next123485_right_inherited_range_root'];q=p/'accepted-root';ref=json.loads((p/'ACCEPTED-ROOT-REF.json').read_bytes());sha=lambda b:hashlib.sha256(b).hexdigest()
+assert key in [f'r21_next123485_right_range_h{i}'for i in range(1,5)] and c['inputs']==root['inputs']+[root['file']] and len(c['inputs'])==13
+assert ref['immutable_ref']=='1b13da40f50043e6e19082f91e29b5755f2ed220' and root['sha256']==ref['source_sha256']=='5c9f9df2957d3be75c4af9724151132c1a4539b854be690a5d065caa6a50568a'
 assert sha((q/'ACTUAL-RESULT.json').read_bytes())==ref['actual_sha256']
 a=json.loads((q/'ACTUAL-RESULT.json').read_bytes())
-assert a['accepted'] and a['exit']==0 and a['source_ref']=='3c9e8b8b360c9f1e5616c7360376bf1791543a9a' and a['source_sha256']==root['sha256'] and a['target']==root['target'] and a['ordered_ancestor_shas']==[P[x]for x in root['inputs']]
+assert a['accepted'] and a['exit']==0 and a['source_ref']=='c0cebe50cf2b867cb8be88c6040b5063c4a21f78' and a['source_sha256']==root['sha256'] and a['target']==root['target'] and a['ordered_ancestor_shas']==[P[x]for x in root['inputs']]
 for f,h in a['raw_file_shas'].items():assert sha((q/f).read_bytes())==h
 for l in (q/'checked.sha256').read_text().splitlines():
  h,f=l.split(None,1);assert sha((q/f.strip()).read_bytes())==h
-v=json.loads((q/'verdict.json').read_bytes());assert sha((q/'verdict.json').read_bytes())==ref['verdict_sha256']=='4e9d1f75d7e2e8d026a7bc16d54714eba2c601923bfda40ea5d5d01cea6de4e7'
-assert v['verdict']=='accepted' and v['ok'] and len(v['hypotheses'])==2 and 'OMA guard: ok' in v['log'] and 'Client exit 0' in (q/'check.log').read_text()
+v=json.loads((q/'verdict.json').read_bytes());assert sha((q/'verdict.json').read_bytes())==ref['verdict_sha256']=='436b339c4aa4d8b9712b68a2b8a85f7883a6549ff3f5855b0b94e75d11a40f67'
+assert v['verdict']=='accepted' and v['ok'] and len(v['hypotheses'])==4 and 'OMA guard: ok' in v['log'] and 'Client exit 0' in (q/'check.log').read_text()
 axes=re.findall(r'depends on axioms: \[([^\]]*)\]',v['log']);assert axes and all(set(x.strip()for x in z.split(',')if x.strip())<={'propext','Classical.choice','Quot.sound'}for z in axes)
 assert json.loads((q/'tests/lineage.json').read_bytes())['rev']=='26b4f6bc54ca49aa93a9f51111849daac01d9519'
-assert c['sha256']==L[key]['sha256'] and c['sha256'] in ['35c0f46b4a4635979f3bb71b114410ff4ecfc96c225a25934eb51cbd48d85b39','5c9f9df2957d3be75c4af9724151132c1a4539b854be690a5d065caa6a50568a'] and sha((p/c['file']).read_bytes())==c['sha256'] and (p/c['file']).stat().st_size<=524288
+assert c['sha256']==L[key]['sha256'] and c['sha256'] in ['e6322ceee4ecbe5b577d4da72eed8228049b62187a5c7f34a3325a31ea5e0454','dd55c78f37a606e4b174fd9f99608ccecb78fbf70ac8278b26a413f1b05518ae','926b405ee71bf256fc5de086f775e58760f78babd2d35e8f18059d16ec5e68bf','400dac893da3281098efa2e039d2aaa8501a27caf9f0ef897c03879baec0051d'] and sha((p/c['file']).read_bytes())==c['sha256'] and (p/c['file']).stat().st_size<=524288
 for i,x in enumerate(c['inputs']):
  b=(p/x).read_bytes();assert sha(b)==P[x]
  if i:assert ('import OMAReductions.R_'+pathlib.Path(c['inputs'][i-1]).stem.replace('.','_')+'\n').encode()in b
