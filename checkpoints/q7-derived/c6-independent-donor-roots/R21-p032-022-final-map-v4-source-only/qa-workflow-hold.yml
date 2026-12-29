@@ -1,0 +1,32 @@
+name: Held core-only page helper QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core-helper-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 8ba59ab28198e3c99f8f11f8c41537b3936022b5
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/R21-p032-022-final-map-v4-source-only
+          persist-credentials: false
+      - name: Exact independent helper QA (not official proof)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'checkpoints/q7-derived/c6-independent-donor-roots/R21-p032-022-final-map-v4-source-only'
+          sha256sum -c SHA256SUMS
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --proto '=https' --fail --location --silent --show-error --retry 2 --retry-max-time 110 --max-time 110 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' "$archive" | sha256sum -c -
+          tar -I zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          test -x "$lean"
+          "$lean" --version
+          sha256sum core-page-helper-qa.lean
+          /usr/bin/time -v timeout 180s "$lean" core-page-helper-qa.lean
+          echo 'CORE_HELPER_QA_PASS (NO OFFICIAL PROOF CREDIT)'
