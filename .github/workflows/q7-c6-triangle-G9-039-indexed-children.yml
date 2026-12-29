@@ -1,0 +1,39 @@
+name: Q7 C6 G9 039 indexed children
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-039-indexed-children.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        key: [g9_039_inherited_range_root, g9_039_new]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 98c7e8b95cbbfc7cc4aed99614905417310e8c48
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-039-indexed-children-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-039-indexed-children-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = a7b24d86d93448433fa77c69725be6feddcaa30ea66eb69a250548032ca7372b
+          test "$(sha256sum run-next-four.sh | cut -d' ' -f1)" = f1459f160ed3b510ccd27f127f521012fc38d98635d2a8a272cd8470458d1196
+          python3 -I verify-actual.py .
+          bash run-next-four.sh --plan '${{ matrix.key }}'
+      - name: Exact unchanged official complementary checker
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-039-indexed-children-ready/run-next-four.sh' --run '${{ matrix.key }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-039-indexed-${{ matrix.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-half.*/run/result.*/${{ matrix.key }}/
+          if-no-files-found: warn
+          retention-days: 90
