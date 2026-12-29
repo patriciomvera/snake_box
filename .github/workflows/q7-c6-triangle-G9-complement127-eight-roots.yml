@@ -1,0 +1,41 @@
+name: Q7 C6 G9 complement127 eight genuine roots
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-complement127-eight-roots.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [g9_complement127_LL_pair, g9_complement127_LR_pair, g9_complement127_RL_pair, g9_complement127_RR_pair]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b11a7d654c76336a51b626abe1ef3ed8a453cc64
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-000-031-complement127-eight-roots-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-000-031-complement127-eight-roots-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = a0cf84807f637bbf1f74ee7158c5ae8a457dd4c9db5d6c79c4b39b89c6536a09
+          test "$(sha256sum run-four-warm-pairs.sh | cut -d' ' -f1)" = 50ab95c5912d76da158ea2b224fe7caf1f1e00f704a5433d21247e624c150410
+          python3 -I verify-actual.py .
+          bash run-four-warm-pairs.sh --plan '${{ matrix.group }}'
+      - name: Exact unchanged official sequential range checker
+        env:
+          Q7_RECEIPTS_DIR: ${{ runner.temp }}/q7-c6-receipts
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-000-031-complement127-eight-roots-ready/run-four-warm-pairs.sh' --run '${{ matrix.group }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-complement127-midpoint-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-receipts/
+          if-no-files-found: warn
+          retention-days: 90
