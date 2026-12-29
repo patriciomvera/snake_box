@@ -1,0 +1,39 @@
+{
+  "status": "ZERO_ACTUAL_ACCEPTED",
+  "actual": 0,
+  "expected": 2,
+  "run": 52563323427,
+  "sourceRef": "e02c8c89c870f80ac25be5fc679086ccaa591a84",
+  "validatorBlob": "ac18ad3914c40aa1c06eac0725a0bb0df108445e",
+  "validatorLine": 33,
+  "validatorExpression": "need(fn==('reductions/'+target+'.R2.lean' if n else 'proofs/'+target+'.lean'),'filename')",
+  "cause": "Runner adapter carried R2-only filename check to R1 children. Both fail pre-kernel.",
+  "rows": [
+    {
+      "key": "u13_h2_r2_h1_root",
+      "sourceSHA": "06b8e57612aa43814dab7560fd2f1f40879542387f808dc90f789b1d240f15fa",
+      "job": 162635989021,
+      "artifact": 18163441229,
+      "zipSHA": "dbbcae10564a12ac6cc005d102ebe804016ec20b4a813548469d9cca647e2681",
+      "rawZipPath": "checkpoints/q7-derived/acceptance-ledger/u13-r2-immediate-52563323427-failure/provider-18163441229.zip",
+      "status": "PRE_KERNEL_VALIDATOR_FAILURE",
+      "reason": "filename",
+      "noCheckLog": true,
+      "noVerdict": true,
+      "notLeanRejection": true
+    },
+    {
+      "key": "u13_h2_r2_h2_root",
+      "sourceSHA": "178b7038aada8f923c04f1b6fe5e65f685df33939c8aae432a6ab41c488cb55f",
+      "job": 162635990218,
+      "artifact": 18163461333,
+      "zipSHA": "bfd0452dc28a9e68ec316cdb6343ce2a37aeaf18d59a39b5e327bcefeaf6dcd8",
+      "rawZipPath": "checkpoints/q7-derived/acceptance-ledger/u13-r2-immediate-52563323427-failure/provider-18163461333.zip",
+      "status": "PRE_KERNEL_VALIDATOR_FAILURE",
+      "reason": "filename",
+      "noCheckLog": true,
+      "noVerdict": true,
+      "notLeanRejection": true
+    }
+  ]
+}
