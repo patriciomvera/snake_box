@@ -1,0 +1,190 @@
+﻿2026-12-29T07:50:16.8603184Z Current runner version: '2.338.2'
+2026-12-29T07:50:16.8640891Z ##[group]Runner Image Provisioner
+2026-12-29T07:50:16.8642650Z Hosted Compute Agent
+2026-12-29T07:50:16.8643887Z Version: 20261207.648
+2026-12-29T07:50:16.8644995Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T07:50:16.8646365Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T07:50:16.8647569Z Worker ID: {de751ec5-b940-4172-804e-95e4cf0fc95a}
+2026-12-29T07:50:16.8648959Z Region: eastus
+2026-12-29T07:50:16.8649939Z Cloud: Azure
+2026-12-29T07:50:16.8650856Z ##[endgroup]
+2026-12-29T07:50:16.8653630Z ##[group]Operating System
+2026-12-29T07:50:16.8654712Z Ubuntu
+2026-12-29T07:50:16.8656374Z 26.04.1
+2026-12-29T07:50:16.8657294Z LTS
+2026-12-29T07:50:16.8658255Z ##[endgroup]
+2026-12-29T07:50:16.8659235Z ##[group]Runner Image
+2026-12-29T07:50:16.8660261Z Image: ubuntu-26.04
+2026-12-29T07:50:16.8661380Z Version: 20261214.36.1
+2026-12-29T07:50:16.8663828Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T07:50:16.8666654Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T07:50:16.8668400Z ##[endgroup]
+2026-12-29T07:50:16.8670588Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T07:50:16.8674027Z Contents: read
+2026-12-29T07:50:16.8675058Z Metadata: read
+2026-12-29T07:50:16.8676052Z ##[endgroup]
+2026-12-29T07:50:16.8679498Z Secret source: Actions
+2026-12-29T07:50:16.8681091Z Cache mode: write
+2026-12-29T07:50:16.8683059Z Prepare workflow directory
+2026-12-29T07:50:16.9200386Z Prepare all required actions
+2026-12-29T07:50:16.9311442Z Getting action download info
+2026-12-29T07:50:17.2754925Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T07:50:17.4184275Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T07:50:17.6148737Z Complete job name: terminal (left)
+2026-12-29T07:50:17.7116721Z ##[group]Run actions/checkout@v4
+2026-12-29T07:50:17.7117731Z with:
+2026-12-29T07:50:17.7118272Z   ref: 2bb37794fccc0bc9ebe3a646fef8b279563220fe
+2026-12-29T07:50:17.7118933Z   path: source
+2026-12-29T07:50:17.7119431Z   persist-credentials: false
+2026-12-29T07:50:17.7120214Z   sparse-checkout: checkpoints/q7-derived/c6-r7-next337162-children-stage
+2026-12-29T07:50:17.7121088Z   repository: patriciomvera/snake_box
+2026-12-29T07:50:17.7125426Z   token: ***
+2026-12-29T07:50:17.7125923Z   ssh-strict: true
+2026-12-29T07:50:17.7126405Z   ssh-user: git
+2026-12-29T07:50:17.7126887Z   clean: true
+2026-12-29T07:50:17.7127391Z   sparse-checkout-cone-mode: true
+2026-12-29T07:50:17.7127986Z   fetch-depth: 1
+2026-12-29T07:50:17.7128470Z   fetch-tags: false
+2026-12-29T07:50:17.7128968Z   show-progress: true
+2026-12-29T07:50:17.7129471Z   lfs: false
+2026-12-29T07:50:17.7129926Z   submodules: false
+2026-12-29T07:50:17.7130422Z   set-safe-directory: true
+2026-12-29T07:50:17.7131047Z   allow-unsafe-pr-checkout: false
+2026-12-29T07:50:17.7132292Z ##[endgroup]
+2026-12-29T07:50:17.8183778Z Syncing repository: patriciomvera/snake_box
+2026-12-29T07:50:17.8185906Z ##[group]Getting Git version info
+2026-12-29T07:50:17.8186821Z Working directory is '/home/runner/work/snake_box/snake_box/source'
+2026-12-29T07:50:17.8188010Z [command]/usr/bin/git version
+2026-12-29T07:50:17.8231441Z git version 2.56.1
+2026-12-29T07:50:17.8263271Z ##[endgroup]
+2026-12-29T07:50:17.8285467Z Temporarily overriding HOME='/home/runner/work/_temp/742f078b-bc19-4045-8918-28dd575e4ce5' before making global git config changes
+2026-12-29T07:50:17.8288735Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T07:50:17.8295359Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/source
+2026-12-29T07:50:17.8374029Z ##[group]Initializing the repository
+2026-12-29T07:50:17.8379919Z [command]/usr/bin/git init /home/runner/work/snake_box/snake_box/source
+2026-12-29T07:50:17.8502253Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T07:50:17.8504579Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T07:50:17.8506832Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T07:50:17.8508385Z hint: call:
+2026-12-29T07:50:17.8508906Z hint:
+2026-12-29T07:50:17.8509526Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T07:50:17.8510825Z hint:
+2026-12-29T07:50:17.8511567Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T07:50:17.8513402Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T07:50:17.8514364Z hint:
+2026-12-29T07:50:17.8514900Z hint: 	git branch -m <name>
+2026-12-29T07:50:17.8515888Z hint:
+2026-12-29T07:50:17.8517128Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T07:50:17.8522444Z Initialized empty Git repository in /home/runner/work/snake_box/snake_box/source/.git/
+2026-12-29T07:50:17.8534237Z [command]/usr/bin/git remote add origin https://github.com/patriciomvera/snake_box
+2026-12-29T07:50:17.8603178Z ##[endgroup]
+2026-12-29T07:50:17.8605006Z ##[group]Disabling automatic garbage collection
+2026-12-29T07:50:17.8609742Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T07:50:17.8659213Z ##[endgroup]
+2026-12-29T07:50:17.8660816Z ##[group]Setting up auth
+2026-12-29T07:50:17.8669444Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T07:50:17.8721580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T07:50:17.9368136Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T07:50:17.9407355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T07:50:17.9709800Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T07:50:17.9747773Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T07:50:18.0050760Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T07:50:18.0094268Z ##[endgroup]
+2026-12-29T07:50:18.0095226Z ##[group]Fetching the repository
+2026-12-29T07:50:18.0104975Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 2bb37794fccc0bc9ebe3a646fef8b279563220fe
+2026-12-29T07:50:18.2553734Z From https://github.com/patriciomvera/snake_box
+2026-12-29T07:50:18.2555265Z  * branch            2bb37794fccc0bc9ebe3a646fef8b279563220fe -> FETCH_HEAD
+2026-12-29T07:50:18.2630535Z ##[endgroup]
+2026-12-29T07:50:18.2631371Z ##[group]Determining the checkout info
+2026-12-29T07:50:18.2632534Z ##[endgroup]
+2026-12-29T07:50:18.2633362Z ##[group]Setting up sparse checkout
+2026-12-29T07:50:18.2634381Z [command]/usr/bin/git sparse-checkout set checkpoints/q7-derived/c6-r7-next337162-children-stage
+2026-12-29T07:50:18.2646565Z ##[endgroup]
+2026-12-29T07:50:18.2647362Z ##[group]Checking out the ref
+2026-12-29T07:50:18.2650283Z [command]/usr/bin/git checkout --progress --force 2bb37794fccc0bc9ebe3a646fef8b279563220fe
+2026-12-29T07:50:18.6348957Z Note: switching to '2bb37794fccc0bc9ebe3a646fef8b279563220fe'.
+2026-12-29T07:50:18.6350063Z 
+2026-12-29T07:50:18.6350693Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T07:50:18.6352396Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T07:50:18.6353850Z state without impacting any branches by switching back to a branch.
+2026-12-29T07:50:18.6354660Z 
+2026-12-29T07:50:18.6355269Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T07:50:18.6357185Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T07:50:18.6358490Z 
+2026-12-29T07:50:18.6359084Z   git switch -c <new-branch-name>
+2026-12-29T07:50:18.6360118Z 
+2026-12-29T07:50:18.6360774Z Or undo this operation with:
+2026-12-29T07:50:18.6361606Z 
+2026-12-29T07:50:18.6362370Z   git switch -
+2026-12-29T07:50:18.6363042Z 
+2026-12-29T07:50:18.6364184Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T07:50:18.6365992Z 
+2026-12-29T07:50:18.6367072Z HEAD is now at 2bb3779 Stage two exact R7 midpoint337162 children only
+2026-12-29T07:50:18.6372838Z ##[endgroup]
+2026-12-29T07:50:18.6461202Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T07:50:18.6493255Z 2bb37794fccc0bc9ebe3a646fef8b279563220fe
+2026-12-29T07:50:18.6504900Z ##[group]Removing auth
+2026-12-29T07:50:18.6508861Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T07:50:18.6546097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T07:50:18.6852435Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T07:50:18.6880031Z http.https://github.com/.extraheader
+2026-12-29T07:50:18.6890101Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T07:50:18.6927501Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T07:50:18.7229630Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T07:50:18.7264904Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T07:50:18.7553396Z ##[endgroup]
+2026-12-29T07:50:18.7821434Z ##[group]Run set -euo pipefail
+2026-12-29T07:50:18.7823215Z [36;1mset -euo pipefail[0m
+2026-12-29T07:50:18.7824586Z [36;1m[[ "$SCOPE" == left || "$SCOPE" == right ]][0m
+2026-12-29T07:50:18.7826769Z [36;1mtest "$(git -C source rev-parse HEAD)" = 2bb37794fccc0bc9ebe3a646fef8b279563220fe[0m
+2026-12-29T07:50:18.7829683Z [36;1mpkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-children-official"[0m
+2026-12-29T07:50:18.7832558Z [36;1mmkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence"[0m
+2026-12-29T07:50:18.7838534Z [36;1m(cd "$pkg"; printf '%s  %s\n' afbe09ac11905e23749be35c1758717237a45da89a9904a417e8d307e63fff2f SHA256SUMS | sha256sum -c -; printf '%s  %s\n' fddb9a29c227113fdd2d99b79c55040b8c2b428cfb1be4562736863cc103978f run-r7-next337162-children.sh | sha256sum -c -; bash run-r7-next337162-children.sh --plan "$SCOPE")[0m
+2026-12-29T07:50:18.7847721Z [36;1msudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next337162-children.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence/full.log"[0m
+2026-12-29T07:50:18.7897911Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T07:50:18.7899553Z env:
+2026-12-29T07:50:18.7900483Z   SCOPE: left
+2026-12-29T07:50:18.7901453Z ##[endgroup]
+2026-12-29T07:50:18.8063059Z /home/runner/work/_temp/0ac7dccb-41ac-4451-894c-61d531b3c59f.sh: line 6: cd: /home/runner/work/snake_box/snake_box/source/checkpoints/q7-derived/c6-r7-next337162-children-official: No such file or directory
+2026-12-29T07:50:18.8081007Z ##[error]Process completed with exit code 1.
+2026-12-29T07:50:18.8186808Z ##[group]Run mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence"
+2026-12-29T07:50:18.8189048Z [36;1mmkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence"[0m
+2026-12-29T07:50:18.8191423Z [36;1mpython3 -I - "$RUNNER_TEMP/q7-c6-r7-next337162-children-evidence" "$SCOPE" <<'PY'[0m
+2026-12-29T07:50:18.8194011Z [36;1mimport pathlib,re,shutil,sys[0m
+2026-12-29T07:50:18.8196397Z [36;1mp=pathlib.Path(sys.argv[1]);log=p/'full.log';key={'left':'r7_next289968_root','right':'r7_next384335_root'}[sys.argv[2]][0m
+2026-12-29T07:50:18.8198794Z [36;1mif log.exists():[0m
+2026-12-29T07:50:18.8200808Z [36;1m    for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):[0m
+2026-12-29T07:50:18.8203278Z [36;1m        q=pathlib.Path(m[1])[0m
+2026-12-29T07:50:18.8204659Z [36;1m        for d in q.glob('run/result.*/'+key):[0m
+2026-12-29T07:50:18.8206444Z [36;1m            if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)[0m
+2026-12-29T07:50:18.8208147Z [36;1mPY[0m
+2026-12-29T07:50:18.8249122Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T07:50:18.8250609Z env:
+2026-12-29T07:50:18.8251457Z   SCOPE: left
+2026-12-29T07:50:18.8252617Z ##[endgroup]
+2026-12-29T07:50:18.8877486Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T07:50:18.8878766Z with:
+2026-12-29T07:50:18.8879835Z   name: q7-c6-r7-next337162-children-left-52476134834-1
+2026-12-29T07:50:18.8881617Z   path: /home/runner/work/_temp/q7-c6-r7-next337162-children-evidence
+2026-12-29T07:50:18.8883390Z   if-no-files-found: warn
+2026-12-29T07:50:18.8884454Z   compression-level: 6
+2026-12-29T07:50:18.8885433Z   overwrite: false
+2026-12-29T07:50:18.8886401Z   include-hidden-files: false
+2026-12-29T07:50:18.8887474Z ##[endgroup]
+2026-12-29T07:50:19.0728048Z (node:2457) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T07:50:19.0731384Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T07:50:19.0823043Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/q7-c6-r7-next337162-children-evidence. No artifacts will be uploaded.
+2026-12-29T07:50:19.1281199Z Post job cleanup.
+2026-12-29T07:50:19.2246947Z [command]/usr/bin/git version
+2026-12-29T07:50:19.2297038Z git version 2.56.1
+2026-12-29T07:50:19.2355980Z Temporarily overriding HOME='/home/runner/work/_temp/53cba7b8-7ffd-4c72-88f6-15998810e64e' before making global git config changes
+2026-12-29T07:50:19.2361142Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T07:50:19.2365550Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box/source
+2026-12-29T07:50:19.2454861Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T07:50:19.2498876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T07:50:19.2933100Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T07:50:19.2995635Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T07:50:19.3361785Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T07:50:19.3407821Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T07:50:19.3894922Z Cleaning up orphan processes
+2026-12-29T07:50:19.4525919Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
