@@ -58,7 +58,7 @@ for k in sorted(known-{'0'},key=len,reverse=True)+['0']:
 maps={}
 def collapse(k):
  if k in closed:
-  maps[k]={'closed':True,'reuse':g['recursive_seals'].get(k,g['baseline_overlay'])}
+  maps[k]={'closed':True,'reuse':'original-route/'+str(ev/(k+'.json')) if k=='42422441' else g['recursive_seals'].get(k,g['baseline_overlay'])}
   return
  if k not in known:
   maps[k]={'closed':False,'source_reference':'batch012347/graph.*.json' if k==donor else '../index.json','source':src[k]['source'],'ordered_chain':src[k]['ordered_chain'],'children':src[k]['children']}
@@ -67,6 +67,13 @@ def collapse(k):
  for j in kids(k):collapse(j)
 collapse('0')
 assert {k for k,v in maps.items() if v.get('closed')==False}==set(src)
-assert all(maps[k]['requires']==[k+'4' if k=='424224' else v]for k,v in zip(['0','4','42','424','4242','42422','424224'],['4','42','424','4242','42422','424224','4242244']))
+assert all(maps[k]['requires']==[v]for k,v in zip(['0','4','42','424','4242','42422','424224'],['4','42','424','4242','42422','424224','4242244']))
+for k in par['children'][1:]:maps[k]['receipt']='original-route/'+str(ev/(k+'.json'))
+maps['4242244']['receipt']='original-route/spine/actual-52592259683/reduction.json'
+for k in (donor,donor+'2'):
+ maps[k]={'accepted_reduction':False,'source_reference':'batch012347/graph.*.json','source':alt[k][1],'ordered_chain':alt[k][2],'children':alt[k][3],'requires':alt[k][3][:2]}
+for k in profile['sealedRoots']:collapse(k)
+for k in (donor+'1',donor+'21',donor+'22'):
+ maps[k]={'closed':False,'source_reference':'batch012347/graph.*.json','source':alt[k][1],'ordered_chain':alt[k][2],'children':alt[k][3]}
 print(json.dumps(dict(original=g['original'],target=g['original_target'],complete=False,root='0',nodes=maps,donor012347=dict(ordered_chain=alt[donor][2],sealed=profile['sealedRoots'],remainingWholeGroups=[donor+t for t in ['1','21','22']],requiredReductions=[donor,donor+'2'],sourceOnly=True),scope='Each open donor expands via the indicated immutable graph. Prior receipts retain their original evidence level. No inference of new kernel acceptance.'),indent=2))
 

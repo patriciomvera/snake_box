@@ -154,11 +154,12 @@
         "42422442",
         "42422443",
         "42422444"
-      ]
+      ],
+      "receipt": "original-route/spine/actual-52592259683/reduction.json"
     },
     "42422441": {
       "closed": true,
-      "reuse": "warm/closure.json"
+      "reuse": "original-route/children4/actual-52595907716/42422441.json"
     },
     "42422442": {
       "accepted_reduction": "da62d3ef07d908fe2fcacd14cdc318582bcdd06e256bd2fe8815070dbda51045",
@@ -170,7 +171,8 @@
       "requires": [
         "424224422",
         "424224423"
-      ]
+      ],
+      "receipt": "original-route/children4/actual-52595907716/42422442.json"
     },
     "424224421": {
       "closed": true,
@@ -189,7 +191,7 @@
       ]
     },
     "424224423": {
-      "closed": false,
+      "accepted_reduction": false,
       "source_reference": "batch012347/graph.*.json",
       "source": "825c60f0a6d3792bb8f67b2a9269b283082abcf8fdb491a076320ba8576d9c2d",
       "ordered_chain": "a9f6834c5af6dc9141d17b13f04694ec5f17c5e8572eae93ab6add68ac7c7337",
@@ -198,6 +200,10 @@
         "4242244232",
         "4242244233",
         "4242244234"
+      ],
+      "requires": [
+        "4242244231",
+        "4242244232"
       ]
     },
     "42422443": {
@@ -211,7 +217,8 @@
         "424224431",
         "424224432",
         "424224433"
-      ]
+      ],
+      "receipt": "original-route/children4/actual-52595907716/42422443.json"
     },
     "424224431": {
       "closed": false,
@@ -258,7 +265,8 @@
       "requires": [
         "424224441",
         "424224442"
-      ]
+      ],
+      "receipt": "original-route/children4/actual-52595907716/42422444.json"
     },
     "424224441": {
       "closed": false,
@@ -282,6 +290,74 @@
         "4242244422",
         "4242244423",
         "4242244424"
+      ]
+    },
+    "4242244232": {
+      "accepted_reduction": false,
+      "source_reference": "batch012347/graph.*.json",
+      "source": "57babbceb12b507c272e5ebd913d67e558aa83d9f5ff14e77fc6c39e50218f81",
+      "ordered_chain": "b2989bf0cfcf61d0a424d90926367ab23912addad990b63ce68fb88da6163a25",
+      "children": [
+        "42422442321",
+        "42422442322",
+        "42422442323",
+        "42422442324"
+      ],
+      "requires": [
+        "42422442321",
+        "42422442322"
+      ]
+    },
+    "4242244233": {
+      "closed": true,
+      "reuse": "indexed/424224-plan/012347/actions/4242244233/52436217592/seal.json"
+    },
+    "4242244234": {
+      "closed": true,
+      "reuse": "indexed/424224-plan/012347/actions/4242244234-parent/52433017188/seal.json"
+    },
+    "42422442323": {
+      "closed": true,
+      "reuse": "indexed/424224-plan/012347/actions/4242244232/pair23/52547402551/seal.json"
+    },
+    "42422442324": {
+      "closed": true,
+      "reuse": "indexed/424224-plan/012347/actions/4242244232/sibling24/52574078735/seal.json"
+    },
+    "4242244231": {
+      "closed": false,
+      "source_reference": "batch012347/graph.*.json",
+      "source": "352096381d9305ee49bc7aeb7ce3cfd298cd6ca288a029c91bfdaf167a9b271b",
+      "ordered_chain": "03bcc7eb1ca8be8d5aa76a0d5e2b103100bc1e1190a4a4b9b0810e00e6476cdb",
+      "children": [
+        "42422442311",
+        "42422442312",
+        "42422442313",
+        "42422442314"
+      ]
+    },
+    "42422442321": {
+      "closed": false,
+      "source_reference": "batch012347/graph.*.json",
+      "source": "ecc782d6f48cc25067fbe0491e1540a6ea697de138a402523b27e7ff978bc967",
+      "ordered_chain": "c82d28d9161ca4b05cae77472f78c56db8b320761de3aab82e47a01f2dfcdc76",
+      "children": [
+        "424224423211",
+        "424224423212",
+        "424224423213",
+        "424224423214"
+      ]
+    },
+    "42422442322": {
+      "closed": false,
+      "source_reference": "batch012347/graph.*.json",
+      "source": "1aa50f80e4ba4918bcee77cea505e3db10d47b6d9555ceac57cdd1dad6f251db",
+      "ordered_chain": "598f97aaf9770f851705694b563a8711fd69be926a096d3096fd85f60a1b71f8",
+      "children": [
+        "424224423221",
+        "424224423222",
+        "424224423223",
+        "424224423224"
       ]
     }
   },
