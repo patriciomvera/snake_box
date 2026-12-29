@@ -508,6 +508,7 @@ theorem splice4 {f : Nat → Bool} {depth n : Nat} {s : Store4} (hs : Good4 f s)
     rcases hd with ⟨i, v⟩
     simp only [fits4, Bool.and_eq_true, beq_iff_eq] at ok
     apply put4_sound depth (ih ok.2) i
+    simp only [beq_iff_eq]
     rw [← ok.1]
     exact r i
 

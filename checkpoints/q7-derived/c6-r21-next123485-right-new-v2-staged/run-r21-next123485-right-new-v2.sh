@@ -3,10 +3,10 @@
 set -euo pipefail
 umask 077
 pkg="$(cd "$(dirname "$0")" && pwd)"
-mode="${1:?--plan|--verify-only|--run}";grp="${2:?new|inherited}"
+mode="${1:?--plan|--verify-only|--run}";grp="${2:?new}"
 test "$#" = 2
 case "$mode" in --plan|--verify-only|--run) ;; *) exit 64;; esac
-case "$grp" in new) keys=(r21_next123485_right_new);; inherited) keys=(r21_next123485_right_inherited_range_root);; *) exit 64;; esac
+case "$grp" in new) keys=(r21_next123485_right_new);; *) exit 64;; esac
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
 python3 -I - "$pkg" "${keys[0]}" <<'PYPLAN'
 import pathlib,json,sys,hashlib,re
@@ -23,7 +23,7 @@ v=json.loads((q/'verdict.json').read_bytes());assert sha((q/'verdict.json').read
 assert v['verdict']=='accepted' and v['ok'] and len(v['hypotheses'])==2 and 'OMA guard: ok' in v['log'] and 'Client exit 0' in (q/'check.log').read_text()
 axes=re.findall(r'depends on axioms: \[([^\]]*)\]',v['log']);assert axes and all(set(x.strip()for x in z.split(',')if x.strip())<={'propext','Classical.choice','Quot.sound'}for z in axes)
 assert json.loads((q/'tests/lineage.json').read_bytes())['rev']=='26b4f6bc54ca49aa93a9f51111849daac01d9519'
-assert c['sha256']==L[key]['sha256'] and c['sha256'] in ['35c0f46b4a4635979f3bb71b114410ff4ecfc96c225a25934eb51cbd48d85b39','5c9f9df2957d3be75c4af9724151132c1a4539b854be690a5d065caa6a50568a'] and sha((p/c['file']).read_bytes())==c['sha256'] and (p/c['file']).stat().st_size<=524288
+assert c['sha256']==L[key]['sha256'] and c['sha256'] in ['189be64b0ceb73d1d2098571c5058a60754e56699b2215bf5855e628ca3a1842','5c9f9df2957d3be75c4af9724151132c1a4539b854be690a5d065caa6a50568a'] and sha((p/c['file']).read_bytes())==c['sha256'] and (p/c['file']).stat().st_size<=524288
 for i,x in enumerate(c['inputs']):
  b=(p/x).read_bytes();assert sha(b)==P[x]
  if i:assert ('import OMAReductions.R_'+pathlib.Path(c['inputs'][i-1]).stem.replace('.','_')+'\n').encode()in b
