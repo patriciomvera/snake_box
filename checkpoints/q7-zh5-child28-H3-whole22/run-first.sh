@@ -11,7 +11,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 export OMA_FC="$run/FC" OMA_LINT_BASE=26b4f6bc54ca49aa93a9f51111849daac01d9519
 unset LEAN_PATH LEAN_SRC_PATH OMA_LINT_BASE_FILES OMA_CHECK OMA_CHECK_GIT_SOURCE OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_PREVIEW_KEY MATHLIB_CACHE_GET_URL MATHLIB_CACHE_FROM
 (cd "$pkg";sha256sum --quiet -c SHA256SUMS)
-echo '1c50133b990d67548240bc97cf9a230e2c59854f2cea2c4ca6fece954c309125  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
+echo '439f4f772d550a3bfaa4005fcfb804a0986fc5b2fa193498b6655fb6c958a60e  '"$pkg/PILOT-SCOPE.json" |sha256sum -c -
 test "$(git -C "$oma" rev-parse HEAD)" = "$OMA_LINT_BASE"
 test -z "$(git -C "$oma" status --porcelain)"
 while read -r blob checksum name;do
@@ -23,7 +23,7 @@ python3 - "$pkg" "$run/keys.txt" <<'PY'
 import pathlib,json,sys,hashlib
 p,o=map(pathlib.Path,sys.argv[1:])
 m=json.loads((p/"PILOT-SCOPE.json").read_bytes());c=json.loads((p/"cases.json").read_bytes())
-ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H2_R1_H3","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H1_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H1_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H1_R1_H2"]
+ks=["ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H2_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H2_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H2_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H3_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H3_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H3_R1_H2","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H4_R1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H4_R1_H1","ib_zh5_H1_R1_H2_R1_H4_R1_H4_R1_H4_R1_H4_R1_H3_R1_H3_R1_H4_R1_H4_R1_H2"]
 assert list(c)==ks==m["selector"] and c==m["cases"]
 for i,k in enumerate(ks):
     x=c[k]
