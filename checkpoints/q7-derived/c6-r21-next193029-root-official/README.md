@@ -1,0 +1,1 @@
+Exact R21 midpoint193029 for next 92,633 archived operations indices92634..185266. This source verifies only the genuine midpoint bridge, not both children. Prior first92,633 actual seal78fbc1c1. No Lean execution.
