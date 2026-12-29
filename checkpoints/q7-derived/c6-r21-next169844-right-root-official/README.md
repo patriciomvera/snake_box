@@ -1,0 +1,1 @@
+Exact seven-node right transition under accepted R21 midpoint169844, 23,158 archived rows169845–193028 once, 9449 inherited+584 new. Actual accepted carry codec, root-only dormant. No terminal execution.
