@@ -5682,5 +5682,7 @@ theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2
   have hk2 : 0 < k/2 := by
     by_contra he
     have t : k=0 ∨ k=1 := by omega
-    rcases t with rfl|rfl <;> simp_all
+    rcases t with rfl | rfl
+    · exact Bool.noConfusion (hk.symm.trans h0)
+    · exact Bool.noConfusion (hk.symm.trans h1)
   exact ⟨k,hk,(agree (k/2) hk2).trans hv⟩
