@@ -1,0 +1,68 @@
+name: Q7 U20a25 fifth transition four exact final map leaves
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u25-fifth-final-maps-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  maps:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [map1, map2, map3, map4]
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 29b11a041808dadf7b67d0f0842b5e63a5fdeb86
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify all nine exact packet and ten genuine root receipts"
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 29b11a041808dadf7b67d0f0842b5e63a5fdeb86
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage
+          printf '%s  %s\n' d95cb4b397d1c23d2a2f112f8a998260cb78ec30273720ea5b5e22af9de48933 SHA256SUMS | sha256sum -c -
+          bash run-final-map.sh --plan "$SCOPE"
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = 29b11a041808dadf7b67d0f0842b5e63a5fdeb86
+          cd rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage
+          bash run-final-map.sh --run "$SCOPE"
+      - name: Preserve exact raw prefix or full root chain
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u25-fifth-balanced-maps-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/*.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/check.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u25-fifth-balanced-maps-${{ matrix.group }}/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage/CHAIN-PINS.json
+            rep-pack/checkpoints/q7-derived/U20a25-new-certified-roots-cnf-v1/indexed-bank-fifth-final-map-stage/SELECTORS.json
