@@ -1,0 +1,450 @@
+{
+  "format": "Q7 archived deterministic shared catalogue handoff v1",
+  "status": "source-only mathematical roundtrip; conditional parent independent acceptance, preflight/lint/official checker pending",
+  "archive_sha256": "24e9917b49a7f236d65de3c2594bc690f15eead06443b9430b309ed5eb7bc7e4",
+  "checker_rev": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "supersedes_no_accepted_source": true,
+  "old_job_dedup": {
+    "quarter_run": 52381496315,
+    "accepted_legacy_lower2_indices": [
+      19,
+      20,
+      80,
+      81
+    ],
+    "accepted_legacy_upper1_packet": 96,
+    "new_scopes_disjoint": true
+  },
+  "records": [
+    {
+      "group": "G33_lower_2_left_residual",
+      "root_key": "g33v6_leftres_00",
+      "root_source_sha256": "73e08a8aefb5f14943ba551573b2d475044a096fbc11a8351be6e4f51aa8c517",
+      "root_source_bytes": 133824,
+      "exact_archive_packets": [
+        84,
+        85,
+        86,
+        87
+      ],
+      "exact_archive_ops": 49540,
+      "exact_pivots": 3,
+      "old_source_bytes": 784851,
+      "new_source_bytes": 1649881,
+      "new_source_targets": 23,
+      "largest_source_bytes": 269216,
+      "shared_catalogue_distinct_masks": 5186,
+      "shared_bank_rows": 13651,
+      "catalogue_sha256": "e15e9bc45f37928ea4af1cca6d2a6a8c37fc2fa48b4b3be8218fd863450ee4f6",
+      "all_archive_streams_exact": true
+    },
+    {
+      "group": "G33_upper_1_left_residual",
+      "root_key": "g33v6_leftres_01",
+      "root_source_sha256": "6ee3495255aa4eded2f7f1da8f8e53a5c38a19b4f37940dab6bfa7b498a3b154",
+      "root_source_bytes": 145623,
+      "exact_archive_packets": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "exact_archive_ops": 49543,
+      "exact_pivots": 3,
+      "old_source_bytes": 819294,
+      "new_source_bytes": 1717314,
+      "new_source_targets": 23,
+      "largest_source_bytes": 277719,
+      "shared_catalogue_distinct_masks": 5490,
+      "shared_bank_rows": 14788,
+      "catalogue_sha256": "6f808c56be2834d9ac487bc89db96ae6f43a8581bb92bc61908813a3366b4819",
+      "all_archive_streams_exact": true
+    }
+  ],
+  "packet_audit": [
+    {
+      "archive_index": 84,
+      "roundtrip": {
+        "ops": 12385,
+        "token_count": 25390,
+        "token_sha256": "ea415f7e5ff04bf0bb5586b154379d7449e576de6fa1ac6ccd1521d5780b216a",
+        "output_sha256": "e120e8431981b5ae67361f3c05bdf92eef6ac143a211439ef3386e263d3ec7b9",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12385,
+        "blocks": 21,
+        "seed_count": 1271,
+        "new_outputs": 124,
+        "inherited_outputs": 4373,
+        "max_slot": 1271,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "source_sha256": "97dc8bcf5e3a10aef3fd232caceca2be657b26de312f1e907b0e491d5d9394c1",
+          "bytes": 20890
+        },
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+          "source_sha256": "e82aa4f5a6f2f37cf34994bb8e6faefc124a1cb44e1bb1582899f156bd059f68",
+          "bytes": 3862
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+          "source_sha256": "012de751ea1bed1ebbe66010102eee5f5690074a8b48a7199e24cde1a720561a",
+          "bytes": 23113
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+          "source_sha256": "a0e2746b95183952836697e504c86c32c9cf9510182036407eceedf6fca813fe",
+          "bytes": 23305
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+          "source_sha256": "4a99c6f094197172f0ebff737d8a38f67b9c6d85071c259d031a303d44a6b30e",
+          "bytes": 23305
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+          "source_sha256": "581f6d275d952231001a05eaf4ec772d31a016b630a2a692ee02e80f0951651d",
+          "bytes": 22077
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "source_sha256": "92ed189067a939d1dbd0009b8ef1f376a47bca6468438aa66d9f532841da4d73",
+          "bytes": 264620
+        }
+      ]
+    },
+    {
+      "archive_index": 85,
+      "roundtrip": {
+        "ops": 12386,
+        "token_count": 25314,
+        "token_sha256": "f0ab78c1781e27a1fd736046ed63b3ed321311c2c01d3d871e9c4426b1eabffd",
+        "output_sha256": "ddad591b5cf9e5babfd36bc7c808ca0acaa2ddfc90a100a6595b1fa47b81c15d",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12386,
+        "blocks": 21,
+        "seed_count": 1175,
+        "new_outputs": 138,
+        "inherited_outputs": 4416,
+        "max_slot": 1175,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+          "source_sha256": "f015d315c1db19670fb39e43651e1b3945b34ee6d7a1a9286bedfdfa0743e7f8",
+          "bytes": 21942
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+          "source_sha256": "ac10bb4eddfb68efa3118bf733f3c703f587a9c9db792c81b156c0f535a10323",
+          "bytes": 68301
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+          "source_sha256": "26ff87c96cd65e37db89b34744a6d52432c19b8820b5b82e1e673704887e7f14",
+          "bytes": 260788
+        }
+      ]
+    },
+    {
+      "archive_index": 86,
+      "roundtrip": {
+        "ops": 12384,
+        "token_count": 25558,
+        "token_sha256": "67b78e83f5d39bb0f94638d45c47c8a11163c0bb9396355ba9e120ac71d69975",
+        "output_sha256": "85c06edd43bbe450201c61bbb7a8c6285f0af355ada1d32af1ccdad0b08ffb06",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12384,
+        "blocks": 21,
+        "seed_count": 1145,
+        "new_outputs": 419,
+        "inherited_outputs": 4181,
+        "max_slot": 1145,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+          "source_sha256": "070a38985c8d0c08bf300ea8b18f09294e3a610d952f55b09b86c3979a228e8a",
+          "bytes": 22131
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+          "source_sha256": "60462cea52b8b4e68f46163b389e1bb2878cf54b5fadef22f3e8fa588503882e",
+          "bytes": 68310
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+          "source_sha256": "97ccc76b8a9ff8c6d6ad2146e1c91da06e2af5b51e1d2d43b0a81216565d11f0",
+          "bytes": 269216
+        }
+      ]
+    },
+    {
+      "archive_index": 87,
+      "roundtrip": {
+        "ops": 12385,
+        "token_count": 25267,
+        "token_sha256": "f410671aa27e83d19cc143ef881be2cc19cdf771f84969efd9f682172979d4f2",
+        "output_sha256": "bbabbf50464c891015f21cad5ff31f58cec9ac960c93fca53910a3b92b206dfe",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12385,
+        "blocks": 21,
+        "seed_count": 1167,
+        "new_outputs": 114,
+        "inherited_outputs": 4534,
+        "max_slot": 1168,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+          "source_sha256": "7f7ad863a6e3c1faad8accbaa39a99e9e707abc160eefd65744f68171efffdb4",
+          "bytes": 22297
+        },
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+          "source_sha256": "effcd08f279ceecf39ff27db0fd2dc88aee4f4a398b9f649cf3d20f262e1caa4",
+          "bytes": 5438
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+          "source_sha256": "dcd60d50d2bdeb4ac5a25729f5dbccdc24220552176ef7a0704a32283f13cd55",
+          "bytes": 24621
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+          "source_sha256": "5d1d453ecde156298c81a1dda4b5a4c79c4a6632f5fcb7ed7cc01f5f7e1ebbbe",
+          "bytes": 24813
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.lean",
+          "source_sha256": "fa39e5b91a8b204a8a763229a12b6f658627e43ec4edad8dbe82bb3f939a9050",
+          "bytes": 24813
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.lean",
+          "source_sha256": "b4e53c0a8bdad38282c30b86fd2e56eeb862af0536478c568e926332303e3c61",
+          "bytes": 21147
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+          "source_sha256": "10a154cab7f40a8f33609b4946b3146567dfef2250d177edfb69004d62dfbbac",
+          "bytes": 255255
+        }
+      ]
+    },
+    {
+      "archive_index": 100,
+      "roundtrip": {
+        "ops": 12385,
+        "token_count": 25308,
+        "token_sha256": "0be70d66d815c83f0d078cd3fece88a2552609d60e25c77a854f6379225cbe0a",
+        "output_sha256": "0acd49e4c90671a20e5f7a18da8ec12c3f1f9985802f87cc255166bc18c849f2",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12385,
+        "blocks": 21,
+        "seed_count": 1558,
+        "new_outputs": 181,
+        "inherited_outputs": 4714,
+        "max_slot": 1558,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "source_sha256": "dc7104a918285fad63f9140436abb46dffaaf317ab5d73e3b17ca70b9116253a",
+          "bytes": 23327
+        },
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+          "source_sha256": "05e430f9a6fb96b595a460cb91ca4d6b1c24f764391c6750c61b64125193ffe6",
+          "bytes": 5418
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+          "source_sha256": "f5a05dd24cc504de23d8b903e10d2f9cde343abe2990274744a1f96a24b08358",
+          "bytes": 25963
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+          "source_sha256": "f21636ddb63ff9593ac23f9097f8a057954bd9f78b78ef33cb486f16262d3faa",
+          "bytes": 26150
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+          "source_sha256": "f0a6d5797ff93e9c36dc9b81e9fd7a869a1a29bd5944d9f519ee01206e14cd65",
+          "bytes": 26150
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+          "source_sha256": "776bb84481c7c7c96bc616416234d72cca6551efb78bef99b7344000c3b9d5b8",
+          "bytes": 22466
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "source_sha256": "40829d4878df3def6bd19c3f4be330c971f77693505c16086595a47e848311cf",
+          "bytes": 275562
+        }
+      ]
+    },
+    {
+      "archive_index": 101,
+      "roundtrip": {
+        "ops": 12386,
+        "token_count": 25380,
+        "token_sha256": "9df80170af1e6a2f774bbcce37c32d119039b44af32148e79b10ae1bf81473cf",
+        "output_sha256": "3b83e0b7e5a3bc871e5c9742a0139ae01ff66acb1c66996f91eb840e0b550385",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12386,
+        "blocks": 21,
+        "seed_count": 1344,
+        "new_outputs": 263,
+        "inherited_outputs": 4682,
+        "max_slot": 1344,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+          "source_sha256": "ae988eaacab3f769c5114a5a6ca49a7eee364c5617d2c20bb84c9ad65da41bc1",
+          "bytes": 23575
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+          "source_sha256": "f750997ae416890c3950361255c81fda538f70b2f1b44123bd3db71c98f0d312",
+          "bytes": 73796
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+          "source_sha256": "f708b965e3a6b17a5eeb9498d4371009673926c762b77d61ae8b231331f7fe9f",
+          "bytes": 277719
+        }
+      ]
+    },
+    {
+      "archive_index": 102,
+      "roundtrip": {
+        "ops": 12394,
+        "token_count": 25278,
+        "token_sha256": "b6f92d8b144e8584bff6db93fd3ac188e7c493acbb8e58ffa3b186e70ffa1d75",
+        "output_sha256": "c2b16e82b91c0e9771d7bb18500480c0e9a9741e27987557fd4536a685850f1e",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12394,
+        "blocks": 21,
+        "seed_count": 1243,
+        "new_outputs": 105,
+        "inherited_outputs": 4843,
+        "max_slot": 1244,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+          "source_sha256": "64ce2492216478c49789247d512e584c15d414e887638e845ebf6a289cd6fc3e",
+          "bytes": 23554
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+          "source_sha256": "bb727f493459ec241d748afbe5a3b50916353581797918048778332f44350ec9",
+          "bytes": 73781
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+          "source_sha256": "ea28bc60fbcc205d8936cb370f933ed136393f3c025a818a4d42b2ba02c7ce8a",
+          "bytes": 266216
+        }
+      ]
+    },
+    {
+      "archive_index": 103,
+      "roundtrip": {
+        "ops": 12378,
+        "token_count": 25215,
+        "token_sha256": "8a8d4e74f50e47dbac4220815945f261adddf79a9b184ede25b2e73cc773e8e4",
+        "output_sha256": "b7630bc3e719269707ada7361fa6db57eb01ef2e094efe1804a8afc2b120ade5",
+        "all_outputs_equal": true,
+        "all_tokens_same_order": true
+      },
+      "summary": {
+        "exact_ops": 12378,
+        "blocks": 21,
+        "seed_count": 1224,
+        "new_outputs": 51,
+        "inherited_outputs": 4677,
+        "max_slot": 1226,
+        "depth": 6,
+        "all_actual_block_masks_exact": true
+      },
+      "records": [
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+          "source_sha256": "fe1ddb3e0a7ddf18b76bcee85f96efc575b89a1c7a7d9a97e34c30de44f5c65c",
+          "bytes": 22627
+        },
+        {
+          "file": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+          "source_sha256": "81dc1b8bce39ffce6e659c722ea4660227a94bdbc8fe846d8d3851ae9ed8e28b",
+          "bytes": 5438
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+          "source_sha256": "6c648a8b2ef832d48d6d24bfe861875e1cdde3b19390213cdf42b9f6ea1f767c",
+          "bytes": 24621
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+          "source_sha256": "b640bf801b6dc3d06a3fb67cea06a95f339e12607d9f2b2c5c80f291edec6ac9",
+          "bytes": 24813
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.lean",
+          "source_sha256": "2cb9363817c35d83145742e4d67a70057d24b547c275b8029c345ee59f2b114e",
+          "bytes": 24813
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.lean",
+          "source_sha256": "a049753121bcc3fc11b81b5124be810a800ac566c2565874d7dd88877f8aca89",
+          "bytes": 22369
+        },
+        {
+          "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+          "source_sha256": "e49255e0d5afc4aad2babfadea9806174f8278a53743b52b7fcfab3a528f93a7",
+          "bytes": 254345
+        }
+      ]
+    }
+  ]
+}
