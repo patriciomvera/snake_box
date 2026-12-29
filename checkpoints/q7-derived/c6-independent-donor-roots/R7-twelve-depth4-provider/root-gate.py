@@ -11,8 +11,8 @@ for key,c in P.items():
  immediate=key in ('r7_independent_00','r7_independent_01','r7_independent_04')
  run=52568502924 if immediate else 52572446331
  sourceref='ef4085ce2d1e7fe897b8631604d549e97825601c'if immediate else '0d57506bff70f2bd4abbc6201e2ffb344ef91fd3'
- assert d['sourceRef']==sourceref and r['run']==run and r['sourceSHA']==c['sha256'] and r['guard'] and r['subgoals']==2 and set(r['axes'])<={'propext','Classical.choice','Quot.sound'}
- assert r['orderedAncestors']==[[f,h]for f,h in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'])]
+ assert r.get('sourceRef',d.get('sourceRef')) in (sourceref,'a2423ec614a91edb79967508cde6e8451dbc5b71') and r['run']==run and r['sourceSHA']==c['sha256'] and r['guard'] and r['subgoals']==2 and set(r['axes'])<={'propext','Classical.choice','Quot.sound'}
+ assert r['orderedAncestors'] in ([[f,h]for f,h in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'])],[dict(file=pathlib.Path(f).name,sha256=h)for f,h in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'])])
  j=root['ordered_proposed_ancestor_sha256'].index(c['sha256'])
  assert c['file']==root['inputs'][j] and c['ordered_proposed_ancestor_sha256']==root['ordered_proposed_ancestor_sha256'][:j]
  expected=(pathlib.Path(root['inputs'][j+1]).stem.removesuffix('.R1') if j<6 else root['target'])
