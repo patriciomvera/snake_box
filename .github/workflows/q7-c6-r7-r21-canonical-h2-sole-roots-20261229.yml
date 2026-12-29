@@ -1,0 +1,68 @@
+name: Q7 C6 R7 R21 canonical H2 two genuine sole roots ONLY
+on:
+  push:
+    branches: [checkpoint/c6-r7-r21-canonical-h2-sole-roots-20261229]
+    paths: [".github/workflows/q7-c6-r7-r21-canonical-h2-sole-roots-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  roots:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lane: 7
+            group: r7_canonical_h2_root
+            manifest: bab0000872a9c42cf7dd04b69025b6855c0038ca3e2343e0ac87572ee38c6758
+          - lane: 21
+            group: r21_canonical_h2_root
+            manifest: 4b124dceba0c8873dd2b0b946e36f23b41afaa6cae84477489b762cd526a4512
+    name: ${{ matrix.group }}
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable sole source and receipts
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: 37fd6ad1edfbdbc3b65b88caa11c06132e8bbab7
+          path: pack
+          sparse-checkout: checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready
+          fetch-depth: 1
+          persist-credentials: false
+      - name: PLAN_ONLY exact 24 ordered sources and 21 actual ancestor receipts, 3 inherited sources only
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          test "$(git -C pack rev-parse HEAD)" = 37fd6ad1edfbdbc3b65b88caa11c06132e8bbab7
+          cd pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready
+          printf '%s  %s\n' ${{ matrix.manifest }} SHA256SUMS | sha256sum -c -
+          bash run-root.sh --plan "$SCOPE"
+      - name: Run official checker for exact sole canonical H2 after PLAN
+        shell: bash
+        timeout-minutes: 110
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          test "$(git -C pack rev-parse HEAD)" = 37fd6ad1edfbdbc3b65b88caa11c06132e8bbab7
+          cd pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready
+          printf '%s  %s\n' ${{ matrix.manifest }} SHA256SUMS | sha256sum -c -
+          bash run-root.sh --run "$SCOPE"
+      - name: Preserve sole exact raw receipt or failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-c6-canonical-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/q7-c6-canonical-${{ matrix.group }}/receipts
+            pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready/SHA256SUMS
+            pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready/cases.json
+            pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready/SOURCE-AUDIT.json
+            pack/checkpoints/q7-derived/c6-r${{ matrix.lane }}-canonical-h2-root-ready/FRONTIER-PINS.json
