@@ -1,0 +1,108 @@
+{
+  "status": "PROVIDER_JOB_TIMEOUT_NO_TERMINAL_VERDICT_OR_GUARD",
+  "providerJob": {
+    "kind": "job",
+    "id": "6b340b3362d8b2d468cd7388",
+    "namespace": "MrPatoVera",
+    "url": "https://huggingface.co/jobs/MrPatoVera/6b340b3362d8b2d468cd7388",
+    "createdAt": "2026-12-29T19:34:11.907Z",
+    "finishedAt": "2026-12-29T20:19:12.492Z",
+    "dockerImage": "python:3.12-bookworm",
+    "command": [
+      "/bin/bash",
+      "-lc",
+      "set -euo pipefail; apt-get update -qq; apt-get install -y -qq git curl ca-certificates zstd jq unzip time gh xz-utils; test -x /usr/bin/time; curl --proto '=https' -fsSL --retry 4 https://raw.githubusercontent.com/patriciomvera/snake_box/a68278d6a83885bcd728de3439bc3b36f0258e3f/checkpoints/q7-derived/c6-independent-donor-roots/R7-final-map-parentheses-v3/provider048-hf-sole/bootstrap.py -o /tmp/r7-p048-bootstrap.py; echo '3778b32bb6bbd252fe8f651736ed51736a5ec1d2b5504915c8cda1012f597d76  /tmp/r7-p048-bootstrap.py' | sha256sum -c -; python3 -I /tmp/r7-p048-bootstrap.py a68278d6a83885bcd728de3439bc3b36f0258e3f --run"
+    ],
+    "arguments": [],
+    "environmentVariableNames": [],
+    "secretNames": [],
+    "flavor": "cpu-upgrade",
+    "arch": "amd64",
+    "status": {
+      "stage": "ERROR",
+      "message": "Job timeout"
+    },
+    "owner": "MrPatoVera",
+    "createdBy": "MrPatoVera",
+    "labels": {
+      "project": "q7",
+      "scope": "r7-p048-37-resource-change",
+      "group": "r7_p048_37",
+      "pin": "a68278d6"
+    },
+    "timeoutSeconds": 2700,
+    "schedulingTimeoutSeconds": 600
+  },
+  "rawLogBlob": "e59f4f11a1cb3e12fc3f3ae84b98a33c36c1bab0",
+  "logsReturned": 515,
+  "logsTruncated": true,
+  "sourceSHA": "57d0d9b2dca2acaa8686c7ddf29cd8f998d7ec7213aaae1cdaddf1e3ff85d365",
+  "sourceRef": "c6deb212e8849fb90db3a09ea9c441ae91958e65",
+  "sourceTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1",
+  "file": "proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.lean",
+  "orderedProposedAncestors": [
+    {
+      "path": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+      "sha256": "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "parents/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+      "sha256": "885ba34e164f7fe02199a56efd898d9da7ac1a4237612a6ec7c076bae121a7cc",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "sha256": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.lean",
+      "sha256": "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.lean",
+      "sha256": "f40d712c00725411804c8dc765d1b4c3a03e35d0cec9fa577d8fe9c378656240",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.lean",
+      "sha256": "4641a1bb3f60634fbdeb841bdbbddf4ca5c795849e4b670eb03ebe5de4462bf8",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+      "sha256": "140212aeebaee733a622c5d06220e395164c72dbed0b3aeb74d2d38550f276c4",
+      "ref": "a2423ec614a91edb79967508cde6e8451dbc5b71"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "sha256": "f63ee7cc0fd6dd803459e9cbc88aa68bdc323bf588764258d85ee0ab8e414fde",
+      "ref": "THIS_SOURCE_COHORT"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+      "sha256": "4ba58227091bb7bec1341a046c7bc045a3cbf6485e371ad042e7bd2038ad4f8a",
+      "ref": "THIS_SOURCE_COHORT"
+    },
+    {
+      "path": "reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+      "sha256": "dcd5d03495bc4b9278ddba17d047991eaee26f090cffdb6e3f27bae05cfe0ff7",
+      "ref": "THIS_SOURCE_COHORT"
+    }
+  ],
+  "packageRef": "a68278d6a83885bcd728de3439bc3b36f0258e3f",
+  "packageSHA256": "c0e32906eca3040d27fd080a8b2bf57d5c4e56432115077ae9db180313ec13fd",
+  "officialChecker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "officialBegin": "2026-12-29T19:50:56Z",
+  "jobWallSeconds": 2700.585,
+  "checkerElapsedUpperSeconds": 1696.492,
+  "terminalRawAbsent": true,
+  "guardAbsent": true,
+  "verdictAbsent": true,
+  "metricsAbsent": true,
+  "scope": "same v3 source, HF32 resource change; provider timeout before checker 30min; no inferred kernel OOM",
+  "priorStrict36Untouched": true,
+  "originalCredit": 0
+}
