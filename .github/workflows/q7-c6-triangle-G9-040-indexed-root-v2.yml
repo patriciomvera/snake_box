@@ -1,0 +1,34 @@
+name: Q7 C6 G9 040 v2 indexed root
+on:
+  push:
+    branches: [checkpoint/q7-c6-triangle-whole-next]
+    paths: ['.github/workflows/q7-c6-triangle-G9-040-indexed-root-v2.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: fa3b71f20a3d2684cd595f64ed5e53775b2a773c
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G9-040-root-ready
+          sparse-checkout-cone-mode: true
+      - name: Exact source and authentic compiled ancestor chain
+        run: |
+          cd 'checkpoints/q7-derived/c6-triangle-whole/G9-040-root-ready'
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = d1cbb6ab19380f44d03a3d4580066b9a30cfc391d15c8a212014b42d2270637d
+          test "$(sha256sum run-common-parent.sh | cut -d' ' -f1)" = d85ef10aae6e09158f5607c4f833eaaedb80814bd1e87fecf1c067e1826dbdbc
+          python3 -I verify-actual.py .
+          bash run-common-parent.sh --plan g9_040_indexed_root
+      - name: Exact unchanged official indexed reduction checker
+        run: bash 'checkpoints/q7-derived/c6-triangle-whole/G9-040-root-ready/run-common-parent.sh' --run g9_040_indexed_root
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q7-c6-g9-040-indexed-root-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/q7-c6-half.*/run/result.*/g9_040_indexed_root/
+          if-no-files-found: warn
+          retention-days: 90
