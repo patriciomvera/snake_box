@@ -1,7 +1,7 @@
 {
  "schema": "c5_h2_h1.closure_checklist.v1",
  "generated_at_clt": "2026-12-29 17:13:36 CLT (UTC-3)",
- "snapshot_branch_head": "c1cad34c343d55d92c7bb6f5591f7541220e14c4",
+ "snapshot_branch_head": "13c1325fad71cc5c3de0943821f6cfd5dc3e759b",
  "credit_checker_pin": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
  "lean_toolchain": "leanprover/lean4:v4.33.1",
  "closed": false,
@@ -27,7 +27,7 @@
    ],
    "receipt_ref": "422535600d68a9d8467ed22ace3400f0bfe71aa8:checkpoints/juanito-c5-c7/c5_h2_h1/receipts/root_R1/"
   },
-  "credited_known": 2053,
+  "credited_known": 2081,
   "known_total_excluding_unknown_H4": 6214,
   "note": "Totals for P1221 and P1231 pure refutations are unknown, so no exact overall total exists.",
   "children": [
@@ -474,9 +474,9 @@
     "label": "C5.H2.H1.R1.H3 (ZH5)",
     "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3",
     "status": "in progress",
-    "credited": 1725,
+    "credited": 1753,
     "total": 3461,
-    "missing": 1736,
+    "missing": 1708,
     "root": {
      "tag": "zh5_R1",
      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1",
@@ -521,50 +521,22 @@
      {
       "label": "ZH5.R1.H2",
       "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2",
-      "status": "in progress",
-      "credited": 913,
+      "status": "closed",
+      "credited": 941,
       "total": 941,
-      "package_credited": 911,
+      "package_credited": 939,
       "package_total": 939,
       "by": {
-       "ours": 776,
+       "ours": 804,
        "kai": 137
       },
-      "preliminary_ref": "checkpoints/juanito-c5-c7/c5_h2_h1/aggregates/ZH5.R1.H2.PRELIMINARY.2026-12-29.json",
-      "missing": 28,
-      "missing_queue_positions": [
-       774,
-       775,
-       776,
-       777,
-       778,
-       779,
-       780,
-       781,
-       782,
-       783,
-       922,
-       923,
-       924,
-       925,
-       926,
-       927,
-       928,
-       929,
-       930,
-       931,
-       932,
-       933,
-       934,
-       935,
-       936,
-       937,
-       938,
-       939
-      ],
-      "sources_present": 28,
-      "sources_absent": 0,
-      "kai_forest_ref": "c1f4ea6659fe54c2ffd9f6227657456010682924:checkpoints/q7-derived/acceptance-ledger/c5-reserved137-composition/ALL137-STRICT-FOREST.json"
+      "seal_ref": "checkpoints/juanito-c5-c7/c5_h2_h1/aggregates/ZH5.R1.H2.SEAL.json",
+      "seal_sha256": "7914397745f9553402ed7a47e3ccff52f696f916d865d376a710c56bb3cfce7a",
+      "provenance_ref": "checkpoints/juanito-c5-c7/c5_h2_h1/aggregates/ZH5.R1.H2.PROVENANCE.json",
+      "provenance_sha256": "1c376e5f20e8fd523225aa1f4469a51fa43d35ed74e86ac849f169dd6fea6402",
+      "missing": 0,
+      "kai_forest_ref": "c1f4ea6659fe54c2ffd9f6227657456010682924:checkpoints/q7-derived/acceptance-ledger/c5-reserved137-composition/ALL137-STRICT-FOREST.json",
+      "note": "Package 939/939 (802 ours + 137 Kai) plus 2 pre-accepted nodes."
      },
      {
       "label": "ZH5.R1.H3",
@@ -627,6 +599,14 @@
       "ready_scopes": "checkpoints/juanito-c5-c7/c5_h2_h1/ready_scopes/ZH5.R1.H4.R1.H2.READY_SCOPES.json",
       "note": "Only the root bank and the physical-to-bank proof are accepted; the 1,708-node pure refutation has not started."
      }
+    ],
+    "open_children": [
+     "ZH5.R1.H4"
+    ],
+    "closed_children": [
+     "ZH5.R1.H1",
+     "ZH5.R1.H2",
+     "ZH5.R1.H3"
     ]
    },
    {
@@ -968,17 +948,6 @@
   ]
  },
  "blockers": [
-  {
-   "id": "B1",
-   "obligation": "ZH5.R1.H2 tail",
-   "missing": 28,
-   "fix": "Let the running final ZH5.R1.H2 run finish and publish its receipts; then run scripts/build_zh5_r1_h2_aggregate.py without --preliminary to produce the seal.",
-   "estimate": {
-    "seconds": 2147,
-    "hours": 0.6,
-    "basis": "19 proofs x 104.92 s + 9 reductions x 17.10 s (measured ZH5.R1.H2 means); upper bound, some may already be accepted locally"
-   }
-  },
   {
    "id": "B2",
    "obligation": "ZH5.R1.H4.R1.H2 pure refutation",
@@ -2072,5 +2041,15 @@
    "P1221/P1231 pure H2: no sources published",
    "P127 LEFT17: already Kai's own scope"
   ]
- }
+ },
+ "resolved_blockers": [
+  {
+   "id": "B1",
+   "obligation": "ZH5.R1.H2 tail",
+   "resolution": "checkpoints/juanito-c5-c7/c5_h2_h1/aggregates/ZH5.R1.H2.SEAL.json"
+  }
+ ],
+ "updated_at_clt": "2026-12-29 17:42:53 CLT (UTC-3)",
+ "previous_snapshot_branch_head": "c1cad34c343d55d92c7bb6f5591f7541220e14c4",
+ "update_note": "Updated with the final ZH5.R1.H2 seal. Other sections, including the timing measurements, are unchanged from the previous snapshot."
 }
