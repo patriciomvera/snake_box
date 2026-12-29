@@ -1,0 +1,40 @@
+name: Stage B core indexed-term QA (no official proof)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexed-term-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read exact source-only QA specimen
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 50b6e7d491adba4f2383e5c36535b6a255866caf
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-stage-b-indexed-qa-v1
+      - name: Verify exact source and regression manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd checkpoints/q7-derived/c6-stage-b-indexed-qa-v1
+          sha256sum -c SHA256SUMS
+          python3 -c 'import ast,pathlib; [ast.parse(pathlib.Path(f).read_text()) for f in ("qa_indexed_application.py","run_core_qa.py")]'
+          test "$(grep -c '^example ' regression/positive.lean)" = 1850
+      - name: Download only exact Lean core toolchain, no Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --proto '=https' --fail --location --silent --show-error --retry 2 --retry-max-time 110 --max-time 110 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar -I zstd -xf "$archive" -C "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Run positive and intentional negative core-only elaboration controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd checkpoints/q7-derived/c6-stage-b-indexed-qa-v1
+          timeout 180s python3 run_core_qa.py --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --regression regression
