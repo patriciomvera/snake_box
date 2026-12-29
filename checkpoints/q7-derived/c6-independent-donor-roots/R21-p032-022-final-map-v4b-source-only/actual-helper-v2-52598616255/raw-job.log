@@ -1,0 +1,231 @@
+﻿2026-12-29T19:39:51.9318680Z Current runner version: '2.338.2'
+2026-12-29T19:39:51.9356246Z ##[group]Runner Image Provisioner
+2026-12-29T19:39:51.9357780Z Hosted Compute Agent
+2026-12-29T19:39:51.9358976Z Version: 20261207.648
+2026-12-29T19:39:51.9360115Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T19:39:51.9361522Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T19:39:51.9362805Z Worker ID: {71149c89-b8a5-4b57-aabe-e6af162825de}
+2026-12-29T19:39:51.9364287Z Region: eastus
+2026-12-29T19:39:51.9365349Z Cloud: Azure
+2026-12-29T19:39:51.9366584Z ##[endgroup]
+2026-12-29T19:39:51.9369968Z ##[group]Operating System
+2026-12-29T19:39:51.9371121Z Ubuntu
+2026-12-29T19:39:51.9372001Z 26.04.1
+2026-12-29T19:39:51.9373066Z LTS
+2026-12-29T19:39:51.9373967Z ##[endgroup]
+2026-12-29T19:39:51.9375132Z ##[group]Runner Image
+2026-12-29T19:39:51.9376579Z Image: ubuntu-26.04
+2026-12-29T19:39:51.9377669Z Version: 20261214.36.1
+2026-12-29T19:39:51.9379969Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T19:39:51.9382962Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T19:39:51.9384771Z ##[endgroup]
+2026-12-29T19:39:51.9387142Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T19:39:51.9390791Z Contents: read
+2026-12-29T19:39:51.9391770Z Metadata: read
+2026-12-29T19:39:51.9393151Z ##[endgroup]
+2026-12-29T19:39:51.9395287Z Secret source: Actions
+2026-12-29T19:39:51.9396651Z Cache mode: write
+2026-12-29T19:39:51.9397779Z Prepare workflow directory
+2026-12-29T19:39:51.9747026Z Prepare all required actions
+2026-12-29T19:39:51.9819114Z Getting action download info
+2026-12-29T19:39:52.2491989Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-29T19:39:52.4612628Z Complete job name: core-helper-qa
+2026-12-29T19:39:52.5618625Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-29T19:39:52.5619705Z with:
+2026-12-29T19:39:52.5620220Z   ref: 0641045272c8199165be785dce27c9ee2bf7133c
+2026-12-29T19:39:52.5621253Z   sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-p032-022-final-map-v4b-source-only
+
+2026-12-29T19:39:52.5622260Z   persist-credentials: false
+2026-12-29T19:39:52.5622808Z   repository: patriciomvera/snake_box
+2026-12-29T19:39:52.5627130Z   token: ***
+2026-12-29T19:39:52.5627594Z   ssh-strict: true
+2026-12-29T19:39:52.5628055Z   ssh-user: git
+2026-12-29T19:39:52.5628496Z   clean: true
+2026-12-29T19:39:52.5628960Z   sparse-checkout-cone-mode: true
+2026-12-29T19:39:52.5629497Z   fetch-depth: 1
+2026-12-29T19:39:52.5629939Z   fetch-tags: false
+2026-12-29T19:39:52.5630400Z   show-progress: true
+2026-12-29T19:39:52.5630877Z   lfs: false
+2026-12-29T19:39:52.5631312Z   submodules: false
+2026-12-29T19:39:52.5631788Z   set-safe-directory: true
+2026-12-29T19:39:52.5632352Z   allow-unsafe-pr-checkout: false
+2026-12-29T19:39:52.5633238Z ##[endgroup]
+2026-12-29T19:39:52.6680225Z Syncing repository: patriciomvera/snake_box
+2026-12-29T19:39:52.6683551Z ##[group]Getting Git version info
+2026-12-29T19:39:52.6684767Z Working directory is '/home/runner/work/snake_box/snake_box'
+2026-12-29T19:39:52.6686795Z [command]/usr/bin/git version
+2026-12-29T19:39:52.6687700Z git version 2.56.1
+2026-12-29T19:39:52.6701942Z ##[endgroup]
+2026-12-29T19:39:52.6718196Z Temporarily overriding HOME='/home/runner/work/_temp/1cafc8b3-26c2-4987-943c-3f8b1ab93682' before making global git config changes
+2026-12-29T19:39:52.6720695Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T19:39:52.6723066Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box
+2026-12-29T19:39:52.6799811Z Deleting the contents of '/home/runner/work/snake_box/snake_box'
+2026-12-29T19:39:52.6803230Z ##[group]Determining repository object format
+2026-12-29T19:39:52.6805655Z ##[endgroup]
+2026-12-29T19:39:52.6807352Z ##[group]Initializing the repository
+2026-12-29T19:39:52.6811192Z [command]/usr/bin/git init /home/runner/work/snake_box/snake_box
+2026-12-29T19:39:52.6940049Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T19:39:52.6941875Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T19:39:52.6943447Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T19:39:52.6944673Z hint: call:
+2026-12-29T19:39:52.6945316Z hint:
+2026-12-29T19:39:52.6946302Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T19:39:52.6947352Z hint:
+2026-12-29T19:39:52.6948342Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T19:39:52.6949933Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T19:39:52.6951148Z hint:
+2026-12-29T19:39:52.6951859Z hint: 	git branch -m <name>
+2026-12-29T19:39:52.6952612Z hint:
+2026-12-29T19:39:52.6953803Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T19:39:52.6955615Z Initialized empty Git repository in /home/runner/work/snake_box/snake_box/.git/
+2026-12-29T19:39:52.6963976Z [command]/usr/bin/git remote add origin https://github.com/patriciomvera/snake_box
+2026-12-29T19:39:52.7080124Z ##[endgroup]
+2026-12-29T19:39:52.7081783Z ##[group]Disabling automatic garbage collection
+2026-12-29T19:39:52.7085442Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T19:39:52.7134609Z ##[endgroup]
+2026-12-29T19:39:52.7136846Z ##[group]Setting up auth
+2026-12-29T19:39:52.7138072Z Removing SSH command configuration
+2026-12-29T19:39:52.7157497Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T19:39:52.7187739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T19:39:52.7724593Z Removing HTTP extra header
+2026-12-29T19:39:52.7731787Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T19:39:52.7768707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T19:39:52.8048932Z Removing includeIf entries pointing to credentials config files
+2026-12-29T19:39:52.8055723Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T19:39:52.8092661Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T19:39:52.8379455Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T19:39:52.8421589Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/.git.path /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:52.8457161Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/snake_box/snake_box/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:52.8499452Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:52.8535684Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:52.8566504Z ##[endgroup]
+2026-12-29T19:39:52.8567323Z ##[group]Fetching the repository
+2026-12-29T19:39:52.8577646Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 0641045272c8199165be785dce27c9ee2bf7133c
+2026-12-29T19:39:53.2157478Z From https://github.com/patriciomvera/snake_box
+2026-12-29T19:39:53.2159367Z  * branch            0641045272c8199165be785dce27c9ee2bf7133c -> FETCH_HEAD
+2026-12-29T19:39:53.2170328Z [command]/usr/bin/git rev-parse --verify --quiet 0641045272c8199165be785dce27c9ee2bf7133c^{object}
+2026-12-29T19:39:53.2199413Z 0641045272c8199165be785dce27c9ee2bf7133c
+2026-12-29T19:39:53.2206510Z ##[endgroup]
+2026-12-29T19:39:53.2207915Z ##[group]Determining the checkout info
+2026-12-29T19:39:53.2209559Z ##[endgroup]
+2026-12-29T19:39:53.2210977Z ##[group]Setting up sparse checkout
+2026-12-29T19:39:53.2213238Z [command]/usr/bin/git sparse-checkout set checkpoints/q7-derived/c6-independent-donor-roots/R21-p032-022-final-map-v4b-source-only
+2026-12-29T19:39:53.2284359Z ##[endgroup]
+2026-12-29T19:39:53.2285809Z ##[group]Checking out the ref
+2026-12-29T19:39:53.2288643Z [command]/usr/bin/git checkout --progress --force 0641045272c8199165be785dce27c9ee2bf7133c
+2026-12-29T19:39:53.6465692Z Note: switching to '0641045272c8199165be785dce27c9ee2bf7133c'.
+2026-12-29T19:39:53.6467934Z 
+2026-12-29T19:39:53.6468996Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T19:39:53.6470471Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T19:39:53.6471854Z state without impacting any branches by switching back to a branch.
+2026-12-29T19:39:53.6472658Z 
+2026-12-29T19:39:53.6473201Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T19:39:53.6474613Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T19:39:53.6475467Z 
+2026-12-29T19:39:53.6475808Z   git switch -c <new-branch-name>
+2026-12-29T19:39:53.6476703Z 
+2026-12-29T19:39:53.6477104Z Or undo this operation with:
+2026-12-29T19:39:53.6477641Z 
+2026-12-29T19:39:53.6477941Z   git switch -
+2026-12-29T19:39:53.6478353Z 
+2026-12-29T19:39:53.6479362Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T19:39:53.6480468Z 
+2026-12-29T19:39:53.6481538Z HEAD is now at 0641045 [skip ci] Retain actual core QA failure and exact v4b stock list-index correction
+2026-12-29T19:39:53.6491441Z ##[endgroup]
+2026-12-29T19:39:53.6542689Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T19:39:53.6569527Z 0641045272c8199165be785dce27c9ee2bf7133c
+2026-12-29T19:39:53.6579995Z ##[group]Removing auth
+2026-12-29T19:39:53.6580961Z Removing SSH command configuration
+2026-12-29T19:39:53.6583780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T19:39:53.6619317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T19:39:53.7027658Z Removing HTTP extra header
+2026-12-29T19:39:53.7030750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T19:39:53.7069644Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T19:39:53.7478127Z Removing includeIf entries pointing to credentials config files
+2026-12-29T19:39:53.7481760Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T19:39:53.7511855Z includeif.gitdir:/home/runner/work/snake_box/snake_box/.git.path
+2026-12-29T19:39:53.7515869Z includeif.gitdir:/home/runner/work/snake_box/snake_box/.git/worktrees/*.path
+2026-12-29T19:39:53.7519844Z includeif.gitdir:/github/workspace/.git.path
+2026-12-29T19:39:53.7523019Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T19:39:53.7530718Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/.git.path
+2026-12-29T19:39:53.7554165Z /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7570716Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/.git.path /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7614779Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/snake_box/snake_box/.git/worktrees/*.path
+2026-12-29T19:39:53.7639776Z /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7651866Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/snake_box/snake_box/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7692134Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-29T19:39:53.7718737Z /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7730615Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7770284Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T19:39:53.7799516Z /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7808922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config
+2026-12-29T19:39:53.7846313Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T19:39:53.8256336Z Removing credentials config '/home/runner/work/_temp/git-credentials-ef697544-0f54-4783-a3f3-bf1a40b0f9d7.config'
+2026-12-29T19:39:53.8264728Z ##[endgroup]
+2026-12-29T19:39:53.8522170Z ##[group]Run set -euo pipefail
+2026-12-29T19:39:53.8523626Z [36;1mset -euo pipefail[0m
+2026-12-29T19:39:53.8525765Z [36;1mcd 'checkpoints/q7-derived/c6-independent-donor-roots/R21-p032-022-final-map-v4b-source-only'[0m
+2026-12-29T19:39:53.8528227Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-29T19:39:53.8529630Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-29T19:39:53.8533713Z [36;1mcurl --proto '=https' --fail --location --silent --show-error --retry 2 --retry-max-time 110 --max-time 110 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-29T19:39:53.8538806Z [36;1mprintf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' "$archive" | sha256sum -c -[0m
+2026-12-29T19:39:53.8541412Z [36;1mtar -I zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-29T19:39:53.8542976Z [36;1mlean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"[0m
+2026-12-29T19:39:53.8544411Z [36;1mtest -x "$lean"[0m
+2026-12-29T19:39:53.8545487Z [36;1m"$lean" --version[0m
+2026-12-29T19:39:53.8547029Z [36;1msha256sum core-page-helper-qa.lean[0m
+2026-12-29T19:39:53.8548833Z [36;1m/usr/bin/time -v timeout 180s "$lean" core-page-helper-qa.lean[0m
+2026-12-29T19:39:53.8550783Z [36;1mecho 'CORE_HELPER_QA_PASS (NO OFFICIAL PROOF CREDIT)'[0m
+2026-12-29T19:39:53.8595679Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T19:39:53.8597590Z ##[endgroup]
+2026-12-29T19:39:53.8722749Z audit.py: OK
+2026-12-29T19:39:53.8724187Z emit_v4.py: OK
+2026-12-29T19:39:53.8725585Z emit_core_qa.py: OK
+2026-12-29T19:39:53.8727258Z p032_022-v4.lean: OK
+2026-12-29T19:39:53.8729331Z core-page-helper-qa.lean: OK
+2026-12-29T19:39:53.8731208Z EXACT-V4-AUDIT.json: OK
+2026-12-29T19:39:53.8732891Z p032_022-v4-static-lint.json: OK
+2026-12-29T19:39:53.8734166Z README.md: OK
+2026-12-29T19:39:57.0795086Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-29T19:40:02.5587110Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T19:40:02.5639300Z 82be957759d5ad7b0cb9948530d1085f4fdcc147851f8dc0838508d0fbc4ddc5  core-page-helper-qa.lean
+2026-12-29T19:40:11.6474624Z 	Command being timed: "timeout 180s /home/runner/work/_temp/lean-4.33.1-linux/bin/lean core-page-helper-qa.lean"
+2026-12-29T19:40:11.6475793Z 	User time (seconds): 9.52
+2026-12-29T19:40:11.6476499Z 	System time (seconds): 0.42
+2026-12-29T19:40:11.6477067Z 	Percent of CPU this job got: 110%
+2026-12-29T19:40:11.6477708Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.00
+2026-12-29T19:40:11.6478592Z 	Average shared text size (kbytes): 0
+2026-12-29T19:40:11.6479220Z 	Average unshared data size (kbytes): 0
+2026-12-29T19:40:11.6479753Z 	Average stack size (kbytes): 0
+2026-12-29T19:40:11.6480310Z 	Average total size (kbytes): 0
+2026-12-29T19:40:11.6481024Z 	Maximum resident set size (kbytes): 1776392
+2026-12-29T19:40:11.6481814Z 	Average resident set size (kbytes): 0
+2026-12-29T19:40:11.6482681Z 	Major (requiring I/O) page faults: 0
+2026-12-29T19:40:11.6483484Z 	Minor (reclaiming a frame) page faults: 46281
+2026-12-29T19:40:11.6484430Z 	Voluntary context switches: 534
+2026-12-29T19:40:11.6485032Z 	Involuntary context switches: 105
+2026-12-29T19:40:11.6486855Z 	Swaps: 0
+2026-12-29T19:40:11.6487183Z 	File system inputs: 8
+2026-12-29T19:40:11.6487533Z 	File system outputs: 0
+2026-12-29T19:40:11.6487926Z 	Socket messages sent: 0
+2026-12-29T19:40:11.6488312Z 	Socket messages received: 0
+2026-12-29T19:40:11.6488686Z 	Signals delivered: 0
+2026-12-29T19:40:11.6489029Z 	Page size (bytes): 4096
+2026-12-29T19:40:11.6489375Z 	Exit status: 0
+2026-12-29T19:40:11.6489773Z CORE_HELPER_QA_PASS (NO OFFICIAL PROOF CREDIT)
+2026-12-29T19:40:11.7003251Z Post job cleanup.
+2026-12-29T19:40:11.7935027Z [command]/usr/bin/git version
+2026-12-29T19:40:11.7986404Z git version 2.56.1
+2026-12-29T19:40:11.8359202Z Temporarily overriding HOME='/home/runner/work/_temp/6626188e-9451-4eca-b0f1-54a34068e70a' before making global git config changes
+2026-12-29T19:40:11.8362180Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T19:40:11.8364077Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/snake_box/snake_box
+2026-12-29T19:40:11.8392467Z Removing SSH command configuration
+2026-12-29T19:40:11.8412017Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T19:40:11.8451636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T19:40:11.9102196Z Removing HTTP extra header
+2026-12-29T19:40:11.9103588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T19:40:11.9151449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T19:40:11.9651229Z Removing includeIf entries pointing to credentials config files
+2026-12-29T19:40:11.9662256Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T19:40:11.9711747Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T19:40:12.0312739Z Cleaning up orphan processes
