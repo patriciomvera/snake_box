@@ -1,0 +1,56 @@
+name: Q7 U60a7 sole balanced genuine R2 top root
+on:
+  push:
+    branches: [checkpoint/u20a25-indexed-bank-v1]
+    paths: [".github/workflows/q7-u60a7-balanced-r2-20261229.yml"]
+permissions:
+  contents: read
+jobs:
+  root:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact immutable public source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: patriciomvera/snake_box
+          ref: a487ab7086a446e665e3ed382453ed22f6584785
+          path: rep-pack
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage
+          fetch-depth: 1
+          persist-credentials: false
+      - name: "PLAN_ONLY: verify exact H4 and root raw, whole physical sibling actual, seven ordered ancestors"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = a487ab7086a446e665e3ed382453ed22f6584785
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage
+          printf '%s  %s\n' b3d12759ffd998d26d00db50ece52e87502f3d527fb0e0bdabcdedd2e191ca8f SHA256SUMS | sha256sum -c -
+          bash run-chain.sh --plan
+      - name: Execute unchanged checker only after provider PLAN_ONLY succeeds
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C rep-pack rev-parse HEAD)" = a487ab7086a446e665e3ed382453ed22f6584785
+          cd rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage
+          bash run-chain.sh --run
+      - name: Preserve exact raw receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: q7-u60a7-balanced-r2-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/*.log
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/verdict.json
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/check.log
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/lint.log
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/checked.sha256
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/tests/*.json
+            ${{ runner.temp }}/q7-u60a7-balanced-r2/receipts/*/tests/identifier
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage/SHA256SUMS
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage/cases.json
+            rep-pack/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U60a7-indexed-bank-source-v1/balanced-r2-exact-root-stage/CHAIN-PINS.json
