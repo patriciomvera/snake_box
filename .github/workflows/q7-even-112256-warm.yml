@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1e1c4c828424a77c41a2432a05b00b1a14b4d45f/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/4242244233/verify.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' '27d98d5eaabca4c380c25e9c0a1ebec57e3a3703171ef7c8726359e10c7dfd86' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          printf '%s  %s\n' '6f36bc154eea86ab8faf56dfcc0ce8baad5682ef34b495e875169995b2b306d6' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1e1c4c828424a77c41a2432a05b00b1a14b4d45f/checkpoints/q7-derived/even42422/indexed/424224-plan/012347/actions/4242244233/verify.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' '27d98d5eaabca4c380c25e9c0a1ebec57e3a3703171ef7c8726359e10c7dfd86' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          printf '%s  %s\n' '6f36bc154eea86ab8faf56dfcc0ce8baad5682ef34b495e875169995b2b306d6' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
