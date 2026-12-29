@@ -54,6 +54,11 @@ for p in sorted(files):
 (pkg/'SHA256SUMS').write_text(''.join(pins[p]+'  '+p+'\n' for p in sorted(files)))
 PY
 (cd "$pkg" && sha256sum --quiet -c SHA256SUMS)
+test -s "$pkg/cases.json" && test -s "$pkg/EXACT-PLAN.json"
+python3 -I - "$pkg" "${keys[@]}" <<'PYPOST'
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1]);ks=sys.argv[2:];c=json.loads((p/"cases.json").read_text());q=json.loads((p/"EXACT-PLAN.json").read_text());assert set(c)==set(q["cases"]) and all(k in c for k in ks);print("EXACT_POST_COPY_CASES_READY",len(ks))
+PYPOST
 if [[ ${VERIFY_ONLY:-0} == 1 ]]; then exit 0; fi
 for c in git curl python3 tar gzip; do command -v "$c" >/dev/null || { echo "Missing required $c"; exit 69; }; done
 if ! command -v gh >/dev/null; then
