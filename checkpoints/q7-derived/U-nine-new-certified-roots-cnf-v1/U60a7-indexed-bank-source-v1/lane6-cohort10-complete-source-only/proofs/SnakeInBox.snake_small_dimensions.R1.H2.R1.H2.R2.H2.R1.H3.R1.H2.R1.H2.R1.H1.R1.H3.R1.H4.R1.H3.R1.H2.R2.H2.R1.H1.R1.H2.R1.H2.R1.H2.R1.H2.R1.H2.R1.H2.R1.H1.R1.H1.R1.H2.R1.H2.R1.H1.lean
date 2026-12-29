@@ -1,0 +1,419 @@
+import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1
+import Mathlib
+namespace Q7Rup
+def Sat (f : Nat → Bool) (m : Nat) : Prop := ∃ i, m.testBit i = true ∧ f (i/2) = (i%2 == 0)
+def Bad (f : Nat → Bool) (m : Nat) := ∀ i, m.testBit i = true → f (i/2) ≠ (i%2 == 0)
+def outside (m a : Nat) : Nat := m ^^^ (m &&& a)
+def other (k : Nat) : Nat := if k%2=0 then k+1 else k-1
+def augment (a k : Nat) := a ||| 2^(other k)
+theorem bad_of_not_sat {f : Nat → Bool} {m : Nat} (h : ¬ Sat f m) : Bad f m := by
+  intro i hi he
+  exact h ⟨i,hi,he⟩
+theorem bad_extend {f : Nat → Bool} {a : Nat} (h : Bad f a) {k : Nat}
+    (trueLit : f (k/2) = (k%2 == 0)) : Bad f (augment a k) := by
+  intro i hi he
+  simp only [augment,Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true] at hi
+  rcases hi with hOld|hNew
+  · exact h i hOld he
+  · have hh := of_decide_eq_true hNew
+    subst i
+    unfold other at he
+    split at he
+    · have eq : (k+1)/2 = k/2 := by omega
+      have mod : (k+1)%2 = 1 := by omega
+      rw [eq,mod] at he
+      simp_all
+    · have eq : (k-1)/2 = k/2 := by omega
+      have mod : (k-1)%2 = 0 := by omega
+      rw [eq,mod] at he
+      simp_all
+theorem outside_bit {m a i : Nat} (hm : m.testBit i = true) (ha : a.testBit i = false) :
+    (outside m a).testBit i = true := by
+  simp [outside,Nat.testBit_xor,Nat.testBit_and,hm,ha]
+theorem conflict {f : Nat → Bool} {m a : Nat} (hs : Sat f m) (hb : Bad f a)
+    (eq : outside m a = 0) : False := by
+  obtain ⟨i,hi,he⟩ := hs
+  cases b : a.testBit i
+  · have t := outside_bit hi b
+    simp [eq] at t
+  · exact hb i b he
+theorem unit {f : Nat → Bool} {m a k : Nat} (hs : Sat f m) (hb : Bad f a)
+    (eq : outside m a = 2^k) : f (k/2) = (k%2 == 0) := by
+  obtain ⟨i,hi,he⟩ := hs
+  cases b : a.testBit i
+  · have z := outside_bit hi b
+    rw [eq,Nat.testBit_two_pow] at z
+    have h := of_decide_eq_true z
+    subst i; exact he
+  · exact False.elim (hb i b he)
+inductive Store where
+ | tip : Nat → Store
+ | fork : Store → Store → Store
+def get : Store → Nat → Nat
+ | .tip v, _ => v
+ | .fork a b, i => if i%2 = 0 then get a (i/2) else get b (i/2)
+def put : Nat → Store → Nat → Nat → Store
+ | 0,_,_,x => .tip x
+ | n+1,.tip v,i,x => if i%2 = 0 then .fork (put n (.tip v) (i/2) x) (.tip v) else .fork (.tip v) (put n (.tip v) (i/2) x)
+ | n+1,.fork a b,i,x => if i%2 = 0 then .fork (put n a (i/2) x) b else .fork a (put n b (i/2) x)
+def Good (f : Nat → Bool) (s : Store) := ∀ i, Sat f (get s i)
+theorem insert {f : Nat → Bool} (n : Nat) {s : Store} (h : Good f s) (i : Nat) {x : Nat} (a : Sat f x) :
+    Good f (put n s i x) := by
+  induction n generalizing s i with
+  | zero => intro; exact a
+  | succ n ih =>
+    cases s with
+    | tip v =>
+      have t := ih h (i/2)
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact t (k/2) | exact h 0
+    | fork l r =>
+      have L : Good f l := by
+        intro j
+        simpa [get] using h (2*j)
+      have R : Good f r := by
+        intro j
+        have e := h (2*j+1)
+        simpa [get,show (2*j+1)%2=1 by omega, show (2*j+1)/2=j by omega] using e
+      intro k
+      simp only [put]
+      split <;> rw [get] <;> split <;> first | exact ih L (i/2) (k/2) | exact ih R (i/2) (k/2) | exact L (k/2) | exact R (k/2)
+
+def readBits : Nat → Nat → Nat
+ | 0,_ => 0
+ | n+1,v => if v=0 then 0 else (2^(v%8192)) ||| readBits n (v/8192)
+def val (w : Nat) := readBits 8192 w
+def rup : Nat → Store → Nat → Nat → Bool
+ | 0,_,_,_ => false
+ | n+1,s,a,code =>
+   let m := get s (code%32768)
+   let d := outside m a
+   if d=0 then true
+   else let k := d.log2
+        d == 2^k && rup n s (augment a k) (code/32768)
+theorem rup_bad {f : Nat → Bool} (n : Nat) (s : Store) (h : Good f s)
+    (a code : Nat) (bad : Bad f a) (ok : rup n s a code = true) : False := by
+  induction n generalizing a code with
+  | zero => simp [rup] at ok
+  | succ n ih =>
+    simp only [rup] at ok
+    split at ok
+    · rename_i z
+      exact conflict (h _) bad z
+    rename_i nz
+    obtain ⟨eq,rest⟩ := Bool.and_eq_true_iff.mp ok
+    have t := unit (h (code%32768)) bad (beq_iff_eq.mp eq)
+    exact ih _ _ (bad_extend bad t) rest
+theorem rup_sound {f : Nat → Bool} (n : Nat) (s : Store) (h : Good f s)
+    (a code : Nat) (ok : rup n s a code = true) : Sat f a := by
+  apply Classical.byContradiction
+  intro no
+  exact rup_bad n s h a code (bad_of_not_sat no) ok
+
+structure Step where
+  word : Nat
+  count : Nat
+  code : Nat
+
+def build : Store → Nat → List Nat → Store
+ | s,_,[] => s
+ | s,i,w::ws => build (put 15 s i (val w)) (i+1) ws
+theorem build_good {f : Nat → Bool} (s : Store) (h : Good f s) (i : Nat) (ws : List Nat)
+    (hs : ∀ w ∈ ws, Sat f (val w)) : Good f (build s i ws) := by
+  induction ws generalizing s i with
+  | nil => exact h
+  | cons x xs ih =>
+    apply ih
+    · exact insert 15 h i (hs x (by simp))
+    · intro w hw; exact hs w (by simp [hw])
+def initial (ws : List Nat) := build (.tip (val (ws.headD 0))) 0 ws
+set_option maxRecDepth 8192 in
+theorem initial_good {f : Nat → Bool} (ws : List Nat) (hne : ws ≠ [])
+    (h : ∀ w ∈ ws, Sat f (val w)) : Good f (initial ws) := by
+  apply build_good
+  · intro i
+    cases ws with
+    | nil => contradiction
+    | cons x xs => exact h x (by simp)
+  · exact h
+
+def run : Store → Nat → List Step → Option Store
+ | s,_,[] => some s
+ | s,i,t::ts =>
+   if rup t.count s (val t.word) t.code then
+     run (put 15 s i (val t.word)) (i+1) ts
+   else none
+theorem run_good {f : Nat → Bool} (s : Store) (h : Good f s) (i : Nat) (ts : List Step)
+    (out : Store) (e : run s i ts = some out) : Good f out := by
+  induction ts generalizing s i with
+  | nil => simp [run] at e; subst out; exact h
+  | cons t ts ih =>
+    simp only [run] at e
+    split at e
+    · rename_i ok
+      exact ih _ (insert 15 h i (rup_sound t.count s h (val t.word) t.code ok)) _ e
+    · simp at e
+def fits (s : Store) (os : List (Nat × Nat)) : Bool :=
+  os.all fun x => get s x.1 == val x.2
+def check (ws : List Nat) (ts : List Step) (os : List (Nat × Nat)) : Bool :=
+  if ws.isEmpty then false
+  else match run (initial ws) ws.length ts with
+       | none => false
+       | some s => fits s os
+theorem check_sound {f : Nat → Bool} (ws : List Nat) (ts : List Step) (os : List (Nat × Nat))
+    (h : ∀ w ∈ ws, Sat f (val w)) (ok : check ws ts os = true) :
+    ∀ o ∈ os, Sat f (val o.2) := by
+  unfold check at ok
+  split at ok
+  · simp at ok
+  rename_i hn
+  have hne : ws ≠ [] := fun e => by subst ws; simp at hn
+  split at ok
+  · simp at ok
+  rename_i out e
+  have g := run_good _ (initial_good ws hne h) ws.length ts out e
+  intro o ho
+  have z := List.all_eq_true.mp ok o ho
+  rw [←beq_iff_eq.mp z]
+  exact g o.1
+theorem refute {f : Nat → Bool} (h : Sat f 0) : False := by
+  obtain ⟨i,a,_⟩ := h
+  simp at a
+def gather (ss : List (List Nat)) (is : List (Nat × Nat)) : List Nat :=
+  is.map fun p => (ss[p.1]?.getD [])[p.2]?.getD 0
+def indexOK (ss : List (List Nat)) (is : List (Nat × Nat)) : Bool :=
+  is.all fun p => decide (p.1 < ss.length) && decide (p.2 < (ss[p.1]?.getD []).length)
+theorem gather_sound {f : Nat → Bool} (ss : List (List Nat)) (is : List (Nat × Nat))
+    (good : ∀ s ∈ ss, ∀ w ∈ s, Sat f (val w)) (ok : indexOK ss is = true) :
+    ∀ w ∈ gather ss is, Sat f (val w) := by
+  intro w hw
+  obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hw
+  obtain ⟨ha,hb⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp ok p hp)
+  have a := of_decide_eq_true ha
+  rw [List.getElem?_eq_getElem a,Option.getD_some] at hb ⊢
+  have b := of_decide_eq_true hb
+  rw [List.getElem?_eq_getElem b,Option.getD_some]
+  exact good _ (List.getElem_mem a) _ (List.getElem_mem b)
+end Q7Rup
+
+namespace U25NextBalanced
+open Q7Rup
+def ws : List Nat := [0xb401a006, 0x2a812408a006, 0x6f5c08c02600b0038010007, 0x2b806402e007, 0x1780a404e007, 0x1b80a404e007, 0x3380a404e007, 0x11c04e007, 0x288054026012008a007, 0x2b813c08e007, 0x1bd7d7a03501980c8036017009e04d0180080018008, 0x1af4d1f85201ac0d40670330190008, 0x32009, 0x52009, 0x1bd715001940ae05502480a403200c, 0x6f5c0fa05501a808003a00c, 0x41804f02480bc04000c, 0x97025806c01e00b404800c, 0x1e00d, 0xb403c00d, 0x13405a00d, 0x29006802c015c09200d, 0xa200d, 0x11a00d, 0xa701b80bc050027812808c00e, 0xa200f, 0x8c01600ae03701a8080032014, 0x13405a01d007803701a8090032014, 0x9a01d007803801a80c8048014, 0x2a80d4032015, 0x12a015, 0x6d9c1f209804301c00d203801a80a404c016, 0x6f5c0a0030016807c032017, 0x26010c018, 0x35381f106802e01600a9050027010c018, 0x384142018, 0x492018, 0x37ae05c01a80b403a019, 0x35e9ac708c03581a809801a80a4040019, 0x218042019, 0x1c80d4052019, 0x2080e4052019, 0x37adb0b10882d815008601c00d405a019, 0x1bd6d85830015008603880f005a019, 0x2080e406a019, 0x25c1240180072019, 0x2c815c092019, 0x308164092019, 0xd7a6a6c2900d606701a0092019, 0x3081640aa019, 0x37ac0e705482180aa019, 0x3081640ae019, 0x3c81840b2019, 0x35e9ac706b03500b2019, 0x50826412a019, 0x50826412e019, 0x5c8284132019, 0x920132019, 0x21803c01c, 0x3e810407a01d, 0x2080fc05e01f, 0x2080fc06e01f, 0x17c07e01f, 0x50018004101f00f0070020, 0x50018008002080f0070020, 0xd4e68fc2800c004000f8070020, 0x46013008602b8124070020, 0x8c03e41c20d90430154070020, 0x25c124050018008003e8180082020, 0xb0038010006102f01700a0020, 0x218082021, 0x142021, 0x4a00d003801800a404c024, 0x4b015806c01e00b4054024, 0x10802d00e803c01c00d806a024, 0x5480a404e025, 0x1a80b4052025, 0x1b40ca025, 0x4a00d003801a80b4052026, 0x4a015006801c00c0052026, 0x3380bc052027, 0x5481a4052027, 0x1f80bc056027, 0x14e027, 0x19e8054028810c028, 0x2480d403e41ca0b805802a4110028, 0x15006a01e20e505c02a4110028, 0x33d00a80510278138028, 0x4b2028, 0xdeb81d00d8068032811005a029, 0x6f5c13008602c00d4060029, 0x4b80c00300104072029, 0x331825c04c0180072029, 0x6f5f5900ce066028810c0680338124082029, 0x348194092029, 0x34819c092029, 0x1bd6d8581a4092029, 0xb803c0100071036019c0a0029, 0x6c2f47e0e006401a40c0029, 0x3881a40ce029, 0x3617a3f07c03200d2029, 0x960152029, 0x72033019005c02b, 0x4a805c02b, 0x15602b, 0xc8056021809002c, 0xd0a679c3580ec05e029011802c, 0xd0a679c15802c, 0x4ba02c, 0x97006202d, 0x3e810407a02d, 0x3e81b40ca02d, 0x3e81c40da02d, 0x2dc07e03801bc0cc02e, 0xd0a679c35c0be055029811c02e, 0x6b81dc0be057829811c02e, 0x6b81fe0df057829811c02e, 0xd0a679c35c0ee05f029811c02e, 0x6b81dc0be05782a814c02e, 0xd0a679c15c02e, 0x97015e02f, 0x6f5c13008602c0140070030, 0x82031, 0x4c806c033, 0x66304420ec05e02e016a0b0056829010c034, 0xdb302d010c034, 0xda03d01780b805a8290128034, 0xd20684c168034, 0x4ca034, 0x3e810407a035, 0x2300980430160082035, 0x99016a035, 0xdeb02d810c036, 0xd20684c16c036, 0x6f5c1e00c805c01c00ce038, 0x35380c004c01e40b2039, 0x9240b2039, 0x172039, 0x1f40ba03d, 0x1f40da03d, 0x2040fa03d, 0x17a03d, 0x17e03f, 0xcc0600218098040, 0xdb3030010c040, 0xd4e68fc180040, 0x6904180040, 0x4081f40c2041, 0x1bd6dc982040c2041, 0x4081f40e2041, 0x6c2c1d20a904302040f0041, 0x4081f40f2041, 0x1af506882040fa041, 0x1b0b0780380102041, 0x1b0b07c0380102041, 0x1bd6dc983e0102041, 0x1bd605c826010c041, 0x36160e906002a410c041, 0xf906082a410c041, 0x5200d006702b8154092044, 0x18a045, 0x29006802c0140092046, 0x33813c092047, 0x33815c092047, 0x1a40ce047, 0x18e047, 0x5600f006002c81580a8048, 0x1a9c064028810c048, 0xdeb032010c048, 0x14409a049, 0x5200d006702b815409a049, 0x29006802b815409e049, 0x29006802b81540a0049, 0x1c40a2049, 0x192049, 0x52809804b, 0x1ac8070834409c04c, 0xdeb033010c04c, 0x22107f03f01e40d0066832011804c, 0x66028413204c, 0xd646a6c19804c, 0x1840a204d, 0x3e81b40ca04d, 0xdeb033810c04e, 0xd646a6c19c04e, 0x1c40c2051, 0x1ac8d4d8338198051, 0x1a2051, 0x358e1f808003fc1f20e806c02e00ac054, 0xdb3035010c054, 0xd7a6b1c1a8054, 0x6b241a8054, 0xdeb035810c056, 0xd7a6b1c1ac056, 0x1ae057, 0x510218100058, 0xdeb07c01f80f907883a01c20a8051026010c058, 0x1010788384130059, 0xd7ae904190059, 0x1b2059, 0x2040fa05d, 0x1b0b07001980c8060, 0x1fe0f907883a01c20d805c02800e0060, 0xdeb034410c060, 0xd20838010c060, 0xdb3038010c060, 0xdeb038010c060, 0x4900e506002a414a060, 0x2a012e03e4172060, 0x26412e0920180060, 0x7802000e106f03701b0060, 0x1b0b07303901c0060, 0x1b0b07f03f01c0060, 0x6bd41c0060, 0xd9c6c2c1c0060, 0x1bd6d9b83980cc064, 0x69040cc064, 0x1b0b07c03900f0064, 0x6bd41c8064, 0xd9c6c2c1c8064, 0x1b40d2065, 0x3e81c40da065, 0x6d9010c065, 0x1ca065, 0x366e0f807301e00d4066, 0x36cdb3707503980d4066, 0x1b0b07803980e0066, 0x6bd41cc066, 0xdc9ece41cc066, 0xfa06b, 0x2040fa06d, 0x1da06d, 0x1b670f804001d00e5068033c0e4070, 0x358e0e905482180f0070, 0x358e0f807903c00f0070, 0x36ca0f807903c00f0070, 0xdeb03c010c070, 0x3c41ce0e105c02d41600ad0548298110070, 0x1bd6d8584001f20d806482e0152070, 0x7c02000f10728334152070, 0xf804001fe0f10738340152070, 0x6f5b727b0b0f803fc1f20f1074034015a070, 0x7c02000f10758340160070, 0x23007903c41dc0ea0740384160070, 0x23008003f81f80f207883a0160070, 0x7f83e41e20e706c034016a070, 0x2000f907a03c41d80e806c0340170070, 0x22007f83e41e20e806c0340170070, 0x22c07f83e41e20e806c0340170070, 0x1b6711603e41e40e806c0340170070, 0x11803fc1f20f10728340170070, 0x6d9c3e0100074039419a070, 0x7c02000ff07883a019e070, 0xff07c83d01e20e806f83601a0070, 0x2000f907b03d01e20ee07403601a0070, 0x7c02000f107703941a0070, 0x7c01fe0f9078839c1a0070, 0x1bd6dc987c01f20f107603a01a0070, 0x7c02000f107603a01a0070, 0x6d9c3e010007603a01a0070, 0x7c02000f107703a01a0070, 0xd9cec2c1e0070, 0xdeb6d941e0070, 0x6d9c1e0070, 0x542070, 0xa801e2071, 0xfa073, 0x2040fa075, 0x3cc10c078, 0x1b0b12e07201b00d00648310152078, 0x36ca0fe07a835416a078, 0xdc983e01d6078, 0x1b9307f03f01f0078, 0x6d9c1f0078, 0xde06e4c1f0078, 0xfe07d, 0x1fa07d, 0x6f5b67207d, 0x6bd41fc07e, 0xdeb6e4c1fc07e, 0x202081, 0x4620d806802e01600a20500264110086, 0x21d06f03601ae0d20630278130086, 0x110828813a086, 0x10e828813e086, 0x6798144086, 0x6a68144086, 0x6082e0152086, 0xd4d02e0152086, 0xd8502e0152086, 0x38c0e6067032018e086, 0x3ac1a8086, 0x6a681ca086, 0x3724086, 0xd403a01700b00548298148088, 0x10007c839c1b00d006482e014e088, 0x8003e41ca0d50680324170088, 0x7201d00d80680324188088, 0x7201d00d8068032418c088, 0x7201d00e506c0334192088, 0x2a4132089, 0x142089, 0x970192089, 0x14208d, 0x14208f, 0x33c15e08f, 0x8b41e80f206e0354188094, 0x11683d01c80d806b0354190094, 0x6d81ec0be05c02dc14c096, 0xeb07481ec0f206f035c18c096, 0x8c41c00c00508278138098, 0x492098, 0x28413a099, 0x384142099, 0x6634142099, 0x6798142099, 0x6a68142099, 0x6bd4142099, 0xd403a016a0b00548298148099, 0xfc04001f20e80728354170099, 0x7201f20e80680324188099, 0x708364192099, 0x7c8364192099, 0x7c83641aa099, 0x7c83641ae099, 0x7c83841b2099, 0x663413c09c, 0x3780fc06002f416809c, 0x3b80fc06e835019809c, 0x3b80fc070037419809c, 0x38414209d, 0x1620a1, 0x1a20a1, 0x9241b20a1, 0x67981c20a1, 0x6a681c20a1, 0x3f81f80f207503981c80a2, 0x4440f207503981c80a2, 0x22107f83981c80a2, 0x2e01520a3, 0x7e03c41c20a3, 0x1ca0a3, 0x33180a3, 0x8841e80ec07403941880a4, 0x5a82b41520a5, 0x7282d415a0a5, 0x3d41ca0a5, 0x1c907c83d81d00e706c03181700a6, 0x5b82bc1520a7, 0x7382bc1520a7, 0x7382dc15e0a7, 0x4b20a8, 0x3c41620a9, 0x8003e41aa0d0064831816a0a9, 0x7e02000f9072836016a0a9, 0x36cdb0b12e07201d40e106b83341920a9, 0x6a815c0ab, 0x4ba0ac, 0x7883b41ca0ad, 0x7f82fc16e0af, 0x7f83bc1ce0af, 0x7f83c41de0af, 0xf804001e20ee07603a01a00b0, 0x4ca0b4, 0xfc04001f20e806c03541700b5, 0x7c83d41aa0b5, 0x7c83d41ca0b5, 0x2210fc04001f20e807283601700b7, 0x7f83dc1ce0b7, 0xfc04001fe0f907403601ae0b8, 0xfc04001fe0f9074039c1b00b8, 0x7e01fe0f907a03a01b00b8, 0x7e02000f907a03a01b00b8, 0x7e02000f907b03a01b00b8, 0x6a83341920c5, 0x3b41ca0c5, 0x3d41ca0c5, 0x7201d00e106a83341920c6, 0x73835c1920c7, 0x3c41a20c9, 0x7c83841b20c9, 0x1bd6d8583e41d20c9, 0x34419e0cd, 0x37adb6515007c02000f207883a019e0cd, 0x3c41a20cd, 0x7501f20e507083541a40cd, 0x7083741aa0cd, 0x7883b41ca0cd, 0x3c41a20cf, 0x7f83c41de0cf, 0x3c41c20d1, 0x7481a80d3, 0x7481ac0d3, 0x7c83841b20d5, 0x7c83d41ca0d5, 0x7c83841b20d7, 0x7f83841be0d7, 0x7f83e41ee0d7, 0x4041fe0df, 0xa803e00f907883b81d00e1, 0x1bd6d8584041f20e1, 0x1b66d8583a81cc0e4, 0x6bd41cc0e4, 0xdeb6c2c1cc0e4, 0x36cda9b07f83c41de0e4, 0x1ce0e5, 0x7c83c41d20e5, 0x3d41da0e5, 0x11083f81f80e5, 0x7c83c41d20e7, 0x3dc1de0e7, 0x22107f03f01e40ea, 0x1da0eb, 0x6f5b7260eb, 0x3fc1ee0ef, 0x1bd6dc984041f20f1, 0xdb383f81f80f2, 0x6f5b7260f3, 0x4041fe0f7, 0x410119, 0x41a119, 0x420119, 0x37ae119, 0x408129, 0x410129, 0x41a129, 0x422129, 0x37ae129, 0x40a12b, 0x41812b, 0x42212b, 0x42812b, 0x43212b, 0x41212d, 0x37ae12d, 0x41a133, 0x412135, 0x37ae135, 0x418141, 0x420141, 0x432141, 0x37ae141, 0x41a145, 0x41a149, 0x422149, 0x37ae149, 0x42a14b, 0x37ae14f, 0x41a159, 0x37ae161, 0x43016f, 0x430171, 0x4521a9, 0x4621a9, 0x4421ab, 0x4421ad, 0x43a1af, 0x4401af, 0x4461af, 0x4621af, 0x4421b5, 0x4401b7, 0x4441b7, 0x4421bd, 0x4521c7, 0x4381c9, 0x4401c9, 0x4441c9, 0x4521c9, 0x45a1c9, 0x4601c9, 0x4421d3, 0x4421d5, 0x43a1d7, 0x4421dd, 0x45a1e1, 0x4381f1, 0x4401f1, 0x4461f1, 0x4521f1, 0x4581f1, 0x4601f1, 0x4381f9, 0x4401f9, 0x4441f9, 0x4501f9, 0x4581f9, 0x4601f9, 0x9704b0248, 0x4ca249, 0xa804b8258, 0x542259, 0x34259e7, 0x34299e9, 0x347da13, 0x3481a15, 0x3535a3f, 0x3539a41, 0x37ada41, 0x358da9b, 0x3591a9d, 0x3615ac7, 0x35e9ac9, 0x36cdaf5, 0x3781af5, 0x366db0b, 0x36c9b0b, 0x6f5b727b39, 0x37adb67, 0x37adbc1, 0x1bd704c02180b805002680d405a029, 0x508218100058, 0x1c80e006002180c0040, 0x3fc1f20e4070030014208603e81b40c0019, 0x6f5b6160e405482180aa019, 0xe006a02180c0054, 0xd405082180fa06d, 0x7201d00e506c03541920a1, 0xe505082180fa06d, 0x25c11083f01d80ad055028413802c, 0xd7a87c01fe0e807202840fa06d, 0xa104301f40da061, 0xa104301f40da018, 0x1d20c005082180fa06d, 0xc105082180fa06d]
+def ts : List Step := [⟨0xa104301f40da040,52,0xe8057403c015f01a40590062818203d0076c0e40207038c041c047806b00d807800ee01dd01ba02d803782080324036808b01f603e802440f701ec026e053809c814a03de080004900900260044c08a00e7018e07fc0730204040c0824105820c⟩, ⟨0x9201c20a104301f40da02c,42,0x768053020c012006e00dd009a01ac06d81ef032602700fd81f20352057c02c01b9036c05ac0f4004401a200b40360125025a011c0a580e6040c0824106007a041a00e4105014e03f407d40f9814f⟩, ⟨0x4900e105082180fa06d,41,0x16c01b201fc0f28087005802240ef804003e204080dc81f4018a04540fb010501b60368038006f041c07d40f981ec029e05380a6004701ce022c06381ff01cc0810103020b0418083401c820a⟩, ⟨0x24805082180fa06d,24,0x4020680088810c010e01000fa01b903ec033406700d5041e00e40238114011607fc073020604120828106020d⟩, ⟨0x5082180fa06d,14,0xdc80ce008004e4044013704200834106020903fe022c0730047⟩, ⟨0xff07382f81700b7057825811c02e,7,0x7380e5013400e605c00af0168⟩, ⟨0x66304420e505e02e016a0b0056825010c034,5,0x19700fc01f00e60159⟩, ⟨0xd0a679c36c1ae07f82f81700b7053025811c02e,3,0x67809a0075⟩, ⟨0x97049212807e02f81780b7056828410c06001c00d006002e,41,0x630210013c0f5005402be05700298214039a072410980e401a6084806a00d6024a04c00a58139006e00d801c002402ac04e80fa81f3027807b403f81ec00ee04ec0f781f103e807d809e8137⟩, ⟨0xdeb89241800a104302000fa041,65,0x1c5027c07580ae0158013a04340af817603d402cc08400b50172029c05f0045005e00d00188215010a01dc01e803c007c01ac036007f007402380370081007602280468041008002200ff814c008e052c08a007a0048053409c8156027407b80f6013b03ea07cc09e01ef03e207d00fb013d026e06ac0dc81c1⟩, ⟨0x35e0ff07c83c81e20ea06802e0144070,6,0x80015101f407840e501cb⟩, ⟨0x10007f83e41e20e706c0340170070,5,0x1de03c804000b90199⟩, ⟨0x6bd358fa1311087e023010007f83e41d00e507003601700990430180040019,15,0x7400d007f006a0304101808502dc05c409f816f02e607c40fa01f6⟩, ⟨0x6f5c4920c005082180fa041,60,0x1404c800a014000d602e00a480b402ee065c0b300e801f6040c0ef81e5043207540ed00f901ee0658069821801a80334086009a0132024c04b80950190046010b01a60298011c0850114042201e80a6800c027204e001b0038004807b009d81f503e604f00f781f103e807d809e8137⟩, ⟨0x1bd6dc9ed941fe0f907403601aa0c905c0288142070,8,0x2a404a010c019f01ee04180a6012d⟩, ⟨0x3fc1f20f2074039c1b00d706482e0142096,13,0x18e026a049c0ec81d702b607440e9012a02f40530096818d⟩, ⟨0x4920c005082180fa041,41,0x1e603aa05cc102818a032208700be80a70182044805f002f006600d001881ff012603380d08117033a07f00fe821a03ea07d00f9815603ec00e001b813c027404f409c814d026e00900928113⟩, ⟨0xdeb07241f20f607403941b00c005c0284130086,14,0xc80175026c079408e011b03a807580e881d202aa07d40f98124⟩, ⟨0x6f581fe0f907403941b00d706483001700a104301f4082019,35,0x7fc018809301a406300c801360290076c08e011b03b4079c0f301e203c605cc0bc00be025604a4102821e031a05300968114007208740aa81f503e604900fc01fd⟩, ⟨0x37ac1c807c83a01ca0d806b03241700a104301f4082019,19,0x3d808300950230030c0bc0177006a04a4102814c025a05540fd01f503e604900fc01fd⟩, ⟨0x37ac0ff07c83a01ca0d806483001700a104301f4082019,27,0x25407600c302d400d40cb812802e606780d101e503bc08780ea01d30440087c0a6012d029600e410e815503e604900fc01fd⟩, ⟨0x1bd611086a01f80f907a83a01ca0d806002e014209804301d00e005802a8104078019,40,0x98006c02b0084036800a80b781a3034a0794035002c010400740ef814700fa04080b7015a032e0530096812f023a07f00f781f20230030c084010603f407d40f98124038e073c08d8155⟩, ⟨0x6f581fe0fc07c83a01ca0d806a03001700a104c02180e807002c0104078019,28,0x290060c06900f601fa088805f01f803fa04600670094018604940ed011b01ee05540e280fa03b603e008301fa03ea07cc092014c⟩, ⟨0x37ac0ff07c83a01ca0d806b03001700a104301f4082019,55,0x400d20077008405a405c0014005a063c07e006b02ca077c0b301e5016803d80b981810314088c0c401d703b0033807b810602100250046009502160460061802e018004940a60047022800e410e811d02aa07e80fa81f3024807bc0f901f603f007f40540221⟩, ⟨0xdeb66303e01e00d404001fe0f907b03a01ca0e106f03601aa0c005c028413008603e8160092041,49,0x1a9009c020000800500028034402f805c00ee02d005c006b02ca01580b4818201f803c406200fe01a404180840094012a030c092814c025a011c08a021d023a05540fd00d703f207d40f98124032a037c0f781f203ec07e00fe818a⟩, ⟨0x37adb93d4de79c4901f008003fc1f20f607a03a01b00c005081c00ce0600268124060019,31,0x120028005f009806a402c0080002000500f400d1005a01dc05c006b02ca05a407e00f101fc04180a6004703f407d40f981ef03e407d80fc01fd⟩, ⟨0x33d02480d403e41ca0b80508278138028,5,0x5700aa04b40a58155⟩, ⟨0x37adb0b12407c01fe0f907403401800a804301f4082019,10,0x8300f1005601b80b2806c03d0057c09281fa⟩, ⟨0x1bd6078030010c07d036019c09204101e00e0052020,7,0x6e00e1804000c202b404a80ec⟩, ⟨0x6f582000ff07c83c41d00e506c03001700a104301f4082019,56,0x44a00bc0c38226023402d0091019701de03f00808109024a01e808e80d703f2065406f81f603f007f40540221031a075c0e801db03cc05180c6013603ce00e40f580650450077c0fa81f302480530113811c03c407100f2811b03c605c4112015503da07bc0f9021d⟩, ⟨0x37ac10007f83e41d00e506c03001700a104301f4082019,37,0xd1005e01b004001ff00dc020404a822901d808a801482270238071008d81e203ca078c0b88047042208740aa80d703f207d40f98124032a037c0f681ef03e402a01108224⟩, ⟨0x1bd607f83e41d00e506c03001700a104301f4082019,11,0xbc06701ff0320046011580a8044207d40f98124⟩, ⟨0x3c01ca0c805c02180e0038,7,0x38804300ec032a07d40f98124⟩, ⟨0x6f5c1ca0ce06602b0130086033017006a029,13,0x1fe00d602e805a01ef03ec036007180df032a049008e8155⟩, ⟨0x37ae0e50670330158098043017009204101c00d4052026,14,0xf780c600d607d8027005d00be08b802d01ab00f404740aa80ae⟩, ⟨0x7c01fe0f907283001700a104302040fa04902080a404c019,46,0xdd80100028028403b806b014402a406381ef016e02c4030022c01ae07c8117816901f8011c01c80df032a04740aa81f903ea07cc09200c801fe060c04000d102ca0598081014c023006581168029012a02b8049821d⟩, ⟨0x9482b015208604081b008203c01c00b4048020,17,0x3c00ce004c01f809e009200440db809b036206b00d501ab0350069c0b28125⟩, ⟨0xdeb84001f20e805602180f007403901c00d8069030017008203c01a80b4052019,63,0x4cc0f3016102da05b005801f60012030805e80cd03ee0298063801f010400e400e801e03d20070041807b00bc037c02501c0036601980d701ad014802940338002007a00f0010001400000058009003a007e01240088025037206d40d901a60018009c036802800980144068009e02be07a80840165⟩, ⟨0xd8584001f20e805602180f007403901c00d8069030017008203c01a80b4052019,11,0x3b80be00a800c0033811900d002be07a80840165⟩, ⟨0x68fc15808604081f40d204101a80b4052019,62,0x13014102f2058c09501d503c003c007000a4014a02d000100200028000000b0012007400440fb012e004a06c80d3018603ee019004d009b01d4044408781100466014408500e502280460064010b01cc02300060125004e01b402601f903ea024c08600e902be07a8084016503e607c004a8097⟩, ⟨0x1f00ac04302040fa04101680a404e024,50,0xe5807602ce021407980e900ee07b00ca01f3023a04780b0015401d6037806f806603de0010002800603e201a000001f4009200440fb01b2019a07dc04d8111021e0440085011401cc023009280930218025c0af81ea021002540b28053⟩, ⟨0x1ac8d4de79c2000fc07c83c81d00e106c032017c0b8055029811805602a013809802e,15,0x2f00f380b203960724039013100ee07bc0f880b0017002d00fa01f3⟩, ⟨0xd7a83e41c80d805c02040fa041,9,0x218020e02600c9011603ee044c08c0095⟩, ⟨0x6f5c15808604081f40d004101a80b4052019,89,0xf501a6035004c817e046c02e005a01f6046e031c05700820084002001c801d03d2006000e008300e202bc03d804a038406f80dd01b300b2037c0d701b0035e06b40330067000e001801e803e00a4023803400140000005c00b0012007400fc0248011004a06fc0dc81b503640698089810a02280460064010b0218014c04f0120012c048404b811d02a6034011a804e0462009c04600e600500130049815f03d4042004a8165⟩, ⟨0x1a807403941800b805802a414c0a104301f40c0041,4,0x19e049810e812d⟩, ⟨0x25c07f83e41e20d8068021810207d02080b4052027,31,0x880060364032406700ca0472071407d00df02a4086007b816002300398046009e02a6025809080d00126025c029804b02be07a80840095⟩, ⟨0x25c07c83c41b20d104302040fa041,27,0x2c0a18144037a01e404c0184019606000bd80bb00f4003402d811f00b007b80f6011d02a60340049815f03d4042004a80c7⟩, ⟨0x69041f20d90430180070020,8,0x17e010c0c481f4034c03300f881f2⟩, ⟨0x1bd712e03001300860300160060029,4,0x100034402d0137⟩, ⟨0xdebea7348025c12407c435c0ee06802e01600a904c82180fa06002a810407e00c,22,0xae008500ea01dc01e803c0074003c09800800044034401c8046023e07b008e81ef011c046c0ee8153⟩, ⟨0xdeb89701f20d904302040fa041,65,0x200060018000809f014603240070024047c061407e00b8003202ac0560015014e07d010b80c103ec08ec0b002030246018806a00d50132050c0a20142028a08f401f81bd0372045008c008c00f4043000681f302400258090809703dc07b008e8153018e08f002d811f01a0057c02c01ea021002540498046⟩, ⟨0x9701f20d904302040fa041,57,0x1dd02ae060c0bf80a0016200c00b7009f015406f00b580cf01c206940688060040400c80218021026e02a005f00c1031205140be018b03f00338083019d03f807f411f80e502300494023010c00b6047c02c01f3024007e40fd009602420340049809702be07a80840095⟩, ⟨0x37adb6508003e41d00d806002e014408603e81c00c0041,12,0x4580548011821801ee032806580ce020c045c0898125⟩, ⟨0x9701fe0f907883941c208604081f4082019,49,0x233009c01a4094823002cc05dc0ef80f603ca05b80b1005302d6020011c80d1038a075410e812d01f403e0065010a0190042c073008c00b601600d582410480025804b81fa0242054c08f80d0012604600b0015f03d4042004a8186⟩, ⟨0x4b80f907883941c208604081f4082019,20,0x32e05d008101e303ba066012101140230025809080d00126025c0af81ea021002541200186⟩, ⟨0x44010007e03e41e40f107403901b00d005c02c0144070,8,0x33405400ba810401e403dc0f181dd⟩, ⟨0x97044210007f03e41e20e806c034010c07d03c01c00c0041,23,0x4b008c821d026e03440b5810e01ec048c0ce019b01e80450086011f02a607e809080d002c0057c0f50108⟩]
+def os : List (Nat × Nat) := [(525,0xa104301f40da040), (526,0x9201c20a104301f40da02c), (527,0x4900e105082180fa06d), (528,0x24805082180fa06d), (529,0x5082180fa06d), (530,0xff07382f81700b7057825811c02e), (531,0x66304420e505e02e016a0b0056825010c034), (532,0xd0a679c36c1ae07f82f81700b7053025811c02e), (533,0x97049212807e02f81780b7056828410c06001c00d006002e), (534,0xdeb89241800a104302000fa041), (535,0x35e0ff07c83c81e20ea06802e0144070), (536,0x10007f83e41e20e706c0340170070), (537,0x6bd358fa1311087e023010007f83e41d00e507003601700990430180040019), (538,0x6f5c4920c005082180fa041), (539,0x1bd6dc9ed941fe0f907403601aa0c905c0288142070), (540,0x3fc1f20f2074039c1b00d706482e0142096), (541,0x4920c005082180fa041), (542,0xdeb07241f20f607403941b00c005c0284130086), (543,0x6f581fe0f907403941b00d706483001700a104301f4082019), (544,0x37ac1c807c83a01ca0d806b03241700a104301f4082019), (545,0x37ac0ff07c83a01ca0d806483001700a104301f4082019), (546,0x1bd611086a01f80f907a83a01ca0d806002e014209804301d00e005802a8104078019), (547,0x6f581fe0fc07c83a01ca0d806a03001700a104c02180e807002c0104078019), (548,0x37ac0ff07c83a01ca0d806b03001700a104301f4082019), (549,0xdeb66303e01e00d404001fe0f907b03a01ca0e106f03601aa0c005c028413008603e8160092041), (550,0x37adb93d4de79c4901f008003fc1f20f607a03a01b00c005081c00ce0600268124060019), (551,0x33d02480d403e41ca0b80508278138028), (552,0x37adb0b12407c01fe0f907403401800a804301f4082019), (553,0x1bd6078030010c07d036019c09204101e00e0052020), (554,0x6f582000ff07c83c41d00e506c03001700a104301f4082019), (555,0x37ac10007f83e41d00e506c03001700a104301f4082019), (556,0x1bd607f83e41d00e506c03001700a104301f4082019), (557,0x3c01ca0c805c02180e0038), (558,0x6f5c1ca0ce06602b0130086033017006a029), (559,0x37ae0e50670330158098043017009204101c00d4052026), (560,0x7c01fe0f907283001700a104302040fa04902080a404c019), (561,0x9482b015208604081b008203c01c00b4048020), (562,0xdeb84001f20e805602180f007403901c00d8069030017008203c01a80b4052019), (563,0xd8584001f20e805602180f007403901c00d8069030017008203c01a80b4052019), (564,0x68fc15808604081f40d204101a80b4052019), (565,0x1f00ac04302040fa04101680a404e024), (566,0x1ac8d4de79c2000fc07c83c81d00e106c032017c0b8055029811805602a013809802e), (567,0xd7a83e41c80d805c02040fa041), (568,0x6f5c15808604081f40d004101a80b4052019), (569,0x1a807403941800b805802a414c0a104301f40c0041), (570,0x25c07f83e41e20d8068021810207d02080b4052027), (571,0x25c07c83c41b20d104302040fa041), (572,0x69041f20d90430180070020), (573,0x1bd712e03001300860300160060029), (574,0xdebea7348025c12407c435c0ee06802e01600a904c82180fa06002a810407e00c), (575,0xdeb89701f20d904302040fa041), (576,0x9701f20d904302040fa041), (577,0x37adb6508003e41d00d806002e014408603e81c00c0041), (578,0x9701fe0f907883941c208604081f4082019), (579,0x4b80f907883941c208604081f4082019), (580,0x44010007e03e41e40f107403901b00d005c02c0144070), (581,0x97044210007f03e41e20e806c034010c07d03c01c00c0041)]
+def seedMask (i : Nat) : Nat := val (ws[i]?.getD 0)
+theorem wsLen : ws.length = 525 := by decide +kernel
+def seedRef (i : Nat) : Nat := let page:=i/64; let w : Nat := if page<9 then (if page<4 then (if page<2 then (if page<1 then 0x24e11708ac45120d8f947c63df1ee0f647983c31de8ef07743b21d48ea07263711b28d906a034919b8c9860e3031800a8854224d11a88ac4121d80e086e435416a0a6853028a13f09a04b022010007e83f01ae0d506902a810407b03a81c00de06e030813807c00f else 0x435a0d904e8263fe1facfbe7dd3db1eccf447a13d01e5cef67523a81c84e086f73789b84d906bb35a9ad0d5a6a13459a04cf066a332198cc9c63c31a17fcbe65d62e3970cb7e5ac2c615f0af256a2ab9548a9e535299947ca2e50728093ac9a24be25892b494c4a1) else (if page<3 then 0x65eb2f1972cae64bb2598e4c235f8aef9768ba85c62e116b6b45598acc15c4adb56aab35598abc55caaa953ca9b5472a2d506a8052728bd45ca2d516289d44aa1e50ba85540ea034fc27813bc98f4b1255d27e93e49d24e524891948c23f115a8a944ea20910086f else 0x7a53d15e88f437a0bccde64f317983cbde5cf2b794bc9de22f07782bc0ddceedd76bbb59d9cecc75e3ae9d5ae6172fb969caae53728b941c8ce4271eb8f1c6ae2b71436c5b60daf6d536a1b3ed9d6cb3529a92d486a3b4e1a44d13684b421a0ecec674b3819a8cd1)) else (if page<6 then (if page<5 then 0x9534a3e50328093fc9fa4fb272938498e4832328fbc7ce3931c78c4455229514889ec4e626912c892c46e06b03081740a6045021810406a033015809c031feeff47f5bfa9fcefe67f23f3df9cfcb7e23ee5f6afb17d0be55f1af687b33d95ec4f527a8bd41e9ef4b else 0xa935496a37510a8553ba9cf4e6a72d3428ff47da3e51d68e3463a2d514289b442a1ed0a2847422a0dd0367ef3f19eccf0e7813bb9da4e8e73739a9c7ce1a6f336e9afcd3a69134799c4cc66593299904c7e6353169844b3258b2c49614af25712b795acaca5632ab) else (if page<7 then 0xb38598acbb65ab2cd936c95649b23d91ac57626b10d85ec25610b07d83ac1b60bb05581ec0d605b0257debe95f3af9577ebb95d3ae95732b8f5bfadcd692b3d59bacbd64eb23590ac7d63ab1b58aabed5e6acd563ab0d56eab154faa6d51aa7f538a97d4aea55529 else (if page<8 then 0xc85e0e2f977cabe45f1af8b7c4be1df02f7f7bebdedef2f777b9bdc5edef6d7b5bd5dea6f4f7a3bce5e6ef35799bcc5e5ef1778abc4de22f0f786bb9dd92eb3754ba75ceae73738b9bdcdae6b732b8cdc4ae2370bb81dc02dff6feb7cdbcede36efb5a5abad39686 else 0x1978cbbe5cb2e3959ca6e51f287926c92e48323b91c)))) else 0; (w >>> (13*(i%64))) &&& 8191
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg0 : ∀ k : Fin 64, 0 ≤ seedRef (0+k.val) ∧ seedRef (0+k.val) < 6092 ∧ seedMask (0+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (0+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg64 : ∀ k : Fin 64, 0 ≤ seedRef (64+k.val) ∧ seedRef (64+k.val) < 6092 ∧ seedMask (64+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (64+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg128 : ∀ k : Fin 64, 0 ≤ seedRef (128+k.val) ∧ seedRef (128+k.val) < 6092 ∧ seedMask (128+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (128+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg192 : ∀ k : Fin 64, 0 ≤ seedRef (192+k.val) ∧ seedRef (192+k.val) < 6092 ∧ seedMask (192+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (192+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg256 : ∀ k : Fin 64, 0 ≤ seedRef (256+k.val) ∧ seedRef (256+k.val) < 6092 ∧ seedMask (256+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (256+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg320 : ∀ k : Fin 64, 0 ≤ seedRef (320+k.val) ∧ seedRef (320+k.val) < 6092 ∧ seedMask (320+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (320+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg384 : ∀ k : Fin 64, 0 ≤ seedRef (384+k.val) ∧ seedRef (384+k.val) < 6092 ∧ seedMask (384+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (384+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Pg448 : ∀ k : Fin 62, 0 ≤ seedRef (448+k.val) ∧ seedRef (448+k.val) < 6092 ∧ seedMask (448+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (448+k.val)-0) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Eq (i : Nat) (hl : 0 ≤ i) (hi : i < 510) : 0 ≤ seedRef (i) ∧ seedRef (i) < 6092 ∧ seedMask (i) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (seedRef (i)-0) := by
+  by_cases hh256 : i<256
+  · by_cases hh128 : i<128
+    · by_cases hh64 : i<64
+      · have h := origin0Pg0 ⟨i-0,by omega⟩
+        rw [show 0+(i-0)=i by omega] at h
+        exact h
+      · have h := origin0Pg64 ⟨i-64,by omega⟩
+        rw [show 64+(i-64)=i by omega] at h
+        exact h
+    · by_cases hh192 : i<192
+      · have h := origin0Pg128 ⟨i-128,by omega⟩
+        rw [show 128+(i-128)=i by omega] at h
+        exact h
+      · have h := origin0Pg192 ⟨i-192,by omega⟩
+        rw [show 192+(i-192)=i by omega] at h
+        exact h
+  · by_cases hh384 : i<384
+    · by_cases hh320 : i<320
+      · have h := origin0Pg256 ⟨i-256,by omega⟩
+        rw [show 256+(i-256)=i by omega] at h
+        exact h
+      · have h := origin0Pg320 ⟨i-320,by omega⟩
+        rw [show 320+(i-320)=i by omega] at h
+        exact h
+    · by_cases hh448 : i<448
+      · have h := origin0Pg384 ⟨i-384,by omega⟩
+        rw [show 384+(i-384)=i by omega] at h
+        exact h
+      · have h := origin0Pg448 ⟨i-448,by omega⟩
+        rw [show 448+(i-448)=i by omega] at h
+        exact h
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin0Lift (i : Nat) (hl : 0 ≤ i) (hi : i < 6092) : (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State7) i = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u60Bank76575) (i-0) := by
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited7 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited6 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited5 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited4 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited3 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited2 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited1 i (by omega)]
+  simp only [Nat.sub_zero]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin2Pg510 : ∀ k : Fin 1, 6159 ≤ seedRef (510+k.val) ∧ seedRef (510+k.val) < 6209 ∧ seedMask (510+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh2) (seedRef (510+k.val)-6159) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh2]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin2Eq (i : Nat) (hl : 510 ≤ i) (hi : i < 511) : 6159 ≤ seedRef (i) ∧ seedRef (i) < 6209 ∧ seedMask (i) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh2) (seedRef (i)-6159) := by
+  have h := origin2Pg510 ⟨i-510,by omega⟩
+  rw [show 510+(i-510)=i by omega] at h
+  exact h
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin2Lift (i : Nat) (hl : 6159 ≤ i) (hi : i < 6209) : (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State7) i = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh2) (i-6159) := by
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited7 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited6 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited5 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited4 i (by omega)]
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited3 i (by omega)]
+  simpa only [show 6159+(i-6159)=i by omega] using OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25FreshAt2 (i-6159) (by omega)
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin6Pg511 : ∀ k : Fin 6, 6395 ≤ seedRef (511+k.val) ∧ seedRef (511+k.val) < 6455 ∧ seedMask (511+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh6) (seedRef (511+k.val)-6395) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh6]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin6Eq (i : Nat) (hl : 511 ≤ i) (hi : i < 517) : 6395 ≤ seedRef (i) ∧ seedRef (i) < 6455 ∧ seedMask (i) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh6) (seedRef (i)-6395) := by
+  have h := origin6Pg511 ⟨i-511,by omega⟩
+  rw [show 511+(i-511)=i by omega] at h
+  exact h
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin6Lift (i : Nat) (hl : 6395 ≤ i) (hi : i < 6455) : (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State7) i = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh6) (i-6395) := by
+  rw [OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Inherited7 i (by omega)]
+  simpa only [show 6395+(i-6395)=i by omega] using OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25FreshAt6 (i-6395) (by omega)
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin7Pg517 : ∀ k : Fin 8, 6455 ≤ seedRef (517+k.val) ∧ seedRef (517+k.val) < 6521 ∧ seedMask (517+k.val) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh7) (seedRef (517+k.val)-6455) := by
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh7]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin7Eq (i : Nat) (hl : 517 ≤ i) (hi : i < 525) : 6455 ≤ seedRef (i) ∧ seedRef (i) < 6521 ∧ seedMask (i) = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh7) (seedRef (i)-6455) := by
+  have h := origin7Pg517 ⟨i-517,by omega⟩
+  rw [show 517+(i-517)=i by omega] at h
+  exact h
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem origin7Lift (i : Nat) (hl : 6455 ≤ i) (hi : i < 6521) : (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State7) i = (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh7) (i-6455) := by
+  simpa only [show 6455+(i-6455)=i by omega] using OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25FreshAt7 (i-6455) (by omega)
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem seedGood (f : Nat → Bool) (h : ∀ j<6521, Sat f ((Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State7) j)) : ∀ w ∈ ws, Sat f (val w) := by
+  intro w hw
+  obtain ⟨i,hiw,rfl⟩ := List.mem_iff_getElem.mp hw
+  have hn := hiw
+  rw [wsLen] at hn
+  by_cases hs511 : i < 511
+  · by_cases hs510 : i < 510
+    · obtain ⟨lo,hi,eq⟩ := origin0Eq i (by omega) (by omega)
+      have v := h (seedRef i) (by omega)
+      rw [origin0Lift (seedRef i) lo hi, ← eq] at v
+      unfold seedMask at v
+      rw [List.getElem?_eq_getElem hiw,Option.getD_some] at v
+      exact v
+    · obtain ⟨lo,hi,eq⟩ := origin2Eq i (by omega) (by omega)
+      have v := h (seedRef i) (by omega)
+      rw [origin2Lift (seedRef i) lo hi, ← eq] at v
+      unfold seedMask at v
+      rw [List.getElem?_eq_getElem hiw,Option.getD_some] at v
+      exact v
+  · by_cases hs517 : i < 517
+    · obtain ⟨lo,hi,eq⟩ := origin6Eq i (by omega) (by omega)
+      have v := h (seedRef i) (by omega)
+      rw [origin6Lift (seedRef i) lo hi, ← eq] at v
+      unfold seedMask at v
+      rw [List.getElem?_eq_getElem hiw,Option.getD_some] at v
+      exact v
+    · obtain ⟨lo,hi,eq⟩ := origin7Eq i (by omega) (by omega)
+      have v := h (seedRef i) (by omega)
+      rw [origin7Lift (seedRef i) lo hi, ← eq] at v
+      unfold seedMask at v
+      rw [List.getElem?_eq_getElem hiw,Option.getD_some] at v
+      exact v
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem checkOK : check ws ts os = true := by decide +kernel
+def outMask (i : Nat) : Nat := val ((os[i]?.getD (0,0)).2)
+theorem osLen : os.length = 57 := by decide +kernel
+noncomputable def wantedMask (i : Nat) : Nat := (Classical.choose OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh8) i
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem outPg0 : ∀ k : Fin 57, wantedMask (0+k.val)=outMask (0+k.val) := by
+  unfold wantedMask
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25Fresh8]
+  decide +kernel
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem outEq (i : Nat) (hi : i<57) : wantedMask (i)=outMask (i) := by
+  have h := outPg0 ⟨i-0,by omega⟩
+  rw [show 0+(i-0)=i by omega] at h
+  exact h
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem outGood (f : Nat → Bool) (h : ∀ o ∈ os, Sat f (val o.2)) (i : Nat) (hi : i<57) : Sat f (outMask i) := by
+  have hb : i<os.length := by rw [osLen]; exact hi
+  unfold outMask
+  rw [List.getElem?_eq_getElem hb,Option.getD_some]
+  exact h _ (List.getElem_mem hb)
+end U25NextBalanced
+open U25NextBalanced Q7Rup
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 900000000 in
+theorem OMA.solution : OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1.H1 := by
+  intro f hf i hi
+  rw [Classical.choose_spec OMA.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1_H3_R1_H4_R1_H3_R1_H2_R2_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.u25State8]
+  by_cases h : i<6521
+  · simp only [if_pos h]
+    exact hf i h
+  · simp only [if_neg h]
+    have hj : i-6521 < 57 := by omega
+    have good := check_sound ws ts os (seedGood f hf) checkOK
+    have q := outEq (i-6521) hj
+    change Sat f (wantedMask (i-6521))
+    rw [q]
+    exact outGood f good _ hj
