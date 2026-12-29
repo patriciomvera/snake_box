@@ -1,1 +1,0 @@
-Complete exact seven-node second chronological transition source-only. Root-only activation requires separate approval. 23,567 rows77100–100290 (first previous transition ends before77099 middle), 7593 old+501 new; no repeat. All candidate proofs and actual ordered ancestors pinned.

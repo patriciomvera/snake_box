@@ -1,1 +1,0 @@
-Eight exact ancestor reductions actual accepted raw guard/source/lineage/axioms independently checked. Only old/new single child terminals activated. All original Lean bytes unchanged, prior ancestor/root recheck impossible.
