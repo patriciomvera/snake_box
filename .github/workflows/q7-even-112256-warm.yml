@@ -1,4 +1,4 @@
-name: C4 even 802f 012347 333356 complete branches
+name: C4 even 802f 012347 333356 bounded three-way replacements
 on:
   push:
     branches: [checkpoint/c4-even-112256-warm-v1]
@@ -22,8 +22,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/8cafa9874d22aa4fa6159383a8657e41ce1aee81/checkpoints/q7-derived/even42422/original-route/wide802f/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
-          printf '%s  %s\n' 'e3e99c9e42576df6a13dd90ae670bd8b30306db461bd9a0f7fa7d1ce36a73b96' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
+          curl --proto '=https' --retry 3 --retry-all-errors -fsSL 'https://raw.githubusercontent.com/patriciomvera/snake_box/1349fea8096afdf02818541ad56b049d1f38ee20/checkpoints/q7-derived/even42422/original-route/wide802f/ordered-hold/run.sh' -o "$RUNNER_TEMP/verify-even112.sh"
+          printf '%s  %s\n' '13454663c29ff53cd09358052d08ac2debc68b0403f95b5635befa9a7350202f' "$RUNNER_TEMP/verify-even112.sh" | sha256sum -c -
           curl --proto '=https' -fsSL --retry 6 --retry-all-errors --connect-timeout 25 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
@@ -39,13 +39,13 @@ jobs:
           PLAN_ONLY=1 bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/plan.log"
           grep -Fx "PLAN_ONLY_OK ${{ matrix.batch }}" "$RUNNER_TEMP/plan.log"
           case "${{ matrix.batch }}" in
-            012347) digest=2c7de323aeb8cb805e0df606ac3bf082283af8e81e6a3178a5d313c19c20900d ;;
-            333356) digest=c2e931d6340aa4f96b90501004d06e3954a7d2516938ed685d09b6cfb90c925e ;;
+            012347) digest=e2e523f97e841e2be915ced1d32823f7f60a44b2f9a059e60cfed01cf963b8e7 ;;
+            333356) digest=02c447c181fa73e839c6f857253ed1b40c6b2219a771c332edcd714accbcac9e ;;
             *) exit 64 ;;
           esac
           echo "$digest  $RUNNER_TEMP/plan.log" | sha256sum -c -
           grep '^Q7_PLAN ' "$RUNNER_TEMP/plan.log"
-          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" ONE_SPINE_CHECK=${{ matrix.batch }} bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/even112.log"
+          sudo -n --preserve-env=LEAN_NUM_THREADS,MALLOC_ARENA_MAX,ELAN_TOOLCHAIN systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=continue --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" ONE_BOUNDED_CHECK=${{ matrix.batch }} bash "$RUNNER_TEMP/verify-even112.sh" "${{ matrix.batch }}" "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/even112.log"
       - name: Save complete per-group verdicts, logs and hashes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
