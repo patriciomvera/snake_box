@@ -1,0 +1,62 @@
+name: Q7 C6 R7 next exact archived midpoint337162 children
+on:
+  push:
+    branches: ["checkpoint/q7-c6-r7-next337162-first4-inherited-next-first8-active"]
+    paths: [".github/workflows/q7-c6-r7-next337162-first4-inherited-next-first8.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-r7-next337162-first4-inherited-next-first8-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [p1, p2, p3, p4, p5, p6, p7, p8]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: 33ac07250d65e0ad57e1fefba30dc7378605cf48
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-r7-next337162-first4-inherited-next-stage
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == p1 || "$SCOPE" == p2 || "$SCOPE" == p3 || "$SCOPE" == p4 || "$SCOPE" == p5 || "$SCOPE" == p6 || "$SCOPE" == p7 || "$SCOPE" == p8 ]]
+          test "$(git -C source rev-parse HEAD)" = 33ac07250d65e0ad57e1fefba30dc7378605cf48
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-r7-next337162-first4-inherited-next-stage"
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-first4-inherited-next-first8-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 1e8694807356c04b02560290f3b158dc96c6e3cb6306ca221c332c1ceade5b78 SHA256SUMS | sha256sum -c -; printf '%s  %s\n' 0c5b46136265d0d7c89d2007df1638418c2d3adc0dd07072b879568fd00ae7ce run-r7-next337162-first4-inherited-next.sh | sha256sum -c -; bash run-r7-next337162-first4-inherited-next.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-r7-next337162-first4-inherited-next.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-r7-next337162-first4-inherited-next-first8-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-r7-next337162-first4-inherited-next-first8-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-r7-next337162-first4-inherited-next-first8-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={"p1":"r7_next313577_h2_old1","p2":"r7_next313577_h2_old2","p3":"r7_next313577_h2_old3","p4":"r7_next313577_h2_old4","p5":"r7_next360753_h1_old1","p6":"r7_next360753_h1_old2","p7":"r7_next360753_h1_old3","p8":"r7_next360753_h1_old4"}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-r7-next337162-first4-inherited-next-first8-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-r7-next337162-first4-inherited-next-first8-evidence
+          if-no-files-found: warn
