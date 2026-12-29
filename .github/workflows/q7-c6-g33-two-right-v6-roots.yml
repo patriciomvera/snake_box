@@ -1,0 +1,62 @@
+name: Q7 C6 G33 two right shared catalogue genuine roots
+on:
+  push:
+    branches: ["checkpoint/q7-c6-g33-two-right-v6-roots-active"]
+    paths: [".github/workflows/q7-c6-g33-two-right-v6-roots.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: q7-c6-g33-two-right-v6-roots-exact
+  cancel-in-progress: false
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [p1, p2]
+    steps:
+      - name: Checkout immutable exact accepted-root activation and child sources
+        uses: actions/checkout@v4
+        with:
+          ref: f82ad30627433640a4b0513fea49a5a1dc5c70fc
+          path: source
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-triangle-whole/G33-two-right-v6-root-ready
+      - name: Exact single child unchanged official 12G checker
+        env:
+          SCOPE: ${{ matrix.group }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE" == p1 || "$SCOPE" == p2 ]]
+          test "$(git -C source rev-parse HEAD)" = f82ad30627433640a4b0513fea49a5a1dc5c70fc
+          pkg="$GITHUB_WORKSPACE/source/checkpoints/q7-derived/c6-triangle-whole/G33-two-right-v6-root-ready"
+          mkdir -p "$RUNNER_TEMP/q7-c6-g33-two-right-v6-roots-evidence"
+          (cd "$pkg"; printf '%s  %s\n' 1d7600551fa6a01a54fcf076166b18b36bd1e98e989b2f3d34851ec9b7cdb99e SHA256SUMS | sha256sum -c -; printf '%s  %s\n' b817761b441bf2ecb81938dbf6eb6934ad7485b5e5c20b2811669dd572536e9a run-g33-two-right-roots.sh | sha256sum -c -; bash run-g33-two-right-roots.sh --plan "$SCOPE")
+          sudo -n systemd-run --quiet --scope -p MemoryMax=12G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- env HOME="$HOME" PATH="$PATH" bash "$pkg/run-g33-two-right-roots.sh" --run "$SCOPE" 2>&1 | tee "$RUNNER_TEMP/q7-c6-g33-two-right-v6-roots-evidence/full.log"
+      - name: Preserve original raw checker files
+        if: always()
+        shell: bash
+        env:
+          SCOPE: ${{ matrix.group }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/q7-c6-g33-two-right-v6-roots-evidence"
+          python3 -I - "$RUNNER_TEMP/q7-c6-g33-two-right-v6-roots-evidence" "$SCOPE" <<'PY'
+          import pathlib,re,shutil,sys
+          p=pathlib.Path(sys.argv[1]);log=p/'full.log';key={"p1":"g33v6_other_00","p2":"g33v6_other_01"}[sys.argv[2]]
+          if log.exists():
+              for m in re.finditer(r'^Q7_C6_WORK (/tmp/q7-c6-half\.[A-Za-z0-9]+)$',log.read_text(errors='replace'),re.M):
+                  q=pathlib.Path(m[1])
+                  for d in q.glob('run/result.*/'+key):
+                      if d.is_dir(): shutil.copytree(d,p/key,dirs_exist_ok=True)
+          PY
+      - name: Upload exact raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q7-c6-g33-two-right-v6-roots-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q7-c6-g33-two-right-v6-roots-evidence
+          if-no-files-found: warn
