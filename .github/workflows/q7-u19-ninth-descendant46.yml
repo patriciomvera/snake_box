@@ -1,0 +1,111 @@
+name: Q7 U19 ninth 46 exact descendants
+on:
+  push:
+    branches: [checkpoint/q7-u19-ninth-descendant46-provider]
+    paths: [".github/workflows/q7-u19-ninth-descendant46.yml"]
+permissions:
+  contents: read
+jobs:
+  exact-shared:
+    if: ${{ github.repository == 'patriciomvera/snake_box' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - side: left
+            manifest: d25e1e0236a842ca37085815d7d3554bcd00c70c07889054ea90ce96967f800f
+            count: 22
+          - side: right
+            manifest: bfa901ad3808d5b5bf63830eb81b4490264311bee0a869162467d10c87fd81a3
+            count: 24
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 1bfa59eadd00ad2881ba15aab0bbce584cfdcf19
+          path: handoff
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a358e1a0e45b7a5957722eb59d11c8aa09205274
+          path: materializer
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/ninth-continuation-normalized
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          path: offline-pack
+          sparse-checkout: checkpoints/q7-c4-42222-recovery
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 17af37535c0eba60eefa63afc1857d4cc4194dec
+          path: prior
+          sparse-checkout: checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4a6ab54b8939a198abaf1939fb1c60d41ba92e4f
+          path: actual
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/u19-ninth-mid7866-52559160970
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7f00c05252cbdb5197ff8a41797856944f67dd38
+          path: shared
+          sparse-checkout: checkpoints/q7-derived/acceptance-ledger/u19-ninth-shared-52562154049
+          persist-credentials: false
+      - name: Exact source and provider dry plan
+        shell: bash
+        env:
+          SIDE: ${{ matrix.side }}
+          MANIFEST: ${{ matrix.manifest }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          MAT="$PWD/materializer/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/ninth-continuation-normalized/materialize-u19-ninth-descendants.py"
+          echo "60ae5de78c2ffabd3aa123540a7485ae97ccd9efd3f3a964969cc2f0eb493c02  $MAT" | sha256sum -c -
+          P="$PWD/prior/checkpoints/q7-derived/U-nine-new-certified-roots-cnf-v1/U20a19-indexed-bank-source-v1/next-balanced-2176-2826-four-finalmap-stage"
+          V="$PWD/offline-pack/checkpoints/q7-c4-42222-recovery"
+          PKG="$RUNNER_TEMP/descendant-package"
+          OMA="$RUNNER_TEMP/zh5-offline"
+          RUN="$RUNNER_TEMP/descendant-run"
+          printf 'PKG=%s\nOMA=%s\nRUN=%s\n' "$PKG" "$OMA" "$RUN" >> "$GITHUB_ENV"
+          test "$(git -C offline-pack rev-parse HEAD)" = 618dd9f339fd497b0e42d5f1ad7c861c523f9081
+          bash "$V/prepare-oma-offline.sh" "$V/oma-vendor" "$P/oma-objects.txt" "$OMA" "$V/oma-metadata" | tee "$RUNNER_TEMP/offline.log"
+          python3 -I "$MAT" handoff prior actual shared "$PKG" "$OMA" "$SIDE" | tee "$RUNNER_TEMP/materialize.log"
+          echo "$MANIFEST  $PKG/SHA256SUMS" | sha256sum -c -
+          PLAN_ONLY=1 bash "$PKG/run-chain.sh" "$PKG" "$RUNNER_TEMP/dry-plan" "$OMA" | tee "$RUNNER_TEMP/plan.log"
+          test "$(wc -l < "$RUNNER_TEMP/plan.log")" = "$COUNT"
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Exact unchanged sequential checker
+        shell: bash
+        timeout-minutes: 340
+        run: bash "$PKG/run-chain.sh" "$PKG" "$RUN" "$OMA"
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: u19-ninth-descendant-${{ matrix.side }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/offline.log
+            ${{ runner.temp }}/materialize.log
+            ${{ runner.temp }}/plan.log
+            ${{ runner.temp }}/descendant-run/*.log
+            ${{ runner.temp }}/descendant-run/keys.txt
+            ${{ runner.temp }}/descendant-run/receipts/*/*.log
+            ${{ runner.temp }}/descendant-run/receipts/*/metrics.txt
+            ${{ runner.temp }}/descendant-run/receipts/*/verdict.json
+            ${{ runner.temp }}/descendant-run/receipts/*/checked.sha256
+            ${{ runner.temp }}/descendant-run/receipts/*/tests/*.json
+            ${{ runner.temp }}/descendant-run/receipts/*/tests/identifier
+            ${{ runner.temp }}/descendant-run/receipts/*/tests/candidate
