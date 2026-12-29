@@ -1,0 +1,2037 @@
+{
+  "schema": "q7.u13.next-aggregate-origin-bank.audit.v1",
+  "status": "SOURCE ONLY exact archived replay and bank reuse measurement, no Lean or solver",
+  "sourceParentSHA": "b094857452077cc6b7353e051084e66dd45d3123812fa947e50834bde33acfe8",
+  "nextTarget": "H2 of original accepted b0948574",
+  "priorInterval5379": "CURRENT final map run52506872774; hold next source runtime until strict actual",
+  "allOriginalRowsRetained": true,
+  "architecture": "Theorem-only exact origin-index validity lookup in genuine ancestor; every terminal queries concrete input/fresh origin, then direct ordered RUP fresh rows. Duplicate masks do not reduce replay. No arbitrary sibling imports or unchecked hash membership.",
+  "interval": [
+    5379,
+    8867
+  ],
+  "inputRows": 3909,
+  "outputRows": 4460,
+  "originalAdds": 3488,
+  "originalHints": 95850,
+  "duplicateInputMasks": 2,
+  "duplicateDerivedMasks": 0,
+  "duplicateRupHintsElided": 0,
+  "canonicalAdds": 3488,
+  "canonicalHints": 95850,
+  "outputDistinctMasks": 4460,
+  "original900": {
+    "packets": 110,
+    "totalSeedRefs": 29769,
+    "distinctOriginalSeedRefs": 2524,
+    "repeatedOriginalSeedRefs": 23470,
+    "maxSeeds": 486,
+    "maxHints": 900,
+    "maxRows": 98,
+    "packetStats": [
+      {
+        "rows": 38,
+        "hints": 887,
+        "seeds": 267,
+        "originalSeeds": 267
+      },
+      {
+        "rows": 29,
+        "hints": 890,
+        "seeds": 235,
+        "originalSeeds": 231
+      },
+      {
+        "rows": 32,
+        "hints": 864,
+        "seeds": 266,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 31,
+        "hints": 882,
+        "seeds": 305,
+        "originalSeeds": 279
+      },
+      {
+        "rows": 28,
+        "hints": 870,
+        "seeds": 233,
+        "originalSeeds": 226
+      },
+      {
+        "rows": 28,
+        "hints": 873,
+        "seeds": 260,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 30,
+        "hints": 897,
+        "seeds": 296,
+        "originalSeeds": 281
+      },
+      {
+        "rows": 30,
+        "hints": 889,
+        "seeds": 242,
+        "originalSeeds": 228
+      },
+      {
+        "rows": 26,
+        "hints": 879,
+        "seeds": 277,
+        "originalSeeds": 262
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 265,
+        "originalSeeds": 243
+      },
+      {
+        "rows": 26,
+        "hints": 880,
+        "seeds": 264,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 29,
+        "hints": 878,
+        "seeds": 223,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 28,
+        "hints": 893,
+        "seeds": 273,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 25,
+        "hints": 846,
+        "seeds": 237,
+        "originalSeeds": 226
+      },
+      {
+        "rows": 22,
+        "hints": 876,
+        "seeds": 246,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 23,
+        "hints": 899,
+        "seeds": 248,
+        "originalSeeds": 240
+      },
+      {
+        "rows": 29,
+        "hints": 858,
+        "seeds": 269,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 25,
+        "hints": 869,
+        "seeds": 242,
+        "originalSeeds": 224
+      },
+      {
+        "rows": 28,
+        "hints": 854,
+        "seeds": 226,
+        "originalSeeds": 204
+      },
+      {
+        "rows": 37,
+        "hints": 899,
+        "seeds": 245,
+        "originalSeeds": 222
+      },
+      {
+        "rows": 39,
+        "hints": 895,
+        "seeds": 289,
+        "originalSeeds": 288
+      },
+      {
+        "rows": 29,
+        "hints": 892,
+        "seeds": 285,
+        "originalSeeds": 275
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 266,
+        "originalSeeds": 250
+      },
+      {
+        "rows": 22,
+        "hints": 854,
+        "seeds": 243,
+        "originalSeeds": 219
+      },
+      {
+        "rows": 38,
+        "hints": 896,
+        "seeds": 293,
+        "originalSeeds": 270
+      },
+      {
+        "rows": 41,
+        "hints": 883,
+        "seeds": 294,
+        "originalSeeds": 269
+      },
+      {
+        "rows": 29,
+        "hints": 890,
+        "seeds": 241,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 21,
+        "hints": 895,
+        "seeds": 234,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 21,
+        "hints": 898,
+        "seeds": 230,
+        "originalSeeds": 187
+      },
+      {
+        "rows": 24,
+        "hints": 887,
+        "seeds": 258,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 27,
+        "hints": 887,
+        "seeds": 232,
+        "originalSeeds": 211
+      },
+      {
+        "rows": 29,
+        "hints": 886,
+        "seeds": 267,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 36,
+        "hints": 866,
+        "seeds": 240,
+        "originalSeeds": 206
+      },
+      {
+        "rows": 23,
+        "hints": 865,
+        "seeds": 223,
+        "originalSeeds": 187
+      },
+      {
+        "rows": 25,
+        "hints": 884,
+        "seeds": 280,
+        "originalSeeds": 245
+      },
+      {
+        "rows": 25,
+        "hints": 900,
+        "seeds": 244,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 27,
+        "hints": 867,
+        "seeds": 240,
+        "originalSeeds": 202
+      },
+      {
+        "rows": 26,
+        "hints": 863,
+        "seeds": 242,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 22,
+        "hints": 877,
+        "seeds": 243,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 22,
+        "hints": 900,
+        "seeds": 274,
+        "originalSeeds": 232
+      },
+      {
+        "rows": 31,
+        "hints": 891,
+        "seeds": 274,
+        "originalSeeds": 231
+      },
+      {
+        "rows": 26,
+        "hints": 899,
+        "seeds": 281,
+        "originalSeeds": 241
+      },
+      {
+        "rows": 34,
+        "hints": 900,
+        "seeds": 265,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 34,
+        "hints": 897,
+        "seeds": 297,
+        "originalSeeds": 260
+      },
+      {
+        "rows": 28,
+        "hints": 838,
+        "seeds": 286,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 32,
+        "hints": 875,
+        "seeds": 296,
+        "originalSeeds": 247
+      },
+      {
+        "rows": 33,
+        "hints": 870,
+        "seeds": 264,
+        "originalSeeds": 225
+      },
+      {
+        "rows": 28,
+        "hints": 880,
+        "seeds": 308,
+        "originalSeeds": 257
+      },
+      {
+        "rows": 29,
+        "hints": 892,
+        "seeds": 290,
+        "originalSeeds": 247
+      },
+      {
+        "rows": 34,
+        "hints": 881,
+        "seeds": 257,
+        "originalSeeds": 217
+      },
+      {
+        "rows": 36,
+        "hints": 879,
+        "seeds": 281,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 29,
+        "hints": 884,
+        "seeds": 294,
+        "originalSeeds": 250
+      },
+      {
+        "rows": 31,
+        "hints": 896,
+        "seeds": 335,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 40,
+        "hints": 882,
+        "seeds": 268,
+        "originalSeeds": 232
+      },
+      {
+        "rows": 26,
+        "hints": 842,
+        "seeds": 208,
+        "originalSeeds": 158
+      },
+      {
+        "rows": 27,
+        "hints": 890,
+        "seeds": 328,
+        "originalSeeds": 281
+      },
+      {
+        "rows": 27,
+        "hints": 883,
+        "seeds": 247,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 36,
+        "hints": 884,
+        "seeds": 274,
+        "originalSeeds": 234
+      },
+      {
+        "rows": 34,
+        "hints": 862,
+        "seeds": 246,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 31,
+        "hints": 848,
+        "seeds": 289,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 34,
+        "hints": 832,
+        "seeds": 276,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 24,
+        "hints": 852,
+        "seeds": 226,
+        "originalSeeds": 186
+      },
+      {
+        "rows": 23,
+        "hints": 897,
+        "seeds": 234,
+        "originalSeeds": 192
+      },
+      {
+        "rows": 23,
+        "hints": 849,
+        "seeds": 248,
+        "originalSeeds": 211
+      },
+      {
+        "rows": 24,
+        "hints": 860,
+        "seeds": 266,
+        "originalSeeds": 225
+      },
+      {
+        "rows": 25,
+        "hints": 900,
+        "seeds": 299,
+        "originalSeeds": 258
+      },
+      {
+        "rows": 25,
+        "hints": 885,
+        "seeds": 195,
+        "originalSeeds": 143
+      },
+      {
+        "rows": 30,
+        "hints": 845,
+        "seeds": 252,
+        "originalSeeds": 192
+      },
+      {
+        "rows": 29,
+        "hints": 887,
+        "seeds": 241,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 23,
+        "hints": 882,
+        "seeds": 238,
+        "originalSeeds": 188
+      },
+      {
+        "rows": 27,
+        "hints": 884,
+        "seeds": 275,
+        "originalSeeds": 227
+      },
+      {
+        "rows": 36,
+        "hints": 895,
+        "seeds": 295,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 28,
+        "hints": 826,
+        "seeds": 277,
+        "originalSeeds": 236
+      },
+      {
+        "rows": 27,
+        "hints": 874,
+        "seeds": 251,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 21,
+        "hints": 848,
+        "seeds": 273,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 27,
+        "hints": 840,
+        "seeds": 220,
+        "originalSeeds": 175
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 255,
+        "originalSeeds": 198
+      },
+      {
+        "rows": 30,
+        "hints": 880,
+        "seeds": 269,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 26,
+        "hints": 895,
+        "seeds": 262,
+        "originalSeeds": 197
+      },
+      {
+        "rows": 25,
+        "hints": 865,
+        "seeds": 297,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 24,
+        "hints": 890,
+        "seeds": 236,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 29,
+        "hints": 863,
+        "seeds": 268,
+        "originalSeeds": 222
+      },
+      {
+        "rows": 98,
+        "hints": 893,
+        "seeds": 483,
+        "originalSeeds": 445
+      },
+      {
+        "rows": 43,
+        "hints": 893,
+        "seeds": 261,
+        "originalSeeds": 244
+      },
+      {
+        "rows": 33,
+        "hints": 887,
+        "seeds": 254,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 35,
+        "hints": 870,
+        "seeds": 232,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 58,
+        "hints": 894,
+        "seeds": 349,
+        "originalSeeds": 317
+      },
+      {
+        "rows": 91,
+        "hints": 862,
+        "seeds": 359,
+        "originalSeeds": 333
+      },
+      {
+        "rows": 78,
+        "hints": 888,
+        "seeds": 486,
+        "originalSeeds": 459
+      },
+      {
+        "rows": 38,
+        "hints": 855,
+        "seeds": 288,
+        "originalSeeds": 260
+      },
+      {
+        "rows": 34,
+        "hints": 866,
+        "seeds": 332,
+        "originalSeeds": 304
+      },
+      {
+        "rows": 37,
+        "hints": 880,
+        "seeds": 306,
+        "originalSeeds": 271
+      },
+      {
+        "rows": 34,
+        "hints": 874,
+        "seeds": 306,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 36,
+        "hints": 883,
+        "seeds": 295,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 29,
+        "hints": 864,
+        "seeds": 259,
+        "originalSeeds": 228
+      },
+      {
+        "rows": 28,
+        "hints": 900,
+        "seeds": 248,
+        "originalSeeds": 219
+      },
+      {
+        "rows": 31,
+        "hints": 880,
+        "seeds": 242,
+        "originalSeeds": 204
+      },
+      {
+        "rows": 29,
+        "hints": 885,
+        "seeds": 262,
+        "originalSeeds": 220
+      },
+      {
+        "rows": 34,
+        "hints": 859,
+        "seeds": 284,
+        "originalSeeds": 243
+      },
+      {
+        "rows": 30,
+        "hints": 900,
+        "seeds": 283,
+        "originalSeeds": 234
+      },
+      {
+        "rows": 27,
+        "hints": 863,
+        "seeds": 298,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 28,
+        "hints": 863,
+        "seeds": 245,
+        "originalSeeds": 201
+      },
+      {
+        "rows": 81,
+        "hints": 873,
+        "seeds": 431,
+        "originalSeeds": 384
+      },
+      {
+        "rows": 29,
+        "hints": 870,
+        "seeds": 271,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 33,
+        "hints": 843,
+        "seeds": 282,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 34,
+        "hints": 898,
+        "seeds": 277,
+        "originalSeeds": 238
+      },
+      {
+        "rows": 38,
+        "hints": 885,
+        "seeds": 295,
+        "originalSeeds": 254
+      },
+      {
+        "rows": 34,
+        "hints": 894,
+        "seeds": 257,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 33,
+        "hints": 873,
+        "seeds": 298,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 3,
+        "hints": 171,
+        "seeds": 108,
+        "originalSeeds": 91
+      }
+    ]
+  },
+  "canonical900": {
+    "packets": 110,
+    "totalSeedRefs": 29766,
+    "distinctOriginalSeedRefs": 2522,
+    "repeatedOriginalSeedRefs": 23469,
+    "maxSeeds": 486,
+    "maxHints": 900,
+    "maxRows": 98,
+    "packetStats": [
+      {
+        "rows": 38,
+        "hints": 887,
+        "seeds": 267,
+        "originalSeeds": 267
+      },
+      {
+        "rows": 29,
+        "hints": 890,
+        "seeds": 235,
+        "originalSeeds": 231
+      },
+      {
+        "rows": 32,
+        "hints": 864,
+        "seeds": 266,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 31,
+        "hints": 882,
+        "seeds": 305,
+        "originalSeeds": 279
+      },
+      {
+        "rows": 28,
+        "hints": 870,
+        "seeds": 233,
+        "originalSeeds": 226
+      },
+      {
+        "rows": 28,
+        "hints": 873,
+        "seeds": 260,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 30,
+        "hints": 897,
+        "seeds": 296,
+        "originalSeeds": 281
+      },
+      {
+        "rows": 30,
+        "hints": 889,
+        "seeds": 242,
+        "originalSeeds": 228
+      },
+      {
+        "rows": 26,
+        "hints": 879,
+        "seeds": 277,
+        "originalSeeds": 262
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 265,
+        "originalSeeds": 243
+      },
+      {
+        "rows": 26,
+        "hints": 880,
+        "seeds": 264,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 29,
+        "hints": 878,
+        "seeds": 223,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 28,
+        "hints": 893,
+        "seeds": 273,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 25,
+        "hints": 846,
+        "seeds": 237,
+        "originalSeeds": 226
+      },
+      {
+        "rows": 22,
+        "hints": 876,
+        "seeds": 246,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 23,
+        "hints": 899,
+        "seeds": 247,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 29,
+        "hints": 858,
+        "seeds": 269,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 25,
+        "hints": 869,
+        "seeds": 242,
+        "originalSeeds": 224
+      },
+      {
+        "rows": 28,
+        "hints": 854,
+        "seeds": 226,
+        "originalSeeds": 204
+      },
+      {
+        "rows": 37,
+        "hints": 899,
+        "seeds": 245,
+        "originalSeeds": 222
+      },
+      {
+        "rows": 39,
+        "hints": 895,
+        "seeds": 289,
+        "originalSeeds": 288
+      },
+      {
+        "rows": 29,
+        "hints": 892,
+        "seeds": 285,
+        "originalSeeds": 275
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 266,
+        "originalSeeds": 250
+      },
+      {
+        "rows": 22,
+        "hints": 854,
+        "seeds": 243,
+        "originalSeeds": 219
+      },
+      {
+        "rows": 38,
+        "hints": 896,
+        "seeds": 293,
+        "originalSeeds": 270
+      },
+      {
+        "rows": 41,
+        "hints": 883,
+        "seeds": 294,
+        "originalSeeds": 269
+      },
+      {
+        "rows": 29,
+        "hints": 890,
+        "seeds": 241,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 21,
+        "hints": 895,
+        "seeds": 234,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 21,
+        "hints": 898,
+        "seeds": 230,
+        "originalSeeds": 187
+      },
+      {
+        "rows": 24,
+        "hints": 887,
+        "seeds": 258,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 27,
+        "hints": 887,
+        "seeds": 232,
+        "originalSeeds": 211
+      },
+      {
+        "rows": 29,
+        "hints": 886,
+        "seeds": 267,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 36,
+        "hints": 866,
+        "seeds": 240,
+        "originalSeeds": 206
+      },
+      {
+        "rows": 23,
+        "hints": 865,
+        "seeds": 223,
+        "originalSeeds": 187
+      },
+      {
+        "rows": 25,
+        "hints": 884,
+        "seeds": 280,
+        "originalSeeds": 245
+      },
+      {
+        "rows": 25,
+        "hints": 900,
+        "seeds": 244,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 27,
+        "hints": 867,
+        "seeds": 240,
+        "originalSeeds": 202
+      },
+      {
+        "rows": 26,
+        "hints": 863,
+        "seeds": 242,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 22,
+        "hints": 877,
+        "seeds": 243,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 22,
+        "hints": 900,
+        "seeds": 274,
+        "originalSeeds": 232
+      },
+      {
+        "rows": 31,
+        "hints": 891,
+        "seeds": 274,
+        "originalSeeds": 231
+      },
+      {
+        "rows": 26,
+        "hints": 899,
+        "seeds": 281,
+        "originalSeeds": 241
+      },
+      {
+        "rows": 34,
+        "hints": 900,
+        "seeds": 265,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 34,
+        "hints": 897,
+        "seeds": 297,
+        "originalSeeds": 260
+      },
+      {
+        "rows": 28,
+        "hints": 838,
+        "seeds": 286,
+        "originalSeeds": 239
+      },
+      {
+        "rows": 32,
+        "hints": 875,
+        "seeds": 296,
+        "originalSeeds": 247
+      },
+      {
+        "rows": 33,
+        "hints": 870,
+        "seeds": 264,
+        "originalSeeds": 225
+      },
+      {
+        "rows": 28,
+        "hints": 880,
+        "seeds": 308,
+        "originalSeeds": 257
+      },
+      {
+        "rows": 29,
+        "hints": 892,
+        "seeds": 290,
+        "originalSeeds": 247
+      },
+      {
+        "rows": 34,
+        "hints": 881,
+        "seeds": 257,
+        "originalSeeds": 217
+      },
+      {
+        "rows": 36,
+        "hints": 879,
+        "seeds": 281,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 29,
+        "hints": 884,
+        "seeds": 294,
+        "originalSeeds": 250
+      },
+      {
+        "rows": 31,
+        "hints": 896,
+        "seeds": 335,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 40,
+        "hints": 882,
+        "seeds": 268,
+        "originalSeeds": 232
+      },
+      {
+        "rows": 26,
+        "hints": 842,
+        "seeds": 208,
+        "originalSeeds": 158
+      },
+      {
+        "rows": 27,
+        "hints": 890,
+        "seeds": 328,
+        "originalSeeds": 281
+      },
+      {
+        "rows": 27,
+        "hints": 883,
+        "seeds": 247,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 36,
+        "hints": 884,
+        "seeds": 274,
+        "originalSeeds": 234
+      },
+      {
+        "rows": 34,
+        "hints": 862,
+        "seeds": 246,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 31,
+        "hints": 848,
+        "seeds": 289,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 34,
+        "hints": 832,
+        "seeds": 276,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 24,
+        "hints": 852,
+        "seeds": 226,
+        "originalSeeds": 186
+      },
+      {
+        "rows": 23,
+        "hints": 897,
+        "seeds": 234,
+        "originalSeeds": 192
+      },
+      {
+        "rows": 23,
+        "hints": 849,
+        "seeds": 248,
+        "originalSeeds": 211
+      },
+      {
+        "rows": 24,
+        "hints": 860,
+        "seeds": 266,
+        "originalSeeds": 225
+      },
+      {
+        "rows": 25,
+        "hints": 900,
+        "seeds": 299,
+        "originalSeeds": 258
+      },
+      {
+        "rows": 25,
+        "hints": 885,
+        "seeds": 195,
+        "originalSeeds": 143
+      },
+      {
+        "rows": 30,
+        "hints": 845,
+        "seeds": 252,
+        "originalSeeds": 192
+      },
+      {
+        "rows": 29,
+        "hints": 887,
+        "seeds": 241,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 23,
+        "hints": 882,
+        "seeds": 238,
+        "originalSeeds": 188
+      },
+      {
+        "rows": 27,
+        "hints": 884,
+        "seeds": 275,
+        "originalSeeds": 227
+      },
+      {
+        "rows": 36,
+        "hints": 895,
+        "seeds": 295,
+        "originalSeeds": 230
+      },
+      {
+        "rows": 28,
+        "hints": 826,
+        "seeds": 277,
+        "originalSeeds": 236
+      },
+      {
+        "rows": 27,
+        "hints": 874,
+        "seeds": 251,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 21,
+        "hints": 848,
+        "seeds": 273,
+        "originalSeeds": 215
+      },
+      {
+        "rows": 27,
+        "hints": 840,
+        "seeds": 220,
+        "originalSeeds": 175
+      },
+      {
+        "rows": 32,
+        "hints": 898,
+        "seeds": 255,
+        "originalSeeds": 198
+      },
+      {
+        "rows": 30,
+        "hints": 880,
+        "seeds": 269,
+        "originalSeeds": 218
+      },
+      {
+        "rows": 26,
+        "hints": 895,
+        "seeds": 262,
+        "originalSeeds": 197
+      },
+      {
+        "rows": 25,
+        "hints": 865,
+        "seeds": 297,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 24,
+        "hints": 890,
+        "seeds": 236,
+        "originalSeeds": 195
+      },
+      {
+        "rows": 29,
+        "hints": 863,
+        "seeds": 268,
+        "originalSeeds": 222
+      },
+      {
+        "rows": 98,
+        "hints": 893,
+        "seeds": 483,
+        "originalSeeds": 445
+      },
+      {
+        "rows": 43,
+        "hints": 893,
+        "seeds": 260,
+        "originalSeeds": 243
+      },
+      {
+        "rows": 33,
+        "hints": 887,
+        "seeds": 254,
+        "originalSeeds": 237
+      },
+      {
+        "rows": 35,
+        "hints": 870,
+        "seeds": 232,
+        "originalSeeds": 203
+      },
+      {
+        "rows": 58,
+        "hints": 894,
+        "seeds": 348,
+        "originalSeeds": 316
+      },
+      {
+        "rows": 91,
+        "hints": 862,
+        "seeds": 359,
+        "originalSeeds": 333
+      },
+      {
+        "rows": 78,
+        "hints": 888,
+        "seeds": 486,
+        "originalSeeds": 459
+      },
+      {
+        "rows": 38,
+        "hints": 855,
+        "seeds": 288,
+        "originalSeeds": 260
+      },
+      {
+        "rows": 34,
+        "hints": 866,
+        "seeds": 332,
+        "originalSeeds": 304
+      },
+      {
+        "rows": 37,
+        "hints": 880,
+        "seeds": 306,
+        "originalSeeds": 271
+      },
+      {
+        "rows": 34,
+        "hints": 874,
+        "seeds": 306,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 36,
+        "hints": 883,
+        "seeds": 295,
+        "originalSeeds": 249
+      },
+      {
+        "rows": 29,
+        "hints": 864,
+        "seeds": 259,
+        "originalSeeds": 228
+      },
+      {
+        "rows": 28,
+        "hints": 900,
+        "seeds": 248,
+        "originalSeeds": 219
+      },
+      {
+        "rows": 31,
+        "hints": 880,
+        "seeds": 242,
+        "originalSeeds": 204
+      },
+      {
+        "rows": 29,
+        "hints": 885,
+        "seeds": 262,
+        "originalSeeds": 220
+      },
+      {
+        "rows": 34,
+        "hints": 859,
+        "seeds": 284,
+        "originalSeeds": 243
+      },
+      {
+        "rows": 30,
+        "hints": 900,
+        "seeds": 283,
+        "originalSeeds": 234
+      },
+      {
+        "rows": 27,
+        "hints": 863,
+        "seeds": 298,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 28,
+        "hints": 863,
+        "seeds": 245,
+        "originalSeeds": 201
+      },
+      {
+        "rows": 81,
+        "hints": 873,
+        "seeds": 431,
+        "originalSeeds": 384
+      },
+      {
+        "rows": 29,
+        "hints": 870,
+        "seeds": 271,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 33,
+        "hints": 843,
+        "seeds": 282,
+        "originalSeeds": 251
+      },
+      {
+        "rows": 34,
+        "hints": 898,
+        "seeds": 277,
+        "originalSeeds": 238
+      },
+      {
+        "rows": 38,
+        "hints": 885,
+        "seeds": 295,
+        "originalSeeds": 254
+      },
+      {
+        "rows": 34,
+        "hints": 894,
+        "seeds": 257,
+        "originalSeeds": 216
+      },
+      {
+        "rows": 33,
+        "hints": 873,
+        "seeds": 298,
+        "originalSeeds": 252
+      },
+      {
+        "rows": 3,
+        "hints": 171,
+        "seeds": 108,
+        "originalSeeds": 91
+      }
+    ]
+  },
+  "original1800": {
+    "packets": 54,
+    "totalSeedRefs": 21310,
+    "distinctOriginalSeedRefs": 2524,
+    "repeatedOriginalSeedRefs": 16191,
+    "maxSeeds": 655,
+    "maxHints": 1799,
+    "maxRows": 149,
+    "packetStats": [
+      {
+        "rows": 67,
+        "hints": 1777,
+        "seeds": 358,
+        "originalSeeds": 358
+      },
+      {
+        "rows": 64,
+        "hints": 1793,
+        "seeds": 409,
+        "originalSeeds": 389
+      },
+      {
+        "rows": 58,
+        "hints": 1792,
+        "seeds": 357,
+        "originalSeeds": 350
+      },
+      {
+        "rows": 60,
+        "hints": 1793,
+        "seeds": 378,
+        "originalSeeds": 361
+      },
+      {
+        "rows": 58,
+        "hints": 1799,
+        "seeds": 389,
+        "originalSeeds": 364
+      },
+      {
+        "rows": 57,
+        "hints": 1781,
+        "seeds": 337,
+        "originalSeeds": 303
+      },
+      {
+        "rows": 53,
+        "hints": 1784,
+        "seeds": 395,
+        "originalSeeds": 365
+      },
+      {
+        "rows": 46,
+        "hints": 1783,
+        "seeds": 363,
+        "originalSeeds": 347
+      },
+      {
+        "rows": 57,
+        "hints": 1784,
+        "seeds": 372,
+        "originalSeeds": 344
+      },
+      {
+        "rows": 72,
+        "hints": 1774,
+        "seeds": 404,
+        "originalSeeds": 378
+      },
+      {
+        "rows": 63,
+        "hints": 1778,
+        "seeds": 411,
+        "originalSeeds": 403
+      },
+      {
+        "rows": 57,
+        "hints": 1788,
+        "seeds": 339,
+        "originalSeeds": 313
+      },
+      {
+        "rows": 74,
+        "hints": 1785,
+        "seeds": 363,
+        "originalSeeds": 342
+      },
+      {
+        "rows": 48,
+        "hints": 1787,
+        "seeds": 325,
+        "originalSeeds": 289
+      },
+      {
+        "rows": 45,
+        "hints": 1796,
+        "seeds": 376,
+        "originalSeeds": 316
+      },
+      {
+        "rows": 65,
+        "hints": 1791,
+        "seeds": 379,
+        "originalSeeds": 342
+      },
+      {
+        "rows": 52,
+        "hints": 1781,
+        "seeds": 342,
+        "originalSeeds": 293
+      },
+      {
+        "rows": 54,
+        "hints": 1793,
+        "seeds": 313,
+        "originalSeeds": 285
+      },
+      {
+        "rows": 50,
+        "hints": 1768,
+        "seeds": 321,
+        "originalSeeds": 279
+      },
+      {
+        "rows": 47,
+        "hints": 1782,
+        "seeds": 326,
+        "originalSeeds": 282
+      },
+      {
+        "rows": 60,
+        "hints": 1798,
+        "seeds": 363,
+        "originalSeeds": 312
+      },
+      {
+        "rows": 64,
+        "hints": 1790,
+        "seeds": 401,
+        "originalSeeds": 345
+      },
+      {
+        "rows": 68,
+        "hints": 1787,
+        "seeds": 361,
+        "originalSeeds": 306
+      },
+      {
+        "rows": 58,
+        "hints": 1763,
+        "seeds": 417,
+        "originalSeeds": 349
+      },
+      {
+        "rows": 67,
+        "hints": 1767,
+        "seeds": 404,
+        "originalSeeds": 331
+      },
+      {
+        "rows": 62,
+        "hints": 1789,
+        "seeds": 447,
+        "originalSeeds": 379
+      },
+      {
+        "rows": 71,
+        "hints": 1778,
+        "seeds": 365,
+        "originalSeeds": 312
+      },
+      {
+        "rows": 54,
+        "hints": 1743,
+        "seeds": 442,
+        "originalSeeds": 366
+      },
+      {
+        "rows": 67,
+        "hints": 1799,
+        "seeds": 366,
+        "originalSeeds": 318
+      },
+      {
+        "rows": 70,
+        "hints": 1779,
+        "seeds": 424,
+        "originalSeeds": 374
+      },
+      {
+        "rows": 51,
+        "hints": 1782,
+        "seeds": 344,
+        "originalSeeds": 285
+      },
+      {
+        "rows": 47,
+        "hints": 1756,
+        "seeds": 364,
+        "originalSeeds": 308
+      },
+      {
+        "rows": 49,
+        "hints": 1766,
+        "seeds": 400,
+        "originalSeeds": 325
+      },
+      {
+        "rows": 61,
+        "hints": 1780,
+        "seeds": 355,
+        "originalSeeds": 278
+      },
+      {
+        "rows": 49,
+        "hints": 1778,
+        "seeds": 387,
+        "originalSeeds": 307
+      },
+      {
+        "rows": 66,
+        "hints": 1767,
+        "seeds": 403,
+        "originalSeeds": 323
+      },
+      {
+        "rows": 49,
+        "hints": 1777,
+        "seeds": 373,
+        "originalSeeds": 288
+      },
+      {
+        "rows": 62,
+        "hints": 1771,
+        "seeds": 352,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 55,
+        "hints": 1721,
+        "seeds": 411,
+        "originalSeeds": 322
+      },
+      {
+        "rows": 48,
+        "hints": 1786,
+        "seeds": 360,
+        "originalSeeds": 299
+      },
+      {
+        "rows": 128,
+        "hints": 1776,
+        "seeds": 619,
+        "originalSeeds": 558
+      },
+      {
+        "rows": 78,
+        "hints": 1797,
+        "seeds": 394,
+        "originalSeeds": 368
+      },
+      {
+        "rows": 117,
+        "hints": 1795,
+        "seeds": 497,
+        "originalSeeds": 447
+      },
+      {
+        "rows": 149,
+        "hints": 1778,
+        "seeds": 655,
+        "originalSeeds": 620
+      },
+      {
+        "rows": 72,
+        "hints": 1773,
+        "seeds": 446,
+        "originalSeeds": 404
+      },
+      {
+        "rows": 71,
+        "hints": 1787,
+        "seeds": 411,
+        "originalSeeds": 362
+      },
+      {
+        "rows": 66,
+        "hints": 1792,
+        "seeds": 429,
+        "originalSeeds": 377
+      },
+      {
+        "rows": 61,
+        "hints": 1788,
+        "seeds": 333,
+        "originalSeeds": 278
+      },
+      {
+        "rows": 62,
+        "hints": 1757,
+        "seeds": 401,
+        "originalSeeds": 339
+      },
+      {
+        "rows": 60,
+        "hints": 1779,
+        "seeds": 407,
+        "originalSeeds": 344
+      },
+      {
+        "rows": 110,
+        "hints": 1791,
+        "seeds": 588,
+        "originalSeeds": 524
+      },
+      {
+        "rows": 62,
+        "hints": 1753,
+        "seeds": 391,
+        "originalSeeds": 351
+      },
+      {
+        "rows": 74,
+        "hints": 1789,
+        "seeds": 394,
+        "originalSeeds": 341
+      },
+      {
+        "rows": 53,
+        "hints": 1509,
+        "seeds": 349,
+        "originalSeeds": 300
+      }
+    ]
+  },
+  "canonical1800": {
+    "packets": 54,
+    "totalSeedRefs": 21306,
+    "distinctOriginalSeedRefs": 2522,
+    "repeatedOriginalSeedRefs": 16189,
+    "maxSeeds": 654,
+    "maxHints": 1799,
+    "maxRows": 149,
+    "packetStats": [
+      {
+        "rows": 67,
+        "hints": 1777,
+        "seeds": 358,
+        "originalSeeds": 358
+      },
+      {
+        "rows": 64,
+        "hints": 1793,
+        "seeds": 409,
+        "originalSeeds": 389
+      },
+      {
+        "rows": 58,
+        "hints": 1792,
+        "seeds": 357,
+        "originalSeeds": 350
+      },
+      {
+        "rows": 60,
+        "hints": 1793,
+        "seeds": 378,
+        "originalSeeds": 361
+      },
+      {
+        "rows": 58,
+        "hints": 1799,
+        "seeds": 389,
+        "originalSeeds": 364
+      },
+      {
+        "rows": 57,
+        "hints": 1781,
+        "seeds": 337,
+        "originalSeeds": 303
+      },
+      {
+        "rows": 53,
+        "hints": 1784,
+        "seeds": 395,
+        "originalSeeds": 365
+      },
+      {
+        "rows": 46,
+        "hints": 1783,
+        "seeds": 362,
+        "originalSeeds": 346
+      },
+      {
+        "rows": 57,
+        "hints": 1784,
+        "seeds": 372,
+        "originalSeeds": 344
+      },
+      {
+        "rows": 72,
+        "hints": 1774,
+        "seeds": 404,
+        "originalSeeds": 378
+      },
+      {
+        "rows": 63,
+        "hints": 1778,
+        "seeds": 411,
+        "originalSeeds": 403
+      },
+      {
+        "rows": 57,
+        "hints": 1788,
+        "seeds": 339,
+        "originalSeeds": 313
+      },
+      {
+        "rows": 74,
+        "hints": 1785,
+        "seeds": 363,
+        "originalSeeds": 342
+      },
+      {
+        "rows": 48,
+        "hints": 1787,
+        "seeds": 325,
+        "originalSeeds": 289
+      },
+      {
+        "rows": 45,
+        "hints": 1796,
+        "seeds": 376,
+        "originalSeeds": 316
+      },
+      {
+        "rows": 65,
+        "hints": 1791,
+        "seeds": 379,
+        "originalSeeds": 342
+      },
+      {
+        "rows": 52,
+        "hints": 1781,
+        "seeds": 342,
+        "originalSeeds": 293
+      },
+      {
+        "rows": 54,
+        "hints": 1793,
+        "seeds": 313,
+        "originalSeeds": 285
+      },
+      {
+        "rows": 50,
+        "hints": 1768,
+        "seeds": 321,
+        "originalSeeds": 279
+      },
+      {
+        "rows": 47,
+        "hints": 1782,
+        "seeds": 326,
+        "originalSeeds": 282
+      },
+      {
+        "rows": 60,
+        "hints": 1798,
+        "seeds": 363,
+        "originalSeeds": 312
+      },
+      {
+        "rows": 64,
+        "hints": 1790,
+        "seeds": 401,
+        "originalSeeds": 345
+      },
+      {
+        "rows": 68,
+        "hints": 1787,
+        "seeds": 361,
+        "originalSeeds": 306
+      },
+      {
+        "rows": 58,
+        "hints": 1763,
+        "seeds": 417,
+        "originalSeeds": 349
+      },
+      {
+        "rows": 67,
+        "hints": 1767,
+        "seeds": 404,
+        "originalSeeds": 331
+      },
+      {
+        "rows": 62,
+        "hints": 1789,
+        "seeds": 447,
+        "originalSeeds": 379
+      },
+      {
+        "rows": 71,
+        "hints": 1778,
+        "seeds": 365,
+        "originalSeeds": 312
+      },
+      {
+        "rows": 54,
+        "hints": 1743,
+        "seeds": 442,
+        "originalSeeds": 366
+      },
+      {
+        "rows": 67,
+        "hints": 1799,
+        "seeds": 366,
+        "originalSeeds": 318
+      },
+      {
+        "rows": 70,
+        "hints": 1779,
+        "seeds": 424,
+        "originalSeeds": 374
+      },
+      {
+        "rows": 51,
+        "hints": 1782,
+        "seeds": 344,
+        "originalSeeds": 285
+      },
+      {
+        "rows": 47,
+        "hints": 1756,
+        "seeds": 364,
+        "originalSeeds": 308
+      },
+      {
+        "rows": 49,
+        "hints": 1766,
+        "seeds": 400,
+        "originalSeeds": 325
+      },
+      {
+        "rows": 61,
+        "hints": 1780,
+        "seeds": 355,
+        "originalSeeds": 278
+      },
+      {
+        "rows": 49,
+        "hints": 1778,
+        "seeds": 387,
+        "originalSeeds": 307
+      },
+      {
+        "rows": 66,
+        "hints": 1767,
+        "seeds": 403,
+        "originalSeeds": 323
+      },
+      {
+        "rows": 49,
+        "hints": 1777,
+        "seeds": 373,
+        "originalSeeds": 288
+      },
+      {
+        "rows": 62,
+        "hints": 1771,
+        "seeds": 352,
+        "originalSeeds": 272
+      },
+      {
+        "rows": 55,
+        "hints": 1721,
+        "seeds": 411,
+        "originalSeeds": 322
+      },
+      {
+        "rows": 48,
+        "hints": 1786,
+        "seeds": 360,
+        "originalSeeds": 299
+      },
+      {
+        "rows": 128,
+        "hints": 1776,
+        "seeds": 619,
+        "originalSeeds": 558
+      },
+      {
+        "rows": 78,
+        "hints": 1797,
+        "seeds": 393,
+        "originalSeeds": 367
+      },
+      {
+        "rows": 117,
+        "hints": 1795,
+        "seeds": 496,
+        "originalSeeds": 446
+      },
+      {
+        "rows": 149,
+        "hints": 1778,
+        "seeds": 654,
+        "originalSeeds": 619
+      },
+      {
+        "rows": 72,
+        "hints": 1773,
+        "seeds": 446,
+        "originalSeeds": 404
+      },
+      {
+        "rows": 71,
+        "hints": 1787,
+        "seeds": 411,
+        "originalSeeds": 362
+      },
+      {
+        "rows": 66,
+        "hints": 1792,
+        "seeds": 429,
+        "originalSeeds": 377
+      },
+      {
+        "rows": 61,
+        "hints": 1788,
+        "seeds": 333,
+        "originalSeeds": 278
+      },
+      {
+        "rows": 62,
+        "hints": 1757,
+        "seeds": 401,
+        "originalSeeds": 339
+      },
+      {
+        "rows": 60,
+        "hints": 1779,
+        "seeds": 407,
+        "originalSeeds": 344
+      },
+      {
+        "rows": 110,
+        "hints": 1791,
+        "seeds": 588,
+        "originalSeeds": 524
+      },
+      {
+        "rows": 62,
+        "hints": 1753,
+        "seeds": 391,
+        "originalSeeds": 351
+      },
+      {
+        "rows": 74,
+        "hints": 1789,
+        "seeds": 394,
+        "originalSeeds": 341
+      },
+      {
+        "rows": 53,
+        "hints": 1509,
+        "seeds": 349,
+        "originalSeeds": 300
+      }
+    ]
+  },
+  "canonicalAllOutputMasksExact": true,
+  "canonicalAllOrderedHintMasksExact": true
+}
