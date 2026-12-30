@@ -1,0 +1,232 @@
+"""Materialize one disjoint archived set, preflight ancestry, and check sequentially."""
+from pathlib import Path
+import json,os,sys,hashlib,subprocess,concurrent.futures,io,zipfile,base64,gzip,re,shutil,time
+D=Path(__file__).resolve().parent
+support=D.parent/'R7-p056-whole-H3-v6c-provider-stage'
+work=Path(os.environ['RUNNER_TEMP'])/'donor'
+work.mkdir(exist_ok=True)
+receipts=work/'receipts'
+receipts.mkdir(exist_ok=True)
+H=lambda b:hashlib.sha256(b).hexdigest()
+J=lambda p:json.loads(p.read_bytes())
+def raw(ref,path,sha=None):
+    b=subprocess.check_output(['curl','-q','--proto','=https','--retry','4','--retry-all-errors','--max-time','100','-fsSL','https://raw.githubusercontent.com/patriciomvera/snake_box/'+ref+'/'+path])
+    if sha:assert H(b)==sha,(path,H(b),sha)
+    return b
+def put(root,path,b):
+    p=root/path
+    assert p.resolve().is_relative_to(root.resolve()) and not p.exists()
+    p.parent.mkdir(exist_ok=True,parents=True)
+    p.write_bytes(b)
+def readpart(x):
+    b=raw(plan['ref'],plan['src']+'/'+x['path'],x['textSHA256'])
+    t=base64.b64decode(b,validate=True)
+    assert H(t)==x['decodedSHA256']
+    return t
+def verify(v):
+    assert v['ok'] and v['verdict']=='accepted' and 'OMA guard: ok' in v['log']
+    match=re.search(re.escape("'"+v['theorem']+"' depends on axioms:")+r'\s*\[([^\]]*)\]',v['log'])
+    assert match and not set(re.split(r',\s*',match[1].strip()))-{'','propext','Classical.choice','Quot.sound'}
+def clean(p):
+    return 'reductions/'+p[8:] if p.startswith('parents/') else p
+def goal(p):
+    return p.split('/')[-1][:-5]
+def prepare():
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('provider',support/'provider.py')
+    mod=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.gate()
+    base=work/'base'
+    sm=mod.unpack((support/'SUPPORT-PARTS-MANIFEST.json').read_bytes(),lambda p:(support/p).read_bytes(),base)
+    keep=J(support/'PHYSICAL-PLAN-IMPORTS.json')['importClosurePhysicalRootFirst'][-4:]
+    for x in sm['members']:
+        if x['path'].startswith('reductions/') and x['path'] not in [a['path'] for a in keep]:
+            (base/x['path']).unlink()
+    assert H((base/'tools/check.sh').read_bytes())=='abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1'
+    assert H((base/'tools/lint.py').read_bytes())=='a96b6f5b5b11804f68b2adcabd533e7a468b22a656eaeebee992ddc023c2be65'
+    assert (base/'BASE-PATHS.txt').read_bytes()==b''
+    pins=J(support/'ANCESTOR-GATE.json')['rows']
+    seen={x['sourceSHA256'] for x in pins}
+    v=json.loads(raw('85c0c4837692469f4f9660f5e90486b28ec1e93b','checkpoints/q7-derived/c6-whole-balanced-half-actual/R21/verdict.json','d1318d11fe4874c8c1ddb97de536fa2515469196dcfb2a0f028a5fa146900fe2'))
+    verify(v)
+    assert v['file'].endswith('.H1.R1.H3.R3.lean') and len(v['hypotheses'])==3
+    seen.add('e1e520f465fcd65e195322c84a0add735c6d607a246b1ff071e8644ca189309a')
+    for key,rec in J(D/'R21-PRIOR.json').items():
+        a=rec['files']
+        assert H(a['ACTUAL-RESULT.json'].encode())==rec['pin']['actual_sha256']
+        q=json.loads(a['ACTUAL-RESULT.json'])
+        for name in ['verdict.json','tests/lineage.json']:assert H(a[name].encode())==q['raw_file_shas'][name]
+        verify(json.loads(a['verdict.json']))
+        assert q['source_sha256']==json.loads(a['tests/lineage.json'])['sha256'] and set(q['ordered_ancestor_shas'])<=seen
+        seen.add(q['source_sha256'])
+    import runpy
+    chain=runpy.run_path(str(D/'verify-warm.py'))
+    accepted=chain['known']
+    missing=[t for row in chain['ranges'] for t in row['missing']]
+    assert group in ['R7p32','R7p40']
+    cohort=next(r for r in J(D/'FRONTIER.json')['cohorts'] if r['d']=='R7' and r['lo']==int(group[3:]))
+    key=group+'_H4'
+    target=cohort['root']+'.R1.H3.R1.H4'
+    assert target in missing and target not in accepted
+    f='proofs/'+target+'.lean'
+    data=raw(cohort['ref'],cohort['path'])
+    assert hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()==cohort['blob']
+    cases=json.loads(data)['cases']
+    c=cases[target]
+    assert c['file']==f and c['subgoals']==0
+    inputs=[(x['path'],x['sha256']) for x in c['orderedInputs']]
+    src=work/'archive'
+    def pull(pair):
+        path,pin=pair
+        if pair in inputs[:7]:
+            b=raw('ef4085ce2d1e7fe897b8631604d549e97825601c','checkpoints/q7-derived/c6-independent-donor-roots/R7-immediate-three-ready/'+path,pin)
+        else:b=raw(cohort['ref'],cohort['path'].rsplit('/',1)[0]+'/'+path,pin)
+        put(src,path,b)
+    with concurrent.futures.ThreadPoolExecutor(5) as e:list(e.map(pull,inputs))
+    last=''
+    for path,pin in inputs:
+        t=goal(path)
+        assert accepted[t]==pin and t.startswith(last) and t!=last and target.startswith(t+'.H')
+        last=t
+    assert len(inputs)==10 and target==last+'.H4'
+    parent=(src/inputs[-1][0]).read_text()
+    clause=next(l for l in parent.splitlines() if l.startswith('def H4 : Prop'))
+    lo,hi=map(int,re.search(r'∀ i : Nat, (\d+) ≤ i → i < (\d+)',clause).groups())
+    oldCap,catCap=map(int,re.findall(r'∀ i<(\d+)',clause))
+    oldCap-=1
+    bankNames=re.findall(r'Classical.choose ([\w.]+\.c6MidBank)',clause)
+    assert len(bankNames)==2
+    old,tar=bankNames
+    cat=re.search(r'Classical.choose ([\w.]+\.c6SharedCatalogue)',clause)[1]
+    ref=cat.rsplit('.',1)[0]+'.c6FinalRef'
+    bank=(src/inputs[-2][0]).read_text()
+    assert 'namespace '+cat.rsplit('.',1)[0]+'\n' in bank
+    code=bank.split('theorem c6FinalRef :')[1].splitlines()
+    width,mask=map(int,re.search(r'>>> \((\d+)\*\(i%64\)\)\) &&& (\d+)',code[2]).groups())
+    pages=[int(x,16) for x in re.findall(r'0x[a-f0-9]+',code[1])]
+    assert mask==(1<<width)-1 and len(pages)==(hi+63)//64
+    refs=[(pages[i//64]>>(width*(i%64)))&mask for i in range(hi)]
+    for p,w in enumerate(pages):assert sum(x<<(width*k) for k,x in enumerate(refs[p*64:p*64+64]))==w
+    assert len(set(refs[lo:]))==hi-lo
+    assert all((x//2<(catCap if x%2 else oldCap)) for x in refs[lo:])
+    assert not set(refs[lo:]).intersection(refs[:lo])
+    def getsource(v):return raw(cohort['ref'],cohort['path'].rsplit('/',1)[0]+'/'+v['file'],v['sha256'])
+    fix=re.compile(rb'(\(Classical\.choose [\w.]+\.c6MidBank\) )(\d+\+j\.val)(?= =)')
+    inverse=re.compile(rb'(\(Classical\.choose [\w.]+\.c6MidBank\) )\((\d+\+j\.val)\)(?= =)')
+    def v3(v):
+        b=getsource(v)
+        patched=fix.sub(rb'\1(\2)',b)
+        assert inverse.sub(rb'\1\2',patched)==b
+        assert v['orderedInputs']==c['orderedInputs']
+        return patched
+    sibling=[]
+    for i in range(1,4):
+        t=target[:-1]+str(i)
+        digest=H(v3(cases[t]))
+        assert digest==accepted[t]
+        sibling.append(digest)
+    oldsrc=v3(c)
+    source=oldsrc.decode()
+    assert 'theorem OMA.solution : '+last.replace('SnakeInBox.','OMA.R_SnakeInBox_').replace('.','_').replace('OMA_R_','OMA.R_')+'.H4 := by' in source
+    choose=lambda name:'(Classical.choose '+name+')'
+    R,B,T,C=map(choose,[ref,old,tar,cat])
+    statement=f'(({R} i%2=0 → {R} i/2 < {oldCap}) ∧ ({R} i%2≠0 → {R} i/2 < {catCap})) ∧ {T} i = (if {R} i%2=0 then {B} ({R} i/2) else {C} ({R} i/2))'
+    opts='set_option maxRecDepth 65536 in\nset_option maxHeartbeats 90000000 in\n'
+    head=source.split(opts,1)[0]
+    assert head.endswith('namespace C6Final\n')
+    rebuilt=head+opts+'theorem transport : ∃ P : Nat → Prop, P = (fun i => '+statement+') := ⟨_,rfl⟩\n'
+    coverage=[]
+    for page,size,start in re.findall(r'theorem finalPg(\d+) : ∀ j : Fin (\d+), .*?c6FinalRef\) \((\d+)\+j.val\)',source):
+        assert int(page)*64==int(start)
+        coverage.extend(range(int(start),int(start)+int(size)))
+        rebuilt+=opts+f'theorem finalPg{page} : ∀ j : Fin {size}, (Classical.choose transport) ({start}+j.val) := by\n'
+        rebuilt+=f'  rw [Classical.choose_spec transport, Classical.choose_spec {ref}, (Classical.choose_spec {old}).1, (Classical.choose_spec {tar}).1, Classical.choose_spec {cat}]\n  decide +kernel\n'
+    assert coverage==list(range(lo,hi))
+    router=source.split('theorem finalEq ',1)[1].split(' := by\n',1)[1].split('end C6Final')[0]
+    assert [int(p) for p in re.findall(r'have h := finalPg(\d+)',router)]==list(range(lo//64,(hi+63)//64))
+    rebuilt+=opts+f'theorem finalEq (i : Nat) (hl : {lo} ≤ i) (hi : i < {hi}) : (Classical.choose transport) i := by\n'+router+'end C6Final\n'
+    main=source.split('end C6Final\n',1)[1]
+    assert main.count('  rw [e.2]')==1 and main.count('    exact ho _ (e.1.1 h)')==1
+    main=main.replace('  rw [e.2]','  rw [Classical.choose_spec C6Final.transport] at e\n  rw [e.2]').replace('    exact ho _ (e.1.1 h)','    have held := ho _ (Nat.lt_succ_of_lt (e.1.1 h))\n    rw [if_pos (e.1.1 h)] at held\n    exact held')
+    b=(rebuilt+main).encode()
+    assert len(b)<len(oldsrc)//2 and b.count(b'(')==b.count(b')') and H(b) not in accepted.values()
+    assert b'sorry' not in b and b'native_decide' not in b
+    put(src,f,b)
+    t=dict(key=key,file=f,sha256=H(b),arity=0,inputs=inputs)
+    put(work,'queue.json',json.dumps([t]).encode())
+    root=work/'preflight'
+    shutil.copytree(base,root)
+    for path,pin in inputs+[(f,H(b))]:
+        data=(src/path).read_bytes()
+        assert H(data)==pin
+        put(root,clean(path),data)
+    env=dict(os.environ,OMA_LINT_BASE_FILES=str(root/'BASE-PATHS.txt'),OMA_LINT_MERGED='1')
+    subprocess.run(['bash','tools/check.sh',f,work/'static.json','--batch-lint-only'],cwd=root,env=env,check=True)
+    l=J(work/'static.json')
+    assert l['ok'] and l['problem']==target and l['file']==f and l['prerequisite']==inputs[-1][0] and l['theorem']=='OMA.solution'
+    stage=work/'stage'
+    (stage/'OMAStatements').mkdir(parents=True)
+    for file in (root/'reductions').glob('*.lean'):
+        put(stage,'OMAReductions/R_'+file.stem.replace('.','_')+'.lean',file.read_bytes())
+    out=json.loads(subprocess.check_output(['python3','-I','tools/lint.py','--merged',str(stage),l['imports']],cwd=root,env=env))
+    assert out['ok'] and len(out['checked'])==14
+    info=dict(checkedTarget=target,sourceSHA256=H(b),bytes=len(b),v3=H(oldsrc),previousBytes=len(oldsrc),acceptedSiblings=sibling,old=sum(x%2==0 for x in refs[lo:]),catalogue=sum(x%2==1 for x in refs[lo:]),start=lo,endExclusive=hi,width=width,pages=len(set(i//64 for i in coverage)),physicalCount=14,ordered=inputs)
+    print('EXACT_PLAN',json.dumps(info,separators=(',',':')),flush=True)
+    print('SOURCE_GZIP',base64.b64encode(gzip.compress(b,mtime=0)).decode(),flush=True)
+    if os.getenv('EXPECTED'):assert H(b)==os.environ['EXPECTED']
+def one(t):
+    out=receipts/t['key']
+    out.mkdir()
+    root=work/'oma'
+    shutil.copytree(work/'base',root)
+    f=t['file']
+    for path,pin in t['inputs']+[[f,t['sha256']]]:
+        b=(work/'archive'/path).read_bytes()
+        assert H(b)==pin
+        put(root,clean(path),b)
+    os.environ.update(OMA_LINT_BASE_FILES=str(root/'BASE-PATHS.txt'),OMA_LINT_MERGED='1',OMA_FC=str(work/'FC'))
+    (out/'lineage.json').write_text(json.dumps(t))
+    with (out/'lint.log').open('wb') as log:
+        subprocess.run(['bash','tools/check.sh',f,out/'lint.json','--batch-lint-only'],cwd=root,stdout=log,stderr=subprocess.STDOUT,check=True)
+    lint=J(out/'lint.json')
+    assert lint['ok'] and lint['file']==f and lint['problem']==goal(f) and len(lint.get('hypotheses') or [])==t['arity']
+    with (out/'check.log').open('wb') as log:
+        subprocess.run(['/usr/bin/time','-v','-o',out/'metrics.txt','bash','tools/check.sh',f,out/'verdict.json'],cwd=root,stdout=log,stderr=subprocess.STDOUT,check=True)
+    v=J(out/'verdict.json')
+    verify(v)
+    assert all(v.get(k)==lint.get(k) for k in ['file','theorem','imports','target','hypotheses','prerequisite','type','polarity'])
+    assert H((root/f).read_bytes())==t['sha256']
+    (out/'checked.sha256').write_text(''.join(H(x.read_bytes())+'  '+x.name+'\n' for x in sorted(out.iterdir())))
+def run():
+    q=J(work/'queue.json')
+    for i,t in enumerate(q):
+        out=receipts/t['key']
+        for prev in q[:i]:
+            d=receipts/prev['key']
+            verify(J(d/'verdict.json'))
+            subprocess.run(['sha256sum','--quiet','-c','checked.sha256'],cwd=d,check=True)
+        print('START',i,t['key'],time.time(),flush=True)
+        cmd=['sudo','-n','--preserve-env=ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GIT_TERMINAL_PROMPT','systemd-run','--quiet','--scope','-p','MemoryMax=12G','-p','MemorySwapMax=0','-p','OOMPolicy=kill','--uid='+str(os.getuid()),'--gid='+str(os.getgid()),'--','env','HOME='+os.environ['HOME'],'PATH='+os.environ['PATH'],'RUNNER_TEMP='+os.environ['RUNNER_TEMP'],'python3','-I',__file__,group,str(i)]
+        rc=subprocess.run(cmd).returncode
+        if rc:
+            for name in ['lint.log','check.log','verdict.json','metrics.txt']:
+                if (out/name).exists():print(name,(out/name).read_text()[-1500:])
+            raise SystemExit(rc)
+        files={x.name:x.read_text() for x in out.iterdir() if x.name in ['lineage.json','verdict.json','checked.sha256','lint.json','metrics.txt']}
+        b=gzip.compress(json.dumps(files).encode(),mtime=0)
+        print('EXACT_RAW',t['key'],H(b),base64.b64encode(b).decode(),flush=True)
+        shutil.rmtree(work/'oma')
+        fc=work/'FC'
+        subprocess.run(['git','restore','--source=HEAD','--','lakefile.toml'],cwd=fc,check=True)
+        for name in ['OMAReductions','OMAStatements']:
+            if (fc/name).exists():shutil.move(fc/name,work/(name+'-'+str(i)))
+        assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
+    print('COMPLETE_SET',group,len(q))
+group,mode=sys.argv[1:]
+
+if mode=='prepare':prepare()
+elif mode=='run':
+    assert os.environ['EXPECTED']==J(work/'queue.json')[0]['sha256']
+    run()
+else:one(J(work/'queue.json')[int(mode)])
