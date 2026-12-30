@@ -1,0 +1,45 @@
+name: Inspect archived H4 pilot evidence without Lean
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-h4-read-diagnostic.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 9833dd74aae40d511238af76418d676ef6b9a305
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+          persist-credentials: false
+      - name: Check raw ZIP, candidate bytes and historical sibling metrics only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import hashlib,base64,io,gzip,json,zipfile,pathlib,subprocess
+          root=pathlib.Path('checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/')
+          J=lambda f:json.loads((root/f).read_bytes())
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          b=subprocess.check_output(['gh','api','repos/patriciomvera/snake_box/actions/artifacts/18222098508/zip'])
+          assert H(b)=='c186512e967d954e26d70e9d3a9bd63b6f4bd2d94070c05339a1ce2840c2d3fa'
+          z=zipfile.ZipFile(io.BytesIO(b))
+          assert z.testzip() is None and not any(path.endswith('verdict.json') for path in z.namelist())
+          sources=J('H4-TRANSPORT-SOURCES.json')['cases']
+          for case in sources:
+              src=gzip.decompress(base64.b64decode(case['sourceGzipBase64']))
+              assert H(src)==case['sourceSHA256'] and len(src)==case['bytes']
+          q=json.loads(z.read('queue.json'))[0]
+          assert q['sha256']==sources[0]['sourceSHA256'] and q['inputs']==sources[0]['ordered']
+          print('FILE_SIZES',json.dumps({p:len(z.read(p)) for p in z.namelist()}))
+          print('ZIP_B64',base64.b64encode(b).decode())
+          ledger=J('ACTIONS-RAW.json')['sources']
+          for row in J('VERDICT-INDEX.json')['records']:
+              if row[1] not in ['r7_p032_37','r7_p032_38','r7_p032_39','r7_p040_37','r7_p040_38','r7_p040_39']:continue
+              files=next(f for path,f in json.loads(gzip.decompress(base64.b64decode(ledger[row[0]]['payload']))) if path.endswith('/'+row[1]+'/'))
+              assert H(files['verdict.json'].encode())==row[4] and json.loads(files['verdict.json'])['verdict']=='accepted'
+              print('SIBLING',row[1],json.dumps([l.strip() for l in files['metrics.txt'].splitlines() if 'Elapsed (wall clock)' in l or 'Maximum resident' in l]))
