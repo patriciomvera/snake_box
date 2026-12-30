@@ -52,6 +52,14 @@ def prepare():
     verify(v)
     assert v['file'].endswith('.H1.R1.H3.R3.lean') and len(v['hypotheses'])==3
     seen.add('e1e520f465fcd65e195322c84a0add735c6d607a246b1ff071e8644ca189309a')
+    for key,rec in J(D/'R21-PRIOR.json').items():
+        a=rec['files']
+        assert H(a['ACTUAL-RESULT.json'].encode())==rec['pin']['actual_sha256']
+        q=json.loads(a['ACTUAL-RESULT.json'])
+        for name in ['verdict.json','tests/lineage.json']:assert H(a[name].encode())==q['raw_file_shas'][name]
+        verify(json.loads(a['verdict.json']))
+        assert q['source_sha256']==json.loads(a['tests/lineage.json'])['sha256'] and set(q['ordered_ancestor_shas'])<=seen
+        seen.add(q['source_sha256'])
     prior={row[2]:row[3] for row in J(D/'VERDICT-INDEX.json')['records']}
     seen.update(prior.values())
     groups=J(D/'WARM-SETS.json')
@@ -60,28 +68,41 @@ def prepare():
     assert not set(prior).intersection(goal(y[1]) for y in flat)
     assert not seen.intersection(y[2] for y in flat)
     src=work/'archive'
-    mf=json.loads(raw(plan['ref'],plan['src']+'/PARTS-MANIFEST.json'))
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:b=b''.join(pool.map(readpart,mf['parts']))
-    assert H(b)==mf['zipSHA256']
-    z=zipfile.ZipFile(io.BytesIO(b))
-    assert z.testzip() is None and sorted(z.namelist())==sorted(x['path'] for x in mf['members'])
-    for x in mf['members']:
-        b=z.read(x['path'])
-        assert H(b)==x['sha256']
-        if x['path'].endswith('.lean'):put(src,x['path'],b)
+    if 'overlay' in plan:
+        mf=json.loads(raw(plan['ref'],plan['src']+'/PARTS-MANIFEST.json'))
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:b=b''.join(pool.map(readpart,mf['parts']))
+        assert H(b)==mf['zipSHA256']
+        z=zipfile.ZipFile(io.BytesIO(b))
+        assert z.testzip() is None and sorted(z.namelist())==sorted(x['path'] for x in mf['members'])
+        for x in mf['members']:
+            b=z.read(x['path'])
+            assert H(b)==x['sha256']
+            if x['path'].endswith('.lean'):put(src,x['path'],b)
     b=raw(plan['ref'],plan['manifest'])
     assert hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()==plan['blob']
     data=json.loads(b)
     cases={c['file']:c for c in data.get('cases',data).values()}
-    overlay='checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2/'
-    ref='fc116fd6f999f3344078bc9a617ebcf7b6eae6af'
-    manifest=raw(ref,overlay+plan['overlay']+'/PATCH-MANIFEST.json')
-    patches={c['file']:(key,c) for key,c in json.loads(manifest)['cases'].items()}
-    put(work,'patch.json',manifest)
-    put(work,'overlay.py',raw(ref,overlay+'emit-exact-overlay.py','c04861e84eb40894afe6ecae5de6b2064b233581b83f0bcdbc453e074431ec79'))
-    keys=[patches[f][0] for _,f,_,_ in plan['items'] if f in patches]
-    assert len(keys)==4
-    subprocess.run(['python3','-I',work/'overlay.py',work/'patch.json',src,work/'corrected',*keys],check=True)
+    if 'overlay' in plan:
+        overlay='checkpoints/q7-derived/c6-independent-donor-roots/R7-R21-shared-ext-parentheses-v2/'
+        ref='fc116fd6f999f3344078bc9a617ebcf7b6eae6af'
+        manifest=raw(ref,overlay+plan['overlay']+'/PATCH-MANIFEST.json')
+        patches={c['file']:(key,c) for key,c in json.loads(manifest)['cases'].items()}
+        put(work,'patch.json',manifest)
+        put(work,'overlay.py',raw(ref,overlay+'emit-exact-overlay.py','c04861e84eb40894afe6ecae5de6b2064b233581b83f0bcdbc453e074431ec79'))
+        keys=[patches[f][0] for _,f,_,_ in plan['items'] if f in patches]
+        assert len(keys)==4
+        subprocess.run(['python3','-I',work/'overlay.py',work/'patch.json',src,work/'corrected',*keys],check=True)
+    else:
+        patches={}
+        want={}
+        for _,f,sha,arity in plan['items']:
+            c=cases[f]
+            want[f]=sha
+            for file,pin in zip(c['inputs'],c['ordered_proposed_ancestor_sha256'],strict=True):want[file]=pin
+        def pull(pair):
+            path,pin=pair
+            put(src,path,raw(plan['ref'],plan['src']+'/'+path,pin))
+        with concurrent.futures.ThreadPoolExecutor(5)as e:list(e.map(pull,want.items()))
     queue=[]
     for key,f,sha,arity in plan['items']:
         c=cases[f]
