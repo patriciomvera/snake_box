@@ -1,0 +1,69 @@
+name: C6 archived shared-bank maps-r21p112
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-warm-maps-r21p112.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        cohort: [R21p112]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 295
+    env:
+      EXPECTED: "022e8b87e02a044bed9e8f8d61a16abe8f41476bd275b6d2e576f05e91cc44e8"
+      COHORT: ${{ matrix.cohort }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      AUDIT: audit/checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 49b15f5c3ba8e7654cdb972736c34858d39767f1
+          path: audit
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+            checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      - name: Pin raw receipts and disjoint ordered source inputs
+        run: |
+          set -euo pipefail
+          python3 -I "$AUDIT/verify.py"
+          python3 -I "$AUDIT/split-pivot-set.py" "$COHORT" prepare
+      - name: Warm pinned Lean and formal conjectures once
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash "$STAGE/check-leaves.sh" probe "$RUNNER_TEMP/donor"
+          bash "$STAGE/check-leaves.sh" warm "$RUNNER_TEMP/donor"
+      - name: Sequential unchanged checker with memory guard
+        run: python3 -I "$AUDIT/split-pivot-set.py" "$COHORT" run
+      - name: Collect memory events for failed guard
+        if: failure()
+        run: sudo -n journalctl -k -b --no-pager | grep -Ei 'out of memory|oom-kill|killed process' | tail -15 || true
+      - name: Preserve checked bytes or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c6-warm-${{ matrix.cohort }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/donor/queue.json
+            ${{ runner.temp }}/donor/receipts/
