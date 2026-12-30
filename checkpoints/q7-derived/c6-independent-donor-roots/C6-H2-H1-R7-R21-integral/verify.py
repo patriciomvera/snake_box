@@ -95,3 +95,23 @@ for t in seen:
     else:assert s==x['sha256']
 print('R7 p248-255 subtree checked against immutable handoff, overlay and accepted ancestor pins')
 print('Donors and original open')
+
+import tarfile,io
+for name,physical in [('P056-V6C-GUARD-STOP.json',13),('P056-V7-H1-GUARD-STOP.json',14)]:
+    item=read(name)
+    b=base64.b64decode(item['tarGzipBase64'],validate=True)
+    header=next(l for l in item['logMarkers'] if l.startswith('Q7_C6_HF_BUNDLE')).split()
+    assert sha(b)==header[3] and len(b)==int(header[2]) and header[-1]=='137'
+    with tarfile.open(fileobj=io.BytesIO(b),mode='r:gz') as tar:
+        files={n:tar.extractfile(n).read() for n in tar.getnames()}
+    assert 'verdict.json' not in files
+    for line in files['checked.sha256'].decode().splitlines():
+        pin,path=line.split('  ')
+        assert sha(files[path])==pin
+    assert len(json.loads(files['ancestors.json'])['checked'])==physical
+    diagnostics=[json.loads(l.split(' ',1)[1]) for l in files['check.log'].decode().splitlines() if l.startswith('Q7_NATIVE_DIAGNOSTIC ')]
+    assert diagnostics==item['diagnostic']
+    stop=diagnostics[-2]
+    assert stop['event']=='stop' and stop['cgroupCurrentBytes']>27*2**30
+    assert diagnostics[-1]['memoryEvents']['oom_kill']==0
+    print(name,'no verdict, guard stop',round(stop['time']-diagnostics[0]['time'],2),'seconds',stop['cgroupPeakBytes'],'cgroup peak bytes')
