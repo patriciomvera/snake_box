@@ -1,0 +1,18 @@
+name: Verify C6 donor inventory 1
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-check-archive-1.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 833123b530d9eee379700216fa0ce2daeb3ef2f0
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+      - run: python3 -I checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/verify.py
