@@ -63,6 +63,11 @@ def prepare():
     import runpy
     chain=runpy.run_path(str(D/'verify-warm.py'))
     accepted=chain['known']
+    for row in pins[4:6]:
+        pin=next(u for u in row['rawPins'] if u['kind']=='verdict')
+        verdict=json.loads(raw(pin['ref'],pin['path'],row['verdictSHA']))
+        verify(verdict)
+        accepted[verdict['problem']]=row['sourceSHA256']
     missing=[t for row in chain['ranges'] for t in row['missing']]
     assert group in ['R7p32','R7p40']
     cohort=next(r for r in J(D/'FRONTIER.json')['cohorts'] if r['d']=='R7' and r['lo']==int(group[3:]))
