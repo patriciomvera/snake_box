@@ -1,0 +1,92 @@
+{
+ "frontier": "4a83a351fb08dfe4a8b2a11711a08abc000ff1ae",
+ "file": "checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/sets/FRONTIER-8.json",
+ "baseline": "46ff5b7ff19d1126cb9bd8a1d857b449cb7f17a4",
+ "status": "Two first-wave cohort failures triggered dispatch stop. Existing independent runs drained. Single authorized recovery completed. No active jobs.",
+ "sealed": [
+  "R7p240",
+  "R21p240",
+  "R21p232",
+  "R7p236",
+  "R21p224",
+  "R7p40"
+ ],
+ "pending": {
+  "R7": 97,
+  "R21": 109
+ },
+ "quarantined": [
+  {
+   "group": "R7p48",
+   "run": 52726071209,
+   "child": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2",
+   "interval": [
+    15872,
+    18115
+   ],
+   "sha": "bda71f6a9e241d1804f56133001a92f5467c91498d4b7f791401de1f7f03065b",
+   "events": [
+    "2026-12-30T12:02:54.7778656Z START 11 R7p48_H4_H2 1798632174.7776966",
+    "2026-12-30T12:14:50.4736559Z lint.log check times: lint=0.33 total=0.33",
+    "2026-12-30T12:14:50.4738421Z check.log ",
+    "2026-12-30T12:14:50.4740010Z metrics.txt ",
+    "2026-12-30T12:14:50.7416333Z ##[error]Process completed with exit code 247."
+   ],
+   "diagnosis": "No verdict or metrics. Exit 247 compatible with SIGKILL. OOM not confirmed."
+  },
+  {
+   "group": "R21p32",
+   "run": 52726069374,
+   "child": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2",
+   "interval": [
+    15360,
+    17542
+   ],
+   "sha": "074cc7b190be30facede679816073afb4c11936c35f6eed7f774a080ac4d89e2",
+   "events": [
+    "2026-12-30T10:53:56.9025811Z START 5 R21p32_H4_H2 1798628036.9022443",
+    "2026-12-30T11:03:57.2253976Z lint.log check times: lint=0.30 total=0.30",
+    "2026-12-30T11:03:57.2267843Z check.log ",
+    "2026-12-30T11:03:57.2269550Z metrics.txt ",
+    "2026-12-30T11:03:57.4055102Z ##[error]Process completed with exit code 247."
+   ],
+   "diagnosis": "No verdict or metrics. Exit 247 compatible with SIGKILL. OOM not confirmed."
+  }
+ ],
+ "excluded": {
+  "group": "R7p232",
+  "preflight": 52747289915,
+  "failedPredicate": "all((x//2<(catCap if x%2 else oldCap)) for x in refs[lo:hi])",
+  "prefixCompleteMaps": 0,
+  "checkerStarted": false,
+  "disposition": "Keep all four targets on frontier. No change to accepted bank or bounds."
+ },
+ "recovery": {
+  "group": "R7p40",
+  "job": "6b34fd2b62d8b2d468cf3f52",
+  "profileCommit": "9851a90b2d4480f598ae15b539113b65179ff589",
+  "audit": 52760365154,
+  "telemetry": {
+   "before": {
+    "memory.max": "32000000000",
+    "memory.current": "13047955456",
+    "memory.peak": "13998534656",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.swap.max": "0"
+   },
+   "after": {
+    "memory.max": "32000000000",
+    "memory.current": "13163069440",
+    "memory.peak": "25247981568",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.swap.max": "0"
+   },
+   "elapsed": 1623.645203590393,
+   "sampledPeak": 25247977472,
+   "code": 0,
+   "sha256": "15c72a881a841cbe3f29a303f3f96511d99f3043a35431e6e4bd13f923d25e70"
+  },
+  "notes": "Group peak includes cache. No OOM event on 32 GB. Prior 12 GiB failure had no cgroup telemetry.",
+  "billing": "cpu-upgrade catalog USD 0.0005/min. Three jobs since authorization, 60 min timeout each. Upper estimate USD 0.09 at quoted rate, not an invoice."
+ }
+}
