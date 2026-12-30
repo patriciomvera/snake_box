@@ -1,0 +1,40 @@
+name: C6 archived shared-bank isolated8-static
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-warm-isolated8-static.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        cohort: [R7p48, R21p32]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      EXPECTED: "2f9e1685e2d336b895e54b60596ef8b962505b162190a1ba8081306a495c56ec"
+      COHORT: ${{ matrix.cohort }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      AUDIT: audit/checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4a83a351fb08dfe4a8b2a11711a08abc000ff1ae
+          path: audit
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+            checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage
+      - name: Validate single exact pending child and archived receipts only
+        working-directory: audit
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/patriciomvera/snake_box/04f6dd9eb11b2417832801a04c984a1523c35a1e/checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/isolated-frontier8.py -o /tmp/child.py
+          sha256sum /tmp/child.py
+          python3 -I /tmp/child.py preflight "$COHORT"
