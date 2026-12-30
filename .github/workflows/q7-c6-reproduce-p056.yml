@@ -1,0 +1,24 @@
+name: Reproduce R7 p056 residual source only
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-reproduce-p056.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4ad99041184d0e9e44b26f81641eaa3291eb0646
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+      - name: Byte comparison of residual only
+        working-directory: checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/
+        run: |
+          set -euo pipefail
+          node specialize.mjs 1 > "$RUNNER_TEMP/check.lean"
+          cmp R7-p056-H3-R1-H1-v7.lean "$RUNNER_TEMP/check.lean"
+          sha256sum "$RUNNER_TEMP/check.lean"
