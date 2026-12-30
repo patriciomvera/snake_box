@@ -1,0 +1,24 @@
+name: Verify C6 shared bank archive traverse
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-warm-audit-traverse.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 99dcbc7423d84ee0ad83382963b8e71817f55fb2
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+            checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage
+      - run: python3 -I checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/donor-frontier.py "$RUNNER_TEMP/frontier.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c6-exact-frontier-traverse
+          path: ${{ runner.temp }}/frontier.json
