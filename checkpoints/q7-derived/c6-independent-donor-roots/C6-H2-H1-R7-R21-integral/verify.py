@@ -49,7 +49,8 @@ def visit(goal,seen,holes):
 for donor,total in frontier['opsBeforePartialReceipts'].items():
     ranges=[r for r in frontier['cohorts'] if r['d']==donor]
     assert [i for r in ranges for i in range(r['lo'],r['hi']+1)]==list(range(32,256))
-    assert sum(r['ops'] for r in ranges)+len(ranges)-1==total
+    # Seven eighths each contribute k-1 internal pivots. Seven further pivots connect them to the first eighth.
+    assert sum(r['ops'] for r in ranges)+(len(ranges)-7)+7==total
     for r in ranges:
         seen=[];holes=[]
         visit(r['root'],seen,holes)
