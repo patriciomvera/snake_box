@@ -1,0 +1,27 @@
+name: C6 H2 H2 profile
+on:
+  push:
+    branches: [checkpoint/q7-c6-h2-h2-transfer-20261231]
+    paths: ['.github/workflows/c6-transfer-profile.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 88
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      SRC: src/checkpoints/q7-derived/c6-h2-h2-transfer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 72ff5727e9dc3175050c4fff419706d7dcd11d90
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-h2-h2-transfer/
+            checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral/
+      - run: python3 -I checkpoints/q7-derived/c6-h2-h2-transfer/profile.py
