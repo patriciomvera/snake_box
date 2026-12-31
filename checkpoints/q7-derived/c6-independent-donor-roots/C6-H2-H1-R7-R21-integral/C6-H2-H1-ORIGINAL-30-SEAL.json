@@ -1,0 +1,77 @@
+{
+  "original": {
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1",
+    "reduction": [
+      "423048a028ea262e93d67fce1b4c3bdaa82b5d79:checkpoints/q7-derived/delivery17/pair6_delivery0.verdict.json",
+      "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+      "a6fcb770d15949a2df69b8841dc02d4b82f30f80f10fa2c699eee92fa761cd63",
+      null,
+      3
+    ],
+    "projection": [
+      "423048a028ea262e93d67fce1b4c3bdaa82b5d79:checkpoints/q7-derived/delivery17/pair6_delivery1.verdict.json",
+      "0b12166fee7edcd5dc4985e25d70011da1c69624a54f65b0d8a609c96b66326e",
+      "21f598c2dec8234ca641075d5858f427023e4726459c1d085a032928ea1c83c6",
+      null,
+      0
+    ],
+    "closed": true
+  },
+  "frontier": {
+    "file": "sets/FRONTIER-59-R21p120-2.json",
+    "sha256": "6557f39c22a0a21d0f633a842ac8d984f63fdff0fc545f69091ca356764f3142"
+  },
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "rule": "The already kernel-accepted d1654f84 theorem main : H1 → H2 → H3 → original composes the projected physical witness and each n=7|21 donor via direct case split. Once both exact whole donor graphs recursively close, all three child targets are ACTUAL. No new theorem/source/guard/compile gate at original; produce strict manifest with exact dependency and allowed axiom checks. Do not count historical superseded donor alternative or compiled-only ancestors as independent verdicts.",
+  "donors": {
+    "R7": {
+      "acceptedSource": "de1b11bd9753e4798faae0916aea99facc2c7730c408508ded202525e43eb5c1",
+      "rootVerdict": "50e662e08b411f6557d926611d5a7e08680c74bbe70cd92a1a5bd18b8a00b1c8",
+      "physicalVerdict": "a481b55742a82b063b1ae040afe5eadd484a6d816a81b4294e3401423d9d085b",
+      "root": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4",
+      "nodeCount": 1430,
+      "digest": "436e9e9e486c606d63eec1680fa3417edc41c29f87e7afb090acbfffa0fad819",
+      "holes": [],
+      "first32AcceptedBoundary": {
+        "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R4.H2.R1.H1.R1.H1.R1.lean",
+        "sha256": "4884d6780d96a36ab1c3edc9484088577f763df53fa10dbf58758d2f5c650e78"
+      },
+      "closed": true,
+      "sealSHA256": "e21d7482feff8accf0d0c8c42e5c067b4444dd6d9db5ccf134605845d3ca5f82",
+      "audit": 52969039225
+    },
+    "R21": {
+      "acceptedSource": "e1e520f465fcd65e195322c84a0add735c6d607a246b1ff071e8644ca189309a",
+      "rootVerdict": "d1318d11fe4874c8c1ddb97de536fa2515469196dcfb2a0f028a5fa146900fe2",
+      "physicalVerdict": "aff500b4154e5b3aaf3dccdc27b01db4238a9ccd7454d41565a5966ee3be7691",
+      "root": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H3.R3",
+      "nodeCount": 1496,
+      "digest": "a2042b050039b1cfbccb898f11ecf0f3cce46fc8a9bd8a37b08991dfb9e1057d",
+      "holes": [],
+      "first32AcceptedBoundary": {
+        "file": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.lean",
+        "sha256": "499fbe8065274102fb6445600e26741ca6b82daf55773d1a28dcdc75ad4ed693"
+      },
+      "closed": true,
+      "sealSHA256": "2e8db83183eea82b1b2a0c7cf4eb419df70952f50fd108f129ec3f38af2fb6d0",
+      "audit": 53004988341
+    }
+  },
+  "status": "RECURSIVELY_CLOSED_WITH_PREVIOUSLY_ACCEPTED_FIRST_32",
+  "checklist": "0563cad77edfcc8072704ddfb84ba4643bef7f34:checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-EXACT-FINAL-CLOSURE-CHECKLIST.json",
+  "acceptedBoundaries": "Previously sealed p000–031 of both donors supplied as accepted. Source anchors checked against canonical ordered ancestry. No replay.",
+  "assemblyAudit": 53005046555,
+  "inputCommit": "8c90087bd7bf0191ee3f90b4bf3f8414c6a33c79",
+  "donorSealCommits": {
+    "R7": "07ca956049c36c85e7864013ab734ccd89ace77a",
+    "R21": "8c90087bd7bf0191ee3f90b4bf3f8414c6a33c79"
+  },
+  "verify": "python3 -I verify-assembly.py sets/FRONTIER-59-R21p120-2.json",
+  "allowedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "replayedOriginal": false,
+  "submittedUpstream": false
+}
