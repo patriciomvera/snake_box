@@ -1,0 +1,77 @@
+name: C6 triangle warm2
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-warm2.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: [{"lane":"g25lower","digest":"9bd8bc98921749191425616bd32f191a24bc609667a802f4eb6ab37f5ea0eb61","n":7},{"lane":"g25upper","digest":"1a4854f0fc9188033493931355ffa1e854582258016fa20306f8ce638e4abec0","n":4},{"lane":"g25end","digest":"583f5fa0893e47ed38b1129160e3431d0d86e50415d22ba650257f9bcea1a6fb","n":1},{"lane":"g33direct","digest":"78088cdbffbaf75bbafae449e78815caa7a438b59bcad31e860db9f41123752a","n":9},{"lane":"g33left","digest":"408c2a431a8a6f4a15f2c7e646d122add3913cc2f3e2085276b87ba6e785351b","n":23},{"lane":"g33link","digest":"46394c10bbf594c9da2c7caff98142fd56d11e4b250c3d3cc6423c7003f08996","n":3},{"lane":"g33a","digest":"1b7c44796900e27031ba4e2ec54669c95477f2b6356ebfa6d85aae1f3bb2e764","n":19},{"lane":"g33b","digest":"fbeb70f265c447ab17812604b969085ebdad3786397a5cef11ae78ae79aa8fe8","n":19}]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LANE: ${{ matrix.lane }}
+      DIGEST: ${{ matrix.digest }}
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 802091614f50e4f8747d2686b671a850423ce2c7
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: febff5b221cb1b423a617db1f89941d45e8522b2
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-triangle-whole/G25*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/
+      - name: Preflight and match frozen plan
+        run: |
+          set -euo pipefail
+          python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$LANE" prepare
+          test "$(cat "$RUNNER_TEMP/donor/digest")" = "$DIGEST"
+      - name: Warm pinned Lean and formal conjectures once
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" probe "$RUNNER_TEMP/donor"
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" warm "$RUNNER_TEMP/donor"
+      - name: Official checker
+        run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$LANE" run
+      - name: Kernel evidence
+        if: failure()
+        run: sudo -n journalctl -k -b --no-pager | grep -Ei "out of memory|oom-kill|killed process" | tail -12 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-${{ matrix.lane }}
+          path: ${{ runner.temp }}/donor/receipts
