@@ -1,0 +1,35 @@
+name: C6 archived shared-bank readback-0-r21p120
+on:
+  push:
+    branches: [checkpoint/q7-c6-r7-r21-integral-20261230]
+    paths: ['.github/workflows/q7-c6-warm-readback-0-r21p120.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        cohort: [R21p120]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      EXPECTED: ""
+      COHORT: ${{ matrix.cohort }}
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      AUDIT: audit/checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4f5123ac7667d4d6b3d73f79315eb460226f160d
+          path: audit
+          persist-credentials: false
+          sparse-checkout: |
+            checkpoints/q7-derived/c6-independent-donor-roots/C6-H2-H1-R7-R21-integral
+            checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage
+      - run: set -o pipefail && python3 -I "$AUDIT/verify-rescues.py" | grep -i "RESULT_TREE .*\"group\":\"r21p120\""
