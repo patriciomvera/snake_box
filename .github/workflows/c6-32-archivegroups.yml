@@ -1,0 +1,35 @@
+name: C6 triangle archivegroups
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-archivegroups.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import subprocess as sp, re, pathlib
+          refs=["0deb9ce70ddcc9b11a2784fafc4454f3d0e1df92","62f65976e116739a7ff75d7252c458743dcab049","94f9b1a8c6aed8c240fb83856fe009ebb71e40db","8151d93b0b0f02869143dd32d1685fde2cd2edb1","70f6e7d605e6d880c283b476b62c27b1cebb8607","32dae4e5b221c9c7fa446430fad82304491c54ef","4c71cd75724b9b33d1ec7674fb59030096ba6ad3","52c0f46be8ceb1335f70a8fef4a9f3f6a5b1f243","c70b516c5e9d3d459e4c7c5a4dad5c2c585f88e7","9b62281d08e588c0e2e921117704fc5af21f70c0","32220f1a75a41aec5a7c7b45a6ddaba17fd28297","2a15ffe4a2bbf2c1045d1b7485caa4ecca85cd12","f522a3b4e6da22c7da710f96a462b2fc3e9fbbbb","be3bee47b5dc0a91a3ebe8dbe1f2b68775501d98","4072ce0771706345c40edc7a3e0a88122c0f371a","163d47d4277260fcd6f09a6fae9c6c4209c7a390","2f99a19dcd864d31ba6f8c48404d320a16430b3e","fe3bfa0361b02869451876f6fd459704546037fa"]
+          targets=["SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H1.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H1.R2.H2.R2.H2.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H1.R2.H2.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R2.H2.R2.H2.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H1.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H1.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H1.R2.H2.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H1.R2.H2.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H2.R2.H1.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H2.R2.H1.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H2.R2.H2.R2.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R2.H2.R2.H2.R2.H2.R2.H2","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1","SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2"]
+          sp.run(['git','init','-q','check'],check=True)
+          def git(*a):return sp.check_output(['git','-C','check',*a],text=True)
+          git('remote','add','origin','https://github.com/patriciomvera/snake_box.git')
+          git('fetch','--filter=blob:none','--no-tags','--depth=1','origin',*refs)
+          alt=set()
+          for ref in refs:
+              paths=git('ls-tree','-r','--name-only',ref).splitlines()
+              matches=[p for p in paths if '.lean' in p and any(pathlib.Path(p).name.startswith(t+'.') for t in targets)]
+              print('ARCHIVE',ref,len(paths),len(matches),matches[:2])
+              alt.update(p for p in paths if re.search(r'(?i)(?:^|/)(?:G7|G11|G25[-_]?(?:first|lower[-_]?left)).*\.(?:zip|tgz|lrat|cnf|lean|gz|bin|zst|tar)$',p))
+          print('ALTERNATIVES',len(alt),sorted(set(re.split('/(?:parents|proofs|reductions|actual-receipts)/',p)[0] for p in alt))[:24])
+          print('BUNDLES',[p for p in sorted(alt) if not p.endswith('.lean')][:20])
+          PY
