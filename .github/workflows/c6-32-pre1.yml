@@ -1,0 +1,42 @@
+name: C6 triangle pre1
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-pre1.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a7342bdbe1ad73a4d0f7efda1b12ed4468988ea6
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: febff5b221cb1b423a617db1f89941d45e8522b2
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-triangle-whole/G25*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair/
+      - run: |
+          set -euo pipefail
+          for g in g25lower g25upper g25end g33direct g33left g33link g33a g33b; do
+            mkdir -p "$RUNNER_TEMP/$g"
+            RUNNER_TEMP="$RUNNER_TEMP/$g" python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$g" prepare
+          done
