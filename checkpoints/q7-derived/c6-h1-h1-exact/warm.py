@@ -41,6 +41,10 @@ assert case[2]==originalPin and case[4]==0
 assert fixedBytes.count('∀ j<8857, Replay.Sat f (rootMask j)'.encode())==2
 case[2]=H(fixedBytes)
 case[6]=len(fixedBytes)
+derived=J(D/'derived.json')
+sources={v[3]:v[1] for v in derived.values()}
+assert not set(derived).intersection(cases)
+cases.update(derived)
 T=G['root']
 rows=G['rows']
 known={p:v[0] for p,v in rows.items()}
@@ -124,6 +128,17 @@ def prepare():
             f=d/path
             if not f.exists():
                 f=d/'reductions'/Path(path).name
+            if t['dir']=='derived':
+                p=goal(path)
+                if p in sources:f=D/'derived'/(sources[p]+'.lean')
+                else:
+                    d2=d.parent/'G25-upper-p168-175-v6-math-handoff'
+                    f=d2/path
+                    if not f.exists():f=d2/'reductions'/Path(path).name
+                    if not f.exists() or H(f.read_bytes())!=pin:
+                        f=work/'pinned'/Path(path).name
+                        if not f.exists():
+                            put(work/'pinned',f.name,raw('febff5b221cb1b423a617db1f89941d45e8522b2','checkpoints/q7-derived/c6-triangle-whole/'+G['rows'][p][4],pin))
             blob=f.read_bytes()
             if f.name==fixed:
                 assert H(blob)==originalPin
