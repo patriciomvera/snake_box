@@ -146,6 +146,7 @@ def prepare():
             assert out['ok'] and len(out['checked'])==4+len(t['inputs'])
             shutil.rmtree(root);shutil.rmtree(stage)
 
+    data=json.dumps(queue).encode()
     put(work,'queue.json',data)
     put(work,'digest',H(data).encode())
     print('PLAN32',base64.b64encode(gzip.compress(data,mtime=0)).decode(),flush=True)
