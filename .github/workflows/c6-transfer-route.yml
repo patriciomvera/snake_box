@@ -1,0 +1,103 @@
+name: C6 H2 H2 route
+on:
+  push:
+    branches: [checkpoint/q7-c6-h2-h2-transfer-20261231]
+    paths: ['.github/workflows/c6-transfer-route.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 88
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      SRC: src/checkpoints/q7-derived/c6-h2-h2-transfer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 2262d0d2843c9dadc9c7672730528ed19151fc09
+          path: src
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-h2-h2-transfer
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      - name: Validate parent pins and stage both candidates
+        run: |
+          (cd "$STAGE" && sha256sum --quiet -c SHA256SUMS)
+          python3 -I "$SRC/prepare.py" "$STAGE"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5d9c19aabfcc295f24b9f12c8b9c6f692b13648e
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions/SnakeInBox*.lean
+          sparse-checkout-cone-mode: false
+      - name: Current lint and sibling import negative control
+        run: |
+          set -euo pipefail
+          export OMA_LINT_BASE=5d9c19aabfcc295f24b9f12c8b9c6f692b13648e
+          mkdir -p current/{reductions,proofs} evidence
+          (cd "$SRC/historical" && echo "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417  reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean" | sha256sum -c -)
+          git -C current ls-tree HEAD -- reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean
+          for f in "$SRC"/historical/reductions/* "$STAGE"/parents/*; do
+            t=current/reductions/$(basename "$f")
+            if test -e "$t"; then cmp "$f" "$t"; else cp "$f" "$t"; fi
+          done
+          for f in reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean; do
+            cp "$SRC/$f" current/"$f"
+            (cd current && bash tools/check.sh "$f" "../evidence/$(basename "$f").json" --batch-lint-only) || { cat evidence/*.json; exit 1; }
+          done
+          f=proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.lean
+          printf '%s\n' 'import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1' 'import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1' > current/"$f"
+          if (cd current && bash tools/check.sh "$f" ../evidence/control.json --batch-lint-only); then exit 1; fi
+          grep 'only Mathlib imports' evidence/control.json
+          echo CURRENT_OK
+      - name: Warm pinned Lean and formal conjectures once
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          GROUP=route bash "$STAGE/check-leaves.sh" lint "$RUNNER_TEMP/donor"
+          bash "$STAGE/check-leaves.sh" probe "$RUNNER_TEMP/donor"
+          bash "$STAGE/check-leaves.sh" warm "$RUNNER_TEMP/donor"
+      - name: Official checker
+        run: |
+          set -euo pipefail
+          for key in route; do
+            GROUP="$key" /usr/bin/time -v -o "evidence/$key.time" bash "$STAGE/check-leaves.sh" check "$RUNNER_TEMP/donor"
+          done
+      - name: Preserve evidence
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/donor/result.*/{route,transport}/verdict.json; do
+            test -f "$f" || continue
+            dir=$(dirname "$f")
+            sub=evidence/$(basename "$dir")
+            mkdir -p "$sub"
+            cp "$dir"/{verdict.json,check.log,lint.log,checked.sha256} "$sub/" || true
+            cp -r "$dir/tests" "$sub/"
+            cat "$f" | tail -c 1500
+          done
+          tar -czf /tmp/public-evidence.tgz evidence
+          base64 -w3000 /tmp/public-evidence.tgz | sed 's/^/ARCHIVE /'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: transfer-receipts
+          path: evidence
