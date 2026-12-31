@@ -198,9 +198,10 @@ def run():
             if (fc/name).exists():shutil.move(fc/name,work/(name+'-'+str(i)))
         assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
     print('COMPLETE_SET',group,len(q))
-group,mode=sys.argv[1:]
+group,mode=sys.argv[1:] if __name__=='__main__' else ('','audit')
 
-if mode=='prepare':prepare()
+if mode=='audit':pass
+elif mode=='prepare':prepare()
 elif mode=='run':
     assert (work/'digest').read_text()==H((work/'queue.json').read_bytes())
     run()
