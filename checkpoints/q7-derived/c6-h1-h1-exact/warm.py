@@ -33,6 +33,14 @@ def unpack(x):
 baseline=J(D/'BASELINE.json')
 G=unpack(baseline['graph'])
 cases=unpack(baseline['cases'])
+fixed="SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean"
+originalPin="156207e7dfbc90cfcaf29b9f90303df56f3f18440ae273ef162734c53b44e096"
+fixedBytes=(D/'corrected'/fixed).read_bytes()
+case=cases[fixed[:-5]]
+assert case[2]==originalPin and case[4]==0
+assert fixedBytes.count('∀ j<8857, Replay.Sat f (rootMask j)'.encode())==2
+case[2]=H(fixedBytes)
+case[6]=len(fixedBytes)
 T=G['root']
 rows=G['rows']
 known={p:v[0] for p,v in rows.items()}
@@ -117,6 +125,11 @@ def prepare():
             if not f.exists():
                 f=d/'reductions'/Path(path).name
             blob=f.read_bytes()
+            if f.name==fixed:
+                assert H(blob)==originalPin
+                assert b'refAt i<8857' in blob and blob.count(b'j<81301, Replay.Sat f (rootMask j)')==2
+                assert blob.replace(b'j<81301, Replay.Sat f (rootMask j)',b'j<8857, Replay.Sat f (rootMask j)')==fixedBytes
+                blob=fixedBytes
             assert H(blob)==pin,(path,pin)
             if path==t['file']:
                 assert not t['bytes'] or t['bytes']==len(blob)
