@@ -1,0 +1,20 @@
+name: C6 triangle sourceindex
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-sourceindex.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          set -eo pipefail
+          git ls-remote --heads https://github.com/patriciomvera/snake_box.git | awk -F'heads/' '{print $2}' | grep -Ei 'c6|triangle|archive|certificat|bank|group|g25|g11|g7|donor|receipt|source|checkpoint/q7-' | grep -Eiv 'q7-(c[1345]|u[0-9]|triple|zh5|u-|h4-|odd|even)|c6-(r21|r7|higher|next|r3)' | sed 's/^/BRANCH /'
