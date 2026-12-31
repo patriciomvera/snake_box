@@ -1,0 +1,23 @@
+name: C6 triangle templates
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-templates.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          set -eu
+          git init -q t
+          git -C t remote add origin https://github.com/patriciomvera/snake_box.git
+          git -C t fetch --filter=blob:none --no-tags --depth=1 origin febff5b221cb1b423a617db1f89941d45e8522b2
+          git -C t ls-tree -r --name-only FETCH_HEAD | grep -Ei 'build-descendants|c6-triangle-whole/.*(packet|indexed|map|emit|build).*\.py$' | sort -u | sed 's/^/TOOL /'
