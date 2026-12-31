@@ -1,0 +1,73 @@
+name: C6 H2 H2 control
+on:
+  push:
+    branches: [checkpoint/q7-c6-h2-h2-transfer-20261231]
+    paths: ['.github/workflows/c6-transfer-control.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 88
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      GIT_TERMINAL_PROMPT: 0
+      STAGE: stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      SRC: src/checkpoints/q7-derived/c6-h2-h2-transfer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 2262d0d2843c9dadc9c7672730528ed19151fc09
+          path: src
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-h2-h2-transfer
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout: checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready
+      - name: Validate parent pins and stage both candidates
+        run: |
+          (cd "$STAGE" && sha256sum --quiet -c SHA256SUMS)
+          python3 -I "$SRC/prepare.py" "$STAGE"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5d9c19aabfcc295f24b9f12c8b9c6f692b13648e
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions/SnakeInBox*.lean
+          sparse-checkout-cone-mode: false
+      - name: Current lint and sibling import negative control
+        run: |
+          set -euo pipefail
+          export OMA_LINT_BASE=5d9c19aabfcc295f24b9f12c8b9c6f692b13648e
+          mkdir -p current/{reductions,proofs} evidence
+          (cd "$SRC/historical" && echo "89fa317bb5ba8fc8e9ca4bfa2ef00b785948df74a559a1aac727cad7630c6417  reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean" | sha256sum -c -)
+          git -C current ls-tree HEAD -- reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean
+          for f in "$SRC"/historical/reductions/* "$STAGE"/parents/*; do
+            t=current/reductions/$(basename "$f")
+            if test -e "$t"; then cmp "$f" "$t"; else cp "$f" "$t"; fi
+          done
+          for f in reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean; do
+            cp "$SRC/$f" current/"$f"
+            (cd current && bash tools/check.sh "$f" "../evidence/$(basename "$f").json" --batch-lint-only) || { cat evidence/*.json; exit 1; }
+          done
+          file=proofs/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean
+          sed -i '1a import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1' "current/$file"
+          if (cd current && bash tools/check.sh "$file" ../evidence/control.json --batch-lint-only); then exit 1; fi
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("evidence/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean.json").read_text())
+          b=json.loads(Path("evidence/control.json").read_text())
+          assert a['ok'] and not b['ok'] and len(b['errors'])==1 and 'only Mathlib imports' in b['errors'][0]
+          print("CONTROL",json.dumps(b))
+          PY
+          git -C current ls-tree HEAD -- reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.lean reductions/SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.lean
