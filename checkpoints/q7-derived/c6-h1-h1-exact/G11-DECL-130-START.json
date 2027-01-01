@@ -1,0 +1,60 @@
+[
+  {
+    "scope": "C6.H1.H1 G11 RR v11",
+    "spec": "f5ed1a0af580db090f717fe264a545fdbc88b665",
+    "review": "3c3f60f46c7078741702bc1b45f0d64919bd18a1",
+    "preflight": 53167471403,
+    "job": "6b37d86396fdc27e8a66a927",
+    "url": "https://huggingface.co/jobs/MrPatoVera/6b37d86396fdc27e8a66a927",
+    "statusAtCapture": {
+      "stage": "RUNNING",
+      "message": null
+    },
+    "createdAt": "2027-01-01T16:46:27.955Z",
+    "timeoutSeconds": 5400,
+    "flavor": "cpu-upgrade",
+    "commandMatches": true,
+    "rateUsdMin": 0.0005,
+    "maxUsd": 0.045,
+    "measuredUsd": null,
+    "start": [
+      "RR128 SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2 768958 34be5e86a0a34b4fffc93ae705d9b40eac25ca6d91d9f9c164af1316756f177c",
+      "SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+      "STATIC G11cLLLLLLLLLLRRv11_34be5e86 True",
+      "PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+      "GROUP {'memory.max': '32000000000', 'memory.current': '117215232', 'memory.peak': '186638336', 'memory.events': 'low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0', 'memory.swap.max': '0'}"
+    ],
+    "elapsedSeconds": 5154.169,
+    "estimatedUSD": 0.04295140833333334,
+    "finishedAt": "2027-01-01T18:12:22.124Z",
+    "statusAtEnd": {
+      "stage": "ERROR",
+      "message": "Job failed with exit code: 1. Reason: Error"
+    }
+  },
+  {
+    "scope": "C6.H1.H1 G11 RR v11 diagnostic only",
+    "spec": "e265c4631a5571e69c219bad062bbf1f76d816f3",
+    "preflight": 53179084350,
+    "job": "6b37ed918ed4b5948fa413cc",
+    "url": "https://huggingface.co/jobs/MrPatoVera/6b37ed918ed4b5948fa413cc",
+    "statusAtCapture": {
+      "stage": "RUNNING",
+      "message": null
+    },
+    "createdAt": "2027-01-01T18:16:49.070Z",
+    "timeoutSeconds": 5400,
+    "flavor": "cpu-upgrade",
+    "commandMatches": true,
+    "rateUsdMin": 0.0005,
+    "maxUsd": 0.045,
+    "preflightEvidence": [
+      "2027-01-01T18:16:23.0939890Z SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+      "2027-01-01T18:16:24.4951259Z STATIC G11cLLLLLLLLLLRRv11_34be5e86 True",
+      "2027-01-01T18:16:26.2375977Z PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+      "2027-01-01T18:16:26.2443142Z PROBE130 4c0cac3a92c7ddfd5e4144d3013f3c00093ac3aceddea9d9cf72797b8ea3b685 773915 156",
+      "2027-01-01T18:16:27.0467731Z MARKER_TEST 46017 start",
+      "2027-01-01T18:16:27.0468065Z 46025 end"
+    ]
+  }
+]
