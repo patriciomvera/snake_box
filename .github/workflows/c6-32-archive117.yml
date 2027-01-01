@@ -1,0 +1,23 @@
+name: G7 profile archive117
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-archive117.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Extract existing Lean profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/patriciomvera/snake_box/actions/artifacts/18396118445/zip > cache.zip
+          echo "5aa823c280a569fa39ebbcb692394ba13e5ae8472d57c70423b8bcd512a3412f  cache.zip" | sha256sum -c -
+          unzip -p cache.zip profile.log > timings
+          sha256sum timings
+          tail -c 24000 timings
