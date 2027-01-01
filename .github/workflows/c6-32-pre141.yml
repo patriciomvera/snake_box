@@ -1,0 +1,29 @@
+name: C6 triangle pre141
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-pre141.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e0c7fa83b0810a59a8f9f4dbc81effa69d0dc5a0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/G11-D10-R-PTR-141-SPEC.json
+      - name: Static validation only
+        run: |
+          python3 -I - <<'PY'
+          import json,subprocess
+          j=json.load(open('checkpoints/q7-derived/c6-h1-h1-exact/G11-D10-R-PTR-141-SPEC.json'))
+          a,b,c=j['command']
+          assert c.count('python3 -I - check')==1
+          compile(c.split("<<'PY'\n")[1].rsplit('\nPY',1)[0],"rescue","exec")
+          subprocess.run([a,b,c.replace('python3 -I - check','python3 -I - preflight')],check=True)
+          PY
