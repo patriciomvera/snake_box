@@ -1,0 +1,26 @@
+name: C6 triangle auditptr136
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-auditptr136.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a4ac9a307cbc999b783853eb7c0083c66f97f3ad
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+      - run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/audit-ptr-136.py
