@@ -231,17 +231,31 @@ def warm_prerequisites(t):
         log=receipts/f'build-{i}.log'
         start=time.time()
         with log.open('w') as out:
-            run=subprocess.run(['timeout','1200','lake','build',modules[i]],cwd=fc,stdout=out,stderr=subprocess.STDOUT)
+            run=subprocess.run(['timeout','3600' if group=='g7cache108' and t['inputs'][i][1]=='d82605925dbdd0d9216d8a7454ae04284e8aaf0a039fd45a19e358d1456db66d' else '1200','lake','build',modules[i]],cwd=fc,stdout=out,stderr=subprocess.STDOUT)
         print('IMPORT_PROFILE',i,modules[i],t['inputs'][i][1],run.returncode,round(time.time()-start,2),flush=True)
         if run.returncode:
             print(log.read_text()[-900:]);raise SystemExit(run.returncode)
+    if group=='g7cache108':
+        assert t['inputs'][-1][1]=='d82605925dbdd0d9216d8a7454ae04284e8aaf0a039fd45a19e358d1456db66d'
+        dest=receipts/'lake-cache'
+        dest.mkdir()
+        mod=modules[-1].split('.')[-1]
+        saved={}
+        for x in (fc/'.lake/build/lib/lean/OMAReductions').glob(mod+'.*'):
+            if x.is_file():
+                shutil.copyfile(x,dest/x.name)
+                saved[x.name]=H(x.read_bytes())
+        assert mod+'.olean' in saved
+        meta=dict(source=t['inputs'][-1][1],lineage=t['inputs'],module=modules[-1],lean=os.environ['ELAN_TOOLCHAIN'],formal='9097e2f90e66d2f6244209cb1c07f7120d17ec53',config=H(config.read_bytes()),files=saved)
+        (dest/'manifest.json').write_text(json.dumps(meta,sort_keys=True))
+        print('CACHE_PIN',H((dest/'manifest.json').read_bytes()),saved[mod+'.olean'],flush=True)
     config.write_bytes(baseline_cfg)
     for lib in ['OMAReductions','OMAStatements']:
         shutil.move(fc/lib,work/('warmed-'+lib))
     assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
 def run():
     q=J(work/'queue.json')
-    if group in {"g7staged","g11staged","g11stagedR","g11ref10"}:warm_prerequisites(q[0])
+    if group in {"g7staged","g11staged","g11stagedR","g11ref10","g7cache108"}:warm_prerequisites(q[0])
     for i,t in enumerate(q):
         out=receipts/t['key']
         for prev in q[:i]:
@@ -251,6 +265,11 @@ def run():
         print('START',i,t['key'],time.time(),flush=True)
         cmd=['sudo','-n','--preserve-env=ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GIT_TERMINAL_PROMPT','systemd-run','--quiet','--scope','-p','MemoryMax=12G','-p','MemorySwapMax=0','-p','OOMPolicy=kill','--uid='+str(os.getuid()),'--gid='+str(os.getgid()),'--','env','HOME='+os.environ['HOME'],'PATH='+os.environ['PATH'],'RUNNER_TEMP='+os.environ['RUNNER_TEMP'],'python3','-I',__file__,group,str(i)]
         rc=subprocess.run(cmd).returncode
+        if group=='g7cache108':
+            m=J(receipts/'lake-cache/manifest.json')
+            n=m['module'].split('.')[-1]+'.olean'
+            assert H((work/'FC/.lake/build/lib/lean/OMAReductions'/n).read_bytes())==m['files'][n]
+            print('CACHE_AFTER',i,m['files'][n],flush=True)
         if rc:
             for name in ['lint.log','check.log','verdict.json','metrics.txt']:
                 if (out/name).exists():print(name,(out/name).read_text()[-1500:])
