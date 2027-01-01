@@ -1,0 +1,77 @@
+name: C6 triangle next112
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-next112.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: [{"lane":"g7cache112","digest":"b29c804f953a7a0ab2e49a0a4020492866cad0cdac99059de3d965976938ba0e","n":3}]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LANE: ${{ matrix.lane }}
+      DIGEST: ${{ matrix.digest }}
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e842925912f4b4d0d497b4e3c20862e2f282760d
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: febff5b221cb1b423a617db1f89941d45e8522b2
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-triangle-whole/G25*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/
+      - name: Preflight and match frozen plan
+        run: |
+          set -euo pipefail
+          python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$LANE" prepare
+          test "$(cat "$RUNNER_TEMP/donor/digest")" = "$DIGEST"
+      - name: Warm pinned Lean and formal conjectures once
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" probe "$RUNNER_TEMP/donor"
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" warm "$RUNNER_TEMP/donor"
+      - name: Official checker
+        run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$LANE" run
+      - name: Kernel evidence
+        if: failure()
+        run: sudo -n journalctl -k -b --no-pager | grep -Ei "out of memory|oom-kill|killed process" | tail -12 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-${{ matrix.lane }}
+          path: ${{ runner.temp }}/donor/receipts
