@@ -275,7 +275,7 @@ def warm_prerequisites(t):
     assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
 def run():
     q=J(work/'queue.json')
-    if group in {"g7staged","g11staged","g11stagedR","g11ref10","g7cache112","g7witness118"}:warm_prerequisites(q[0])
+    if group in {"g7staged","g11staged","g11stagedR","g11ref10","g7cache112","g7witness118","g7isolated"}:warm_prerequisites(q[0])
     for i,t in enumerate(q):
         out=receipts/t['key']
         for prev in q[:i]:
