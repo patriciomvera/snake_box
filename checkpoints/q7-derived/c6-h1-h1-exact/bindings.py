@@ -27,6 +27,10 @@ old=verdict['problem']
 a='SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1'
 newsrc=raw('febff5b221cb1b423a617db1f89941d45e8522b2','checkpoints/q7-derived/c6-triangle-whole/'+rows[a][4],rows[a][0])
 put(base,'reductions/'+a+'.lean',newsrc)
+for k,pin in known.items():
+    if not a.startswith(k+'.H'):continue
+    path=rows[k][4] if k in rows else 'G25-upper-p168-175-v6-math-handoff/parents/'+k+'.lean'
+    put(base,'reductions/'+k+'.lean',raw('febff5b221cb1b423a617db1f89941d45e8522b2','checkpoints/q7-derived/c6-triangle-whole/'+path,pin))
 def mod(s):return 'R_'+s.replace('.','_')
 env=dict(os.environ,OMA_LINT_BASE_FILES=str(base/'BASE-PATHS.txt'),OMA_LINT_MERGED='1')
 report=[]
@@ -45,7 +49,7 @@ for i,g in enumerate(['R7','R21'],1):
         (base/path).write_text(probe)
         out=work/'test.json'
         c=subprocess.run(['bash','tools/check.sh',path,out,'--batch-lint-only'],cwd=base,env=env)
-        v=J(out)
+        v=J(out);print('TEST',v.get('errors'),v.get('problem'),v.get('prerequisite'))
         if not extra:
             assert v['ok'] and v['problem']==t and v['prerequisite']=='reductions/'+a+'.lean'
         else:
