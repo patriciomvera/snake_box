@@ -1,0 +1,648 @@
+{
+  "scope": "C6.H1.H1 G11 RR v11 declaration profile only",
+  "ledger": [
+    {
+      "scope": "C6.H1.H1 G11 RR v11",
+      "spec": "f5ed1a0af580db090f717fe264a545fdbc88b665",
+      "review": "3c3f60f46c7078741702bc1b45f0d64919bd18a1",
+      "preflight": 53167471403,
+      "job": "6b37d86396fdc27e8a66a927",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b37d86396fdc27e8a66a927",
+      "statusAtCapture": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "createdAt": "2027-01-01T16:46:27.955Z",
+      "timeoutSeconds": 5400,
+      "flavor": "cpu-upgrade",
+      "commandMatches": true,
+      "rateUsdMin": 0.0005,
+      "maxUsd": 0.045,
+      "measuredUsd": null,
+      "start": [
+        "RR128 SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2 768958 34be5e86a0a34b4fffc93ae705d9b40eac25ca6d91d9f9c164af1316756f177c",
+        "SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+        "STATIC G11cLLLLLLLLLLRRv11_34be5e86 True",
+        "PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+        "GROUP {'memory.max': '32000000000', 'memory.current': '117215232', 'memory.peak': '186638336', 'memory.events': 'low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0', 'memory.swap.max': '0'}"
+      ],
+      "elapsedSeconds": 5154.169,
+      "estimatedUSD": 0.04295140833333334,
+      "finishedAt": "2027-01-01T18:12:22.124Z",
+      "statusAtEnd": {
+        "stage": "ERROR",
+        "message": "Job failed with exit code: 1. Reason: Error"
+      }
+    },
+    {
+      "scope": "C6.H1.H1 G11 RR v11 diagnostic only",
+      "spec": "e265c4631a5571e69c219bad062bbf1f76d816f3",
+      "preflight": 53179084350,
+      "job": "6b37ed918ed4b5948fa413cc",
+      "url": "https://huggingface.co/jobs/MrPatoVera/6b37ed918ed4b5948fa413cc",
+      "statusAtCapture": {
+        "stage": "RUNNING",
+        "message": null
+      },
+      "createdAt": "2027-01-01T18:16:49.070Z",
+      "timeoutSeconds": 5400,
+      "flavor": "cpu-upgrade",
+      "commandMatches": true,
+      "rateUsdMin": 0.0005,
+      "maxUsd": 0.045,
+      "preflightEvidence": [
+        "2027-01-01T18:16:23.0939890Z SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+        "2027-01-01T18:16:24.4951259Z STATIC G11cLLLLLLLLLLRRv11_34be5e86 True",
+        "2027-01-01T18:16:26.2375977Z PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+        "2027-01-01T18:16:26.2443142Z PROBE130 4c0cac3a92c7ddfd5e4144d3013f3c00093ac3aceddea9d9cf72797b8ea3b685 773915 156",
+        "2027-01-01T18:16:27.0467731Z MARKER_TEST 46017 start",
+        "2027-01-01T18:16:27.0468065Z 46025 end"
+      ],
+      "elapsedSeconds": 4517.888,
+      "estimatedUSD": 0.03764906666666666,
+      "finishedAt": "2027-01-01T19:32:06.958Z",
+      "statusAtEnd": {
+        "stage": "COMPLETED",
+        "message": null
+      }
+    }
+  ],
+  "totalProratedEstimateUSD": 0.080600475,
+  "totalMaximumUSD": 0.09,
+  "accepted": false,
+  "checkerSubmission": false,
+  "sourceSHA": "34be5e86a0a34b4fffc93ae705d9b40eac25ca6d91d9f9c164af1316756f177c",
+  "instrumentedSHA": "4c0cac3a92c7ddfd5e4144d3013f3c00093ac3aceddea9d9cf72797b8ea3b685",
+  "preflight": 53179084350,
+  "raw": {
+    "MARKS": "683103805 4_Sat\n683103825 5_merge\n683103850 6_correct\n683104046 17_pivot\n683104082 18_combine\n683104099 19_sound\n683104116 21_refute\n683104138 26_Store\n683104169 29_get\n683104204 32_put\n683104260 36_Good\n683104276 37_insert\n683104737 59_run\n683104785 62_safe\n683104813 69_Claims\n683104834 72_init\n683104879 82_finish\n683104903 88_readBits\n683104936 91_val\n683104953 92_fits\n683104974 93_carry\n683104998 96_splice\n683105031 112_lsb_pow2\n683105446 148_evenMaskSmall\n683105467 150_evenMaskSmall_succ\n683105673 167_evenMaskSmall_even\n683105938 190_evenMask\n683105965 194_evenMask_even\n683106055 206_or_sound\n683106079 210_res\n683106132 223_res_sound\n683106282 245_Store4\n683106325 249_get4\n683106367 256_put4\n683106440 271_Good4\n683106458 273_put4_sound\n683109859 299_fromStore2\n683109907 306_get4_fromStore2\n683112170 390_good4_fromStore2\n683112191 393_Prog\n683112225 397_stepTok\n683112262 405_stepWord\n683112291 413_runProg\n683112322 421_stepTok_sound\n683112397 432_stepWord_sound\n683112441 441_runProg_sound\n683112501 456_finish_target\n683112527 464_packedGroup\n683112579 473_mkLits\n683112613 477_Claims4\n683112639 481_init4\n683112690 492_fits4\n683112717 496_carry4\n683112742 500_splice4\n683112798 520_refAt\n683112844 524_outRef\n683112877 528_mapTwo\n683112897 536_bank0\n683113346 557_bank0Eq\n683113486 561_bank1\n683114667 582_bank1Eq\n683114842 586_route2\n683115215 607_bank2\n683115235 610_bank2Eq\n683115445 614_bank3\n683115759 635_bank3Eq\n683115895 639_route4\n683115924 642_bank4\n683115941 645_bank4Eq\n683115977 649_bank5\n683116156 670_bank5Eq\n683116288 674_route6\n683116320 677_bank6\n683116337 680_bank6Eq\n683116379 684_bank7\n683116540 705_bank7Eq\n683116662 709_route8\n683116697 712_bank8\n683116714 715_bank8Eq\n683116770 719_bank9\n683116901 740_bank9Eq\n683117026 744_route10\n683117065 747_bank10\n683117083 750_bank10Eq\n683117219 754_bank11\n683117339 775_bank11Eq\n683117464 779_route12\n683117511 782_bank12\n683117531 785_bank12Eq\n683118162 789_bank13\n683118261 810_bank13Eq\n683118384 814_route14\n683118429 817_bank14\n683118446 820_bank14Eq\n683122524 824_bank15\n683122622 845_bank15Eq\n683122743 849_route16\n683122792 852_bank16\n683122808 855_bank16Eq\n683153553 859_bank17\n683153650 880_bank17Eq\n683153951 884_route18\n683154005 887_bank18\n683154023 890_bank18Eq\n683445769 894_bank19\n683445889 915_bank19Eq\n683446010 919_route20\n683446074 922_bank20\n683446094 925_bank20Eq\n683832021 929_route21\n683832049 932_bank21\n683832068 935_bank21Eq\n684216040 939_route22\n684216100 942_bank22\n684216116 945_bank22Eq\n684772620 949_bank23\n684772766 970_bank23Eq\n684772837 974_route24\n684772909 977_bank24\n684772939 980_bank24Eq\n",
+    "NATIVE": "import took 7.36s\n"
+  },
+  "rawStreamsVerified": true,
+  "compiledHashesAndMtimesUnchanged": true,
+  "evidence": [
+    "SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+    "PLAN32 H4sIAAAAAAACA9VXTY8VRwz8K+idEfFHu+3OMZckUk7kiBDqtt3KimUX7S4oKMp/jydkIx45EmCZJ7Va80YzLru6yn72x+llvjt9/+j0I6L/8u/19OlbxBfcVkpaPz1+dNoXl3k89/rm+nrffvfr1XyZP1/9cP37k9tj++L21by8fBEXr/Lq9uL66vbJU3zyE92v9MG+VvxgfX+H/3MHP2G9/9Zlzqsj+NvfJkk/wr+HNGHWtu29ffBMBYmxGuR0Ep89BsbYw7G3uZGxq/SNqn687eLq9Zu723rbs2en1/Mmr+4+MR/3YdLCAGjJUSHy0t6T6prDnUz6aLv7QIGY3bhNawhjuiiDGwnM0/PHj/6nkN4n8j4wqU+3Thwd2EXAW04zxD4AEicvtyYMvY8ewrzNwqcNIu2NcP8T2E3GG787vvz/0ec+wkoAm6jbarz2NNzBG8BJ2bLnahQETOAOtoxaIUhZtk0TBL19vgjPSyyLZkwdTXGtXkWsIMxHVbuTomB2akdxV9RmM3tl2HoOZ5xIDT93nO8P4n202KiOi7L66LML8I5K6K6SS0syS6iKr1kXeVujj2DTOlIxWmW/+ZeJ9pwJq7nnXHuPZXWQQwC7WSUyTNi8/hEdS3eXqjyrVHpnrKIOdT848yVjPudGm8OUig+MRZGuJQDQeKqOrcl1/ir5CxbZWiBGsHfX7qZD3GQSfvnIzzPfEfbiVnKE25ruCC5lyBKylb0SP0eRXQd3Qk5Vmi1bE3LaAziFvlb85yhoLKLejUyLKKW3sevsVc5LdNFHaygyRKZ5kGyJqgTqJIvd2Tt/ZRTnWGwD64xstCF9+4SxJKzMMDh21WWUKGb9ilAOKw+g44A+SSH0QWA5RxRCUiqE/bDCiQDbuHxaa1u6L+GbS5FAWRqiLJ4hBRmCy8sB0x8OonNcrZyAobSrznT5VSlY+VNYrhLatDpQom1Ij7TW0cpqS+C476aQFojtoeH6mIfDoli1enBamcf2jbLb8rKOKuCE4ptq2sq1e5Wz+KlkW5A1uD1QdB9hBAdcyNWwRTVySx2Y2WiJmPhquTGjVRfZ1bVVK6nRhXL3Vg5FOx4yxnOkpXZLckWxMGxTQpUPS85lUFnWqv5qeFYXI60emQTVYDc1FNdRLpvw8JF+5AhcBlsW64UyMNwOH6iebRN7KQw2a9xiWyQbrJjQ5xiJGBogKfNbwXuOOrO65SjJFLOBrtWUZnWrqX0SDyh5Ra+q9+Iz4dCcYUC7GVTjMmos+bZQn3diaKuGnXSCgF0DjAJ5zTVlLlqjg1UD0AEhehYdcpbJEHRe8+h999SU0/MCf5o3F3fHbA2Hb13cHONn5M3F24y/+9R3d3kMkdptiP35/C9FZm3Liw8AAA==",
+    "PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+    "PROBE130 4c0cac3a92c7ddfd5e4144d3013f3c00093ac3aceddea9d9cf72797b8ea3b685 773915 156",
+    "IMPORT_PROFILE 14 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0 0 303.03",
+    "IMPORT_PROFILE 15 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a 0 530.05",
+    "IMPORT_PROFILE 16 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac 0 517.39",
+    "IMPORT_PROFILE 17 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1 18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5 0 681.29",
+    "COMPILED_BEFORE [('7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0', 'f56220143fae2c4eb0d107a6cb6fb7c4d9ac3dcfa416a334429624a524be1c95', 1798828393390102755), ('235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a', '8adde507adb5271d5549a3a8435c55c5456ac3c14501af9343195bc770a19172', 1798828923341053084), ('ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac', 'c2e17b2c405529f7d4aa14ef712b88b0b36b2d9ba72926e333712b8b65775862', 1798829440911412299), ('18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5', '4ddb4085bc49d339ca8b1ef7b772432def0458029ea42e4581c7e24d58a61deb', 1798830122101243381)]",
+    "PROFILE_ONLY 4c0cac3a92c7ddfd5e4144d3013f3c00093ac3aceddea9d9cf72797b8ea3b685 1800 {'memory.max': '32000000000', 'memory.current': '13231988736', 'memory.peak': '22601854976', 'memory.events': 'low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0', 'memory.swap.max': '0'}",
+    "PROGRESS 30 99 ['683122808 855_bank16Eq'] 14175125504",
+    "PROGRESS 60 104 ['683154023 890_bank18Eq'] 14191448064",
+    "PROGRESS 90 104 ['683154023 890_bank18Eq'] 14191431680",
+    "PROGRESS 120 104 ['683154023 890_bank18Eq'] 14191431680",
+    "PROGRESS 150 104 ['683154023 890_bank18Eq'] 14191431680",
+    "PROGRESS 180 104 ['683154023 890_bank18Eq'] 14191431680",
+    "PROGRESS 210 104 ['683154023 890_bank18Eq'] 14189670400",
+    "PROGRESS 240 104 ['683154023 890_bank18Eq'] 14188630016",
+    "PROGRESS 270 104 ['683154023 890_bank18Eq'] 14188625920",
+    "PROGRESS 300 104 ['683154023 890_bank18Eq'] 14188625920",
+    "PROGRESS 330 104 ['683154023 890_bank18Eq'] 14188625920",
+    "PROGRESS 360 109 ['683446094 925_bank20Eq'] 14149165056",
+    "PROGRESS 390 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 420 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 450 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 480 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 510 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 540 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 570 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 600 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 630 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 660 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 690 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 720 109 ['683446094 925_bank20Eq'] 14149132288",
+    "PROGRESS 750 112 ['683832068 935_bank21Eq'] 14149341184",
+    "PROGRESS 780 112 ['683832068 935_bank21Eq'] 14149341184",
+    "PROGRESS 810 112 ['683832068 935_bank21Eq'] 14149353472",
+    "PROGRESS 840 112 ['683832068 935_bank21Eq'] 14149877760",
+    "PROGRESS 870 112 ['683832068 935_bank21Eq'] 14150324224",
+    "PROGRESS 900 112 ['683832068 935_bank21Eq'] 14150324224",
+    "PROGRESS 930 112 ['683832068 935_bank21Eq'] 14150324224",
+    "PROGRESS 960 112 ['683832068 935_bank21Eq'] 14150324224",
+    "PROGRESS 990 112 ['683832068 935_bank21Eq'] 14150324224",
+    "PROGRESS 1020 112 ['683832068 935_bank21Eq'] 14150328320",
+    "PROGRESS 1050 112 ['683832068 935_bank21Eq'] 14151245824",
+    "PROGRESS 1080 112 ['683832068 935_bank21Eq'] 14151245824",
+    "PROGRESS 1110 112 ['683832068 935_bank21Eq'] 14151245824",
+    "PROGRESS 1140 115 ['684216116 945_bank22Eq'] 14154506240",
+    "PROGRESS 1170 115 ['684216116 945_bank22Eq'] 14154465280",
+    "PROGRESS 1200 115 ['684216116 945_bank22Eq'] 14154473472",
+    "PROGRESS 1230 115 ['684216116 945_bank22Eq'] 14154735616",
+    "PROGRESS 1260 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1290 115 ['684216116 945_bank22Eq'] 14154727424",
+    "PROGRESS 1320 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1350 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1380 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1410 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1440 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1470 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1500 115 ['684216116 945_bank22Eq'] 14154727424",
+    "PROGRESS 1530 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1560 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1590 115 ['684216116 945_bank22Eq'] 14154477568",
+    "PROGRESS 1620 115 ['684216116 945_bank22Eq'] 14154727424",
+    "PROGRESS 1650 115 ['684216116 945_bank22Eq'] 14154727424",
+    "PROGRESS 1680 120 ['684772939 980_bank24Eq'] 14161391616",
+    "PROGRESS 1710 120 ['684772939 980_bank24Eq'] 14161162240",
+    "PROGRESS 1740 120 ['684772939 980_bank24Eq'] 14161162240",
+    "PROGRESS 1770 120 ['684772939 980_bank24Eq'] 14161162240",
+    "END130 124 1800.0551864940207 {'memory.max': '32000000000', 'memory.current': '13450792960', 'memory.peak': '22601854976', 'memory.events': 'low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0', 'memory.swap.max': '0'}",
+    "HEADER130 MARKS 04045bc453db0d87ec939c8da290df96fc3c8a86be2abb231810b194793acdfc 2611 1416",
+    "PART130 MARKS 0 H4sIAAAAAAACA22WQY8jJxCF7/kV/ASqgAKOSRTtJZGizEo5oh6PPWuN7Xba9qzy7/PaVOGZVY7+eBQUvEdbSiAfik8utqfp+pP035xcasft8ro1kryTtpmXZbtRVfRRHOV23r/PAxV2VKA7Pu9PW4O1OqrtMt9OL4qIxDG1Zbu7XU1GoTiW9nSdl4GkOq7tdWv12UcXuJ1vA4h3QdqXebbSnMWF3Pany3YxVQ7ZpdqW28lASU64XaadLVUoOKnt18O0P16Mhegyo9TeCpVcXeG2A7p8U1Z9cKWgl+nll/3V5tYgrlJ7nw4GUnB1nfqQ5OhqaJtpWf41VIur0i7nw36jO0s+kCPidrg8t/P8nRXH9fRjadv37emP6fL2dJwOBxuT7Cj5z2PtcttsVCA5OJL8g2D9pYKKy6D6qGBYEnAc+MMU8Sk59tLm5eNVi8eRMXmcj/YtFNgxh5V8UjLMwzF1B0SFAVbkePfAQOiOk6wuMBSjd5zp7oPBEvyUw132cZ1a0uqq2nbLfLyvpUdaq88uoIN1rR9HiSnDajiS13WN/xmuhOHQ/lzmV0WMvYea2+W6PX+d34wKu+jTnf49Ly+GMR8ZWE36oURgiJEULfGhD4zV7CLSYIU+DcaIcpGs3Kex5DGGA+w2btdpsYRhjFFUYjtPm7fty5dlvp1tBBeJJLXj2+/mYWJcJmDW3ESjAdJC9+QMVr2LGgBjmbAY/H6PwICRXfJeQzAokpF4tdHuZ9triREstvl2/Wu7M5iRdS7tOJ2/fp8N4qgS3onn6fTmOwsBAUopd/bbP0pjARW6U+osCgyXEPs7M2Us6z6LNBzR1VyQmPCw+F50sACGBNyZTUd+VxrvNCjLcKaE1NlQlgplqH0hPY9UOTqJfU+D4c5h+87G9IoDESRopakzoSROct9SMiUCWEBjX0gUBsbLn3tHg+E9ldKny5geYBApvaOsLCGY2fct5aEURCB77agYxB1l6h0Zy4QXmPr0MqZnJDFT76gqq/B0jn1L1ZTZs4BqR+SN4hXLsbf0gCW4nLzCUQG5Bu5NkRoiB/g756RwaJEbYG2L9PpzIuzM3DNgWKFWGKYotB5M6Z2RuqIgZK6of2jYooQSga039QBMiS8UaW8DwuqFtYI5A68TPFRYe0sKBS9OURNRGtoc8ZWL1psYrRAn7c1g8QVQK5g9Ukj4AOLp7TgrFPyvKOokykNbE1ou1lt3A6yEvymlaG8DMspWraAeQbYy/jqUqr1VhaVUfJR1Z9W04skDa2/sja6fZ+69PWBdYVLYKxREhAnYKpDRiOWCVhhQ8InXjHP3Dh54wd8kYKvASsmDasofEH+eqt4Qd+/gCcbFrdp+vhwUZoFWg85haAsCXC3pHJVWj/1q1B8QXq96Q7x65z9iTA2pMwoAAA==",
+    "HEADER130 NATIVE 2dbaad95d23a3446c54137715468426113bd4caf8b8d1130be6e0c648dab2f1c 18 52",
+    "PART130 NATIVE 0 H4sIAAAAAAACA8vMLcgvKlEoyc/PVjDXMzYr5gIAN3rlVxIAAAA=",
+    "COMPILED_AFTER [('7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0', 'f56220143fae2c4eb0d107a6cb6fb7c4d9ac3dcfa416a334429624a524be1c95', 1798828393390102755), ('235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a', '8adde507adb5271d5549a3a8435c55c5456ac3c14501af9343195bc770a19172', 1798828923341053084), ('ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac', 'c2e17b2c405529f7d4aa14ef712b88b0b36b2d9ba72926e333712b8b65775862', 1798829440911412299), ('18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5', '4ddb4085bc49d339ca8b1ef7b772432def0458029ea42e4581c7e24d58a61deb', 1798830122101243381)]",
+    "NO_ACCEPTANCE_DIAGNOSTIC_ONLY"
+  ],
+  "elapsedMsBetweenConsecutiveMarkers": [
+    [
+      "4_Sat",
+      20
+    ],
+    [
+      "5_merge",
+      25
+    ],
+    [
+      "6_correct",
+      196
+    ],
+    [
+      "17_pivot",
+      36
+    ],
+    [
+      "18_combine",
+      17
+    ],
+    [
+      "19_sound",
+      17
+    ],
+    [
+      "21_refute",
+      22
+    ],
+    [
+      "26_Store",
+      31
+    ],
+    [
+      "29_get",
+      35
+    ],
+    [
+      "32_put",
+      56
+    ],
+    [
+      "36_Good",
+      16
+    ],
+    [
+      "37_insert",
+      461
+    ],
+    [
+      "59_run",
+      48
+    ],
+    [
+      "62_safe",
+      28
+    ],
+    [
+      "69_Claims",
+      21
+    ],
+    [
+      "72_init",
+      45
+    ],
+    [
+      "82_finish",
+      24
+    ],
+    [
+      "88_readBits",
+      33
+    ],
+    [
+      "91_val",
+      17
+    ],
+    [
+      "92_fits",
+      21
+    ],
+    [
+      "93_carry",
+      24
+    ],
+    [
+      "96_splice",
+      33
+    ],
+    [
+      "112_lsb_pow2",
+      415
+    ],
+    [
+      "148_evenMaskSmall",
+      21
+    ],
+    [
+      "150_evenMaskSmall_succ",
+      206
+    ],
+    [
+      "167_evenMaskSmall_even",
+      265
+    ],
+    [
+      "190_evenMask",
+      27
+    ],
+    [
+      "194_evenMask_even",
+      90
+    ],
+    [
+      "206_or_sound",
+      24
+    ],
+    [
+      "210_res",
+      53
+    ],
+    [
+      "223_res_sound",
+      150
+    ],
+    [
+      "245_Store4",
+      43
+    ],
+    [
+      "249_get4",
+      42
+    ],
+    [
+      "256_put4",
+      73
+    ],
+    [
+      "271_Good4",
+      18
+    ],
+    [
+      "273_put4_sound",
+      3401
+    ],
+    [
+      "299_fromStore2",
+      48
+    ],
+    [
+      "306_get4_fromStore2",
+      2263
+    ],
+    [
+      "390_good4_fromStore2",
+      21
+    ],
+    [
+      "393_Prog",
+      34
+    ],
+    [
+      "397_stepTok",
+      37
+    ],
+    [
+      "405_stepWord",
+      29
+    ],
+    [
+      "413_runProg",
+      31
+    ],
+    [
+      "421_stepTok_sound",
+      75
+    ],
+    [
+      "432_stepWord_sound",
+      44
+    ],
+    [
+      "441_runProg_sound",
+      60
+    ],
+    [
+      "456_finish_target",
+      26
+    ],
+    [
+      "464_packedGroup",
+      52
+    ],
+    [
+      "473_mkLits",
+      34
+    ],
+    [
+      "477_Claims4",
+      26
+    ],
+    [
+      "481_init4",
+      51
+    ],
+    [
+      "492_fits4",
+      27
+    ],
+    [
+      "496_carry4",
+      25
+    ],
+    [
+      "500_splice4",
+      56
+    ],
+    [
+      "520_refAt",
+      46
+    ],
+    [
+      "524_outRef",
+      33
+    ],
+    [
+      "528_mapTwo",
+      20
+    ],
+    [
+      "536_bank0",
+      449
+    ],
+    [
+      "557_bank0Eq",
+      140
+    ],
+    [
+      "561_bank1",
+      1181
+    ],
+    [
+      "582_bank1Eq",
+      175
+    ],
+    [
+      "586_route2",
+      373
+    ],
+    [
+      "607_bank2",
+      20
+    ],
+    [
+      "610_bank2Eq",
+      210
+    ],
+    [
+      "614_bank3",
+      314
+    ],
+    [
+      "635_bank3Eq",
+      136
+    ],
+    [
+      "639_route4",
+      29
+    ],
+    [
+      "642_bank4",
+      17
+    ],
+    [
+      "645_bank4Eq",
+      36
+    ],
+    [
+      "649_bank5",
+      179
+    ],
+    [
+      "670_bank5Eq",
+      132
+    ],
+    [
+      "674_route6",
+      32
+    ],
+    [
+      "677_bank6",
+      17
+    ],
+    [
+      "680_bank6Eq",
+      42
+    ],
+    [
+      "684_bank7",
+      161
+    ],
+    [
+      "705_bank7Eq",
+      122
+    ],
+    [
+      "709_route8",
+      35
+    ],
+    [
+      "712_bank8",
+      17
+    ],
+    [
+      "715_bank8Eq",
+      56
+    ],
+    [
+      "719_bank9",
+      131
+    ],
+    [
+      "740_bank9Eq",
+      125
+    ],
+    [
+      "744_route10",
+      39
+    ],
+    [
+      "747_bank10",
+      18
+    ],
+    [
+      "750_bank10Eq",
+      136
+    ],
+    [
+      "754_bank11",
+      120
+    ],
+    [
+      "775_bank11Eq",
+      125
+    ],
+    [
+      "779_route12",
+      47
+    ],
+    [
+      "782_bank12",
+      20
+    ],
+    [
+      "785_bank12Eq",
+      631
+    ],
+    [
+      "789_bank13",
+      99
+    ],
+    [
+      "810_bank13Eq",
+      123
+    ],
+    [
+      "814_route14",
+      45
+    ],
+    [
+      "817_bank14",
+      17
+    ],
+    [
+      "820_bank14Eq",
+      4078
+    ],
+    [
+      "824_bank15",
+      98
+    ],
+    [
+      "845_bank15Eq",
+      121
+    ],
+    [
+      "849_route16",
+      49
+    ],
+    [
+      "852_bank16",
+      16
+    ],
+    [
+      "855_bank16Eq",
+      30745
+    ],
+    [
+      "859_bank17",
+      97
+    ],
+    [
+      "880_bank17Eq",
+      301
+    ],
+    [
+      "884_route18",
+      54
+    ],
+    [
+      "887_bank18",
+      18
+    ],
+    [
+      "890_bank18Eq",
+      291746
+    ],
+    [
+      "894_bank19",
+      120
+    ],
+    [
+      "915_bank19Eq",
+      121
+    ],
+    [
+      "919_route20",
+      64
+    ],
+    [
+      "922_bank20",
+      20
+    ],
+    [
+      "925_bank20Eq",
+      385927
+    ],
+    [
+      "929_route21",
+      28
+    ],
+    [
+      "932_bank21",
+      19
+    ],
+    [
+      "935_bank21Eq",
+      383972
+    ],
+    [
+      "939_route22",
+      60
+    ],
+    [
+      "942_bank22",
+      16
+    ],
+    [
+      "945_bank22Eq",
+      556504
+    ],
+    [
+      "949_bank23",
+      146
+    ],
+    [
+      "970_bank23Eq",
+      71
+    ],
+    [
+      "974_route24",
+      72
+    ],
+    [
+      "977_bank24",
+      30
+    ]
+  ],
+  "notes": "Separate synchronous Lean run, elapsed intervals include marker overhead. Profiler stream only flushed import timing. Wrapper completed, Lean timed out with 124 while 980_bank24Eq was in progress, after bank24. No replay declaration ok0 reached. bank18Eq,20Eq,21Eq,22Eq span 1618.149 seconds total.",
+  "correction": {
+    "spec": "26b6cbc6dbafdf47659ce8230574215be78f90ad",
+    "preflight": 53185347410,
+    "sha": "cdaa0dcbf972850b52fdefdb55ca079d39fdf4037922d3bf80956e8dd37dbd80",
+    "queue": "6cabfbd59c04da0f44722fb5c042416ee201e5f4a76c17fc9b85daee24eceb7e",
+    "basis": "Compact named choice predicate at each route instead of inheriting nested predicates at every choose_spec call. Root choice retained. Conversion to exact original H2 required at OMA.solution. Independent toy bridge with simplified leaf functions and route2 passed with Classical.choice only. Actual target remains unverified.",
+    "state": "No paid v12 job created."
+  }
+}
