@@ -201,8 +201,47 @@ def one(t):
     assert all(v.get(k)==lint.get(k) for k in ['file','theorem','imports','target','hypotheses','prerequisite','type','polarity'])
     assert H((root/f).read_bytes())==t['sha256']
     (out/'checked.sha256').write_text(''.join(H(x.read_bytes())+'  '+x.name+'\n' for x in sorted(out.iterdir())))
+def warm_prerequisites(t):
+    # Only merged, already accepted imports. No submitted proof or pending reduction.
+    fc=work/'FC'
+    assert subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=fc).strip()=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+    assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
+    config=fc/'lakefile.toml'
+    baseline_cfg=config.read_bytes()
+    assert H(baseline_cfg)=='738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c'
+    base=work/'base'
+    for src in (base/'reductions').glob('*.lean'):
+        put(fc,'OMAReductions/R_'+src.stem.replace('.','_')+'.lean',src.read_bytes())
+    modules=[]
+    for path,pin in t['inputs']:
+        p=goal(path)
+        data=(work/'archive'/path).read_bytes()
+        assert known[p]==pin==H(data)
+        name='R_'+p.replace('.','_')
+        put(fc,'OMAReductions/'+name+'.lean',data)
+        modules.append('OMAReductions.'+name)
+    assert len(modules)>3 and goal(t['file']) not in known
+    (fc/'OMAStatements').mkdir()
+    lint=json.loads(subprocess.check_output(['python3','-I','tools/lint.py','--merged',str(fc),modules[-1]],cwd=base,env=dict(os.environ,OMA_LINT_BASE_FILES=str(base/'BASE-PATHS.txt'),OMA_LINT_MERGED='1')))
+    assert lint['ok'] and len(lint['checked'])==len(modules)+4
+    with config.open('a') as f:
+        for lib in ['OMAReductions','OMAStatements']:
+            f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
+    for i in range(len(modules)-4,len(modules)):
+        log=receipts/f'build-{i}.log'
+        start=time.time()
+        with log.open('w') as out:
+            run=subprocess.run(['timeout','1200','lake','build',modules[i]],cwd=fc,stdout=out,stderr=subprocess.STDOUT)
+        print('IMPORT_PROFILE',i,modules[i],t['inputs'][i][1],run.returncode,round(time.time()-start,2),flush=True)
+        if run.returncode:
+            print(log.read_text()[-900:]);raise SystemExit(run.returncode)
+    config.write_bytes(baseline_cfg)
+    for lib in ['OMAReductions','OMAStatements']:
+        shutil.move(fc/lib,work/('warmed-'+lib))
+    assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
 def run():
     q=J(work/'queue.json')
+    if group=="g7staged":warm_prerequisites(q[0])
     for i,t in enumerate(q):
         out=receipts/t['key']
         for prev in q[:i]:
