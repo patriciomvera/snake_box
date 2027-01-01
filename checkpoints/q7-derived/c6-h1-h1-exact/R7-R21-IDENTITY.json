@@ -1,0 +1,63 @@
+{
+  "scope": "C6.H1.H1, common bank slots 0 and 1",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "original30": "f203ee122a29253ae9be71f0b7c191a58537f60d",
+  "sourceProofGraphs": {
+    "R7": "07ca956049c36c85e7864013ab734ccd89ace77a",
+    "R21": "8c90087bd7bf0191ee3f90b4bf3f8414c6a33c79"
+  },
+  "probeRun": 53083096209,
+  "bindings": [
+    {
+      "donor": "R7",
+      "sourceTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "sourceDigest": "436e9e9e486c606d63eec1680fa3417edc41c29f87e7afb090acbfffa0fad819",
+      "sourceSeal": "e21d7482feff8accf0d0c8c42e5c067b4444dd6d9db5ccf134605845d3ca5f82",
+      "destination": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1",
+      "sourceParent": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+      "destinationParent": "2158933152dc0275fd64105df23734c5d01d4d14b2cbce8a961ffa5387a364d2",
+      "trimmedPropositionSHA256": "18df9744451850ab2b6e8c50ed404ce2930ca3c6bc517dc0f8e3afe0218439b7",
+      "staticSyntaxOnly": [
+        {
+          "extra": "",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "extra": "import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1\n",
+          "ok": false,
+          "errors": [
+            "only Mathlib imports may follow the first import: 'import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1'"
+          ]
+        }
+      ]
+    },
+    {
+      "donor": "R21",
+      "sourceTarget": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+      "sourceDigest": "a2042b050039b1cfbccb898f11ecf0f3cce46fc8a9bd8a37b08991dfb9e1057d",
+      "sourceSeal": "2e8db83183eea82b1b2a0c7cf4eb419df70952f50fd108f129ec3f38af2fb6d0",
+      "destination": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2",
+      "sourceParent": "d1654f849be0a2078ef120143405c1fcb2829dd4083aaef7370b976babf2aeea",
+      "destinationParent": "2158933152dc0275fd64105df23734c5d01d4d14b2cbce8a961ffa5387a364d2",
+      "trimmedPropositionSHA256": "daa94bc0f9205b6b1808a2560f6e0c5d1218a845ce1c98cb9f567e0e053f23d2",
+      "staticSyntaxOnly": [
+        {
+          "extra": "",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "extra": "import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1\n",
+          "ok": false,
+          "errors": [
+            "only Mathlib imports may follow the first import: 'import OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1_H1_R1'"
+          ]
+        }
+      ]
+    }
+  ],
+  "strictClosed": false,
+  "analysis": "The source parent is a conditional reduction. Its H2 and H3 declarations describe propositions, not proofs. Neither donor solution is a theorem of the destination ancestry. The destination split requires the exact parent import. The official lint-only control accepted each required import and refused the sibling as an additional import. This experiment does not typecheck the control proof body and supplies no new proof verdict. A transport to a new identical premise would leave that premise open.",
+  "decisionRequested": "Can the two verified identity correspondences be counted on the separate conditional ledger? Keep them open on the strict ledger unless a legal dependency binding is supplied or authorized by LtS."
+}
