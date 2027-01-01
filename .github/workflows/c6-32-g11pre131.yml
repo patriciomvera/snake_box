@@ -1,0 +1,36 @@
+name: C6 triangle g11pre131
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-g11pre131.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 07bcf5edead235fe5edf9e4e8fee2e65efca7061
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/G11-RR-PTR-131-SPEC.json
+      - name: Static validation only
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          python3 -I - <<'PY'
+          import json,subprocess
+          j=json.load(open('checkpoints/q7-derived/c6-h1-h1-exact/G11-RR-PTR-131-SPEC.json'))
+          a,b,c=j['command']
+          assert c.count('python3 -I - check')==1
+          compile(c.split("<<'PY'\n")[1].rsplit('\nPY',1)[0],"rescue","exec")
+          bridge="import re,sys\nsrc=data.decode()\na=src.index('theorem mapTwo')\nend=src.index('def rawSeed ')\npart=src[a:end]\n# synthetic functions at all leaf banks, exact routing and proof equations\nleg=''\na2=part.index(' := ',part.index('def route2 '))+4\npart=part[:a2]+'(fun i : Nat => bank1 (i+2))'+part[part.index('\\nset_option',a2):]\nfor i in range(27):\n    n=str(i)\n    route=re.search(r'^def route'+n+r' .*? := (.*?)\\nset_option',part,re.M|re.S)\n    if route:\n        body=re.sub(r'\\bbank(\\d+)\\b',lambda m:'(Classical.choose legacy'+m[1]+')',route[1])\n    else:\n        body='(fun i : Nat => i+'+n+')'\n        start=part.index('def bank'+n+' : Nat → Nat := ')\n        stop=part.index('\\nset_option',start)\n        part=part[:start]+'def bank'+n+' : Nat → Nat := '+body+part[stop:]\n    leg+='set_option maxHeartbeats 90000000 in\\ntheorem legacy'+n+' : ∃ b : Nat → Nat, b = '+body+' := ptrWitness _\\n'\npart=re.sub(r'Classical.choose OMA\\.\\w+\\.c6RootBank','Classical.choose legacy0',part)\npart=re.sub(r'\\(Classical.choose_spec OMA\\.\\w+\\.c6RootBank\\).1','Classical.choose_spec legacy0',part)\n\ncut=part.index('set_option')\ntest='import Lean\\n'+part[:cut]+leg+part[cut:]+'''\ndef inherited : Prop := ∀ (P : Nat → Prop), (∀ i, P ((Classical.choose legacy25) i)) → ∀ i, P ((Classical.choose legacy26) i)\ndef compact : Prop := ∀ (P : Nat → Prop), (∀ i, P (orig25 i)) → ∀ i, P (orig26 i)\nset_option maxHeartbeats 90000000 in\ntheorem compareCompact (h : compact) : inherited := h\n#print axioms compareCompact\n'''\nassert 'OMA.' not in test and 'by decide' not in test\nPath('Bridge131.lean').write_text(test)\nsubprocess.run(['timeout','400','lean','-DElab.async=false','-Dprofiler=true','Bridge131.lean'],check=True)\nsys.exit(0)\n"
+          c=c.replace("if sys.argv[1]=='preflight':sys.exit(0)",bridge)
+          assert 'Bridge131.lean' in c
+          subprocess.run([a,'-c',c.replace('python3 -I - check','python3 -I - preflight')],check=True)
+          PY
