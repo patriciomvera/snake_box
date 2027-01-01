@@ -1,0 +1,66 @@
+{
+  "scope": "C6.H1.H1 G11 RR v11",
+  "decision": "Review only. Static preflight passed. No HF dispatch or Lean verdict. No change to FRONTIER-125.",
+  "spec": {
+    "ref": "f5ed1a0af580db090f717fe264a545fdbc88b665",
+    "path": "checkpoints/q7-derived/c6-h1-h1-exact/G11-RR-FULL-128-SPEC.json",
+    "sourceRef": "9dead793568d75e7fae767863c177624b5abf5c8",
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+    "bytes": 768958,
+    "sha256": "34be5e86a0a34b4fffc93ae705d9b40eac25ca6d91d9f9c164af1316756f177c",
+    "queueSHA256": "54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+    "checker": {
+      "commit": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+      "toolsCheckShSHA256": "abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1",
+      "leanTimeoutSeconds": 1800
+    }
+  },
+  "preflight": {
+    "run": 53167471403,
+    "ref": "5db928099b6f49f197a7c06e1bc8a3201c6ba44d",
+    "result": "success",
+    "comparedTo126": "Both gzip plans decoded and compared. Only key, sha256 and bytes differ. Same 18 ordered inputs, file, directory and arity. Exact prefix and suffix outside bank block retained. No diagnostic markers, checker modifications or new SAT.",
+    "evidence": [
+      "RR128 SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2 768958 34be5e86a0a34b4fffc93ae705d9b40eac25ca6d91d9f9c164af1316756f177c",
+      "SCOPE g11ref10 1 54441f36489c32c355fe8205f94c190949af99a4185b7a63b610704c7432a63d",
+      "STATIC G11cLLLLLLLLLLRRv11_34be5e86 True",
+      "PLAN32 H4sIAAAAAAACA9VXTY8VRwz8K+idEfFHu+3OMZckUk7kiBDqtt3KimUX7S4oKMp/jydkIx45EmCZJ7Va80YzLru6yn72x+llvjt9/+j0I6L/8u/19OlbxBfcVkpaPz1+dNoXl3k89/rm+nrffvfr1XyZP1/9cP37k9tj++L21by8fBEXr/Lq9uL66vbJU3zyE92v9MG+VvxgfX+H/3MHP2G9/9Zlzqsj+NvfJkk/wr+HNGHWtu29ffBMBYmxGuR0Ep89BsbYw7G3uZGxq/SNqn687eLq9Zu723rbs2en1/Mmr+4+MR/3YdLCAGjJUSHy0t6T6prDnUz6aLv7QIGY3bhNawhjuiiDGwnM0/PHj/6nkN4n8j4wqU+3Thwd2EXAW04zxD4AEicvtyYMvY8ewrzNwqcNIu2NcP8T2E3GG787vvz/0ec+wkoAm6jbarz2NNzBG8BJ2bLnahQETOAOtoxaIUhZtk0TBL19vgjPSyyLZkwdTXGtXkWsIMxHVbuTomB2akdxV9RmM3tl2HoOZ5xIDT93nO8P4n202KiOi7L66LML8I5K6K6SS0syS6iKr1kXeVujj2DTOlIxWmW/+ZeJ9pwJq7nnXHuPZXWQQwC7WSUyTNi8/hEdS3eXqjyrVHpnrKIOdT848yVjPudGm8OUig+MRZGuJQDQeKqOrcl1/ir5CxbZWiBGsHfX7qZD3GQSfvnIzzPfEfbiVnKE25ruCC5lyBKylb0SP0eRXQd3Qk5Vmi1bE3LaAziFvlb85yhoLKLejUyLKKW3sevsVc5LdNFHaygyRKZ5kGyJqgTqJIvd2Tt/ZRTnWGwD64xstCF9+4SxJKzMMDh21WWUKGb9ilAOKw+g44A+SSH0QWA5RxRCUiqE/bDCiQDbuHxaa1u6L+GbS5FAWRqiLJ4hBRmCy8sB0x8OonNcrZyAobSrznT5VSlY+VNYrhLatDpQom1Ij7TW0cpqS+C476aQFojtoeH6mIfDoli1enBamcf2jbLb8rKOKuCE4ptq2sq1e5Wz+KlkW5A1uD1QdB9hBAdcyNWwRTVySx2Y2WiJmPhquTGjVRfZ1bVVK6nRhXL3Vg5FOx4yxnOkpXZLckWxMGxTQpUPS85lUFnWqv5qeFYXI60emQTVYDc1FNdRLpvw8JF+5AhcBlsW64UyMNwOH6iebRN7KQw2a9xiWyQbrJjQ5xiJGBogKfNbwXuOOrO65SjJFLOBrtWUZnWrqX0SDyh5Ra+q9+Iz4dCcYUC7GVTjMmos+bZQn3diaKuGnXSCgF0DjAJ5zTVlLlqjg1UD0AEhehYdcpbJEHRe8+h999SU0/MCf5o3F3fHbA2Hb13cHONn5M3F24y/+9R3d3kMkdptiP35/C9FZm3Liw8AAA==",
+      "PINNED_G11 G11cLLLLLLLLLLRRv11_34be5e86 18",
+      "ART128 18385165631 9 []",
+      "ART128 18382830876 9 []",
+      "ART128 18382495484 16 []",
+      "ART128 18380836673 12 []",
+      "ART128 18378809604 6 []",
+      "ART128 18378531288 12 []",
+      "ART128 18377355142 62 []",
+      "ART128 18368187841 20 []",
+      "ART128 18367972512 7 []",
+      "ART128 18365289963 13 []",
+      "CACHE128 refs/heads/checkpoint/q7-c6-h1-h1-exact-20261231 0 []",
+      "CACHE128 refs/heads/main 0 []"
+    ]
+  },
+  "cache": {
+    "disposition": "No authenticated reusable build found. Ten SHA-verified G11 artifacts on isolated branch had no olean, ilean, manifest, archive or Lake trace matches. Zero GitHub Actions caches on this branch and main. No olean in attached workspace. Prior HF command had no persistent export of compiled artifacts. G7 cache uses a different lineage.",
+    "previousImports": [
+      "IMPORT_PROFILE 14 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0 0 453.97",
+      "IMPORT_PROFILE 15 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a 0 549.43",
+      "IMPORT_PROFILE 16 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac 0 511.13",
+      "IMPORT_PROFILE 17 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1 18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5 0 695.52"
+    ],
+    "previousImportWallSeconds": 2210.05,
+    "provenance": "Rebuild from pinned accepted sources via warm_prerequisites once in same job. Capture SHA256 and mtime_ns of four olean files before and after tools/check.sh. Checker still runs its normal Lake validation. Reuse verified only if both snapshots agree."
+  },
+  "resources": {
+    "flavor": "cpu-upgrade",
+    "capSeconds": 5400,
+    "maximumUSD": 0.045,
+    "previousJobSeconds": 4887.599,
+    "previousNonCheckerSeconds": 3073.1669016113283,
+    "stopBeforeCheckIfSetupSecondsAtLeast": 3450,
+    "reservedSeconds": 1950,
+    "choice": "Skip separate profile 127. Previous overall slack 512.401 seconds cannot reliably fit 1500 seconds of additional profiling. One full check on warmed imports only."
+  },
+  "evidenceLimits": "Collect complete emitted check.log, lint.log, lint.json, metrics, lineage and verdict on checker failure or success, plus checksum file when available. Official checker truncates internal verdict log to 6000 characters. No direct declaration-level timing. No claim of complete logs after forced job termination.",
+  "next": "After review only. A passing RR still requires its exact RL sibling. No other paid jobs."
+}
