@@ -1,0 +1,202 @@
+{
+  "scope": "C6.H1.H1 G11",
+  "officialAudit": 53091412227,
+  "acceptedReductions": [
+    [
+      "G11cLLLLLLLLLLv7_ee20cd1e",
+      754.8,
+      13849428
+    ],
+    [
+      "G11cLLLLLLLLLLRv7_18b23dec",
+      1381.14,
+      13740148
+    ],
+    [
+      "G11cLLLLLLLLLLLv7_fa08430f",
+      418.3,
+      7682272
+    ]
+  ],
+  "capGiB": 12,
+  "failures": [
+    {
+      "lane": "g11small1",
+      "run": 53082148682,
+      "key": "G11cLLLLLLLLLLRLv4_2b6a00ba",
+      "hash": "2b6a00ba41d26046b8af5c2d9baf797f9e538fec26e1b9ec9c345e639d627cce",
+      "started": "2027-01-01T03:57:09.0191679Z",
+      "seconds": 1039.082,
+      "kernel": "2027-01-01T04:14:28.4009520Z Jan 01 04:14:27 runnervmdxvd2 kernel: Memory cgroup out of memory: Killed process 7161 (lean) total-vm:29655928kB, anon-rss:12228748kB, file-rss:2488156kB, shmem-rss:0kB, UID:1001 pgtables:216556kB oom_score_adj:500",
+      "exit": "2027-01-01T04:14:28.1019397Z ##[error]Process completed with exit code 247.",
+      "prerequisites": []
+    },
+    {
+      "lane": "g11staged",
+      "run": 53085398061,
+      "key": "G11cLLLLLLLLLLLLv4_e672a66d",
+      "hash": "e672a66d07055fddd941e53fdfa86422aae691b3d11a35566e9b7190a80d5c5d",
+      "started": "2027-01-01T04:32:13.1175711Z",
+      "seconds": 1079.516,
+      "kernel": "2027-01-01T04:50:12.8926183Z Jan 01 04:50:12 runnervmdxvd2 kernel: Memory cgroup out of memory: Killed process 7694 (lean) total-vm:64718252kB, anon-rss:12227220kB, file-rss:2513244kB, shmem-rss:0kB, UID:1001 pgtables:216980kB oom_score_adj:500",
+      "exit": "2027-01-01T04:50:12.6338776Z ##[error]Process completed with exit code 247.",
+      "prerequisites": [
+        "13 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd 0 190.69",
+        "14 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0 0 73.12",
+        "15 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a 0 420.98",
+        "16 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac 0 420.59"
+      ]
+    },
+    {
+      "lane": "g11stagedR",
+      "run": 53087518792,
+      "key": "G11cLLLLLLLLLLRLv9_ae6206fd",
+      "hash": "ae6206fddacbcbfa3e2c7ee1bed847efb4ee93d9fcce4986525a1933a5fbd56f",
+      "started": "2027-01-01T04:46:47.4079435Z",
+      "seconds": 605.145,
+      "kernel": "2027-01-01T04:56:52.7423418Z Jan 01 04:56:52 ip-10-0-129-215 kernel: Memory cgroup out of memory: Killed process 7198 (lean) total-vm:31884196kB, anon-rss:12228424kB, file-rss:2208864kB, shmem-rss:0kB, UID:1001 pgtables:216588kB oom_score_adj:500",
+      "exit": "2027-01-01T04:56:52.5526491Z ##[error]Process completed with exit code 247.",
+      "prerequisites": [
+        "14 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0 0 198.11",
+        "15 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a 0 335.04",
+        "16 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac 0 332.17",
+        "17 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H3_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1 18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5 0 438.64"
+      ]
+    }
+  ],
+  "nearest": [
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+      "receipt": "no verdict - OOM",
+      "source": [
+        "derived",
+        "G11cLLLLLLLLLLLLv4",
+        "e672a66d07055fddd941e53fdfa86422aae691b3d11a35566e9b7190a80d5c5d",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+        0,
+        [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+          "c823857c8b43bfa81fd3f00c2738e6eb42d20320cc08b824c4ee5b8f87e051c4",
+          "5b2ada79471bb634a5b88c983b627151e6246834bd624f33c90086e9c31a1241",
+          "142be5737c96a6503fd273fe1a54e288e0696baaaa2c4b969d387ffcd943f04c",
+          "b4cceabff9b8a6dd5016883c9d8538cabf579b7f65e05375086adb57c26cd3f0",
+          "4a9872b8831da767b76043a779f7e3462d27b0b28bb05820ff676c8795c85a21",
+          "610fb347301f847fdd33bce3b7be6caba95b87936213e772a4e4452c2f903e52",
+          "29b22668287579c91df31a8bba681c944155955a8cd25f5d58217a28df63c632",
+          "8f037ade42f0ecfca09b5d8a25d3dfb7b9203e3e3b05c0be31a896828a270d72",
+          "d5253fd16f6c9a100f83f9c7a103bf5dcf396b07354115b3ad59b50d39c101ec",
+          "44a530b4cf67e6eceaee5d8eb54ee801f574956de84618306bff36f470e8d114",
+          "8f98d28ab6d3e8a54fcf15f4bcaaa83fa027077e8bebf69c75d3728f5137d344",
+          "80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd",
+          "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0",
+          "235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a",
+          "ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac",
+          "fa08430f77dd7e008d66cc2c7ee05f0f88a6301dcda4f0bbdb67b426ec5a61af"
+        ],
+        223805
+      ]
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+      "receipt": "never started",
+      "source": [
+        "derived",
+        "G11cLLLLLLLLLLLRv4",
+        "a682e25829f97d155ef1b12897427d3a73187f141acd64d35f1496c6fa8bee95",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+        0,
+        [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+          "c823857c8b43bfa81fd3f00c2738e6eb42d20320cc08b824c4ee5b8f87e051c4",
+          "5b2ada79471bb634a5b88c983b627151e6246834bd624f33c90086e9c31a1241",
+          "142be5737c96a6503fd273fe1a54e288e0696baaaa2c4b969d387ffcd943f04c",
+          "b4cceabff9b8a6dd5016883c9d8538cabf579b7f65e05375086adb57c26cd3f0",
+          "4a9872b8831da767b76043a779f7e3462d27b0b28bb05820ff676c8795c85a21",
+          "610fb347301f847fdd33bce3b7be6caba95b87936213e772a4e4452c2f903e52",
+          "29b22668287579c91df31a8bba681c944155955a8cd25f5d58217a28df63c632",
+          "8f037ade42f0ecfca09b5d8a25d3dfb7b9203e3e3b05c0be31a896828a270d72",
+          "d5253fd16f6c9a100f83f9c7a103bf5dcf396b07354115b3ad59b50d39c101ec",
+          "44a530b4cf67e6eceaee5d8eb54ee801f574956de84618306bff36f470e8d114",
+          "8f98d28ab6d3e8a54fcf15f4bcaaa83fa027077e8bebf69c75d3728f5137d344",
+          "80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd",
+          "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0",
+          "235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a",
+          "ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac",
+          "fa08430f77dd7e008d66cc2c7ee05f0f88a6301dcda4f0bbdb67b426ec5a61af"
+        ],
+        274496
+      ]
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1",
+      "receipt": "no verdict - OOM",
+      "source": [
+        "derived",
+        "G11cLLLLLLLLLLRLv9",
+        "ae6206fddacbcbfa3e2c7ee1bed847efb4ee93d9fcce4986525a1933a5fbd56f",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1",
+        0,
+        [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+          "c823857c8b43bfa81fd3f00c2738e6eb42d20320cc08b824c4ee5b8f87e051c4",
+          "5b2ada79471bb634a5b88c983b627151e6246834bd624f33c90086e9c31a1241",
+          "142be5737c96a6503fd273fe1a54e288e0696baaaa2c4b969d387ffcd943f04c",
+          "b4cceabff9b8a6dd5016883c9d8538cabf579b7f65e05375086adb57c26cd3f0",
+          "4a9872b8831da767b76043a779f7e3462d27b0b28bb05820ff676c8795c85a21",
+          "610fb347301f847fdd33bce3b7be6caba95b87936213e772a4e4452c2f903e52",
+          "29b22668287579c91df31a8bba681c944155955a8cd25f5d58217a28df63c632",
+          "8f037ade42f0ecfca09b5d8a25d3dfb7b9203e3e3b05c0be31a896828a270d72",
+          "d5253fd16f6c9a100f83f9c7a103bf5dcf396b07354115b3ad59b50d39c101ec",
+          "44a530b4cf67e6eceaee5d8eb54ee801f574956de84618306bff36f470e8d114",
+          "8f98d28ab6d3e8a54fcf15f4bcaaa83fa027077e8bebf69c75d3728f5137d344",
+          "80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd",
+          "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0",
+          "235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a",
+          "ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac",
+          "18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5"
+        ],
+        93803
+      ]
+    },
+    {
+      "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+      "receipt": "never started",
+      "source": [
+        "derived",
+        "G11cLLLLLLLLLLRRv9",
+        "ee795ff4e3e92fd2e79ead7264c9a2e8f26edae04f4cad61ebe47e18351a1a5f",
+        "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+        0,
+        [
+          "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+          "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+          "c823857c8b43bfa81fd3f00c2738e6eb42d20320cc08b824c4ee5b8f87e051c4",
+          "5b2ada79471bb634a5b88c983b627151e6246834bd624f33c90086e9c31a1241",
+          "142be5737c96a6503fd273fe1a54e288e0696baaaa2c4b969d387ffcd943f04c",
+          "b4cceabff9b8a6dd5016883c9d8538cabf579b7f65e05375086adb57c26cd3f0",
+          "4a9872b8831da767b76043a779f7e3462d27b0b28bb05820ff676c8795c85a21",
+          "610fb347301f847fdd33bce3b7be6caba95b87936213e772a4e4452c2f903e52",
+          "29b22668287579c91df31a8bba681c944155955a8cd25f5d58217a28df63c632",
+          "8f037ade42f0ecfca09b5d8a25d3dfb7b9203e3e3b05c0be31a896828a270d72",
+          "d5253fd16f6c9a100f83f9c7a103bf5dcf396b07354115b3ad59b50d39c101ec",
+          "44a530b4cf67e6eceaee5d8eb54ee801f574956de84618306bff36f470e8d114",
+          "8f98d28ab6d3e8a54fcf15f4bcaaa83fa027077e8bebf69c75d3728f5137d344",
+          "80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd",
+          "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0",
+          "235c8c85c217d1dc881c9c98f23cb3a148434df8de380bda06a99e11d7d05e5a",
+          "ee20cd1ec58891c7834ea5be76a23904111c17261672197ead802f48067b99ac",
+          "18b23dec20d0f21f702c533cf3724c85596010d6ed1dea3ad2063ba87fffa7e5"
+        ],
+        83051
+      ]
+    }
+  ],
+  "decision": "No requeue on the failed profile. Direct selection v9 did not fix the 12 GiB OOM. A higher memory profile under the same official checker needs confirmed cost authorization or an alternative shared bank proof within the current limits. No mass dispatch.",
+  "additionalBlockers": [
+    "G7-IMPORT-PROFILE.json",
+    "R7-R21-IDENTITY.json"
+  ]
+}
