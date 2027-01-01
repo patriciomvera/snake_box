@@ -1,0 +1,63 @@
+name: C6 triangle static123
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-static123.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: [{"lane":"g7isolated","n":7,"digest":"static-only"}]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LANE: ${{ matrix.lane }}
+      DIGEST: ${{ matrix.digest }}
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: fff2652749babc78ac37344fe6370aa57303fb29
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: febff5b221cb1b423a617db1f89941d45e8522b2
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-triangle-whole/G25*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33*handoff/
+            /checkpoints/q7-derived/c6-triangle-whole/G33-075-indexed-source-repair/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/
+      - name: Preflight and match frozen plan
+        run: |
+          set -euo pipefail
+          echo '{"g7isolated":[["SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",7]]}' > audit/checkpoints/q7-derived/c6-h1-h1-exact/lanes.json
+          python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/warm.py "$LANE" prepare
+          python3 -I - <<'PY'
+          import os,json,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'donor'
+          q=json.loads((p/'queue.json').read_bytes())
+          assert len(q)==7 and [x['arity'] for x in q]==[2,2,0,0,2,0,0]
+          print('STATIC_TREE', (p/'digest').read_text(),sum(t['bytes'] for t in q))
+          PY
