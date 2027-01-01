@@ -1,0 +1,36 @@
+{
+  "scope": "C6.H1.H1 G7",
+  "run": 53097899214,
+  "audit": 53107408226,
+  "sourceRef": "9b6f513ab97e5c0c118216ae23bee63bc1eba2a1",
+  "checker": "26b4f6bc54ca49aa93a9f51111849daac01d9519",
+  "prebuildOnlySecondsLimit": 3600,
+  "officialLimitsSeconds": {
+    "build": 1200,
+    "lean": 1800
+  },
+  "profile": [
+    "2027-01-01T06:19:31.5182773Z IMPORT_PROFILE 13 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 756c6f52dda9d12c8eb9efe9cdcb8b142b7075ee2a800a9dd9e091d3dee0bc73 0 576.87",
+    "2027-01-01T06:20:30.3115051Z IMPORT_PROFILE 14 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 8e13b7489fddfa06f3d6f5299014e3460c51f59844f4c928dfbfe6bf3646c4e3 0 58.79",
+    "2027-01-01T06:24:43.1810617Z IMPORT_PROFILE 15 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 7f7d72799566ec1193603401cfe7ab1c4d01de7cdbad874486420f21191e858f 0 252.87",
+    "2027-01-01T07:01:52.0807845Z IMPORT_PROFILE 16 OMAReductions.R_SnakeInBox_snake_small_dimensions_R1_H2_R1_H2_R2_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1 d82605925dbdd0d9216d8a7454ae04284e8aaf0a039fd45a19e358d1456db66d 0 2228.9",
+    "2027-01-01T07:01:52.0937287Z CACHE_PIN 698e30f50fa00999e5841167d5ff8b5fabad85aaf722861b0323a35d10c132fc 506eaaf4cc97451672264935f0a8a56b5b3b1ae5d57153e407832abfad9afd28",
+    "2027-01-01T07:01:52.2508819Z START 0 G7cLLLLLLLLLLRv7_0ec96971 1798786912.250752",
+    "2027-01-01T07:32:00.5459671Z CACHE_AFTER 0 506eaaf4cc97451672264935f0a8a56b5b3b1ae5d57153e407832abfad9afd28",
+    "2027-01-01T07:32:00.5462866Z check.log check times: lint=0.13 prepare=0.12 stage=2.11 build=5.14 lean=1800.10 audit=0.04 total=1807.64"
+  ],
+  "artifact": [
+    {
+      "name": "exact-g7cache108",
+      "id": 18388601870,
+      "size_in_bytes": 1003783,
+      "digest": "sha256:1feaf9d8ed9be49182bfd9b7ee95b6ef41a5e75ca63ddde6acdf4b4d1a99bf31",
+      "expires_at": "2027-04-01T06:01:46Z"
+    }
+  ],
+  "submission": "G7cLLLLLLLLLLRv7",
+  "verdict": "rejected",
+  "reason": "timeout: over 30 minutes",
+  "diagnosis": "The accepted import was successfully staged and reused with identical olean bytes. The next reduction reached Lean and hit the official limit. Neither child was attempted.",
+  "repair": "G7cLLLLLLLLLLRv11 composes the transport with abstract bank functions before instantiation. The H1 and H2 definitions and the two proof sources are unchanged. Ordered ancestry SHA updated for the new reduction."
+}
