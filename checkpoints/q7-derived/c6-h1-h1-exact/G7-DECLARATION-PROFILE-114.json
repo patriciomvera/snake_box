@@ -1,0 +1,54 @@
+{
+  "scope": "C6.H1.H1 G7 diagnostic only",
+  "run": 53121908001,
+  "rawArtifact": 18396118445,
+  "artifactDigest": "sha256:5aa823c280a569fa39ebbcb692394ba13e5ae8472d57c70423b8bcd512a3412f",
+  "extractionRun": 53128183649,
+  "profileSHA256": "c44fe1adadf21072f1c17537aece62b7f47c34dbe03da6b6015abcee90ae4626",
+  "source": "5150b3201ed1ab586b05b6afd57026305abb0e60427bc3d5e214619d5c1e9dbf",
+  "importSeconds": 4.86,
+  "cache": "18394731401 including IR and lib/lean",
+  "profiling": "lean -DElab.async=false -Dprofiler=true ProfileOnly.lean",
+  "limitations": "Inserted IO timestamp markers had a type mismatch (11 errors confined to inserted lines). The diagnostic run failed. Native profiler times are attributed by the order of declarations bracketed by those lines. No check result or direct timestamp claimed.",
+  "typeCheckSecondsApprox": [
+    [
+      "c6Left",
+      26,
+      30,
+      590
+    ],
+    [
+      "c6Right",
+      30,
+      34,
+      1160
+    ],
+    [
+      "c6Tail",
+      34,
+      38,
+      590
+    ]
+  ],
+  "nativeOutput": [
+    "2027-01-01T10:52:27.1855809Z ProfileOnly.lean:4:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1862789Z ProfileOnly.lean:26:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1865607Z type checking took 590s",
+    "2027-01-01T10:52:27.1866060Z ProfileOnly.lean:30:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1869077Z type checking took 1.16e+03s",
+    "2027-01-01T10:52:27.1869546Z ProfileOnly.lean:34:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1872132Z type checking took 590s",
+    "2027-01-01T10:52:27.1872579Z ProfileOnly.lean:38:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1875162Z ProfileOnly.lean:60:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1877966Z ProfileOnly.lean:69:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1880770Z ProfileOnly.lean:82:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1883340Z ProfileOnly.lean:84:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1885902Z ProfileOnly.lean:86:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1888656Z ProfileOnly.lean:97:32: error: Type mismatch",
+    "2027-01-01T10:52:27.1892590Z \telaboration 126ms",
+    "2027-01-01T10:52:27.1898776Z \ttactic execution 121ms",
+    "2027-01-01T10:52:27.1899607Z \ttype checking 2.34e+03s"
+  ],
+  "correction": "Replace the three closed existential proof terms by applications of a single polymorphism-free bankWitness theorem. Preserve their signatures, H1, H2, main, imports and both child files.",
+  "candidate": "edd85fa0fb370f4178e43a7cc12892ad0d0ba2ab337e0978d87a6d21963f796f"
+}
