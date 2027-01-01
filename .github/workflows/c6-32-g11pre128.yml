@@ -1,0 +1,48 @@
+name: C6 triangle g11pre128
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-g11pre128.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: f5ed1a0af580db090f717fe264a545fdbc88b665
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/G11-RR-FULL-128-SPEC.json
+      - name: Static validation only
+        run: |
+          python3 -I - <<'PY'
+          import json,subprocess
+          j=json.load(open('checkpoints/q7-derived/c6-h1-h1-exact/G11-RR-FULL-128-SPEC.json'))
+          a,b,c=j['command']
+          assert c.count('python3 -I - check')==1
+          compile(c.split("<<'PY'\n")[1].rsplit('\nPY',1)[0],"rescue","exec")
+          subprocess.run([a,b,c.replace('python3 -I - check','python3 -I - preflight')],check=True)
+          PY
+
+      - name: Inventory prior G11 build products only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import json,subprocess,hashlib,zipfile,io,os
+          def api(s):return subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'+s])
+          for i,h in [[18385165631,"sha256:e86665fe3026f840c65e0c4755f768b708ec971e1997fb3632e5696cd6f0e29e"],[18382830876,"sha256:22a7ae2e59dc582aac01d4dd9c86b55ccb9e072d7cae599190d4cc0b0865199d"],[18382495484,"sha256:ceb6f22bfed552f2cd09f6c8c6a5b46206efe8588514e0ad031fb758720745c3"],[18380836673,"sha256:396e96a74ea30a6c847ddbe22789b1b4043aa3d08f9938e633ee7d0ac2a98402"],[18378809604,"sha256:5c0d1f2696e2881db4cbedb78a885d0b48429303b7d22174fa8c094d44db3fd2"],[18378531288,"sha256:34678dee31b0209ae54aaa8f1412157a4700e6beeaa822a25bbe57fdfe4d521c"],[18377355142,"sha256:5a94cc57470f4b21b90bc1c30c309750a2092635e225dfc68597cf2711537af2"],[18368187841,"sha256:70d64e60fcf7c8f911fa112de2cf21a2229000a43ddb4b42024739c38da0c770"],[18367972512,"sha256:485289d73b7606ead90f5d54022b025c72767b0d8913bbb8168feb097b7f9e80"],[18365289963,"sha256:515f1d3c428c2a8a5d3c64d97991446ad7557596df1b193d15ab5fc7a1770952"]]:
+              b=api('artifacts/'+str(i)+'/zip')
+              assert 'sha256:'+hashlib.sha256(b).hexdigest()==h
+              z=zipfile.ZipFile(io.BytesIO(b))
+              names=z.namelist()
+              print('ART128',i,len(names),[n for n in names if any(w in n.lower() for w in ['olean','ilean','manifest','lake-cache','.tar','.zip','.zst','.trace'])])
+          for ref in ['refs/heads/'+os.environ['GITHUB_REF_NAME'],'refs/heads/main']:
+              c=json.loads(api('caches?per_page=100&ref='+ref))
+              print('CACHE128',ref,c['total_count'],[x['id'] for x in c['actions_caches'] if any(w in x['key'].lower() for w in ['g11','lean','lake','q7'])])
+          PY
