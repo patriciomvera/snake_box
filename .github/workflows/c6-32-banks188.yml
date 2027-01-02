@@ -1,0 +1,34 @@
+name: C6 triangle banks188
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-banks188.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        donor: [G7, G11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 65e296cb7c1e489943e2173cd6e8f4ce10cc6062
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/test188.py
+            /checkpoints/q7-derived/c6-h1-h1-exact/probe188.json
+            /checkpoints/q7-derived/c6-h1-h1-exact/derived/G*root.lean
+            /checkpoints/q7-derived/c6-h1-h1-exact/derived/G*c.lean
+            /checkpoints/q7-derived/c6-h1-h1-exact/derived/G*cL.lean
+      - name: Measure reduced proofs only
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          python3 -I checkpoints/q7-derived/c6-h1-h1-exact/test188.py ${{ matrix.donor }}
