@@ -1,0 +1,35 @@
+name: C6 triangle integral176
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-integral176.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b97ae6e907cc6b21ae53a0e7c5fd7380ab48670e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/G11-D6-SPLIT-175-SPEC.json
+      - name: Preflight and reduced numerical integration
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          python3 -I - <<'PY'
+          import json,subprocess
+          j=json.load(open('checkpoints/q7-derived/c6-h1-h1-exact/G11-D6-SPLIT-175-SPEC.json'))
+          a,b,c=j['command']
+          assert c.count('python3 -I - check')==1
+          compile(c.split("<<'PY'\n")[1].rsplit('\nPY',1)[0],"rescue","exec")
+          bridge="data=proof176\nsrc=data.decode()\nassert src.count('theorem outputBatch')==7 and src.count('theorem step0 ')==1\ns='import Std\\nset_option Elab.async false\\n'+src.split('import Mathlib\\n',1)[1]\ns=s[:s.rindex('set_option maxRecDepth',0,s.index('theorem OMA.solution'))]\ns=re.sub('noncomputable def orig0 : .*','noncomputable def orig0 : Nat → Nat := ptr bank0',s)\ns=re.sub('  \\\\(Classical.choose_spec OMA.*','  rrBankChoiceEq bank0',s)\nassert 'OMA.' not in s\ndef before(key):\n i=s.index(key)\n if key.startswith('theorem') or s[:i].rstrip().endswith(' in'):i=s.rindex('set_option maxRecDepth',0,i)\n return i\ncuts=[0,before('namespace C6NextNew'),before('theorem seedPage0'),before('def p0 :'),before('def p41 :'),before('theorem outputBatch'),before('theorem newAll'),len(s)]\nlabels=['Engine','Reader','Seeds','ReplayA','ReplayB','Collective','Join']\nos.environ['LEAN_PATH']=str(Path.cwd())\nstart=time.monotonic()\nfor i,label in enumerate(labels):\n code=s[cuts[i]:cuts[i+1]]\n if i>0:\n  code='import '+labels[i-1]+'\\nset_option Elab.async false\\n'+('namespace C6NextNew\\nopen Replay ReplayFast\\n' if i>1 else '')+code\n if i>0 and i<6:code+='\\nend C6NextNew\\n'\n if i==6:code+='\\n#print axioms endToEnd\\n'\n Path(label+'.lean').write_text(code)\n print('BEGIN',label,len(code),flush=True)\n beforeT=time.monotonic()\n p=subprocess.run(['/usr/bin/time','-f','PEAK_KIB %M','timeout',str(max(1,int(1800-(beforeT-start)))),'lean','-s65536','-o',label+'.olean',label+'.lean'],capture_output=True,text=True)\n print('PHASE',label,p.returncode,round(time.monotonic()-beforeT,3),p.stderr[-160:],flush=True)\n if p.returncode:\n  ll=p.stdout.splitlines()\n  print('\\n'.join(z[:160] for z in ll if 'error' in z)[:1100])\n  print(p.stdout[:540],p.stdout[-400:])\n  sys.exit(1)\n if i==6:\n  print('FINAL',p.stdout[-164:])\n  assert \"endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]\" in p.stdout\nprint('INTEGRAL',round(time.monotonic()-start,3))\nsys.exit(0)\n"
+          c=c.replace("if sys.argv[1]=='preflight':sys.exit(0)",bridge)
+          subprocess.run([a,'-c',c.replace('python3 -I - check','python3 -I - preflight')],check=True)
+          PY
