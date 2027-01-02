@@ -1,0 +1,69 @@
+name: C6 triangle index190
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-index190.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          set -euo pipefail
+          umask 077
+          export START128=$(date +%s)
+          export RUNNER_TEMP=$(mktemp -d)
+          export LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 GIT_TERMINAL_PROMPT=0
+          cd "$RUNNER_TEMP"
+          git init -q
+          git remote add origin https://github.com/patriciomvera/snake_box.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/checkpoints/q7-derived/c6-h1-h1-exact/' '/checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/'
+          git fetch --depth=1 --no-tags --filter=blob:none origin 62d220c45237c7049fa48e34d5b1671aa10b32ee
+          git checkout -q --detach 62d220c45237c7049fa48e34d5b1671aa10b32ee
+          test "$(git rev-parse HEAD)" = 62d220c45237c7049fa48e34d5b1671aa10b32ee
+          git init -q source
+          git -C source remote add origin https://github.com/patriciomvera/snake_box.git
+          git -C source config remote.origin.promisor true
+          git -C source config remote.origin.partialclonefilter blob:none
+          git -C source sparse-checkout init --no-cone
+          git -C source sparse-checkout set --no-cone '/checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/parents/' '/checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/reductions/'
+          git -C source fetch --depth=1 --no-tags --filter=blob:none origin febff5b221cb1b423a617db1f89941d45e8522b2
+          git -C source checkout -q --detach febff5b221cb1b423a617db1f89941d45e8522b2
+          test "$(git -C source rev-parse HEAD)" = febff5b221cb1b423a617db1f89941d45e8522b2
+          
+          python3 -I - <<'PY'
+          import sys,hashlib,os,subprocess,json,gzip,base64
+          from pathlib import Path
+          D=Path('checkpoints/q7-derived/c6-h1-h1-exact/').resolve()
+          A={k:v for letter in 'LR' for k,v in json.loads((D/f'G7-D6-V17-{letter}.json').read_bytes()).items()}
+          cs=json.loads((D/'derived.json').read_bytes())
+          root=A[''][0][:-3]
+          assert root in (D/'FRONTIER-187.json').read_text() and len(A)==15
+          for code,(p,anc,n,h,b,packed) in A.items():
+           target=root+''.join('.R1.H'+str(1+'LR'.index(i)) for i in code)
+           assert p==target+('.R1' if n else '') and n==(2 if len(code)<3 else 0)
+           assert target not in cs
+           k='g7v17d6'+code
+           z=gzip.decompress(base64.b64decode(packed,validate=True))
+           assert hashlib.sha256(z).hexdigest()==h and len(z)==b<=1024*(512 if n else 1850)
+           f=D/'derived'/(k+'.lean')
+           assert not f.exists()
+           f.write_bytes(z)
+           cs[target]=['derived',k,h,p,n,anc,b]
+          (D/'derived.json').write_text(json.dumps(cs))
+          (D/'lanes.json').write_text(json.dumps({'g7v17d6':[[root,15]]}))
+          subprocess.run([sys.executable,'-I',str(D/'warm.py'),'g7v17d6','prepare'],check=True)
+          q=json.loads((Path(os.environ['RUNNER_TEMP'])/'donor/queue.json').read_text())
+          assert len(q)==15 and {t['sha256'] for t in q}=={v[3] for v in A.values()}
+          print('PREFLIGHT ONLY',len(q))
+          PY
