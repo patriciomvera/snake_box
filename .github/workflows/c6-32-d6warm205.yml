@@ -1,0 +1,86 @@
+name: C6 triangle d6warm205
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-d6warm205.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 889b80f6d4a353ef019b58ad5c106e44ccdcd8a2
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/
+            /checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: febff5b221cb1b423a617db1f89941d45e8522b2
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/parents/
+            /checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/reductions/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c2e8b7660054e8ebea23abfd29e2a1b0903c046a
+          path: stage
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/
+      - name: Preflight and match frozen plan
+        run: |
+          set -euo pipefail
+          free -b
+          df -h .
+          test "$(awk '/MemTotal/ {print $2}' /proc/meminfo)" -gt 13631488
+          python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/session205.py prepare
+      - name: Restore authentic Lake files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/patriciomvera/snake_box/actions/artifacts/18461104969/zip > "$RUNNER_TEMP/cache.zip"
+          unset GH_TOKEN
+          echo "d10e43d851488a30885328558e0ee07a85fef72b3811ad470a6a41701484ce4f  $RUNNER_TEMP/cache.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/cache.zip" 'cache200/*' -d "$RUNNER_TEMP"
+          python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/session205.py validate
+      - name: Warm pinned Lean and formal conjectures once
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --retry 5 --retry-delay 15 --retry-all-errors -fsSL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" probe "$RUNNER_TEMP/donor"
+          bash "stage/checkpoints/q7-derived/c6-independent-donor-roots/R21-eighth224-two-depth4-ready/check-leaves.sh" warm "$RUNNER_TEMP/donor"
+      - name: Build authenticated prerequisites
+        run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/session205.py warm
+      - name: Check immediate left reduction
+        run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/session205.py 1
+      - name: Check immediate right reduction
+        run: python3 -I audit/checkpoints/q7-derived/c6-h1-h1-exact/session205.py 2
+      - name: Kernel evidence
+        if: failure()
+        run: sudo -n journalctl -k -b --no-pager | grep -Ei "out of memory|oom-kill|killed process" | tail -12 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: g7-d6-200-children-receipts
+          path: ${{ runner.temp }}/donor/receipts
