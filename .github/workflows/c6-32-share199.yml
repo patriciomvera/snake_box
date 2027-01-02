@@ -1,0 +1,49 @@
+name: C6 triangle share199
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-share199.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          set -euo pipefail
+          umask 077
+          export START128=$(date +%s)
+          export RUNNER_TEMP=$(mktemp -d)
+          export LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 GIT_TERMINAL_PROMPT=0
+          cd "$RUNNER_TEMP"
+          git init -q
+          git remote add origin https://github.com/patriciomvera/snake_box.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/checkpoints/q7-derived/c6-h1-h1-exact/' '/checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/'
+          git fetch --depth=1 --no-tags --filter=blob:none origin 88017f597f69c499c7425c2d175f52401c63b97a
+          git checkout -q --detach 88017f597f69c499c7425c2d175f52401c63b97a
+          test "$(git rev-parse HEAD)" = 88017f597f69c499c7425c2d175f52401c63b97a
+          git init -q source
+          git -C source remote add origin https://github.com/patriciomvera/snake_box.git
+          git -C source config remote.origin.promisor true
+          git -C source config remote.origin.partialclonefilter blob:none
+          git -C source sparse-checkout init --no-cone
+          git -C source sparse-checkout set --no-cone '/checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/parents/' '/checkpoints/q7-derived/c6-triangle-whole/G25-upper-p168-175-v6-math-handoff/reductions/'
+          git -C source fetch --depth=1 --no-tags --filter=blob:none origin febff5b221cb1b423a617db1f89941d45e8522b2
+          git -C source checkout -q --detach febff5b221cb1b423a617db1f89941d45e8522b2
+          test "$(git -C source rev-parse HEAD)" = febff5b221cb1b423a617db1f89941d45e8522b2
+          
+          python3 -I checkpoints/q7-derived/c6-h1-h1-exact/share199.py prepare
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          python3 -I checkpoints/q7-derived/c6-h1-h1-exact/share199.py reduced
