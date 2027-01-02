@@ -1,0 +1,405 @@
+{
+  "scope": "C6.H1.H1 G11 depth 9",
+  "correction": "ROUTE-153.md: 4a9872b8 is the seventh ancestor, at depth 1. Immediate parent is entry 15, 7a2b5ebd. Both are preserved.",
+  "interval": {
+    "depth": 9,
+    "target": "SnakeInBox.snake_small_dimensions.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+    "parent": "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0",
+    "lo": 10514,
+    "hi": 11642,
+    "slots": 2419,
+    "ops": 22611,
+    "slotsOnly": 1,
+    "ops11175": 4,
+    "outputsExact": 256,
+    "rows": 1128,
+    "live": {
+      "rows": 1128,
+      "ops": 22611,
+      "inputUses": 19955,
+      "distinctInputs": 1291
+    },
+    "globalLiveRows": 1128,
+    "globalLiveOps": 22611,
+    "inheritedMasks": 1291,
+    "newMasks": 1128,
+    "equalInherited": 0,
+    "earliestEqualMask": {
+      "rows": 1128,
+      "ops": 22611,
+      "inputUses": 19955,
+      "distinctInputs": 1291
+    },
+    "sharedPrefixOps": 551,
+    "chainsSharingPrefix": 200,
+    "longestSharedOps": 23,
+    "peakLocalLive": 116,
+    "greedy4096": 1,
+    "greedy32768": 1
+  },
+  "orderedSHA": [
+    "2b1d004e3d5e83b766e2222a9cc285694f6c9150da6834a84109ac5730c8250a",
+    "594f4623d603c550c4ea88116900e1a3bc845306696d533f88dca892276421fa",
+    "c823857c8b43bfa81fd3f00c2738e6eb42d20320cc08b824c4ee5b8f87e051c4",
+    "5b2ada79471bb634a5b88c983b627151e6246834bd624f33c90086e9c31a1241",
+    "142be5737c96a6503fd273fe1a54e288e0696baaaa2c4b969d387ffcd943f04c",
+    "b4cceabff9b8a6dd5016883c9d8538cabf579b7f65e05375086adb57c26cd3f0",
+    "4a9872b8831da767b76043a779f7e3462d27b0b28bb05820ff676c8795c85a21",
+    "610fb347301f847fdd33bce3b7be6caba95b87936213e772a4e4452c2f903e52",
+    "29b22668287579c91df31a8bba681c944155955a8cd25f5d58217a28df63c632",
+    "8f037ade42f0ecfca09b5d8a25d3dfb7b9203e3e3b05c0be31a896828a270d72",
+    "d5253fd16f6c9a100f83f9c7a103bf5dcf396b07354115b3ad59b50d39c101ec",
+    "44a530b4cf67e6eceaee5d8eb54ee801f574956de84618306bff36f470e8d114",
+    "8f98d28ab6d3e8a54fcf15f4bcaaa83fa027077e8bebf69c75d3728f5137d344",
+    "80c01b13222d2b1b7c033382b5585cb4ef1ed46f167c7477c7d652ef645012fd",
+    "7a2b5ebd306d8f2e0a02172a592b76b8b89ce46854d30a2093a47815c797c2e0"
+  ],
+  "baselineSource": "933afbaedf1ef576ac1f527c7300625872c8817b4ee41483ea95bb4090b88151",
+  "transformed": [
+    "46ec953b4e3951d63acac33797759dc117e04afb53c0f79c1b768ca1c9ffc0d4",
+    "910663",
+    "3e0bda680168a714953f5f079f3a439a11189140061e0462115b12634a4ab83b"
+  ],
+  "spec": "b104ef523a61a34eba487e8465ff3dc136dadbec",
+  "preflight": 53227652038,
+  "reducedIsNotAcceptance": true,
+  "method": "Lean 4.33.1, split into modules, replacing only root choice by ptr bank0, using Std, measuring through endToEnd without OMA.solution or any inherited import. Real bank and replay. Each elapsed includes elaboration, kernel and module overhead. Peak in KiB.",
+  "tests": [
+    {
+      "id": 53223411381,
+      "lines": [
+        "2027-01-02T00:33:15.4920507Z SAMPLE 30 6486316",
+        "2027-01-02T00:33:45.5023579Z SAMPLE 60 12623392",
+        "2027-01-02T00:34:15.5126243Z SAMPLE 90 7035836",
+        "2027-01-02T00:34:45.5231239Z SAMPLE 120 10491144",
+        "2027-01-02T00:35:15.5335699Z SAMPLE 150 6477912",
+        "2027-01-02T00:35:45.5436998Z SAMPLE 180 9838864",
+        "2027-01-02T00:36:15.5539324Z SAMPLE 210 6521576",
+        "2027-01-02T00:36:45.5645416Z SAMPLE 240 9634300",
+        "2027-01-02T00:37:15.5748863Z SAMPLE 270 6541980",
+        "2027-01-02T00:37:45.5852336Z SAMPLE 300 9614948",
+        "2027-01-02T00:38:15.5953206Z SAMPLE 330 7843192",
+        "2027-01-02T00:38:45.6055947Z SAMPLE 360 10278412",
+        "2027-01-02T00:39:15.6275366Z SAMPLE 390 4834428",
+        "2027-01-02T00:39:45.6371919Z SAMPLE 420 8732028",
+        "2027-01-02T00:40:15.6473441Z SAMPLE 450 6357868",
+        "2027-01-02T00:40:45.6575661Z SAMPLE 480 9354244",
+        "2027-01-02T00:41:15.6674112Z SAMPLE 510 5604964",
+        "2027-01-02T00:41:45.6772810Z SAMPLE 540 9247048",
+        "2027-01-02T00:42:15.6872032Z SAMPLE 570 6785884",
+        "2027-01-02T00:42:45.6973523Z SAMPLE 600 9774340",
+        "2027-01-02T00:43:15.7073322Z SAMPLE 630 6674552",
+        "2027-01-02T00:43:45.7171921Z SAMPLE 660 9264392",
+        "2027-01-02T00:44:15.7270413Z SAMPLE 690 8670532",
+        "2027-01-02T00:44:45.7401421Z SAMPLE 720 6180652",
+        "2027-01-02T00:45:15.7514185Z SAMPLE 750 9267004",
+        "2027-01-02T00:45:45.7615703Z SAMPLE 780 6514816",
+        "2027-01-02T00:46:15.7714335Z SAMPLE 810 9913500",
+        "2027-01-02T00:46:45.7812962Z SAMPLE 840 7908716",
+        "2027-01-02T00:47:15.7911962Z SAMPLE 870 10373544",
+        "2027-01-02T00:47:45.8015113Z SAMPLE 900 7527616",
+        "2027-01-02T00:48:15.8117283Z SAMPLE 930 9847088",
+        "2027-01-02T00:48:45.8217373Z SAMPLE 960 8764944",
+        "2027-01-02T00:49:15.8329311Z SAMPLE 990 5674616",
+        "2027-01-02T00:49:45.8441507Z SAMPLE 1020 9293352",
+        "2027-01-02T00:50:15.8541556Z SAMPLE 1050 7818396",
+        "2027-01-02T00:50:45.8642147Z SAMPLE 1080 9334760",
+        "2027-01-02T00:51:15.8742430Z SAMPLE 1110 8948056",
+        "2027-01-02T00:51:45.8841921Z SAMPLE 1140 6731204",
+        "2027-01-02T00:52:15.8939257Z SAMPLE 1170 7638440",
+        "2027-01-02T00:52:45.9037799Z SAMPLE 1200 9941836",
+        "2027-01-02T00:53:15.9457350Z SAMPLE 1230 13718552",
+        "2027-01-02T00:53:16.4750735Z PEAK_KIB 13718432",
+        "2027-01-02T00:53:16.4751273Z INTEGRAL 143 1230.99 Command terminated by signal 15",
+        "2027-01-02T00:53:16.4751605Z PEAK_KIB 13718432",
+        "2027-01-02T00:53:16.4752092Z PEAK_KIB 13718432",
+        "2027-01-02T00:53:16.4755181Z PEAK_KIB 13718432"
+      ]
+    },
+    {
+      "id": 53225986938,
+      "lines": [
+        "2027-01-02T00:56:20.5038452Z SAMPLE 30 2326216",
+        "2027-01-02T00:56:50.5217092Z SAMPLE 60 2299308",
+        "2027-01-02T00:57:20.5398784Z SAMPLE 90 2436628",
+        "2027-01-02T00:57:50.5608868Z SAMPLE 120 2512092",
+        "2027-01-02T00:58:20.5786425Z SAMPLE 150 2525056",
+        "2027-01-02T00:58:50.5963552Z SAMPLE 180 3369828",
+        "2027-01-02T00:59:20.6176760Z SAMPLE 210 3450492",
+        "2027-01-02T00:59:50.6357045Z SAMPLE 240 5317360",
+        "2027-01-02T01:00:20.6539704Z SAMPLE 270 4572264",
+        "2027-01-02T01:00:50.6732120Z SAMPLE 300 4585388",
+        "2027-01-02T01:01:20.6944983Z SAMPLE 330 5346128",
+        "2027-01-02T01:01:50.7122461Z SAMPLE 360 10635948",
+        "2027-01-02T01:02:20.7330952Z SAMPLE 390 14372692",
+        "2027-01-02T01:02:21.4354105Z PEAK_KIB 14372820",
+        "2027-01-02T01:02:21.4354566Z INTEGRAL 143 390.96 Command terminated by signal 15",
+        "2027-01-02T01:02:21.4355391Z PEAK_KIB 14372820",
+        "2027-01-02T01:02:21.4361903Z PEAK_KIB 14372820",
+        "2027-01-02T01:02:21.4362995Z PEAK_KIB 14372820"
+      ]
+    },
+    {
+      "id": 53226820793,
+      "lines": [
+        "2027-01-02T01:03:46.3074152Z BEGIN Engine 20173",
+        "2027-01-02T01:03:51.1140737Z PHASE Engine 0 4.806 PEAK_KIB 857192",
+        "2027-01-02T01:03:51.1152394Z BEGIN Reader 733777",
+        "2027-01-02T01:03:53.7741058Z PHASE Reader 0 2.659 PEAK_KIB 847516",
+        "2027-01-02T01:03:53.7743317Z BEGIN Seeds 9327",
+        "2027-01-02T01:07:23.3499276Z PHASE Seeds 0 209.576 PEAK_KIB 5226536",
+        "2027-01-02T01:07:23.3513687Z BEGIN ReplayA 71381",
+        "2027-01-02T01:07:42.0000987Z PHASE ReplayA 0 18.65 PEAK_KIB 1131132",
+        "2027-01-02T01:07:42.0003426Z BEGIN ReplayB 73748",
+        "2027-01-02T01:08:03.8046565Z PHASE ReplayB 0 21.804 PEAK_KIB 1149720",
+        "2027-01-02T01:08:03.8047221Z BEGIN Collective 327",
+        "2027-01-02T01:09:24.4855825Z PHASE Collective 0 80.681 PEAK_KIB 14338456",
+        "2027-01-02T01:09:24.4856507Z BEGIN Join 830",
+        "2027-01-02T01:09:27.3507910Z PHASE Join 1 2.865 Command exited with non-zero status 1",
+        "2027-01-02T01:09:27.3508354Z PEAK_KIB 822360",
+        "2027-01-02T01:09:27.3508962Z Join.lean:12:2: error: `simp` failed: maximum number of steps exceeded",
+        "2027-01-02T01:09:27.3509524Z Join.lean:12:2: error: `simp` failed: maximum number of steps exceeded"
+      ]
+    },
+    {
+      "id": 53227738314,
+      "lines": [
+        "2027-01-02T01:12:03.5779216Z BEGIN Engine 20173",
+        "2027-01-02T01:12:10.5897946Z PHASE Engine 0 7.012 PEAK_KIB 855596",
+        "2027-01-02T01:12:10.5914300Z BEGIN Reader 733777",
+        "2027-01-02T01:12:14.0395231Z PHASE Reader 0 3.448 PEAK_KIB 847644",
+        "2027-01-02T01:12:14.0405943Z BEGIN Seeds 9327",
+        "2027-01-02T01:16:05.7246723Z PHASE Seeds 0 231.685 PEAK_KIB 5226876",
+        "2027-01-02T01:16:05.7251966Z BEGIN ReplayA 71381",
+        "2027-01-02T01:16:29.4037069Z PHASE ReplayA 0 23.679 PEAK_KIB 1132820",
+        "2027-01-02T01:16:29.4041485Z BEGIN ReplayB 73748",
+        "2027-01-02T01:16:55.6322569Z PHASE ReplayB 0 26.228 PEAK_KIB 1147580",
+        "2027-01-02T01:16:55.6323142Z BEGIN Collective 522",
+        "2027-01-02T01:18:19.5268738Z PHASE Collective 0 83.895 PEAK_KIB 14369244",
+        "2027-01-02T01:18:19.5270663Z BEGIN Join 849",
+        "2027-01-02T01:18:19.9102061Z PHASE Join 0 0.383 PEAK_KIB 785948",
+        "2027-01-02T01:18:19.9102672Z FINAL 'endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2027-01-02T01:18:19.9103194Z INTEGRAL 376.727"
+      ]
+    }
+  ],
+  "offlinePartition": "Contiguous maximal scan within the token, chain, seed and output caps in partition162.py. Assumes prior outputs are available. The second case is a slots-only sensitivity with a higher seed/output cap. No reduction or acceptance inferred.",
+  "partition": [
+    {
+      "donor": "G7",
+      "depth": 1,
+      "limits": [
+        1291,
+        256
+      ],
+      "windows": 1054,
+      "inputs": 1336290,
+      "outputs": 59212,
+      "ops": 6386419,
+      "medianByOps": [
+        455422,
+        455691,
+        6161,
+        1289,
+        38
+      ],
+      "biggest": [
+        561687,
+        562088,
+        10831,
+        1290,
+        30
+      ],
+      "partitionSHA": "fbfb326a7bb07a0c8521aae1852487ee72aa4e4cf6db9326ea0d4ccb05f5eb29"
+    },
+    {
+      "donor": "G7",
+      "depth": 1,
+      "limits": [
+        2419,
+        2419
+      ],
+      "windows": 578,
+      "inputs": 1115626,
+      "outputs": 54422,
+      "ops": 6386419,
+      "medianByOps": [
+        447111,
+        447552,
+        11208,
+        1978,
+        59
+      ],
+      "biggest": [
+        561583,
+        562203,
+        17242,
+        1799,
+        28
+      ],
+      "partitionSHA": "f1bcf06b61865792fb5ef42912d1177200fe06d653bb01094d7cca5e52842658"
+    },
+    {
+      "donor": "G7",
+      "depth": 2,
+      "limits": [
+        1291,
+        256
+      ],
+      "windows": 476,
+      "inputs": 595549,
+      "outputs": 33951,
+      "ops": 3188517,
+      "medianByOps": [
+        278304,
+        278621,
+        6911,
+        1291,
+        65
+      ],
+      "biggest": [
+        194284,
+        194694,
+        13359,
+        1290,
+        52
+      ],
+      "partitionSHA": "3fe8855bb2b8b4460110316e65a93ec1640e607eef9b86b525cec9c367e37633"
+    },
+    {
+      "donor": "G7",
+      "depth": 2,
+      "limits": [
+        2419,
+        2419
+      ],
+      "windows": 264,
+      "inputs": 495458,
+      "outputs": 31729,
+      "ops": 3188517,
+      "medianByOps": [
+        177467,
+        177979,
+        12200,
+        1906,
+        82
+      ],
+      "biggest": [
+        194616,
+        195250,
+        20633,
+        1783,
+        91
+      ],
+      "partitionSHA": "a9b8062fa37c11c26b14fa95faff721c2ef43d9f57ec5d452732ef5c007da357"
+    },
+    {
+      "donor": "G11",
+      "depth": 1,
+      "limits": [
+        1291,
+        256
+      ],
+      "windows": 980,
+      "inputs": 1237102,
+      "outputs": 54564,
+      "ops": 5842664,
+      "medianByOps": [
+        294369,
+        294702,
+        5912,
+        1286,
+        72
+      ],
+      "biggest": [
+        268834,
+        269250,
+        10851,
+        1288,
+        65
+      ],
+      "partitionSHA": "03f788b0fc1dcc84fca2d050e7b1cdb31ae72c14a6df52401a55965a7682ac8e"
+    },
+    {
+      "donor": "G11",
+      "depth": 1,
+      "limits": [
+        2419,
+        2419
+      ],
+      "windows": 538,
+      "inputs": 1039401,
+      "outputs": 50366,
+      "ops": 5842664,
+      "medianByOps": [
+        484021,
+        484448,
+        10890,
+        1988,
+        49
+      ],
+      "biggest": [
+        274076,
+        274631,
+        16902,
+        1855,
+        37
+      ],
+      "partitionSHA": "b917bf516bb1ec1aba387c0534d2359a633986d2d5748a4204760c94a8def521"
+    },
+    {
+      "donor": "G11",
+      "depth": 2,
+      "limits": [
+        1291,
+        256
+      ],
+      "windows": 410,
+      "inputs": 516784,
+      "outputs": 29088,
+      "ops": 2926124,
+      "medianByOps": [
+        199700,
+        200002,
+        7365,
+        1291,
+        71
+      ],
+      "biggest": [
+        261238,
+        261728,
+        13289,
+        1284,
+        62
+      ],
+      "partitionSHA": "51a32a85763f12cea72efe728e6d1a7aa7954ddf786dc95e87776d8a8d531edb"
+    },
+    {
+      "donor": "G11",
+      "depth": 2,
+      "limits": [
+        2419,
+        2419
+      ],
+      "windows": 228,
+      "inputs": 422970,
+      "outputs": 26989,
+      "ops": 2926124,
+      "medianByOps": [
+        179166,
+        179754,
+        13312,
+        1831,
+        100
+      ],
+      "biggest": [
+        261172,
+        261923,
+        20822,
+        1668,
+        80
+      ],
+      "partitionSHA": "3a7a74ab3ff0112e7e7c709a8d590cf8adaf60c99c8ef03b7bb8deb9d520f1a8"
+    }
+  ]
+}
