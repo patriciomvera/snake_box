@@ -1,0 +1,34 @@
+name: C6 triangle audit193
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-audit193.yml"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_TERMINAL_PROMPT: 0
+      LEAN_NUM_THREADS: 1
+      MALLOC_ARENA_MAX: 2
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - run: |
+          set -euo pipefail
+          umask 077
+          export START128=$(date +%s)
+          export RUNNER_TEMP=$(mktemp -d)
+          export LEAN_NUM_THREADS=1 MALLOC_ARENA_MAX=2 ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 GIT_TERMINAL_PROMPT=0
+          cd "$RUNNER_TEMP"
+          git init -q
+          git remote add origin https://github.com/patriciomvera/snake_box.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/checkpoints/q7-derived/c6-h1-h1-exact/' '/checkpoints/q7-derived/c6-independent-donor-roots/R7-p056-whole-H3-v6c-provider-stage/'
+          git fetch --depth=1 --no-tags --filter=blob:none origin 174323fe3a1e839fe8fb67e9a68f21522619132d
+          git checkout -q --detach 174323fe3a1e839fe8fb67e9a68f21522619132d
+          test "$(git rev-parse HEAD)" = 174323fe3a1e839fe8fb67e9a68f21522619132d
+          python3 -I checkpoints/q7-derived/c6-h1-h1-exact/verify193.py
