@@ -1,0 +1,173 @@
+"""Bounded G7-D6-200 reductions only. Run in an isolated Actions checkout."""
+import sys,os,json,subprocess,hashlib,shutil,re,gzip,base64,time
+from pathlib import Path
+D=Path(__file__).resolve().parent
+W=Path(os.environ['RUNNER_TEMP'])/'donor'
+R=W/'receipts'
+H=lambda b:hashlib.sha256(b).hexdigest()
+J=lambda p:json.loads(p.read_bytes())
+c={x['code']:x for x in J(D/'G7-D6-200.json')['claims']}
+selected=[c[k] for k in ('','L','R')]
+assert [x['sha'] for x in selected]==["052e3fc1da1d412ddcc05ace145589ad35ba9a11d1604214a7de7c075382b470","a26a4436142bdd8589ba5e0b6c22a3eb60077ced4e97a075309ca52f3dc5d7e9","5c461b06c00a3a1c4a684262a5c93211b9e7d19b66a0c06ae79d8a1482d3cdf8"]
+assert c['']['cut']==c['L']['hi']==c['R']['lo']==22938
+mode=sys.argv[1]
+prior=J(D/'G7-D6-203-RECEIPTS.json')['raw'][0]
+blob=base64.b64decode(prior['gzip'],validate=True)
+assert H(blob)==prior['sha256']=='6f9101b127624b01e7c2ee37c820daddbe50e682c137537f81a7e9bbfa3ca84a'
+files=json.loads(gzip.decompress(blob))
+parent=json.loads(files['lineage.json'])
+def verify_queue():
+ q=J(W/'queue.json')
+ assert len(q)==2 and H((W/'queue.json').read_bytes())==(W/'digest').read_text()
+ q=[parent]+q
+ for t,x in zip(q,selected):
+  assert t['file']=='reductions/'+x['file']+'.lean' and t['sha256']==x['sha'] and t['arity']==x['arity']==2
+  assert [p[1] for p in t['inputs']]==x['inputs'] and t['bytes']==x['bytes']
+  assert x['file'] not in [r[0] for r in J(D/'FRONTIER-187.json')['additionalReceipts']]
+ return q
+if mode=='prepare':
+ z=W.parent/'derived200'
+ subprocess.run([sys.executable,'-I',D/'verify200.py',z],check=True)
+ cs=J(D/'derived.json')
+ root=c['']['file'][:-3]
+ assert root in J(D/'FRONTIER-187.json')['root']['holes']
+ for x in selected:
+  t=x['file'][:-3]
+  assert t not in cs
+  k='g7d6200'+x['code']
+  b=(z/'reductions'/(x['file']+'.lean')).read_bytes()
+  assert H(b)==x['sha'] and len(b)==x['bytes']<=524288
+  with (D/'derived'/(k+'.lean')).open('xb') as f:f.write(b)
+  cs[t]=['derived',k,x['sha'],x['file'],2,x['inputs'],len(b)]
+ (D/'derived.json').write_text(json.dumps(cs))
+ (D/'lanes.json').write_text(json.dumps({'g7d6200':[[c[k]['file'][:-3],1] for k in ['L','R']]}))
+ d=R/parent['key']
+ d.mkdir(parents=True)
+ for f,b in files.items():
+  assert Path(f).name==f
+  (d/f).write_text(b)
+ (D/'accepted'/'restored203.json').write_text(json.dumps({'raw':[[parent['key'],prior['sha256'],prior['gzip']]]}))
+ subprocess.run([sys.executable,'-I',D/'warm.py','g7d6200','prepare'],check=True)
+ verify_queue()
+ print('STATIC200', (W/'digest').read_text())
+ sys.exit()
+sys.path.insert(0,str(D))
+import warm as w
+q=verify_queue()
+fc=W/'FC'
+def verify(i):
+ t=q[i];d=R/t['key']
+ subprocess.run(['sha256sum','--quiet','-c','checked.sha256'],cwd=d,check=True)
+ assert J(d/'lineage.json')==t
+ v=J(d/'verdict.json')
+ w.verify(v)
+ assert v['problem']==w.goal(t['file']) and v['file']==t['file'] and len(v['hypotheses'])==2
+ peak=int(re.search(r'Maximum resident set size \(kbytes\): (\d+)',(d/'metrics.txt').read_text())[1])
+ return peak
+def module(t):
+ return 'R_'+w.goal(t['file']).replace('.','_')
+def stamp(t):
+ p=fc/'.lake/build/lib/lean/OMAReductions'/(module(t)+'.olean')
+ return H(p.read_bytes()),p.stat().st_mtime_ns
+def cold_imports(t):
+    work,receipts,known,put,goal=w.work,w.receipts,w.known,w.put,w.goal
+    # Only merged, already accepted imports. No submitted proof or pending reduction.
+    fc=work/'FC'
+    assert subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=fc).strip()=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+    assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
+    config=fc/'lakefile.toml'
+    baseline_cfg=config.read_bytes()
+    assert H(baseline_cfg)=='738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c'
+    base=work/'base'
+    for src in (base/'reductions').glob('*.lean'):
+        put(fc,'OMAReductions/R_'+src.stem.replace('.','_')+'.lean',src.read_bytes())
+    modules=[]
+    for path,pin in t['inputs']:
+        p=goal(path)
+        data=(work/'archive'/path).read_bytes()
+        assert known[p]==pin==H(data)
+        name='R_'+p.replace('.','_')
+        put(fc,'OMAReductions/'+name+'.lean',data)
+        modules.append('OMAReductions.'+name)
+    assert len(modules)>3 and goal(t['file']) not in known
+    (fc/'OMAStatements').mkdir()
+    lint=json.loads(subprocess.check_output(['python3','-I','tools/lint.py','--merged',str(fc),modules[-1]],cwd=base,env=dict(os.environ,OMA_LINT_BASE_FILES=str(base/'BASE-PATHS.txt'),OMA_LINT_MERGED='1')))
+    assert lint['ok'] and len(lint['checked'])==len(modules)+4
+    with config.open('a') as f:
+        for lib in ['OMAReductions','OMAStatements']:
+            f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
+    assert H(config.read_bytes())==m['config']
+    for i in range(len(modules)-5,len(modules)):
+        log=receipts/f'build-{i}.log'
+        start=time.time()
+        with log.open('w') as out:
+            cmd=['timeout','1200','lake','build']+(['--no-build'] if i==len(modules)-1 else [])+[modules[i]]
+            run=subprocess.run(cmd,cwd=fc,stdout=out,stderr=subprocess.STDOUT)
+        print('IMPORT_PROFILE',i,modules[i],t['inputs'][i][1],run.returncode,round(time.time()-start,2),flush=True)
+        if run.returncode:
+            print(log.read_text()[-900:]);raise SystemExit(run.returncode)
+    config.write_bytes(baseline_cfg)
+    for lib in ['OMAReductions','OMAStatements']:
+        shutil.move(fc/lib,work/('warmed-'+lib))
+    assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
+
+def restored():
+ cache=W.parent/'cache200'
+ p=cache/'manifest.json'
+ assert H(p.read_bytes())=='db4c9d106751827d558f96a98e2c622b4f0e949c68a05c6e341983bbc16eb547'
+ m=J(p)
+ assert m['lineage']==parent and m['module']==module(parent)
+ assert m['lean']==os.environ['ELAN_TOOLCHAIN'] and m['formal']=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+ assert m['sha256']=='af87944eb79aa8c29c7249732a755020bf5689f2149a7f527e0f1e983540618a'
+ return m
+if mode=='warm':
+ m=restored()
+ verify(0)
+ assert w.known[c['']['file']]==parent['sha256']
+ assert q[1]['inputs']==q[2]['inputs']==parent['inputs']+[[parent['file'],parent['sha256']]]
+ for key,pin in m['files'].items():
+  p=Path(key)
+  assert str(p.parent) in ('lib/lean/OMAReductions','ir/OMAReductions') and p.name.startswith(m['module']+'.')
+  b=(W.parent/'cache200'/key).read_bytes()
+  assert H(b)==pin
+  w.put(fc/'.lake/build',key,b)
+ start=time.monotonic()
+ cold_imports(q[1])
+ h,ns=stamp(parent)
+ assert h==m['sha256']
+ (R/'restored.json').write_text(json.dumps([h,ns]))
+ print('RESTORED',h,ns,round(time.monotonic()-start,3),flush=True)
+else:
+ i=int(mode)
+ assert i in (1,2)
+ for j in range(i):
+  peak=verify(j)
+  if j:assert peak<11776*1024,('memory review',j,peak)
+ m=restored()
+ m['mtime']=J(R/'restored.json')[1]
+ assert stamp(parent)==(m['sha256'],m['mtime'])
+ t=q[i];out=R/t['key']
+ assert not out.exists()
+ print('START200',i,t['sha256'],time.time(),flush=True)
+ start=time.monotonic()
+ cmd=['sudo','-n','--preserve-env=ELAN_TOOLCHAIN,LEAN_NUM_THREADS,MALLOC_ARENA_MAX,GIT_TERMINAL_PROMPT','systemd-run','--quiet','--scope','-p','MemoryMax=12G','-p','MemorySwapMax=0','-p','OOMPolicy=kill','--uid='+str(os.getuid()),'--gid='+str(os.getgid()),'--','env','HOME='+os.environ['HOME'],'PATH='+os.environ['PATH'],'RUNNER_TEMP='+os.environ['RUNNER_TEMP'],'python3','-I',str(D/'warm.py'),'g7d6200',str(i-1)]
+ rc=subprocess.run(cmd).returncode
+ print('END200',i,rc,round(time.monotonic()-start,3),flush=True)
+ if rc:
+  for n in ('check.log','metrics.txt','verdict.json'):
+   if (out/n).exists():print(n,(out/n).read_text()[-1200:])
+  sys.exit(rc)
+ peak=verify(i)
+ files={x.name:x.read_text() for x in out.iterdir() if x.name in ['lineage.json','verdict.json','checked.sha256','lint.json','metrics.txt','check.log','lint.log']}
+ data=gzip.compress(json.dumps(files).encode(),mtime=0)
+ print('RAW200',i,H(data),peak,flush=True)
+ encoded=base64.b64encode(data).decode()
+ for k in range(0,len(encoded),1400):print('PART200',i,k,encoded[k:k+1400],flush=True)
+ if i:
+  assert stamp(q[0])==(m['sha256'],m['mtime'])
+  print('UNCHANGED200',i,m['sha256'],flush=True)
+ shutil.rmtree(W/'oma')
+ subprocess.run(['git','restore','--source=HEAD','--','lakefile.toml'],cwd=fc,check=True)
+ for name in ['OMAReductions','OMAStatements']:
+  if (fc/name).exists():shutil.move(fc/name,W/(name+'-'+str(i)))
+ assert not subprocess.check_output(['git','status','--porcelain'],cwd=fc)
