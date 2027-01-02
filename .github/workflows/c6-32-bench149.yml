@@ -1,0 +1,42 @@
+name: C6 triangle bench149
+on:
+  push:
+    branches: [checkpoint/q7-c6-h1-h1-exact-20261231]
+    paths: [".github/workflows/c6-32-bench149.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 51303bbaf6737218d66e5c1de15eca9f27a7d01f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /checkpoints/q7-derived/c6-h1-h1-exact/bench149/
+      - name: Measure reduced proofs only
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          export PATH="$PWD/lean-4.33.1-linux/bin:$PATH"
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import subprocess, time, os
+          os.environ['LEAN_NUM_THREADS']='1'
+          for f in sorted(Path('checkpoints/q7-derived/c6-h1-h1-exact/bench149').glob('*.lean')):
+              head,s=f.read_text().split('-- PACKED\n')
+              p,s=s.split('-- DIRECT\n')
+              d,h=s.split('-- SOUND\n')
+              for title,body in [('init',''),('packed',p),('direct',d),('sound',d+h)]:
+                  Path('Compare.lean').write_text(head+body)
+                  t=time.monotonic()
+                  r=subprocess.run(['/usr/bin/time','-f','peak %M','lean','-s65536','Compare.lean'],capture_output=True,text=True,timeout=150)
+                  print('MEASURE',f.stem,title,len(body),round(time.monotonic()-t,3),r.returncode,r.stderr[-100:],flush=True)
+                  if r.returncode:
+                      print(r.stdout[:650])
+                      raise SystemExit(1)
+          PY
